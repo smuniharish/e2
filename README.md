@@ -56,17 +56,17 @@ Every skill is written in E2's own words. It draws on recognised standards, publ
 
 ## How firm the rules are
 
-E2 doesn't treat every rule the same. Each practice in a skill is marked by how much evidence stands behind it, and that decides whether your agent may compromise on it:
+E2 doesn't treat every rule the same. Each practice in a skill is labelled by how much evidence stands behind it, and the label tells your agent how firmly to apply it and when it may compromise:
 
-| Marked | Backed by | What your agent does |
+| Label | Backed by | What the agent is instructed to do |
 |---|---|---|
-| **Must** | Standards, specifications, law, safety and security constraints | Holds firm. If it can't be met, the agent stops, explains why and escalates. It doesn't report the task as done |
-| **Should** | Established practice and measured results | Follows it by default. Any deviation comes with a reason in the final report |
-| **Consider** | Expert heuristics | Weighs it against your context and makes a judgement call |
+| **Must** | Standards, specifications, law, safety and security constraints | Hold firm. If it can't be met, stop, explain why and escalate rather than report the task as done |
+| **Should** | Established practice and measured results | Follow it by default, and give a reason in the final report for any deviation |
+| **Consider** | Expert heuristics | Weigh it against your context and make a judgement call |
 
-When the agent is unsure whether a **Must** applies, it treats it as applying and asks. Your own requirements can raise any rule to **Must**; urgency never lowers one.
+When the agent is unsure whether a **Must** applies, it is told to treat it as applying and ask. Your own requirements can raise any rule to **Must**; urgency never lowers one.
 
-E2 sets these rules for the agent; your tooling makes them stick. Back the **Must** rules with CI checks, branch protection and approval gates, because an agent can still make mistakes. E2 doesn't certify legal, financial, safety or regulatory compliance, so regulated work still needs a qualified human sign-off.
+These labels are instructions, not enforcement. No repository file can force an agent to comply, so check adherence in the agent and version you use. E2's own checks only confirm that every practice carries a label matching its evidence; they don't check what an agent actually does. To enforce the **Must** rules, back them with your own CI checks, branch protection and approval gates. E2 hasn't been through controlled effectiveness trials and doesn't certify legal, financial, safety or regulatory compliance, so regulated and high-impact work still needs a qualified human sign-off.
 
 ## Contributing and license
 

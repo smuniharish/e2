@@ -119,6 +119,7 @@ Rules for applying strength:
 - When unsure whether a **Must** applies, treat it as applying and ask; never resolve that doubt by assuming it does not.
 - Strength never goes down because a task is urgent, small or the user is in a hurry. It can go up: user requirements and organisational policy may raise any practice to **Must**.
 - When two practices conflict, the stronger one wins; between equals, use `engineering-decisions` and record the tradeoff.
+- These strengths are instructions to the agent, not technical enforcement; see section 9. Owners who need a **Must** enforced should back it with CI checks, permissions and approval gates.
 
 ## 9. Enforcement limits
 

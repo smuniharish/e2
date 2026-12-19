@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- Rule strength: every core practice is marked **Must** (gate, never compromised), **Should** (default, deviations reported) or **Consider** (judgement), derived from its evidence class and checked by the validator and tests.
+- Rule strength: every core practice is marked **Must** (gate, never compromised), **Should** (default, deviations reported) or **Consider** (judgement), derived from its evidence class. The validator and tests check the labels against the evidence; they do not check or enforce agent behaviour.
 - `humanized-writing` skill for plain, specific and accurate documentation and user-facing text.
 - `codebase-knowledge-acquisition` skill for evidence-backed mapping of unfamiliar codebases before changing them.
 - `latest-compatible-dependencies` skill for keeping dependencies, runtimes, CI actions and tools on the latest stable, compatible and tested versions.
