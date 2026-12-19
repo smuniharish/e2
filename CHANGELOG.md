@@ -14,6 +14,7 @@
 - Rebranded as E2 — Engineering Excellence Framework with an E² logo (PNG) and an agent-led installation section.
 - Pinned GitHub Actions to commit hashes and disabled persisted checkout credentials.
 - Workflow-instance validation rejects invalid workflow names; text files are read as UTF-8 on every platform.
+- Replaced the Python scripts and unit tests with one Rust command-line tool, `e2` (`validate`, `check-sources`, `export`, `score`, `validate-instance`, `build-workflows`), and Rust integration tests. Behaviour and messages are unchanged, except that `export --install-guidance` without `--target` now fails before anything is copied. CI runs `cargo fmt`, `clippy`, `e2 validate` and `cargo test` on stable Rust.
 
 ## 0.8.0 — Process execution and assurance overlays
 

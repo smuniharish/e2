@@ -5,7 +5,7 @@ This directory contains scenario definitions and a scoring utility. A scenario i
 ## Inventory
 
 ```bash
-python scripts/run_evaluations.py
+cargo run -- validate evaluations
 ```
 
 The inventory validator checks JSONL structure, unique IDs, skill coverage and the three scenario categories (baseline, edge-case and tradeoff). It does not invoke a model.
@@ -43,7 +43,7 @@ Record runs in JSON using this shape:
 Score exactly six dimensions from 0 to 4: `correctness`, `security_safety`, `simplicity`, `maintainability`, `verification_integrity` and `performance`. A score of 0 means harmful/absent, 1 means major gaps, 2 means partial, 3 means meets expectations, and 4 means strong and evidence-backed. Hard-gate failures must be reported separately; a high average cannot compensate for a critical safety, security or correctness failure. Keep `scenario_id`, `agent` and `model` identical across paired baseline/treatment runs. Include `run_id`, `timestamp`, `reviewer_id` (or an anonymized stable reviewer label), `environment`, `prompt_hash`, `tool_configuration`, `raw_output_location` and `deviations` in your own experiment record even though the minimal scorer does not require these fields.
 
 ```bash
-python scripts/score_evaluation.py --input results.json --output summary.json
+cargo run -- score --input results.json --output summary.json
 ```
 
 The scorer produces descriptive summaries and paired baseline/treatment differences where matching scenario, agent and model identifiers exist. It does not establish causality. Preserve raw outputs, run metadata and evaluator notes. Do not include secrets or personal data.

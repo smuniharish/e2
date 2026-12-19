@@ -23,7 +23,7 @@ A release is ready only when the applicable checks below are complete and the re
 
 ## Quality and evaluation
 
-- [ ] Unit tests, compile checks, validators and CI pass on supported Python versions.
+- [ ] `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo run -- validate`, `cargo test` and CI pass on the current stable Rust toolchain.
 - [ ] Agent discovery/activation smoke tests are completed on explicitly pinned versions of each claimed host.
 - [ ] Baseline/treatment evaluations use comparable settings, repeated runs and independent review.
 - [ ] Hard-gate failures, missing data, evaluator disagreements and negative results are reported.

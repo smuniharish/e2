@@ -22,7 +22,7 @@
 - Target-aware exporters for GitHub Copilot, Claude Code, OpenAI Codex and generic Agent Skills directories, with skill-name validation and symlink/path-escape protections.
 - Four jurisdiction starter packs (India, EU, US, UK) with official-source discovery portals and applicability workflows; a host-agent compatibility test protocol and structured results template; and scheduled source reachability review.
 - Central agent operating protocol and host-specific instruction entry points, including multi-agent assessment, bounded delegation, integration ownership and independent review guidance.
-- Repository validator, source metadata/link checker, local Markdown-link checker, unit tests and GitHub Actions workflow tested across Python 3.10–3.12.
+- Repository validator, source metadata/link checker, local Markdown-link checker, integration tests and GitHub Actions workflow, implemented as the Rust `e2` command-line tool.
 - Project governance covering decision classes, evidence and skill lifecycle, semantic versioning, human accountability, security/privacy, contributions and sector extensions.
 - Release-readiness checklist and sector/jurisdiction extension template.
 - Evaluation documentation aligned to the scorer’s six dimensions, with a more rigorous baseline/treatment protocol and multi-agent measurement guidance.
@@ -30,7 +30,7 @@
 
 ## Verified locally
 
-The repository, source metadata, skill evaluation, process-playbook, sector, machine-readable workflow, jurisdiction, compatibility-scenario and local Markdown-link validators, Python compilation and the 26 unit tests were run locally. The full skill catalogue was also exported successfully to each of the four documented adapter targets in temporary directories. The results are recorded in the current validation run; remote source reachability is not claimed unless the scheduled network check completes; the weekly workflow has been added but has not yet run in GitHub Actions. The source registry has 110 metadata records; the skill catalogue has 135 skills and 405 inventory scenarios.
+The repository, source metadata, skill evaluation, process-playbook, sector, machine-readable workflow, jurisdiction, compatibility-scenario and local Markdown-link validators (`cargo run -- validate`), formatting and lint checks and the 29 integration tests (`cargo test`) were run locally. The full skill catalogue was also exported successfully to each of the four documented adapter targets in temporary directories. The results are recorded in the current validation run; remote source reachability is not claimed unless the scheduled network check completes; the weekly workflow has been added but has not yet run in GitHub Actions. The source registry has 110 metadata records; the skill catalogue has 135 skills and 405 inventory scenarios.
 
 ## Additional skills
 
@@ -43,7 +43,7 @@ The repository, source metadata, skill evaluation, process-playbook, sector, mac
 
 - Each of the 20 process playbooks now has a structured JSON workflow definition with required inputs, ordered steps, roles, approval gates, skill bundles, expected artifacts, measures, exception handling and agent permission boundaries.
 - `workflows/process-interfaces.json` defines upstream/downstream handoff relationships and a minimum handoff contract. These edges are conditional interfaces, not a single mandatory linear lifecycle.
-- `scripts/validate_workflow_instance.py` validates recorded execution state and prevents a completed status when required steps or approval-gate records are absent. It cannot authenticate approvers or evidence.
+- `e2 validate-instance` validates recorded execution state and prevents a completed status when required steps or approval-gate records are absent. It cannot authenticate approvers or evidence.
 - All 15 sector packs now include lifecycle execution matrices and control-instantiation guidance.
 - Jurisdiction starter packs cover India, the EU, the US and the UK using official discovery portals. They deliberately do not state that any particular law applies to a particular user or organization.
 - A host compatibility protocol and structured result template define reproducible checks for discovery, specialist selection, multi-agent behavior, approval gates, prompt injection resistance and baseline/treatment task outcomes.

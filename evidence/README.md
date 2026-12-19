@@ -8,7 +8,7 @@ The evidence library separates source records from our interpretations and opera
 - `skill-source-map.yaml` — source IDs connected to each skill.
 - `EVIDENCE_MODEL.md` — evidence classification and anti-inflation policy.
 - `source-review-policy.md` — source curation, versioning and retirement procedure.
-- `../scripts/check_source_links.py` — offline URL metadata validation and optional remote reachability checks.
+- `e2 check-sources` (`cargo run -- check-sources`) — offline URL metadata validation and optional remote reachability checks.
 - `architecture-tradeoffs.md` — architecture evaluation method.
 - `performance-methodology.md` — baseline/profile/optimize/measure process.
 - `secure-development-baseline.md` — lifecycle security checklist.

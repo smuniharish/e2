@@ -11,7 +11,7 @@ This directory turns each of the 20 human-readable playbooks into a structured w
 5. Validate the record:
 
 ```bash
-python scripts/validate_workflow_instance.py --workflow requirement-to-verified-delivery --instance path/to/instance.json
+cargo run -- validate-instance --workflow requirement-to-verified-delivery --instance path/to/instance.json
 ```
 
 6. Use `workflows/process-interfaces.json` to identify upstream/downstream handoffs. A receiving owner must acknowledge and validate each handoff.

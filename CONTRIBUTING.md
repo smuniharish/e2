@@ -32,21 +32,15 @@ When adding a source, record its publisher/author, source type, canonical URL, a
 Run:
 
 ```bash
-python scripts/validate_repo.py
-python scripts/check_source_links.py
-python scripts/run_evaluations.py
-python scripts/validate_playbooks.py
-python scripts/validate_sectors.py
-python scripts/validate_workflows.py
-python scripts/validate_jurisdictions.py
-python scripts/validate_compatibility.py
-python scripts/check_local_links.py
-python -m unittest discover -s tests -v
+cargo run -- validate
+cargo test
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
 ```
 
-Requires Python 3.10+ and the standard library only; CI runs Python 3.10, 3.11 and 3.12. `python scripts/check_source_links.py --network` optionally checks remote URL reachability. `run_evaluations.py` validates the scenario inventory and does not invoke an agent; score recorded runs with `python scripts/score_evaluation.py --input results.json --output summary.json` (see [`evaluations/README.md`](evaluations/README.md)).
+Requires a current stable Rust toolchain (install with [rustup](https://rustup.rs)); CI uses the latest stable release. `cargo run -- validate` runs every offline check; name one to run it alone, for example `cargo run -- validate links`. `cargo run -- check-sources --network` optionally checks remote URL reachability. `validate evaluations` checks the scenario inventory and does not invoke an agent; score recorded runs with `cargo run -- score --input results.json --output summary.json` (see [`evaluations/README.md`](evaluations/README.md)). After editing a playbook, regenerate the workflow specs with `cargo run -- build-workflows`. Run `cargo run -- --help` for every command.
 
-Review the generated report manually. These scripts check repository structure and scenario metadata; they do not establish that the advice is correct or that an AI agent follows it.
+Review the generated report manually. These checks repository structure and scenario metadata; they do not establish that the advice is correct or that an AI agent follows it.
 
 ## Pull request checklist
 

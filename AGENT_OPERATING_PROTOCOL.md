@@ -81,7 +81,7 @@ When multi-agent work is warranted, state the recommended roles, why their work 
 ## 5. Process execution, handoffs and jurisdiction overlays
 
 1. For a material end-to-end process, use the matching machine-readable definition in `workflows/` as the structured execution contract and the human-readable playbook as its explanatory procedure. These definitions are orchestration-ready references, not a running workflow engine.
-2. Record an execution instance using `schemas/workflow-instance.schema.json`; validate it with `scripts/validate_workflow_instance.py`. A structural pass does not authenticate evidence, establish authority or prove business outcomes.
+2. Record an execution instance using `schemas/workflow-instance.schema.json`; validate it with `e2 validate-instance`. A structural pass does not authenticate evidence, establish authority or prove business outcomes.
 3. Before handing work to another process, emit the fields in `workflows/process-interfaces.json`: source record, decision/status, owner, effective time, evidence location, exceptions and receiving acknowledgement. The receiving owner must validate and accept ownership; incomplete handoffs are quarantined rather than silently treated as complete.
 4. Apply sector overlays only when the activity is in scope. Instantiate the lifecycle matrix with site/product-specific procedures, hazards, controls, owners, thresholds and evidence.
 5. For jurisdiction-sensitive work, identify the legal entity, activity, locations, data flows, regulated status and effective date. Verify current primary sources and record the exact provision and reviewer. Starter packs are discovery aids, not legal conclusions.

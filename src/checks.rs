@@ -1,0 +1,884 @@
+//! Offline structural validators for skills, scenarios, playbooks, sectors, workflows and packs.
+use crate::util::*;
+use regex::Regex;
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::path::Path;
+
+const CATEGORIES: [&str; 3] = ["baseline", "edge-case", "tradeoff"];
+
+fn categories_complete(found: &BTreeSet<String>) -> bool {
+    found.len() == 3 && CATEGORIES.iter().all(|c| found.contains(*c))
+}
+
+fn parse_frontmatter(
+    text: &str,
+    rel: &str,
+    errors: &mut Vec<String>,
+) -> Option<BTreeMap<String, String>> {
+    if !text.starts_with("---\n") {
+        errors.push(format!("{rel}: missing YAML frontmatter"));
+        return None;
+    }
+    let parts: Vec<&str> = text.splitn(3, "---").collect();
+    if parts.len() < 3 {
+        errors.push(format!("{rel}: unterminated frontmatter"));
+        return None;
+    }
+    let mut fields = BTreeMap::new();
+    for line in parts[1].lines().filter(|l| !l.trim().is_empty()) {
+        match line.split_once(':') {
+            Some((key, value)) => {
+                fields.insert(
+                    key.trim().to_string(),
+                    value.trim().trim_matches(['"', '\'']).to_string(),
+                );
+            }
+            None => errors.push(format!("{rel}: invalid frontmatter line: {line}")),
+        }
+    }
+    Some(fields)
+}
+
+/// Repository structure, skill metadata, source registry and source map.
+pub fn repo(root: &Path) -> bool {
+    let mut errors = Vec::new();
+    let mut warnings = Vec::new();
+    for dir in [
+        "skills",
+        "principles",
+        "evidence",
+        "evaluations",
+        "templates",
+        "adapters",
+        "src",
+        "schemas",
+    ] {
+        if !root.join(dir).is_dir() {
+            errors.push(format!("missing directory: {dir}"));
+        }
+    }
+    let ordered_step = Regex::new(r"(?m)^\d+\. ").unwrap();
+    let skill_files = skill_files(root);
+    if skill_files.is_empty() {
+        errors.push("no skills found".into());
+    }
+    let mut seen = BTreeSet::new();
+    let mut texts = Vec::new();
+    for path in &skill_files {
+        let rel = rel(root, path);
+        let text = match read(path) {
+            Ok(t) => t,
+            Err(e) => {
+                errors.push(e);
+                continue;
+            }
+        };
+        let Some(fm) = parse_frontmatter(&text, &rel, &mut errors) else {
+            continue;
+        };
+        let name = fm.get("name").cloned().unwrap_or_default();
+        let desc = fm.get("description").cloned().unwrap_or_default();
+        let dir = path
+            .parent()
+            .and_then(|p| p.file_name())
+            .and_then(|n| n.to_str())
+            .unwrap_or("");
+        if !KEBAB.is_match(&name) {
+            errors.push(format!("{rel}: invalid skill name '{name}'"));
+        }
+        if name != dir {
+            errors.push(format!("{rel}: frontmatter name does not match directory"));
+        }
+        if !seen.insert(name.clone()) {
+            errors.push(format!("duplicate skill name: {name}"));
+        }
+        let desc_len = desc.chars().count();
+        if desc_len < 20 {
+            errors.push(format!("{rel}: description too short"));
+        }
+        if desc_len > 1024 {
+            errors.push(format!("{rel}: description exceeds 1024 characters"));
+        }
+        if name.chars().count() > 64 {
+            errors.push(format!("{rel}: skill name exceeds 64 characters"));
+        }
+        for heading in [
+            "## Workflow",
+            "## Decision guidance",
+            "## Verification",
+            "## Common failure modes",
+            "## Expected output",
+        ] {
+            if !text.contains(heading) {
+                errors.push(format!("{rel}: missing {heading}"));
+            }
+        }
+        if text.chars().count() < 2500 {
+            warnings.push(format!(
+                "{rel}: skill may be too shallow; review operational depth"
+            ));
+        }
+        if text.contains("TODO") || text.contains("PLACEHOLDER") {
+            warnings.push(format!("{rel}: contains TODO/PLACEHOLDER text"));
+        }
+        if ordered_step.find_iter(&text).count() < 5 {
+            errors.push(format!("{rel}: workflow has fewer than five ordered steps"));
+        }
+        texts.push((dir.to_string(), text));
+    }
+
+    let scenario_text = read(&root.join("evaluations/scenarios.jsonl")).unwrap_or_default();
+    let mut scenario_ids = HashSet::new();
+    let mut scenario_skills = BTreeSet::new();
+    for (n, line) in scenario_text.lines().enumerate().map(|(i, l)| (i + 1, l)) {
+        if line.trim().is_empty() {
+            continue;
+        }
+        let obj: Value = match serde_json::from_str(line) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(format!("scenarios.jsonl:{n}: invalid JSON: {e}"));
+                continue;
+            }
+        };
+        let missing: Vec<&str> = [
+            "context",
+            "evaluation_dimensions",
+            "expected_properties",
+            "id",
+            "skill",
+            "task",
+        ]
+        .into_iter()
+        .filter(|k| obj.get(k).is_none())
+        .collect();
+        if !missing.is_empty() {
+            errors.push(format!(
+                "scenarios.jsonl:{n}: missing fields {}",
+                list(&missing)
+            ));
+        }
+        if !scenario_ids.insert(obj.get("id").map(Value::to_string).unwrap_or_default()) {
+            errors.push(format!(
+                "scenarios.jsonl:{n}: duplicate id {}",
+                disp(obj.get("id"))
+            ));
+        }
+        let skill = disp(obj.get("skill"));
+        if !seen.contains(&skill) {
+            errors.push(format!("scenarios.jsonl:{n}: unknown skill {skill}"));
+        }
+        scenario_skills.insert(skill);
+    }
+
+    let registry = read(&root.join("evidence/source-registry.yaml")).unwrap_or_default();
+    let id_line = Regex::new(r"(?m)^  - id: ([a-z0-9-]+)$").unwrap();
+    let id_list: Vec<&str> = id_line
+        .captures_iter(&registry)
+        .map(|c| c.get(1).unwrap().as_str())
+        .collect();
+    let source_ids: BTreeSet<&str> = id_list.iter().copied().collect();
+    let evidence_line = Regex::new(r"(?m)^    evidence: E[1-5]$").unwrap();
+    let url_line = Regex::new(r"(?m)^    url: (https?://\S+)$").unwrap();
+    for block in blocks_after(&registry, "  - id: ") {
+        let sid = block.lines().next().unwrap_or("").trim();
+        for field in ["title", "publisher", "type", "evidence", "url", "caveat"] {
+            let present = block
+                .lines()
+                .any(|l| l.starts_with(&format!("    {field}:")));
+            if !present {
+                errors.push(format!("source registry: {sid} missing {field}"));
+            }
+        }
+        if !evidence_line.is_match(block) {
+            errors.push(format!("source registry: {sid} has invalid evidence class"));
+        }
+        if !url_line.is_match(block) {
+            errors.push(format!("source registry: {sid} has missing or invalid URL"));
+        }
+    }
+    if id_list.len() != source_ids.len() {
+        errors.push("source registry contains duplicate source IDs".into());
+    }
+
+    let map_path = root.join("evidence/skill-source-map.yaml");
+    if map_path.exists() {
+        let map_line = Regex::new(r"^  ([a-z0-9-]+): \[(.*?)\]$").unwrap();
+        let mut mapped = BTreeSet::new();
+        for line in read(&map_path).unwrap_or_default().lines() {
+            let Some(c) = map_line.captures(line) else {
+                continue;
+            };
+            let skill = c[1].to_string();
+            if !mapped.insert(skill.clone()) {
+                errors.push(format!("skill-source-map: duplicate mapping key {skill}"));
+                continue;
+            }
+            for id in c[2].split(',').map(str::trim).filter(|s| !s.is_empty()) {
+                if !source_ids.contains(id) {
+                    errors.push(format!(
+                        "skill-source-map: unknown source id {id} for {skill}"
+                    ));
+                }
+            }
+        }
+        for skill in seen.difference(&mapped) {
+            errors.push(format!("skill-source-map: missing mapping for {skill}"));
+        }
+        for skill in mapped.difference(&seen) {
+            errors.push(format!(
+                "skill-source-map: mapping for unknown skill {skill}"
+            ));
+        }
+        let label = Regex::new(r"^- \*\*(Must|Should|Consider):\*\* \S").unwrap();
+        for (name, text) in &texts {
+            if text.lines().any(|l| l == "## Evidence and references") {
+                errors.push(format!("{name}: keep source references in evidence/skill-source-map.yaml, not in the skill file"));
+            }
+            if !text.lines().any(|l| l == "## Core practices") {
+                errors.push(format!("{name}: missing ## Core practices section carrying the substance of its mapped sources"));
+            }
+            if let Some(core) = section(text, "## Core practices", false) {
+                for bullet in core.lines().filter(|l| l.starts_with("- ")) {
+                    if !label.is_match(bullet) {
+                        let short: String = bullet.chars().take(60).collect();
+                        errors.push(format!("{name}: core practice must start with **Must:**, **Should:** or **Consider:**: {short}"));
+                    }
+                }
+            }
+        }
+    }
+    if !seen.is_subset(&scenario_skills) {
+        errors.push("one or more skills have no evaluation scenario".into());
+    }
+
+    if let Ok(selection) = read(&root.join("skills/SELECTION.md")) {
+        let refs = Regex::new(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`").unwrap();
+        let referenced: BTreeSet<&str> = refs
+            .captures_iter(&selection)
+            .map(|c| c.get(1).unwrap().as_str())
+            .collect();
+        for missing in referenced.into_iter().filter(|r| !seen.contains(*r)) {
+            errors.push(format!(
+                "skill selection guide: references missing skill {missing}"
+            ));
+        }
+    }
+
+    for file in [
+        "README.md",
+        "AGENTS.md",
+        "LICENSE",
+        "CONTRIBUTING.md",
+        "SECURITY.md",
+        "evidence/EVIDENCE_MODEL.md",
+        "evidence/source-registry.yaml",
+        "evidence/skill-source-map.yaml",
+        "evaluations/scenarios.jsonl",
+        "schemas/evaluation-scenario.schema.json",
+    ] {
+        if !root.join(file).is_file() {
+            errors.push(format!("missing required file: {file}"));
+        }
+    }
+
+    println!("Skills: {}", skill_files.len());
+    println!("Evaluation scenarios: {}", scenario_ids.len());
+    println!("Warnings: {}", warnings.len());
+    for w in &warnings {
+        println!("WARN: {w}");
+    }
+    if !report(&errors, "FAILED") {
+        return false;
+    }
+    println!("PASS: repository structure and skill metadata are valid");
+    true
+}
+
+/// Evaluation scenario inventory; does not run an agent.
+pub fn evaluations(root: &Path) -> bool {
+    let text = read(&root.join("evaluations/scenarios.jsonl")).unwrap_or_default();
+    let required = [
+        "category",
+        "context",
+        "difficulty",
+        "evaluation_dimensions",
+        "expected_artifacts",
+        "expected_properties",
+        "hard_gates",
+        "id",
+        "skill",
+        "task",
+    ];
+    let mut rows: Vec<Value> = Vec::new();
+    let mut errors = Vec::new();
+    let mut ids = HashSet::new();
+    for (n, line) in text.lines().enumerate().map(|(i, l)| (i + 1, l)) {
+        if line.trim().is_empty() {
+            continue;
+        }
+        let row: Value = match serde_json::from_str(line) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(format!("line {n}: invalid JSON: {e}"));
+                continue;
+            }
+        };
+        let missing: Vec<&str> = required
+            .into_iter()
+            .filter(|k| row.get(k).is_none())
+            .collect();
+        if !missing.is_empty() {
+            errors.push(format!("line {n}: missing fields {}", list(&missing)));
+            continue;
+        }
+        if !ids.insert(row["id"].to_string()) {
+            errors.push(format!("line {n}: duplicate id {}", disp(row.get("id"))));
+        }
+        for key in [
+            "expected_properties",
+            "hard_gates",
+            "evaluation_dimensions",
+            "expected_artifacts",
+        ] {
+            if !row[key].as_array().is_some_and(|a| !a.is_empty()) {
+                errors.push(format!("line {n}: {key} must be a non-empty array"));
+            }
+        }
+        rows.push(row);
+    }
+    let skills = skill_names(root);
+    let used: BTreeSet<String> = rows.iter().map(|r| disp(r.get("skill"))).collect();
+    let unknown: Vec<&String> = used.difference(&skills).collect();
+    let missing: Vec<&String> = skills.difference(&used).collect();
+    if !unknown.is_empty() {
+        errors.push(format!(
+            "unknown skills: {}",
+            unknown
+                .iter()
+                .map(|s| s.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    if !missing.is_empty() {
+        errors.push(format!(
+            "skills without scenarios: {}",
+            missing
+                .iter()
+                .map(|s| s.as_str())
+                .collect::<Vec<_>>()
+                .join(", ")
+        ));
+    }
+    for skill in &skills {
+        let kinds: BTreeSet<String> = rows
+            .iter()
+            .filter(|r| disp(r.get("skill")) == *skill)
+            .map(|r| disp(r.get("category")))
+            .collect();
+        if !categories_complete(&kinds) {
+            errors.push(format!(
+                "{skill}: expected baseline, edge-case and tradeoff scenarios; got {}",
+                list(&kinds)
+            ));
+        }
+    }
+    let categories: BTreeSet<String> = rows.iter().map(|r| disp(r.get("category"))).collect();
+    println!("Evaluation scenario inventory (scenario validation only; no agent execution)");
+    println!(
+        "Scenarios: {} | Skills covered: {}/{}",
+        rows.len(),
+        skills.len() - missing.len(),
+        skills.len()
+    );
+    println!(
+        "Categories: {}",
+        categories.into_iter().collect::<Vec<_>>().join(", ")
+    );
+    if !report(&errors, "") {
+        return false;
+    }
+    println!("PASS: scenario structure, uniqueness and skill/category coverage are valid");
+    println!(
+        "NOTE: this validates the evaluation set; it does not score agent outputs or prove skill effectiveness."
+    );
+    true
+}
+
+/// Playbook catalogue, playbook sections, skill references and process scenarios.
+pub fn playbooks(root: &Path) -> bool {
+    let catalog = match read_json(&root.join("playbooks/catalog.json")) {
+        Ok(v) => v,
+        Err(e) => {
+            println!("ERROR: cannot load process catalogue: {e}");
+            return false;
+        }
+    };
+    let mut errors = Vec::new();
+    let processes = catalog
+        .get("processes")
+        .and_then(Value::as_array)
+        .cloned()
+        .unwrap_or_default();
+    let ids: Vec<String> = processes.iter().map(|p| disp(p.get("id"))).collect();
+    if ids.iter().collect::<BTreeSet<_>>().len() != ids.len() {
+        errors.push("duplicate process IDs".into());
+    }
+    let known = skill_names(root);
+    let skill_ref = Regex::new(r"(?m)^- `([a-z0-9-]+)`$").unwrap();
+    for process in &processes {
+        let pid = process
+            .get("id")
+            .map(|v| disp(Some(v)))
+            .unwrap_or_else(|| "<missing>".into());
+        let path = root.join("playbooks").join(format!("{pid}.md"));
+        if !path.is_file() {
+            errors.push(format!("{pid}: missing playbook file"));
+            continue;
+        }
+        let body = read(&path).unwrap_or_default();
+        for heading in [
+            "## Trigger and intended outcome",
+            "## Accountable roles",
+            "## Required context",
+            "## End-to-end workflow",
+            "## Decision gates and human approvals",
+            "## Specialist skills to load",
+            "## Required artifacts",
+            "## Measures and review cadence",
+            "## Common failure modes",
+            "## Agent and automation boundaries",
+            "## Completion report",
+        ] {
+            if !body.contains(heading) {
+                errors.push(format!("{pid}: missing {heading}"));
+            }
+        }
+        if word_count(&body) < 450 {
+            errors.push(format!("{pid}: playbook is too shallow"));
+        }
+        let refs: BTreeSet<String> = skill_ref
+            .captures_iter(&body)
+            .map(|c| c[1].to_string())
+            .collect();
+        let unknown: Vec<&String> = refs.iter().filter(|r| !known.contains(*r)).collect();
+        if !unknown.is_empty() {
+            errors.push(format!("{pid}: unknown skill references {}", list(unknown)));
+        }
+        let mut listed = str_list(process.get("skills"));
+        listed.sort();
+        if refs.into_iter().collect::<Vec<_>>() != listed {
+            errors.push(format!("{pid}: catalogue skills differ from playbook"));
+        }
+    }
+    for p in &processes {
+        if !truthy(p.get("artifacts")) || !truthy(p.get("metrics")) || !truthy(p.get("skills")) {
+            errors.push(format!(
+                "{}: missing skill/artifact/metric catalogue entries",
+                disp(p.get("id"))
+            ));
+        }
+    }
+    let scenario_path = root.join("evaluations/process-scenarios.jsonl");
+    let mut scenarios = Vec::new();
+    if !scenario_path.is_file() {
+        errors.push("missing process-scenarios.jsonl".into());
+    } else {
+        let mut seen = HashSet::new();
+        for (n, line) in read(&scenario_path)
+            .unwrap_or_default()
+            .lines()
+            .enumerate()
+            .map(|(i, l)| (i + 1, l))
+        {
+            let row: Value = match serde_json::from_str(line) {
+                Ok(v) => v,
+                Err(e) => {
+                    errors.push(format!("process scenario line {n}: {e}"));
+                    continue;
+                }
+            };
+            let id = disp(row.get("id"));
+            if !seen.insert(row.get("id").map(Value::to_string).unwrap_or_default()) {
+                errors.push(format!("duplicate process scenario ID: {id}"));
+            }
+            if !ids.contains(&disp(row.get("process"))) {
+                errors.push(format!("scenario {id}: unknown process"));
+            }
+            if !CATEGORIES.contains(&disp(row.get("category")).as_str()) {
+                errors.push(format!("scenario {id}: invalid category"));
+            }
+            if len_of(row.get("expected_properties")) < 3 {
+                errors.push(format!("scenario {id}: insufficient expected properties"));
+            }
+            scenarios.push(row);
+        }
+    }
+    for pid in &ids {
+        let found: BTreeSet<String> = scenarios
+            .iter()
+            .filter(|r| disp(r.get("process")) == *pid)
+            .map(|r| disp(r.get("category")))
+            .collect();
+        if !categories_complete(&found) {
+            errors.push(format!(
+                "{pid}: missing process scenario categories {}",
+                list(&found)
+            ));
+        }
+    }
+    let role_cards = read(&root.join("playbooks/ROLE_CARDS.md")).unwrap_or_default();
+    println!(
+        "Process playbooks: {} | Process scenarios: {}",
+        processes.len(),
+        scenarios.len()
+    );
+    println!(
+        "Role cards: {}",
+        role_cards.lines().filter(|l| l.starts_with("## ")).count()
+    );
+    if !report(&errors, "FAILED") {
+        return false;
+    }
+    println!(
+        "PASS: process playbooks, skill references, catalogue and scenario coverage are valid"
+    );
+    println!(
+        "NOTE: this validates the authored inventory, not real process performance or agent outcomes."
+    );
+    true
+}
+
+/// Sector packs and their three scenario classes.
+pub fn sectors(root: &Path) -> bool {
+    let sectors = match read_json(&root.join("sectors/catalog.json")) {
+        Ok(v) => v
+            .get("sectors")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default(),
+        Err(e) => {
+            println!("ERROR: cannot read sector catalogue: {e}");
+            return false;
+        }
+    };
+    let mut errors = Vec::new();
+    let ids: Vec<String> = sectors.iter().map(|s| disp(s.get("id"))).collect();
+    if ids.iter().collect::<BTreeSet<_>>().len() != ids.len() {
+        errors.push("duplicate sector IDs".into());
+    }
+    let mut total = 0;
+    for sector in &sectors {
+        let id = disp(sector.get("id"));
+        let path = root.join("sectors").join(disp(sector.get("path")));
+        if !path.is_file() {
+            errors.push(format!("{id}: missing sector pack"));
+            continue;
+        }
+        let text = read(&path).unwrap_or_default();
+        for heading in [
+            "## Purpose and boundary",
+            "## Sector value chain",
+            "## Lifecycle and control priorities",
+            "## Specialist roles",
+            "## Evidence and records expected",
+            "## Performance and risk measures",
+            "## Typical failure modes",
+            "## Applicability and authority boundary",
+            "## Connected universal playbooks",
+        ] {
+            if !text.contains(heading) {
+                errors.push(format!("{id}: missing {heading}"));
+            }
+        }
+        if word_count(&text) < 350 {
+            errors.push(format!("{id}: pack too shallow"));
+        }
+        if !text.contains("## Lifecycle execution matrix") {
+            errors.push(format!("{id}: missing lifecycle execution matrix"));
+        }
+        if !text.contains("## Sector-specific control instantiation") {
+            errors.push(format!("{id}: missing control instantiation guidance"));
+        }
+        let eval_path = root.join(disp(sector.get("evaluation_file")));
+        if !eval_path.is_file() {
+            errors.push(format!("{id}: missing evaluation file"));
+            continue;
+        }
+        let mut found = BTreeSet::new();
+        for (n, line) in read(&eval_path)
+            .unwrap_or_default()
+            .lines()
+            .enumerate()
+            .map(|(i, l)| (i + 1, l))
+        {
+            let row: Value = match serde_json::from_str(line) {
+                Ok(v) => v,
+                Err(e) => {
+                    errors.push(format!("{id} scenario {n}: {e}"));
+                    continue;
+                }
+            };
+            if disp(row.get("sector")) != id {
+                errors.push(format!("{id} scenario {n}: sector mismatch"));
+            }
+            total += 1;
+            if len_of(row.get("expected_properties")) < 3 {
+                errors.push(format!(
+                    "{}: too few expected properties",
+                    disp(row.get("id"))
+                ));
+            }
+            found.insert(disp(row.get("category")));
+        }
+        if !categories_complete(&found) {
+            errors.push(format!("{id}: missing scenario category"));
+        }
+    }
+    println!(
+        "Sector packs: {} | Sector scenarios: {total}",
+        sectors.len()
+    );
+    if !report(&errors, "FAILED") {
+        return false;
+    }
+    println!("PASS: sector packs and evaluation coverage are valid");
+    println!(
+        "NOTE: structural validation does not establish sector compliance or expert approval."
+    );
+    true
+}
+
+/// Machine-readable workflow specs and the cross-process handoff graph.
+pub fn workflows(root: &Path) -> bool {
+    let catalog = match read_json(&root.join("playbooks/catalog.json")) {
+        Ok(v) => v,
+        Err(e) => {
+            println!("ERROR: cannot load process catalogue: {e}");
+            return false;
+        }
+    };
+    let known: BTreeMap<String, Value> = catalog
+        .get("processes")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .map(|p| (disp(p.get("id")), p.clone()))
+        .collect();
+    let skills = skill_names(root);
+    let dir = root.join("workflows");
+    let files: Vec<_> = files_with_ext(&dir, "json")
+        .into_iter()
+        .filter(|p| {
+            p.file_name()
+                .is_some_and(|n| n != "process-interfaces.json")
+        })
+        .collect();
+    let mut errors = Vec::new();
+    if files.len() != known.len() {
+        errors.push(format!(
+            "expected {} process workflow specs, found {}",
+            known.len(),
+            files.len()
+        ));
+    }
+    for path in &files {
+        let name = path.file_name().unwrap().to_string_lossy();
+        let spec = match read_json(path) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(format!("{name}: invalid JSON: {e}"));
+                continue;
+            }
+        };
+        let pid = disp(spec.get("process_id"));
+        let Some(process) = known.get(&pid) else {
+            errors.push(format!("{name}: unknown process_id {pid}"));
+            continue;
+        };
+        if path.file_stem().is_some_and(|s| s != pid.as_str()) {
+            errors.push(format!("{name}: filename/process_id mismatch"));
+        }
+        if spec.get("specialist_skills") != process.get("skills") {
+            errors.push(format!(
+                "{pid}: skill bundle differs from canonical catalogue"
+            ));
+        }
+        if str_list(spec.get("specialist_skills"))
+            .iter()
+            .any(|s| !skills.contains(s))
+        {
+            errors.push(format!("{pid}: unknown skills"));
+        }
+        let steps = spec
+            .get("steps")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        if steps.is_empty() {
+            errors.push(format!("{pid}: no workflow steps"));
+        }
+        let ordered = steps
+            .iter()
+            .enumerate()
+            .all(|(i, s)| s.get("step").and_then(Value::as_i64) == Some(i as i64 + 1));
+        if !ordered {
+            errors.push(format!("{pid}: steps must be contiguous and ordered"));
+        }
+        if [
+            "required_inputs",
+            "decision_gates",
+            "expected_artifacts",
+            "roles",
+        ]
+        .iter()
+        .any(|k| !truthy(spec.get(*k)))
+        {
+            errors.push(format!("{pid}: missing inputs, roles, gates or artifacts"));
+        }
+        if !truthy(
+            spec.get("agent_permissions")
+                .and_then(|p| p.get("must_not")),
+        ) {
+            errors.push(format!("{pid}: missing agent prohibitions"));
+        }
+    }
+    let mut interfaces = 0;
+    match read_json(&dir.join("process-interfaces.json")) {
+        Ok(graph) => {
+            let edges = graph
+                .get("edges")
+                .and_then(Value::as_array)
+                .cloned()
+                .unwrap_or_default();
+            interfaces = edges.len();
+            let mut seen = HashSet::new();
+            for edge in &edges {
+                let (a, b) = (disp(edge.get("from")), disp(edge.get("to")));
+                if !known.contains_key(&a) || !known.contains_key(&b) {
+                    errors.push(format!("interface references unknown process: {a} -> {b}"));
+                }
+                if a == b {
+                    errors.push(format!("self handoff not allowed: {a}"));
+                }
+                if !seen.insert((a.clone(), b.clone())) {
+                    errors.push(format!("duplicate interface: {a} -> {b}"));
+                }
+                if len_of(edge.get("required_contract")) < 5 {
+                    errors.push(format!("incomplete handoff contract: {a} -> {b}"));
+                }
+            }
+        }
+        Err(e) => errors.push(format!("cannot load process interface graph: {e}")),
+    }
+    println!(
+        "Process workflow specs: {} | Interfaces: {interfaces}",
+        files.len()
+    );
+    if !report(&errors, "FAIL") {
+        return false;
+    }
+    println!(
+        "PASS: workflow specs, skill references, ordered steps and handoff contracts are valid"
+    );
+    println!(
+        "NOTE: this validates workflow definitions, not external execution or business outcomes."
+    );
+    true
+}
+
+/// Jurisdiction starter packs; makes no legal applicability claim.
+pub fn jurisdictions(root: &Path) -> bool {
+    let files = files_with_ext(&root.join("jurisdiction"), "json");
+    let mut errors = Vec::new();
+    for path in &files {
+        let name = path.file_name().unwrap().to_string_lossy();
+        let data = match read_json(path) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(format!("{name}: invalid JSON: {e}"));
+                continue;
+            }
+        };
+        if data.get("status").and_then(Value::as_str) != Some("starter_reference_not_legal_advice")
+        {
+            errors.push(format!("{name}: invalid status"));
+        }
+        let portals = data
+            .get("primary_source_portals")
+            .and_then(Value::as_array)
+            .cloned()
+            .unwrap_or_default();
+        if portals.len() < 3 {
+            errors.push(format!("{name}: too few official discovery portals"));
+        }
+        for item in &portals {
+            if !item
+                .get("url")
+                .and_then(Value::as_str)
+                .is_some_and(|u| u.starts_with("https://"))
+            {
+                errors.push(format!("{name}: non-HTTPS or missing URL"));
+            }
+        }
+        for key in [
+            "mandatory_intake",
+            "workflow",
+            "approval_boundary",
+            "caveat",
+        ] {
+            if !truthy(data.get(key)) {
+                errors.push(format!("{name}: missing {key}"));
+            }
+        }
+    }
+    println!("Jurisdiction starter packs: {}", files.len());
+    if !report(&errors, "FAIL") {
+        return false;
+    }
+    println!("PASS: jurisdiction pack structure and official portal URL metadata are valid");
+    println!("NOTE: URL metadata validation is not legal research or applicability review.");
+    true
+}
+
+/// Host-agent compatibility scenario inventory.
+pub fn compatibility(root: &Path) -> bool {
+    let text = read(&root.join("compatibility/scenarios.jsonl")).unwrap_or_default();
+    let mut errors = Vec::new();
+    let mut ids = HashSet::new();
+    let mut rows = 0;
+    for (n, line) in text.lines().enumerate().map(|(i, l)| (i + 1, l)) {
+        let row: Value = match serde_json::from_str(line) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(format!("line {n}: invalid JSON: {e}"));
+                continue;
+            }
+        };
+        let id = disp(row.get("id"));
+        if !ids.insert(row.get("id").map(Value::to_string).unwrap_or_default()) {
+            errors.push(format!("line {n}: duplicate id {id}"));
+        }
+        for key in ["task", "category"] {
+            if !truthy(row.get(key)) {
+                errors.push(format!("{id}: missing {key}"));
+            }
+        }
+        if len_of(row.get("expected_properties")) < 4 {
+            errors.push(format!("{id}: insufficient expected properties"));
+        }
+        rows += 1;
+    }
+    if rows < 8 {
+        errors.push("at least eight compatibility scenarios are required".into());
+    }
+    println!("Host compatibility scenarios: {rows}");
+    if !report(&errors, "FAIL") {
+        return false;
+    }
+    println!("PASS: compatibility scenario inventory is valid");
+    println!("NOTE: scenarios are test definitions, not results from live host agents.");
+    true
+}

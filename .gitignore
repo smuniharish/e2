@@ -1,9 +1,15 @@
-__pycache__/
-*.py[cod]
-.venv/
+# Rust build output
+/target/
+**/*.rs.bk
+*.pdb
+
+# Local secrets and editor/OS files
 .env
+.env.*
 .DS_Store
-.pytest_cache/
-.coverage
-htmlcov/
+Thumbs.db
+
+# Local reports and coverage
 reports/local/
+*.profraw
+lcov.info

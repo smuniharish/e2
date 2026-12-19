@@ -17,18 +17,18 @@ For every substantive task, export `professional-foundations` first. For enginee
 
 ## Export
 
-Export one or more skills into a repository using a target adapter:
+Export one or more skills into a repository using a target adapter. Run these from a clone of this repository with a stable [Rust toolchain](https://rustup.rs); `cargo install --path .` installs the same tool as `e2` on your `PATH`:
 
 ```bash
-python scripts/export_skills.py --target copilot --repository /path/to/project --skills professional-foundations marketing-strategy sales-operations
-python scripts/export_skills.py --target claude-code --repository /path/to/project --skills professional-foundations engineering-foundations
-python scripts/export_skills.py --target codex --repository /path/to/project --all
+cargo run --release -- export --target copilot --repository /path/to/project --skills professional-foundations marketing-strategy sales-operations
+cargo run --release -- export --target claude-code --repository /path/to/project --skills professional-foundations engineering-foundations
+cargo run --release -- export --target codex --repository /path/to/project --all
 ```
 
 Or provide an explicit destination after confirming the correct path:
 
 ```bash
-python scripts/export_skills.py --destination /confirmed/skill/directory --skills professional-foundations marketing-strategy
+cargo run --release -- export --destination /confirmed/skill/directory --skills professional-foundations marketing-strategy
 ```
 
 The exporter copies skill folders only. It does not install tools, grant permissions, configure hooks, modify agent policies or guarantee skill activation. Existing target directories are skipped unless `--overwrite` is explicitly provided. Review exported content and scripts before use.

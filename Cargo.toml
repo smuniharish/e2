@@ -1,0 +1,14 @@
+[package]
+name = "e2"
+version = "0.8.0"
+edition = "2024"
+description = "Validate and install the E2 Engineering Excellence Agent Skills"
+license = "Apache-2.0"
+repository = "https://github.com/smuniharish/e2"
+publish = false
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+regex = "1.13.2"
+serde_json = { version = "1.0.157", features = ["preserve_order"] }
+ureq = { version = "3.6.0", features = ["platform-verifier"] }
