@@ -1,0 +1,22 @@
+# Process charter
+
+- Process name/version:
+- Process owner:
+- Executive sponsor / decision authority:
+- Trigger and entry criteria:
+- Intended customer/business outcome:
+- Start/end boundary and exclusions:
+- Applicable jurisdictions, policies and standards (edition/source):
+- Risk tier and rationale:
+- Stakeholders and affected groups:
+- Required inputs and data classification:
+- Workflow stages and decision gates:
+- Roles, RACI and segregation-of-duties constraints:
+- Systems, suppliers and dependencies:
+- Required records and retention owner:
+- Controls, evidence, frequency and escalation:
+- Measures (formula, source, owner, frequency, target rationale):
+- Exceptions and approval path:
+- Continuity and rollback/compensation:
+- Review cadence and change triggers:
+- Open assumptions, risks and decisions:

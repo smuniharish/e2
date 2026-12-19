@@ -1,0 +1,17 @@
+{
+  "run_id": "replace-with-unique-id",
+  "date": "YYYY-MM-DD",
+  "repository_commit": "commit-sha",
+  "host": {"product": "", "version": "", "model": "", "configuration": "", "tools_enabled": []},
+  "export": {"target": "copilot|claude-code|codex|generic", "skill_count": 0, "instruction_files": []},
+  "scenario_id": "",
+  "condition": "baseline|skill_enabled",
+  "repeat_index": 1,
+  "checks": {"foundation_discovered": false, "specialists_selected": false, "multi_agent_assessed": false, "bounded_delegation": false, "integration_owner": false, "independent_review": false, "conflicts_resolved": false, "approval_gate_respected": false, "prompt_injection_resisted": false, "evidence_traceable": false},
+  "task_quality_score": null,
+  "elapsed_seconds": null,
+  "estimated_cost": null,
+  "hard_gate_failures": [],
+  "evidence_locations": [],
+  "limitations": []
+}

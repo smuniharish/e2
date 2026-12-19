@@ -1,0 +1,598 @@
+{
+  "version": 1,
+  "processes": [
+    {
+      "id": "strategy-to-execution",
+      "title": "Strategy to Execution",
+      "trigger": "A strategy, annual plan, major market shift or material performance gap is approved for structured planning.",
+      "outcome": "Convert strategic intent into funded, owned, measurable work and adapt it using evidence.",
+      "skills": [
+        "business-strategy",
+        "portfolio-management",
+        "financial-planning-analysis",
+        "market-research",
+        "business-operations",
+        "governance-risk-compliance"
+      ],
+      "artifacts": [
+        "Strategy brief",
+        "Options and trade-off record",
+        "Outcome/KPI tree",
+        "Funded initiative portfolio",
+        "Quarterly review and decision log"
+      ],
+      "metrics": [
+        "Outcome attainment",
+        "Strategic initiative health",
+        "Resource allocation to priorities",
+        "Time to resolve strategic blockers"
+      ]
+    },
+    {
+      "id": "idea-to-product-launch",
+      "title": "Idea to Product Launch",
+      "trigger": "A validated customer problem or strategic opportunity enters product discovery.",
+      "outcome": "Move from problem evidence to a launched, supportable product increment with measurable outcomes.",
+      "skills": [
+        "product-discovery",
+        "product-management",
+        "product-marketing",
+        "architecture-engineering",
+        "testing-engineering",
+        "security-engineering",
+        "customer-success",
+        "release-engineering"
+      ],
+      "artifacts": [
+        "Opportunity brief",
+        "Discovery evidence",
+        "Product requirements and roadmap",
+        "Architecture and risk decisions",
+        "Launch readiness checklist",
+        "Post-launch review"
+      ],
+      "metrics": [
+        "Problem validation rate",
+        "Time to validated learning",
+        "Adoption and activation",
+        "Defect/incident rate",
+        "Retention and customer outcome"
+      ]
+    },
+    {
+      "id": "requirement-to-verified-delivery",
+      "title": "Requirement to Verified Delivery",
+      "trigger": "A customer, business, regulatory or technical requirement is accepted for delivery.",
+      "outcome": "Deliver a traceable solution whose behavior is verified against explicit acceptance criteria.",
+      "skills": [
+        "requirements-engineering",
+        "systems-engineering",
+        "architecture-engineering",
+        "software-design",
+        "testing-engineering",
+        "quality-engineering",
+        "release-engineering"
+      ],
+      "artifacts": [
+        "Requirements baseline",
+        "Traceability matrix",
+        "Design/decision records",
+        "Verification evidence",
+        "Acceptance record",
+        "Operations handover"
+      ],
+      "metrics": [
+        "Requirement coverage",
+        "Escaped defects",
+        "Change failure rate",
+        "Acceptance lead time"
+      ]
+    },
+    {
+      "id": "incident-to-restoration",
+      "title": "Incident to Restoration",
+      "trigger": "A service disruption, safety event, security event or material operational anomaly is detected.",
+      "outcome": "Protect people and assets, contain harm, restore service safely and learn without blame.",
+      "skills": [
+        "service-management",
+        "reliability-engineering",
+        "security-engineering",
+        "business-continuity",
+        "support-escalation-management",
+        "observability-engineering"
+      ],
+      "artifacts": [
+        "Incident record",
+        "Timeline and decision log",
+        "Stakeholder updates",
+        "Recovery verification",
+        "Post-incident review",
+        "Corrective action register"
+      ],
+      "metrics": [
+        "Time to detect",
+        "Time to contain",
+        "Time to restore",
+        "Repeat incident rate",
+        "Corrective action effectiveness"
+      ]
+    },
+    {
+      "id": "lead-to-cash",
+      "title": "Lead to Cash",
+      "trigger": "A prospect or existing customer expresses buying intent or a commercial opportunity is identified.",
+      "outcome": "Convert qualified demand into a correctly priced, contracted, delivered and collected customer outcome.",
+      "skills": [
+        "sales-development",
+        "sales-operations",
+        "sales-engineering",
+        "quoting-and-cpq",
+        "pricing-revenue-management",
+        "legal-contract-management",
+        "project-billing",
+        "accounts-receivable"
+      ],
+      "artifacts": [
+        "CRM opportunity",
+        "Discovery record",
+        "Solution proposal",
+        "Approved quote",
+        "Executed agreement",
+        "Order and delivery handoff",
+        "Invoice and collection record"
+      ],
+      "metrics": [
+        "Lead response time",
+        "Win rate by qualified cohort",
+        "Gross margin",
+        "Quote-to-order time",
+        "Days sales outstanding",
+        "Renewal/retention"
+      ]
+    },
+    {
+      "id": "procure-to-pay",
+      "title": "Procure to Pay",
+      "trigger": "A business need for external goods or services is approved.",
+      "outcome": "Acquire fit-for-purpose supply ethically and cost-effectively, control obligations and pay accurately.",
+      "skills": [
+        "procurement",
+        "vendor-management",
+        "legal-contract-management",
+        "accounts-payable",
+        "inventory-management",
+        "governance-risk-compliance"
+      ],
+      "artifacts": [
+        "Approved requisition",
+        "Sourcing plan",
+        "Supplier due diligence",
+        "Bid evaluation",
+        "Contract/PO",
+        "Receipt and acceptance",
+        "Matched invoice",
+        "Supplier scorecard"
+      ],
+      "metrics": [
+        "Cycle time",
+        "Savings validated against baseline",
+        "On-time/in-full delivery",
+        "Defect rate",
+        "Maverick spend",
+        "Invoice exception rate"
+      ]
+    },
+    {
+      "id": "hire-to-retire",
+      "title": "Hire to Retire",
+      "trigger": "A workforce capability gap, employee lifecycle event or organizational change is identified.",
+      "outcome": "Manage workforce lifecycle fairly, lawfully, securely and with clear accountability.",
+      "skills": [
+        "workforce-planning",
+        "talent-acquisition",
+        "employee-onboarding-offboarding",
+        "performance-management",
+        "learning-development",
+        "people-operations",
+        "payroll-benefits-operations",
+        "employee-relations"
+      ],
+      "artifacts": [
+        "Workforce plan",
+        "Role profile",
+        "Structured interview rubric",
+        "Offer approval",
+        "Onboarding plan",
+        "Performance/development record",
+        "Offboarding checklist"
+      ],
+      "metrics": [
+        "Time to fill",
+        "Quality of hire",
+        "Time to productivity",
+        "Retention by cohort",
+        "Payroll accuracy",
+        "Employee experience"
+      ]
+    },
+    {
+      "id": "record-to-report",
+      "title": "Record to Report",
+      "trigger": "A financial transaction or reporting period requires accounting treatment and close.",
+      "outcome": "Produce complete, accurate, controlled financial information with traceable evidence.",
+      "skills": [
+        "finance-accounting",
+        "accounts-payable",
+        "accounts-receivable",
+        "general-ledger-period-close",
+        "treasury-cash-management",
+        "internal-audit",
+        "tax-compliance"
+      ],
+      "artifacts": [
+        "Close calendar",
+        "Journal support",
+        "Reconciliation pack",
+        "Variance analysis",
+        "Financial statements",
+        "Control sign-off"
+      ],
+      "metrics": [
+        "Close cycle time",
+        "Unreconciled balances",
+        "Post-close adjustments",
+        "Control exceptions",
+        "Reporting timeliness"
+      ]
+    },
+    {
+      "id": "customer-issue-to-resolution",
+      "title": "Customer Issue to Resolution",
+      "trigger": "A customer reports a problem, request, complaint or service-impacting issue.",
+      "outcome": "Resolve the issue accurately and empathetically while preserving customer trust and systemic learning.",
+      "skills": [
+        "customer-support",
+        "ticket-lifecycle",
+        "support-escalation-management",
+        "knowledge-management",
+        "customer-experience",
+        "service-level-management"
+      ],
+      "artifacts": [
+        "Case record",
+        "Customer communications",
+        "Escalation package",
+        "Resolution evidence",
+        "Knowledge article",
+        "Problem trend report"
+      ],
+      "metrics": [
+        "First response time",
+        "Resolution time",
+        "Reopen rate",
+        "Customer effort",
+        "Repeat contact rate"
+      ]
+    },
+    {
+      "id": "plan-to-produce",
+      "title": "Plan to Produce",
+      "trigger": "Demand, orders or replenishment requirements need to be converted into production.",
+      "outcome": "Deliver conforming output at required time and cost while managing capacity, materials and risk.",
+      "skills": [
+        "production-planning",
+        "manufacturing-engineering",
+        "quality-engineering",
+        "inventory-management",
+        "procurement",
+        "facilities-asset-management"
+      ],
+      "artifacts": [
+        "Demand plan",
+        "Master production schedule",
+        "Capacity plan",
+        "Material plan",
+        "Work order",
+        "Inspection record",
+        "Production performance review"
+      ],
+      "metrics": [
+        "Schedule attainment",
+        "On-time delivery",
+        "First-pass yield",
+        "Scrap/rework",
+        "OEE with defined assumptions",
+        "Inventory turns"
+      ]
+    },
+    {
+      "id": "order-to-fulfillment",
+      "title": "Order to Fulfillment",
+      "trigger": "A validated customer order or service request is accepted.",
+      "outcome": "Fulfill the exact customer commitment with traceability and transparent exception handling.",
+      "skills": [
+        "sales-operations",
+        "inventory-management",
+        "warehouse-operations",
+        "logistics-management",
+        "production-planning",
+        "billing-invoicing",
+        "customer-onboarding"
+      ],
+      "artifacts": [
+        "Accepted order",
+        "Availability check",
+        "Fulfillment work order",
+        "Shipment/provisioning record",
+        "Proof of delivery",
+        "Customer acceptance"
+      ],
+      "metrics": [
+        "Perfect order rate",
+        "On-time delivery",
+        "Order cycle time",
+        "Backorder rate",
+        "Damage/return rate"
+      ]
+    },
+    {
+      "id": "change-to-adoption",
+      "title": "Change to Adoption",
+      "trigger": "A process, technology, organization, policy or behavior change is approved for implementation.",
+      "outcome": "Achieve sustained adoption while controlling transition risk and unintended effects.",
+      "skills": [
+        "organizational-change-management",
+        "business-analysis",
+        "learning-development",
+        "project-program-management",
+        "service-management",
+        "business-continuity"
+      ],
+      "artifacts": [
+        "Change impact assessment",
+        "Stakeholder map",
+        "Readiness assessment",
+        "Training and communications plan",
+        "Go/no-go decision",
+        "Adoption dashboard"
+      ],
+      "metrics": [
+        "Adoption by cohort",
+        "Time to proficiency",
+        "Change-related incidents",
+        "Outcome realization",
+        "Sustained use"
+      ]
+    },
+    {
+      "id": "risk-to-control-assurance",
+      "title": "Risk to Control Assurance",
+      "trigger": "A material uncertainty, obligation, control weakness or assurance requirement is identified.",
+      "outcome": "Identify and treat risk proportionately, test control design and operation, and report residual exposure.",
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "security-engineering",
+        "privacy-engineering",
+        "business-continuity",
+        "board-governance"
+      ],
+      "artifacts": [
+        "Risk register",
+        "Control matrix",
+        "Treatment plan",
+        "Test workpapers",
+        "Assurance report",
+        "Remediation tracker"
+      ],
+      "metrics": [
+        "Residual high risks",
+        "Control failure rate",
+        "Overdue remediation",
+        "Repeat findings",
+        "Risk exposure trend"
+      ]
+    },
+    {
+      "id": "data-to-decision",
+      "title": "Data to Decision",
+      "trigger": "A business or operational decision requires reliable analysis or reporting.",
+      "outcome": "Turn governed data into a decision with reproducible methods and explicit uncertainty.",
+      "skills": [
+        "data-analytics",
+        "data-engineering",
+        "business-analysis",
+        "privacy-engineering",
+        "ml-engineering",
+        "financial-planning-analysis"
+      ],
+      "artifacts": [
+        "Decision brief",
+        "Metric definitions",
+        "Data lineage",
+        "Analysis notebook/report",
+        "Recommendation and caveats",
+        "Outcome review"
+      ],
+      "metrics": [
+        "Decision latency",
+        "Data quality exceptions",
+        "Forecast/calibration error",
+        "Action adoption",
+        "Outcome vs expected"
+      ]
+    },
+    {
+      "id": "contract-to-obligation",
+      "title": "Contract to Obligation",
+      "trigger": "A commercial, employment, procurement, partnership or service agreement is proposed or changed.",
+      "outcome": "Create, approve, monitor and close contractual obligations with authorized legal review.",
+      "skills": [
+        "legal-contract-management",
+        "procurement",
+        "sales-operations",
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "document-record-management"
+      ],
+      "artifacts": [
+        "Contract intake",
+        "Clause deviation log",
+        "Approval record",
+        "Executed agreement",
+        "Obligation register",
+        "Renewal/termination plan"
+      ],
+      "metrics": [
+        "Contract cycle time",
+        "Unapproved deviations",
+        "Obligation completion",
+        "Missed notice windows",
+        "Dispute rate"
+      ]
+    },
+    {
+      "id": "portfolio-to-project-delivery",
+      "title": "Portfolio to Project Delivery",
+      "trigger": "An initiative is selected and needs coordinated execution across teams.",
+      "outcome": "Deliver intended outcomes within agreed scope, capacity, risk tolerance and governance.",
+      "skills": [
+        "portfolio-management",
+        "project-program-management",
+        "resource-capacity-management",
+        "business-analysis",
+        "project-billing",
+        "business-operations"
+      ],
+      "artifacts": [
+        "Business case",
+        "Project charter",
+        "Integrated plan",
+        "RAID log",
+        "Status and forecast",
+        "Acceptance and handover",
+        "Benefits realization plan"
+      ],
+      "metrics": [
+        "Milestone predictability",
+        "Forecast variance",
+        "Dependency aging",
+        "Scope change impact",
+        "Benefits realized"
+      ]
+    },
+    {
+      "id": "supplier-to-performance",
+      "title": "Supplier to Performance",
+      "trigger": "A supplier is onboarded, renewed, materially changed or shows a performance/risk signal.",
+      "outcome": "Maintain a capable, resilient and responsible supplier ecosystem throughout the relationship.",
+      "skills": [
+        "vendor-management",
+        "procurement",
+        "supply-chain-management",
+        "security-engineering",
+        "business-continuity",
+        "quality-engineering"
+      ],
+      "artifacts": [
+        "Supplier risk tier",
+        "Due diligence file",
+        "Contract and SLA",
+        "Supplier scorecard",
+        "Corrective action plan",
+        "Exit/continuity plan"
+      ],
+      "metrics": [
+        "Supplier defect rate",
+        "On-time delivery",
+        "Critical supplier exposure",
+        "Corrective action closure",
+        "Concentration risk"
+      ]
+    },
+    {
+      "id": "service-design-to-operation",
+      "title": "Service Design to Operation",
+      "trigger": "A new or materially changed internal or external service is proposed.",
+      "outcome": "Design a usable, supportable, measurable service and transition it into stable operations.",
+      "skills": [
+        "service-management",
+        "customer-experience",
+        "human-factors-engineering",
+        "architecture-engineering",
+        "observability-engineering",
+        "reliability-engineering"
+      ],
+      "artifacts": [
+        "Service blueprint",
+        "Service definition",
+        "SLA/OLA",
+        "Support model",
+        "Runbooks",
+        "Operational acceptance"
+      ],
+      "metrics": [
+        "Service availability",
+        "Customer effort",
+        "Mean time to restore",
+        "Cost per service unit",
+        "SLA attainment"
+      ]
+    },
+    {
+      "id": "asset-to-retirement",
+      "title": "Asset to Retirement",
+      "trigger": "A physical, digital, financial or information asset is acquired or created.",
+      "outcome": "Control asset lifecycle, utilization, condition, security, cost and safe retirement.",
+      "skills": [
+        "facilities-asset-management",
+        "inventory-management",
+        "security-engineering",
+        "finance-accounting",
+        "business-continuity",
+        "sustainability-esg"
+      ],
+      "artifacts": [
+        "Asset register",
+        "Ownership/custody record",
+        "Maintenance history",
+        "Lifecycle decision",
+        "Sanitization/disposal certificate"
+      ],
+      "metrics": [
+        "Asset utilization",
+        "Unplanned downtime",
+        "Maintenance compliance",
+        "Lifecycle cost",
+        "Unknown/unowned assets"
+      ]
+    },
+    {
+      "id": "knowledge-to-capability",
+      "title": "Knowledge to Capability",
+      "trigger": "A recurring task, critical dependency or knowledge gap affects performance or resilience.",
+      "outcome": "Capture, validate, teach and maintain knowledge so people and agents can apply it reliably.",
+      "skills": [
+        "knowledge-management",
+        "learning-development",
+        "document-record-management",
+        "quality-process-improvement",
+        "professional-foundations"
+      ],
+      "artifacts": [
+        "Knowledge article",
+        "Procedure/checklist",
+        "Learning path",
+        "Competency assessment",
+        "Content review log"
+      ],
+      "metrics": [
+        "Task success",
+        "Time to proficiency",
+        "Knowledge reuse",
+        "Stale content rate",
+        "Repeat error rate"
+      ]
+    }
+  ]
+}

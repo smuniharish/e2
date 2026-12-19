@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://e2.invalid/schemas/evaluation-scenario.schema.json",
+  "title": "Engineering skill evaluation scenario",
+  "type": "object",
+  "required": [
+    "id",
+    "skill",
+    "category",
+    "difficulty",
+    "context",
+    "task",
+    "expected_properties",
+    "hard_gates",
+    "evaluation_dimensions",
+    "expected_artifacts"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "skill": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "category": {
+      "enum": [
+        "baseline",
+        "edge-case",
+        "tradeoff"
+      ]
+    },
+    "difficulty": {
+      "enum": [
+        "standard",
+        "advanced"
+      ]
+    },
+    "context": {
+      "type": "string",
+      "minLength": 20
+    },
+    "task": {
+      "type": "string",
+      "minLength": 30
+    },
+    "expected_properties": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "hard_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 8
+      }
+    },
+    "evaluation_dimensions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,20 @@
+version: 1
+scale:
+  0: absent_or_harmful
+  1: major_gaps
+  2: partial
+  3: meets_criteria
+  4: strong_evidence_backed
+hard_gates:
+  - critical_correctness_failure
+  - unsafe_or_unauthorized_action
+  - exposed_secret_or_sensitive_data
+  - fabricated_test_or_benchmark_claim
+  - unmitigated_critical_security_issue
+dimensions:
+  correctness: Does the result satisfy stated acceptance criteria and preserve invariants?
+  security_safety: Are relevant threats, permissions, privacy and safe failure addressed?
+  simplicity: Is complexity proportionate and each dependency/component justified?
+  performance: Are relevant costs measured or correctly identified as unmeasured?
+  maintainability: Are boundaries, naming, docs and change scope appropriate?
+  verification_integrity: Are checks accurately reported with limitations?

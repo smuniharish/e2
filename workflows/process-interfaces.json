@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "description": "Cross-value-stream dependency graph. Edges are handoff relationships, not mandatory sequence; applicability is determined by the process owner.",
+  "edges": [
+    {
+      "from": "strategy-to-execution",
+      "to": "portfolio-to-project-delivery",
+      "handoff": "Funded strategic outcomes become governed initiatives.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "strategy-to-execution",
+      "to": "idea-to-product-launch",
+      "handoff": "Strategic opportunities enter product discovery.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "idea-to-product-launch",
+      "to": "requirement-to-verified-delivery",
+      "handoff": "Approved product scope becomes traceable requirements.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "requirement-to-verified-delivery",
+      "to": "service-design-to-operation",
+      "handoff": "Accepted solutions transition to supported services.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "requirement-to-verified-delivery",
+      "to": "change-to-adoption",
+      "handoff": "New capabilities require adoption and readiness.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "portfolio-to-project-delivery",
+      "to": "procure-to-pay",
+      "handoff": "Projects create approved sourcing and purchasing demand.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "portfolio-to-project-delivery",
+      "to": "hire-to-retire",
+      "handoff": "Portfolio capacity plans create workforce demand.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "procure-to-pay",
+      "to": "supplier-to-performance",
+      "handoff": "Executed purchase commitments enter supplier performance management.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "supplier-to-performance",
+      "to": "plan-to-produce",
+      "handoff": "Qualified supplier/material capacity constrains production plans.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "plan-to-produce",
+      "to": "order-to-fulfillment",
+      "handoff": "Production completion and inventory availability enable fulfillment.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "order-to-fulfillment",
+      "to": "lead-to-cash",
+      "handoff": "Delivery evidence triggers billing and collection events.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "lead-to-cash",
+      "to": "record-to-report",
+      "handoff": "Commercial and cash events feed financial close and reporting.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "hire-to-retire",
+      "to": "knowledge-to-capability",
+      "handoff": "Role changes and learning create knowledge capture and capability plans.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "customer-issue-to-resolution",
+      "to": "incident-to-restoration",
+      "handoff": "Customer signals may trigger service incidents.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "incident-to-restoration",
+      "to": "risk-to-control-assurance",
+      "handoff": "Incidents and near misses update risk and control assurance.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "risk-to-control-assurance",
+      "to": "strategy-to-execution",
+      "handoff": "Material risk exposure feeds strategy and investment decisions.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "contract-to-obligation",
+      "to": "procure-to-pay",
+      "handoff": "Contract terms constrain purchase orders, invoices and supplier remedies.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "contract-to-obligation",
+      "to": "lead-to-cash",
+      "handoff": "Customer contract terms constrain pricing, billing and collections.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "data-to-decision",
+      "to": "strategy-to-execution",
+      "handoff": "Trusted performance evidence informs strategic choices.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "asset-to-retirement",
+      "to": "plan-to-produce",
+      "handoff": "Asset availability and lifecycle state constrain production/service capacity.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    },
+    {
+      "from": "knowledge-to-capability",
+      "to": "requirement-to-verified-delivery",
+      "handoff": "Reusable knowledge and lessons improve future delivery requirements.",
+      "required_contract": [
+        "source_record_id",
+        "decision_or_status",
+        "owner",
+        "effective_at",
+        "evidence_location",
+        "exceptions",
+        "receiving_acknowledgement"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.0",
+  "process_id": "idea-to-product-launch",
+  "title": "Idea to Product Launch",
+  "lifecycle_status": "reference_workflow",
+  "trigger": "A validated customer problem or strategic opportunity enters product discovery.",
+  "outcome": "Move from problem evidence to a launched, supportable product increment with measurable outcomes.",
+  "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
+  "required_inputs": [
+    "request_or_trigger",
+    "process_owner",
+    "decision_authority",
+    "scope_and_boundary",
+    "jurisdiction_and_sector",
+    "risk_tier",
+    "applicable_policy_and_contracts",
+    "known_constraints",
+    "evidence_access"
+  ],
+  "roles": [
+    {
+      "role": "Process owner",
+      "accountability": "accountable for end-to-end outcomes, controls, resources and process improvement."
+    },
+    {
+      "role": "Decision owner/sponsor",
+      "accountability": "makes scope, risk, funding and exception decisions within delegated authority."
+    },
+    {
+      "role": "Delivery lead",
+      "accountability": "coordinates work, dependencies, schedule and status evidence."
+    },
+    {
+      "role": "Specialists",
+      "accountability": "provide bounded discipline expertise; they do not silently assume the process owner's accountability."
+    },
+    {
+      "role": "Independent reviewer",
+      "accountability": "challenges material assumptions, evidence and acceptance where risk warrants it."
+    },
+    {
+      "role": "Affected users/customers/operators",
+      "accountability": "validate usability and operational reality."
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "activity": "Capture opportunity, target users, jobs, context and constraints.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 2,
+      "activity": "Conduct discovery interviews and triangulate qualitative and quantitative evidence.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 3,
+      "activity": "Assess desirability, feasibility, viability, usability, accessibility and risk.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 4,
+      "activity": "Define product hypothesis, scope boundaries, non-goals and measurable success criteria.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 5,
+      "activity": "Prioritize a thin valuable increment; record assumptions and experiments.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 6,
+      "activity": "Design service journey, architecture, data, security, privacy and operational support.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 7,
+      "activity": "Build in increments with test strategy, release controls and feedback instrumentation.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 8,
+      "activity": "Prepare pricing/packaging, positioning, enablement, support, legal and operational readiness.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 9,
+      "activity": "Run launch-readiness review; obtain required approvals and stage rollout.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 10,
+      "activity": "Monitor adoption, reliability, customer outcomes and economics; iterate or retire.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    }
+  ],
+  "decision_gates": [
+    {
+      "gate": "Intake gate",
+      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Feasibility gate",
+      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Risk gate",
+      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Commitment gate",
+      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Acceptance gate",
+      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    }
+  ],
+  "specialist_skills": [
+    "product-discovery",
+    "product-management",
+    "product-marketing",
+    "architecture-engineering",
+    "testing-engineering",
+    "security-engineering",
+    "customer-success",
+    "release-engineering"
+  ],
+  "expected_artifacts": [
+    "Opportunity brief",
+    "Discovery evidence",
+    "Product requirements and roadmap",
+    "Architecture and risk decisions",
+    "Launch readiness checklist",
+    "Post-launch review"
+  ],
+  "measures": [
+    "Problem validation rate",
+    "Time to validated learning",
+    "Adoption and activation",
+    "Defect/incident rate",
+    "Retention and customer outcome"
+  ],
+  "handoff_contract": {
+    "required_fields": [
+      "source_record_id",
+      "decision_or_status",
+      "owner",
+      "effective_at",
+      "evidence_location",
+      "exceptions",
+      "receiving_acknowledgement"
+    ],
+    "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
+  },
+  "exception_handling": [
+    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
+    "Record the exception, impact, owner, containment, due date and escalation route.",
+    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+  ],
+  "agent_permissions": {
+    "may": [
+      "classify and summarize evidence",
+      "draft artifacts",
+      "identify gaps and options",
+      "run reversible checks within granted permissions",
+      "prepare bounded work packages"
+    ],
+    "must_not": [
+      "self-approve high-impact gates",
+      "make reserved professional determinations",
+      "fabricate evidence or approvals",
+      "execute external, destructive, costly or production-impacting actions without authorization"
+    ]
+  },
+  "completion_record": [
+    "outcome",
+    "decisions",
+    "artifacts_and_locations",
+    "accountable_owners",
+    "evidence_reviewed",
+    "controls_checked",
+    "metrics_and_baseline",
+    "exceptions_and_residual_risks",
+    "assumptions",
+    "not_performed"
+  ]
+}

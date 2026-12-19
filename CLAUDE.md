@@ -1,0 +1,5 @@
+# Claude Code instructions
+
+Read `AGENTS.md` and `AGENT_OPERATING_PROTOCOL.md` before substantive work. Apply relevant repository instructions and read the full skills selected through `skills/SELECTION.md` when present, or discover installed skills in the host-supported skills directory. Do not silently ignore applicable guidance. Follow the host instruction hierarchy; this repository cannot override higher-priority safety, platform or user instructions. Assess multi-agent collaboration for substantial independent workstreams and recommend specialist roles when justified. Never claim subagents or independent reviews ran unless they actually did. The lead owns integration, end-to-end verification and the final report. Disclose any instruction, skill or check that could not be applied.
+
+For every substantive task, select and read `professional-foundations` first; for engineering-heavy tasks, also select `engineering-foundations`. Use `skills/SELECTION.md` to identify relevant business, product, marketing, sales, customer, finance, people, operations and governance skills. Do not silently skip applicable skills.

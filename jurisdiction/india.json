@@ -1,0 +1,62 @@
+{
+  "name": "India",
+  "primary_source_portals": [
+    {
+      "name": "India Code",
+      "url": "https://www.indiacode.nic.in/"
+    },
+    {
+      "name": "Ministry of Corporate Affairs",
+      "url": "https://www.mca.gov.in/"
+    },
+    {
+      "name": "Reserve Bank of India",
+      "url": "https://www.rbi.org.in/"
+    },
+    {
+      "name": "Securities and Exchange Board of India",
+      "url": "https://www.sebi.gov.in/"
+    },
+    {
+      "name": "Central Board of Indirect Taxes and Customs",
+      "url": "https://www.cbic.gov.in/"
+    },
+    {
+      "name": "Ministry of Labour and Employment",
+      "url": "https://labour.gov.in/"
+    },
+    {
+      "name": "MeitY",
+      "url": "https://www.meity.gov.in/"
+    }
+  ],
+  "review_dimensions": [
+    "central and state/UT applicability",
+    "entity and establishment type",
+    "industry and regulated activity",
+    "effective dates, amendments, rules and notifications",
+    "licences, registrations, filings and retention",
+    "employment, tax, privacy, cybersecurity, environmental and safety obligations where applicable"
+  ],
+  "caveat": "Portals are discovery starting points. Determine applicable law and current text with qualified Indian counsel/compliance/tax/safety professionals.",
+  "schema_version": "1.0",
+  "status": "starter_reference_not_legal_advice",
+  "mandatory_intake": [
+    "legal_entity_and_establishment",
+    "operating_locations",
+    "products_services_and_activities",
+    "customer_and_supplier_locations",
+    "data_subject_and_data_flow_locations",
+    "regulated_status_and_licences",
+    "sector_and_subsector",
+    "relevant_effective_date"
+  ],
+  "workflow": [
+    "Define the activity and legal entity before searching for rules.",
+    "Search official primary-source portals and regulator sources; record exact provision, version, effective date and territorial scope.",
+    "Map each obligation to an accountable owner, control, evidence, system and review cadence.",
+    "Check conflicts across jurisdictions and contracts; escalate uncertainty to qualified counsel.",
+    "Record applicability decisions, exclusions, interpretations, source snapshots and next review date."
+  ],
+  "approval_boundary": "AI may discover, compare and summarize sources and prepare an obligation register. It must not issue a legal opinion, certify compliance, file regulated submissions or approve reserved decisions."
+}

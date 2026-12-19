@@ -1,0 +1,925 @@
+registry_version: 1
+last_curated: 2026-12-19
+notes:
+  - URLs are canonical starting points; verify current editions and availability before relying on them.
+  - This registry is a curated reference index, not a claim that every linked page was exhaustively audited.
+  - redistribution: link_only means this repository links to the source and does not reproduce its content.
+sources:
+  - id: agent-skills-spec
+    title: Agent Skills specification
+    publisher: Agent Skills community
+    type: open_specification
+    evidence: E1
+    domains: [agent-tooling, developer-experience]
+    url: https://agentskills.io/specification
+    redistribution: link_only
+    caveat: Verify current specification and host-specific support.
+  - id: anthropic-skills
+    title: Anthropic Skills
+    publisher: Anthropic
+    type: public_repository
+    evidence: E2
+    domains: [agent-tooling, developer-experience]
+    url: https://github.com/anthropics/skills
+    redistribution: inspect_per_file
+    caveat: Repository examples are not universal engineering standards.
+  - id: openai-codex-customization
+    title: Codex customization
+    publisher: OpenAI
+    type: product_documentation
+    evidence: E2
+    domains: [agent-tooling]
+    url: https://learn.chatgpt.com/docs/customization/overview
+    redistribution: link_only
+    caveat: Product capabilities and supported paths may change.
+  - id: cloudflare-skills
+    title: Cloudflare Skills
+    publisher: Cloudflare
+    type: public_repository
+    evidence: E2
+    domains: [agent-tooling, security, performance, observability]
+    url: https://github.com/cloudflare/skills
+    redistribution: inspect_per_file
+    caveat: Many skills are vendor/product specific.
+  - id: cloudflare-security-audit
+    title: Cloudflare Security Audit Skill
+    publisher: Cloudflare
+    type: public_repository
+    evidence: E2
+    domains: [security, code-review, agent-tooling]
+    url: https://github.com/cloudflare/security-audit-skill
+    redistribution: inspect_per_file
+    caveat: Security findings require independent validation.
+  - id: microsoft-skills
+    title: Microsoft Skills
+    publisher: Microsoft
+    type: public_repository
+    evidence: E2
+    domains: [agent-tooling, cloud, developer-experience]
+    url: https://github.com/microsoft/skills
+    redistribution: inspect_per_file
+    caveat: Contains technology-specific guidance; inspect project maturity.
+  - id: google-engineering-practices
+    title: Google Engineering Practices
+    publisher: Google
+    type: engineering_guidance
+    evidence: E2
+    domains: [software-design, code-review, testing]
+    url: https://google.github.io/eng-practices/
+    redistribution: cc-by-3.0-stated_by_source
+    caveat: Preserve attribution and verify current license notice.
+  - id: iso-25010
+    title: ISO/IEC 25010:2023 Product quality model
+    publisher: ISO/IEC
+    type: international_standard
+    evidence: E1
+    domains: [quality, requirements, testing]
+    url: https://www.iso.org/standard/78176.html
+    redistribution: link_only
+    caveat: Obtain the official standard for authoritative requirements; do not reproduce text.
+  - id: nist-ssdf
+    title: NIST SP 800-218 Secure Software Development Framework
+    publisher: NIST
+    type: government_framework
+    evidence: E1
+    domains: [security, software-lifecycle, supply-chain]
+    url: https://csrc.nist.gov/pubs/sp/800/218/final
+    redistribution: link_only
+    caveat: Check current revision and organizational applicability.
+  - id: nist-ai-rmf
+    title: Artificial Intelligence Risk Management Framework
+    publisher: NIST
+    type: government_framework
+    evidence: E2
+    domains: [ai, governance, risk]
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    redistribution: link_only
+    caveat: Voluntary framework; tailor to legal and sector obligations.
+  - id: nist-genai-profile
+    title: Generative AI Profile
+    publisher: NIST
+    type: government_guidance
+    evidence: E2
+    domains: [ai, llm, governance, security]
+    url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+    redistribution: link_only
+    caveat: Review publication version and subsequent updates.
+  - id: owasp-asvs
+    title: OWASP Application Security Verification Standard
+    publisher: OWASP
+    type: security_standard
+    evidence: E1
+    domains: [security, web, api, testing]
+    url: https://owasp.org/www-project-application-security-verification-standard/
+    redistribution: link_only
+    caveat: Pin the exact version used for assessments.
+  - id: owasp-samm
+    title: OWASP Software Assurance Maturity Model
+    publisher: OWASP
+    type: security_framework
+    evidence: E2
+    domains: [security, governance, software-lifecycle]
+    url: https://owasp.org/www-project-samm/
+    redistribution: link_only
+    caveat: Maturity model, not a product security certification.
+  - id: owasp-top10
+    title: OWASP Top 10
+    publisher: OWASP
+    type: awareness_document
+    evidence: E2
+    domains: [security, web]
+    url: https://owasp.org/www-project-top-ten/
+    redistribution: link_only
+    caveat: Awareness list; not a complete verification standard.
+  - id: owasp-llm-top10
+    title: OWASP Top 10 for LLM Applications
+    publisher: OWASP GenAI Security Project
+    type: security_guidance
+    evidence: E2
+    domains: [ai, llm, security]
+    url: https://genai.owasp.org/llm-top-10/
+    redistribution: link_only
+    caveat: Threat landscape evolves; check current release.
+  - id: mitre-attack
+    title: MITRE ATT&CK
+    publisher: MITRE
+    type: knowledge_base
+    evidence: E2
+    domains: [security, threat-modeling, detection]
+    url: https://attack.mitre.org/
+    redistribution: link_only
+    caveat: ATT&CK describes observed adversary behavior; it is not a complete threat model.
+  - id: mitre-capec
+    title: Common Attack Pattern Enumeration and Classification
+    publisher: MITRE
+    type: knowledge_base
+    evidence: E2
+    domains: [security, threat-modeling]
+    url: https://capec.mitre.org/
+    redistribution: link_only
+    caveat: Select patterns relevant to the system's attack surface.
+  - id: sei-atam
+    title: Architecture Tradeoff Analysis Method
+    publisher: Carnegie Mellon Software Engineering Institute
+    type: architecture_method
+    evidence: E2
+    domains: [architecture, quality, risk]
+    url: https://sei.cmu.edu/library/atam-method-for-architecture-evaluation/
+    redistribution: link_only
+    caveat: Method should be tailored to system scale and stakeholder needs.
+  - id: aws-well-architected
+    title: AWS Well-Architected Framework
+    publisher: Amazon Web Services
+    type: industry_framework
+    evidence: E2
+    domains: [architecture, cloud, reliability, security, performance, cost]
+    url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    redistribution: link_only
+    caveat: Cloud/provider context; avoid treating provider examples as universal.
+  - id: google-cloud-waf
+    title: Google Cloud Well-Architected Framework
+    publisher: Google Cloud
+    type: industry_framework
+    evidence: E2
+    domains: [architecture, cloud, reliability, security, performance, cost]
+    url: https://cloud.google.com/architecture/framework
+    redistribution: link_only
+    caveat: Cloud/provider context; verify product-specific recommendations.
+  - id: google-sre-book
+    title: Site Reliability Engineering
+    publisher: Google
+    type: production_practice
+    evidence: E2
+    domains: [reliability, operations, observability]
+    url: https://sre.google/sre-book/table-of-contents/
+    redistribution: link_only
+    caveat: Practices need adaptation to service criticality and organizational scale.
+  - id: google-sre-workbook
+    title: The Site Reliability Workbook
+    publisher: Google
+    type: production_practice
+    evidence: E2
+    domains: [reliability, operations, observability]
+    url: https://sre.google/workbook/table-of-contents/
+    redistribution: link_only
+    caveat: Examples are context-specific.
+  - id: dora-research
+    title: DORA research
+    publisher: DORA
+    type: empirical_research
+    evidence: E3
+    domains: [delivery, organizational-performance, operations]
+    url: https://dora.dev/research/
+    redistribution: link_only
+    caveat: Interpret measures in context; avoid simplistic team rankings.
+  - id: brendan-gregg-use
+    title: The USE Method
+    publisher: Brendan Gregg
+    type: practitioner_method
+    evidence: E4
+    domains: [performance, systems, observability]
+    url: https://www.brendangregg.com/usemethod.html
+    redistribution: link_only
+    caveat: Resource method; complement with application and workload analysis.
+  - id: jepsen
+    title: Jepsen analyses
+    publisher: Jepsen / Kyle Kingsbury
+    type: production_testing
+    evidence: E3
+    domains: [distributed-systems, databases, correctness]
+    url: https://jepsen.io/analyses
+    redistribution: link_only
+    caveat: Findings apply to tested versions, configurations and workloads.
+  - id: otel-semconv
+    title: OpenTelemetry semantic conventions
+    publisher: OpenTelemetry
+    type: technical_conventions
+    evidence: E1
+    domains: [observability, telemetry]
+    url: https://opentelemetry.io/docs/specs/semconv/
+    redistribution: link_only
+    caveat: Instrumentation conventions do not prescribe a backend.
+  - id: wcag22
+    title: Web Content Accessibility Guidelines 2.2
+    publisher: W3C
+    type: web_standard
+    evidence: E1
+    domains: [accessibility, web, user-experience]
+    url: https://www.w3.org/TR/WCAG22/
+    redistribution: link_only
+    caveat: Determine applicable conformance level and legal obligations.
+  - id: zalando-api
+    title: RESTful API and Event Guidelines
+    publisher: Zalando
+    type: engineering_guidelines
+    evidence: E2
+    domains: [api, integration]
+    url: https://opensource.zalando.com/restful-api-guidelines/
+    redistribution: link_only
+    caveat: Opinionated organizational conventions; adapt deliberately.
+  - id: microsoft-api
+    title: Microsoft REST API Guidelines
+    publisher: Microsoft
+    type: engineering_guidelines
+    evidence: E2
+    domains: [api, integration]
+    url: https://github.com/microsoft/api-guidelines
+    redistribution: inspect_license
+    caveat: API style guidance; not a universal protocol specification.
+  - id: google-rules-ml
+    title: Rules of Machine Learning
+    publisher: Google
+    type: practitioner_guidance
+    evidence: E4
+    domains: [ml, data, production-ai]
+    url: https://developers.google.com/machine-learning/guides/rules-of-ml
+    redistribution: link_only
+    caveat: Guidance should be validated against the problem and current ML practice.
+  - id: nist-ai-risk
+    title: NIST AI Risk Management Framework resource center
+    publisher: NIST
+    type: government_guidance
+    evidence: E2
+    domains: [ai, risk, governance]
+    url: https://airc.nist.gov/AI_RMF_Knowledge_Base
+    redistribution: link_only
+    caveat: Guidance does not replace applicable law or sector-specific obligations.
+  - id: green-software-sci
+    title: Software Carbon Intensity specification
+    publisher: Green Software Foundation
+    type: technical_specification
+    evidence: E1
+    domains: [sustainability, performance, infrastructure]
+    url: https://sci.greensoftware.foundation/
+    redistribution: link_only
+    caveat: Define a meaningful functional unit and measurement boundary.
+  - id: parnas-modularity
+    title: On the Criteria To Be Used in Decomposing Systems into Modules
+    publisher: David L. Parnas / Communications of the ACM
+    type: foundational_research
+    evidence: E4
+    domains: [software-design, modularity, architecture]
+    url: https://doi.org/10.1145/361598.361623
+    redistribution: link_only
+    caveat: Foundational paper; its examples do not imply every decomposition is optimal in every implementation.
+  - id: fowler-code-smell
+    title: Code Smell
+    publisher: Martin Fowler
+    type: practitioner_guidance
+    evidence: E4
+    domains: [clean-code, refactoring, software-design]
+    url: https://martinfowler.com/bliki/CodeSmell.html
+    redistribution: link_only
+    caveat: A smell is a prompt to investigate, not proof of a defect.
+  - id: kent-beck-tdd
+    title: "Test-Driven Development: By Example"
+    publisher: Kent Beck
+    type: practitioner_book
+    evidence: E4
+    domains: [testing, refactoring, software-design]
+    url: https://www.informit.com/store/test-driven-development-by-example-9780321146533
+    redistribution: link_only
+    caveat: TDD is a development technique; effectiveness depends on task, team and execution quality.
+  - id: feathers-legacy-code
+    title: Working Effectively with Legacy Code
+    publisher: Michael Feathers
+    type: practitioner_book
+    evidence: E4
+    domains: [legacy-systems, testing, refactoring]
+    url: https://www.informit.com/store/working-effectively-with-legacy-code-9780132931779
+    redistribution: link_only
+    caveat: Techniques should be adapted to language, architecture and risk.
+  - id: kleppmann-ddia
+    title: Designing Data-Intensive Applications
+    publisher: Martin Kleppmann
+    type: practitioner_research_synthesis
+    evidence: E4
+    domains: [distributed-systems, databases, data-engineering]
+    url: https://martin.kleppmann.com/2017/03/27/designing-data-intensive-applications.html
+    redistribution: link_only
+    caveat: Use alongside current system documentation and primary research; technologies evolve.
+  - id: chip-huyen-ml-systems
+    title: Designing Machine Learning Systems
+    publisher: Chip Huyen / O'Reilly
+    type: practitioner_book
+    evidence: E4
+    domains: [ml, data, production-ai]
+    url: https://www.oreilly.com/library/view/designing-machine-learning-systems/9781098107956/
+    redistribution: link_only
+    caveat: Production guidance; validate against current model, data and platform constraints.
+  - id: anthropic-building-effective-agents
+    title: Building effective agents
+    publisher: Anthropic
+    type: practitioner_research
+    evidence: E4
+    domains: [agent-engineering, architecture]
+    url: https://www.anthropic.com/research/building-effective-agents
+    redistribution: link_only
+    caveat: Published guidance reflects the landscape at publication; verify current platform capabilities.
+  - id: microsoft-code-review
+    title: Microsoft HVE Core code review skill
+    publisher: Microsoft
+    type: public_agent_skill
+    evidence: E2
+    domains: [code-review, software-engineering]
+    url: https://github.com/microsoft/skills
+    redistribution: inspect_per_file
+    caveat: Repository-level skill example; inspect current revision and license before adapting.
+  - id: google-aip
+    title: Google API Improvement Proposals
+    publisher: Google
+    type: api_design_guidance
+    evidence: E2
+    domains: [api, software-design]
+    url: https://google.aip.dev/
+    redistribution: link_only
+    caveat: Designed for Google-style API consistency; use selectively.
+  - id: fowler-refactoring
+    title: Refactoring and code smells
+    publisher: Martin Fowler
+    type: practitioner_guidance
+    evidence: E4
+    domains: [refactoring, software-design]
+    url: https://martinfowler.com/
+    redistribution: link_only
+    caveat: Code smells are prompts for investigation, not proof of defects.
+  - id: feathers-working-effectively
+    title: Working Effectively with Legacy Code
+    publisher: Michael Feathers
+    type: practitioner_book
+    evidence: E4
+    domains: [legacy-systems, testing, refactoring]
+    url: https://www.informit.com/store/working-effectively-with-legacy-code-9780131177055
+    redistribution: link_only
+    caveat: Book content is copyrighted; reference concepts, do not reproduce text.
+  - id: liskov-substitution
+    title: Data Abstraction and Hierarchy
+    publisher: Barbara Liskov and Stephen Zilles
+    type: foundational_research
+    evidence: E3
+    domains: [software-design, programming-languages]
+    url: https://dl.acm.org/doi/10.1145/800237.800240
+    redistribution: link_only
+    caveat: Foundational research; apply concepts to the language and type system in use.
+  - id: ousterhout-software-design
+    title: A Philosophy of Software Design
+    publisher: John Ousterhout
+    type: practitioner_book
+    evidence: E4
+    domains: [software-design, complexity]
+    url: https://web.stanford.edu/~ouster/cgi-bin/book.php
+    redistribution: link_only
+    caveat: Expert design perspective, not a formal standard or universal empirical law.
+  - id: lamport-specifying-systems
+    title: "Specifying Systems: The TLA+ Language and Tools"
+    publisher: Leslie Lamport
+    type: formal_methods_reference
+    evidence: E4
+    domains: [formal-methods, distributed-systems]
+    url: https://lamport.azurewebsites.net/tla/book.html
+    redistribution: link_only
+    caveat: Formal methods require explicit modeling assumptions and scope.
+  - id: tla-plus
+    title: TLA+ resources
+    publisher: Leslie Lamport and community
+    type: formal_methods_resources
+    evidence: E2
+    domains: [formal-methods, distributed-systems]
+    url: https://lamport.azurewebsites.net/tla/tla.html
+    redistribution: link_only
+    caveat: Tooling and language versions should be pinned for reproducibility.
+  - id: mlflow-docs
+    title: MLflow documentation
+    publisher: MLflow
+    type: product_documentation
+    evidence: E2
+    domains: [ml, mlops, evaluation]
+    url: https://mlflow.org/docs/latest/index.html
+    redistribution: link_only
+    caveat: Product capabilities change; verify version and deployment mode.
+  - id: nist-privacy-framework
+    title: NIST Privacy Framework
+    publisher: NIST
+    type: voluntary_framework
+    evidence: E2
+    domains: [privacy, governance, data]
+    url: https://www.nist.gov/privacy-framework
+    redistribution: link_only
+    caveat: Voluntary risk-management framework; does not replace applicable privacy law.
+  - id: gdpr-regulation
+    title: General Data Protection Regulation
+    publisher: European Union
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection]
+    url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
+    redistribution: link_only
+    caveat: Applicability and interpretation require jurisdiction-specific legal review.
+  - id: green-software-foundation
+    title: Green Software Foundation
+    publisher: Green Software Foundation
+    type: industry_guidance
+    evidence: E2
+    domains: [sustainability, software-engineering]
+    url: https://greensoftware.foundation/
+    redistribution: link_only
+    caveat: Methodologies and specifications have defined scopes and assumptions.
+  - id: slsa
+    title: Supply-chain Levels for Software Artifacts
+    publisher: OpenSSF
+    type: security_framework
+    evidence: E2
+    domains: [supply-chain, release-engineering]
+    url: https://slsa.dev/
+    redistribution: link_only
+    caveat: Levels and requirements evolve; do not claim a level without satisfying its requirements.
+  - id: sigstore
+    title: Sigstore
+    publisher: OpenSSF
+    type: security_tooling
+    evidence: E2
+    domains: [supply-chain, release-engineering]
+    url: https://www.sigstore.dev/
+    redistribution: link_only
+    caveat: Signing and verification depend on correct identity, policy and keyless/key-based configuration.
+  - id: openssf-scorecard
+    title: OpenSSF Scorecard
+    publisher: OpenSSF
+    type: security_tooling
+    evidence: E2
+    domains: [supply-chain, dependency-security]
+    url: https://scorecard.dev/
+    redistribution: link_only
+    caveat: A score is a signal, not a complete security assessment.
+  - id: ossf-best-practices
+    title: OpenSSF Best Practices Badge
+    publisher: OpenSSF
+    type: security_guidance
+    evidence: E2
+    domains: [supply-chain, open-source]
+    url: https://www.bestpractices.dev/
+    redistribution: link_only
+    caveat: Badge criteria are not a substitute for project-specific threat modeling.
+  - id: nasa-software-engineering
+    title: NASA Software Engineering Handbook
+    publisher: NASA
+    type: engineering_handbook
+    evidence: E2
+    domains: [software-engineering, safety-critical, verification]
+    url: https://swehb.nasa.gov/
+    redistribution: link_only
+    caveat: NASA context and assurance expectations may exceed ordinary commercial software needs.
+  - id: iec-61508-overview
+    title: IEC 61508 functional safety overview
+    publisher: IEC
+    type: international_standard
+    evidence: E1
+    domains: [safety-critical, industrial-systems]
+    url: https://www.iec.ch/functionalsafety
+    redistribution: link_only
+    caveat: Obtain and apply the relevant official standard and sector-specific derivatives.
+  - id: iso-26262-overview
+    title: ISO 26262 road vehicles functional safety
+    publisher: ISO
+    type: international_standard
+    evidence: E1
+    domains: [safety-critical, automotive]
+    url: https://www.iso.org/standard/68383.html
+    redistribution: link_only
+    caveat: Automotive-specific; applicability and edition depend on vehicle/system scope.
+  - id: do-178c-overview
+    title: DO-178C airborne software considerations
+    publisher: RTCA
+    type: industry_standard
+    evidence: E1
+    domains: [safety-critical, aerospace]
+    url: https://www.rtca.org/
+    redistribution: link_only
+    caveat: Obtain the official standard and applicable supplements; this landing page is not the standard text.
+  - id: misra-guidance
+    title: MISRA software development guidelines
+    publisher: MISRA
+    type: industry_guidance
+    evidence: E2
+    domains: [embedded, automotive, safety-critical]
+    url: https://www.misra.org.uk/
+    redistribution: link_only
+    caveat: Check exact guideline edition, language, licensing and compliance process.
+  - id: reproducible-builds
+    title: Reproducible Builds project
+    publisher: Reproducible Builds community
+    type: engineering_guidance
+    evidence: E2
+    domains: [build, supply-chain, release-engineering]
+    url: https://reproducible-builds.org/
+    redistribution: link_only
+    caveat: Reproducibility depends on toolchain, environment and artifact scope.
+  - id: se-technical-review
+    title: Software engineering technical review practices
+    publisher: Carnegie Mellon Software Engineering Institute
+    type: engineering_guidance
+    evidence: E2
+    domains: [review, verification, software-engineering]
+    url: https://www.sei.cmu.edu/
+    redistribution: link_only
+    caveat: Use the specific publication or course material relevant to the review method.
+  - id: github-copilot-agent-skills-docs
+    title: Adding agent skills for GitHub Copilot
+    publisher: GitHub
+    type: product_documentation
+    evidence: E2
+    domains: [agent-tooling, developer-experience]
+    url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills
+    redistribution: link_only
+    caveat: Supported features and discovery locations may vary by Copilot surface and release; verify target product.
+  - id: claude-code-skills-docs
+    title: Agent Skills for Claude Code
+    publisher: Anthropic
+    type: product_documentation
+    evidence: E2
+    domains: [agent-tooling, developer-experience]
+    url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview
+    redistribution: link_only
+    caveat: Claude Code, Claude API and claude.ai have different skill environments and constraints.
+  - id: codex-skills-docs
+    title: Build skills and Codex skill discovery
+    publisher: OpenAI
+    type: product_documentation
+    evidence: E2
+    domains: [agent-tooling, developer-experience]
+    url: https://learn.chatgpt.com/docs/build-skills
+    redistribution: link_only
+    caveat: Product paths and capabilities may change; verify current Codex version.
+  - id: vscode-agent-skills-reference
+    title: Visual Studio Code Agent Skills reference
+    publisher: Microsoft
+    type: product_documentation
+    evidence: E2
+    domains: [agent-tooling, developer-experience]
+    url: https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+    redistribution: link_only
+    caveat: Harness support and discovery locations are version-dependent.
+  - id: nasa-systems-engineering
+    title: "NASA Systems Engineering Handbook"
+    publisher: "NASA"
+    type: engineering_handbook
+    evidence: E2
+    domains: [systems-engineering, lifecycle, verification]
+    url: https://www.nasa.gov/reference/systems-engineering-handbook/
+    redistribution: link_only
+    caveat: "NASA-specific lifecycle guidance; tailor to program scope and contractual requirements."
+  - id: iso-15288-overview
+    title: "ISO/IEC/IEEE 15288 systems and software engineering lifecycle processes"
+    publisher: "ISO/IEC/IEEE"
+    type: international_standard
+    evidence: E1
+    domains: [systems-engineering, lifecycle]
+    url: https://www.iso.org/standard/81702.html
+    redistribution: link_only
+    caveat: "Obtain the applicable official edition; tailor processes to system size and criticality."
+  - id: iso-9001-overview
+    title: "ISO 9001 quality management systems"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E1
+    domains: [quality, manufacturing, lifecycle]
+    url: https://www.iso.org/iso-9001-quality-management.html
+    redistribution: link_only
+    caveat: "Quality management certification is organization- and scope-specific; do not infer product conformance."
+  - id: iso-12100-overview
+    title: "ISO 12100 machinery safety risk assessment and risk reduction"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E1
+    domains: [mechanical, robotics, safety]
+    url: https://www.iso.org/standard/51528.html
+    redistribution: link_only
+    caveat: "Machinery scope and applicable harmonized/sector standards require domain review."
+  - id: iso-9241-overview
+    title: "ISO 9241 ergonomics of human-system interaction"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E1
+    domains: [human-factors, usability, accessibility]
+    url: https://www.iso.org/standard/77520.html
+    redistribution: link_only
+    caveat: "Select the relevant part and edition for the interface and context."
+  - id: asme-vv10-overview
+    title: "ASME V&V 10 computational solid mechanics verification and validation"
+    publisher: "ASME"
+    type: engineering_standard
+    evidence: E1
+    domains: [mechanical, simulation, verification]
+    url: https://www.asme.org/codes-standards/find-codes-standards/v-v-10-standard-verification-validation-computational-solid-mechanics
+    redistribution: link_only
+    caveat: "Confirm current edition and scope; model validation remains application-specific."
+  - id: ietf-rfcs
+    title: "RFC Editor and IETF standards track"
+    publisher: "IETF"
+    type: technical_standards
+    evidence: E1
+    domains: [networking, protocols, security]
+    url: https://www.rfc-editor.org/
+    redistribution: link_only
+    caveat: "Each RFC has its own status and normative scope; check updates and obsoleting RFCs."
+  - id: nist-crypto-guidance
+    title: "NIST cryptographic standards and guidelines"
+    publisher: "NIST"
+    type: government_standards_guidance
+    evidence: E1
+    domains: [cryptography, security, identity]
+    url: https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines
+    redistribution: link_only
+    caveat: "Use current approved publications and applicable validation requirements; guidance changes over time."
+  - id: apqc-pcf
+    title: "APQC Process Classification Framework (Cross-Industry)"
+    publisher: "APQC"
+    type: business_process_framework
+    evidence: E2
+    domains: [business-processes, operations, benchmarking]
+    url: https://www.apqc.org/process-frameworks
+    redistribution: link_only
+    caveat: "APQC Cross-Industry PCF version 8.0 was published February 27, 2026. It is a process taxonomy for classification and benchmarking, not a prescriptive operating model; use the current official edition and applicable terms."
+  - id: sba-business-planning
+    title: "SBA business planning guidance"
+    publisher: "U.S. Small Business Administration"
+    type: government_business_guidance
+    evidence: E2
+    domains: [business-strategy, entrepreneurship, market-research]
+    url: https://www.sba.gov/counseling/plan-your-business
+    redistribution: link_only
+    caveat: "Government guidance aimed at U.S. small businesses; adapt legal, tax, market and financing details to the applicable jurisdiction."
+  - id: sba-marketing-sales
+    title: "SBA marketing and sales guidance"
+    publisher: "U.S. Small Business Administration"
+    type: government_business_guidance
+    evidence: E2
+    domains: [marketing, sales, customer-acquisition]
+    url: https://www.sba.gov/counseling/manage-your-business/marketing-sales
+    redistribution: link_only
+    caveat: "Practical planning guidance, not proof that a particular channel or tactic will work."
+  - id: ama-marketing-definition
+    title: "AMA definitions of marketing and marketing research"
+    publisher: "American Marketing Association"
+    type: professional_definition
+    evidence: E2
+    domains: [marketing, market-research, customer-insights]
+    url: https://www.ama.org/the-definition-of-marketing-what-is-marketing/
+    redistribution: link_only
+    caveat: "Professional definitions reviewed by academics; definitions do not prescribe one universal marketing method."
+  - id: ama-marketing-competency
+    title: "AMA Marketing Competency Model"
+    publisher: "American Marketing Association"
+    type: professional_competency_framework
+    evidence: E2
+    domains: [marketing, brand, pricing, analytics]
+    url: https://www.ama.org/ama-marketing-competency-model/
+    redistribution: link_only
+    caveat: "Competency model is a professional development framework, not a causal effectiveness study."
+  - id: google-search-central
+    title: "Google Search Central documentation"
+    publisher: "Google"
+    type: product_documentation
+    evidence: E2
+    domains: [digital-marketing, seo, content]
+    url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+    redistribution: link_only
+    caveat: "Search guidance describes Google Search practices; it does not guarantee rankings or apply identically to other discovery platforms."
+  - id: scrum-guide
+    title: "The Scrum Guide"
+    publisher: "Ken Schwaber and Jeff Sutherland"
+    type: framework_guide
+    evidence: E1
+    domains: [product-management, project-management, delivery]
+    url: https://scrumguides.org/scrum-guide.html
+    redistribution: link_only
+    caveat: "Scrum is one framework; use only where its roles, events and artifacts fit the context."
+  - id: pmi-project-management
+    title: "PMI project management standards and resources"
+    publisher: "Project Management Institute"
+    type: professional_framework
+    evidence: E2
+    domains: [project-management, portfolio-management, program-management]
+    url: https://www.pmi.org/standards
+    redistribution: link_only
+    caveat: "PMI materials include copyrighted standards and multiple methods; this record links to them without reproducing their text."
+  - id: iso-9001
+    title: "ISO 9001 Quality Management Systems"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [quality-management, process-improvement, operations]
+    url: https://www.iso.org/iso-9001-quality-management.html
+    redistribution: link_only
+    caveat: "Obtain the current official edition for conformity work; this repository does not reproduce the standard or confer certification."
+  - id: iso-31000
+    title: "ISO 31000:2018 Risk Management Guidelines"
+    publisher: "International Organization for Standardization"
+    type: international_guideline
+    evidence: E1
+    domains: [risk-management, governance, business-strategy]
+    url: https://www.iso.org/standard/65694.html
+    redistribution: link_only
+    caveat: "Guidance, not a certifiable management-system standard; tailor to context and risk appetite."
+  - id: iso-37301
+    title: "ISO 37301:2021 Compliance Management Systems"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [compliance, governance, legal]
+    url: https://www.iso.org/standard/75080.html
+    redistribution: link_only
+    caveat: "Current status and amendments must be checked; legal obligations depend on jurisdiction and facts."
+  - id: iso-22301
+    title: "ISO 22301 Business Continuity Management Systems"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [business-continuity, resilience, operations]
+    url: https://www.iso.org/standard/75106.html
+    redistribution: link_only
+    caveat: "Use the current official edition and sector requirements; a generic playbook is not certification."
+  - id: coso-erm
+    title: "COSO Enterprise Risk Management Framework"
+    publisher: "Committee of Sponsoring Organizations of the Treadway Commission"
+    type: enterprise_risk_framework
+    evidence: E2
+    domains: [enterprise-risk, governance, strategy]
+    url: https://www.coso.org/Pages/erm.aspx
+    redistribution: link_only
+    caveat: "Framework guidance; implementation must reflect entity objectives, governance and applicable obligations."
+  - id: ifrs-conceptual-framework
+    title: "IFRS Conceptual Framework for Financial Reporting"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting, finance, financial-reporting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/conceptual-framework/
+    redistribution: link_only
+    caveat: "Accounting requirements depend on jurisdictional adoption and entity type; consult applicable authoritative standards."
+  - id: icai-accounting-standards
+    title: "ICAI Accounting Standards resources"
+    publisher: "Institute of Chartered Accountants of India"
+    type: professional_standard_setter
+    evidence: E1
+    domains: [india, accounting, tax-compliance]
+    url: https://www.icai.org/post/accounting-standards
+    redistribution: link_only
+    caveat: "Indian accounting requirements depend on entity class and notified law; verify current notifications and authoritative text."
+  - id: cipd-profession-map
+    title: "CIPD Profession Map"
+    publisher: "Chartered Institute of Personnel and Development"
+    type: professional_competency_framework
+    evidence: E2
+    domains: [human-resources, people-operations, learning-development]
+    url: https://www.cipd.org/en/the-people-profession/the-profession-map/
+    redistribution: link_only
+    caveat: "Professional capability framework; not employment-law advice and not a universal organization design."
+  - id: shrm-bask
+    title: "SHRM Body of Applied Skills and Knowledge"
+    publisher: "Society for Human Resource Management"
+    type: professional_competency_framework
+    evidence: E2
+    domains: [human-resources, talent-acquisition, people-operations]
+    url: https://www.shrm.org/credentials/certification/exam-preparation/bask
+    redistribution: link_only
+    caveat: "Professional competency reference; verify current edition and local employment law separately."
+  - id: gs1-standards
+    title: "GS1 standards and supply-chain visibility"
+    publisher: "GS1"
+    type: international_standards
+    evidence: E1
+    domains: [supply-chain, procurement, traceability]
+    url: https://www.gs1.org/standards
+    redistribution: link_only
+    caveat: "Use applicable standards and current implementation specifications; industry and regulatory requirements vary."
+  - id: gri-standards
+    title: "GRI Sustainability Reporting Standards"
+    publisher: "Global Reporting Initiative"
+    type: sustainability_reporting_standards
+    evidence: E1
+    domains: [sustainability, esg, reporting]
+    url: https://www.globalreporting.org/standards/
+    redistribution: link_only
+    caveat: "Reporting standards require materiality and scope decisions; do not imply assurance without independent assurance."
+  - id: oecd-rbc
+    title: "OECD Guidelines for Multinational Enterprises on Responsible Business Conduct"
+    publisher: "Organisation for Economic Co-operation and Development"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [sustainability, human-rights, supply-chain, governance]
+    url: https://www.oecd.org/en/topics/responsible-business-conduct.html
+    redistribution: link_only
+    caveat: "Government-backed recommendations; legal duties may arise separately under applicable laws."
+  - id: asq-six-sigma
+    title: "ASQ Six Sigma quality resources"
+    publisher: "American Society for Quality"
+    type: professional_method_guidance
+    evidence: E2
+    domains: [quality, process-improvement, operations]
+    url: https://asq.org/quality-resources/six-sigma
+    redistribution: link_only
+    caveat: "Six Sigma is a method family; use statistical tools only where data, process stability and economics justify them."
+  - id: erphq-mit-skills
+    title: "ERP•AI Skills Library"
+    publisher: "ERP•AI / erphq"
+    type: public_repository
+    evidence: E4
+    domains: [business-operations, finance, hr, sales, support, supply-chain]
+    url: https://github.com/erphq/skills
+    redistribution: link_only
+    caveat: "Public repository README reports 251 SKILL.md files, including 181 department skills; MIT license. Reviewed for department coverage and patterns, not copied wholesale because many instructions are ERP-specific and organization-size-tiered. Repository popularity and publication do not establish effectiveness."
+  - id: astdeniss-business-skills
+    title: "Business Skills Library"
+    publisher: "astDeniss"
+    type: public_repository
+    evidence: E4
+    domains: [marketing, sales, content, customer-success, business-operations]
+    url: https://github.com/astDeniss/business-skills
+    redistribution: link_only
+    caveat: "Used only as a discovery index. No explicit license was found during review; no text or assets were copied or adapted."
+  - id: iia-three-lines
+    title: "The IIA Three Lines Model"
+    publisher: "The Institute of Internal Auditors"
+    type: governance_model
+    evidence: E2
+    domains: [governance, internal-audit, risk]
+    url: https://www.theiia.org/en/content/position-papers/2020/the-iias-three-lines-model-an-update-of-the-three-lines-of-defense/
+    redistribution: link_only
+    caveat: "Governance model for roles and accountability; not a substitute for applicable law or an internal audit charter."
+  - id: iiba-babok
+    title: "Business Analysis Body of Knowledge (BABOK) resources"
+    publisher: "International Institute of Business Analysis"
+    type: professional_body_of_knowledge
+    evidence: E2
+    domains: [business-analysis, requirements, change]
+    url: https://www.iiba.org/standards-and-resources/babok/
+    redistribution: link_only
+    caveat: "Professional body of knowledge; full materials are copyrighted and are not reproduced here."
+  - id: act-treasury
+    title: "Association of Corporate Treasurers resources"
+    publisher: "Association of Corporate Treasurers"
+    type: professional_guidance
+    evidence: E2
+    domains: [treasury, cash-management, finance]
+    url: https://www.treasurers.org/
+    redistribution: link_only
+    caveat: "Professional resources; validate methods against entity, market, bank and jurisdiction requirements."
+  - id: sec-edgar
+    title: "SEC EDGAR company filings and disclosure resources"
+    publisher: "U.S. Securities and Exchange Commission"
+    type: regulatory_information
+    evidence: E1
+    domains: [investor-relations, corporate-disclosure]
+    url: https://www.sec.gov/edgar
+    redistribution: link_only
+    caveat: "U.S. issuer and filing context only; other jurisdictions have different disclosure regimes."
+  - id: business-bench
+    title: "Business Bench: benchmark of configured AI systems delivering business work"
+    publisher: "ERP•AI / erphq contributors"
+    type: agent_benchmark
+    evidence: E3
+    domains: [business-work, agent-evaluation, accounting, customer-operations, process-execution]
+    url: https://github.com/erphq/business-bench
+    redistribution: link_only
+    caveat: "Public MIT-licensed benchmark with desk, build and process tracks. README reports repeated campaigns and executable checks, but also discloses development exposure, author/product conflict, model/harness differences and limited process pilot scope. Results are descriptive and do not prove this repository's skills are effective."

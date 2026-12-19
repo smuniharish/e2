@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow execution record",
+  "type": "object",
+  "required": ["process_id", "instance_id", "status", "step_records", "gate_records"],
+  "properties": {
+    "process_id": {"type": "string", "minLength": 1},
+    "instance_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["not_started", "in_progress", "blocked", "completed", "cancelled"]},
+    "step_records": {"type": "array", "items": {"type": "object", "required": ["step", "status"], "properties": {"step": {"type": "integer", "minimum": 1}, "status": {"enum": ["pending", "in_progress", "completed", "blocked", "skipped"]}, "owner": {"type": "string"}, "evidence": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}},
+    "gate_records": {"type": "array", "items": {"type": "object", "required": ["gate", "decision"], "properties": {"gate": {"type": "string"}, "decision": {"enum": ["approved", "rejected", "deferred", "not_applicable"]}, "approver": {"type": "string"}, "evidence": {"type": "string"}, "decided_at": {"type": "string"}, "rationale": {"type": "string"}}, "additionalProperties": false}}
+  },
+  "additionalProperties": false
+}

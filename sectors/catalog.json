@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "sectors": [
+    {
+      "id": "semiconductor-manufacturing",
+      "title": "Semiconductor Manufacturing",
+      "path": "semiconductor-manufacturing/README.md",
+      "evaluation_file": "evaluations/sector-semiconductor-manufacturing.jsonl"
+    },
+    {
+      "id": "software-saas",
+      "title": "Software and SaaS",
+      "path": "software-saas/README.md",
+      "evaluation_file": "evaluations/sector-software-saas.jsonl"
+    },
+    {
+      "id": "banking-financial-services",
+      "title": "Banking and Financial Services",
+      "path": "banking-financial-services/README.md",
+      "evaluation_file": "evaluations/sector-banking-financial-services.jsonl"
+    },
+    {
+      "id": "insurance",
+      "title": "Insurance",
+      "path": "insurance/README.md",
+      "evaluation_file": "evaluations/sector-insurance.jsonl"
+    },
+    {
+      "id": "healthcare-provider",
+      "title": "Healthcare Provider Operations",
+      "path": "healthcare-provider/README.md",
+      "evaluation_file": "evaluations/sector-healthcare-provider.jsonl"
+    },
+    {
+      "id": "pharma-biotech",
+      "title": "Pharmaceuticals and Biotechnology",
+      "path": "pharma-biotech/README.md",
+      "evaluation_file": "evaluations/sector-pharma-biotech.jsonl"
+    },
+    {
+      "id": "aerospace-defense",
+      "title": "Aerospace and Defense",
+      "path": "aerospace-defense/README.md",
+      "evaluation_file": "evaluations/sector-aerospace-defense.jsonl"
+    },
+    {
+      "id": "automotive",
+      "title": "Automotive and Mobility",
+      "path": "automotive/README.md",
+      "evaluation_file": "evaluations/sector-automotive.jsonl"
+    },
+    {
+      "id": "energy-utilities",
+      "title": "Energy and Utilities",
+      "path": "energy-utilities/README.md",
+      "evaluation_file": "evaluations/sector-energy-utilities.jsonl"
+    },
+    {
+      "id": "construction",
+      "title": "Construction and Built Environment",
+      "path": "construction/README.md",
+      "evaluation_file": "evaluations/sector-construction.jsonl"
+    },
+    {
+      "id": "retail-ecommerce",
+      "title": "Retail and E-commerce",
+      "path": "retail-ecommerce/README.md",
+      "evaluation_file": "evaluations/sector-retail-ecommerce.jsonl"
+    },
+    {
+      "id": "telecommunications",
+      "title": "Telecommunications",
+      "path": "telecommunications/README.md",
+      "evaluation_file": "evaluations/sector-telecommunications.jsonl"
+    },
+    {
+      "id": "public-sector",
+      "title": "Public Sector and Government",
+      "path": "public-sector/README.md",
+      "evaluation_file": "evaluations/sector-public-sector.jsonl"
+    },
+    {
+      "id": "education",
+      "title": "Education and Research Institutions",
+      "path": "education/README.md",
+      "evaluation_file": "evaluations/sector-education.jsonl"
+    },
+    {
+      "id": "agriculture-food",
+      "title": "Agriculture and Food Systems",
+      "path": "agriculture-food/README.md",
+      "evaluation_file": "evaluations/sector-agriculture-food.jsonl"
+    }
+  ]
+}

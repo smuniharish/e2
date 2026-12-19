@@ -1,0 +1,5 @@
+# Repository engineering instructions
+
+For engineering tasks in this repository, read and follow `AGENT_OPERATING_PROTOCOL.md` and the root `AGENTS.md` before acting. Treat them as applicable repository requirements within the host instruction hierarchy; do not silently ignore relevant instructions or selected skills. Use `skills/SELECTION.md` when present; otherwise discover skills in the host-supported skills directory. Read the full relevant `SKILL.md` files. Assess whether distinct workstreams justify multiple specialist agents; recommend them when they materially improve coverage, but do not claim agents were launched unless they were. The lead remains accountable for integration, whole-system verification and the final report. Disclose any instruction, skill, check or tool that could not be applied and why.
+
+For every substantive task, select and read `professional-foundations` first; for engineering-heavy tasks, also select `engineering-foundations`. Use `skills/SELECTION.md` to identify relevant business, product, marketing, sales, customer, finance, people, operations and governance skills. Do not silently skip applicable skills.

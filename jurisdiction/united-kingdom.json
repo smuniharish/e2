@@ -1,0 +1,49 @@
+{
+  "name": "United Kingdom",
+  "primary_source_portals": [
+    {
+      "name": "Legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/"
+    },
+    {
+      "name": "Information Commissioner’s Office",
+      "url": "https://ico.org.uk/"
+    },
+    {
+      "name": "Financial Conduct Authority",
+      "url": "https://www.fca.org.uk/"
+    },
+    {
+      "name": "Health and Safety Executive",
+      "url": "https://www.hse.gov.uk/"
+    }
+  ],
+  "review_dimensions": [
+    "UK-wide and devolved-nation differences",
+    "territorial, entity and regulated-activity scope",
+    "primary legislation, regulations, regulator rules and guidance",
+    "commencement, amendments and transitional provisions",
+    "licensing, reporting, employment, tax, privacy and safety obligations"
+  ],
+  "caveat": "Confirm current law and devolved applicability with qualified UK professionals.",
+  "schema_version": "1.0",
+  "status": "starter_reference_not_legal_advice",
+  "mandatory_intake": [
+    "legal_entity_and_establishment",
+    "operating_locations",
+    "products_services_and_activities",
+    "customer_and_supplier_locations",
+    "data_subject_and_data_flow_locations",
+    "regulated_status_and_licences",
+    "sector_and_subsector",
+    "relevant_effective_date"
+  ],
+  "workflow": [
+    "Define the activity and legal entity before searching for rules.",
+    "Search official primary-source portals and regulator sources; record exact provision, version, effective date and territorial scope.",
+    "Map each obligation to an accountable owner, control, evidence, system and review cadence.",
+    "Check conflicts across jurisdictions and contracts; escalate uncertainty to qualified counsel.",
+    "Record applicability decisions, exclusions, interpretations, source snapshots and next review date."
+  ],
+  "approval_boundary": "AI may discover, compare and summarize sources and prepare an obligation register. It must not issue a legal opinion, certify compliance, file regulated submissions or approve reserved decisions."
+}

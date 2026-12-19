@@ -1,0 +1,45 @@
+{
+  "name": "European Union",
+  "primary_source_portals": [
+    {
+      "name": "EUR-Lex",
+      "url": "https://eur-lex.europa.eu/"
+    },
+    {
+      "name": "European Data Protection Board",
+      "url": "https://www.edpb.europa.eu/"
+    },
+    {
+      "name": "European Commission",
+      "url": "https://commission.europa.eu/"
+    }
+  ],
+  "review_dimensions": [
+    "EU instrument and national implementing law",
+    "member state and establishment scope",
+    "territorial and material applicability",
+    "effective dates, transitional provisions and guidance",
+    "sector regulator, notified body and contractual obligations"
+  ],
+  "caveat": "EU-level text may require national implementation or interact with member-state law. Obtain qualified jurisdiction-specific review.",
+  "schema_version": "1.0",
+  "status": "starter_reference_not_legal_advice",
+  "mandatory_intake": [
+    "legal_entity_and_establishment",
+    "operating_locations",
+    "products_services_and_activities",
+    "customer_and_supplier_locations",
+    "data_subject_and_data_flow_locations",
+    "regulated_status_and_licences",
+    "sector_and_subsector",
+    "relevant_effective_date"
+  ],
+  "workflow": [
+    "Define the activity and legal entity before searching for rules.",
+    "Search official primary-source portals and regulator sources; record exact provision, version, effective date and territorial scope.",
+    "Map each obligation to an accountable owner, control, evidence, system and review cadence.",
+    "Check conflicts across jurisdictions and contracts; escalate uncertainty to qualified counsel.",
+    "Record applicability decisions, exclusions, interpretations, source snapshots and next review date."
+  ],
+  "approval_boundary": "AI may discover, compare and summarize sources and prepare an obligation register. It must not issue a legal opinion, certify compliance, file regulated submissions or approve reserved decisions."
+}

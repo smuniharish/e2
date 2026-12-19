@@ -1,0 +1,5 @@
+# GitHub Copilot instructions
+
+Read root `AGENTS.md` and `AGENT_OPERATING_PROTOCOL.md` before substantive work. Apply relevant repository instructions and read the full skills selected through `skills/SELECTION.md` when present, or discover installed skills in the host-supported skills directory; do not silently ignore applicable guidance. Follow the host instruction hierarchy. Assess whether substantial independent workstreams justify specialist agents and recommend them when they materially improve coverage. Do not claim parallel agents or independent review ran unless they actually did. The lead owns integration, whole-system verification and the final report. Disclose unavailable instructions, skills, tools and checks.
+
+For every substantive task, select and read `professional-foundations` first; for engineering-heavy tasks, also select `engineering-foundations`. Use `skills/SELECTION.md` to identify relevant business, product, marketing, sales, customer, finance, people, operations and governance skills. Do not silently skip applicable skills.

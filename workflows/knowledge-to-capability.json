@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "process_id": "knowledge-to-capability",
+  "title": "Knowledge to Capability",
+  "lifecycle_status": "reference_workflow",
+  "trigger": "A recurring task, critical dependency or knowledge gap affects performance or resilience.",
+  "outcome": "Capture, validate, teach and maintain knowledge so people and agents can apply it reliably.",
+  "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
+  "required_inputs": [
+    "request_or_trigger",
+    "process_owner",
+    "decision_authority",
+    "scope_and_boundary",
+    "jurisdiction_and_sector",
+    "risk_tier",
+    "applicable_policy_and_contracts",
+    "known_constraints",
+    "evidence_access"
+  ],
+  "roles": [
+    {
+      "role": "Process owner",
+      "accountability": "accountable for end-to-end outcomes, controls, resources and process improvement."
+    },
+    {
+      "role": "Decision owner/sponsor",
+      "accountability": "makes scope, risk, funding and exception decisions within delegated authority."
+    },
+    {
+      "role": "Delivery lead",
+      "accountability": "coordinates work, dependencies, schedule and status evidence."
+    },
+    {
+      "role": "Specialists",
+      "accountability": "provide bounded discipline expertise; they do not silently assume the process owner's accountability."
+    },
+    {
+      "role": "Independent reviewer",
+      "accountability": "challenges material assumptions, evidence and acceptance where risk warrants it."
+    },
+    {
+      "role": "Affected users/customers/operators",
+      "accountability": "validate usability and operational reality."
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "activity": "Identify target audience, decisions/tasks and performance gap.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 2,
+      "activity": "Locate authoritative sources and distinguish current policy from historical context.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 3,
+      "activity": "Structure knowledge with owner, scope, version, effective date and review trigger.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 4,
+      "activity": "Validate accuracy, usability, accessibility, confidentiality and legal rights.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 5,
+      "activity": "Create examples, procedures, decision aids and assessments.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 6,
+      "activity": "Deliver learning in workflow; provide practice and feedback.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 7,
+      "activity": "Measure demonstrated competence and task outcomes, not attendance alone.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 8,
+      "activity": "Assign content owner and lifecycle review; retire stale or conflicting material.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 9,
+      "activity": "Capture lessons from incidents, projects and customer feedback.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    }
+  ],
+  "decision_gates": [
+    {
+      "gate": "Intake gate",
+      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Feasibility gate",
+      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Risk gate",
+      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Commitment gate",
+      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Acceptance gate",
+      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    }
+  ],
+  "specialist_skills": [
+    "knowledge-management",
+    "learning-development",
+    "document-record-management",
+    "quality-process-improvement",
+    "professional-foundations"
+  ],
+  "expected_artifacts": [
+    "Knowledge article",
+    "Procedure/checklist",
+    "Learning path",
+    "Competency assessment",
+    "Content review log"
+  ],
+  "measures": [
+    "Task success",
+    "Time to proficiency",
+    "Knowledge reuse",
+    "Stale content rate",
+    "Repeat error rate"
+  ],
+  "handoff_contract": {
+    "required_fields": [
+      "source_record_id",
+      "decision_or_status",
+      "owner",
+      "effective_at",
+      "evidence_location",
+      "exceptions",
+      "receiving_acknowledgement"
+    ],
+    "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
+  },
+  "exception_handling": [
+    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
+    "Record the exception, impact, owner, containment, due date and escalation route.",
+    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+  ],
+  "agent_permissions": {
+    "may": [
+      "classify and summarize evidence",
+      "draft artifacts",
+      "identify gaps and options",
+      "run reversible checks within granted permissions",
+      "prepare bounded work packages"
+    ],
+    "must_not": [
+      "self-approve high-impact gates",
+      "make reserved professional determinations",
+      "fabricate evidence or approvals",
+      "execute external, destructive, costly or production-impacting actions without authorization"
+    ]
+  },
+  "completion_record": [
+    "outcome",
+    "decisions",
+    "artifacts_and_locations",
+    "accountable_owners",
+    "evidence_reviewed",
+    "controls_checked",
+    "metrics_and_baseline",
+    "exceptions_and_residual_risks",
+    "assumptions",
+    "not_performed"
+  ]
+}

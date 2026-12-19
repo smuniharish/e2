@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "process_id": "requirement-to-verified-delivery",
+  "title": "Requirement to Verified Delivery",
+  "lifecycle_status": "reference_workflow",
+  "trigger": "A customer, business, regulatory or technical requirement is accepted for delivery.",
+  "outcome": "Deliver a traceable solution whose behavior is verified against explicit acceptance criteria.",
+  "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
+  "required_inputs": [
+    "request_or_trigger",
+    "process_owner",
+    "decision_authority",
+    "scope_and_boundary",
+    "jurisdiction_and_sector",
+    "risk_tier",
+    "applicable_policy_and_contracts",
+    "known_constraints",
+    "evidence_access"
+  ],
+  "roles": [
+    {
+      "role": "Process owner",
+      "accountability": "accountable for end-to-end outcomes, controls, resources and process improvement."
+    },
+    {
+      "role": "Decision owner/sponsor",
+      "accountability": "makes scope, risk, funding and exception decisions within delegated authority."
+    },
+    {
+      "role": "Delivery lead",
+      "accountability": "coordinates work, dependencies, schedule and status evidence."
+    },
+    {
+      "role": "Specialists",
+      "accountability": "provide bounded discipline expertise; they do not silently assume the process owner's accountability."
+    },
+    {
+      "role": "Independent reviewer",
+      "accountability": "challenges material assumptions, evidence and acceptance where risk warrants it."
+    },
+    {
+      "role": "Affected users/customers/operators",
+      "accountability": "validate usability and operational reality."
+    }
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "activity": "Identify stakeholders, user outcomes, system boundary and decision authority.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 2,
+      "activity": "Elicit functional, quality, data, interface, operational and compliance requirements.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 3,
+      "activity": "Resolve ambiguity, conflicts, priorities, assumptions and measurable acceptance criteria.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 4,
+      "activity": "Decompose requirements into architecture, work packages and traceability links.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 5,
+      "activity": "Assess risks, dependencies, change impact, security, privacy and safety constraints.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 6,
+      "activity": "Implement with reviewable changes and appropriate specialist collaboration.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 7,
+      "activity": "Verify through analysis, tests, inspection, simulation or other fit-for-purpose evidence.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 8,
+      "activity": "Validate the integrated solution in representative user and operational contexts.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 9,
+      "activity": "Obtain acceptance, document known limitations and transition to operations.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    },
+    {
+      "step": 10,
+      "activity": "Monitor outcomes and manage changes through controlled baselines.",
+      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+    }
+  ],
+  "decision_gates": [
+    {
+      "gate": "Intake gate",
+      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Feasibility gate",
+      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Risk gate",
+      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Commitment gate",
+      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    },
+    {
+      "gate": "Acceptance gate",
+      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "approval_required": true,
+      "approver": "Named accountable human with delegated authority"
+    }
+  ],
+  "specialist_skills": [
+    "requirements-engineering",
+    "systems-engineering",
+    "architecture-engineering",
+    "software-design",
+    "testing-engineering",
+    "quality-engineering",
+    "release-engineering"
+  ],
+  "expected_artifacts": [
+    "Requirements baseline",
+    "Traceability matrix",
+    "Design/decision records",
+    "Verification evidence",
+    "Acceptance record",
+    "Operations handover"
+  ],
+  "measures": [
+    "Requirement coverage",
+    "Escaped defects",
+    "Change failure rate",
+    "Acceptance lead time"
+  ],
+  "handoff_contract": {
+    "required_fields": [
+      "source_record_id",
+      "decision_or_status",
+      "owner",
+      "effective_at",
+      "evidence_location",
+      "exceptions",
+      "receiving_acknowledgement"
+    ],
+    "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
+  },
+  "exception_handling": [
+    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
+    "Record the exception, impact, owner, containment, due date and escalation route.",
+    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+  ],
+  "agent_permissions": {
+    "may": [
+      "classify and summarize evidence",
+      "draft artifacts",
+      "identify gaps and options",
+      "run reversible checks within granted permissions",
+      "prepare bounded work packages"
+    ],
+    "must_not": [
+      "self-approve high-impact gates",
+      "make reserved professional determinations",
+      "fabricate evidence or approvals",
+      "execute external, destructive, costly or production-impacting actions without authorization"
+    ]
+  },
+  "completion_record": [
+    "outcome",
+    "decisions",
+    "artifacts_and_locations",
+    "accountable_owners",
+    "evidence_reviewed",
+    "controls_checked",
+    "metrics_and_baseline",
+    "exceptions_and_residual_risks",
+    "assumptions",
+    "not_performed"
+  ]
+}
