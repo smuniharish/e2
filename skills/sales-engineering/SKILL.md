@@ -30,6 +30,11 @@ Never claim unsupported features, certifications, security posture, roadmap date
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Trace every material claim to product evidence or approved documentation; verify demo environment and test data; reconcile proposal scope with delivery capacity; review security/privacy statements; obtain approvals for exceptions.
 
@@ -40,11 +45,6 @@ Feature dumping; demos unrelated to customer workflow; treating roadmap as deliv
 
 ## Expected output
 Discovery summary, requirements matrix, fit-gap assessment, demo plan, POC charter, solution architecture, proposal input and delivery handoff.
-
-## Evidence and references
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `sales-operations`, `product-management`, `architecture-engineering`, `security-engineering`, `customer-success`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

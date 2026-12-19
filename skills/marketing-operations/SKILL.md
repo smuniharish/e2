@@ -30,6 +30,11 @@ Collect only necessary data and honor consent/opt-out rules. Avoid opaque scorin
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Test workflows end-to-end with synthetic records; audit permissions and consent; reconcile sample campaign metrics; verify suppression and routing; track integration failures.
 
@@ -40,11 +45,6 @@ Tool sprawl; unclear campaign taxonomy; automation without ownership; tracking t
 
 ## Expected output
 Martech architecture, campaign governance, data dictionary, workflow SOPs, QA checklist, attribution notes and stack rationalization plan.
-
-## Evidence and references
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `marketing-strategy`, `digital-marketing`, `data-analytics`, `privacy-engineering`, `sales-operations`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

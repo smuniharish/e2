@@ -30,6 +30,11 @@ Do not automate high-impact employment decisions or treat opaque scores as objec
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
+- **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
+
 ## Verification and acceptance
 Check goal relevance, evidence quality, calibration consistency, employee response opportunity, privacy and approval authority; review disparate outcome patterns appropriately.
 
@@ -40,11 +45,6 @@ Annual review as surprise; ratings without evidence; forced distribution; person
 
 ## Expected output
 Performance framework, role scorecard, feedback record, development plan, calibration guidance and process effectiveness review.
-
-## Evidence and references
-- `cipd-profession-map` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `shrm-bask` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `people-operations`, `learning-development`, `workforce-planning`, `employee-relations`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

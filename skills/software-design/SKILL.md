@@ -28,6 +28,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Composition, inheritance, functional decomposition and data-oriented design are tools, not ideologies.
 - Keep abstractions aligned to stable domain concepts.
 
+## Core practices
+- **Should:** A subtype must honour the behaviour its supertype promises, so callers never need to know which implementation they hold.
+- **Consider:** Decompose modules around design decisions likely to change, and hide each decision behind a stable interface.
+- **Consider:** Refactor in small, behaviour-preserving steps, run tests after each one, and treat code smells as prompts to investigate rather than automatic defects.
+- **Consider:** Fight complexity with deep modules: simple interfaces that hide substantial functionality; avoid shallow abstractions that only pass work along.
+
 ## Verification and acceptance
 - Module responsibility clarity; dependency direction; contract tests; change-impact review; testability; absence of accidental cycles and leaky abstractions.
 
@@ -36,12 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Design sketch, module/API boundaries, dependency map, key invariants and rationale for patterns or abstractions.
-
-## Evidence and references
-- `parnas-modularity` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `liskov-substitution` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `fowler-refactoring` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `ousterhout-software-design` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

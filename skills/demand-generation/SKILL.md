@@ -30,6 +30,11 @@ Lead scores are prioritization aids, not objective truth. Do not buy or scrape p
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Reconcile campaign, CRM and finance definitions; audit consent and routing; validate conversion events; review cohort quality and incremental impact where feasible.
 
@@ -40,11 +45,6 @@ Optimizing MQL counts; duplicate leads; no sales follow-up; attributing all reve
 
 ## Expected output
 Demand plan, ICP, campaign briefs, funnel definitions, routing SLA, measurement model, experiment log and pipeline-quality report.
-
-## Evidence and references
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `marketing-strategy`, `digital-marketing`, `content-marketing`, `sales-development`, `sales-operations`, `data-analytics`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

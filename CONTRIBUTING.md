@@ -18,7 +18,7 @@ Every skill must:
 1. Have a lowercase-hyphenated directory and matching `name` in YAML frontmatter.
 2. Have a concise `description` that helps an agent decide when to load it.
 3. Define scope, inputs/context, workflow, decision criteria, verification, failure modes and output expectations.
-4. Link to relevant source IDs in `evidence/source-registry.yaml` where claims depend on external material.
+4. Where guidance depends on external material, express its substance in the skill's `## Core practices` section in original wording, marked **Must:** (E1 standards, specifications, law), **Should:** (E2–E3 established or measured practice) or **Consider:** (E4–E5 heuristics) according to the source's evidence class. Record the source IDs from `evidence/source-registry.yaml` for the skill in `evidence/skill-source-map.yaml`. Do not add a references section or source names to `SKILL.md`; the skill text stays self-contained.
 5. Include at least one evaluation scenario or update an existing one.
 6. Avoid duplicating the universal constitution unnecessarily.
 7. Distinguish mandatory requirements from recommendations and hypotheses.
@@ -33,10 +33,18 @@ Run:
 
 ```bash
 python scripts/validate_repo.py
+python scripts/check_source_links.py
 python scripts/run_evaluations.py
+python scripts/validate_playbooks.py
+python scripts/validate_sectors.py
+python scripts/validate_workflows.py
+python scripts/validate_jurisdictions.py
+python scripts/validate_compatibility.py
 python scripts/check_local_links.py
 python -m unittest discover -s tests -v
 ```
+
+Requires Python 3.10+ and the standard library only; CI runs Python 3.10, 3.11 and 3.12. `python scripts/check_source_links.py --network` optionally checks remote URL reachability. `run_evaluations.py` validates the scenario inventory and does not invoke an agent; score recorded runs with `python scripts/score_evaluation.py --input results.json --output summary.json` (see [`evaluations/README.md`](evaluations/README.md)).
 
 Review the generated report manually. These scripts check repository structure and scenario metadata; they do not establish that the advice is correct or that an AI agent follows it.
 

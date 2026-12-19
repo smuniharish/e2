@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Apply caching, concurrency, batching and vectorization only when benefits exceed invalidation, contention, memory and coordination costs.
 - Report no speedup unless the measurement supports it.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Define service-level indicators and objectives from the user's view, spend an error budget deliberately, automate toil away and run blameless postmortems.
+- **Should:** Write agent guidance as concrete, verifiable steps tied to the platform actually in use, not as general advice.
+- **Consider:** For every resource, check utilisation, saturation and errors before forming a performance theory.
+
 ## Verification and acceptance
 - Baseline/candidate comparison; representative and stress workloads; p50/p95/p99 as relevant; throughput; CPU/memory/I/O; confidence/variance; correctness; environment and reproducibility details.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Performance report with workload, baseline, profile evidence, hypothesis, change, measurements, variance, regressions and limitations.
-
-## Evidence and references
-- `brendan-gregg-use` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-book` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `cloudflare-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

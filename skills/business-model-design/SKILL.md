@@ -30,6 +30,12 @@ Distinguish customer value from monetization and accounting revenue. Validate wi
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Check arithmetic and assumptions; reconcile pricing with contracts and delivery cost; test downside cash runway; verify that customer, payer and channel assumptions align; identify regulatory gates; distinguish measured pilot results from forecasts.
 
@@ -40,12 +46,6 @@ Confusing product features with value; assuming users are buyers; underpricing s
 
 ## Expected output
 Business model map, assumptions ledger, unit-economics model, risk and compliance checklist, experiment plan, go/no-go criteria and operating capability requirements.
-
-## Evidence and references
-- `sba-business-planning` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `business-strategy`, `market-research`, `product-management`, `pricing-revenue-management`, `financial-planning-analysis`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

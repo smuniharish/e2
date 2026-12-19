@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Error budgets are a governance tool, not a target to consume.
 - Do not retry indefinitely or overload an already failing dependency.
 
+## Core practices
+- **Should:** Define service-level indicators and objectives from the user's view, spend an error budget deliberately, automate toil away and run blameless postmortems.
+- **Should:** Turn reliability principles into practice: alert on burn rate of the error budget, keep runbooks current and rehearse incident response.
+- **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
+- **Should:** Test distributed behaviour under partitions, clock skew and crashes, and verify the consistency guarantees the documentation claims.
+
 ## Verification and acceptance
 - SLI/SLO definitions; error-budget policy; dependency map; recovery time and point evidence; load/failure tests; alert quality; incident follow-up.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Reliability plan, SLO dashboard, failure-mode analysis, runbooks, restore/failover evidence and incident learning actions.
-
-## Evidence and references
-- `google-sre-book` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-workbook` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `aws-well-architected` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `jepsen` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

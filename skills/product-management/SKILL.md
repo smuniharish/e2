@@ -31,6 +31,12 @@ Do not let the loudest stakeholder or largest customer automatically determine r
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Work in short iterations with a clear goal, a transparent backlog, a definition of done, and regular inspection and adaptation.
+- **Should:** Define scope, schedule, cost, quality, risk and stakeholder plans, then control changes against the baseline and deliver value, not just outputs.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
+
 ## Verification and acceptance
 Trace roadmap items to validated opportunities; verify acceptance criteria and instrumentation; review adoption by segment and cohort; check operational and support readiness; compare expected versus observed outcomes; record roadmap changes and reasons.
 
@@ -41,12 +47,6 @@ Roadmaps as promises; prioritization without strategy; shipping without instrume
 
 ## Expected output
 Product strategy, opportunity backlog, prioritized roadmap, outcome metrics, product requirements, launch plan, lifecycle review and decision log.
-
-## Evidence and references
-- `scrum-guide` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `pmi-project-management` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `sba-business-planning` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `product-discovery`, `market-research`, `business-strategy`, `marketing-strategy`, `project-program-management`, `customer-experience`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

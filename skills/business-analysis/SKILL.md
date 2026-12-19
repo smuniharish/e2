@@ -30,6 +30,11 @@ Do not turn every stakeholder request into a requirement. Protect confidential s
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Work in short iterations with a clear goal, a transparent backlog, a definition of done, and regular inspection and adaptation.
+- **Should:** Elicit, analyse, trace and validate requirements against business needs, and manage them through their lifecycle.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Check requirement testability, traceability, stakeholder validation, process coverage, exception paths and change history.
 
@@ -40,11 +45,6 @@ Solution-first analysis; ambiguous requirements; stakeholder omissions; no excep
 
 ## Expected output
 Business need statement, stakeholder map, current/future process models, requirements catalogue, decision log, traceability matrix and acceptance plan.
-
-## Evidence and references
-- `iiba-babok` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `scrum-guide` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `requirements-engineering`, `business-operations`, `product-management`, `project-program-management`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

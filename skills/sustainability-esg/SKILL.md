@@ -31,6 +31,12 @@ Do not greenwash, claim net-zero or positive impact without defensible boundarie
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Report material impacts on the economy, environment and people, with transparent methods and boundaries.
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Carry out risk-based due diligence: identify, prevent, mitigate and account for adverse impacts in operations and supply chains.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Trace reported metrics to source data and calculation methods; check boundary consistency; validate emission factors and supplier evidence; review claims and assurance status; disclose limitations.
 
@@ -41,12 +47,6 @@ Cherry-picked metrics; omitted value-chain impacts; unsupported offsets; vague t
 
 ## Expected output
 Materiality assessment, ESG risk/impact register, metric dictionary, data controls, target roadmap, supplier due-diligence plan and disclosure draft.
-
-## Evidence and references
-- `gri-standards` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `oecd-rbc` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `supply-chain-management`, `business-strategy`, `governance-risk-compliance`, `data-analytics`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

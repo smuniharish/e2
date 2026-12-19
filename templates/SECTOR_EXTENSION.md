@@ -24,7 +24,7 @@
 |---|---|---|---|---|---|
 
 ## Skills and workflows
-For each proposed skill, document trigger, required inputs, workflow, decision criteria, failure modes, verification evidence, output contract and links to source IDs. State which core skills are reused and where the extension intentionally overrides or narrows them.
+For each proposed skill, document trigger, required inputs, workflow, decision criteria, core practices (the substance of its sources in original wording), failure modes, verification evidence, output contract and the source IDs to record in `evidence/skill-source-map.yaml`. State which core skills are reused and where the extension intentionally overrides or narrows them.
 
 ## Evaluation plan
 - Baseline and treatment conditions:

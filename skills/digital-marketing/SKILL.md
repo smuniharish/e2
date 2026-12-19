@@ -31,6 +31,11 @@ Search ranking and ad performance are not guaranteed. Avoid black-hat SEO, spam,
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Should:** Create helpful, people-first content that search engines can crawl and understand; avoid manipulative tactics that violate search policies.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+
 ## Verification and acceptance
 Validate tags and events end-to-end; reconcile platform conversions with internal systems; check consent and suppression; audit spend and targeting; inspect landing-page experience; report attribution limitations.
 
@@ -41,11 +46,6 @@ Launching without conversion QA; optimizing clicks over customer quality; buying
 
 ## Expected output
 Channel plan, campaign structures, SEO/content recommendations, creative test matrix, tracking specification, budget pacing and performance report.
-
-## Evidence and references
-- `google-search-central` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `marketing-strategy`, `content-marketing`, `data-analytics`, `customer-experience`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

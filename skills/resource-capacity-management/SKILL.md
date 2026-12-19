@@ -30,6 +30,11 @@ Utilization is not productivity. Do not schedule people at theoretical 100% capa
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Should:** Define scope, schedule, cost, quality, risk and stakeholder plans, then control changes against the baseline and deliver value, not just outputs.
+- **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Reconcile availability; test overload and skill constraints; compare forecast to actual; audit overtime and allocation fairness; verify customer commitments fit capacity.
 
@@ -40,11 +45,6 @@ Double-booking; utilization maximization; ignoring leave/training; assigning by 
 
 ## Expected output
 Capacity model, resource plan, skills gap, allocation decisions, overload report and scenario analysis.
-
-## Evidence and references
-- `pmi-project-management` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `cipd-profession-map` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `workforce-planning`, `project-program-management`, `portfolio-management`, `business-operations`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

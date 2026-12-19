@@ -31,6 +31,11 @@ Use APQC as a taxonomy, not a mandatory process design. Do not automate broken p
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Define processes, responsibilities and quality objectives; keep documented evidence; manage nonconformities with corrective action and continual improvement.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Use define, measure, analyse, improve and control to reduce variation, and confirm root cause with data before changing the process.
+
 ## Verification and acceptance
 Compare baseline and post-change measures with stable definitions; sample process outputs; inspect exception handling; validate controls and ownership; review unintended effects across downstream teams.
 
@@ -41,11 +46,6 @@ Departmental optimization; SOPs disconnected from actual work; too many KPIs; au
 
 ## Expected output
 Process map, RACI/ownership, SOP, KPI dictionary, risk/control points, automation assessment, rollout plan and improvement backlog.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-9001` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `asq-six-sigma` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `quality-process-improvement`, `project-program-management`, `knowledge-management`, `data-analytics`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

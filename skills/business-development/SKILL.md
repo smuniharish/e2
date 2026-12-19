@@ -30,6 +30,11 @@ Do not confuse a contact, memorandum or announcement with a qualified opportunit
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Carry out risk-based due diligence: identify, prevent, mitigate and account for adverse impacts in operations and supply chains.
+
 ## Verification and acceptance
 Validate market evidence and business case assumptions; confirm partner/customer authority; review legal terms and delivery feasibility; track realized rather than announced value.
 
@@ -40,11 +45,6 @@ Chasing logos; weak qualification; optimistic pipeline; no delivery owner; hidde
 
 ## Expected output
 Opportunity thesis, market map, qualification scorecard, business case, engagement plan, pilot charter and conversion review.
-
-## Evidence and references
-- `sba-business-planning` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `oecd-rbc` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `business-strategy`, `partnerships-alliances`, `sales-operations`, `market-research`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

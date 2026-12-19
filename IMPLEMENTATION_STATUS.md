@@ -4,14 +4,14 @@
 
 ## Implemented locally
 
-- 132 language-agnostic and technology-neutral operational skills spanning engineering, product, strategy, market research, marketing, brand, digital channels, sales, revenue operations, customer success/support, finance/accounting, tax support, treasury, people, talent, learning, procurement, supply chain, projects, business operations, governance, legal/contract operations, audit, continuity, sustainability, analytics and organizational capabilities.
+- 135 language-agnostic and technology-neutral operational skills spanning engineering, product, strategy, market research, marketing, brand, digital channels, sales, revenue operations, customer success/support, finance/accounting, tax support, treasury, people, talent, learning, procurement, supply chain, projects, business operations, governance, legal/contract operations, audit, continuity, sustainability, analytics and organizational capabilities.
 - A `professional-foundations` router skill for substantive cross-domain work, plus `engineering-foundations` for engineering-heavy work.
 - 26 cross-cutting professional and engineering principles with counterexamples and practical checks.
-- 102 curated source records with evidence classes, domains, canonical URLs, redistribution notes and caveats.
-- Skill-to-source traceability map checked against references embedded in every skill.
+- 110 curated source records with evidence classes, domains, canonical URLs, redistribution notes and caveats.
+- Skill-to-source traceability map in `evidence/`, checked so every skill is mapped to registered sources; skill files themselves stay self-contained.
 - An enterprise-domain crosswalk mapped to APQC's 13 cross-industry process categories, with explicit vertical-industry and jurisdictional boundaries.
 - 16 research/implementation notes covering technical, agent, systems and enterprise/business topics.
-- 396 skill-level evaluation scenarios: baseline, edge-case and tradeoff for every skill.
+- 405 skill-level evaluation scenarios: baseline, edge-case and tradeoff for every skill.
 - 20 end-to-end process playbooks, a machine-readable process catalogue, process routing guide, eight role cards and reusable operating-model templates.
 - 20 machine-readable workflow specifications with ordered steps, inputs, roles, gates, agent permissions, exception handling and completion contracts; a 21-edge process handoff graph; and workflow-instance validation.
 - 60 process-level evaluation scenarios with a dedicated schema and validator.
@@ -30,7 +30,14 @@
 
 ## Verified locally
 
-The repository, source metadata, skill evaluation, process-playbook, sector, machine-readable workflow, jurisdiction, compatibility-scenario and local Markdown-link validators, Python compilation and 25 unit tests were run on 2026-12-19. The full 132-skill catalogue was also exported successfully to each of the four documented adapter targets in temporary directories. The results are recorded in the current validation run; remote source reachability is not claimed unless the scheduled network check completes; the weekly workflow has been added but has not yet run in GitHub Actions. The source registry has 102 metadata records; the skill catalogue has 132 skills and 396 inventory scenarios.
+The repository, source metadata, skill evaluation, process-playbook, sector, machine-readable workflow, jurisdiction, compatibility-scenario and local Markdown-link validators, Python compilation and the 26 unit tests were run locally. The full skill catalogue was also exported successfully to each of the four documented adapter targets in temporary directories. The results are recorded in the current validation run; remote source reachability is not claimed unless the scheduled network check completes; the weekly workflow has been added but has not yet run in GitHub Actions. The source registry has 110 metadata records; the skill catalogue has 135 skills and 405 inventory scenarios.
+
+## Additional skills
+
+- `humanized-writing`: plain, specific and accurate documentation and user-facing text without generated-prose patterns.
+- `codebase-knowledge-acquisition`: evidence-backed mapping of an unfamiliar codebase before changing it.
+- `latest-compatible-dependencies`: keeping runtimes, packages, actions and tools on the latest stable versions compatible with the supported matrix and verified by tests.
+- Eight new source records support these skills; each new skill has baseline, edge-case and tradeoff scenarios.
 
 ## Execution and jurisdiction additions in 0.8.0
 
@@ -51,7 +58,7 @@ The repository, source metadata, skill evaluation, process-playbook, sector, mac
 
 ## Not claimed as completed
 
-- The 102-source registry is curated, not an exhaustive audit of every relevant publication, company, standard or individual.
+- The 110-source registry is curated, not an exhaustive audit of every relevant publication, company, standard or individual.
 - Remote URLs and product-specific discovery conventions can change; a metadata pass does not prove all URLs are reachable or all editions current.
 - Evaluation scenarios are test cases, not agent benchmark results. No controlled baseline-versus-treatment effectiveness study is claimed.
 - Export path support does not prove that a particular agent/version discovers, loads or follows every skill. Repository instruction files cannot force third-party agents to comply.

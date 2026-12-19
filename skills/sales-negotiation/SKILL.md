@@ -30,6 +30,11 @@ No bribery, collusion, deception or unauthorized commitments. Never exceed deleg
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+- **Should:** Carry out risk-based due diligence: identify, prevent, mitigate and account for adverse impacts in operations and supply chains.
+
 ## Verification and acceptance
 Recalculate deal economics; verify approval thresholds; reconcile proposal and contract; check concession log and obligation ownership.
 
@@ -40,11 +45,6 @@ Unprepared discounting; revealing confidential information; negotiating price on
 
 ## Expected output
 Negotiation brief, BATNA/options analysis, concession plan, approval record, final term summary and handoff checklist.
-
-## Evidence and references
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `oecd-rbc` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `sales-engineering`, `sales-operations`, `pricing-revenue-management`, `legal-contract-management`, `procurement`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

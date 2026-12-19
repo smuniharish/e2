@@ -30,6 +30,12 @@ Transactions are high-impact legal and financial matters. Do not contact targets
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
+- **Should:** Align risk appetite with strategy and performance, and govern, assess, respond to and review risk as part of decision-making.
+
 ## Verification and acceptance
 Reconcile financial diligence to source records; stress-test valuation; confirm legal/regulatory approvals; validate synergy owners and baselines; track integration risks.
 
@@ -40,12 +46,6 @@ Strategy by acquisition; synergy double counting; shallow diligence; ignoring cu
 
 ## Expected output
 Transaction thesis, screening memo, diligence plan, valuation scenarios, risk register, approval package and integration/separation roadmap.
-
-## Evidence and references
-- `sba-business-planning` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `coso-erm` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `business-strategy`, `financial-planning-analysis`, `legal-contract-management`, `governance-risk-compliance`, `people-operations`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

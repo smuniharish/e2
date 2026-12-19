@@ -31,6 +31,12 @@ Human safety and legal duties take priority. Do not publish sensitive emergency 
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Analyse business impact, set recovery objectives, prepare continuity plans and exercise them regularly.
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Align risk appetite with strategy and performance, and govern, assess, respond to and review risk as part of decision-making.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Exercise activation and escalation; test actual restoration where authorized; verify alternate supplier and contact paths; confirm plan currency; track corrective actions to retest.
 
@@ -41,12 +47,6 @@ Plans written but untested; recovery objectives without cost/feasibility; forgot
 
 ## Expected output
 Business impact analysis, dependency map, continuity strategy, response/recovery plans, exercise report and remediation register.
-
-## Evidence and references
-- `iso-22301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `coso-erm` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `reliability-engineering`, `cloud-platform-engineering`, `governance-risk-compliance`, `supply-chain-management`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

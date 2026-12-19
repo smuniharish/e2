@@ -30,6 +30,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Prefer the simplest model meeting quality and operational needs.
 - Treat drift detection as a signal for investigation, not automatic proof of model failure.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
+- **Should:** Track parameters, code version, data, metrics and artifacts for every training run so models can be reproduced, compared and promoted deliberately.
+- **Consider:** Start with simple heuristics and a reliable pipeline, measure before optimising, and watch for training-serving skew.
+
 ## Verification and acceptance
 - Baseline comparison; leakage tests; data/model lineage; reproducible training; calibration and subgroup metrics; deployment parity; drift/quality monitoring; rollback test.
 
@@ -38,12 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 ML experiment record, data contract, model card, evaluation report, deployment plan and monitoring/rollback criteria.
-
-## Evidence and references
-- `google-rules-ml` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ai-rmf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `mlflow-docs` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

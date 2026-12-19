@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The 396 JSONL scenarios in `evaluations/scenarios.jsonl` are an inventory of intended skill coverage. They are not completed agent runs, and their structural validation does not establish that a skill improves work quality. Business tasks need executable or independently adjudicated acceptance criteria, representative inputs and controlled comparisons.
+The 405 JSONL scenarios in `evaluations/scenarios.jsonl` are an inventory of intended skill coverage. They are not completed agent runs, and their structural validation does not establish that a skill improves work quality. Business tasks need executable or independently adjudicated acceptance criteria, representative inputs and controlled comparisons.
 
 This protocol adapts measurement lessons from the public [Business Bench](https://github.com/erphq/business-bench) repository. Business Bench separates desk tasks (deliverables from messy business files), build tasks (applications), and process tasks (multi-day work in a stateful ERP with roles, policies and audit logs). Its README reports 187 desk tasks with repeated comparisons and a smaller process pilot. It also discloses material limitations: public/development-exposed tasks, differences between some systems and models, author/product conflict, retrospective scorer changes, and limited process-track coverage. These results demonstrate an implemented benchmark method, not that any skill in this repository is effective.
 

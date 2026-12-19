@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - A simple monolith can be more reliable than distributed components for a bounded workload.
 - Do not remove essential validation, error handling, observability or tests in the name of simplicity.
 
+## Core practices
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Consider:** Prefer the simplest workflow that works; add autonomous agent loops only when the task needs them, with clear tools, stopping conditions and human checkpoints.
+- **Consider:** Decompose modules around design decisions likely to change, and hide each decision behind a stable interface.
+- **Consider:** Fight complexity with deep modules: simple interfaces that hide substantial functionality; avoid shallow abstractions that only pass work along.
+
 ## Verification and acceptance
 - Alternative comparison; dependency/abstraction justification; complexity and operational impact; acceptance tests; future trigger conditions.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Simplicity review listing required complexity, rejected complexity, evidence, tradeoffs and conditions for revisiting.
-
-## Evidence and references
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `anthropic-building-effective-agents` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `parnas-modularity` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `ousterhout-software-design` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

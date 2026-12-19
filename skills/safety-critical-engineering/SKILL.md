@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Independence and assurance rigor must match applicable standard and hazard level.
 - Do not let an AI agent self-certify safety or replace accountable safety engineers.
 
+## Core practices
+- **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
+- **Must:** Classify hazards by severity, exposure and controllability, and carry the resulting integrity requirements through design, verification and safety cases.
+- **Must:** Match objectives to the software level, keep requirements-to-code-to-test traceability, and demonstrate structural coverage appropriate to that level.
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+
 ## Verification and acceptance
 - Hazard log; safety case or assurance argument; requirements traceability; verification independence; tool qualification where required; configuration records; approved residual risk.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Safety plan, hazard analysis, traceability matrix, assurance evidence, independent review records and residual-risk approvals.
-
-## Evidence and references
-- `iec-61508-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-26262-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `do-178c-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

@@ -31,6 +31,12 @@ Internal audit must remain independent from management responsibility for the co
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Separate operational ownership of risk, independent oversight and independent assurance, with clear accountability to the governing body.
+- **Should:** Align risk appetite with strategy and performance, and govern, assess, respond to and review risk as part of decision-making.
+
 ## Verification and acceptance
 Check audit charter and independence; reproduce sample selection; inspect evidence sufficiency; review finding logic; retest remediation and preserve workpapers.
 
@@ -41,12 +47,6 @@ Auditing policy text instead of operation; inadequate samples; management pressu
 
 ## Expected output
 Audit universe, risk assessment, audit program, workpapers, findings report, action tracker and remediation validation.
-
-## Evidence and references
-- `iia-three-lines` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `coso-erm` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `governance-risk-compliance`, `finance-accounting`, `business-operations`, `quality-process-improvement`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

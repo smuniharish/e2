@@ -30,6 +30,11 @@ Do not downgrade severity to protect metrics or promise resolution dates without
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Analyse business impact, set recovery objectives, prepare continuity plans and exercise them regularly.
+- **Must:** Define processes, responsibilities and quality objectives; keep documented evidence; manage nonconformities with corrective action and continual improvement.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Test severity scenarios and on-call routing; audit time-to-acknowledge, handoff completeness, customer updates and post-incident actions.
 
@@ -40,11 +45,6 @@ Escalation without evidence; no single owner; management bypass; silent severity
 
 ## Expected output
 Escalation matrix, severity model, escalation brief, customer update log, decision record and corrective-action plan.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `iso-22301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `iso-9001` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `ticket-lifecycle`, `customer-support`, `business-continuity`, `reliability-engineering`, `security-engineering`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

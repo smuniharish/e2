@@ -30,6 +30,12 @@ Never change supplier bank details based only on an email request. Independently
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Reperform sample matches; verify bank-detail change controls; reconcile AP subledger to GL; inspect approvals and payment release; test duplicate detection and period cut-off.
 
@@ -40,12 +46,6 @@ Paying duplicate or fake invoices; weak supplier master controls; invoice approv
 
 ## Expected output
 Invoice control record, match/exception report, approval trail, AP aging, payment proposal and reconciliation workpaper.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `ifrs-conceptual-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `icai-accounting-standards` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `procurement`, `vendor-management`, `finance-accounting`, `treasury-cash-management`, `internal-audit`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

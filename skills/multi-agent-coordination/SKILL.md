@@ -45,6 +45,13 @@ Establish the user outcome, acceptance criteria, constraints, repository instruc
 - If the environment cannot launch agents, do not pretend to do so. Recommend the roles as a plan only when useful, then perform sequential review honestly.
 - Select coordination tooling only when it improves isolation, observability, cancellation, reproducibility or integration enough to justify its complexity.
 
+## Core practices
+- **Must:** Keep each skill self-contained: a precise name, a description that says when to use it, and instructions an agent can follow without loading unrelated material.
+- **Should:** Put durable project rules in instruction files the agent reads at start-up, and keep them short, specific and checked into the repository.
+- **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
+- **Should:** For generative systems, plan specifically for confabulation, harmful or biased content, information leakage, intellectual-property exposure and misuse, and test for each.
+- **Consider:** Prefer the simplest workflow that works; add autonomous agent loops only when the task needs them, with clear tools, stopping conditions and human checkpoints.
+
 ## Verification and acceptance
 
 - Each work package has explicit acceptance criteria and an auditable handoff.
@@ -68,14 +75,6 @@ Establish the user outcome, acceptance criteria, constraints, repository instruc
 ## Expected output
 
 A concise coordination decision; rationale for one-agent or multi-agent execution; role/work-package matrix; ownership and interface contracts; execution/approval boundaries; handoff summaries; integration and verification record; review findings and dispositions; unresolved risks; and an accurate completion report.
-
-## Evidence and references
-
-- `agent-skills-spec` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `openai-codex-customization` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `anthropic-building-effective-agents` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `nist-ai-rmf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `nist-genai-profile` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 

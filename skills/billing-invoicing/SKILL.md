@@ -30,6 +30,11 @@ Do not bill unsupported usage or silently alter contractual rates. Revenue recog
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Test sample invoices from contract through billing and ledger; verify price/version effective dates; recalculate usage and tax; inspect credit-note approvals and billing completeness.
 
@@ -40,11 +45,6 @@ Stale price books; contract amendments not propagated; duplicate usage; opaque i
 
 ## Expected output
 Billing specification, pre-bill exception report, invoice sample, credit-note trail, reconciliation and billing KPI report.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `ifrs-conceptual-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `icai-accounting-standards` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `accounts-receivable`, `pricing-revenue-management`, `sales-operations`, `finance-accounting`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

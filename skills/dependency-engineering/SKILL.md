@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not blindly accept automated upgrade PRs.
 - Use hashes/signatures and trusted registries where supported; protect build credentials.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Should:** Harden the build: scripted builds on a trusted platform, signed provenance for each artifact, and verification of that provenance before deployment.
+- **Should:** Check project health signals - maintenance activity, branch protection, code review, pinned dependencies, token permissions and vulnerability handling - before trusting or shipping a component.
+- **Should:** Meet baseline open-source practices: documented build, automated tests, a vulnerability reporting process, and secure release handling.
+
 ## Verification and acceptance
 - License inventory; dependency graph; vulnerability scan; provenance/integrity checks; lockfile reproducibility; compatibility and performance tests; owner and update policy.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Dependency decision record with capability, alternatives, versions, license, provenance, risks, tests and maintenance owner.
-
-## Evidence and references
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `slsa` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `openssf-scorecard` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `ossf-best-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

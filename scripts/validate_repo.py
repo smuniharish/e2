@@ -104,10 +104,16 @@ if map_path.exists():
     for skill_name in sorted(seen - mapped): fail(f'skill-source-map: missing mapping for {skill_name}')
     for skill_name in sorted(mapped - seen): fail(f'skill-source-map: mapping for unknown skill {skill_name}')
     for p in skill_files:
-        refs = set(re.findall(r'^- `([a-z0-9-]+)` — see', p.read_text(encoding='utf-8'), re.M))
-        line = next((x for x in map_path.read_text(encoding='utf-8').splitlines() if x.startswith(f'  {p.parent.name}:')), None)
-        mapped_refs = set(re.findall(r'[a-z0-9-]+', line.split(':',1)[1])) if line else set()
-        if refs != mapped_refs: fail(f'skill-source-map: references do not match skill file for {p.parent.name}')
+        skill_text = p.read_text(encoding='utf-8')
+        if re.search(r'^## Evidence and references$', skill_text, re.M):
+            fail(f'{p.parent.name}: keep source references in evidence/skill-source-map.yaml, not in the skill file')
+        if not re.search(r'^## Core practices$', skill_text, re.M):
+            fail(f'{p.parent.name}: missing ## Core practices section carrying the substance of its mapped sources')
+        core = re.search(r'^## Core practices\n((?:.*\n)*?)(?=^## )', skill_text, re.M)
+        if core:
+            for bullet in [l for l in core.group(1).splitlines() if l.startswith('- ')]:
+                if not re.match(r'^- \*\*(Must|Should|Consider):\*\* \S', bullet):
+                    fail(f'{p.parent.name}: core practice must start with **Must:**, **Should:** or **Consider:**: {bullet[:60]}')
 if seen - {json.loads(line).get('skill') for line in scenario_file.read_text(encoding='utf-8').splitlines() if line.strip() and line.lstrip().startswith('{')}:
     fail('one or more skills have no evaluation scenario')
 

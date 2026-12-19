@@ -29,6 +29,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Password hashing requires dedicated password-hashing schemes, not fast general-purpose hashes.
 - Algorithm strength and compliance are time- and jurisdiction-dependent.
 
+## Core practices
+- **Must:** Use approved, current algorithms and key lengths through vetted libraries, and plan for algorithm and key transitions.
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Must:** Choose a verification level that fits the application's risk and turn its requirements into concrete, testable security checks.
+
 ## Verification and acceptance
 - Protocol and primitive review; key lifecycle tests; randomness and nonce handling; certificate validation; downgrade/replay tests; independent expert review.
 
@@ -37,11 +42,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Cryptographic design note, threat model, algorithm/parameter rationale, key-management lifecycle, tests and independent review record.
-
-## Evidence and references
-- `nist-crypto-guidance` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `owasp-asvs` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

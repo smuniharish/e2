@@ -22,6 +22,10 @@ For each source-backed principle, capture:
 - License/redistribution status; linking is not permission to copy.
 - Review status and next review date where practical.
 
+## Evidence and rule strength
+
+Each core practice in a skill is marked with the strength of the evidence behind it. E1 becomes **Must**, E2–E3 become **Should**, and E4–E5 become **Consider**. A practice is only upgraded to a stronger label when stronger evidence is added to its source record, never for emphasis. `AGENT_OPERATING_PROTOCOL.md` section 8 defines how agents apply each strength.
+
 ## Avoid evidence inflation
 
 - A company blog is not automatically empirical evidence.

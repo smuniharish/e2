@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - A backup is not proven until restore has been tested.
 - State transaction isolation and consistency assumptions explicitly.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Test distributed behaviour under partitions, clock skew and crashes, and verify the consistency guarantees the documentation claims.
+- **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
+- **Should:** Balance system design, operations, security, reliability, cost and performance as explicit, revisited decisions rather than one-time choices.
+
 ## Verification and acceptance
 - Query-plan evidence; schema constraints; migration rehearsals; concurrency and isolation tests; restore/failover exercises; data integrity checks; saturation metrics.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Data model, access-pattern analysis, query plans, migration/rollback plan, backup/restore evidence and database operational dashboard.
-
-## Evidence and references
-- `jepsen` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `aws-well-architected` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-cloud-waf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

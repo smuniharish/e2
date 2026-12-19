@@ -48,7 +48,7 @@ for pid in ids:
     categories={r.get('category') for r in scenarios if r.get('process')==pid}
     if categories != {'baseline','edge-case','tradeoff'}: error(f'{pid}: missing process scenario categories {sorted(categories)}')
 print(f'Process playbooks: {len(processes)} | Process scenarios: {len(scenarios)}')
-print(f'Role cards: {len(re.findall(r"^## ", (ROOT/"playbooks/ROLE_CARDS.md").read_text(), re.M))}')
+print(f'Role cards: {len(re.findall(r"^## ", (ROOT/"playbooks/ROLE_CARDS.md").read_text(encoding="utf-8"), re.M))}')
 if errors:
     for item in errors: print('ERROR:', item)
     print(f'FAILED: {len(errors)} error(s)')

@@ -30,6 +30,11 @@ Never selectively disclose material non-public information, make unsupported for
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Use official filings as the primary source for public-company facts, and record the filing and date for every figure.
+- **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+
 ## Verification and acceptance
 Verify every financial figure against approved reporting; review disclosure controls; confirm approvals and timing; archive published materials and Q&A.
 
@@ -40,11 +45,6 @@ Inconsistent metrics; forward-looking claims without caveats; selective disclosu
 
 ## Expected output
 Disclosure calendar, approved investor presentation, Q&A, earnings communication, stakeholder feedback report and issue escalation log.
-
-## Evidence and references
-- `sec-edgar` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `ifrs-conceptual-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `corporate-communications`, `finance-accounting`, `governance-risk-compliance`, `financial-planning-analysis`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

@@ -29,6 +29,13 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - A rollback may be unsafe after irreversible data changes; design compatibility and recovery.
 - Use DORA metrics for system learning, not simplistic team ranking or individual performance targets.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Should:** Track deployment frequency, lead time for changes, change failure rate and time to restore; improve them together rather than trading speed against stability.
+- **Should:** Harden the build: scripted builds on a trusted platform, signed provenance for each artifact, and verification of that provenance before deployment.
+- **Should:** Sign artifacts and verify signatures against a transparency log so consumers can confirm who built what.
+- **Should:** Define service-level indicators and objectives from the user's view, spend an error budget deliberately, automate toil away and run blameless postmortems.
+
 ## Verification and acceptance
 - Reproducible build; pipeline permissions; artifact provenance; test and security gates; deployment health; rollback/roll-forward exercise; delivery metrics and incident feedback.
 
@@ -37,13 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Delivery architecture, pipeline definitions, artifact provenance, environment promotion policy, deployment strategy and operational metrics.
-
-## Evidence and references
-- `dora-research` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `slsa` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `sigstore` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-book` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

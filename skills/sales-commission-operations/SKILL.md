@@ -30,6 +30,12 @@ Compensation terms may be governed by employment law and contracts. Never change
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
+- **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Recalculate sample payouts; test split/transfer/termination cases; reconcile credit events; verify approval history and dispute resolution.
 
@@ -40,12 +46,6 @@ Ambiguous credit rules; manual overrides; duplicate credit; plan version mismatc
 
 ## Expected output
 Commission plan specification, calculation workbook, exception report, participant statement and approval/dispute log.
-
-## Evidence and references
-- `shrm-bask` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `cipd-profession-map` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `sales-operations`, `people-operations`, `finance-accounting`, `revenue-operations`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

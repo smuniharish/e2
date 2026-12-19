@@ -30,6 +30,11 @@ Revenue operations is not simply a CRM administration team. Avoid incentives tha
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Reconcile revenue definitions with finance; validate lifecycle data lineage; test handoffs; inspect metric calculations and incentive side effects.
 
@@ -40,11 +45,6 @@ Inconsistent lifecycle definitions; siloed dashboards; double-counted pipeline; 
 
 ## Expected output
 Revenue lifecycle map, operating model, data dictionary, shared KPI tree, handoff SLAs, governance cadence and improvement backlog.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `marketing-operations`, `sales-operations`, `customer-success`, `financial-planning-analysis`, `data-analytics`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

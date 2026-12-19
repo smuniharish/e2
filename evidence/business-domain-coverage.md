@@ -29,7 +29,7 @@ This repository uses the category names as a coverage crosswalk; it does not rep
 ## Coverage interpretation
 
 - **Broad horizontal coverage:** the 13-category crosswalk has relevant skills for all categories. This is a useful enterprise map, not proof that every detailed APQC process or activity has a dedicated skill.
-- **Specialist skills:** the catalogue contains 132 reusable skills across engineering, business, commercial, customer, finance, people, operations and governance disciplines.
+- **Specialist skills:** the catalogue contains 135 reusable skills across engineering, business, commercial, customer, finance, people, operations and governance disciplines.
 - **No universal company template:** a startup, manufacturer, SaaS company, bank, hospital, government agency and nonprofit do not need the same processes. Select and tailor rather than installing every skill for every task.
 - **Industry extensions:** the generic cross-industry library is not a substitute for industry-specific operating procedures, law, safety cases or standards. APQC itself provides industry-specific PCFs because some sectors have materially different processes.
 - **Jurisdiction extensions:** employment, payroll, accounting, tax, consumer protection, advertising, privacy, competition, securities and corporate governance vary by jurisdiction. The skill guides require current authoritative sources and qualified review.

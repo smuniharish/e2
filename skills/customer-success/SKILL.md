@@ -31,6 +31,11 @@ Respect customer preferences, confidentiality and contract terms. Avoid manipula
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Check success plans have measurable outcomes; verify product usage definitions; audit health-score calibration; confirm renewal risks and contract facts; document customer commitments and issue ownership.
 
@@ -41,11 +46,6 @@ Activity metrics mistaken for value; one-size-fits-all health score; late renewa
 
 ## Expected output
 Customer success plan, onboarding milestones, health/risk review, value realization report, business review, renewal plan and product feedback record.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `customer-support`, `customer-experience`, `product-management`, `sales-operations`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

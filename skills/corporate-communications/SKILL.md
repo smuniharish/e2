@@ -31,6 +31,11 @@ Do not speculate, conceal material facts unlawfully, mislead audiences or impers
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Should:** Carry out risk-based due diligence: identify, prevent, mitigate and account for adverse impacts in operations and supply chains.
+
 ## Verification and acceptance
 Fact-check every material claim; verify approvals and spokesperson authority; confirm legal/disclosure review; compare public statements with operational reality; archive published versions.
 
@@ -41,11 +46,6 @@ Unverified statements; inconsistent internal/external messages; overpromising ti
 
 ## Expected output
 Communication strategy, stakeholder map, approved messages, Q&A, media brief, crisis update plan and post-communication review.
-
-## Evidence and references
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `oecd-rbc` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `brand-management`, `business-continuity`, `governance-risk-compliance`, `people-operations`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

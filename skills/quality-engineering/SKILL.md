@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Metrics need operational definitions and must not incentivize hiding defects.
 - A process audit is not proof that every product instance is conforming.
 
+## Core practices
+- **Must:** Run work as a managed process: plan it, do it, check it against objectives, and act on the results to improve.
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+
 ## Verification and acceptance
 - Requirements-to-test traceability; control plan; defect escape and recurrence; measurement system validity; corrective-action effectiveness; audit findings.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Quality plan, risk-based verification strategy, defect and corrective-action records, quality metrics and release acceptance evidence.
-
-## Evidence and references
-- `iso-9001-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

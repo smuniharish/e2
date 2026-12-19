@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not put high-cardinality identifiers in metric labels.
 - Logs are not a substitute for traces or metrics; choose signals by question.
 
+## Core practices
+- **Must:** Use standard attribute names and units for traces, metrics and logs so telemetry can be correlated across services and tools.
+- **Should:** Define service-level indicators and objectives from the user's view, spend an error budget deliberately, automate toil away and run blameless postmortems.
+- **Should:** Turn reliability principles into practice: alert on burn rate of the error budget, keep runbooks current and rehearse incident response.
+- **Should:** Track deployment frequency, lead time for changes, change failure rate and time to restore; improve them together rather than trading speed against stability.
+
 ## Verification and acceptance
 - Coverage of critical paths; alert actionability; trace propagation; cardinality and sampling review; redaction tests; telemetry pipeline health; incident investigation usefulness.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Telemetry design, semantic conventions, SLO dashboards, alert catalog, data retention/privacy policy and runbooks.
-
-## Evidence and references
-- `otel-semconv` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-book` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-workbook` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `dora-research` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

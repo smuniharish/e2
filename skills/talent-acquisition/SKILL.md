@@ -31,6 +31,11 @@ Never infer protected characteristics or use them as selection criteria. Do not 
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
+- **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
+
 ## Verification and acceptance
 Audit job-relatedness, structured scoring, accommodations, candidate consent, approval trail, adverse-impact signals and offer consistency; verify local legal requirements.
 
@@ -41,11 +46,6 @@ Unstructured interviews; changing criteria mid-process; credential bias; unrevie
 
 ## Expected output
 Approved requisition, role scorecard, job description, sourcing plan, interview kit, evaluation records, offer approval and onboarding handoff.
-
-## Evidence and references
-- `cipd-profession-map` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `shrm-bask` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `people-operations`, `learning-development`, `privacy-engineering`, `governance-risk-compliance`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

@@ -30,6 +30,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Prefer explicit consistency semantics over vague claims of strong or eventual consistency.
 - Do not build distributed coordination when a single-process or single-database design suffices.
 
+## Core practices
+- **Should:** Test distributed behaviour under partitions, clock skew and crashes, and verify the consistency guarantees the documentation claims.
+- **Should:** Define service-level indicators and objectives from the user's view, spend an error budget deliberately, automate toil away and run blameless postmortems.
+- **Should:** Evaluate architecture against prioritised quality-attribute scenarios, and record sensitivity points, tradeoff points and risks explicitly.
+- **Consider:** Make explicit choices about replication, partitioning, consistency and failure handling, because data-system guarantees differ more than their interfaces suggest.
+
 ## Verification and acceptance
 - Invariant/property tests; fault injection; history checking where applicable; failover and recovery; duplicate/reorder handling; latency under partial failure; operational visibility.
 
@@ -38,12 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Failure model, invariants, consistency contract, sequence/data-flow diagrams, fault test plan, recovery design and operational SLOs.
-
-## Evidence and references
-- `jepsen` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-book` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `kleppmann-ddia` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `sei-atam` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

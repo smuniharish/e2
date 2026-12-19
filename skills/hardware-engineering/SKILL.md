@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Component selection must include lifecycle and second-source risk, not only nominal specifications.
 - Hardware changes can invalidate firmware, safety, EMC and certification assumptions.
 
+## Core practices
+- **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
+- **Must:** Run work as a managed process: plan it, do it, check it against objectives, and act on the results to improve.
+- **Should:** Work from stakeholder needs through requirements, architecture, integration, verification and validation, with technical reviews and trade studies at each gate.
+
 ## Verification and acceptance
 - Design reviews; electrical/thermal analysis; tolerance and derating checks; prototype measurements; EMC/environmental tests; manufacturing test coverage; revision traceability.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Hardware requirements, interface specification, design review, component risk register, verification report and manufacturing handoff.
-
-## Evidence and references
-- `nasa-systems-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iec-61508-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-9001-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not publish secrets, local files, test credentials or unlicensed content.
 - Rollback plans must account for irreversible data and external side effects.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Should:** Harden the build: scripted builds on a trusted platform, signed provenance for each artifact, and verification of that provenance before deployment.
+- **Should:** Sign artifacts and verify signatures against a transparency log so consumers can confirm who built what.
+- **Should:** Meet baseline open-source practices: documented build, automated tests, a vulnerability reporting process, and secure release handling.
+
 ## Verification and acceptance
 - Reproducible build; artifact integrity/provenance; package-content audit; compatibility matrix; staged rollout; rollback/restore rehearsal; post-release smoke tests.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Release checklist, signed/provenanced artifacts where supported, release notes, compatibility results and rollout/rollback record.
-
-## Evidence and references
-- `slsa` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `sigstore` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `ossf-best-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

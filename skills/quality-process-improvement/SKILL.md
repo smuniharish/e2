@@ -31,6 +31,11 @@ Do not optimize a metric by shifting defects or workload elsewhere. Statistical 
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Define processes, responsibilities and quality objectives; keep documented evidence; manage nonconformities with corrective action and continual improvement.
+- **Should:** Use define, measure, analyse, improve and control to reduce variation, and confirm root cause with data before changing the process.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Check data validity, cause evidence, pilot design, before/after comparability, control plan, process capability assumptions and effectiveness after implementation.
 
@@ -41,11 +46,6 @@ Solution before diagnosis; weak measurement; treating 5 Whys as proof; removing 
 
 ## Expected output
 Quality charter, process map, baseline, root-cause evidence, improvement plan, validation report, standard work and control plan.
-
-## Evidence and references
-- `iso-9001` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `asq-six-sigma` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `business-operations`, `manufacturing-engineering`, `quality-engineering`, `data-analytics`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

@@ -30,6 +30,14 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Threat models should evolve with architecture and adversary context.
 - Security findings need evidence and severity calibrated to exploitability and impact.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Must:** Choose a verification level that fits the application's risk and turn its requirements into concrete, testable security checks.
+- **Should:** Assess security practice maturity across governance, design, implementation, verification and operations, then improve in measured increments.
+- **Should:** Describe threats as concrete adversary tactics and techniques so detections and controls can be mapped to real behaviour.
+- **Should:** Use known attack patterns to derive abuse cases and negative tests for each trust boundary.
+- **Should:** Assume prompt injection, insecure output handling, sensitive-data disclosure, excessive agency and unbounded consumption are possible; constrain tools and validate model output before use.
+
 ## Verification and acceptance
 - Threat model; security requirements; dependency and secret scans; authn/authz tests; negative tests; configuration review; vulnerability triage; incident readiness.
 
@@ -38,14 +46,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Threat model, security control map, test evidence, vulnerability register, exception approvals and incident response readiness.
-
-## Evidence and references
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-asvs` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-samm` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `mitre-attack` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `mitre-capec` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-llm-top10` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

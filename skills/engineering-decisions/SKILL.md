@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Avoid false precision in weights and estimates.
 - A decision record is not a substitute for implementation evidence.
 
+## Core practices
+- **Should:** Evaluate architecture against prioritised quality-attribute scenarios, and record sensitivity points, tradeoff points and risks explicitly.
+- **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
+- **Should:** Balance system design, operations, security, reliability, cost and performance as explicit, revisited decisions rather than one-time choices.
+- **Consider:** Decompose modules around design decisions likely to change, and hide each decision behind a stable interface.
+
 ## Verification and acceptance
 - Decision question and context; criteria; alternatives; assumptions; evidence; risk; rationale; approval; review trigger; implementation validation.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Architecture Decision Record or equivalent decision memo, with evidence and explicit consequences.
-
-## Evidence and references
-- `sei-atam` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `aws-well-architected` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-cloud-waf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `parnas-modularity` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

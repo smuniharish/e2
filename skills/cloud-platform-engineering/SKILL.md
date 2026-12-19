@@ -29,6 +29,13 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Separate control-plane and workload-plane risks.
 - Treat identity and network permissions as least-privilege policy, not convenience configuration.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Must:** Use standard attribute names and units for traces, metrics and logs so telemetry can be correlated across services and tools.
+- **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
+- **Should:** Balance system design, operations, security, reliability, cost and performance as explicit, revisited decisions rather than one-time choices.
+- **Should:** Harden the build: scripted builds on a trusted platform, signed provenance for each artifact, and verification of that provenance before deployment.
+
 ## Verification and acceptance
 - Infrastructure policy checks; identity and network review; restore/failover test; quota and capacity validation; cost estimate versus actual; deployment rollback; telemetry and runbooks.
 
@@ -37,13 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Cloud decision record, architecture diagram, IaC, threat model, cost model, SLOs, recovery evidence and operational runbooks.
-
-## Evidence and references
-- `aws-well-architected` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-cloud-waf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `otel-semconv` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `slsa` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

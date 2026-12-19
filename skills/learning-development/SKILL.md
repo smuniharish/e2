@@ -31,6 +31,11 @@ Do not equate completion with competence. Avoid surveillance-heavy learning metr
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
+- **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Assess learning against stated objectives; sample job performance after training; review accessibility and content accuracy; compare outcomes with baseline; track currency and retraining triggers.
 
@@ -41,11 +46,6 @@ Training as a default fix; attendance-only success; irrelevant generic courses; 
 
 ## Expected output
 Capability-gap analysis, role skill matrix, learning objectives, curriculum, practice/assessment design, delivery plan and effectiveness report.
-
-## Evidence and references
-- `cipd-profession-map` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `shrm-bask` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `people-operations`, `talent-acquisition`, `knowledge-management`, `quality-process-improvement`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

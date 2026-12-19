@@ -30,6 +30,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Property-based and mutation testing can expose gaps but do not replace domain reasoning.
 - Do not claim a test ran unless its result is available.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Should:** Test distributed behaviour under partitions, clock skew and crashes, and verify the consistency guarantees the documentation claims.
+
 ## Verification and acceptance
 - Requirement traceability; meaningful assertions; negative and boundary coverage; stable execution; mutation or property tests where valuable; integration and rollback evidence.
 
@@ -38,12 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Test strategy, risk-to-test mapping, test results, known gaps and release recommendation with limitations.
-
-## Evidence and references
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `jepsen` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

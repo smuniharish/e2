@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Factors of safety and acceptance criteria must come from applicable codes and qualified engineering judgment.
 - Design for manufacturing and inspection, not only nominal CAD geometry.
 
+## Core practices
+- **Must:** Identify hazards, estimate and evaluate risk, then reduce it in order: inherently safe design, safeguards, then information for use.
+- **Must:** Separate verification (solving the equations right) from validation (solving the right equations), and quantify uncertainty against experimental data.
+- **Should:** Work from stakeholder needs through requirements, architecture, integration, verification and validation, with technical reviews and trade studies at each gate.
+
 ## Verification and acceptance
 - Load-case traceability; material certificates; tolerance analysis; simulation verification/validation; prototype test correlation; inspection and revision records.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Design requirements, calculations, CAD/drawings, material and tolerance rationale, analysis report and physical verification evidence.
-
-## Evidence and references
-- `nasa-systems-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-12100-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `asme-vv10-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

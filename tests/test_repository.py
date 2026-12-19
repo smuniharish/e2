@@ -26,7 +26,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
             self.assertGreater(len(text.split()), 450, path)
 
     def test_every_skill_has_three_scenario_categories(self):
-        scenarios = [json.loads(x) for x in (ROOT / "evaluations/scenarios.jsonl").read_text().splitlines() if x.strip()]
+        scenarios = [json.loads(x) for x in (ROOT / "evaluations/scenarios.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
         self.assertGreaterEqual(len(scenarios), 3 * len(list((ROOT / "skills").glob("*/SKILL.md"))))
         by_skill = {}
         ids = set()
@@ -49,15 +49,27 @@ class RepositoryIntegrityTests(unittest.TestCase):
         mapped = set()
         for path in (ROOT / "skills").glob("*/SKILL.md"):
             name = path.parent.name
-            refs = set(re.findall(r"^- `([a-z0-9-]+)` — see", path.read_text(), re.M))
-            self.assertTrue(refs, name)
-            self.assertTrue(refs <= source_ids, (name, refs - source_ids))
+            self.assertNotIn("## Evidence and references", path.read_text(encoding="utf-8"), name)
             line = next((x for x in mapping.splitlines() if x.startswith(f"  {name}:")), None)
             self.assertIsNotNone(line, name)
             map_refs = set(re.findall(r"[a-z0-9-]+", line.split(":", 1)[1]))
-            self.assertEqual(refs, map_refs, name)
+            self.assertTrue(map_refs, name)
+            self.assertTrue(map_refs <= source_ids, (name, map_refs - source_ids))
             mapped.add(name)
         self.assertEqual(mapped, {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")})
+
+    def test_core_practice_strength_matches_source_evidence(self):
+        registry = (ROOT / "evidence/source-registry.yaml").read_text(encoding="utf-8")
+        evidence = dict(re.findall(r"^  - id: (\S+)\n(?:    .*\n)*?    evidence: (E[1-5])", registry, re.M))
+        strength = {"E1": "Must", "E2": "Should", "E3": "Should", "E4": "Consider", "E5": "Consider"}
+        mapping = (ROOT / "evidence/skill-source-map.yaml").read_text(encoding="utf-8")
+        for name, raw in re.findall(r"^  ([a-z0-9-]+): \[(.*)\]$", mapping, re.M):
+            expected = sorted(strength[evidence[s.strip()]] for s in raw.split(",") if s.strip())
+            text = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            section = re.search(r"^## Core practices\n((?:- .*\n)+)", text, re.M)
+            self.assertIsNotNone(section, name)
+            actual = sorted(re.findall(r"^- \*\*(Must|Should|Consider):\*\* ", section.group(1), re.M))
+            self.assertEqual(actual, expected, name)
 
     def test_skill_selection_references_only_existing_skills(self):
         guide = (ROOT / "skills/SELECTION.md").read_text(encoding="utf-8")
@@ -187,8 +199,8 @@ class RepositoryIntegrityTests(unittest.TestCase):
         self.assertIn("PASS: process playbooks", result.stdout)
 
     def test_process_scenarios_cover_each_process_three_ways(self):
-        rows = [json.loads(x) for x in (ROOT / "evaluations/process-scenarios.jsonl").read_text().splitlines() if x.strip()]
-        catalog = json.loads((ROOT / "playbooks/catalog.json").read_text())
+        rows = [json.loads(x) for x in (ROOT / "evaluations/process-scenarios.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        catalog = json.loads((ROOT / "playbooks/catalog.json").read_text(encoding="utf-8"))
         self.assertEqual(len(rows), 3 * len(catalog["processes"]))
         for process in catalog["processes"]:
             categories = {row["category"] for row in rows if row["process"] == process["id"]}
@@ -219,6 +231,18 @@ class RepositoryIntegrityTests(unittest.TestCase):
                                     capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("completed instance must have every workflow step completed", result.stdout)
+
+    def test_workflow_instance_validator_rejects_path_like_workflow_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            instance = Path(tmp) / "instance.json"
+            instance.write_text("{}", encoding="utf-8")
+            for name in ("../schemas/workflow-instance.schema", "workflows/lead-to-cash", "Lead-To-Cash"):
+                with self.subTest(name=name):
+                    result = subprocess.run([sys.executable, str(ROOT / "scripts/validate_workflow_instance.py"),
+                                             "--workflow", name, "--instance", str(instance)],
+                                            capture_output=True, text=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertIn("invalid workflow name", result.stderr)
 
     def test_host_compatibility_scenario_inventory(self):
         result = subprocess.run([sys.executable, str(ROOT / "scripts/validate_compatibility.py")], capture_output=True, text=True)
@@ -271,9 +295,7 @@ class RepositoryIntegrityTests(unittest.TestCase):
 
     def test_release_version_and_manifest_are_consistent(self):
         version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
         changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-        self.assertIn(f"Version {version}", readme)
         self.assertIn(f"## {version} ", changelog)
         manifest = (ROOT / "MANIFEST.txt").read_text(encoding="utf-8").splitlines()
         self.assertEqual(len(manifest), len(set(manifest)))

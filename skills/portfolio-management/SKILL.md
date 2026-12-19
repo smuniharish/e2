@@ -30,6 +30,11 @@ Portfolio scoring does not replace executive judgment or mandatory obligations. 
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Define scope, schedule, cost, quality, risk and stakeholder plans, then control changes against the baseline and deliver value, not just outputs.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Reconcile portfolio costs to finance; test resource constraints and dependencies; verify benefits owners and baselines; inspect stop/defer decisions and risk concentration.
 
@@ -40,11 +45,6 @@ Project-by-project approval without portfolio view; double-counted benefits; no 
 
 ## Expected output
 Portfolio inventory, prioritization model, scenario options, funding decisions, dependency map and benefits dashboard.
-
-## Evidence and references
-- `pmi-project-management` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `project-program-management`, `business-strategy`, `financial-planning-analysis`, `resource-capacity-management`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

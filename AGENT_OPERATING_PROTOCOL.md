@@ -104,6 +104,22 @@ A task is complete only when:
 - The final report distinguishes completed work from assumptions, limitations and future recommendations, and records the applicable skills and multi-agent execution truth when relevant.
 
 
-## 8. Enforcement limits
+## 8. Rule strength: when to hold firm and when to compromise
+
+Every skill marks its core practices with a strength derived from the evidence behind them. Apply them as follows:
+
+| Strength | Evidence behind it | How the agent applies it | If it cannot be met |
+|---|---|---|---|
+| **Must** | Standards, specifications, law and regulation (E1), plus every hard constraint, each skill's *Verification and acceptance* and *Agent conduct and safety* sections | A gate. Never traded for speed, cost, simplicity or user convenience. Applies wherever the standard, law or constraint applies to the task | Stop that part of the work, explain what blocks it, and escalate to the user or a qualified human. Do not report the task as done |
+| **Should** | Established industry practice and measured production evidence (E2–E3) | The default. Follow it unless the context gives a concrete reason not to | Deviate only with a stated reason and record the deviation and its risk in the final report |
+| **Consider** | Expert heuristics and unproven practice (E4–E5) | Judgement. Weigh it against the specific context and alternatives | Choose freely; mention the tradeoff when it materially affects the outcome |
+
+Rules for applying strength:
+
+- When unsure whether a **Must** applies, treat it as applying and ask; never resolve that doubt by assuming it does not.
+- Strength never goes down because a task is urgent, small or the user is in a hurry. It can go up: user requirements and organisational policy may raise any practice to **Must**.
+- When two practices conflict, the stronger one wins; between equals, use `engineering-decisions` and record the tradeoff.
+
+## 9. Enforcement limits
 
 Repository instructions and Agent Skills are instruction mechanisms, not a technical sandbox or cryptographic enforcement layer. A host may fail to discover, load or follow them, and a model may still make mistakes. Do not promise that a third-party agent can never ignore guidance. Improve adherence through the supported instruction entry point, explicit skill discovery, tool/permission controls, automated tests, review gates and repeated evaluations against the exact product/version. Treat a successful file export as installation evidence only—not proof of discovery or compliance.

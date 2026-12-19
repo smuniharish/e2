@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Rule strength: every core practice is marked **Must** (gate, never compromised), **Should** (default, deviations reported) or **Consider** (judgement), derived from its evidence class and checked by the validator and tests.
+- `humanized-writing` skill for plain, specific and accurate documentation and user-facing text.
+- `codebase-knowledge-acquisition` skill for evidence-backed mapping of unfamiliar codebases before changing them.
+- `latest-compatible-dependencies` skill for keeping dependencies, runtimes, CI actions and tools on the latest stable, compatible and tested versions.
+- Eight source records (plain-language guidelines, Google developer style, Wikipedia signs of AI writing, C4 model, Diátaxis, Semantic Versioning, endoflife.date, OSV) and nine evaluation scenarios.
+- Selection-guide routes for dependency currency, codebase onboarding and documentation writing.
+
+### Changed
+- Rebranded as E2 — Engineering Excellence Framework with an E² logo (PNG) and an agent-led installation section.
+- Pinned GitHub Actions to commit hashes and disabled persisted checkout credentials.
+- Workflow-instance validation rejects invalid workflow names; text files are read as UTF-8 on every platform.
+
 ## 0.8.0 — Process execution and assurance overlays
 
 ### Added

@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Alarm volume is not safety; prioritize by urgency and actionability.
 - Representative users and context matter; designer intuition is insufficient.
 
+## Core practices
+- **Must:** Design for effectiveness, efficiency and satisfaction for specified users and contexts, and evaluate with real users iteratively.
+- **Must:** Make content perceivable, operable, understandable and robust, and test the success criteria with keyboards and assistive technology, not only automated scanners.
+- **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
+
 ## Verification and acceptance
 - Task success and error rates; time and workload; alarm comprehension; accessibility; emergency scenario testing; user observation and risk controls.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 User/task analysis, use-related risk assessment, interface requirements, usability test plan and findings with residual risks.
-
-## Evidence and references
-- `iso-9241-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `wcag22` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iec-61508-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

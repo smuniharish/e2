@@ -30,6 +30,11 @@ Research participants are not a substitute for market-wide evidence. Do not dece
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Work in short iterations with a clear goal, a transparent backlog, a definition of done, and regular inspection and adaptation.
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
+
 ## Verification and acceptance
 Check participant fit, research consent, neutral prompts, test validity and predeclared metrics; preserve raw notes securely; seek disconfirming evidence; explain sample limitations and decision confidence.
 
@@ -40,11 +45,6 @@ Solution-first interviews; confirmation bias; feature voting; testing only happy
 
 ## Expected output
 Discovery brief, assumption map, research plan, interview guide, prototype/test artifacts, evidence synthesis, experiment results and recommendation.
-
-## Evidence and references
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `scrum-guide` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `sba-business-planning` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `product-management`, `market-research`, `customer-experience`, `human-factors-engineering`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

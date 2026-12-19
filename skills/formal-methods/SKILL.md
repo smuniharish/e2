@@ -28,6 +28,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Use the lightest method that addresses the risk; assertions and property tests may be sufficient for ordinary code.
 - Do not claim proof when only simulation or testing was performed.
 
+## Core practices
+- **Should:** Model-check designs for concurrency and distributed protocols on small configurations to find interleaving bugs before code exists.
+- **Should:** Hold technical reviews at defined points with entry and exit criteria, recorded findings and tracked actions.
+- **Consider:** Specify what the system must do as states and allowed transitions before implementing it, and state safety and liveness properties explicitly.
+
 ## Verification and acceptance
 - Property statement; model and assumptions; tool/version; explored state space; counterexamples; proof or test artifacts; refinement link to implementation.
 
@@ -36,11 +41,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Formal specification or model, invariants, assumptions, verification results and implementation correspondence notes.
-
-## Evidence and references
-- `tla-plus` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `lamport-specifying-systems` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `se-technical-review` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

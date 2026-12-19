@@ -30,6 +30,10 @@ Do not invent brand proof points or imply certifications/endorsements that do no
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+
 ## Verification and acceptance
 Test comprehension and differentiation with target audiences; verify claims against evidence; audit asset consistency and accessibility; check trademark/legal review status; compare stated promise with operational reality.
 
@@ -40,10 +44,6 @@ Logo-first rebranding; generic positioning; unprovable superlatives; inconsisten
 
 ## Expected output
 Brand strategy, positioning, message house, identity brief, voice guide, brand architecture, governance model and measurement plan.
-
-## Evidence and references
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `marketing-strategy`, `corporate-communications`, `product-management`, `customer-experience`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

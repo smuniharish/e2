@@ -30,6 +30,12 @@ SLAs should not incentivize unsafe shortcuts or hide poor customer outcomes. Dis
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Define processes, responsibilities and quality objectives; keep documented evidence; manage nonconformities with corrective action and continual improvement.
+- **Must:** Analyse business impact, set recovery objectives, prepare continuity plans and exercise them regularly.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Validate service definitions and ownership; test incident and change paths; reconcile availability calculations; review supplier dependencies and customer feedback.
 
@@ -40,12 +46,6 @@ SLA-only management; unclear service ownership; excessive change bureaucracy; me
 
 ## Expected output
 Service catalogue, service model, SLA/SLO definitions, operating procedures, supplier map, service review and improvement register.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-9001` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-22301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `business-operations`, `customer-support`, `reliability-engineering`, `business-continuity`, `governance-risk-compliance`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

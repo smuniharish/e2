@@ -29,6 +29,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Comments should explain rationale, constraints or non-obvious behavior—not restate syntax.
 - Consistency with a healthy local codebase often beats introducing a personal style.
 
+## Core practices
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Consider:** Refactor in small, behaviour-preserving steps, run tests after each one, and treat code smells as prompts to investigate rather than automatic defects.
+- **Consider:** Fight complexity with deep modules: simple interfaces that hide substantial functionality; avoid shallow abstractions that only pass work along.
+
 ## Verification and acceptance
 - A reviewer can explain the behavior and error paths; names match domain semantics; complexity is appropriate; tests cover contracts; comments are accurate; no unrelated churn.
 
@@ -37,11 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Focused diff with clear names, explicit contracts, appropriate tests and no unrelated churn.
-
-## Evidence and references
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `fowler-refactoring` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `ousterhout-software-design` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

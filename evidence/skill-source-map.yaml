@@ -132,3 +132,6 @@ map:
   project-billing: [pmi-project-management, ifrs-conceptual-framework, apqc-pcf]
   subcontractor-management: [oecd-rbc, iso-37301, iso-31000, apqc-pcf]
   document-record-management: [iso-37301, nist-privacy-framework, apqc-pcf]
+  humanized-writing: [plain-language-guidelines, google-developer-style, wikipedia-signs-of-ai-writing]
+  codebase-knowledge-acquisition: [c4-model, diataxis, feathers-working-effectively, google-engineering-practices]
+  latest-compatible-dependencies: [semver, endoflife-date, osv-database, openssf-scorecard]

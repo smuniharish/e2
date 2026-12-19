@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Nominal ratings do not guarantee suitability under fault, transient or thermal conditions.
 - Protection coordination and grounding must be assessed at system level.
 
+## Core practices
+- **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
+- **Must:** Run work as a managed process: plan it, do it, check it against objectives, and act on the results to improve.
+- **Should:** Work from stakeholder needs through requirements, architecture, integration, verification and validation, with technical reviews and trade studies at each gate.
+
 ## Verification and acceptance
 - Applicable code/standard mapping; load and fault calculations; protection coordination; insulation and grounding review; test certificates; commissioning records.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Electrical design basis, calculations, schematics, protection study, inspection/test records and commissioning documentation.
-
-## Evidence and references
-- `iec-61508-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-9001-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `nasa-systems-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

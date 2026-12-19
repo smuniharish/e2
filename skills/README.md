@@ -24,6 +24,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `clean-code` | Make implementation intent clear and change safe through readable naming, cohesive functions, explicit contracts and consistent conventions. Use when this discipline materially affects the task. |
 | `cloud-platform-engineering` | Design and operate cloud and platform capabilities with appropriate security, reliability, performance, cost and portability. Use when this discipline materially affects the task. |
 | `code-review` | Find correctness, security, reliability, compatibility and maintainability defects in a change while keeping feedback actionable and proportional. Use when this discipline materially affects the task. |
+| `codebase-knowledge-acquisition` | Build an evidence-backed understanding of an unfamiliar codebase - purpose, architecture, entry points, flows, conventions and workflow - before changing it. |
 | `content-marketing` | Create useful, accurate and audience-led content programs tied to customer needs, distribution and measurable outcomes. |
 | `corporate-communications` | Plan truthful, coordinated stakeholder communications, media relations and reputation response across the organization. |
 | `corporate-development` | Evaluate acquisitions, divestitures, strategic investments and corporate transactions through disciplined strategic, financial and integration analysis. |
@@ -60,11 +61,13 @@ This is the complete index of installable skills. Always start substantive work 
 | `governance-risk-compliance` | Establish proportionate governance, risk ownership, compliance obligations, controls, evidence and escalation across an organization. |
 | `hardware-engineering` | Design and verify physical electronic or electromechanical hardware with explicit electrical, thermal, mechanical, manufacturing, reliability and lifecycle constraints. Use when this discipline materially affects the task. |
 | `human-factors-engineering` | Design systems around human capabilities, limitations, tasks, context and error recovery so that operation is safe, understandable and effective. Use when this discipline materially affects the task. |
+| `humanized-writing` | Write and revise documentation and user-facing text so it is plain, specific and accurate, without patterns typical of machine-generated prose. |
 | `innovation-management` | Govern the discovery, testing and scaling of new ideas, products, services and operating models. |
 | `internal-audit` | Plan risk-based independent assurance and advisory work over governance, risk management and internal controls. |
 | `inventory-management` | Set and control stock records, replenishment, counts, valuation, obsolescence and inventory accuracy. |
 | `investor-relations` | Coordinate accurate, consistent and authorized communication with investors, analysts and capital-market stakeholders. |
 | `knowledge-management` | Capture, curate, govern and retrieve organizational knowledge so people and agents can act on trustworthy, current information. |
+| `latest-compatible-dependencies` | Keep runtimes, packages, actions and tools on the latest stable versions that are compatible with the supported platforms and verified by tests. |
 | `learning-development` | Identify capability gaps and design, deliver and evaluate learning that improves job performance and organizational capability. |
 | `leave-and-attendance-management` | Administer time, attendance, leave balances and exceptions with accurate records and jurisdiction-aware policy. |
 | `legal-contract-management` | Organize contract lifecycle, legal issue spotting, obligations, approvals and escalation without replacing qualified legal counsel. |

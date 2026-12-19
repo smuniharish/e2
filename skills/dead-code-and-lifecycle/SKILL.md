@@ -28,6 +28,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Delete only when confidence and rollback strategy are adequate.
 - Do not combine broad cleanup with unrelated behavior changes.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Consider:** Refactor in small, behaviour-preserving steps, run tests after each one, and treat code smells as prompts to investigate rather than automatic defects.
+
 ## Verification and acceptance
 - Reference search; build/test graph; dynamic-loading review; downstream compatibility checks; test suite; package/API diff; deployment and telemetry review.
 
@@ -36,11 +41,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Candidate inventory with confidence, evidence, dependency impact, proposed deletion, tests, rollback and post-release observation.
-
-## Evidence and references
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `fowler-refactoring` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - A learned perception component must not bypass independent safety limits.
 - Stability and safety claims require domain-specific analysis and qualified review.
 
+## Core practices
+- **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
+- **Must:** Identify hazards, estimate and evaluate risk, then reduce it in order: inherently safe design, safeguards, then information for use.
+- **Should:** Work from stakeholder needs through requirements, architecture, integration, verification and validation, with technical reviews and trade studies at each gate.
+
 ## Verification and acceptance
 - Model assumptions; stability/robustness analysis; timing budgets; simulation and HIL tests; hazard tests; emergency-stop validation; operational envelope evidence.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Operational design domain, system model, control requirements, hazard analysis, simulation/HIL results and supervised deployment plan.
-
-## Evidence and references
-- `nasa-systems-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iec-61508-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-12100-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

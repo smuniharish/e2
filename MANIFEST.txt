@@ -13,7 +13,8 @@ adapters/instructions/GEMINI.md
 adapters/README.md
 AGENT_OPERATING_PROTOCOL.md
 AGENTS.md
-assets/e2-logo.svg
+assets/e2-logo-1024.png
+assets/e2-logo-512.png
 CHANGELOG.md
 CLAUDE.md
 compatibility/README.md
@@ -178,6 +179,7 @@ skills/business-strategy/SKILL.md
 skills/clean-code/SKILL.md
 skills/cloud-platform-engineering/SKILL.md
 skills/code-review/SKILL.md
+skills/codebase-knowledge-acquisition/SKILL.md
 skills/content-marketing/SKILL.md
 skills/corporate-communications/SKILL.md
 skills/corporate-development/SKILL.md
@@ -214,11 +216,13 @@ skills/go-to-market-strategy/SKILL.md
 skills/governance-risk-compliance/SKILL.md
 skills/hardware-engineering/SKILL.md
 skills/human-factors-engineering/SKILL.md
+skills/humanized-writing/SKILL.md
 skills/innovation-management/SKILL.md
 skills/internal-audit/SKILL.md
 skills/inventory-management/SKILL.md
 skills/investor-relations/SKILL.md
 skills/knowledge-management/SKILL.md
+skills/latest-compatible-dependencies/SKILL.md
 skills/learning-development/SKILL.md
 skills/leave-and-attendance-management/SKILL.md
 skills/legal-contract-management/SKILL.md

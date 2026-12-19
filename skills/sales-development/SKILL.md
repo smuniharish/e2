@@ -30,6 +30,11 @@ Never impersonate, fabricate personalization, bypass opt-outs, scrape restricted
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Audit contact source and consent; test suppression; sample messages for factual accuracy; reconcile handoff acceptance and downstream conversion.
 
@@ -40,11 +45,6 @@ Volume-first prospecting; generic mass messaging; false urgency; weak qualificat
 
 ## Expected output
 Account list, research notes, outreach sequence, qualification record, handoff summary and quality metrics.
-
-## Evidence and references
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `demand-generation`, `sales-operations`, `sales-engineering`, `marketing-strategy`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

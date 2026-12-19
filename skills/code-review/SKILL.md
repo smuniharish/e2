@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not approve high-impact changes solely because tests pass.
 - Separate blocking findings from suggestions and unknowns.
 
+## Core practices
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Should:** Review changes against explicit criteria - correctness, security, tests and maintainability - and report findings with location, impact and a concrete fix.
+- **Should:** Treat a security finding as real only when a lower-trust actor can cross a named boundary with a concrete, demonstrable result.
+
 ## Verification and acceptance
 - Finding accuracy; severity calibration; actionable reproduction; no false claims; test coverage of changed behavior; API and migration review; clear approval/block status.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Review report with severity, file/line, evidence, impact, recommendation, tests and unresolved questions.
-
-## Evidence and references
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `microsoft-code-review` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `cloudflare-security-audit` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

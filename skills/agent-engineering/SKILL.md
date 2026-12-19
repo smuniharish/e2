@@ -32,6 +32,13 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Treat multi-agent decomposition as a cost and coordination tradeoff, not a default architecture; nevertheless, assess it explicitly for complex or multidisciplinary tasks and recommend it when justified.
 - The lead agent remains accountable for architecture, integration, end-to-end verification and final reporting.
 
+## Core practices
+- **Must:** Keep each skill self-contained: a precise name, a description that says when to use it, and instructions an agent can follow without loading unrelated material.
+- **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
+- **Should:** For generative systems, plan specifically for confabulation, harmful or biased content, information leakage, intellectual-property exposure and misuse, and test for each.
+- **Should:** Assume prompt injection, insecure output handling, sensitive-data disclosure, excessive agency and unbounded consumption are possible; constrain tools and validate model output before use.
+- **Should:** Put durable project rules in instruction files the agent reads at start-up, and keep them short, specific and checked into the repository.
+
 ## Verification and acceptance
 - Task success against explicit acceptance criteria; tool correctness and authorization; unsafe-action rate; recovery and cancellation behavior; latency and cost; reproducibility; audit completeness; human escalation quality.
 
@@ -40,13 +47,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Agent design record, threat model, tool inventory, autonomy boundary, evaluation set, telemetry plan, approval matrix and failure/recovery design.
-
-## Evidence and references
-- `nist-ai-rmf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-genai-profile` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-llm-top10` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `agent-skills-spec` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `openai-codex-customization` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

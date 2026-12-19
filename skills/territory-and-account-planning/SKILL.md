@@ -30,6 +30,11 @@ Do not allocate territories using protected characteristics or unvalidated poten
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Test boundary and duplicate-account cases; simulate workload; reconcile quota totals; review fairness and customer continuity; audit assignment changes.
 
@@ -40,11 +45,6 @@ Territory based only on geography; duplicate accounts; unrealistic quotas; chann
 
 ## Expected output
 Territory design, account assignment rules, quota rationale, account plans, transition schedule and coverage dashboard.
-
-## Evidence and references
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `sales-operations`, `account-management`, `business-development`, `revenue-operations`, `workforce-planning`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

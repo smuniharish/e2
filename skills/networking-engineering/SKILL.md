@@ -29,6 +29,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Do not expose management interfaces or unrestricted egress for convenience.
 - Treat DNS, certificates and time synchronization as critical dependencies.
 
+## Core practices
+- **Must:** Implement protocols against the authoritative current specification, noting normative requirement keywords and updating or obsoleting documents.
+- **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
+- **Must:** Use standard attribute names and units for traces, metrics and logs so telemetry can be correlated across services and tools.
+
 ## Verification and acceptance
 - Flow and trust-zone diagrams; route and ACL review; capacity/latency measurements; failover tests; DNS/TLS checks; configuration backup and restore.
 
@@ -37,11 +42,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Network architecture, traffic-flow and trust-zone diagrams, addressing plan, policy set, capacity/failover tests and operational runbooks.
-
-## Evidence and references
-- `ietf-rfcs` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `nist-ssdf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `otel-semconv` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

@@ -30,6 +30,11 @@ Do not delete records under legal hold or retain personal data indefinitely with
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Identify data processing, govern it with policy, control data flows, communicate transparently and protect data, treating privacy risk alongside security risk.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Test access boundaries, version history, approval status, retention triggers, legal hold and retrieval; verify migrated files and metadata.
 
@@ -40,11 +45,6 @@ Conflicting copies; uncontrolled edits; missing owner; over-retention; accidenta
 
 ## Expected output
 Records taxonomy, retention matrix, access model, document workflow, migration controls and audit report.
-
-## Evidence and references
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `nist-privacy-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `knowledge-management`, `legal-contract-management`, `governance-risk-compliance`, `privacy-engineering`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

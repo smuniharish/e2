@@ -30,6 +30,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Model choice is task-, context-, latency-, privacy- and cost-dependent.
 - A high benchmark score does not establish fitness for the user workload.
 
+## Core practices
+- **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
+- **Should:** For generative systems, plan specifically for confabulation, harmful or biased content, information leakage, intellectual-property exposure and misuse, and test for each.
+- **Should:** Assume prompt injection, insecure output handling, sensitive-data disclosure, excessive agency and unbounded consumption are possible; constrain tools and validate model output before use.
+- **Consider:** Start with simple heuristics and a reliable pipeline, measure before optimising, and watch for training-serving skew.
+
 ## Verification and acceptance
 - Task-specific test set; groundedness/factuality where relevant; schema validity; refusal and injection tests; privacy leakage tests; latency/cost distributions; human review for high-impact outputs.
 
@@ -38,12 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Model and prompt decision record, evaluation dataset, safety analysis, output validation, cost/latency profile and monitoring plan.
-
-## Evidence and references
-- `nist-ai-rmf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-genai-profile` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-llm-top10` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-rules-ml` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

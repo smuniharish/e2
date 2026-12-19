@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Prefer replayable and idempotent designs when feasible.
 - Keep raw and curated data boundaries explicit; do not silently overwrite source truth.
 
+## Core practices
+- **Must:** Use standard attribute names and units for traces, metrics and logs so telemetry can be correlated across services and tools.
+- **Should:** Identify data processing, govern it with policy, control data flows, communicate transparently and protect data, treating privacy risk alongside security risk.
+- **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
+- **Consider:** Start with simple heuristics and a reliable pipeline, measure before optimising, and watch for training-serving skew.
+
 ## Verification and acceptance
 - Schema compatibility; quality constraints; freshness and completeness SLOs; replay/backfill tests; duplicate and late-event handling; lineage; access and retention checks.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Data flow and ownership map, contracts, quality rules, lineage, retention/access policy, operational metrics and recovery procedure.
-
-## Evidence and references
-- `google-rules-ml` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-privacy-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `otel-semconv` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `aws-well-architected` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

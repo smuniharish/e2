@@ -28,6 +28,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not rely on color, position, sound or animation as the only carrier of information.
 - Do not claim WCAG conformance based only on an automated scanner; many criteria require human judgment.
 
+## Core practices
+- **Must:** Make content perceivable, operable, understandable and robust, and test the success criteria with keyboards and assistive technology, not only automated scanners.
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+
 ## Verification and acceptance
 - Keyboard-only completion of critical flows; focus visibility and logical order.
 - Screen-reader names, roles, states, announcements and error messages.
@@ -40,11 +45,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Accessibility findings, affected journeys, criteria mapping, test environment, assistive technology coverage, severity, remediation and residual limitations.
-
-## Evidence and references
-- `wcag22` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

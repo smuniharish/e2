@@ -30,6 +30,11 @@ Time records must not be falsified to meet utilization or contract targets. Appl
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Should:** Define scope, schedule, cost, quality, risk and stakeholder plans, then control changes against the baseline and deliver value, not just outputs.
+- **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+
 ## Verification and acceptance
 Sample entries to source records; test overtime and leave; reconcile time to payroll and billing; audit corrections and approvals.
 
@@ -40,11 +45,6 @@ Retrospective estimates presented as actuals; excessive surveillance; wrong proj
 
 ## Expected output
 Time-entry policy, code structure, approval workflow, exception report, utilization/cost summary and reconciliation.
-
-## Evidence and references
-- `pmi-project-management` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `shrm-bask` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `project-program-management`, `resource-capacity-management`, `payroll-benefits-operations`, `project-billing`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

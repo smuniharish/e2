@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Verification asks whether the system was built to specification; validation asks whether it meets stakeholder needs in context.
 - Tailor lifecycle rigor to system criticality, uncertainty and contractual obligations.
 
+## Core practices
+- **Must:** Treat the system lifecycle as defined technical and management processes - from concept to disposal - with clear outputs at each stage.
+- **Should:** Work from stakeholder needs through requirements, architecture, integration, verification and validation, with technical reviews and trade studies at each gate.
+- **Should:** Evaluate architecture against prioritised quality-attribute scenarios, and record sensitivity points, tradeoff points and risks explicitly.
+
 ## Verification and acceptance
 - Requirements traceability; interface control; integration plan; verification/validation matrix; risk and configuration records; operational acceptance.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 System context, stakeholder needs, requirements baseline, architecture, interface register, verification/validation plan and lifecycle risk register.
-
-## Evidence and references
-- `nasa-systems-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-15288-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `sei-atam` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

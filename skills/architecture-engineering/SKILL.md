@@ -29,6 +29,13 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not optimize a hypothetical future scale at the expense of current operability.
 - Treat security, privacy and safety constraints as gates, not ordinary weighted preferences.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Evaluate architecture against prioritised quality-attribute scenarios, and record sensitivity points, tradeoff points and risks explicitly.
+- **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
+- **Should:** Balance system design, operations, security, reliability, cost and performance as explicit, revisited decisions rather than one-time choices.
+- **Consider:** Decompose modules around design decisions likely to change, and hide each decision behind a stable interface.
+
 ## Verification and acceptance
 - Traceability from requirements to architecture decisions; quality-attribute scenarios; dependency and data-flow diagrams; threat model; failure analysis; capacity estimates; ADRs; operational readiness.
 
@@ -37,13 +44,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Architecture overview, context/container/component views as appropriate, quality-attribute scenarios, ADRs, risk register, migration plan and validation evidence.
-
-## Evidence and references
-- `sei-atam` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `aws-well-architected` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-cloud-waf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `parnas-modularity` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

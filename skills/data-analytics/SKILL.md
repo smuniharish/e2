@@ -31,6 +31,11 @@ Protect personal and commercially sensitive data. Do not infer causality from ob
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
+
 ## Verification and acceptance
 Reconcile metrics to source systems; test transformations; reproduce results; check denominators and cohort definitions; inspect uncertainty and subgroup performance; document query/model versions.
 
@@ -41,11 +46,6 @@ Dashboard without decision; changing metric definitions; cherry-picking; Simpson
 
 ## Expected output
 Analysis plan, metric dictionary, data-quality report, reproducible analysis, dashboard/brief, caveats and decision/action log.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `nist-ai-rmf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `financial-planning-analysis`, `market-research`, `marketing-strategy`, `product-management`, `data-engineering`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

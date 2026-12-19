@@ -30,6 +30,11 @@ Never claim superiority, customer outcomes, certifications or roadmap delivery w
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+- **Should:** Apply marketing competencies - strategy, research and insight, brand, content, digital and measurement - in proportion to the business goal.
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+
 ## Verification and acceptance
 Audit every material claim; test message comprehension with target audiences; verify sales collateral against current product behavior; review win/loss and adoption data.
 
@@ -40,11 +45,6 @@ Feature lists instead of outcomes; generic personas; unsubstantiated competitor 
 
 ## Expected output
 Positioning brief, message house, proof-point matrix, competitive battlecard, launch assets, sales enablement and message-performance review.
-
-## Evidence and references
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `ama-marketing-competency` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `product-management`, `marketing-strategy`, `brand-management`, `sales-engineering`, `content-marketing`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

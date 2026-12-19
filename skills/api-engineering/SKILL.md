@@ -30,6 +30,13 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Treat backward compatibility as a requirement only for supported consumers and versions; document breaking changes.
 - Choose REST, RPC, GraphQL, events or files based on use case, not fashion.
 
+## Core practices
+- **Must:** Choose a verification level that fits the application's risk and turn its requirements into concrete, testable security checks.
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Design the API contract first, use consistent resource naming, and evolve it compatibly instead of breaking existing clients.
+- **Should:** Keep API conventions consistent for errors, paging, filtering, versioning and long-running operations so clients behave predictably.
+- **Should:** Follow resource-oriented API design with standard methods and consistent field conventions, and record deviations as deliberate decisions.
+
 ## Verification and acceptance
 - Schema and contract tests; consumer-driven compatibility tests; authz matrix; negative input tests; pagination and concurrency tests; latency/error SLOs; version/deprecation documentation.
 
@@ -38,13 +45,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 API specification, consumer map, security model, compatibility policy, examples, test suite and deprecation plan.
-
-## Evidence and references
-- `zalando-api` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `microsoft-api` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-aip` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-asvs` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

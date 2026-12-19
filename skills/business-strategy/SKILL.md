@@ -29,6 +29,12 @@ Prefer focused choices and explicit tradeoffs over generic ambition. Do not infe
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
+- **Should:** Align risk appetite with strategy and performance, and govern, assess, respond to and review risk as part of decision-making.
+
 ## Verification and acceptance
 Trace each strategic choice to evidence and a decision owner; check internal consistency between target customers, value proposition, capabilities, channels and economics; stress-test downside cases; verify initiatives have capacity and funding; define leading and lagging indicators; document assumptions, triggers and review dates.
 
@@ -39,12 +45,6 @@ Vision-only documents; competitor imitation; treating TAM as obtainable revenue;
 
 ## Expected output
 Decision brief with strategic question, evidence base, options, tradeoffs, selected choices, financial and capability implications, risks, initiative portfolio, metrics, assumptions and review triggers.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `sba-business-planning` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `coso-erm` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `market-research`, `business-model-design`, `financial-planning-analysis`, `project-program-management`, `governance-risk-compliance`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

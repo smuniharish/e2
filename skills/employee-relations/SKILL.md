@@ -30,6 +30,11 @@ Never retaliate, prejudge, promise absolute confidentiality or make a disciplina
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
+- **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
+- **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
+
 ## Verification and acceptance
 Check impartiality, evidence chain, consistent treatment, response opportunity, confidentiality, approval authority and appeal mechanisms.
 
@@ -40,11 +45,6 @@ Investigator conflict; premature judgment; gossip; excessive data sharing; incon
 
 ## Expected output
 Intake record, investigation plan, evidence log, findings report, decision referral, communication plan and systemic corrective actions.
-
-## Evidence and references
-- `cipd-profession-map` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `shrm-bask` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `iso-37301` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `people-operations`, `governance-risk-compliance`, `legal-contract-management`, `privacy-engineering`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

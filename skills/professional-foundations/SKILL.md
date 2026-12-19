@@ -32,6 +32,12 @@ Establish the requested outcome, intended audience, decision owner, organization
 - Separate recommendations from facts and forecasts. Avoid false precision and unsupported causal claims.
 - Use multiple disciplines when the task crosses boundaries; resolve conflicts explicitly rather than allowing one function to optimize at another's expense.
 - Use human review for high-impact decisions and any domain where professional licensure, legal authority or specialized competence is required.
+- Apply each skill's practices by their marked strength: **Must** is a gate that is never compromised (stop and escalate if it cannot be met), **Should** is the default and any deviation is reported with its reason, **Consider** is a judgement call. When unsure whether a **Must** applies, treat it as applying.
+
+## Core practices
+- **Must:** Keep each skill self-contained: a precise name, a description that says when to use it, and instructions an agent can follow without loading unrelated material.
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 
 ## Verification and acceptance
 Confirm that the deliverable answers the user's actual request; selected skills were applied; facts and assumptions are distinguishable; relevant law/policy/standards were checked; calculations and material claims are traceable; stakeholders and downstream effects are considered; required approvals are obtained; and limitations are disclosed. The method and evidence should be proportionate to risk and reversibility.
@@ -46,11 +52,6 @@ Confirm that the deliverable answers the user's actual request; selected skills 
 
 ## Expected output
 A task-specific plan or deliverable; selected-skill trace; source/evidence record; assumptions and decision log; risk/approval boundaries; verification evidence; owners and next actions; limitations and unresolved questions.
-
-## Evidence and references
-- `agent-skills-spec` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and compatibility caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for process taxonomy scope and adaptation caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for risk management scope and limitations.
 
 ## Interaction with other skills
 This skill routes work to relevant disciplines. Use `engineering-foundations` for engineering-heavy work; use business, product, commercial, finance, people, operations and governance skills as applicable. Use `multi-agent-coordination` for complex independent workstreams. Use `engineering-decisions` for engineering tradeoffs and a transparent decision record for non-engineering tradeoffs.

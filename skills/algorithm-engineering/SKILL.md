@@ -28,6 +28,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Avoid clever algorithms whose correctness or maintenance burden is disproportionate.
 - Bound untrusted inputs to prevent algorithmic-complexity denial of service.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Consider:** For every resource, check utilisation, saturation and errors before forming a performance theory.
+
 ## Verification and acceptance
 - Correctness against a simple oracle; boundary and adversarial inputs; time and space complexity; representative benchmark with workload and environment; overflow and numerical checks.
 
@@ -36,11 +41,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Algorithm decision note with alternatives, complexity, assumptions, test evidence, benchmark data and chosen implementation.
-
-## Evidence and references
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `brendan-gregg-use` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

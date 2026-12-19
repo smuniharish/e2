@@ -29,6 +29,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Avoid shifting emissions or impacts outside the measurement boundary.
 - Sustainability does not justify violating safety, privacy or accessibility requirements.
 
+## Core practices
+- **Must:** Measure carbon intensity per functional unit - energy, hardware embodied emissions and grid intensity - so efficiency improvements are comparable.
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Make software carbon-aware and efficient: use fewer resources, run flexible work when and where energy is cleaner, and measure the effect.
+
 ## Verification and acceptance
 - Functional-unit definition; energy/carbon methodology; workload comparability; utilization; lifecycle boundary; uncertainty and source provenance.
 
@@ -37,11 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Sustainability assessment with functional unit, boundary, baseline, intervention, measured/estimated impacts and uncertainty.
-
-## Evidence and references
-- `green-software-sci` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `green-software-foundation` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

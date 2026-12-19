@@ -12,6 +12,9 @@ Use `engineering-foundations` as the general starting point. Load only the disci
 | Production incident or resilience issue | `debugging`, `reliability-engineering`, `observability-engineering` |
 | Distributed queue, replication or consistency | `distributed-systems`, `database-engineering`, `reliability-engineering` |
 | Dependency or package changes | `dependency-engineering`, `release-engineering`, `security-engineering` |
+| Keeping dependencies, runtimes or CI actions current | `latest-compatible-dependencies`, `dependency-engineering`, `testing-engineering` |
+| Onboarding to or mapping an unfamiliar codebase | `codebase-knowledge-acquisition`, `knowledge-management`, `architecture-engineering` |
+| READMEs, docs, release notes or user-facing text | `humanized-writing`, `knowledge-management`, `accessibility-engineering` |
 | Data pipeline or predictive model | `data-engineering`, `ml-engineering`, `privacy-engineering` |
 | LLM application or tool-using agent | `llm-engineering`, `agent-engineering`, `security-engineering` (also consult `evidence/ai-agent-safety.md`) |
 | Complex task with independent workstreams or specialist review | `multi-agent-coordination`, `agent-engineering`, plus the relevant domain skills |

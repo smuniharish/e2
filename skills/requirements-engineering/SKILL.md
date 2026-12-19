@@ -29,6 +29,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Do not silently convert assumptions into requirements.
 - Use examples and boundary cases to expose ambiguity.
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Evaluate architecture against prioritised quality-attribute scenarios, and record sensitivity points, tradeoff points and risks explicitly.
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+
 ## Verification and acceptance
 - Stakeholder coverage; uniquely identified requirements; acceptance criteria; traceability; conflict log; change impact; validation sign-off.
 
@@ -37,11 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Requirements specification or backlog with traceability, assumptions, priorities, acceptance criteria and change history.
-
-## Evidence and references
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `sei-atam` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

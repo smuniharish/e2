@@ -30,6 +30,12 @@ Supplier risk cannot be delegated away by contract. Critical suppliers need acti
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Record source dates and versions. Human approval is required for payment release, journal posting, employee decisions, supplier commitments, customer contract changes, regulated filings and irreversible record disposition.
 
+## Core practices
+- **Must:** Identify products, locations and shipments with unique, standard identifiers and share event data so items can be traced across partners.
+- **Must:** Manage risk as a cycle: establish context, identify, analyse and evaluate risk, treat it, then monitor, review and communicate.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Carry out risk-based due diligence: identify, prevent, mitigate and account for adverse impacts in operations and supply chains.
+
 ## Verification and acceptance
 Check current due diligence, contract obligations, SLA evidence, corrective-action closure, access rights, subcontractor controls and exit readiness.
 
@@ -40,12 +46,6 @@ Onboarding without risk classification; annual questionnaire as sole assurance; 
 
 ## Expected output
 Supplier segmentation, due-diligence record, scorecard, risk review, corrective-action plan and renewal/exit recommendation.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `gs1-standards` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `oecd-rbc` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
-- `iso-31000` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope and caveats.
 
 ## Interaction with other skills
 Use this process skill with the broader discipline skills and only the cross-functional skills that materially apply: `procurement`, `supply-chain-management`, `legal-contract-management`, `governance-risk-compliance`. For complex work, identify process owner, specialist roles, approval authorities, handoff requirements and an integration lead. Parallel agents must have bounded work packages and independent acceptance criteria; do not create agent activity without added value.

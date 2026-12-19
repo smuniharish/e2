@@ -29,6 +29,12 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Pseudonymized data may remain personal data; do not equate pseudonymization with anonymization.
 - Consent is not the only possible lawful basis; jurisdiction-specific legal review is required.
 
+## Core practices
+- **Must:** Process personal data only with a lawful basis, for a stated purpose, minimised, accurate, retained no longer than needed and secured; honour data-subject rights.
+- **Must:** Choose a verification level that fits the application's risk and turn its requirements into concrete, testable security checks.
+- **Should:** Identify data processing, govern it with policy, control data flows, communicate transparently and protect data, treating privacy risk alongside security risk.
+- **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
+
 ## Verification and acceptance
 - Data inventory and flow; purpose/retention mapping; access review; deletion/export tests; privacy threat model; logging and telemetry inspection; vendor/transfer assessment.
 
@@ -37,12 +43,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Data map, purpose and retention schedule, privacy impact assessment where applicable, control matrix and verification evidence.
-
-## Evidence and references
-- `nist-privacy-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `nist-ai-rmf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `gdpr-regulation` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `owasp-asvs` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

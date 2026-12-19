@@ -30,6 +30,12 @@ No speculative trading or unauthorized bank actions. Treasury instruments can cr
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
+- **Should:** Manage liquidity, funding, financial risk and banking relationships with clear policies, forecasts and controls.
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Align risk appetite with strategy and performance, and govern, assess, respond to and review risk as part of decision-making.
+
 ## Verification and acceptance
 Reconcile bank balances and payment files; validate forecast assumptions; independently check debt/covenant calculations; verify signatories and limits.
 
@@ -40,12 +46,6 @@ Cash forecast without timing; treating restricted cash as available; single-pers
 
 ## Expected output
 Cash position, rolling forecast, liquidity stress scenarios, exposure report, bank control matrix and treasury decision brief.
-
-## Evidence and references
-- `act-treasury` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `ifrs-conceptual-framework` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `coso-erm` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `finance-accounting`, `financial-planning-analysis`, `governance-risk-compliance`, `tax-compliance`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

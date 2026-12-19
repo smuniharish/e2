@@ -29,6 +29,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Escalate when ambiguity changes safety, legal, cost or irreversible-action boundaries.
 - Avoid expanding scope without a reason tied to the desired outcome.
 
+## Core practices
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Should:** Evaluate architecture against prioritised quality-attribute scenarios, and record sensitivity points, tradeoff points and risks explicitly.
+- **Should:** Turn reliability principles into practice: alert on burn rate of the error budget, keep runbooks current and rehearse incident response.
+
 ## Verification and acceptance
 - Clear problem statement; measurable outcome; assumptions register; hypothesis/evidence log; alternative comparison; acceptance test; outcome review.
 
@@ -37,11 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Problem brief, hypothesis log, selected approach and measurable acceptance criteria.
-
-## Evidence and references
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `sei-atam` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-sre-workbook` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

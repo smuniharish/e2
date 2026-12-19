@@ -30,6 +30,11 @@ Avoid gaming definitions, sandbagging and false precision. Compensation rules ca
 
 Use the simplest process that meets the risk and outcome requirements. Distinguish facts, assumptions, estimates, forecasts and opinions. Record the source and date of material claims. Use tools and agents only when they add measurable value; external actions, commitments, payments, publication, hiring, contract acceptance and production changes require explicit authority.
 
+## Core practices
+- **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
+- **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
+- **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
+
 ## Verification and acceptance
 Reconcile CRM and finance definitions; sample-check stage evidence; calculate forecast error consistently; test territory edge cases; audit compensation calculations; track data completeness and correction latency.
 
@@ -40,11 +45,6 @@ Pipeline stages based on seller optimism; inconsistent revenue definitions; CRM 
 
 ## Expected output
 Sales process map, CRM data dictionary, stage definitions, territory/quota rules, forecast model, operating cadence, KPI dictionary and improvement backlog.
-
-## Evidence and references
-- `apqc-pcf` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `sba-marketing-sales` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
-- `erphq-mit-skills` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for source scope, evidence class and caveats.
 
 ## Interaction with other skills
 Use this skill with only the other disciplines that materially affect the task. Related skills include `sales-engineering`, `marketing-strategy`, `financial-planning-analysis`, `data-analytics`, `governance-risk-compliance`. For multidisciplinary work, identify the lead/integrator, bounded specialist work packages, shared assumptions, file or decision ownership, independent review and integration acceptance criteria. Do not spawn agents merely to appear thorough; recommend parallel specialists when workstreams are genuinely independent and coordination costs are justified.

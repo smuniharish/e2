@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Validate a recorded workflow execution against its process definition."""
-import argparse, json, sys
+import argparse, json, re, sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def main():
  p=argparse.ArgumentParser(description=__doc__); p.add_argument('--workflow',required=True); p.add_argument('--instance',required=True); a=p.parse_args()
- workflow=json.loads((ROOT/'workflows'/f'{a.workflow}.json').read_text(encoding='utf-8'))
+ # Same name rule as export_skills.py: rejects separators and '..' so the path stays inside workflows/.
+ if not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',a.workflow): p.error(f'invalid workflow name: {a.workflow!r}')
+ workflow_path=ROOT/'workflows'/f'{a.workflow}.json'
+ if not workflow_path.is_file(): p.error(f'unknown workflow: {a.workflow}')
+ workflow=json.loads(workflow_path.read_text(encoding='utf-8'))
  instance=json.loads(Path(a.instance).read_text(encoding='utf-8')); errors=[]
  if instance.get('process_id')!=workflow['process_id']: errors.append('process_id does not match workflow')
  if not instance.get('instance_id'): errors.append('instance_id is required')

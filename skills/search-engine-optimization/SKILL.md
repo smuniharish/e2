@@ -30,6 +30,10 @@ No one can guarantee search rankings. Avoid cloaking, link schemes, doorway page
 
 Choose the least complex method that meets the required outcome and risk level. Separate evidence from assumptions, forecasts and opinions. Record material sources and dates. Human approval is required for external commitments, financial transfers, publication, hiring/termination, contract acceptance, regulatory filings and irreversible actions.
 
+## Core practices
+- **Should:** Create helpful, people-first content that search engines can crawl and understand; avoid manipulative tactics that violate search policies.
+- **Should:** Treat marketing as creating, communicating and delivering offerings that have value for customers and the organisation, and base decisions on research.
+
 ## Verification and acceptance
 Validate rendered pages, canonical/robots behavior, redirects, structured data and analytics; compare performance with a baseline and account for seasonality.
 
@@ -40,10 +44,6 @@ Keyword stuffing; publishing low-value pages at scale; blocking important conten
 
 ## Expected output
 Technical audit, intent map, prioritized backlog, content recommendations, implementation checklist and performance review.
-
-## Evidence and references
-- `google-search-central` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
-- `ama-marketing-definition` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for evidence class, scope and caveats.
 
 ## Interaction with other skills
 Use only materially relevant related disciplines: `digital-marketing`, `content-marketing`, `marketing-strategy`, `data-analytics`. For complex cross-functional work, assess whether specialist agents should work in parallel. If so, assign a lead integrator, bounded work packages, shared assumptions, explicit decision/file ownership, acceptance criteria and independent review. Do not spawn agents for appearance or duplicate work.

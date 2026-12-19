@@ -29,6 +29,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - Preserve public API and data compatibility unless migration is in scope.
 - Use strangler or incremental migration approaches for large legacy systems.
 
+## Core practices
+- **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
+- **Consider:** Refactor in small, behaviour-preserving steps, run tests after each one, and treat code smells as prompts to investigate rather than automatic defects.
+- **Consider:** Before changing untested code, get it under test: find seams, break dependencies minimally and add characterisation tests that record current behaviour.
+
 ## Verification and acceptance
 - Before/after tests; public API diff; behavior characterization; complexity/coupling review; migration tests; no unrelated changes.
 
@@ -37,11 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Refactoring plan, characterization tests, small change sequence and evidence that behavior remains intact.
-
-## Evidence and references
-- `fowler-refactoring` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `feathers-legacy-code` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `google-engineering-practices` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

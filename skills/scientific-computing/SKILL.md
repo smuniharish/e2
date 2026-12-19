@@ -29,6 +29,11 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - A reproducible result requires more than a random seed.
 - Distinguish verification (solving equations correctly) from validation (equations represent reality adequately).
 
+## Core practices
+- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Should:** Classify software by criticality and scale rigour - requirements traceability, independent verification and configuration control - to that class.
+- **Should:** Make builds deterministic so independent parties can rebuild the same source and get bit-identical artifacts.
+
 ## Verification and acceptance
 - Analytical/benchmark comparison; convergence and sensitivity; unit and dimensional checks; uncertainty estimates; reproducibility manifest; independent review.
 
@@ -37,11 +42,6 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Expected output
 Computational methods report, assumptions, numerical validation, reproducibility manifest, performance results and scientific limitations.
-
-## Evidence and references
-- `nasa-software-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `iso-25010` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
-- `reproducible-builds` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for the source record, scope and caveats.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

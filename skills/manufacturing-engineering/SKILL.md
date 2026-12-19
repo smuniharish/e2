@@ -28,6 +28,11 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - Process capability metrics require stable processes and valid measurement systems.
 - Design changes require assessment of tooling, test, supplier and regulatory impact.
 
+## Core practices
+- **Must:** Run work as a managed process: plan it, do it, check it against objectives, and act on the results to improve.
+- **Must:** Identify hazards, estimate and evaluate risk, then reduce it in order: inherently safe design, safeguards, then information for use.
+- **Should:** Work from stakeholder needs through requirements, architecture, integration, verification and validation, with technical reviews and trade studies at each gate.
+
 ## Verification and acceptance
 - DFM/DFA review; process FMEA; measurement-system analysis; pilot build; yield and defect data; supplier controls; traceability and change management.
 
@@ -36,11 +41,6 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Expected output
 Manufacturing readiness review, process flow, control plan, test strategy, supplier risk register and pilot-build evidence.
-
-## Evidence and references
-- `iso-9001-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `nasa-systems-engineering` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
-- `iso-12100-overview` — see [`evidence/source-registry.yaml`](../../evidence/source-registry.yaml) for scope and caveats.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

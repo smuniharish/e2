@@ -923,3 +923,75 @@ sources:
     url: https://github.com/erphq/business-bench
     redistribution: link_only
     caveat: "Public MIT-licensed benchmark with desk, build and process tracks. README reports repeated campaigns and executable checks, but also discloses development exposure, author/product conflict, model/harness differences and limited process pilot scope. Results are descriptive and do not prove this repository's skills are effective."
+  - id: plain-language-guidelines
+    title: Federal Plain Language Guidelines
+    publisher: U.S. General Services Administration (digital.gov)
+    type: government_guidance
+    evidence: E2
+    domains: [writing, documentation, communication]
+    url: https://digital.gov/guides/plain-language/
+    redistribution: link_only
+    caveat: U.S. federal guidance for public-facing text; adapt to local language, audience and house style.
+  - id: google-developer-style
+    title: Google developer documentation style guide
+    publisher: Google
+    type: engineering_guidance
+    evidence: E2
+    domains: [writing, documentation]
+    url: https://developers.google.com/style
+    redistribution: link_only
+    caveat: A house style for Google documentation; project-specific style guides take precedence.
+  - id: wikipedia-signs-of-ai-writing
+    title: "Wikipedia: Signs of AI writing"
+    publisher: Wikipedia editors
+    type: community_guidance
+    evidence: E4
+    domains: [writing, ai-generated-content]
+    url: https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+    redistribution: link_only
+    caveat: Community-maintained editorial guidance that changes over time; the patterns are heuristics, not proof of authorship.
+  - id: c4-model
+    title: The C4 model for visualising software architecture
+    publisher: Simon Brown
+    type: practitioner_framework
+    evidence: E4
+    domains: [architecture, documentation, onboarding]
+    url: https://c4model.com/
+    redistribution: link_only
+    caveat: A notation and abstraction set, not a standard; use the levels that help the reader.
+  - id: diataxis
+    title: "Diátaxis: a systematic approach to technical documentation"
+    publisher: Daniele Procida
+    type: practitioner_framework
+    evidence: E4
+    domains: [documentation, knowledge-management]
+    url: https://diataxis.fr/
+    redistribution: link_only
+    caveat: A documentation structuring framework; widely adopted but not empirically validated for every project.
+  - id: semver
+    title: Semantic Versioning 2.0.0
+    publisher: Semantic Versioning project
+    type: open_specification
+    evidence: E1
+    domains: [dependencies, release, compatibility]
+    url: https://semver.org/
+    redistribution: link_only
+    caveat: Not every ecosystem or maintainer follows SemVer; verify compatibility with release notes and tests.
+  - id: endoflife-date
+    title: endoflife.date
+    publisher: endoflife.date community
+    type: community_dataset
+    evidence: E2
+    domains: [dependencies, lifecycle, runtimes]
+    url: https://endoflife.date/
+    redistribution: link_only
+    caveat: Community-maintained aggregation; confirm support dates against the vendor's official policy before acting.
+  - id: osv-database
+    title: OSV - Open Source Vulnerabilities database
+    publisher: OpenSSF / Google
+    type: vulnerability_database
+    evidence: E2
+    domains: [dependencies, security, vulnerabilities]
+    url: https://osv.dev/
+    redistribution: link_only
+    caveat: Coverage varies by ecosystem; absence of an advisory is not evidence that a version is safe.
