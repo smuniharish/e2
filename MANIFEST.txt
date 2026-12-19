@@ -1,6 +1,7 @@
 .github/copilot-instructions.md
 .github/workflows/source-review.yml
 .github/workflows/validate.yml
+.gitattributes
 .gitignore
 adapters/claude-code/README.md
 adapters/codex/README.md
