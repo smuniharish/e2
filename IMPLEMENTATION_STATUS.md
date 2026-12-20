@@ -4,14 +4,15 @@
 
 ## Implemented locally
 
-- 135 language-agnostic and technology-neutral operational skills spanning engineering, product, strategy, market research, marketing, brand, digital channels, sales, revenue operations, customer success/support, finance/accounting, tax support, treasury, people, talent, learning, procurement, supply chain, projects, business operations, governance, legal/contract operations, audit, continuity, sustainability, analytics and organizational capabilities.
+- 189 operational skills: technology-neutral domain skills, plus 54 specialist and technology-specific skills (for example, security specialisms, AWS, Azure, Kubernetes, PostgreSQL, PyTorch-based deep learning, RAG, TypeScript, Rust and Python). Specialist skills keep detailed material in linked `references/` files, loaded only when needed. Together they span engineering, product, strategy, market research, marketing, brand, digital channels, sales, revenue operations, customer success/support, finance/accounting, tax support, treasury, people, talent, learning, procurement, supply chain, projects, business operations, governance, legal/contract operations, audit, continuity, sustainability, analytics and organizational capabilities.
 - A `professional-foundations` router skill for substantive cross-domain work, plus `engineering-foundations` for engineering-heavy work.
 - 26 cross-cutting professional and engineering principles with counterexamples and practical checks.
-- 110 curated source records with evidence classes, domains, canonical URLs, redistribution notes and caveats.
+- 312 curated source records with evidence classes, domains, canonical URLs, redistribution notes and caveats.
+- Third-party licence and integration records (`evidence/third-party-sources.yaml`, `THIRD_PARTY_NOTICES.md`) for the agent-skill, security, engineering, cloud and ML sources used. All E2 text is independently authored; no third-party text, code, scripts or assets are reproduced.
 - Skill-to-source traceability map in `evidence/`, checked so every skill is mapped to registered sources; skill files themselves stay self-contained.
 - An enterprise-domain crosswalk mapped to APQC's 13 cross-industry process categories, with explicit vertical-industry and jurisdictional boundaries.
 - 16 research/implementation notes covering technical, agent, systems and enterprise/business topics.
-- 405 skill-level evaluation scenarios: baseline, edge-case and tradeoff for every skill.
+- 567 skill-level evaluation scenarios: baseline, edge-case and tradeoff for every skill.
 - 20 end-to-end process playbooks, a machine-readable process catalogue, process routing guide, eight role cards and reusable operating-model templates.
 - 20 machine-readable workflow specifications with ordered steps, inputs, roles, gates, agent permissions, exception handling and completion contracts; a 21-edge process handoff graph; and workflow-instance validation.
 - 60 process-level evaluation scenarios with a dedicated schema and validator.
@@ -30,7 +31,9 @@
 
 ## Verified locally
 
-The repository, source metadata, skill evaluation, process-playbook, sector, machine-readable workflow, jurisdiction, compatibility-scenario and local Markdown-link validators (`cargo run -- validate`), formatting and lint checks and the 29 integration tests (`cargo test`) were run locally. The full skill catalogue was also exported successfully to each of the four documented adapter targets in temporary directories. The results are recorded in the current validation run; remote source reachability is not claimed unless the scheduled network check completes; the weekly workflow has been added but has not yet run in GitHub Actions. The source registry has 110 metadata records; the skill catalogue has 135 skills and 405 inventory scenarios.
+The repository, source metadata, skill evaluation, process-playbook, sector, machine-readable workflow, jurisdiction, compatibility-scenario and local Markdown-link validators (`cargo run -- validate`), formatting and lint checks and the 30 integration tests (`cargo test`) were run locally. The full skill catalogue, including reference files, was also exported successfully to each of the four documented adapter targets in temporary directories. The results are recorded in the current validation run; remote source reachability is not claimed unless the scheduled network check completes; the weekly workflow has been added but has not yet run in GitHub Actions. The source registry has 312 metadata records; the skill catalogue has 189 skills and 567 inventory scenarios.
+
+Structural validation does not establish that a specialist skill is technically complete or correct. The specialist and deepened skills and their references were written by AI agents and have not had independent expert review. Version-sensitive facts were checked against current primary documentation, and runnable code examples were executed where a toolchain was available, but some sources (mainly paid standards and some regulator pages) could only be read through public overview pages. Facts that change over time (cloud service limits, library APIs, cryptographic parameters, TLS settings, legal thresholds) carry a review date and must be checked against current documentation before use.
 
 ## Additional skills
 
@@ -58,9 +61,9 @@ The repository, source metadata, skill evaluation, process-playbook, sector, mac
 
 ## Not claimed as completed
 
-- The 110-source registry is curated, not an exhaustive audit of every relevant publication, company, standard or individual.
+- The 312-source registry is curated, not an exhaustive audit of every relevant publication, company, standard or individual.
 - Remote URLs and product-specific discovery conventions can change; a metadata pass does not prove all URLs are reachable or all editions current.
-- Evaluation scenarios are test cases, not agent benchmark results. No controlled baseline-versus-treatment effectiveness study is claimed.
+- Evaluation scenarios are test cases, not agent benchmark results. A six-scenario blind pilot ([evaluations/pilot-2026-12.md](evaluations/pilot-2026-12.md)) showed higher judged scores with skills in five of six scenarios, but it is too small and too narrowly judged to establish effectiveness. No controlled, adequately powered baseline-versus-treatment study is claimed.
 - Export path support does not prove that a particular agent/version discovers, loads or follows every skill. Repository instruction files cannot force third-party agents to comply.
 - No independent domain-expert review has been completed for every skill. Finance, tax, legal, employment, investment, safety-critical and regulated-sector tasks require qualified human review.
 - The APQC crosswalk shows broad horizontal coverage; it does not prove that every Level 2–5 process, activity or task has a dedicated skill.

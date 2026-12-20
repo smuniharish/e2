@@ -9,6 +9,31 @@
 - `latest-compatible-dependencies` skill for keeping dependencies, runtimes, CI actions and tools on the latest stable, compatible and tested versions.
 - Eight source records (plain-language guidelines, Google developer style, Wikipedia signs of AI writing, C4 model, Diátaxis, Semantic Versioning, endoflife.date, OSV) and nine evaluation scenarios.
 - Selection-guide routes for dependency currency, codebase onboarding and documentation writing.
+- 54 specialist skills, each with reference files for detailed material:
+  - **Security:** threat modelling, secure code review, web and API security, identity and access, security testing, secrets, software supply chain, container/Kubernetes and cloud security, vulnerability management, security incident response, and LLM/agent security.
+  - **Software engineering:** specification-driven development, domain-driven design, technical debt, root-cause analysis, concurrency, memory and resources, incident management and production readiness.
+  - **Cloud and platform:** AWS, Azure, cloud cost, storage, disaster recovery, capacity planning, Kubernetes, containers, infrastructure as code and platform engineering.
+  - **Data:** data quality, stream processing, data modelling and PostgreSQL.
+  - **AI and ML:** AI approach selection, classical ML, MLOps, deep learning, computer vision, NLP, model serving, information retrieval, RAG and LLM evaluation.
+  - **Application:** frontend, mobile, backend, TypeScript, Rust and Python.
+  - **Science:** statistics, research methodology and numerical methods.
+- Deeper versions of 25 existing skills: new reference files, expanded workflows, verification and failure modes, and specialist routing tables in `security-engineering`, `cloud-platform-engineering`, `data-engineering`, `database-engineering`, `ml-engineering` and `scientific-computing`.
+- 162 new and 75 rewritten evaluation scenarios (567 in total).
+- A "Specialist capabilities" section in the selection guide.
+- 14 source records for the fixed third-party corpus.
+- Verification and deepening pass:
+  - 105 business, design, quality and physical-engineering skills rewritten to specialist depth, with worked examples, decision tables and linked reference files: finance, audit and governance; strategy and operations; marketing, brand and SEO; sales and revenue operations; customer service; people; supply chain; software design; quality and assurance; physical engineering. There are now 283 reference files.
+  - The 79 specialist and deepened engineering skills were rechecked against current primary documentation, and version-sensitive facts were corrected. Examples: password length and session rules in current digital identity guidance, RSA/ECC deprecation dates, Lambda and Azure Functions limits, PostgreSQL behaviour by version, scikit-learn 1.10 and MLflow 3 APIs, the ONNX exporter default, React 19 and TypeScript 6 changes, and the five DORA metrics.
+  - Python, TypeScript, Rust and C code examples were run or compiled where a toolchain was available; failures and wrong worked numbers were fixed.
+  - Every `SKILL.md` is now at most 20 KB. `testing-engineering` maps to five sources.
+  - 188 source records added (312 in total), chosen from standards, regulators, official documentation, peer-reviewed research and open textbooks. Paid standards are described from public overview pages only, and their registry caveats say so.
+  - 369 evaluation scenarios rewritten to match the deeper content (567 in total).
+  - A six-scenario blind pilot comparing answers with and without skills, recorded in `evaluations/pilot-2026-12.md`.
+- `THIRD_PARTY_NOTICES.md` and `evidence/third-party-sources.yaml`, recording the licence, licence evidence, inspected material, treatment and integrated skills for each third-party source. E2 reproduces no third-party text, code or assets.
+- Validator checks:
+  - every file in a skill folder is linked from that skill;
+  - no symlinks are allowed inside `skills/`;
+  - every third-party source record names a registered source, records `reproduction: none`, and points only to existing skills.
 
 ### Changed
 - Rebranded as E2 — Engineering Excellence Framework with an E² logo (PNG) and an agent-led installation section.

@@ -34,7 +34,7 @@ Prefer to script it? See the [install guide](adapters/README.md). Agents discove
 
 | | |
 |---|---|
-| **135 skills** | Engineering, product, marketing, sales, customer, finance, people, operations and governance |
+| **189 skills** | Engineering, security, cloud, data, AI/ML, product, marketing, sales, customer, finance, people, operations and governance, with specialist skills for the deep technical work |
 | **20 playbooks** | End-to-end processes such as idea-to-launch, incident-to-restoration, lead-to-cash and procure-to-pay |
 | **15 sector packs** | Industry guidance from software/SaaS and banking to healthcare, automotive and public sector |
 

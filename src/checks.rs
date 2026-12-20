@@ -266,6 +266,9 @@ pub fn repo(root: &Path) -> bool {
         }
     }
 
+    skill_assets(root, &seen, &mut errors);
+    third_party_records(root, &source_ids, &seen, &mut errors);
+
     for file in [
         "README.md",
         "AGENTS.md",
@@ -294,6 +297,113 @@ pub fn repo(root: &Path) -> bool {
     }
     println!("PASS: repository structure and skill metadata are valid");
     true
+}
+
+fn collect_files(dir: &Path, out: &mut Vec<std::path::PathBuf>, errors: &mut Vec<String>) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        match entry.file_type() {
+            Ok(kind) if kind.is_symlink() => {
+                errors.push(format!("symlink not allowed in skills: {}", path.display()))
+            }
+            Ok(kind) if kind.is_dir() => collect_files(&path, out, errors),
+            Ok(_) => out.push(path),
+            Err(e) => errors.push(format!("{}: {e}", path.display())),
+        }
+    }
+}
+
+/// Every supporting file in a skill must be linked from that skill's Markdown,
+/// so exported skills carry no orphaned or unreviewed assets.
+fn skill_assets(root: &Path, skills: &BTreeSet<String>, errors: &mut Vec<String>) {
+    let target = Regex::new(r"\]\(([^)\s#]+)").unwrap();
+    for name in skills {
+        let dir = root.join("skills").join(name);
+        let mut files = Vec::new();
+        collect_files(&dir, &mut files, errors);
+        let mut linked = BTreeSet::new();
+        for md in files
+            .iter()
+            .filter(|p| p.extension().is_some_and(|e| e == "md"))
+        {
+            let base = md.parent().unwrap_or(&dir);
+            for c in target.captures_iter(&read(md).unwrap_or_default()) {
+                let link = &c[1];
+                if !link.contains("://") {
+                    linked.insert(crate::util::normalize(&base.join(link)));
+                }
+            }
+        }
+        for file in files.iter().filter(|p| !p.ends_with("SKILL.md")) {
+            if !linked.contains(&crate::util::normalize(file)) {
+                errors.push(format!(
+                    "{}: orphaned skill asset; link it from the skill or remove it",
+                    rel(root, file)
+                ));
+            }
+        }
+    }
+}
+
+/// Licence and integration records for third-party sources whose knowledge E2 absorbed.
+fn third_party_records(
+    root: &Path,
+    source_ids: &BTreeSet<&str>,
+    skills: &BTreeSet<String>,
+    errors: &mut Vec<String>,
+) {
+    let path = root.join("evidence/third-party-sources.yaml");
+    let Ok(text) = read(&path) else {
+        errors.push("missing required file: evidence/third-party-sources.yaml".into());
+        return;
+    };
+    let list_line = Regex::new(r"(?m)^    integrated_into: \[(.*?)\]$").unwrap();
+    let mut seen = BTreeSet::new();
+    for block in blocks_after(&text, "  - id: ") {
+        let id = block.lines().next().unwrap_or("").trim().to_string();
+        if !source_ids.contains(id.as_str()) {
+            errors.push(format!(
+                "third-party-sources: {id} is not in the source registry"
+            ));
+        }
+        if !seen.insert(id.clone()) {
+            errors.push(format!("third-party-sources: duplicate record {id}"));
+        }
+        for field in [
+            "licence",
+            "licence_evidence",
+            "reproduction",
+            "treatment",
+            "inspected",
+        ] {
+            if !block
+                .lines()
+                .any(|l| l.starts_with(&format!("    {field}:")))
+            {
+                errors.push(format!("third-party-sources: {id} missing {field}"));
+            }
+        }
+        if !block.lines().any(|l| l == "    reproduction: none") {
+            errors.push(format!(
+                "third-party-sources: {id} reproduces third-party text; record notices and a reviewed licence decision first"
+            ));
+        }
+        match list_line.captures(block) {
+            Some(c) => {
+                for skill in c[1].split(',').map(str::trim).filter(|s| !s.is_empty()) {
+                    if !skills.contains(skill) {
+                        errors.push(format!(
+                            "third-party-sources: {id} maps to unknown skill {skill}"
+                        ));
+                    }
+                }
+            }
+            None => errors.push(format!("third-party-sources: {id} missing integrated_into")),
+        }
+    }
 }
 
 /// Evaluation scenario inventory; does not run an agent.
@@ -570,6 +680,7 @@ pub fn sectors(root: &Path) -> bool {
         errors.push("duplicate sector IDs".into());
     }
     let mut total = 0;
+    let named = Regex::new(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`").unwrap();
     for sector in &sectors {
         let id = disp(sector.get("id"));
         let path = root.join("sectors").join(disp(sector.get("path")));
@@ -601,6 +712,14 @@ pub fn sectors(root: &Path) -> bool {
         }
         if !text.contains("## Sector-specific control instantiation") {
             errors.push(format!("{id}: missing control instantiation guidance"));
+        }
+        if let Some(crosswalk) = section(&text, "## Connected specialist skills", false) {
+            for c in named.captures_iter(crosswalk) {
+                let name = &c[1];
+                if !root.join("skills").join(name).join("SKILL.md").is_file() {
+                    errors.push(format!("{id}: unknown specialist skill {name}"));
+                }
+            }
         }
         let eval_path = root.join(disp(sector.get("evaluation_file")));
         if !eval_path.is_file() {

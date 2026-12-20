@@ -57,6 +57,10 @@ The sector pack does not determine which law, standard, permit or certification 
 ## Connected universal playbooks
 Use the process routing guide to select applicable value streams. Typical connections include strategy-to-execution, requirement-to-verified-delivery, procure-to-pay, supplier-to-performance, incident-to-restoration, risk-to-control-assurance, asset-to-retirement, data-to-decision and knowledge-to-capability.
 
+## Connected specialist skills
+
+These universal specialist skills supply the technical method for this sector's common work: `safety-critical-engineering`, `embedded-systems`, `robotics-control-engineering`, `numerical-methods`, `secure-code-review`, `software-supply-chain-security`, `root-cause-analysis`. They are sector-neutral. This pack adds the sector's obligations, evidence and authority boundaries on top; where the two differ, the stricter sector requirement applies.
+
 ## Lifecycle execution matrix
 
 Use this matrix to instantiate a site-, product- and jurisdiction-specific control plan. It is an operational decomposition of this sector pack, not an assertion that every control is legally required.

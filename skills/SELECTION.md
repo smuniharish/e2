@@ -100,6 +100,177 @@ Use `engineering-foundations` as the general starting point. Load only the disci
 | Controlled documents, retention or legal holds | `document-record-management`, `knowledge-management`, `legal-contract-management`, `privacy-engineering` |
 | Regulated or industry-specific work | `professional-foundations` plus applicable sector skills, current official standards/regulations and qualified domain reviewers |
 
+## Specialist capabilities
+
+Use these rows when a task needs specialist depth. Load the domain router first when one exists (`security-engineering`, `cloud-platform-engineering`, `data-engineering`, `database-engineering`, `ml-engineering`, `scientific-computing`), then only the specialists the task actually touches. For work spanning several specialists, `multi-agent-coordination` describes how to split ownership and integrate results.
+
+### Application security
+
+| Task signal | Skills to consider |
+|---|---|
+| Designing a feature, service or integration that adds trust boundaries, external inputs or sensitive data | `threat-modeling`, `security-engineering`, `architecture-engineering` |
+| Building attack trees, abuse cases or a threat register; updating a threat model after design change | `threat-modeling`, `security-testing` |
+| Security review of a pull request, diff or module; source-to-sink tracing; triaging static-analysis findings | `secure-code-review`, `code-review` |
+| Fixing or preventing injection, XSS, CSRF, SSRF, XXE, unsafe deserialization, file upload, path traversal or open redirect | `web-application-security`, `secure-code-review` |
+| Setting CSP, security headers, cookie flags or CORS policy | `web-application-security`, `frontend-engineering` |
+| API authorization (object, function or property level), mass assignment, rate limits, JWT validation, GraphQL limits or webhook verification | `api-security`, `api-engineering` |
+| Login, password storage, MFA, passkeys, sessions, account recovery, OAuth 2.0 or OIDC integration | `identity-access-management`, `cryptography-engineering` |
+| Choosing or implementing RBAC, ABAC or relationship-based authorization and policy enforcement points; service identities | `identity-access-management`, `api-security` |
+| Security test planning, authorization test matrices, fuzzing, DAST/SAST/SCA selection, scanner output triage or pentest scoping | `security-testing`, `testing-engineering` |
+| Choosing a security verification level, defining security requirements or routing an unclear security request | `security-engineering`, `threat-modeling` |
+| Selecting algorithms, AEAD, key management, TLS configuration or secure randomness | `cryptography-engineering`, `security-engineering` |
+
+### Security operations, supply chain and AI security
+
+| Task signal | Skills to consider |
+|---|---|
+| Storing, injecting, rotating or revoking credentials, API keys, certificates or tokens; secret leaked in code or logs | `secrets-management`, `security-incident-response` |
+| CI secrets, workload identity federation, removing static cloud keys from pipelines | `secrets-management`, `software-supply-chain-security` |
+| Build provenance, artifact signing, SBOMs, pinned CI actions, untrusted pull request workflows, registry or typosquat risk | `software-supply-chain-security`, `dependency-engineering` |
+| Hardening container images, Pod Security Standards, securityContext, Kubernetes RBAC, NetworkPolicy, admission control | `container-kubernetes-security`, `kubernetes-engineering` |
+| Cloud IAM least privilege, organisation guardrails, public exposure, cloud logging and detection, IaC policy scanning | `cloud-security`, `infrastructure-as-code` |
+| Scanner findings backlog, CVE triage and prioritisation, remediation SLAs, risk acceptance, researcher disclosure reports | `vulnerability-management`, `dependency-engineering` |
+| Suspected compromise, data exposure, malware, evidence preservation, breach communication and notification escalation | `security-incident-response`, `incident-management` |
+| Prompt injection, agent tool permissions, LLM output handling, RAG access control, model or dataset supply chain, AI red-teaming | `llm-agent-security`, `agent-engineering` |
+| Personal data inventory, minimisation, pseudonymisation or anonymisation, retention and deletion, privacy impact assessment | `privacy-engineering` |
+| Lockfiles, dependency update policy, vulnerable or abandoned packages, licence compliance | `dependency-engineering`, `latest-compatible-dependencies` |
+
+### Software engineering methods
+
+| Task signal | Skills to consider |
+|---|---|
+| Turn a feature idea into a written spec with acceptance criteria and an implementation plan before coding | `specification-driven-development`, `requirements-engineering` |
+| Execute a multi-step implementation plan with checkpoints and keep spec, tests and code in sync | `specification-driven-development`, `testing-engineering` |
+| Model a complex business domain, define bounded contexts, aggregates, invariants or domain events | `domain-driven-design`, `software-design` |
+| Integrate with a legacy or external model through an anti-corruption layer or context map | `domain-driven-design`, `architecture-engineering` |
+| Identify, quantify, prioritise or communicate technical debt; build a debt register or paydown plan | `technical-debt-management`, `refactoring` |
+| Find the root cause of an incident, defect escape or recurring problem; fishbone, fault tree, 5 whys, corrective actions | `root-cause-analysis`, `incident-management` |
+| Write a blameless postmortem with verified causal hypotheses and preventive actions with owners | `root-cause-analysis`, `quality-process-improvement` |
+| Review a pull request or respond to review feedback | `code-review`, `secure-code-review` |
+| Reproduce, bisect and fix a bug or intermittent failure at its root cause | `debugging`, `root-cause-analysis` |
+| Design a test strategy, fix flaky tests, add property-based, fuzz, contract or mutation tests | `testing-engineering` |
+| Restructure code safely, get legacy code under test, strangler fig or expand-contract migration | `refactoring`, `testing-engineering` |
+
+### Systems, concurrency and production operations
+
+| Task signal | Skills to consider |
+|---|---|
+| Threads, async tasks, locks, atomics, deadlocks, data races, flaky concurrent tests, thread pool or queue sizing | `concurrency-engineering`, `testing-engineering` |
+| Memory growth, OOM kills, leaks, too many open files, connection pool exhaustion, cache bounds, heap profiling, GC tuning | `memory-resource-management`, `performance-engineering` |
+| Container memory and CPU requests and limits, runtime heap settings inside containers | `memory-resource-management`, `kubernetes-engineering` |
+| Active outage or degradation, declaring incidents, incident roles, status updates, escalation | `incident-management`, `debugging` |
+| Writing or reviewing a postmortem, tracking incident action items, on-call load and health | `incident-management`, `root-cause-analysis` |
+| Launch or GA readiness review, rollout plan, go/no-go decision, handing a service to on-call | `production-readiness`, `reliability-engineering`, `release-engineering` |
+| Contract-first API design, error model, pagination, idempotency keys, ETags, rate limits, webhooks, API versioning | `api-engineering`, `api-security` |
+| Retries, timeouts, delivery semantics, outbox, sagas, consensus, leader election, fencing, partitioning | `distributed-systems`, `concurrency-engineering` |
+
+### Cloud providers, storage, recovery and cost
+
+| Task signal | Skills to consider |
+|---|---|
+| AWS accounts, Organizations, SCPs, IAM roles and policies, VPC design, EC2/ECS/EKS/Lambda choice, S3/RDS/DynamoDB on AWS | `aws-engineering`, `cloud-platform-engineering`, `identity-access-management` |
+| Azure management groups, subscriptions, Entra ID, managed identities, Azure Policy, VNets, private endpoints, AKS/App Service/Container Apps choice | `azure-engineering`, `cloud-platform-engineering`, `identity-access-management` |
+| Cloud bill growth, unit economics, tagging and cost allocation, rightsizing, commitment discounts, egress costs, FinOps, budgets and anomaly alerts | `cloud-cost-optimization`, `capacity-planning`, `financial-planning-analysis` |
+| Block vs file vs object storage, IOPS/throughput sizing, filesystems, snapshots, lifecycle tiering, retention and immutability (WORM), erasure coding | `storage-engineering`, `database-engineering`, `disaster-recovery-engineering` |
+| RPO/RTO, DR strategy (backup-restore, pilot light, warm standby, active-active), backup design, restore tests, failover and failback runbooks | `disaster-recovery-engineering`, `business-continuity`, `reliability-engineering` |
+| Demand forecasting, load testing to saturation, headroom and N+1/N+2, Little's Law, quotas, autoscaling policy, capacity lead times | `capacity-planning`, `performance-engineering`, `cloud-cost-optimization` |
+| Landing zone, multi-account or multi-subscription tenancy, region and zone strategy, well-architected review across providers | `cloud-platform-engineering`, `aws-engineering`, `azure-engineering` |
+| SLIs, SLOs, error budgets, burn-rate alerting, load shedding, graceful degradation, retry storms and overload | `reliability-engineering`, `service-level-management`, `observability-engineering` |
+
+### Containers, Kubernetes, infrastructure as code and delivery
+
+| Task signal | Skills to consider |
+|---|---|
+| Kubernetes manifests, probes, requests/limits, PDB, HPA, scheduling, CrashLoopBackOff or Pending pods | `kubernetes-engineering`, `container-engineering`, `container-kubernetes-security` |
+| Ingress, Gateway API, service mesh or in-cluster traffic splitting | `kubernetes-engineering`, `networking-engineering` |
+| Dockerfile, image size, multi-stage builds, PID 1 and signal handling | `container-engineering`, `software-supply-chain-security` |
+| Terraform or OpenTofu modules, remote state, drift, plan review, moved/import blocks | `infrastructure-as-code`, `cloud-platform-engineering`, `secrets-management` |
+| Internal developer platform, golden paths, self-service templates, developer experience metrics | `platform-engineering`, `devops-delivery`, `product-management` |
+| CI/CD pipeline, artefact promotion, canary or blue/green, feature flags, GitOps | `devops-delivery`, `release-engineering`, `kubernetes-engineering` |
+| SLO burn-rate alerts, cardinality, structured logs, trace propagation, OpenTelemetry | `observability-engineering`, `service-level-management` |
+| DNS records and TTLs, load balancing, TLS termination, CDN caching, connection draining | `networking-engineering`, `web-application-security` |
+
+### Data engineering and databases
+
+| Task signal | Skills to consider |
+|---|---|
+| Data checks, data contracts, schema compatibility, quarantine/dead-letter rows, volume or distribution anomalies, lineage and data incidents | `data-quality-engineering`, `data-engineering` |
+| Streaming pipelines, event time and watermarks, windowing, stateful processing, exactly-once or idempotent sinks, Kafka-style consumer groups, CDC, replay | `stream-processing`, `data-engineering` |
+| Normalisation, star or snowflake schemas, fact grain, conformed and slowly changing dimensions, data vault, lakehouse tables, raw/staged/mart layering | `data-modeling`, `data-engineering` |
+| PostgreSQL schema, indexes, EXPLAIN ANALYZE, vacuum and bloat, locking, online migrations, pooling, partitioning, replication, PITR | `postgresql-engineering`, `database-engineering` |
+| Choosing a data store, transactions and isolation anomalies, query plans, migrations, replication, sharding, caching or vector indexes | `database-engineering` |
+| Batch ingestion, ETL vs ELT, orchestration DAGs, backfills, skew and shuffles, data governance and lineage | `data-engineering` |
+
+### AI approach selection, classical ML and MLOps
+
+| Task signal | Skills to consider |
+|---|---|
+| Deciding whether to use rules, classical ML, deep learning, search, an LLM, RAG, fine-tuning or an agent | `ai-solution-selection`, `ml-engineering` |
+| AI feature cost and latency estimation or simplifying an over-engineered AI feature | `ai-solution-selection`, `llm-engineering` |
+| Tabular prediction model, scikit-learn pipeline, cross-validation, leakage audit, calibration or threshold tuning | `classical-machine-learning`, `ml-engineering` |
+| Suspiciously high offline model score or imbalanced classification metrics | `classical-machine-learning`, `data-quality-engineering` |
+| Model experiment tracking, registry, promotion, shadow or canary rollout, rollback | `mlops`, `release-engineering` |
+| Production model drift, retraining policy, delayed labels or model card | `mlops`, `observability-engineering` |
+| End-to-end ML lifecycle or evaluation design spanning several stages | `ml-engineering`, `classical-machine-learning`, `mlops` |
+
+### Deep learning, vision, language and serving
+
+| Task signal | Skills to consider |
+|---|---|
+| Neural network training loop, PyTorch DataLoader, mixed precision, NaN loss, CUDA out of memory, DDP or FSDP, GPU profiling | `deep-learning-engineering`, `ml-engineering`, `performance-engineering` |
+| Speech recognition, audio classification, or multimodal (image plus text) model training | `deep-learning-engineering`, `natural-language-processing`, `computer-vision` |
+| Image classification, object detection, segmentation, keypoints or OCR model; labelling, augmentation, mAP, IoU or Dice | `computer-vision`, `deep-learning-engineering`, `data-quality-engineering` |
+| Vision model fails on new cameras, sites or lighting; edge deployment of a vision model | `computer-vision`, `model-serving-inference` |
+| Text classification, NER, entailment or zero-shot labelling; tokenisation, Hugging Face fine-tuning, macro-F1, BLEU or ROUGE | `natural-language-processing`, `deep-learning-engineering`, `classical-machine-learning` |
+| Multilingual text model or benchmark contamination concerns | `natural-language-processing`, `llm-evaluation` |
+| Deploying a model for batch, online, streaming or edge inference; p99 latency, dynamic batching, autoscaling, model rollout | `model-serving-inference`, `mlops`, `performance-engineering` |
+| Model export to ONNX or torch.export, quantisation, pruning or distillation with accuracy checks | `model-serving-inference`, `deep-learning-engineering` |
+| LLM serving capacity, KV cache memory, TTFT and inter-token latency, continuous batching, speculative decoding, cost per token | `model-serving-inference`, `llm-engineering`, `capacity-planning`, `cloud-cost-optimization` |
+
+### Retrieval, RAG, LLM and agent engineering
+
+| Task signal | Skills to consider |
+|---|---|
+| Search relevance, BM25, analyzers, embeddings, vector or ANN index tuning (HNSW, IVF, PQ), hybrid retrieval, reranking or retrieval metrics (recall@k, MRR, nDCG) | `information-retrieval`, `llm-evaluation`, `performance-engineering` |
+| Retrieval-augmented generation: ingestion, chunking, grounded answers with citations, no-answer handling, re-indexing, retrieval-time permissions or injection in retrieved content | `rag-engineering`, `information-retrieval`, `llm-evaluation`, `llm-agent-security` |
+| Evaluating LLM features: eval datasets, model-graded rubrics and judge calibration, pairwise comparisons, confidence intervals, CI regression suites, model or prompt swap decisions | `llm-evaluation`, `statistical-analysis`, `llm-engineering` |
+| Prompt design, structured outputs and JSON schemas, tool or function calling contracts, context management, model selection or token cost estimation | `llm-engineering`, `llm-evaluation`, `llm-agent-security` |
+| Agent architecture choice (workflow vs agent, orchestrator-workers, evaluator-optimizer), agent memory, tool permission tiers, approval gates and budgets | `agent-engineering`, `llm-agent-security`, `llm-evaluation` |
+| Splitting work across subagents: decomposition, file ownership, task contracts, handoff reports and verifying delegated output | `multi-agent-coordination`, `agent-engineering` |
+
+### Frontend, mobile, TypeScript and accessibility
+
+| Task signal | Skills to consider |
+|---|---|
+| Web UI components, state placement, rendering mode (CSR/SSR/SSG/ISR/streaming), Core Web Vitals, frontend testing | `frontend-engineering`, `accessibility-engineering`, `typescript-engineering` |
+| XSS-safe rendering, Content Security Policy, browser-side security review | `frontend-engineering`, `web-application-security` |
+| iOS/Android/React Native/Flutter app, offline sync, mobile performance, store release | `mobile-engineering`, `accessibility-engineering`, `release-engineering` |
+| Secure on-device storage, deep links, push notifications | `mobile-engineering`, `identity-access-management`, `secrets-management` |
+| TypeScript type design, strict tsconfig, runtime validation at boundaries, async/promise bugs, ESM/CJS interop | `typescript-engineering`, `frontend-engineering`, `backend-engineering` |
+| WCAG 2.2 AA audit, keyboard/focus, ARIA, contrast, screen reader testing | `accessibility-engineering`, `frontend-engineering`, `mobile-engineering` |
+
+### Backend, Rust and Python
+
+| Task signal | Skills to consider |
+|---|---|
+| Build or change an HTTP/RPC service, queue consumer, worker or scheduled job; idempotency, outbox, timeouts, pooling, graceful shutdown, health endpoints | `backend-engineering`, `api-engineering`, `observability-engineering` |
+| Choose between a modular monolith and separate services; multi-tenant isolation in a shared database | `backend-engineering`, `distributed-systems`, `architecture-engineering` |
+| Write, review or debug Rust code; borrow-checker, lifetime, Send/Sync or async errors; unsafe review; cargo, clippy, features, workspaces, MSRV | `rust-engineering`, `concurrency-engineering` |
+| Write, review or debug Python code; pyproject packaging, lockfiles, typing with mypy or pyright, pytest | `python-engineering`, `testing-engineering` |
+| Python concurrency (GIL, threads, multiprocessing, asyncio), profiling, pandas memory or performance problems | `python-engineering`, `performance-engineering` |
+| Python security issues such as shell=True, pickle, yaml.load or unsafe archive extraction | `python-engineering`, `secure-code-review` |
+
+### Statistics, research methods and numerical computing
+
+| Task signal | Skills to consider |
+|---|---|
+| Hypothesis tests, confidence intervals, effect sizes, power, regression diagnostics or A/B test analysis | `statistical-analysis`, `data-analytics` |
+| Causal effect estimation from observational or quasi-experimental data | `statistical-analysis`, `research-methodology` |
+| Designing a study, experiment protocol, survey or benchmark comparison; validity threats; pre-registration | `research-methodology`, `statistical-analysis` |
+| Comparing ML or AI systems against a baseline with controlled, reproducible experiments | `research-methodology`, `llm-evaluation`, `classical-machine-learning` |
+| Floating-point error, ill-conditioned linear systems, root finding, quadrature, ODE stiffness or optimiser convergence | `numerical-methods`, `scientific-computing` |
+| Verifying numerical code with manufactured solutions or convergence-order tests | `numerical-methods`, `scientific-computing` |
+
 ## Selection rules
 
 1. Start with the user's actual task and acceptance criteria, not the skill catalogue.

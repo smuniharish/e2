@@ -731,3 +731,56 @@ fn release_version_and_manifest_are_consistent() {
         assert!(root().join(relative).is_file(), "{relative}");
     }
 }
+
+fn copy_tree(from: &Path, to: &Path) {
+    fs::create_dir_all(to).unwrap();
+    for entry in fs::read_dir(from).unwrap().filter_map(Result::ok) {
+        let name = entry.file_name();
+        if [".git", "target"].contains(&name.to_str().unwrap_or("")) {
+            continue;
+        }
+        let path = entry.path();
+        if path.is_dir() {
+            copy_tree(&path, &to.join(&name));
+        } else {
+            fs::copy(&path, to.join(&name)).unwrap();
+        }
+    }
+}
+
+#[test]
+fn repo_check_rejects_orphaned_skill_assets_and_bad_third_party_records() {
+    let tmp = TempDir::new();
+    copy_tree(root(), tmp.path());
+    let validate = || {
+        Command::new(env!("CARGO_BIN_EXE_e2"))
+            .args(["--root", tmp.arg(), "validate", "repo"])
+            .output()
+            .unwrap()
+    };
+    assert_success(&validate());
+
+    let orphan = tmp.path().join("skills/debugging/references/unlinked.md");
+    fs::write(&orphan, "# Unlinked\n").unwrap();
+    let output = validate();
+    assert!(!output.status.success());
+    assert!(stdout(&output).contains("orphaned skill asset"));
+    fs::remove_file(&orphan).unwrap();
+
+    let records = tmp.path().join("evidence/third-party-sources.yaml");
+    let text = fs::read_to_string(&records).unwrap().replacen(
+        "    integrated_into: [",
+        "    integrated_into: [no-such-skill, ",
+        1,
+    );
+    fs::write(
+        &records,
+        text.replacen("    reproduction: none", "    reproduction: full", 1),
+    )
+    .unwrap();
+    let output = validate();
+    assert!(!output.status.success());
+    let out = stdout(&output);
+    assert!(out.contains("maps to unknown skill no-such-skill"), "{out}");
+    assert!(out.contains("reproduces third-party text"), "{out}");
+}

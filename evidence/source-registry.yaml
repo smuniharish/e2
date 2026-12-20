@@ -995,3 +995,1821 @@ sources:
     url: https://osv.dev/
     redistribution: link_only
     caveat: Coverage varies by ecosystem; absence of an advisory is not evidence that a version is safe.
+  - id: openai-plugins
+    title: OpenAI Codex plugins
+    publisher: OpenAI
+    type: public_repository
+    evidence: E4
+    domains: [agent-tooling, developer-experience, security-review]
+    url: https://github.com/openai/plugins
+    redistribution: no_root_licence_independent_authoring_only
+    caveat: No repository-level licence; some plugins carry their own licence files. Treat examples as vendor practice, not standards.
+  - id: openai-skills
+    title: OpenAI skills (deprecated)
+    publisher: OpenAI
+    type: public_repository
+    evidence: E4
+    domains: [agent-tooling]
+    url: https://github.com/openai/skills
+    redistribution: no_root_licence_independent_authoring_only
+    caveat: Deprecated by its publisher in favour of the plugins repository; do not use as a current reference.
+  - id: github-awesome-copilot
+    title: Awesome GitHub Copilot customizations
+    publisher: GitHub community
+    type: public_repository
+    evidence: E4
+    domains: [agent-tooling, software-engineering]
+    url: https://github.com/github/awesome-copilot
+    redistribution: mit_with_notice
+    caveat: Community contributions of uneven depth and quality; inclusion is not a quality endorsement.
+  - id: obra-superpowers
+    title: Superpowers agent skills
+    publisher: Jesse Vincent
+    type: public_repository
+    evidence: E4
+    domains: [agent-tooling, debugging, testing, planning]
+    url: https://github.com/obra/superpowers
+    redistribution: mit_with_notice
+    caveat: Opinionated practitioner workflow; adapt rigidity to task risk.
+  - id: vercel-agent-skills
+    title: Vercel agent skills
+    publisher: Vercel
+    type: public_repository
+    evidence: E4
+    domains: [frontend, react, web-performance]
+    url: https://github.com/vercel-labs/agent-skills
+    redistribution: no_root_licence_independent_authoring_only
+    caveat: No repository licence file; vendor guidance oriented to its own platform and React ecosystem.
+  - id: murphyagi-awesome-claude-skills
+    title: Awesome Claude Skills (murphyagi)
+    publisher: murphyagi community
+    type: community_index
+    evidence: E5
+    domains: [agent-tooling]
+    url: https://github.com/murphyagi/awesome-claude-skills
+    redistribution: mit_with_notice
+    caveat: Discovery index only; listed entries are not reviewed for quality or security.
+  - id: composio-awesome-claude-skills
+    title: Awesome Claude Skills (Composio)
+    publisher: ComposioHQ
+    type: community_index
+    evidence: E5
+    domains: [agent-tooling]
+    url: https://github.com/ComposioHQ/awesome-claude-skills
+    redistribution: no_root_licence_independent_authoring_only
+    caveat: Discovery index only; listed entries are not reviewed for quality or security.
+  - id: owasp-api-security
+    title: OWASP API Security Top 10
+    publisher: OWASP Foundation
+    type: awareness_document
+    evidence: E2
+    domains: [security, api]
+    url: https://github.com/OWASP/API-Security
+    redistribution: cc-by-sa-4.0_independent_authoring_only
+    caveat: Awareness ranking, not a verification standard; pair with testable requirements.
+  - id: owasp-cheat-sheets
+    title: OWASP Cheat Sheet Series
+    publisher: OWASP Foundation
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security]
+    url: https://cheatsheetseries.owasp.org/
+    redistribution: cc-by-sa-4.0_independent_authoring_only
+    caveat: Community-maintained; individual sheets vary in currency. Confirm against the current platform and library documentation.
+  - id: azure-well-architected
+    title: Azure Well-Architected Framework
+    publisher: Microsoft
+    type: industry_framework
+    evidence: E2
+    domains: [cloud, architecture, reliability, security, cost]
+    url: https://learn.microsoft.com/en-us/azure/well-architected/
+    redistribution: link_only
+    caveat: Provider framework; recommendations assume Azure services and terminology.
+  - id: kubernetes-docs
+    title: Kubernetes documentation
+    publisher: The Kubernetes Authors / CNCF
+    type: product_documentation
+    evidence: E2
+    domains: [kubernetes, containers, platform, security]
+    url: https://kubernetes.io/docs/
+    redistribution: cc-by-4.0_independent_authoring_only
+    caveat: Behaviour changes between minor releases; confirm against the cluster's version and distribution.
+  - id: huggingface-transformers-docs
+    title: Hugging Face Transformers documentation
+    publisher: Hugging Face
+    type: product_documentation
+    evidence: E2
+    domains: [ml, nlp, llm, inference]
+    url: https://huggingface.co/docs/transformers/
+    redistribution: apache-2.0_independent_authoring_only
+    caveat: Library APIs change frequently; verify against the installed version.
+  - id: scikit-learn-user-guide
+    title: scikit-learn user guide
+    publisher: scikit-learn developers
+    type: product_documentation
+    evidence: E2
+    domains: [ml, statistics, evaluation]
+    url: https://scikit-learn.org/stable/user_guide.html
+    redistribution: bsd-3-clause_independent_authoring_only
+    caveat: Library documentation; method suitability still depends on the data and problem.
+  - id: pytorch-docs
+    title: PyTorch documentation
+    publisher: PyTorch Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [ml, deep-learning, performance]
+    url: https://pytorch.org/docs/stable/
+    redistribution: bsd-style_independent_authoring_only
+    caveat: APIs and defaults change between releases; verify against the installed version and hardware.
+  - id: nist-sp-800-63-4
+    title: "Digital Identity Guidelines (SP 800-63-4), including SP 800-63B-4 Authentication and Authenticator Management"
+    publisher: "NIST"
+    type: government_standards_guidance
+    evidence: E1
+    domains: [identity, authentication, security]
+    url: https://pages.nist.gov/800-63-4/
+    redistribution: link_only
+    caveat: "Normative for US federal systems at stated assurance levels; others adopt it as guidance, so map its assurance levels to your own risk assessment and check for revisions."
+  - id: mozilla-server-side-tls
+    title: "Mozilla Server Side TLS guidelines and SSL Configuration Generator"
+    publisher: "Mozilla"
+    type: practitioner_guidance
+    evidence: E4
+    domains: [cryptography, networking, security]
+    url: https://ssl-config.mozilla.org/
+    redistribution: link_only
+    caveat: "Versioned practitioner profiles for TLS server configuration; confirm compliance-driven requirements such as FIPS separately and re-check when the guideline version changes."
+  - id: first-cvss-v4
+    title: Common Vulnerability Scoring System version 4.0
+    publisher: FIRST
+    type: industry_standard
+    evidence: E2
+    domains: [security, vulnerabilities]
+    url: https://www.first.org/cvss/v4.0/
+    redistribution: link_only
+    caveat: CVSS measures technical severity, not risk; record which version and metric groups (B, BT, BE, BTE) a score uses.
+  - id: first-epss
+    title: Exploit Prediction Scoring System
+    publisher: FIRST
+    type: community_dataset
+    evidence: E3
+    domains: [security, vulnerabilities]
+    url: https://www.first.org/epss/
+    redistribution: link_only
+    caveat: Daily 30-day exploitation probability for published CVEs; a prioritisation input, not a verdict, and model versions change.
+  - id: nist-sp-800-61r3
+    title: Incident Response Recommendations and Considerations for Cybersecurity Risk Management (SP 800-61 Rev. 3)
+    publisher: NIST
+    type: government_guidance
+    evidence: E1
+    domains: [security, incident-response]
+    url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    redistribution: link_only
+    caveat: Rev. 3 (April 2025) supersedes Rev. 2 and organises incident response around CSF 2.0 functions; it no longer gives detailed handling procedures.
+  - id: kyverno-docs
+    title: Kyverno documentation
+    publisher: CNCF Kyverno project
+    type: product_documentation
+    evidence: E2
+    domains: [kubernetes, security, supply-chain]
+    url: https://kyverno.io/docs/
+    redistribution: link_only
+    caveat: Policy types change between releases (CEL-based ImageValidatingPolicy stable and legacy ClusterPolicy deprecated in 1.18); check the installed version.
+  - id: github-actions-security-docs
+    title: GitHub Actions security, OIDC and artifact attestation documentation
+    publisher: GitHub
+    type: product_documentation
+    evidence: E2
+    domains: [ci-cd, security, supply-chain]
+    url: https://docs.github.com/en/actions/how-tos/secure-your-work
+    redistribution: link_only
+    caveat: Product behaviour, action versions and claim formats change; verify against current documentation.
+  - id: azure-architecture-ddd
+    title: "Use tactical DDD to design microservices"
+    publisher: Microsoft
+    type: product_documentation
+    evidence: E2
+    domains: [software-design, architecture, microservices]
+    url: https://learn.microsoft.com/en-us/azure/architecture/microservices/model/tactical-domain-driven-design
+    redistribution: link_only
+    caveat: "Azure Architecture Center guidance; patterns are platform-neutral but examples assume a microservices context."
+  - id: asq-root-cause-analysis
+    title: "What is Root Cause Analysis (RCA)?"
+    publisher: "American Society for Quality"
+    type: professional_method_guidance
+    evidence: E2
+    domains: [quality, reliability, operations]
+    url: https://asq.org/quality-resources/root-cause-analysis
+    redistribution: link_only
+    caveat: "Overview of method families; depth of analysis should match the impact and recurrence risk of the problem."
+  - id: finops-framework
+    title: FinOps Framework
+    publisher: FinOps Foundation (Linux Foundation)
+    type: professional_framework
+    evidence: E3
+    domains: [cloud, cost, finance, operations]
+    url: https://www.finops.org/framework/
+    redistribution: link_only
+    caveat: Practitioner-body operating model for cloud financial management; it is not a technical specification, so verify provider pricing and discount mechanics against provider documentation.
+  - id: terraform-docs
+    title: Terraform documentation
+    publisher: HashiCorp
+    type: product_documentation
+    evidence: E2
+    domains: [infrastructure-as-code, cloud, delivery]
+    url: https://developer.hashicorp.com/terraform/docs
+    redistribution: link_only
+    caveat: Behaviour and language features change between minor releases; confirm against the installed Terraform and provider versions.
+  - id: opentofu-docs
+    title: OpenTofu documentation
+    publisher: OpenTofu project (Linux Foundation)
+    type: product_documentation
+    evidence: E2
+    domains: [infrastructure-as-code, cloud, delivery]
+    url: https://opentofu.org/docs/
+    redistribution: link_only
+    caveat: Feature availability differs from Terraform by version; check the release that introduced each feature.
+  - id: docker-docs
+    title: Docker documentation
+    publisher: Docker Inc.
+    type: product_documentation
+    evidence: E2
+    domains: [containers, build, delivery]
+    url: https://docs.docker.com/
+    redistribution: link_only
+    caveat: Covers Docker and BuildKit behaviour; other OCI builders and runtimes may differ in flags and defaults.
+  - id: w3c-trace-context
+    title: Trace Context (W3C Recommendation)
+    publisher: W3C
+    type: technical_standards
+    evidence: E1
+    domains: [observability, telemetry, distributed-tracing]
+    url: https://www.w3.org/TR/trace-context/
+    redistribution: link_only
+    caveat: Defines HTTP header propagation only; sampling, storage and messaging bindings are out of scope.
+  - id: go-release-notes
+    title: Go release notes
+    publisher: The Go Authors
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, runtime, containers]
+    url: https://go.dev/doc/devel/release
+    redistribution: link_only
+    caveat: Runtime defaults such as GOMAXPROCS behaviour are version-specific; check the release in use.
+  - id: distroless-images
+    title: Distroless container images
+    publisher: GoogleContainerTools project
+    type: product_documentation
+    evidence: E2
+    domains: [containers, supply-chain]
+    url: https://github.com/GoogleContainerTools/distroless
+    redistribution: link_only
+    caveat: Published tags and Debian bases change over time; check the project's support policy before pinning.
+  - id: postgresql-docs
+    title: PostgreSQL Documentation
+    publisher: The PostgreSQL Global Development Group
+    type: product_documentation
+    evidence: E2
+    domains: [databases, data-engineering]
+    url: https://www.postgresql.org/docs/current/
+    redistribution: link_only
+    caveat: Behaviour, defaults and syntax differ by major version; read the documentation and release notes for the version in use.
+  - id: apache-kafka-docs
+    title: Apache Kafka Documentation
+    publisher: The Apache Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, streaming]
+    url: https://kafka.apache.org/documentation/
+    redistribution: link_only
+    caveat: Client and broker defaults and the consumer group protocol change between releases; managed services may differ.
+  - id: apache-flink-docs
+    title: Apache Flink Documentation
+    publisher: The Apache Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, streaming]
+    url: https://nightlies.apache.org/flink/flink-docs-stable/
+    redistribution: link_only
+    caveat: Product-specific semantics; other stream processors implement windows, watermarks and checkpoints differently.
+  - id: ml-test-score
+    title: "The ML Test Score: A Rubric for ML Production Readiness and Technical Debt Reduction"
+    publisher: "Google (Breck, Cai, Nielsen, Salib, Sculley; IEEE Big Data 2017)"
+    type: empirical_research
+    evidence: E3
+    domains: [ml, mlops, testing, production-ai]
+    url: https://research.google/pubs/the-ml-test-score-a-rubric-for-ml-production-readiness-and-technical-debt-reduction/
+    redistribution: link_only
+    caveat: "Experience-based rubric of 28 tests from Google production systems (2017); treat point values and score bands as a self-assessment aid, not a validated benchmark, and adapt tests to current tooling."
+  - id: pytorch-torchao-docs
+    title: torchao documentation
+    publisher: PyTorch Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [ml, deep-learning, performance]
+    url: https://docs.pytorch.org/ao/stable/
+    redistribution: link_only
+    caveat: Quantisation config classes and supported hardware paths change between torchao releases; verify against the installed version.
+  - id: coco-detection-eval
+    title: COCO Detection Evaluation
+    publisher: COCO Consortium
+    type: product_documentation
+    evidence: E2
+    domains: [ml, computer-vision, evaluation]
+    url: https://cocodataset.org/#detection-eval
+    redistribution: link_only
+    caveat: Defines COCO-style metrics only; other evaluators and datasets use different IoU thresholds, area ranges and detection limits.
+  - id: faiss-wiki
+    title: "Faiss wiki: Guidelines to choose an index"
+    publisher: Meta Platforms (Faiss project)
+    type: product_documentation
+    evidence: E2
+    domains: [information-retrieval, vector-search]
+    url: https://github.com/facebookresearch/faiss/wiki/Guidelines-to-choose-an-index
+    redistribution: mit_with_notice
+    caveat: Parameter guidance targets Faiss index types and versions; other vector databases use different defaults and deletion semantics.
+  - id: pgvector-docs
+    title: pgvector README and changelog
+    publisher: pgvector project
+    type: product_documentation
+    evidence: E2
+    domains: [information-retrieval, databases, vector-search]
+    url: https://github.com/pgvector/pgvector
+    redistribution: inspect_license
+    caveat: Defaults and filtering behaviour (for example iterative index scans) changed between releases; read the changelog for the installed version.
+  - id: elasticsearch-docs
+    title: "Elasticsearch reference: similarity settings and reciprocal rank fusion"
+    publisher: Elastic
+    type: product_documentation
+    evidence: E2
+    domains: [information-retrieval, search]
+    url: https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity
+    redistribution: link_only
+    caveat: Feature availability (for example RRF retrievers) depends on version and licence tier; OpenSearch behaviour may differ.
+  - id: lucene-bm25-javadoc
+    title: Apache Lucene BM25Similarity API documentation
+    publisher: The Apache Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [information-retrieval, search]
+    url: https://lucene.apache.org/core/9_12_0/core/org/apache/lucene/search/similarities/BM25Similarity.html
+    redistribution: apache-2.0_independent_authoring_only
+    caveat: Score formula details (IDF form, omission of the constant k1+1 factor) are version specific; ranking is unaffected by constant factors.
+  - id: web-dev-core-web-vitals
+    title: Web Vitals
+    publisher: Google Chrome team (web.dev)
+    type: product_documentation
+    evidence: E2
+    domains: [web, frontend, web-performance]
+    url: https://web.dev/articles/vitals
+    redistribution: link_only
+    caveat: Vendor guidance whose metric set and thresholds change over time; field data comes from Chromium-based browsers only.
+  - id: typescript-release-notes
+    title: TypeScript documentation - release notes and TSConfig reference
+    publisher: Microsoft TypeScript team
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, build]
+    url: https://www.typescriptlang.org/docs/handbook/release-notes/overview.html
+    redistribution: link_only
+    caveat: Compiler defaults and deprecations change between major versions; check the notes for the version actually in use.
+  - id: nodejs-typescript-docs
+    title: Node.js documentation - Modules - TypeScript
+    publisher: OpenJS Foundation Node.js project
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, runtimes]
+    url: https://nodejs.org/api/typescript.html
+    redistribution: link_only
+    caveat: Type stripping supports only erasable syntax, performs no type checking and its stability differs by Node.js release line.
+  - id: rust-project-docs
+    title: Rust documentation (standard library, Cargo Book and Edition Guide)
+    publisher: The Rust Project
+    type: product_documentation
+    evidence: E2
+    domains: [rust, programming-languages, build, software-engineering]
+    url: https://doc.rust-lang.org/
+    redistribution: link_only
+    caveat: Defaults and lints change by edition and toolchain release; confirm against the toolchain and edition a crate declares.
+  - id: python-docs
+    title: Python documentation
+    publisher: Python Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [python, programming-languages, software-engineering]
+    url: https://docs.python.org/3/
+    redistribution: link_only
+    caveat: Behaviour differs between Python versions; read the page for every version the project supports.
+  - id: scipy-docs
+    title: "SciPy documentation (API reference and user guide)"
+    publisher: "SciPy project"
+    type: product_documentation
+    evidence: E2
+    domains: [scientific-computing, numerical-methods, statistics]
+    url: https://docs.scipy.org/doc/scipy/
+    redistribution: link_only
+    caveat: "Function defaults and preferred arguments change between releases (for example random_state versus rng); verify against the installed version."
+  - id: rfc-9019-firmware-update-architecture
+    title: "RFC 9019 - A Firmware Update Architecture for Internet of Things"
+    publisher: "IETF"
+    type: technical_specification
+    evidence: E2
+    domains: [embedded, iot, security, firmware-update]
+    url: https://www.rfc-editor.org/rfc/rfc9019
+    redistribution: link_only
+    caveat: "Informational architecture document, not a standards-track protocol; pair it with the manifest specification and device-specific secure boot documentation."
+  - id: ifrs-9-financial-instruments
+    title: "IFRS 9 Financial Instruments"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting, receivables, credit-loss, financial-instruments]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-9-financial-instruments/
+    redistribution: link_only
+    caveat: "Applies only where IFRS-based reporting is adopted and other frameworks use different credit-loss models, so allowance conclusions require qualified accountants."
+  - id: ias-7-cash-flows
+    title: "IAS 7 Statement of Cash Flows"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting, treasury, cash-management, liquidity]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/
+    redistribution: link_only
+    caveat: "Applies where IFRS-based reporting is adopted and is being amended alongside newer presentation requirements, so classification and disclosure judgements require qualified review."
+  - id: ias-12-income-taxes
+    title: "IAS 12 Income Taxes"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting, tax, deferred-tax]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-12-income-taxes/
+    redistribution: link_only
+    caveat: "Governs tax accounting only for IFRS-based reporters and not tax law itself, so provision conclusions require qualified tax accountants."
+  - id: iso-20022
+    title: "ISO 20022 Universal financial industry message scheme"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [payments, treasury, banking, cash-management]
+    url: https://www.iso20022.org/
+    redistribution: link_only
+    caveat: "Message catalogue is public but the standard text is paid, and banks and schemes apply their own versions and usage guidelines that must be confirmed."
+  - id: oecd-transfer-pricing-guidelines
+    title: "OECD Transfer Pricing Guidelines for Multinational Enterprises and Tax Administrations"
+    publisher: "Organisation for Economic Co-operation and Development"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [tax, transfer-pricing, intercompany]
+    url: https://www.oecd.org/en/publications/oecd-transfer-pricing-guidelines-for-multinational-enterprises-and-tax-administrations-2022_0e655865-en.html
+    redistribution: link_only
+    caveat: "Guidance whose legal force depends on each jurisdiction's adoption, so transfer-pricing positions require qualified advisers and local law."
+  - id: oecd-vat-gst-guidelines
+    title: "International VAT/GST Guidelines"
+    publisher: "Organisation for Economic Co-operation and Development"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [tax, indirect-tax, vat, cross-border]
+    url: https://www.oecd.org/en/publications/international-vat-gst-guidelines_9789264271401-en.html
+    redistribution: link_only
+    caveat: "Non-binding principles for cross-border VAT/GST design, so actual place-of-supply and registration rules must be confirmed in each jurisdiction."
+  - id: cgma-management-accounting-principles
+    title: "Global Management Accounting Principles"
+    publisher: "AICPA & CIMA"
+    type: professional_body_of_knowledge
+    evidence: E3
+    domains: [management-accounting, fpa, decision-support, performance-management]
+    url: https://www.aicpa-cima.com/resources/download/gmap-global-accounting-principles
+    redistribution: link_only
+    caveat: "Principles-level professional guidance that does not prescribe methods, so models and decisions need organisation-specific design and review."
+  - id: iia-global-internal-audit-standards
+    title: "Global Internal Audit Standards"
+    publisher: "The Institute of Internal Auditors"
+    type: professional_standard_setter
+    evidence: E1
+    domains: [internal-audit, governance, assurance]
+    url: https://www.theiia.org/en/standards/2024-standards/global-internal-audit-standards/
+    redistribution: link_only
+    caveat: "Mandatory for practitioners and functions that adopt the standards; public-sector and local requirements may add to them, and conformance claims require quality assessment."
+  - id: pcaob-as-2315-audit-sampling
+    title: "AS 2315: Audit Sampling"
+    publisher: "Public Company Accounting Oversight Board"
+    type: legislation
+    evidence: E1
+    domains: [audit, internal-audit, statistics]
+    url: https://pcaobus.org/oversight/standards/auditing-standards/details/AS2315
+    redistribution: link_only
+    caveat: "Binding only for audits of issuers under that regulator; used here as an authoritative statement of sampling concepts, not a requirement for internal audit."
+  - id: iso-37000-governance
+    title: "ISO 37000:2021 Governance of organizations - Guidance"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [governance, board-governance]
+    url: https://www.iso.org/standard/65036.html
+    redistribution: link_only
+    caveat: "Guidance standard available through paid copies; public overview pages only were used, and company law and listing rules take precedence."
+  - id: oecd-corporate-governance-principles
+    title: "G20/OECD Principles of Corporate Governance 2023"
+    publisher: "Organisation for Economic Co-operation and Development"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [governance, board-governance, investor-relations]
+    url: https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en.html
+    redistribution: link_only
+    caveat: "Non-binding benchmark aimed mainly at listed companies; national codes and law determine actual obligations."
+  - id: sec-regulation-fd
+    title: "Regulation FD (17 CFR Part 243) - Selective Disclosure"
+    publisher: "U.S. Securities and Exchange Commission"
+    type: legislation
+    evidence: E1
+    domains: [investor-relations, corporate-disclosure, securities-law]
+    url: https://www.ecfr.gov/current/title-17/chapter-II/part-243
+    redistribution: link_only
+    caveat: "United States issuers only, with exclusions; interpretation requires securities counsel."
+  - id: eu-market-abuse-regulation
+    title: "Regulation (EU) No 596/2014 on market abuse"
+    publisher: "European Union"
+    type: legislation
+    evidence: E1
+    domains: [investor-relations, corporate-disclosure, securities-law]
+    url: https://eur-lex.europa.eu/eli/reg/2014/596/oj/eng
+    redistribution: link_only
+    caveat: "Amended over time, including by the 2024 Listing Act; national competent authorities issue additional rules, so read the consolidated text and local guidance."
+  - id: esma-apm-guidelines
+    title: "ESMA Guidelines on Alternative Performance Measures"
+    publisher: "European Securities and Markets Authority"
+    type: government_guidance
+    evidence: E2
+    domains: [investor-relations, financial-reporting, corporate-disclosure]
+    url: https://www.esma.europa.eu/sites/default/files/library/2015/10/2015-esma-1415en.pdf
+    redistribution: link_only
+    caveat: "Applies to issuers and documents within EU regulatory scope; other jurisdictions have their own non-GAAP rules."
+  - id: ivsc-international-valuation-standards
+    title: "International Valuation Standards"
+    publisher: "International Valuation Standards Council"
+    type: international_standard
+    evidence: E1
+    domains: [valuation, corporate-development, finance]
+    url: https://ivsc.org/
+    redistribution: link_only
+    caveat: "Edition effective 31 January 2025 at last review; full text requires purchase, and binding only where adopted by regulators, professional bodies or engagement terms."
+  - id: ifrs-3-business-combinations
+    title: "IFRS 3 Business Combinations"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting, corporate-development, financial-reporting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-3-business-combinations/
+    redistribution: link_only
+    caveat: "Applies where IFRS is adopted; other frameworks differ and conclusions require qualified accountants and auditors."
+  - id: icn-merger-notification-practices
+    title: "Recommended Practices for Merger Notification and Review Procedures"
+    publisher: "International Competition Network"
+    type: international_guideline
+    evidence: E2
+    domains: [competition-law, corporate-development, mergers]
+    url: https://www.internationalcompetitionnetwork.org/portfolio/merger-np-recommended-practices/
+    redistribution: link_only
+    caveat: "Non-binding recommendations to authorities; actual thresholds, timelines and procedures are set by each jurisdiction."
+  - id: sec-exempt-offerings
+    title: "Exempt offerings overview for small businesses"
+    publisher: "U.S. Securities and Exchange Commission"
+    type: government_guidance
+    evidence: E2
+    domains: [fundraising, securities-law, entrepreneurship]
+    url: https://www.sec.gov/resources-small-businesses/exempt-offerings
+    redistribution: link_only
+    caveat: "United States only; thresholds change and the underlying rules in 17 CFR Parts 227 and 230 control."
+  - id: yc-post-money-safe
+    title: "Post-money SAFE documents and user guide"
+    publisher: "Y Combinator"
+    type: practitioner_guidance
+    evidence: E4
+    domains: [fundraising, entrepreneurship, venture-finance]
+    url: https://www.ycombinator.com/documents
+    redistribution: link_only
+    caveat: "Practitioner templates drafted for particular jurisdictions; mechanics vary by version and must be confirmed by counsel."
+  - id: ifrs-15-revenue
+    title: "IFRS 15 Revenue from Contracts with Customers"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting, revenue, billing, pricing]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
+    redistribution: link_only
+    caveat: "Applies where IFRS is adopted; other frameworks are similar but not identical, and contract-specific conclusions require qualified accountants."
+  - id: openstax-principles-economics
+    title: "Principles of Economics 3e"
+    publisher: "OpenStax, Rice University"
+    type: practitioner_book
+    evidence: E3
+    domains: [economics, pricing]
+    url: https://openstax.org/books/principles-economics-3e/pages/1-introduction
+    redistribution: link_only
+    caveat: "Introductory textbook; real-world elasticity estimates need empirical testing on the organisation's own data."
+  - id: ilo-working-time-standards
+    title: "ILO international labour standards on working time"
+    publisher: "International Labour Organization"
+    type: international_standard
+    evidence: E1
+    domains: [labour, working-time, people-operations]
+    url: https://www.ilo.org/topics-and-sectors/working-time-and-work-organization
+    redistribution: link_only
+    caveat: "Conventions bind only ratifying states through national law; national rules and collective agreements determine actual limits and records."
+  - id: coso-internal-control
+    title: "Internal Control - Integrated Framework (2013)"
+    publisher: "Committee of Sponsoring Organizations of the Treadway Commission"
+    type: governance_model
+    evidence: E2
+    domains: [internal-control, governance, risk, compliance, audit]
+    url: https://www.coso.org/internal-control
+    redistribution: link_only
+    caveat: "Copyrighted framework; use the public overview and general knowledge, and confirm which supplemental guidance applies."
+  - id: unidroit-principles
+    title: "UNIDROIT Principles of International Commercial Contracts 2016"
+    publisher: "International Institute for the Unification of Private Law"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [contracts, legal, commercial]
+    url: https://www.unidroit.org/instruments/commercial-contracts/unidroit-principles-2016/
+    redistribution: link_only
+    caveat: "Soft-law principles that apply only when chosen or used to interpret; governing national law prevails and needs counsel."
+  - id: nist-sp-800-34
+    title: "NIST SP 800-34 Rev. 1 Contingency Planning Guide for Federal Information Systems"
+    publisher: "National Institute of Standards and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [business-continuity, contingency-planning, resilience, it-operations]
+    url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    redistribution: link_only
+    caveat: "Written for US federal information systems in 2010; adapt the BIA and contingency planning method to current architectures."
+  - id: dri-professional-practices
+    title: "Professional Practices for Business Continuity Management"
+    publisher: "Disaster Recovery Institute International"
+    type: professional_body_of_knowledge
+    evidence: E3
+    domains: [business-continuity, resilience, crisis-management]
+    url: https://drii.org/resources/professionalpractices/EN
+    redistribution: link_only
+    caveat: "Professional body of knowledge; full text requires registration and does not replace sector or regulatory requirements."
+  - id: iso-15489-overview
+    title: "ISO 15489-1:2016 Information and documentation - Records management - Part 1 Concepts and principles"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [records-management, information-governance, compliance]
+    url: https://www.iso.org/standard/62542.html
+    redistribution: link_only
+    caveat: "Paywalled standard used only through its public overview and general professional knowledge; confirm the current edition."
+  - id: nist-sp-800-88
+    title: "NIST SP 800-88 Rev. 2 Guidelines for Media Sanitization"
+    publisher: "National Institute of Standards and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [media-sanitization, records-management, data-security, privacy]
+    url: https://csrc.nist.gov/pubs/sp/800/88/r2/final
+    redistribution: link_only
+    caveat: "Program-level guidance; device-specific sanitization techniques must be confirmed against current media and vendor capabilities."
+  - id: ghg-protocol-corporate
+    title: "GHG Protocol Corporate Accounting and Reporting Standard (Revised Edition)"
+    publisher: "World Resources Institute and World Business Council for Sustainable Development"
+    type: sustainability_reporting_standards
+    evidence: E1
+    domains: [sustainability, ghg-accounting, climate, reporting]
+    url: https://ghgprotocol.org/corporate-standard
+    redistribution: link_only
+    caveat: "Accounting standard under revision; check current scope 2 guidance and any regime-specific requirements before use."
+  - id: ghg-protocol-scope3
+    title: "GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard"
+    publisher: "World Resources Institute and World Business Council for Sustainable Development"
+    type: sustainability_reporting_standards
+    evidence: E1
+    domains: [sustainability, ghg-accounting, value-chain, reporting]
+    url: https://ghgprotocol.org/corporate-value-chain-scope-3-standard
+    redistribution: link_only
+    caveat: "Defines 15 categories and methods; data quality and factor choice remain the reporter's responsibility."
+  - id: ifrs-sustainability-standards
+    title: "IFRS S1 General Requirements and IFRS S2 Climate-related Disclosures"
+    publisher: "IFRS Foundation (International Sustainability Standards Board)"
+    type: sustainability_reporting_standards
+    evidence: E1
+    domains: [sustainability, climate, financial-reporting, disclosure]
+    url: https://www.ifrs.org/issued-standards/ifrs-sustainability-standards-navigator/ifrs-s2-climate-related-disclosures/
+    redistribution: link_only
+    caveat: "Binding only where adopted by a jurisdiction or chosen voluntarily; adoption scope and reliefs vary and change."
+  - id: iso-20000-1-overview
+    title: "ISO/IEC 20000-1:2018 Information technology - Service management - Part 1 Service management system requirements"
+    publisher: "International Organization for Standardization and International Electrotechnical Commission"
+    type: international_standard
+    evidence: E1
+    domains: [service-management, service-level-management, it-operations]
+    url: https://www.iso.org/standard/70636.html
+    redistribution: link_only
+    caveat: "Paywalled standard used only through public overview and general professional knowledge; confirm the current edition."
+  - id: iso-30401-overview
+    title: "ISO 30401:2018 Knowledge management systems - Requirements"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [knowledge-management, management-systems]
+    url: https://www.iso.org/standard/68683.html
+    redistribution: link_only
+    caveat: "Paywalled standard used only through public overview and general professional knowledge; check for amendments or revision."
+  - id: kcs-practices-guide
+    title: "KCS v6 Practices Guide"
+    publisher: "Consortium for Service Innovation"
+    type: professional_body_of_knowledge
+    evidence: E3
+    domains: [knowledge-management, customer-support, service-management]
+    url: https://library.serviceinnovation.org/KCS/KCS_v6/KCS_v6_Practices_Guide
+    redistribution: link_only
+    caveat: "Methodology designed for support organizations; adapt to other contexts and confirm licence terms before reuse."
+  - id: uk-green-book
+    title: "The Green Book: appraisal and evaluation in central government"
+    publisher: "HM Treasury"
+    type: government_guidance
+    evidence: E2
+    domains: [business-strategy, investment-appraisal, portfolio-management]
+    url: https://www.gov.uk/government/publications/the-green-book--2
+    redistribution: link_only
+    caveat: "UK public-sector appraisal guidance; discount rates and adjustments are revised periodically and apply formally only to UK public bodies, so treat method as transferable and parameters as jurisdiction-specific."
+  - id: openstax-principles-management
+    title: "Principles of Management"
+    publisher: "OpenStax, Rice University"
+    type: practitioner_book
+    evidence: E3
+    domains: [business-strategy, management, strategic-analysis]
+    url: https://openstax.org/details/books/principles-management
+    redistribution: link_only
+    caveat: "Introductory open textbook; use for foundational strategic analysis concepts, not for current market data."
+  - id: openstax-managerial-accounting
+    title: "Principles of Accounting, Volume 2: Managerial Accounting"
+    publisher: "OpenStax, Rice University"
+    type: practitioner_book
+    evidence: E3
+    domains: [managerial-accounting, cost-volume-profit, business-model-design]
+    url: https://openstax.org/details/books/principles-managerial-accounting
+    redistribution: link_only
+    caveat: "Introductory open textbook; examples use simplified cost behaviour and US terminology."
+  - id: barney-1991-rbv
+    title: "Firm Resources and Sustained Competitive Advantage"
+    publisher: "Journal of Management"
+    type: foundational_research
+    evidence: E3
+    domains: [business-strategy, competitive-advantage, resources-capabilities]
+    url: https://doi.org/10.1177/014920639101700108
+    redistribution: link_only
+    caveat: "Foundational conceptual paper; later work added organizational exploitation as a further test and debated empirical operationalisation."
+  - id: teece-2010-business-models
+    title: "Business Models, Business Strategy and Innovation"
+    publisher: "Long Range Planning"
+    type: foundational_research
+    evidence: E3
+    domains: [business-model-design, business-strategy, innovation]
+    url: https://doi.org/10.1016/j.lrp.2009.07.003
+    redistribution: link_only
+    caveat: "Conceptual peer-reviewed article; provides design principles rather than quantitative benchmarks."
+  - id: osterwalder-2004-ontology
+    title: "The Business Model Ontology: A Proposition in a Design Science Approach"
+    publisher: "University of Lausanne"
+    type: foundational_research
+    evidence: E3
+    domains: [business-model-design, business-architecture]
+    url: https://iris.unil.ch/entities/publication/2946a1c2-6d59-4440-99e7-f768ca26b8d3
+    redistribution: link_only
+    caveat: "Doctoral thesis defining business model elements; later commercial canvas materials carry separate licences and are not used."
+  - id: omg-bpmn
+    title: "Business Process Model and Notation (BPMN) Version 2.0.2"
+    publisher: "Object Management Group"
+    type: technical_specification
+    evidence: E1
+    domains: [business-process-modelling, business-analysis, operations]
+    url: https://www.omg.org/spec/BPMN/
+    redistribution: link_only
+    caveat: "Formal notation specification (also published as ISO/IEC 19510); it defines notation and semantics, not how to improve processes."
+  - id: little-law-2011
+    title: "Little's Law as Viewed on Its 50th Anniversary"
+    publisher: "Operations Research (INFORMS)"
+    type: foundational_research
+    evidence: E3
+    domains: [operations, queueing, capacity-management]
+    url: https://doi.org/10.1287/opre.1110.0940
+    redistribution: link_only
+    caveat: "The law relates long-run averages in stable systems with consistent units; it does not predict individual item times."
+  - id: iso-56001-overview
+    title: "ISO 56001:2024 Innovation management system - Requirements"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [innovation-management, management-systems]
+    url: https://www.iso.org/standard/79278.html
+    redistribution: link_only
+    caveat: "Paywalled standard; only the public overview and abstract were used."
+  - id: oecd-oslo-manual
+    title: "Oslo Manual 2018: Guidelines for Collecting, Reporting and Using Data on Innovation, 4th Edition"
+    publisher: "OECD and Eurostat"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [innovation-management, innovation-measurement]
+    url: https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en.html
+    redistribution: link_only
+    caveat: "Statistical measurement guidance; definitions are designed for surveys and need adaptation for internal portfolio metrics."
+  - id: cooper-stage-gate-1990
+    title: "Stage-Gate Systems: A New Tool for Managing New Products"
+    publisher: "Business Horizons"
+    type: foundational_research
+    evidence: E3
+    domains: [innovation-management, new-product-development, governance]
+    url: https://doi.org/10.1016/0007-6813(90)90040-I
+    redistribution: link_only
+    caveat: "Foundational article; the proprietary process name is a trademark, so only the generic phase-gate method is used."
+  - id: cooper-portfolio-1999
+    title: "New Product Portfolio Management: Practices and Performance"
+    publisher: "Journal of Product Innovation Management"
+    type: empirical_research
+    evidence: E3
+    domains: [portfolio-management, innovation-management]
+    url: https://www.sciencedirect.com/science/article/pii/S0737678299000053
+    redistribution: link_only
+    caveat: "Survey-based study of new-product portfolios in the late 1990s; findings on method use may have shifted since."
+  - id: weiner-2009-readiness
+    title: "A theory of organizational readiness for change"
+    publisher: "Implementation Science"
+    type: foundational_research
+    evidence: E3
+    domains: [organizational-change, change-readiness]
+    url: https://link.springer.com/article/10.1186/1748-5908-4-67
+    redistribution: link_only
+    caveat: "Theory paper developed in a health-care implementation context; constructs are general but measurement instruments need local validation."
+  - id: iso-21504-overview
+    title: "ISO 21504:2022 Project, programme and portfolio management - Guidance on portfolio management"
+    publisher: "International Organization for Standardization"
+    type: international_guideline
+    evidence: E1
+    domains: [portfolio-management, governance]
+    url: https://www.iso.org/standard/82867.html
+    redistribution: link_only
+    caveat: "Paywalled guidance standard; only the public overview and abstract were used; it excludes financial portfolio management."
+  - id: iso-21502-overview
+    title: "ISO 21502:2020 Project, programme and portfolio management - Guidance on project management"
+    publisher: "International Organization for Standardization"
+    type: international_guideline
+    evidence: E1
+    domains: [project-management, governance]
+    url: https://www.iso.org/standard/74947.html
+    redistribution: link_only
+    caveat: "Paywalled guidance standard; only the public overview and abstract were used."
+  - id: gao-schedule-assessment-guide
+    title: "GAO Schedule Assessment Guide: Best Practices for Project Schedules (GAO-16-89G)"
+    publisher: "U.S. Government Accountability Office"
+    type: government_guidance
+    evidence: E2
+    domains: [project-management, scheduling, resource-management]
+    url: https://www.gao.gov/products/gao-16-89g
+    redistribution: link_only
+    caveat: "Written for US federal programme audits; best practices are transferable but thresholds should be tailored to context."
+  - id: gao-cost-estimating-guide
+    title: "GAO Cost Estimating and Assessment Guide: Best Practices for Developing and Managing Program Costs (GAO-20-195G)"
+    publisher: "U.S. Government Accountability Office"
+    type: government_guidance
+    evidence: E2
+    domains: [project-management, cost-estimating, earned-value]
+    url: https://www.gao.gov/products/gao-20-195g
+    redistribution: link_only
+    caveat: "Written for US federal programmes; earned value and estimating practices are transferable, reporting rules are not."
+  - id: eu-working-time-directive
+    title: "Directive 2003/88/EC concerning certain aspects of the organisation of working time"
+    publisher: "European Parliament and Council of the European Union"
+    type: legislation
+    evidence: E1
+    domains: [working-time, people-operations, resource-management]
+    url: https://eur-lex.europa.eu/eli/dir/2003/88/oj
+    redistribution: link_only
+    caveat: "EU directive transposed differently by member states with derogations and opt-outs; applies only within its jurisdiction and national law governs."
+  - id: govuk-service-manual
+    title: "GOV.UK Service Manual (agile delivery phases, user research, service standard guidance)"
+    publisher: "UK Government Digital Service"
+    type: government_guidance
+    evidence: E2
+    domains: [product, user-research, service-design, delivery]
+    url: https://www.gov.uk/service-manual
+    redistribution: link_only
+    caveat: "Written for UK public-sector digital services; the phase model and research guidance generalise, but spend controls, assessments and legal duties are UK-public-sector specific."
+  - id: kano-attractive-quality
+    title: "Attractive Quality and Must-Be Quality (Journal of the Japanese Society for Quality Control 14(2), 1984)"
+    publisher: "Japanese Society for Quality Control"
+    type: empirical_research
+    evidence: E3
+    domains: [product, quality, customer-satisfaction]
+    url: https://www.jstage.jst.go.jp/article/quality/14/2/14_KJ00002952366/_article
+    redistribution: link_only
+    caveat: "Original article in Japanese; classification tables and satisfaction coefficients used in practice come from later adaptations, and category results depend on questionnaire wording and segment."
+  - id: christensen-jobs-to-be-done
+    title: "Know Your Customers' Jobs to Be Done (Harvard Business Review, September 2016)"
+    publisher: "Harvard Business Publishing"
+    type: practitioner_guidance
+    evidence: E4
+    domains: [product, innovation, customer-research]
+    url: https://hbr.org/2016/09/know-your-customers-jobs-to-be-done
+    redistribution: link_only
+    caveat: "Practitioner article behind a paywall; presents a framing and case examples rather than tested evidence. Use as a lens for interviews, not as proof of demand."
+  - id: iso-20252-overview
+    title: "ISO 20252:2026 Market, opinion and social research, including insights and data analytics - Vocabulary and service requirements"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [market-research, survey, quality-management]
+    url: https://www.iso.org/standard/88881.html
+    redistribution: link_only
+    caveat: "Paywalled; only the public overview was consulted. Edition 4 replaces the 2019 edition. Does not apply to non-research activities such as direct marketing. Freshness: confirm current edition; last reviewed 2026-12."
+  - id: aapor-standard-definitions
+    title: "Standard Definitions: Final Dispositions of Case Codes and Outcome Rates for Surveys (10th edition, 2023)"
+    publisher: "American Association for Public Opinion Research"
+    type: professional_framework
+    evidence: E2
+    domains: [market-research, survey, statistics]
+    url: https://aapor.org/standards-and-ethics/standard-definitions/
+    redistribution: link_only
+    caveat: "Defines disposition codes and outcome-rate formulas; editions are revised periodically and some mode-specific codes differ. Response rates are not meaningful for opt-in samples."
+  - id: aapor-nonprobability-report
+    title: "Report of the AAPOR Task Force on Non-Probability Sampling (2013)"
+    publisher: "American Association for Public Opinion Research"
+    type: empirical_research
+    evidence: E3
+    domains: [market-research, survey, sampling]
+    url: https://aapor.org/wp-content/uploads/2022/11/NPS_TF_Report_Final_7_revised_FNL_6_22_13-1.pdf
+    redistribution: link_only
+    caveat: "Task-force review from 2013; methods for non-probability inference have developed since. Use for principles of transparency and fitness for use rather than current method rankings."
+  - id: scip-code-of-ethics
+    title: "SCIP Code of Ethics for competitive intelligence professionals"
+    publisher: "Strategic and Competitive Intelligence Professionals"
+    type: professional_framework
+    evidence: E2
+    domains: [market-research, competitive-intelligence, ethics]
+    url: https://scip.world/ethics/
+    redistribution: link_only
+    caveat: "Voluntary professional code; trade-secret, unfair-competition and data-protection law differ by jurisdiction and take precedence. Jurisdiction-specific; confirm locally."
+  - id: bass-diffusion-model
+    title: "A New Product Growth for Model Consumer Durables (Management Science 15(5):215-227, 1969)"
+    publisher: "INFORMS"
+    type: empirical_research
+    evidence: E3
+    domains: [go-to-market, forecasting, marketing-science]
+    url: https://doi.org/10.1287/mnsc.15.5.215
+    redistribution: link_only
+    caveat: "Foundational diffusion model fitted on consumer durables; coefficients vary widely by category and era and early-data fits are unstable. Use for scenario shapes, not point forecasts."
+  - id: vaver-koehler-geo-experiments
+    title: "Measuring Ad Effectiveness Using Geo Experiments (2011)"
+    publisher: "Google Research"
+    type: empirical_research
+    evidence: E3
+    domains: [marketing, measurement, experimentation]
+    url: https://research.google/pubs/measuring-ad-effectiveness-using-geo-experiments/
+    redistribution: link_only
+    caveat: "Industry technical paper, not peer-reviewed journal research; assumes regions with reliable outcome data and limited spill-over."
+  - id: google-meridian-docs
+    title: "Meridian marketing mix modeling documentation"
+    publisher: "Google"
+    type: product_documentation
+    evidence: E2
+    domains: [marketing, measurement, mmm]
+    url: https://developers.google.com/meridian
+    redistribution: link_only
+    caveat: "Documentation of one open-source Bayesian MMM; concepts (adstock, saturation, priors, experiment calibration) generalise, but defaults and APIs are product-specific and change. Freshness: last reviewed 2026-12."
+  - id: iso-20671-overview
+    title: "ISO 20671-1:2021 Brand evaluation - Part 1: Principles and fundamentals"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [brand, evaluation, management]
+    url: https://www.iso.org/standard/81739.html
+    redistribution: link_only
+    caveat: "Paywalled; public overview and secondary summaries only. Covers non-financial brand evaluation, not monetary valuation."
+  - id: iso-10668-overview
+    title: "ISO 10668:2010 Brand valuation - Requirements for monetary brand valuation"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [brand, valuation, finance]
+    url: https://www.iso.org/standard/46032.html
+    redistribution: link_only
+    caveat: "Paywalled; public overview only. Status shown as to be revised; check for a newer edition. Valuations for reporting, tax or transactions require qualified valuers and local rules."
+  - id: wipo-trademarks
+    title: "Trademarks (overview of trademark protection, registration and international filing)"
+    publisher: "World Intellectual Property Organization"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [brand, intellectual-property, legal]
+    url: https://www.wipo.int/en/web/trademarks
+    redistribution: link_only
+    caveat: "General educational overview; registration, terms, classes and enforcement are governed by national and regional law. Jurisdiction-specific; confirm locally with trademark counsel."
+  - id: keller-cbbe
+    title: "Conceptualizing, Measuring, and Managing Customer-Based Brand Equity (Journal of Marketing 57(1), 1993)"
+    publisher: "American Marketing Association"
+    type: empirical_research
+    evidence: E3
+    domains: [brand, marketing-science, measurement]
+    url: https://doi.org/10.1177/002224299305700101
+    redistribution: link_only
+    caveat: "Conceptual framework article; measurement approaches have evolved and must be adapted to category and market."
+  - id: aaker-brand-relationship-spectrum
+    title: "The Brand Relationship Spectrum: The Key to the Brand Architecture Challenge (California Management Review 42(4), 2000)"
+    publisher: "University of California, Berkeley Haas School of Business"
+    type: empirical_research
+    evidence: E3
+    domains: [brand, architecture, strategy]
+    url: https://cmr.berkeley.edu/2000/08/42-4-the-brand-relationship-spectrum-the-key-to-the-brand-architecture-challenge/
+    redistribution: link_only
+    caveat: "Conceptual management-journal article with case illustrations; provides a decision framework rather than statistical evidence."
+  - id: schema-org-vocabulary
+    title: "Schema.org vocabulary (types, properties and enumerations)"
+    publisher: "Schema.org"
+    type: technical_specification
+    evidence: E2
+    domains: [web, seo, structured-data]
+    url: https://schema.org/
+    redistribution: link_only
+    caveat: "Community vocabulary that evolves by release; a search engine supports only a subset of types and properties for its features, so check engine documentation for eligibility."
+  - id: w3c-json-ld-11
+    title: "JSON-LD 1.1 - A JSON-based Serialization for Linked Data (W3C Recommendation, 16 July 2020)"
+    publisher: "W3C"
+    type: web_standard
+    evidence: E1
+    domains: [web, structured-data, linked-data]
+    url: https://www.w3.org/TR/json-ld11/
+    redistribution: link_only
+    caveat: "Defines syntax only; it says nothing about which markup search engines use or reward."
+  - id: icc-marketing-code
+    title: "ICC Advertising and Marketing Communications Code (2024, 11th edition)"
+    publisher: "International Chamber of Commerce"
+    type: professional_framework
+    evidence: E2
+    domains: [marketing, advertising, self-regulation]
+    url: https://iccwbo.org/wp-content/uploads/sites/3/2024/09/ICC_2024_MarketingCode_2024.pdf
+    redistribution: link_only
+    caveat: "Global self-regulatory code; national law and local self-regulatory codes may be stricter and take precedence. Jurisdiction-specific; confirm locally."
+  - id: gmail-email-sender-guidelines
+    title: "Email sender guidelines"
+    publisher: "Google"
+    type: product_documentation
+    evidence: E2
+    domains: [email, deliverability, marketing]
+    url: https://support.google.com/mail/answer/81126
+    redistribution: link_only
+    caveat: "One mailbox provider's requirements, which change over time; other providers publish similar but not identical rules."
+  - id: kohavi-online-controlled-experiments
+    title: "Controlled experiments on the web: survey and practical guide"
+    publisher: "Data Mining and Knowledge Discovery (Springer), Kohavi, Longbotham, Sommerfield and Henne, 2009"
+    type: empirical_research
+    evidence: E3
+    domains: [experimentation, statistics, digital-marketing]
+    url: https://doi.org/10.1007/s10618-008-0114-1
+    redistribution: link_only
+    caveat: "Practitioner-oriented peer-reviewed survey from large web properties; later work extends methods for variance reduction and sequential testing."
+  - id: ga4-utm-parameters
+    title: "URL builders: Collect campaign data with custom URLs"
+    publisher: "Google (Analytics Help)"
+    type: product_documentation
+    evidence: E2
+    domains: [analytics, marketing-operations, campaign-tracking]
+    url: https://support.google.com/analytics/answer/10917952
+    redistribution: link_only
+    caveat: "Vendor-specific reporting behaviour; the parameter convention is widely shared but supported dimensions change between releases."
+  - id: cdc-cerc-manual
+    title: "Crisis and Emergency Risk Communication (CERC) Manual"
+    publisher: "U.S. Centers for Disease Control and Prevention"
+    type: government_guidance
+    evidence: E2
+    domains: [crisis-communication, risk-communication, public-health]
+    url: https://www.cdc.gov/cerc/php/cerc-manual/index.html
+    redistribution: link_only
+    caveat: "Written for public-health emergencies; principles and phases transfer to organisational crises, but legal notification duties do not."
+  - id: coombs-scct
+    title: "Protecting Organization Reputations During a Crisis: The Development and Application of Situational Crisis Communication Theory"
+    publisher: "Corporate Reputation Review 10(3):163-176, W. T. Coombs, 2007"
+    type: empirical_research
+    evidence: E3
+    domains: [crisis-communication, reputation]
+    url: https://doi.org/10.1057/palgrave.crr.1550049
+    redistribution: link_only
+    caveat: "Theory supported mainly by experimental studies with student or online samples; apply as guidance alongside legal review and context."
+  - id: iso-10004-overview
+    title: "ISO 10004:2018 Quality management - Customer satisfaction - Guidelines for monitoring and measuring (overview page)"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E2
+    domains: [quality, customer-experience, measurement]
+    url: https://www.iso.org/standard/71582.html
+    redistribution: link_only
+    caveat: "Guidance standard; full text is paywalled and only the public overview was consulted."
+  - id: bitner-service-blueprinting
+    title: "Service Blueprinting: A Practical Technique for Service Innovation"
+    publisher: "California Management Review 50(3), Bitner, Ostrom and Morgan, 2008"
+    type: empirical_research
+    evidence: E3
+    domains: [service-design, customer-experience]
+    url: https://cmr.berkeley.edu/2008/05/50-3-service-blueprinting-a-practical-technique-for-service-innovation/
+    redistribution: link_only
+    caveat: "Case-based management research; blueprint conventions vary between practitioners."
+  - id: keiningham-nps-growth
+    title: "A Longitudinal Examination of Net Promoter and Firm Revenue Growth"
+    publisher: "Journal of Marketing 71(3):39-51, Keiningham, Cooil, Andreassen and Aksoy, 2007"
+    type: empirical_research
+    evidence: E3
+    domains: [customer-experience, loyalty-metrics]
+    url: https://doi.org/10.1509/jmkg.71.3.039
+    redistribution: link_only
+    caveat: "Studied specific industries and periods; the general point is that no single loyalty metric should be assumed superior without validation in context."
+  - id: eu-eprivacy-directive
+    title: Directive 2002/58/EC on privacy and electronic communications (consolidated)
+    publisher: European Union
+    type: legislation
+    evidence: E1
+    domains: [privacy, direct-marketing, sales, electronic-communications]
+    url: https://eur-lex.europa.eu/eli/dir/2002/58/oj
+    redistribution: link_only
+    caveat: EU directive implemented differently by each member state; treatment of corporate subscribers and penalties need national legal review.
+  - id: ftc-can-spam-guide
+    title: "CAN-SPAM Act: A Compliance Guide for Business"
+    publisher: United States Federal Trade Commission
+    type: government_business_guidance
+    evidence: E2
+    domains: [direct-marketing, sales, email, consumer-protection]
+    url: https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business
+    redistribution: link_only
+    caveat: United States federal guidance only; penalty amounts are inflation-adjusted and state or sector rules may also apply.
+  - id: oecd-anti-bribery-convention
+    title: Convention on Combating Bribery of Foreign Public Officials in International Business Transactions
+    publisher: Organisation for Economic Co-operation and Development
+    type: legislation
+    evidence: E1
+    domains: [anti-bribery, compliance, sales, partnerships]
+    url: https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0293
+    redistribution: link_only
+    caveat: Treaty binding on parties to implement in national law; offences, defences and penalties depend on each jurisdiction's implementing legislation.
+  - id: eu-vertical-block-exemption
+    title: Commission Regulation (EU) 2022/720 on vertical agreements and concerted practices
+    publisher: European Commission
+    type: legislation
+    evidence: E1
+    domains: [competition-law, distribution, partnerships, pricing]
+    url: https://eur-lex.europa.eu/eli/reg/2022/720/oj
+    redistribution: link_only
+    caveat: EU safe harbour only, applicable until 31 May 2034; agreements outside it need individual assessment and other jurisdictions differ.
+  - id: eu-horizontal-cooperation-guidelines
+    title: Guidelines on the applicability of Article 101 TFEU to horizontal co-operation agreements (2023/C 259/01)
+    publisher: European Commission
+    type: government_guidance
+    evidence: E2
+    domains: [competition-law, partnerships, information-exchange, business-development]
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52023XC0721(01)
+    redistribution: link_only
+    caveat: Interpretive guidance for EU competition law; not binding on courts and not a substitute for case-specific advice.
+  - id: galinsky-mussweiler-first-offers
+    title: "First offers as anchors: The role of perspective-taking and negotiator focus"
+    publisher: Journal of Personality and Social Psychology (American Psychological Association)
+    type: empirical_research
+    evidence: E3
+    domains: [negotiation, sales, decision-making]
+    url: https://doi.org/10.1037/0022-3514.81.4.657
+    redistribution: link_only
+    caveat: Laboratory and classroom negotiation experiments from 2001; effect sizes may differ in complex multi-issue commercial negotiations.
+  - id: de-dreu-social-motives-negotiation
+    title: "Influence of social motives on integrative negotiation: A meta-analytic review and test of two theories"
+    publisher: Journal of Personality and Social Psychology (American Psychological Association)
+    type: empirical_research
+    evidence: E3
+    domains: [negotiation, sales, collaboration]
+    url: https://doi.org/10.1037/0022-3514.78.5.889
+    redistribution: link_only
+    caveat: Meta-analysis largely of experimental studies published to 2000; apply as directional evidence rather than precise effect sizes.
+  - id: fisher-ury-getting-to-yes
+    title: "Getting to Yes: Negotiating Agreement Without Giving In"
+    publisher: Penguin Random House
+    type: practitioner_book
+    evidence: E4
+    domains: [negotiation, sales, conflict-resolution]
+    url: https://www.penguinrandomhouse.com/books/324551/getting-to-yes-by-roger-fisher-and-william-ury/
+    redistribution: link_only
+    caveat: Influential practitioner method rather than empirical evidence; copyrighted text is not reproduced.
+  - id: verbeke-sales-performance-meta
+    title: "Drivers of sales performance: a contemporary meta-analysis. Have salespeople become knowledge brokers?"
+    publisher: Journal of the Academy of Marketing Science (Springer)
+    type: empirical_research
+    evidence: E3
+    domains: [sales, sales-performance, sales-management]
+    url: https://doi.org/10.1007/s11747-010-0211-8
+    redistribution: link_only
+    caveat: Synthesises studies from 1982 to 2008; relationships are moderated by measurement method and sales context.
+  - id: homburg-kam-configurations
+    title: A Configurational Perspective on Key Account Management
+    publisher: Journal of Marketing (American Marketing Association)
+    type: empirical_research
+    evidence: E3
+    domains: [account-management, key-account-management, sales-organisation]
+    url: https://doi.org/10.1509/jmkg.66.2.38.18471
+    redistribution: link_only
+    caveat: Cross-sectional survey of firms published in 2002; taxonomy is descriptive and performance links are associational.
+  - id: dyer-singh-relational-view
+    title: "The Relational View: Cooperative Strategy and Sources of Interorganizational Competitive Advantage"
+    publisher: Academy of Management Review
+    type: foundational_research
+    evidence: E3
+    domains: [partnerships, alliances, strategy]
+    url: https://doi.org/10.5465/amr.1998.1255632
+    redistribution: link_only
+    caveat: Conceptual peer-reviewed theory paper from 1998; it frames sources of alliance value but does not prescribe programme design.
+  - id: fasb-asu-2014-09
+    title: "Revenue from Contracts with Customers (Topic 606), Accounting Standards Update No. 2014-09"
+    publisher: "Financial Accounting Standards Board"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [revenue-recognition, contract-costs, accounting, quote-to-cash]
+    url: https://storage.fasb.org/ASU%202014-09_Section%20A.pdf
+    redistribution: link_only
+    caveat: "Creates ASC Topic 606 and Subtopic 340-40 as later amended, so use the current Codification and leave accounting conclusions to qualified accountants."
+  - id: fpp3-forecasting
+    title: "Forecasting: Principles and Practice (3rd ed)"
+    publisher: "Rob J Hyndman and George Athanasopoulos (OTexts)"
+    type: practitioner_book
+    evidence: E3
+    domains: [forecasting, forecast-accuracy, analytics]
+    url: https://otexts.com/fpp3/
+    redistribution: link_only
+    caveat: "General time-series forecasting practice that is free to read online but not openly licensed, to be validated on the organisation's own history."
+  - id: zoltners-territory-alignment
+    title: "Sales Territory Alignment: An Overlooked Productivity Tool"
+    publisher: "Journal of Personal Selling & Sales Management (Zoltners and Lorimer, 2000)"
+    type: empirical_research
+    evidence: E3
+    domains: [territory-design, sales-force-management, sales-operations]
+    url: https://doi.org/10.1080/08853134.2000.10754234
+    redistribution: link_only
+    caveat: "Paywalled consulting-based study reviewed through its abstract only, so its findings must not be quoted as benchmarks."
+  - id: chung-sales-bonus-plans
+    title: "Do Bonuses Enhance Sales Productivity? A Dynamic Structural Analysis of Bonus-Based Compensation Plans"
+    publisher: "Marketing Science (Chung, Steenburgh and Sudhir, 2014)"
+    type: empirical_research
+    evidence: E3
+    domains: [sales-compensation, incentive-design, quota-setting]
+    url: https://doi.org/10.1287/mksc.2013.0815
+    redistribution: link_only
+    caveat: "Paywalled single-firm structural study reviewed through its abstract only, so its findings on bonuses and pacing may not generalise."
+  - id: iso-10002
+    title: "ISO 10002:2018 Quality management — Customer satisfaction — Guidelines for complaints handling in organizations"
+    publisher: "International Organization for Standardization"
+    type: international_guideline
+    evidence: E2
+    domains: [customer-support, complaints, quality]
+    url: https://www.iso.org/standard/71580.html
+    redistribution: link_only
+    caveat: "Guidance standard used through its public overview only; local consumer-protection law may impose stricter complaint deadlines."
+  - id: gans-koole-mandelbaum-call-centers
+    title: "Telephone Call Centers: Tutorial, Review, and Research Prospects"
+    publisher: "INFORMS (Manufacturing & Service Operations Management)"
+    type: empirical_research
+    evidence: E3
+    domains: [customer-support, queueing, workforce-planning]
+    url: https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Gans-Koole-Mandelbaum-CCReview.pdf
+    redistribution: link_only
+    caveat: "2003 review; queueing models are stable but abandonment and multi-skill routing need models beyond Erlang C."
+  - id: fader-hardie-retention
+    title: "How to Project Customer Retention"
+    publisher: "Journal of Interactive Marketing (Elsevier)"
+    type: empirical_research
+    evidence: E3
+    domains: [customer-success, retention, analytics]
+    url: https://www.sciencedirect.com/science/article/pii/S1094996807700233
+    redistribution: link_only
+    caveat: "Model suits contractual discrete-period renewals; validate fit on own cohorts before forecasting."
+  - id: ascarza-retention-futility
+    title: "Retention Futility: Targeting High-Risk Customers Might Be Ineffective"
+    publisher: "American Marketing Association (Journal of Marketing Research)"
+    type: empirical_research
+    evidence: E3
+    domains: [customer-success, retention, experimentation]
+    url: https://doi.org/10.1509/jmr.16.0163
+    redistribution: link_only
+    caveat: "Findings come from specific field experiments; effects of any intervention must be tested in the adopter's own context."
+  - id: ilo-c111
+    title: "Discrimination (Employment and Occupation) Convention, 1958 (No. 111)"
+    publisher: "International Labour Organization"
+    type: legislation
+    evidence: E1
+    domains: [hr, recruitment, equality, employment-law]
+    url: https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C111
+    redistribution: link_only
+    caveat: "Binds ratifying states via national law; protected grounds and remedies differ by country, so confirm the local equality law."
+  - id: ilo-c158
+    title: "Termination of Employment Convention, 1982 (No. 158)"
+    publisher: "International Labour Organization"
+    type: legislation
+    evidence: E1
+    domains: [hr, employee-relations, employment-law]
+    url: https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C158
+    redistribution: link_only
+    caveat: "Binds ratifying states via national law and has limited ratification; dismissal rules must be confirmed with local employment counsel."
+  - id: ilo-c190
+    title: "Violence and Harassment Convention, 2019 (No. 190)"
+    publisher: "International Labour Organization"
+    type: legislation
+    evidence: E1
+    domains: [hr, employee-relations, health-safety, employment-law]
+    url: https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C190
+    redistribution: link_only
+    caveat: "Binds ratifying states via national law; employer duties are set by each country's implementing legislation."
+  - id: ilo-c095
+    title: "Protection of Wages Convention, 1949 (No. 95)"
+    publisher: "International Labour Organization"
+    type: legislation
+    evidence: E1
+    domains: [hr, payroll, employment-law]
+    url: https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C095
+    redistribution: link_only
+    caveat: "Binds ratifying states via national law; deduction limits, pay frequency and payslip content are set nationally."
+  - id: ilo-c132
+    title: "Holidays with Pay Convention (Revised), 1970 (No. 132)"
+    publisher: "International Labour Organization"
+    type: legislation
+    evidence: E1
+    domains: [hr, leave, employment-law]
+    url: https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C132
+    redistribution: link_only
+    caveat: "Binds ratifying states via national law; many national entitlements exceed its minimum and some states have not ratified it."
+  - id: ilo-c183
+    title: "Maternity Protection Convention, 2000 (No. 183)"
+    publisher: "International Labour Organization"
+    type: legislation
+    evidence: E1
+    domains: [hr, leave, equality, employment-law]
+    url: https://normlex.ilo.org/dyn/nrmlx_en/f?p=NORMLEXPUB:12100:0::NO::P12100_ILO_CODE:C183
+    redistribution: link_only
+    caveat: "Binds ratifying states via national law; leave length, benefit level and funding are set nationally."
+  - id: us-uniform-guidelines-selection
+    title: "Uniform Guidelines on Employee Selection Procedures (29 CFR Part 1607)"
+    publisher: "US Equal Employment Opportunity Commission and partner agencies"
+    type: legislation
+    evidence: E1
+    domains: [hr, recruitment, equality, statistics]
+    url: https://www.ecfr.gov/current/title-29/subtitle-B/chapter-XIV/part-1607
+    redistribution: link_only
+    caveat: "US federal regulation only; its four-fifths rule is a screening heuristic elsewhere and must not be presented as a legal test outside the US."
+  - id: sackett-2022-selection-validity
+    title: "Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range"
+    publisher: "Journal of Applied Psychology (American Psychological Association)"
+    type: empirical_research
+    evidence: E3
+    domains: [hr, recruitment, assessment]
+    url: https://pubmed.ncbi.nlm.nih.gov/34968080/
+    redistribution: link_only
+    caveat: "Meta-analytic averages with wide variation across settings; local validation is still required for high-stakes use."
+  - id: scullen-2000-rater-effects
+    title: "Understanding the latent structure of job performance ratings"
+    publisher: "Journal of Applied Psychology (American Psychological Association)"
+    type: empirical_research
+    evidence: E3
+    domains: [hr, performance-management, assessment]
+    url: https://doi.org/10.1037/0021-9010.85.6.956
+    redistribution: link_only
+    caveat: "Based on multisource developmental rating data from managers; proportions may differ for administrative ratings."
+  - id: denisi-murphy-2017-performance-appraisal
+    title: "Performance appraisal and performance management: 100 years of progress?"
+    publisher: "Journal of Applied Psychology (American Psychological Association)"
+    type: empirical_research
+    evidence: E3
+    domains: [hr, performance-management]
+    url: https://pubmed.ncbi.nlm.nih.gov/28125265/
+    redistribution: link_only
+    caveat: "Narrative review of a century of research; summarises trends rather than prescribing a specific system."
+  - id: alliger-1997-training-criteria
+    title: "A meta-analysis of the relations among training criteria"
+    publisher: "Personnel Psychology (Wiley)"
+    type: empirical_research
+    evidence: E3
+    domains: [hr, learning-development, evaluation]
+    url: https://doi.org/10.1111/j.1744-6570.1997.tb00911.x
+    redistribution: link_only
+    caveat: "Based on studies up to the mid-1990s; correlations among evaluation levels are averages and vary by programme."
+  - id: iso-30414
+    title: "ISO 30414:2025 Human resource management - Requirements and recommendations for human capital reporting and disclosure"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E1
+    domains: [hr, people-analytics, reporting]
+    url: https://www.iso.org/standard/30414
+    redistribution: link_only
+    caveat: "Paywalled; only the public overview was consulted, so metric definitions must be checked against a licensed copy before claiming conformity."
+  - id: iso-30409
+    title: "ISO 30409:2016 Human resource management - Workforce planning"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E1
+    domains: [hr, workforce-planning]
+    url: https://www.iso.org/standard/64150.html
+    redistribution: link_only
+    caveat: "Paywalled and under revision; only the public overview was consulted."
+  - id: iso-10015
+    title: "ISO 10015:2019 Quality management - Guidelines for competence management and people development"
+    publisher: "ISO"
+    type: international_standard
+    evidence: E1
+    domains: [hr, learning-development, quality]
+    url: https://www.iso.org/standard/69459.html
+    redistribution: link_only
+    caveat: "Paywalled guidance standard; only the public overview was consulted."
+  - id: nist-sp-800-53
+    title: "Security and Privacy Controls for Information Systems and Organizations (SP 800-53 Rev. 5)"
+    publisher: "NIST"
+    type: government_standards_guidance
+    evidence: E1
+    domains: [security, identity, hr, controls]
+    url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    redistribution: link_only
+    caveat: "Mandatory for US federal systems; other organisations adopt it voluntarily and must set their own organisation-defined parameters such as revocation time."
+  - id: acas-code-disciplinary-grievance
+    title: "Acas Code of Practice on disciplinary and grievance procedures"
+    publisher: "Acas"
+    type: government_guidance
+    evidence: E2
+    domains: [hr, employee-relations, employment-law]
+    url: https://www.acas.org.uk/acas-code-of-practice-on-disciplinary-and-grievance-procedures
+    redistribution: link_only
+    caveat: "Great Britain only and under review; used here for generic fairness principles, not as law elsewhere."
+  - id: acas-workplace-investigations
+    title: "Investigations at work: step-by-step guidance"
+    publisher: "Acas"
+    type: government_guidance
+    evidence: E2
+    domains: [hr, employee-relations, investigations]
+    url: https://www.acas.org.uk/investigations-for-discipline-and-grievance-step-by-step
+    redistribution: link_only
+    caveat: "Great Britain guidance; procedural details such as accompaniment rights and evidence access differ elsewhere."
+  - id: ias-19
+    title: "IAS 19 Employee Benefits"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [finance, payroll, hr, accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-19-employee-benefits/
+    redistribution: link_only
+    caveat: "Applies where IFRS is adopted; local GAAP may differ, and full text requires registration."
+  - id: kraljic-portfolio-model
+    title: "Purchasing Must Become Supply Management"
+    publisher: "Harvard Business Review"
+    type: practitioner_research
+    evidence: E4
+    domains: [procurement, sourcing-strategy, supply-risk]
+    url: https://hbr.org/1983/09/purchasing-must-become-supply-management
+    redistribution: link_only
+    caveat: "Seminal 1983 practitioner article introducing the supply-risk versus profit-impact purchasing portfolio; a conceptual model whose category boundaries require organisation-specific judgement and later refinements."
+  - id: iso-20400
+    title: "ISO 20400:2017 Sustainable procurement - Guidance"
+    publisher: "International Organization for Standardization"
+    type: international_guideline
+    evidence: E1
+    domains: [procurement, sustainability, responsible-sourcing]
+    url: https://www.iso.org/standard/63026.html
+    redistribution: link_only
+    caveat: "Guidance standard (not certifiable); full text is paywalled, so only the public overview and general professional knowledge were used."
+  - id: nist-sp-800-161
+    title: "NIST SP 800-161 Rev. 1 (Update 1): Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations"
+    publisher: "National Institute of Standards and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [supplier-risk, cybersecurity, supply-chain-risk]
+    url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+    redistribution: link_only
+    caveat: "Focused on cybersecurity supply-chain risk for systems and organisations; apply its practices proportionately to supplier criticality rather than as a general vendor-management standard."
+  - id: iso-45001
+    title: "ISO 45001:2018 Occupational health and safety management systems - Requirements with guidance for use"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [occupational-safety, contractor-management, management-systems]
+    url: https://www.iso.org/standard/63787.html
+    redistribution: link_only
+    caveat: "Management-system requirements only; statutory safety duties are jurisdiction-specific and full text is paywalled."
+  - id: ascm-scor
+    title: "SCOR Digital Standard (SCOR DS)"
+    publisher: "Association for Supply Chain Management"
+    type: professional_framework
+    evidence: E3
+    domains: [supply-chain, performance-measurement, process-reference-model]
+    url: https://www.ascm.org/corporate-solutions/standards-tools/scor-ds/
+    redistribution: link_only
+    caveat: "Process reference model and metric framework; detailed content needs registration and metric definitions must be adapted to the organisation's data."
+  - id: ifrs-ias-2
+    title: "IAS 2 Inventories"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [inventory-valuation, financial-reporting, accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/
+    redistribution: link_only
+    caveat: "Applies where IFRS is the reporting framework; other GAAPs differ (for example on LIFO), so accounting conclusions need qualified review."
+  - id: warehouse-distribution-science
+    title: "Warehouse & Distribution Science (Release 0.98.1)"
+    publisher: "Georgia Institute of Technology, Supply Chain and Logistics Institute"
+    type: practitioner_book
+    evidence: E3
+    domains: [warehousing, order-picking, slotting, distribution]
+    url: https://www.warehouse-science.com/book/index.html
+    redistribution: link_only
+    caveat: "Free-to-read academic textbook without an open licence; models assume simplified layouts and must be validated against actual facility data."
+  - id: icc-incoterms-2020
+    title: "Incoterms 2020"
+    publisher: "International Chamber of Commerce"
+    type: industry_standard
+    evidence: E2
+    domains: [logistics, trade-terms, international-trade]
+    url: https://iccwbo.org/business-solutions/incoterms-rules/
+    redistribution: link_only
+    caveat: "Rules text is sold by the publisher and applies only when incorporated into a contract; check for newer editions before use."
+  - id: iso-14083
+    title: "ISO 14083:2023 Greenhouse gases - Quantification and reporting of greenhouse gas emissions arising from transport chain operations"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [logistics, ghg-emissions, sustainability]
+    url: https://www.iso.org/standard/78864.html
+    redistribution: link_only
+    caveat: "Methodology standard; emission intensity values come from separate databases and full text is paywalled."
+  - id: iso-55000
+    title: "ISO 55000:2024 Asset management - Vocabulary, overview and principles"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [asset-management, maintenance, facilities]
+    url: https://www.iso.org/standard/83053.html
+    redistribution: link_only
+    caveat: "Overview and principles of the asset management standard family (requirements in ISO 55001, guidance in ISO 55002); full text is paywalled."
+  - id: nasa-rcm-guide
+    title: "Reliability Centered Maintenance Guide for Facilities and Collateral Equipment"
+    publisher: "National Aeronautics and Space Administration"
+    type: government_guidance
+    evidence: E2
+    domains: [maintenance-strategy, reliability, facilities]
+    url: https://www.nasa.gov/wp-content/uploads/2023/06/nasa-rcmguide.pdf
+    redistribution: link_only
+    caveat: "2008 facilities-focused guide; interval rules and technology examples need updating against current condition-monitoring practice and site data."
+  - id: iso-42010
+    title: "ISO/IEC/IEEE 42010:2022 Software, systems and enterprise - Architecture description"
+    publisher: ISO/IEC/IEEE
+    type: international_standard
+    evidence: E1
+    domains: [architecture, systems-engineering, software-engineering]
+    url: https://www.iso.org/standard/74393.html
+    redistribution: link_only
+    caveat: Paywalled standard; only public overview material was used, and conformance claims need the purchased text.
+  - id: iso-29148
+    title: "ISO/IEC/IEEE 29148:2018 Systems and software engineering - Life cycle processes - Requirements engineering"
+    publisher: ISO/IEC/IEEE
+    type: international_standard
+    evidence: E1
+    domains: [requirements, systems-engineering, software-engineering]
+    url: https://standards.ieee.org/ieee/29148/6937/
+    redistribution: link_only
+    caveat: Paywalled standard; only the public abstract and general professional knowledge were used.
+  - id: ears-requirements-syntax
+    title: Easy Approach to Requirements Syntax (EARS)
+    publisher: Alistair Mavin
+    type: practitioner_method
+    evidence: E4
+    domains: [requirements, systems-engineering]
+    url: https://alistairmavin.com/ears/
+    redistribution: link_only
+    caveat: A notation for individual requirement statements; it does not address elicitation, validation or completeness of a set.
+  - id: stevens-structured-design
+    title: Structured Design
+    publisher: IBM Systems Journal (Stevens, Myers and Constantine, 1974)
+    type: foundational_research
+    evidence: E3
+    domains: [software-design, modularity]
+    url: https://doi.org/10.1147/sj.132.0115
+    redistribution: link_only
+    caveat: Historic paper behind a publisher paywall; coupling and cohesion concepts are applied through later general knowledge.
+  - id: open-data-structures
+    title: Open Data Structures
+    publisher: Pat Morin
+    type: open_textbook
+    evidence: E3
+    domains: [algorithms, data-structures]
+    url: https://opendatastructures.org/
+    redistribution: link_only
+    caveat: Teaching text with language-specific editions; production guarantees must come from each runtime's own documentation.
+  - id: erickson-algorithms
+    title: Algorithms
+    publisher: Jeff Erickson, University of Illinois
+    type: open_textbook
+    evidence: E3
+    domains: [algorithms, complexity]
+    url: https://jeffe.cs.illinois.edu/teaching/algorithms/
+    redistribution: link_only
+    caveat: Covers algorithm design and correctness, not data-structure engineering or benchmarking.
+  - id: python-pep8
+    title: PEP 8 - Style Guide for Python Code
+    publisher: Python Software Foundation
+    type: engineering_guidelines
+    evidence: E2
+    domains: [python, code-style]
+    url: https://peps.python.org/pep-0008/
+    redistribution: link_only
+    caveat: Python-specific; project conventions and formatter settings take precedence where the guide allows choice.
+  - id: nygard-adr
+    title: Documenting Architecture Decisions
+    publisher: Michael Nygard (Cognitect)
+    type: practitioner_guidance
+    evidence: E4
+    domains: [architecture, decision-making]
+    url: https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions
+    redistribution: link_only
+    caveat: Practitioner blog post proposing a lightweight format; organisations adapt the fields.
+  - id: klein-premortem
+    title: Performing a Project Premortem
+    publisher: Gary Klein (Harvard Business Review)
+    type: practitioner_method
+    evidence: E4
+    domains: [decision-making, risk]
+    url: https://hbr.org/2007/09/performing-a-project-premortem
+    redistribution: link_only
+    caveat: Paywalled article; only the public summary and general knowledge of the method were used.
+  - id: gunther-usl-2008
+    title: "A General Theory of Computational Scalability Based on Rational Functions (Universal Scalability Law)"
+    publisher: "Neil J. Gunther (arXiv preprint)"
+    type: peer_reviewed_or_preprint_paper
+    evidence: E3
+    domains: [performance, capacity-planning, scalability]
+    url: https://arxiv.org/abs/0808.1431
+    redistribution: link_only
+    caveat: "Model of contention and coherency limits; fit to measured throughput at several loads and do not extrapolate far beyond the measured range."
+  - id: grafana-k6-docs
+    title: "Grafana k6 documentation (load testing, executors, thresholds)"
+    publisher: "Grafana Labs"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [performance, load-testing]
+    url: https://grafana.com/docs/k6/latest/
+    redistribution: link_only
+    caveat: "Tool documentation for one load generator; executor and option names change between versions, and open-model concepts apply to other tools."
+  - id: odc-chillarege-1992
+    title: "Orthogonal Defect Classification - A Concept for In-Process Measurements"
+    publisher: "Ram Chillarege et al. (IEEE Transactions on Software Engineering, 1992)"
+    type: peer_reviewed_paper
+    evidence: E3
+    domains: [quality, defect-analysis]
+    url: https://www.chillarege.com/docs/Papers/concept
+    redistribution: link_only
+    caveat: "Foundational classification scheme; attribute values need tailoring and inter-rater checks in each organisation."
+  - id: istqb-ctfl-syllabus
+    title: "Certified Tester Foundation Level syllabus v4.0"
+    publisher: "International Software Testing Qualifications Board"
+    type: professional_body_syllabus
+    evidence: E3
+    domains: [testing, quality]
+    url: https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+    redistribution: link_only
+    caveat: "Consensus body of knowledge for test terminology, levels and techniques; it is a training syllabus, not a mandatory standard."
+  - id: sep-simpsons-paradox
+    title: "Simpson's Paradox (Stanford Encyclopedia of Philosophy entry)"
+    publisher: "Stanford Encyclopedia of Philosophy"
+    type: academic_reference
+    evidence: E3
+    domains: [statistics, causal-inference, data-analysis]
+    url: https://plato.stanford.edu/entries/paradox-simpson/
+    redistribution: link_only
+    caveat: "Conceptual and causal treatment of aggregation reversals; choosing the right comparison needs a causal model of the specific data."
+  - id: asa-pvalue-statement
+    title: "The ASA Statement on p-Values: Context, Process, and Purpose (2016)"
+    publisher: "American Statistical Association"
+    type: professional_body_statement
+    evidence: E3
+    domains: [statistics, data-analysis, experimentation]
+    url: https://www.amstat.org/asa/files/pdfs/P-ValueStatement.pdf
+    redistribution: link_only
+    caveat: "Principles statement on interpreting p-values; it does not prescribe a single alternative method."
+  - id: alloy-docs
+    title: "Alloy analyzer documentation and tutorials"
+    publisher: "Alloy project (MIT Software Design Group origins)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [formal-methods, modeling]
+    url: https://alloytools.org/
+    redistribution: link_only
+    caveat: "Bounded analysis: absence of counterexamples holds only within the chosen scope; features differ between Alloy 5 and 6."
+  - id: hypothesis-docs
+    title: "Hypothesis property-based testing documentation"
+    publisher: "Hypothesis project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [testing, property-based-testing, python]
+    url: https://hypothesis.readthedocs.io/en/latest/
+    redistribution: link_only
+    caveat: "Python-specific tool documentation; API details change between releases and properties are tested, not proven."
+  - id: stpa-handbook
+    title: "STPA Handbook (System-Theoretic Process Analysis)"
+    publisher: "Nancy Leveson and John Thomas, MIT Partnership for Systems Approaches to Safety and Security"
+    type: academic_handbook
+    evidence: E3
+    domains: [safety, hazard-analysis, systems-engineering]
+    url: https://psas.mit.edu/get_file1.php?name=STPA_handbook.pdf
+    redistribution: link_only
+    caveat: "Method handbook; acceptance as evidence for a given certification scheme must be agreed with the assessor or authority."
+  - id: gsn-community-standard
+    title: "Goal Structuring Notation Community Standard (Version 3)"
+    publisher: "Safety-Critical Systems Club Assurance Case Working Group"
+    type: community_standard
+    evidence: E2
+    domains: [safety, assurance-cases]
+    url: https://scsc.uk/gsn
+    redistribution: link_only
+    caveat: "Notation standard published openly under CC BY 4.0; it defines argument structure, not what evidence is sufficient."
+  - id: isa-18-2-overview
+    title: "ANSI/ISA-18.2 Management of Alarm Systems for the Process Industries (public overview)"
+    publisher: "International Society of Automation"
+    type: standards_overview
+    evidence: E1
+    domains: [human-factors, alarm-management, process-safety]
+    url: https://www.isa.org/standards-and-publications/isa-standards/isa-18-series-of-standards
+    redistribution: link_only
+    caveat: "Full standard is paywalled; only the public overview and general knowledge were used. Benchmarks are for process-industry operator positions and depend on edition."
+  - id: fda-human-factors-guidance
+    title: "Applying Human Factors and Usability Engineering to Medical Devices (guidance)"
+    publisher: "US Food and Drug Administration"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [human-factors, medical-devices, usability]
+    url: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/applying-human-factors-and-usability-engineering-medical-devices
+    redistribution: link_only
+    caveat: "Jurisdiction-specific guidance revised in 2026; non-binding recommendations, so confirm current version and applicability for each submission."
+  - id: nasa-tlx
+    title: "NASA Task Load Index (TLX)"
+    publisher: "NASA Ames Research Center Human Systems Integration Division"
+    type: government_research_instrument
+    evidence: E2
+    domains: [human-factors, workload]
+    url: https://www.nasa.gov/human-systems-integration-division/nasa-task-load-index-tlx/
+    redistribution: link_only
+    caveat: "Subjective workload instrument; best used comparatively and alongside performance measures, not as an absolute threshold."
+  - id: nist-sematech-handbook
+    title: "NIST/SEMATECH e-Handbook of Statistical Methods"
+    publisher: "National Institute of Standards and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [statistics, process-control, measurement, quality-management]
+    url: https://www.itl.nist.gov/div898/handbook/
+    redistribution: link_only
+    caveat: "Authoritative statistical guidance with tabulated constants and worked methods; industry-specific acceptance thresholds (capability targets, gauge study limits) come from customer or sector manuals, not from this handbook."
+  - id: iso-14040-overview
+    title: "ISO 14040:2006 Environmental management - Life cycle assessment - Principles and framework"
+    publisher: "International Organization for Standardization"
+    type: international_standard
+    evidence: E1
+    domains: [sustainability, life-cycle-assessment, eco-design]
+    url: https://www.iso.org/standard/37456.html
+    redistribution: link_only
+    caveat: "Paywalled standard used only through its public overview and general professional knowledge; detailed requirements are in the companion standard for requirements and guidelines."
+  - id: nasa-eee-inst-002
+    title: "EEE-INST-002: Instructions for EEE Parts Selection, Screening, Qualification, and Derating"
+    publisher: "NASA Goddard Space Flight Center"
+    type: engineering_standard
+    evidence: E2
+    domains: [electronics, component-selection, derating, reliability]
+    url: https://nepp.nasa.gov/pages/EEE-INST-002.cfm
+    redistribution: link_only
+    caveat: "Written for space flight parts at defined criticality levels; derating values are conservative and must be tailored to the programme's own parts policy and environment."
+  - id: asme-y14-5-overview
+    title: "ASME Y14.5-2018 (R2024) Dimensioning and Tolerancing"
+    publisher: "American Society of Mechanical Engineers"
+    type: engineering_standard
+    evidence: E1
+    domains: [mechanical-engineering, tolerancing, drawings]
+    url: https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing
+    redistribution: link_only
+    caveat: "Paywalled standard used only through its public overview page and general professional knowledge; other regions use different geometrical product specification standards."
+  - id: mit-ocw-mechanics-of-materials
+    title: "3.11 Mechanics of Materials (course materials and module notes)"
+    publisher: "MIT OpenCourseWare"
+    type: practitioner_book
+    evidence: E3
+    domains: [mechanical-engineering, materials, structural-analysis]
+    url: https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/
+    redistribution: link_only
+    caveat: "Introductory university course material; design codes, material allowables and safety factors for a specific product come from governing codes and qualified engineers."
+  - id: mit-ocw-circuits-electronics
+    title: "6.002 Circuits and Electronics"
+    publisher: "MIT OpenCourseWare"
+    type: practitioner_book
+    evidence: E3
+    domains: [electrical-engineering, electronics, circuit-analysis]
+    url: https://ocw.mit.edu/courses/6-002-circuits-and-electronics-spring-2007/
+    redistribution: link_only
+    caveat: "Foundational university course on circuit analysis; installation, protection and safety requirements come from applicable electrical codes and qualified engineers."
+  - id: sebok
+    title: "Guide to the Systems Engineering Body of Knowledge (SEBoK)"
+    publisher: "BKCASE Editorial Board (INCOSE, IEEE Systems Council and Stevens Institute of Technology)"
+    type: professional_body_of_knowledge
+    evidence: E3
+    domains: [systems-engineering, verification, validation, life-cycle]
+    url: https://sebokwiki.org/
+    redistribution: link_only
+    caveat: "Community-curated body of knowledge that summarises and points to standards; use it for concepts and terminology, and the governing standards or contract for requirements."

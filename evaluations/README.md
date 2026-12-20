@@ -60,3 +60,7 @@ The scorer produces descriptive summaries and paired baseline/treatment differen
 8. For multi-agent tasks, record agent count, roles, delegation boundaries, coordination overhead and integration defects; compare against a single-agent baseline.
 
 The included scorer is intentionally descriptive. It does not calculate statistical significance, correct for multiple comparisons, establish evaluator reliability or infer causality.
+
+## Pilot results
+
+- [Blind pilot, December 2026](pilot-2026-12.md): six scenarios, one run per condition, one AI judge. Treatment scored higher in five and tied in one; the sample is too small for statistical claims.

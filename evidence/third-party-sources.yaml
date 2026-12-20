@@ -1,0 +1,214 @@
+# Licence, inspection and integration records for the fixed third-party corpus.
+# E2 reproduces no third-party text, code or assets; every record below has reproduction: none.
+# integrated_into lists the skills whose source map cites the source. See THIRD_PARTY_NOTICES.md.
+
+sources:
+  - id: anthropic-skills
+    licence: Apache-2.0 (per-skill LICENSE.txt; no repository root licence)
+    licence_evidence: https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Per-folder licences vary; no files, scripts or assets imported.
+    inspected:
+      - https://github.com/anthropics/skills
+    integrated_into: [frontend-engineering, llm-evaluation]
+  - id: openai-plugins
+    licence: No repository root licence; some plugins carry their own
+    licence_evidence: https://github.com/openai/plugins
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Treated as all rights reserved; concepts only.
+    inspected:
+      - https://github.com/openai/plugins/tree/main/plugins/codex-security
+    integrated_into: [data-modeling, data-quality-engineering, mobile-engineering, secure-code-review, security-testing]
+  - id: openai-skills
+    licence: No repository licence; repository deprecated
+    licence_evidence: https://github.com/openai/skills
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Deprecated; superseded by openai-plugins. Concepts only.
+    inspected:
+      - https://github.com/openai/skills
+    integrated_into: []
+  - id: github-awesome-copilot
+    licence: MIT
+    licence_evidence: https://github.com/github/awesome-copilot/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; nothing reproduced, so no notice obligation is triggered.
+    inspected:
+      - https://github.com/github/awesome-copilot
+    integrated_into: [accessibility-engineering, container-engineering, domain-driven-design, frontend-engineering, infrastructure-as-code, kubernetes-engineering, python-engineering, rust-engineering, specification-driven-development, typescript-engineering]
+  - id: obra-superpowers
+    licence: MIT
+    licence_evidence: https://github.com/obra/superpowers/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; nothing reproduced. Hooks and scripts not imported.
+    inspected:
+      - https://github.com/obra/superpowers
+    integrated_into: [code-review, concurrency-engineering, debugging, python-engineering, root-cause-analysis, rust-engineering, specification-driven-development]
+  - id: vercel-agent-skills
+    licence: No repository licence
+    licence_evidence: https://github.com/vercel-labs/agent-skills
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Treated as all rights reserved; concepts only.
+    inspected:
+      - https://github.com/vercel-labs/agent-skills
+    integrated_into: [frontend-engineering, mobile-engineering]
+  - id: murphyagi-awesome-claude-skills
+    licence: MIT
+    licence_evidence: https://github.com/murphyagi/awesome-claude-skills
+    reproduction: none
+    treatment: discovery_index_only
+    compatibility: Community index used to see which capabilities exist; not a quality signal.
+    inspected:
+      - https://github.com/murphyagi/awesome-claude-skills
+    integrated_into: []
+  - id: composio-awesome-claude-skills
+    licence: No repository licence
+    licence_evidence: https://github.com/ComposioHQ/awesome-claude-skills
+    reproduction: none
+    treatment: discovery_index_only
+    compatibility: Community index used to see which capabilities exist; no content used.
+    inspected:
+      - https://github.com/ComposioHQ/awesome-claude-skills
+    integrated_into: []
+  - id: owasp-asvs
+    licence: CC BY-SA 4.0
+    licence_evidence: https://github.com/OWASP/ASVS/blob/master/LICENSE.md
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Share-alike; no text reproduced, so E2 stays Apache-2.0.
+    inspected:
+      - https://github.com/OWASP/ASVS
+      - https://github.com/OWASP/ASVS/tree/master/5.0/en
+      - https://raw.githubusercontent.com/OWASP/ASVS/master/5.0/en/0x03-What-is-the-ASVS.md
+    integrated_into: [api-engineering, api-security, cryptography-engineering, identity-access-management, privacy-engineering, secure-code-review, security-engineering, security-testing, web-application-security]
+  - id: owasp-api-security
+    licence: CC BY-SA 4.0
+    licence_evidence: https://github.com/OWASP/API-Security/blob/master/LICENSE.md
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Share-alike; no text reproduced.
+    inspected:
+      - https://raw.githubusercontent.com/OWASP/API-Security/master/editions/2023/en/0x11-t10.md
+    integrated_into: [api-security]
+  - id: owasp-cheat-sheets
+    licence: CC BY-SA 4.0
+    licence_evidence: https://github.com/OWASP/CheatSheetSeries/blob/master/LICENSE.md
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Share-alike; no text reproduced.
+    inspected:
+      - https://cheatsheetseries.owasp.org/
+    integrated_into: [api-security, backend-engineering, container-kubernetes-security, frontend-engineering, identity-access-management, python-engineering, secrets-management, secure-code-review, security-testing, software-supply-chain-security, threat-modeling, typescript-engineering, vulnerability-management, web-application-security]
+  - id: owasp-top10
+    licence: CC BY-SA 4.0
+    licence_evidence: https://owasp.org/www-project-top-ten/
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Share-alike; no text reproduced.
+    inspected:
+      - https://owasp.org/www-project-top-ten/
+    integrated_into: [web-application-security]
+  - id: owasp-llm-top10
+    licence: No licence file in the GenAI-LLM-Top10 repository
+    licence_evidence: https://github.com/GenAI-Security-Project/GenAI-LLM-Top10
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Licence unclear; concepts only.
+    inspected:
+      - https://genai.owasp.org/llm-top-10/
+    integrated_into: [agent-engineering, information-retrieval, llm-agent-security, llm-engineering, rag-engineering, security-engineering]
+  - id: nist-ssdf
+    licence: U.S. Government work
+    licence_evidence: https://csrc.nist.gov/projects/ssdf
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Public-domain in the U.S.; independently authored anyway.
+    inspected:
+      - https://csrc.nist.gov/projects/ssdf
+    integrated_into: [cloud-platform-engineering, cloud-security, code-review, container-kubernetes-security, cryptography-engineering, dead-code-and-lifecycle, dependency-engineering, devops-delivery, embedded-systems, engineering-foundations, llm-agent-security, networking-engineering, release-engineering, safety-critical-engineering, secrets-management, security-engineering, security-incident-response, security-testing, software-supply-chain-security, testing-engineering, threat-modeling, vulnerability-management]
+  - id: mitre-attack
+    licence: MITRE ATT&CK terms of use (royalty-free; copies must carry MITRE notice)
+    licence_evidence: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/
+    reproduction: none
+    treatment: independently_authored
+    compatibility: No ATT&CK data or technique IDs reproduced; taxonomy used conceptually.
+    inspected:
+      - https://github.com/mitre-attack/attack-stix-data
+    integrated_into: [cloud-security, security-engineering, security-incident-response, threat-modeling]
+  - id: google-engineering-practices
+    licence: CC BY 3.0
+    licence_evidence: https://github.com/google/eng-practices/blob/master/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Attribution licence; no text reproduced.
+    inspected:
+      - https://google.github.io/eng-practices/
+    integrated_into: [accessibility-engineering, algorithm-engineering, backend-engineering, clean-code, codebase-knowledge-acquisition, code-review, dead-code-and-lifecycle, engineering-foundations, problem-solving, quality-engineering, refactoring, requirements-engineering, rust-engineering, simplicity-engineering, specification-driven-development, technical-debt-management, testing-engineering]
+  - id: kubernetes-docs
+    licence: CC BY 4.0
+    licence_evidence: https://github.com/kubernetes/website/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Attribution licence; no text reproduced. Kubernetes is a Linux Foundation trademark.
+    inspected:
+      - https://kubernetes.io/docs/
+    integrated_into: [capacity-planning, container-engineering, container-kubernetes-security, kubernetes-engineering, memory-resource-management, secrets-management]
+  - id: google-sre-workbook
+    licence: Publisher terms; not inspected
+    licence_evidence: https://sre.google/workbook/
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Facts and general methods only.
+    inspected:
+      - https://sre.google/workbook/table-of-contents/
+    integrated_into: [aws-engineering, azure-engineering, backend-engineering, capacity-planning, data-quality-engineering, debugging, disaster-recovery-engineering, incident-management, kubernetes-engineering, observability-engineering, platform-engineering, problem-solving, production-readiness, reliability-engineering, root-cause-analysis, statistical-analysis, stream-processing]
+  - id: aws-well-architected
+    licence: Publisher documentation terms; not inspected
+    licence_evidence: https://docs.aws.amazon.com/wellarchitected/latest/framework/
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Facts and general methods only; several pages returned 404 during inspection.
+    inspected:
+      - https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+    integrated_into: [architecture-engineering, aws-engineering, cloud-cost-optimization, cloud-platform-engineering, cloud-security, database-engineering, data-engineering, disaster-recovery-engineering, engineering-decisions, infrastructure-as-code, platform-engineering, postgresql-engineering, reliability-engineering, security-incident-response, storage-engineering]
+  - id: azure-well-architected
+    licence: Publisher documentation terms; not inspected
+    licence_evidence: https://learn.microsoft.com/en-us/azure/well-architected/
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Facts and general methods only.
+    inspected:
+      - https://learn.microsoft.com/en-us/azure/well-architected/
+    integrated_into: [azure-engineering, cloud-cost-optimization, cloud-security, data-modeling, data-quality-engineering, disaster-recovery-engineering, distributed-systems, incident-management, infrastructure-as-code, platform-engineering, postgresql-engineering, production-readiness, secrets-management, security-incident-response, storage-engineering]
+  - id: huggingface-transformers-docs
+    licence: Apache-2.0
+    licence_evidence: https://github.com/huggingface/transformers/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; nothing reproduced. Examples written independently against public APIs.
+    inspected:
+      - https://huggingface.co/docs/transformers/
+    integrated_into: [deep-learning-engineering, information-retrieval, llm-engineering, model-serving-inference, natural-language-processing, rag-engineering]
+  - id: scikit-learn-user-guide
+    licence: BSD-3-Clause
+    licence_evidence: https://github.com/scikit-learn/scikit-learn/blob/main/COPYING
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; nothing reproduced.
+    inspected:
+      - https://scikit-learn.org/stable/user_guide.html
+    integrated_into: [classical-machine-learning, computer-vision, natural-language-processing, research-methodology, statistical-analysis]
+  - id: pytorch-docs
+    licence: BSD-style
+    licence_evidence: https://github.com/pytorch/pytorch/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; nothing reproduced.
+    inspected:
+      - https://pytorch.org/docs/stable/
+    integrated_into: [computer-vision, deep-learning-engineering, model-serving-inference, numerical-methods, research-methodology, scientific-computing]

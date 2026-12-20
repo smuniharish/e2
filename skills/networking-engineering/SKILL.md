@@ -1,15 +1,27 @@
 ---
 name: networking-engineering
-description: Design, secure and operate networked systems with explicit addressing, routing, transport, latency, availability, segmentation and failure behavior. Use when this discipline materially affects the task.
+description: Design, secure and operate networked systems with explicit addressing, routing, transport, latency, availability, segmentation and failure behavior, including DNS record and TTL strategy, DNS failover and anycast, L4 versus L7 load balancing, health checks, TLS termination, CDN caching and connection draining. Use when this discipline materially affects the task.
 ---
 
 # Networking Engineering
 
 ## Purpose
-Design, secure and operate networked systems with explicit addressing, routing, transport, latency, availability, segmentation and failure behavior.
+Design, secure and operate networked systems with explicit addressing, routing, transport, latency, availability, segmentation and failure behavior. Traffic management decisions (name resolution, balancing, termination, caching, draining) determine how quickly users are moved away from failures and whether changes cause errors.
 
 ## When to use
-Use for enterprise networks, data centers, cloud networking, service connectivity, protocols, gateways and network troubleshooting.
+Use for enterprise networks, data centers, cloud networking, service connectivity, protocols, gateways and network troubleshooting. Also use for DNS migrations, load balancer and CDN configuration, certificate and TLS termination design, regional failover and zero-downtime deployment traffic behavior.
+
+## Specialist routing
+| Task signal | Specialist skill |
+|---|---|
+| Kubernetes Services, Ingress, Gateway API, service mesh | `kubernetes-engineering` |
+| Cloud VPCs, provider load balancers and DNS services | `aws-engineering`, `azure-engineering`, `cloud-platform-engineering` |
+| Network security controls, exposure and segmentation review | `cloud-security`, `security-engineering` |
+| Web security headers, TLS for web applications | `web-application-security` |
+| Regional failover and recovery objectives | `disaster-recovery-engineering` |
+| Latency and throughput measurement | `performance-engineering` |
+| Deployment rollout and draining behavior | `devops-delivery` |
+| Network telemetry and alerting | `observability-engineering` |
 
 ## Required inputs and context
 Inspect the system boundary, intended use, operating environment, existing design records, applicable codes and standards, stakeholders, interfaces, hazards, lifecycle constraints and available evidence. Identify what is known, assumed and unknown. Do not substitute generic software guidance for qualified domain engineering or local regulatory review.
@@ -21,13 +33,24 @@ Inspect the system boundary, intended use, operating environment, existing desig
 4. Define MTU, DNS, NAT, load balancing, QoS, congestion and connection lifecycle behavior.
 5. Plan redundancy, convergence, failover, capacity, observability and configuration management.
 6. Test packet loss, latency, route failure, DNS failure, certificate expiry, overload and segmentation boundaries.
-7. Maintain diagrams, configuration backups, change controls and incident runbooks.
+7. For changes in name resolution, lower TTLs at least one old-TTL period before the change, verify from multiple resolvers, then restore TTLs.
+8. Design health checks that reflect the user path, bounded outlier ejection, and connection draining aligned with deployment grace periods.
+9. Define caching policy per route (cache key, TTL, revalidation, purge) and protect origins from direct access.
+10. Maintain diagrams, configuration backups, change controls and incident runbooks.
 
 ## Decision guidance
 - Network reachability is not application availability.
 - Redundancy must be tested for convergence and common-mode failure.
 - Do not expose management interfaces or unrestricted egress for convenience.
 - Treat DNS, certificates and time synchronization as critical dependencies.
+
+| Decision | Guidance |
+|---|---|
+| DNS failover vs load balancer failover | DNS for coarse regional steering; balancer or anycast for fast failover, since cached answers and open connections delay DNS failover |
+| L4 vs L7 balancing | L4 for protocol-agnostic, passthrough or very high throughput; L7 for request routing, retries, per-request balancing of HTTP/2 and gRPC |
+| TLS edge, re-encrypt or passthrough | Re-encrypt when L7 features and internal encryption are both required; passthrough for end-to-end or client-certificate auth at the backend |
+| Short or long TTL | Short only where fast change is needed and authoritative DNS is highly available; otherwise longer TTLs reduce dependency |
+| Cache or not | Cache public, versioned content aggressively; personal responses `private` or `no-store` |
 
 ## Core practices
 - **Must:** Implement protocols against the authoritative current specification, noting normative requirement keywords and updating or obsoleting documents.
@@ -36,12 +59,24 @@ Inspect the system boundary, intended use, operating environment, existing desig
 
 ## Verification and acceptance
 - Flow and trust-zone diagrams; route and ACL review; capacity/latency measurements; failover tests; DNS/TLS checks; configuration backup and restore.
+- DNS answers checked from several resolvers and networks (`dig +short example.com A @<resolver>`); CAA and certificate chain verified (`openssl s_client -connect host:443 -servername host`).
+- Failover time measured end to end including client caching, not just health check detection.
+- A deployment under load shows no failed requests attributable to draining; backend connection balance checked after scale-out.
+- Cache behavior verified per route (hit ratio, no personal response served from shared cache).
 
 ## Common failure modes
 - Flat networks; permissive egress; single DNS dependency; MTU mismatch; route asymmetry; stale ACLs; no config backups; unbounded connection pools.
+- CNAME attempted at the zone apex, or TTL lowered only at change time so old answers persist for a day.
+- Health checks that test a shared dependency, removing every backend at once.
+- HTTP/2 or gRPC connections pinned to old backends after scale-out.
+- Certificate expiry from failed automated renewal with no alert.
+- CDN caching personalized or authenticated responses due to a wrong cache key.
 
 ## Expected output
-Network architecture, traffic-flow and trust-zone diagrams, addressing plan, policy set, capacity/failover tests and operational runbooks.
+Network architecture, traffic-flow and trust-zone diagrams, addressing plan, policy set, capacity/failover tests and operational runbooks. Include DNS change plans with TTL timeline, balancing and TLS mode decisions, cache policy per route and draining parameters.
+
+## Reference files
+- [DNS and traffic management](references/dns-and-traffic-management.md) - record types, TTL strategy, DNS failover limits, anycast, L4 versus L7 balancing, health checks, TLS termination, CDN caching and connection draining.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.
