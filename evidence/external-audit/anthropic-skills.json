@@ -16,12 +16,12 @@
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
     "total_files": 484,
     "skill_like_files": 20,
-    "skill_like_files_recorded": 19,
-    "records": 19,
-    "content_depth_records": 19
+    "skill_like_files_recorded": 20,
+    "records": 20,
+    "content_depth_records": 20
   },
-  "status": "partial",
-  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
   "records": [
     {
       "path": "skills/academy-guide/SKILL.md",
@@ -297,6 +297,21 @@
         "skills/testing-engineering/references/browser-qa-evidence.md"
       ],
       "evidence": "Read full body: Decision Tree, helper usage, Reconnaissance, Common Pitfall, Best Practices, References; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/xlsx/SKILL.md",
+      "name": "xlsx",
+      "capability": "Creating, editing and checking spreadsheet files, including formula recalculation, number formatting conventions and library pitfalls when generating workbooks.",
+      "depth": "content",
+      "e2_skills": [
+        "financial-planning-analysis"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Tool-level workbook generation mechanics are absent by design; E2 holds only model-building standards.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Bound to openpyxl, pandas, markitdown and LibreOffice recalculation inside one agent runtime. Generic model hygiene (separated inputs, no hard-codes, integrity checks, review) already sits in financial-planning-analysis; its colour and currency conventions are house style presented as defaults.",
+      "e2_references": [],
+      "evidence": "Read full body: XLSX creation, editing, and analysis; Requirements for every output; Recalculate; Choosing formulas that survive verification; openpyxl gotchas; Financial models; Dependencies. E2 check: grep 'spreadsheet|formula|hard-?cod|circular' and 'openpyxl' (0 hits); financial-planning-analysis/SKILL.md and references/fpa-models-and-analysis.md. Blob 419ecd344b77 at the recorded commit."
     },
     {
       "path": "template/SKILL.md",

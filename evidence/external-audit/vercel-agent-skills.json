@@ -16,13 +16,26 @@
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
     "total_files": 445,
     "skill_like_files": 10,
-    "skill_like_files_recorded": 9,
-    "records": 9,
+    "skill_like_files_recorded": 10,
+    "records": 10,
     "content_depth_records": 9
   },
-  "status": "partial",
-  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
   "records": [
+    {
+      "path": "AGENTS.md",
+      "name": "AGENTS.md",
+      "capability": "Repository guide for contributors adding skills to one agent-skills repo: directory layout, naming and SKILL.md format.",
+      "depth": "metadata",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Repository-specific contribution instructions for another skills collection; the reusable skill-authoring concern is recorded via the writing-skills gap.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 77c306d407a5 at the recorded commit."
+    },
     {
       "path": "skills/composition-patterns/SKILL.md",
       "name": "composition-patterns",

@@ -9,6 +9,10 @@ use std::sync::LazyLock;
 
 static DATE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^\d{4}-\d{2}-\d{2}$").unwrap());
 static SHA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[0-9a-f]{7,40}$").unwrap());
+/// Paths counted as skill-like in an external inventory (must match `inventory.method`).
+static SKILL_LIKE: LazyLock<Regex> = LazyLock::new(|| {
+    Regex::new(r"(SKILL\.md|\.instructions\.md|\.agent\.md|\.prompt\.md|AGENTS\.md)$").unwrap()
+});
 
 /// Instruction entry points that must state the foundation routing rule.
 const ENTRY_POINTS: &[&str] = &[
@@ -507,6 +511,32 @@ pub fn external_errors(root: &Path) -> (Vec<String>, usize) {
         if status == "complete" && pending > 0 {
             errors.push(format!(
                 "external-audit/{name}: {pending} pending record(s); status cannot be complete"
+            ));
+        }
+        let count = |key: &str| inv[key].as_u64().map(|n| n as usize);
+        let skill_like = records
+            .iter()
+            .filter(|r| SKILL_LIKE.is_match(s(r, "path")))
+            .count();
+        let content = records
+            .iter()
+            .filter(|r| s(r, "depth") == "content")
+            .count();
+        for (key, actual) in [
+            ("records", records.len()),
+            ("skill_like_files_recorded", skill_like),
+            ("content_depth_records", content),
+        ] {
+            if count(key) != Some(actual) {
+                errors.push(format!(
+                    "external-audit/{name}: inventory.{key} must equal {actual} (counted from records)"
+                ));
+            }
+        }
+        if status == "complete" && count("skill_like_files") != Some(skill_like) {
+            errors.push(format!(
+                "external-audit/{name}: status complete requires a record for every skill-like file ({skill_like} of {} recorded)",
+                count("skill_like_files").unwrap_or(0)
             ));
         }
     }

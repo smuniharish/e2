@@ -864,6 +864,21 @@ fn external_audit_rejects_integration_without_source_mapping() {
 }
 
 #[test]
+fn external_audit_rejects_complete_status_with_unrecorded_files() {
+    let out = validate_mutated("external", |dir| {
+        let path = dir.join("evidence/external-audit/cloudflare-skills.json");
+        let mut doc: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+        doc["records"].as_array_mut().unwrap().pop();
+        fs::write(&path, doc.to_string()).unwrap();
+    });
+    assert!(out.contains("inventory.records must equal"), "{out}");
+    assert!(
+        out.contains("status complete requires a record for every skill-like file"),
+        "{out}"
+    );
+}
+
+#[test]
 fn claims_reject_unbacked_must_and_duplicate_ids() {
     let out = validate_mutated("claims", |dir| {
         edit_jsonl(&dir.join("evidence/claims.jsonl"), |c| {

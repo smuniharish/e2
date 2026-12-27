@@ -32,7 +32,7 @@ Freshness: written against the Redis Open Source documentation (8.x) and Valkey 
 - Eviction is approximate: the server samples `maxmemory-samples` keys (default 5) per eviction; larger samples improve accuracy at CPU cost.
 - `volatile-*` policies only evict keys with TTLs; if none qualify, writes fail as with `noeviction`.
 - Watch `evicted_keys` rate and `keyspace_misses`; rising evictions with a falling hit ratio means the cache is undersized or the TTL set is wrong.
-- Large frees block unless asynchronous: `UNLINK`, `FLUSHALL ASYNC`, and `lazyfree-lazy-eviction`, `lazyfree-lazy-expire`, `lazyfree-lazy-user-del` (default `no` for user deletes).
+- Large frees block unless asynchronous: `UNLINK`, `FLUSHALL ASYNC`, and `lazyfree-lazy-eviction`, `lazyfree-lazy-expire`, `lazyfree-lazy-server-del`, `lazyfree-lazy-user-del`, `lazyfree-lazy-user-flush` and `replica-lazy-flush` (all default `no` in Redis Open Source 8.x, so enable them deliberately).
 
 ### Fragmentation
 - Causes: deleting or shrinking many values of mixed sizes; allocator cannot return pages.
@@ -51,7 +51,7 @@ Freshness: written against the Redis Open Source documentation (8.x) and Valkey 
 Operations:
 - Since 7.0 AOF is multi-part: a base file, incremental files and a manifest in `appenddirname`. Back up the whole directory, not one file.
 - Check `INFO persistence`: `rdb_last_bgsave_status`, `aof_last_bgrewrite_status`, `aof_last_write_status`, `latest_fork_usec`, `aof_delayed_fsync`.
-- Backups: copy RDB snapshots (`BGSAVE`, then copy the completed file) to off-host storage, encrypt, and test loading into an isolated instance. Recent Redis Open Source releases (8.10+) add a `BACKUP` command family; Valkey adds its own snapshot improvements; check documentation for your version before relying on these.
+- Backups: copy RDB snapshots (`BGSAVE`, then copy the completed file) to off-host storage, encrypt, and test loading into an isolated instance. Redis Open Source 8.10 and later add a `BACKUP` command family (absent in 8.8); Valkey adds its own snapshot improvements; check documentation for your version before relying on these.
 - Restore test: start an instance with the backup file, compare `DBSIZE` and sampled keys, record load time.
 
 ## 3. Replication and Sentinel

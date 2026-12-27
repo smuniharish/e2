@@ -72,7 +72,7 @@ Spark tracks Kafka offsets in its checkpoint, not in consumer-group commits; ext
 ## 6. Triggers and operations
 - `processingTime` triggers run micro-batches at fixed intervals; if a batch overruns, the next starts immediately. Sustained overrun means the query is falling behind.
 - `Trigger.AvailableNow` processes all available data in possibly multiple batches, respecting rate limits, then stops; it replaces deprecated `Trigger.Once` for scheduled incremental jobs.
-- Real-time mode exists in recent versions for low-latency processing (requires RocksDB state and the newer checkpoint format, and a core per source partition); verify maturity and constraints in the documentation for your version before adopting.
+- Real-time mode (introduced in Spark 4.1.0 for stateless queries; Spark 4.3.0 adds deduplication, streaming aggregation and JVM `transformWithState`, while stream-stream joins and `flatMapGroupsWithState` remain unsupported) runs one long-running task per input partition, so it needs a core per source partition; stateful real-time queries default to the RocksDB state store with checkpoint format v2, and the trigger duration is a checkpoint interval rather than a latency target. Verify maturity and constraints in the documentation for your version before adopting.
 - Monitor with a `StreamingQueryListener` or `query.lastProgress`: `inputRowsPerSecond` against `processedRowsPerSecond`, `batchDuration`, `durationMs` breakdown and watermark.
 - Graceful shutdown: call `query.stop()` and wait; killing the driver mid-batch is safe for correctness with idempotent sinks but wastes the batch.
 

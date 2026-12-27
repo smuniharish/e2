@@ -18,13 +18,204 @@
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
     "total_files": 2678,
     "skill_like_files": 57,
-    "skill_like_files_recorded": 28,
-    "records": 29,
-    "content_depth_records": 29
+    "skill_like_files_recorded": 57,
+    "records": 58,
+    "content_depth_records": 37
   },
-  "status": "partial",
-  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
   "records": [
+    {
+      "path": ".github/agents/agentic-workflows.agent.md",
+      "name": "agentic-workflows.agent.md",
+      "capability": "Creating, debugging and upgrading GitHub Agentic Workflows (gh-aw) automations through routed prompt files.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "devops-delivery"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Bound to GitHub's gh-aw tooling and prompt catalogue. Generic agent workflow design and CI delivery already sit with agent-engineering and devops-delivery.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 1bed87ed0334 at the recorded commit."
+    },
+    {
+      "path": ".github/agents/backlog-grooming.agent.md",
+      "name": "backlog-grooming.agent.md",
+      "capability": "Evidence-based backlog hygiene: reconciling open issues with code, pull requests and history to advise whether each is still needed, done, superseded or duplicate.",
+      "depth": "content",
+      "e2_skills": [
+        "product-management",
+        "ticket-lifecycle"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No procedure for auditing aging backlog items against delivered work, classifying them as done, superseded, duplicate or still needed with cited evidence, using an uncertain fallback and keeping dispositions advisory.",
+      "decision": "deferred-roadmap",
+      "rationale": "Known gap, not yet integrated. Missing in E2: No procedure for auditing aging backlog items against delivered work, classifying them as done, superseded, duplicate or still needed with cited evidence, using an uncertain fallback and keeping dispositions advisory. GitHub-specific wrapper, but the method is generic. product-management requires an ordered refined backlog and ticket-lifecycle covers states, yet neither describes lineage-backed reconciliation of stale items or treating issue text as untrusted input.",
+      "e2_references": [],
+      "evidence": "Read full body: Purpose; Outcome; Success Criteria; Stop Rules; Constraints; Assessment Procedure; Response Format. E2 check: grep duplicate|stale|supersed|groom|refine|prune over product-management, ticket-lifecycle, technical-debt-management; only generic backlog rules found (product-management/SKILL.md:34,73). Blob b4b25808bf6b at the recorded commit."
+    },
+    {
+      "path": ".github/agents/issue-triage.agent.md",
+      "name": "issue-triage.agent.md",
+      "capability": "Single-issue triage that classifies, labels, quality-checks and judges implementation readiness of tracker issues using a repository label taxonomy.",
+      "depth": "metadata",
+      "e2_skills": [
+        "ticket-lifecycle",
+        "requirements-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Label sets are repository-specific. Classification, priority, routing and readiness checks map to ticket-lifecycle intake and priority rules and to requirements-engineering quality criteria.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: ticket-lifecycle (classification, impact x urgency, routing), requirements-engineering. Blob fb76a8e2690c at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/ci-owned-validation.instructions.md",
+      "name": "ci-owned-validation.instructions.md",
+      "capability": "Naming taxonomy separating lint, format, validate, test and CI-only commands so local validation stays non-mutating and skipped CI checks are reported honestly.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery",
+        "testing-engineering",
+        "engineering-foundations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No explicit convention distinguishing mutating from non-mutating script names or CI-owned lanes from locally safe checks.",
+      "decision": "covered-by-existing",
+      "rationale": "Largely repository-specific npm script naming. The transferable rules, never report un-run checks as passed and keep fixers out of validation aggregates, already follow from engineering-foundations and devops-delivery; the taxonomy is house style.",
+      "e2_references": [],
+      "evidence": "Read full body: Command taxonomy; Selection and composition; Package and workflow changes; Prerequisites and evidence. E2 check: grep non-mutating|mutating|not run|unverified; engineering-foundations/SKILL.md:42 (false completion claims), code-review/SKILL.md:132. Blob 9fe48a54db4f at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/content-policy-citation.instructions.md",
+      "name": "content-policy-citation.instructions.md",
+      "capability": "Guardrails preventing agents from posting or committing policy-sensitive content, using neutral path-only citations that link to a vendor code of conduct.",
+      "depth": "content",
+      "e2_skills": [
+        "llm-agent-security",
+        "llm-evaluation"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Tied to Microsoft's AI code of conduct, the Vally eval tool and a fixed citation template. llm-evaluation already requires controlled storage of adversarial sets, and llm-agent-security deliberately scopes content-policy design out.",
+      "e2_references": [],
+      "evidence": "Read full body: Scope; Vally Stimulus Guard; Public Output Guard; Citation Rules; Rationale. E2 check: grep terms of service|content policy (llm-agent-security/SKILL.md:19 scopes it out); llm-evaluation/SKILL.md:157. Blob 0159596bfb1b at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/dependency-feeds.instructions.md",
+      "name": "dependency-feeds.instructions.md",
+      "capability": "Keeping committed manifests and lockfiles resolvable from canonical public registries, avoiding leaked mirror URLs and proxy-induced integrity-hash downgrades.",
+      "depth": "content",
+      "e2_skills": [
+        "dependency-engineering",
+        "software-supply-chain-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Missing the failure mode where resolving through an internal mirror writes private URLs into lockfiles and weakens recorded integrity hashes; proxies should serve only frozen restores and lockfiles be regenerated against the canonical registry.",
+      "decision": "deferred-roadmap",
+      "rationale": "Known gap, not yet integrated. Missing in E2: Missing the failure mode where resolving through an internal mirror writes private URLs into lockfiles and weakens recorded integrity hashes; proxies should serve only frozen restores and lockfiles be regenerated against the canonical registry. E2 covers explicit registry configuration, scoped private packages, dependency confusion and integrity hashes, but not mirror-induced weak hashes or leaked feed URLs, nor restricting proxies to lockfile-frozen installs. npm details should remain illustrative.",
+      "e2_references": [],
+      "evidence": "Read full body: Outcome; Required Practice; Prohibited Sources; Restricted Networks; Stop Rule; Validation. E2 check: grep sha512|sha1|mirror|integrity|npm ci|dependency confusion; dependency-engineering/SKILL.md:17,69, references/lockfile-updates-vulnerabilities-licences.md:8,25; software-supply-chain-security/SKILL.md:37,119. Blob 2342ca3b049b at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/docusaurus-edits.instructions.md",
+      "name": "docusaurus-edits.instructions.md",
+      "capability": "Authoring conventions for a Docusaurus documentation site: page titles, admonitions, internal links, Mermaid, categories and images.",
+      "depth": "metadata",
+      "e2_skills": [
+        "humanized-writing",
+        "knowledge-management"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Specific to one Docusaurus site's syntax and structure. Writing quality and documentation ownership are already owned by humanized-writing and knowledge-management.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 1f05c40b2ad9 at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/licensing-posture.instructions.md",
+      "name": "licensing-posture.instructions.md",
+      "capability": "Licence-class rules for quoting, paraphrasing and attributing third-party standards in reference material, including notice files, SPDX expressions and cite-only restricted standards.",
+      "depth": "content",
+      "e2_skills": [
+        "knowledge-management",
+        "dependency-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No source-class model for reproducing external documentation or standards text: paraphrase-first default, attribution blocks, third-party notices, ShareAlike propagation, compound SPDX declarations and never reproducing restricted ISO/IEC text.",
+      "decision": "deferred-roadmap",
+      "rationale": "Known gap, not yet integrated. Missing in E2: No source-class model for reproducing external documentation or standards text: paraphrase-first default, attribution blocks, third-party notices, ShareAlike propagation, compound SPDX declarations and never reproducing restricted ISO/IEC text. Relevant to any team writing reference material from external standards, E2 included. E2 only says respect copyright (content-marketing) and flags verbatim blocks in review. Licence interpretation should carry an escalate-to-legal caveat rather than be stated as universal law.",
+      "e2_references": [],
+      "evidence": "Read full body: Scope; Source Classes (repository original, public domain, W3C, Creative Commons, permissive open source, mixed-content packages, open legal text, restricted standards); Operational Rules; Source References. E2 check: grep SPDX|NOTICE|ShareAlike|CC BY|Creative Commons (no relevant hits); copyright|verbatim (content-marketing/SKILL.md:56, code-review/references/reviewer-checklist.md:88). Blob 9a31d318f1c8 at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/pull-request.instructions.md",
+      "name": "pull-request.instructions.md",
+      "capability": "Repository-specific pull request preparation: template mapping, human-only and AI-artifact checkboxes, validation reporting and contributor membership checks.",
+      "depth": "metadata",
+      "e2_skills": [
+        "code-review"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "House conventions for one repository's PR template and contributor checks. General PR description and review hygiene already sit in code-review and humanized-writing.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 54db8a6d5d2e at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/python-skills.instructions.md",
+      "name": "python-skills.instructions.md",
+      "capability": "Required pyproject.toml, ruff, pytest, fuzz-harness and uv.lock configuration for Python code shipped inside skill packages.",
+      "depth": "metadata",
+      "e2_skills": [
+        "python-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Packaging, linting, testing and lockfile practice are covered by python-engineering; the mandated section list is repository policy.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: python-engineering (pyproject.toml, lockfiles, pytest; references/packaging-typing-testing.md). Blob 8b9acfded6f5 at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/skill-security-model.instructions.md",
+      "name": "skill-security-model.instructions.md",
+      "capability": "Deciding when a component needs its own STRIDE threat model, keeping it current on significant changes, and a fixed document layout with a gap register.",
+      "depth": "content",
+      "e2_skills": [
+        "threat-modeling",
+        "security-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Trigger criteria (network calls, secrets, untrusted parsing, external writes) and update-on-change rules match threat-modeling's maintenance triggers and delta guidance. The rigid section order and gap-ID format are repository house style.",
+      "e2_references": [],
+      "evidence": "Read full body: When a Model Is Required; Keeping a Model Current; Code-Change References; Required Structure; Gap Register Rules; Content Integrity Rules. E2 check: grep update|trigger|revisit in threat-modeling/SKILL.md:55,60,75,140; security-engineering/SKILL.md:117. Blob 9ce1ea7a0b5a at the recorded commit."
+    },
+    {
+      "path": ".github/instructions/workflows.instructions.md",
+      "name": "workflows.instructions.md",
+      "capability": "GitHub Actions conventions: action pinning, least-privilege token permissions, credential handling, runner choice, runtime versions and workflow structure.",
+      "depth": "metadata",
+      "e2_skills": [
+        "software-supply-chain-security",
+        "devops-delivery"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Pinned actions, token scoping and CI secret handling are covered by software-supply-chain-security's CI hardening reference and devops-delivery pipeline design; the rest is repository-specific.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: software-supply-chain-security (references/ci-hardening-and-verification.md), devops-delivery; SELECTION.md:132. Blob 9acfd2f4b200 at the recorded commit."
+    },
     {
       "path": ".github/skills/session-log-canvas-update/SKILL.md",
       "name": "session-log-canvas-update",
@@ -52,6 +243,19 @@
       "evidence": "Read full body: Goal, Inputs, Success Criteria, Flow, Constraints, Stop Rules, Final Response Contract. E2 check: skills/README.md catalogue; no related skill body matches."
     },
     {
+      "path": "AGENTS.md",
+      "name": "AGENTS.md",
+      "capability": "Root agent instructions for one repository: priority rules, layout, targeted validation commands, generators and commit scopes.",
+      "depth": "metadata",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Repository operating instructions with no transferable capability beyond what codebase-knowledge-acquisition and engineering-foundations already describe.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 12a0478a197c at the recorded commit."
+    },
+    {
       "path": "docs/reference/skills/code-review.md",
       "name": "code-review.md",
       "capability": "Documents a PR review workflow based on one fixed snapshot, findings, and explicit coverage limits.",
@@ -65,6 +269,63 @@
       "rationale": "Security, privacy, accessibility, and other non-functional vectors are opt-in, not assumed by the default review.",
       "e2_references": [],
       "evidence": "Read full body; E2 check: skills/README.md catalogue only; no skill body grep"
+    },
+    {
+      "path": "evals/fixtures/sample-app/sample.instructions.md",
+      "name": "sample.instructions.md",
+      "capability": "Nine-line sample TypeScript convention used as an evaluation fixture.",
+      "depth": "metadata",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Test fixture for a builder validation contract, not professional guidance.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob de57e78da227 at the recorded commit."
+    },
+    {
+      "path": "plugins/base/instructions/copilot-tracking-location.instructions.md",
+      "name": "copilot-tracking-location.instructions.md",
+      "capability": "Locating one harness's .copilot-tracking folder and its gitignored tracking files.",
+      "depth": "metadata",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "File-location meta-tooling for a specific agent harness.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 2fe20e82e717 at the recorded commit."
+    },
+    {
+      "path": "plugins/base/instructions/copilot-tracking.instructions.md",
+      "name": "copilot-tracking.instructions.md",
+      "capability": "Tracking-file naming, handoff and evidence-ownership conventions for one harness's research-plan-implement workflows.",
+      "depth": "metadata",
+      "e2_skills": [
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Meta-tooling for a specific harness. Generic handoff contracts and evidence ownership already live in multi-agent-coordination.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 89f4a607f4b1 at the recorded commit."
+    },
+    {
+      "path": "plugins/base/instructions/hve-builder.instructions.md",
+      "name": "hve-builder.instructions.md",
+      "capability": "Authoring conventions for agent instruction files, agents, subagents and skills: frontmatter, context focus, delegation and model routing.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Harness-specific artifact authoring rules. Transferable ideas on context focus and deliberate delegation are owned by agent-engineering and multi-agent-coordination.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 08209074ed7d at the recorded commit."
     },
     {
       "path": "plugins/base/skills/code-review/SKILL.md",
@@ -123,6 +384,71 @@
       "rationale": "Not yet integrated. Missing in E2: Explicit phase ceiling, fresh-context review, durable artifacts, direct-user approval gates, and separation of execution status from verdict.",
       "e2_references": [],
       "evidence": "Read full body: Strict Non-Preload Boundary, Mode & Phase Routing, Invocation Options, Universal Invariants, Fresh-Context Subagent Isolation, Trust Boundaries & Approval Rules, Artifact Paths & ID Conventions, Decision Participation & Response Contract. E2 check: skills/engineering-foundations/SKILL.md and skills/multi-agent-coordination/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/delivery/agents/evidence-collector.agent.md",
+      "name": "evidence-collector.agent.md",
+      "capability": "Read-only, scope-bounded extraction of redacted, time-normalised observations from untrusted logs and diagnostic bundles, escalating any breach indicators.",
+      "depth": "content",
+      "e2_skills": [
+        "debugging",
+        "root-cause-analysis",
+        "security-incident-response",
+        "llm-agent-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Typed-placeholder redaction with value-free notices and a standard evidence record (locator, normalised UTC time, coverage gaps) are not spelled out.",
+      "decision": "covered-by-existing",
+      "rationale": "Core elements exist: UTC timelines from machine evidence (root-cause-analysis), redacting secrets and personal data (every skill), untrusted content as data (llm-agent-security), breach escalation (security-incident-response). The record contract is harness plumbing; additions would be marginal.",
+      "e2_references": [],
+      "evidence": "Read full body: Invocation Boundary; Untrusted Content Boundary; Strict PII and Secret Redaction; Security-Breach Indicator Check; Operating Constraints; Bounded Extraction Output Contract. E2 check: grep UTC|clock|chain of custody|redact over debugging, root-cause-analysis (SKILL.md:53), incident-management, security-incident-response. Blob 2797b66388ab at the recorded commit."
+    },
+    {
+      "path": "plugins/delivery/instructions/backlog-guardrails.instructions.md",
+      "name": "backlog-guardrails.instructions.md",
+      "capability": "Requiring destination checks, authorisation, sanitisation and human review before an agent writes to an issue tracker.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "llm-agent-security"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Approval gates for externally visible agent writes are covered by agent-engineering's permission tiers and approvals and by llm-agent-security's excessive-agency controls.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: agent-engineering (references/permissions-approvals-budgets.md), llm-agent-security. Blob 259e6deb4eb4 at the recorded commit."
+    },
+    {
+      "path": "plugins/delivery/instructions/markdown.instructions.md",
+      "name": "markdown.instructions.md",
+      "capability": "Markdown formatting rules for frontmatter, headings, lists, code blocks, links and tables.",
+      "depth": "metadata",
+      "e2_skills": [
+        "humanized-writing",
+        "clean-code"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "House formatting enforced by linters. The principles, consistent formatting via tooling and readable documentation, are owned by clean-code and humanized-writing.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: humanized-writing, clean-code (consistent formatting via style guide and automation). Blob f099ca4f55a5 at the recorded commit."
+    },
+    {
+      "path": "plugins/delivery/instructions/writing-style.instructions.md",
+      "name": "writing-style.instructions.md",
+      "capability": "Voice, tone, pronoun, sentence-craft and callout conventions for Markdown prose, including patterns to avoid.",
+      "depth": "metadata",
+      "e2_skills": [
+        "humanized-writing"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "humanized-writing already covers plain, specific voice and removal of machine-prose patterns; remaining rules are house style.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: humanized-writing. Blob 380a1eb88ba5 at the recorded commit."
     },
     {
       "path": "plugins/delivery/skills/backlog/SKILL.md",
@@ -242,6 +568,36 @@
       "rationale": "Mural REST API and OAuth-specific operations.",
       "e2_references": [],
       "evidence": "Read full body: Goal, Strict Reference Loading Policy, Session Readiness and Security Controls, Log Hygiene, Destination Checks, Explicit Human Write Approval Gates, Stop Rules, License. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/planning/agents/outlook-drafter.agent.md",
+      "name": "outlook-drafter.agent.md",
+      "capability": "Creating a single approved HTML Outlook draft for engagement reports through a draft-only boundary.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Bound to Outlook and one harness's engagement-reporting workflow. The draft-then-approve pattern for external writes is already in agent-engineering.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 449cf80cb4ee at the recorded commit."
+    },
+    {
+      "path": "plugins/planning/instructions/telemetry-overlay.instructions.md",
+      "name": "telemetry-overlay.instructions.md",
+      "capability": "Applying OpenTelemetry-aligned telemetry vocabulary consistently across planning, decision, requirements and review artefacts.",
+      "depth": "metadata",
+      "e2_skills": [
+        "observability-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "OpenTelemetry signal design and naming are covered by observability-engineering's telemetry design guidance; the overlay itself is harness plumbing.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: observability-engineering (references/telemetry-design.md). Blob 1ead1518b5bb at the recorded commit."
     },
     {
       "path": "plugins/planning/skills/ai-evaluation/SKILL.md",
@@ -382,6 +738,102 @@
       "rationale": "Not yet integrated. Missing in E2: Evidence labels for observations and assumptions, accessible handoff practice, and explicit separation of asset creation from external board writes.",
       "e2_references": [],
       "evidence": "Read full body: Strict Reference Loading Policy, Mode Routing & Session Rules, Non-Negotiable Output Rules, Untrusted Content Boundary, Coaching vs. Artifact Boundaries, Destination Execution, Cross-Skill Collaboration, Final Response Contract. E2 check: skills/human-factors-engineering/SKILL.md and skills/accessibility-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/trust-and-safety/agents/cve-reachability-assessor.agent.md",
+      "name": "cve-reachability-assessor.agent.md",
+      "capability": "Read-only assessment of whether a CVE's component is present and its vulnerable code path reachable, yielding fail-closed OpenVEX statuses.",
+      "depth": "metadata",
+      "e2_skills": [
+        "vulnerability-management",
+        "software-supply-chain-security"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "vulnerability-management already defines presence, affected-range and reachability checks and VEX justifications; OpenVEX document mechanics and the dispatch contract are tool-specific.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; E2 check: grep reach|VEX in vulnerability-management/SKILL.md:32,35,65,105 and references/triage-sla-metrics.md:7-11. Blob 98fb9bbd25de at the recorded commit."
+    },
+    {
+      "path": "plugins/trust-and-safety/agents/privacy-control-assessor.agent.md",
+      "name": "privacy-control-assessor.agent.md",
+      "capability": "Read-only review of architecture, configuration and code for data minimisation, retention and related privacy controls.",
+      "depth": "metadata",
+      "e2_skills": [
+        "privacy-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "privacy-engineering covers data inventory, minimisation, retention and purpose limitation; the agent wrapper is harness-specific.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: privacy-engineering (references/data-inventory-minimisation-retention.md). Blob 2aa7eaeb27ed at the recorded commit."
+    },
+    {
+      "path": "plugins/trust-and-safety/agents/rai-governance-assessor.agent.md",
+      "name": "rai-governance-assessor.agent.md",
+      "capability": "Framework-mapped responsible-AI governance review of AI system plans or code against NIST AI RMF functions, AI-specific STRIDE and EU AI Act obligations.",
+      "depth": "content",
+      "e2_skills": [
+        "governance-risk-compliance",
+        "llm-engineering",
+        "ml-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No AI system risk classification or responsible-AI assessment: regulatory risk tiering, per-characteristic checks (fairness, transparency, human oversight, accountability) and PASS/FAIL/PARTIAL evidence reporting for both designs and code.",
+      "decision": "deferred-roadmap",
+      "rationale": "Known gap, not yet integrated. Missing in E2: No AI system risk classification or responsible-AI assessment: regulatory risk tiering, per-characteristic checks (fairness, transparency, human oversight, accountability) and PASS/FAIL/PARTIAL evidence reporting for both designs and code. E2 has a one-line NIST AI RMF reference, model cards and fairness slices, but no owner for AI impact or regulatory risk classification. Vendor-specific citation rules (Microsoft code of conduct) should not be adopted as universal.",
+      "e2_references": [],
+      "evidence": "Read full body: Untrusted Content Boundary & Content-Policy Citation Rule; Inputs; Required Protocol; Output Formats (audit, diff and plan modes). E2 check: grep responsible AI|NIST AI|EU AI Act|ISO/IEC 42001 (no hits); model card|AI risk (mlops/SKILL.md:41, ml-engineering/SKILL.md:80, llm-engineering/SKILL.md:73-74); harm|human oversight (agent-engineering/SKILL.md:73). Blob 3bfa4bd3ab38 at the recorded commit."
+    },
+    {
+      "path": "plugins/trust-and-safety/agents/security-assessor.agent.md",
+      "name": "security-assessor.agent.md",
+      "capability": "Read-only checklist evaluation of a codebase against one assigned security framework, loading only the relevant reference.",
+      "depth": "metadata",
+      "e2_skills": [
+        "security-engineering",
+        "secure-code-review"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Requirement-based security verification is owned by security-engineering and secure-code-review; the selective-loading dispatch contract is harness-specific.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; catalogue: security-engineering (references/security-requirements-verification.md), secure-code-review. Blob 162a7c43251b at the recorded commit."
+    },
+    {
+      "path": "plugins/trust-and-safety/agents/security-verifier.agent.md",
+      "name": "security-verifier.agent.md",
+      "capability": "Independent fresh-context verification of candidate security, responsible-AI or supply-chain findings to confirm or refute them.",
+      "depth": "metadata",
+      "e2_skills": [
+        "secure-code-review",
+        "multi-agent-coordination",
+        "vulnerability-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "secure-code-review requires re-tracing each candidate and seeking counter-evidence, and multi-agent-coordination calls for independent verification; this agent operationalises both.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; E2 check: secure-code-review/SKILL.md:47,74; multi-agent-coordination (catalogue: independent verification). Blob 0f4a5c51224a at the recorded commit."
+    },
+    {
+      "path": "plugins/trust-and-safety/instructions/vex-standards.instructions.md",
+      "name": "vex-standards.instructions.md",
+      "capability": "Pointer requiring OpenVEX document edits to follow canonical VEX standards and fail-closed status logic.",
+      "depth": "metadata",
+      "e2_skills": [
+        "vulnerability-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Sixteen-line pointer to another skill; VEX semantics and not-affected justifications are already in vulnerability-management.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings; E2 check: vulnerability-management/SKILL.md:35,105. Blob 93929097a47e at the recorded commit."
     },
     {
       "path": "plugins/trust-and-safety/skills/accessibility/SKILL.md",

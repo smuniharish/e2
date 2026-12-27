@@ -44,8 +44,8 @@
       "issue": "Third-party inspection records list repository roots only, which cannot prove individual skills were inspected.",
       "correction": "Per-file external knowledge audit pinned to commit and git blob SHA with explicit inspection depth and decision.",
       "verification": "e2 validate external-audit.",
-      "status": "in-progress",
-      "evidence": "Per-file records for 14 repositories in evidence/external-audit (339 records). Five sources are complete; nine are partial (for example awesome-copilot 38 of 940 files, composio 32 of 864). Partial sources are marked partial and must not be read as fully inspected."
+      "status": "done",
+      "evidence": "Per-file records for all 3,107 skill-like files in 14 repositories at recorded commits (evidence/external-audit); all 14 sources are status complete with no pending-review records. Depth: 387 content (full body read and compared with E2), 2,719 metadata (frontmatter, description and headings), 1 listing. Decisions: 20 integrated, 560 covered-by-existing, 259 deferred-roadmap, 2,066 excluded-vendor-specific, 202 excluded-out-of-scope. 1,200 uniform template or single-vendor files were classified by rule; the rest were triaged by AI agents. This is AI-performed triage, not expert review; metadata-depth decisions are judgements from descriptions and headings. The validator now rejects status complete when any skill-like file is unrecorded or inventory counts disagree with the records."
     },
     {
       "id": "GAP-005",
@@ -64,8 +64,8 @@
       "issue": "Cited agent-skill repositories (cloudflare-security-audit, microsoft-code-review, erphq-mit-skills, astdeniss-business-skills) and registered catalogues (cloudflare-skills, microsoft-skills) lack third-party licence and inspection records.",
       "correction": "Add third-party records with licence evidence, and require one for every public_repository or public_agent_skill source that is mapped or audited.",
       "verification": "e2 validate sources rejects cited agent-skill sources without third-party records.",
-      "status": "in-progress",
-      "evidence": "Per-file records for 14 repositories in evidence/external-audit (339 records). Five sources are complete; nine are partial (for example awesome-copilot 38 of 940 files, composio 32 of 864). Partial sources are marked partial and must not be read as fully inspected."
+      "status": "done",
+      "evidence": "Per-file records for all 3,107 skill-like files in 14 repositories at recorded commits (evidence/external-audit); all 14 sources are status complete with no pending-review records. Depth: 387 content (full body read and compared with E2), 2,719 metadata (frontmatter, description and headings), 1 listing. Decisions: 20 integrated, 560 covered-by-existing, 259 deferred-roadmap, 2,066 excluded-vendor-specific, 202 excluded-out-of-scope. 1,200 uniform template or single-vendor files were classified by rule; the rest were triaged by AI agents. This is AI-performed triage, not expert review; metadata-depth decisions are judgements from descriptions and headings. The validator now rejects status complete when any skill-like file is unrecorded or inventory counts disagree with the records."
     },
     {
       "id": "GAP-007",
@@ -284,7 +284,8 @@
       "issue": "Authoring agents reported version-sensitive facts they could not verify (Kafka and MirrorMaker defaults, Spark real-time mode version, Valkey fork version, MongoDB Queryable Encryption GA, MySQL CHECK and replica defaults, Redis config names); MySQL documentation was read through the Wayback Machine because the live site returned 403.",
       "correction": "Verify each fact against current official documentation and record claims with versions.",
       "verification": "Claims for each fact reach verification=verified in evidence/claims.jsonl.",
-      "status": "open"
+      "status": "done",
+      "evidence": "Verified 2026-12-27 and recorded as claims CLM-056 to CLM-064 (verification=verified): MySQL replica applier defaults from mysql-server sys_vars.cc at tags 8.0.26/8.0.27/8.4.0 (dev.mysql.com returns HTTP 403 to automated access, so upstream source was used instead of the Wayback Machine); Redis lazy-free defaults (redis.conf 8.12.2), BACKUP command family (present in 8.10.5 and 8.12.2, absent in 8.8.6) and licence history (COPYING/LICENSE.txt at 7.2.4, 7.4.0, 8.0.0 plus redis.io/legal/licenses); Valkey origin and BSD-3-Clause licence; Kafka 4.4.0 client, broker and MirrorMaker 2 defaults from the 4.4.0 source tag; Spark real-time mode (4.1.0, stateful operators 4.3.0); MongoDB Queryable Encryption query types. Corrections applied: Redis licence wording no longer implies a 7.8 open-source line (the redis/redis repository has no 7.8 tags); lazy-free defaults listed exactly; Spark real-time mode versions stated. MySQL CHECK enforcement is not asserted in any skill text, so no claim was needed. CLM-007 (C++23 ISO number) remains awaiting-verification because iso.org returns HTTP 403."
     },
     {
       "id": "GAP-029",
@@ -305,6 +306,16 @@
       "verification": "`e2 score` reports maturity controlled; compatibility results recorded.",
       "status": "deferred",
       "reason": "Requires access to the host agents and models under test and independent reviewers."
+    },
+    {
+      "id": "GAP-031",
+      "area": "external-knowledge",
+      "severity": "medium",
+      "issue": "The completed per-file external audit recorded 259 capabilities as deferred-roadmap: E2 owners exist but the capability is not yet covered. Largest clusters: corporate development and M&A operations, security engineering specifics, frontend (including internationalisation and localisation), scientific computing, digital and content marketing, SEO, .NET specifics, agent engineering, and finance close topics such as fixed assets, leases and consolidation.",
+      "correction": "Prioritise the deferred-roadmap rows in evidence/external-coverage-matrix.json by risk and demand, read the full source body where only metadata was read, and integrate as references in the owning skills with independent authoring and source mapping.",
+      "verification": "Records move from deferred-roadmap to integrated in evidence/external-audit; e2 validate external passes.",
+      "status": "deferred",
+      "reason": "Each integration needs content-depth reading, independent authoring and, for finance, legal and regulated topics, qualified review; doing 259 integrations well is a roadmap, not part of this remediation."
     }
   ]
 }

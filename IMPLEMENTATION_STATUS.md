@@ -16,8 +16,8 @@ Generated from repository contents by `e2 counts --write` and checked by `e2 val
 | Registered sources | 338 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
-| External per-file audit records | 339 |
-| Evidence claims | 55 |
+| External per-file audit records | 3107 |
+| Evidence claims | 64 |
 | Process playbooks | 20 |
 | Workflow specifications | 20 |
 | Sector packs | 15 |
@@ -59,9 +59,9 @@ Status vocabulary: **implemented** (in the repository), **structurally validated
 | Area | Status |
 |---|---|
 | Routing graph (`skills/routing.json`, nine layers) with `professional-foundations` first in every entry point and adapter | Implemented, structurally validated, tested |
-| Eleven specialist skills: Java/Kotlin, Go, C/C++, C#/.NET, GCP, MongoDB, MySQL, Redis, Cassandra/DynamoDB, Kafka, Spark; Flink as a stream-processing reference | Implemented and structurally validated. Written by AI agents against official documentation; not independently reviewed. Some version-sensitive facts await verification (gap GAP-028) |
+| Eleven specialist skills: Java/Kotlin, Go, C/C++, C#/.NET, GCP, MongoDB, MySQL, Redis, Cassandra/DynamoDB, Kafka, Spark; Flink as a stream-processing reference | Implemented and structurally validated. Written by AI agents against official documentation; not independently reviewed. The version-sensitive facts flagged during authoring were verified against official documentation or upstream source tags and recorded as claims CLM-056 to CLM-064 (GAP-028); CLM-007 still awaits verification because iso.org blocks automated access |
 | Four references from the external audit: MCP tool servers, agent change hygiene, browser QA evidence, security finding contract | Implemented, structurally validated; not independently reviewed |
-| Per-file external audit of 14 skill repositories at recorded commits, with decisions, licence observations and a generated coverage matrix | Implemented, structurally validated. Five sources complete, nine partial; partial means not every file was read |
+| Per-file external audit of 14 skill repositories at recorded commits, with decisions, licence observations and a generated coverage matrix | Implemented, structurally validated. All 14 sources record every skill-like file (3,107 records, none pending). Depth varies: 387 records compared the full body with E2, 2,719 were triaged from frontmatter, description and headings, and 1 from a listing. 259 capabilities are recorded as deferred-roadmap (GAP-031) |
 | Claim-level evidence (`evidence/claims.jsonl`) and evidence classes (`evidence/source-types.json`) | Implemented, structurally validated, tested. Covers significant claims only |
 | Source lifecycle and freshness (`evidence/source-freshness.json`, `e2 check-freshness`) | Implemented, structurally validated; network check run locally once (all git sources unchanged, editions reported as unknown) |
 | Evaluation maturity, run metadata and hard-gate verdicts in `e2 score` | Implemented, tested. No controlled evaluation has been run |
@@ -113,7 +113,7 @@ Structural validation does not establish that a specialist skill is technically 
 - No independent domain-expert review has been completed for every skill. Finance, tax, legal, employment, investment, safety-critical and regulated-sector tasks require qualified human review.
 - The APQC crosswalk shows broad horizontal coverage; it does not prove that every Level 2–5 process, activity or task has a dedicated skill.
 - The 15 sector packs are structured operating overlays, not exhaustive industry standards libraries or deep specialist certification. Further sector-specific control libraries, current standards mappings and qualified reviews remain necessary for high-assurance production use.
-- External audit records describe what was inspected at a recorded commit. Nine of the fourteen audited repositories are only partially inspected, and AI agents performed much of the reading.
+- External audit records describe what was inspected at a recorded commit. Every skill-like file in the fourteen audited repositories has a record, but most records (2,719 of 3,107) are metadata-depth triage, and AI agents or rule-based classification of uniform templates made the decisions. They are not expert reviews, and a metadata-depth "covered-by-existing" decision is a judgement rather than a line-by-line comparison.
 - Claims cover significant recommendations, not every statement in every skill.
 - No external GitHub repository has been created or modified.
 

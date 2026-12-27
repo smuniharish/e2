@@ -13,7 +13,11 @@
 - 13 regression tests; CI export smoke test for all four targets; the scheduled source workflow now also uploads a freshness report.
 - Protocol sections on host enforcement limits, agent safety boundaries and conflict resolution; every entry point and adapter now loads `professional-foundations` before `engineering-foundations`.
 
+- External audit completed for every skill-like file in the 14 audited repositories: 3,107 records with explicit depth (387 content, 2,719 metadata, 1 listing) and decisions. The 259 deferred-roadmap capabilities are tracked as GAP-031. `e2 validate external` now rejects `status: complete` when a skill-like file is unrecorded or inventory counts disagree with the records (regression test added).
+- Claims CLM-056 to CLM-064 verify version-sensitive facts against official documentation or upstream source tags: MySQL replica applier defaults, Redis lazy-free defaults, the `BACKUP` command family and licence history, Valkey's origin and licence, Kafka 4.4 client, broker and MirrorMaker 2 defaults, Spark real-time mode versions and MongoDB Queryable Encryption query types.
+
 ### Changed
+- Corrected the Redis licence wording, which implied a 7.8 open-source line; listed Redis lazy-free defaults exactly; stated the Spark real-time mode versions.
 - Corrected inconsistent foundation routing across `AGENTS.md`, the protocol, the skills index, the selection guide and adapters.
 - README and implementation status now use generated inventory counts and distinguish implemented, validated, tested and independently reviewed work.
 

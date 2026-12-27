@@ -18,13 +18,26 @@
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
     "total_files": 239,
     "skill_like_files": 16,
-    "skill_like_files_recorded": 15,
-    "records": 15,
+    "skill_like_files_recorded": 16,
+    "records": 16,
     "content_depth_records": 15
   },
-  "status": "partial",
-  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
   "records": [
+    {
+      "path": "AGENTS.md",
+      "name": "AGENTS.md",
+      "capability": "Contribution rules for one open-source agent-skills repository: PR requirements, banned PR types, dependency and personal-config restrictions.",
+      "depth": "metadata",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Project-specific contributor policy for a single repository, not reusable professional knowledge; E2 AGENT_OPERATING_PROTOCOL and code-review already set generic change hygiene for agents.",
+      "e2_references": [],
+      "evidence": "Metadata triage: name, description and headings Blob 35f68f6cb384 at the recorded commit."
+    },
     {
       "path": "skills/brainstorming/SKILL.md",
       "name": "brainstorming",
