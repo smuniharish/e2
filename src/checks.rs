@@ -6,6 +6,8 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
 
 const CATEGORIES: [&str; 3] = ["baseline", "edge-case", "tradeoff"];
+/// SKILL.md files are loaded whole; longer detail belongs in linked reference files.
+const MAX_SKILL_BYTES: usize = 20 * 1024;
 
 fn categories_complete(found: &BTreeSet<String>) -> bool {
     found.len() == 3 && CATEGORIES.iter().all(|c| found.contains(*c))
@@ -117,6 +119,12 @@ pub fn repo(root: &Path) -> bool {
         if text.chars().count() < 2500 {
             warnings.push(format!(
                 "{rel}: skill may be too shallow; review operational depth"
+            ));
+        }
+        if text.len() > MAX_SKILL_BYTES {
+            errors.push(format!(
+                "{rel}: {} bytes exceeds the {MAX_SKILL_BYTES}-byte limit; move detail into a linked references/ file",
+                text.len()
             ));
         }
         if text.contains("TODO") || text.contains("PLACEHOLDER") {
@@ -496,6 +504,21 @@ pub fn evaluations(root: &Path) -> bool {
         }
     }
     let categories: BTreeSet<String> = rows.iter().map(|r| disp(r.get("category"))).collect();
+    let rubric = read(&root.join("evaluations/rubric.yaml")).unwrap_or_default();
+    let gates: Vec<&str> = rubric
+        .split("\nhard_gates:\n")
+        .nth(1)
+        .unwrap_or("")
+        .lines()
+        .take_while(|l| l.starts_with("  - "))
+        .map(|l| &l[4..])
+        .collect();
+    if gates != crate::score::HARD_GATES {
+        errors.push(format!(
+            "evaluations/rubric.yaml hard_gates must equal the scorer's {}",
+            list(crate::score::HARD_GATES)
+        ));
+    }
     println!("Evaluation scenario inventory (scenario validation only; no agent execution)");
     println!(
         "Scenarios: {} | Skills covered: {}/{}",
@@ -680,7 +703,15 @@ pub fn sectors(root: &Path) -> bool {
         errors.push("duplicate sector IDs".into());
     }
     let mut total = 0;
-    let named = Regex::new(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`").unwrap();
+    let named = Regex::new(r"`([a-z0-9]+(?:-[a-z0-9]+)*)`").unwrap();
+    let process_ids: BTreeSet<String> = read_json(&root.join("playbooks/catalog.json"))
+        .ok()
+        .and_then(|c| c.get("processes").and_then(Value::as_array).cloned())
+        .unwrap_or_default()
+        .iter()
+        .map(|p| disp(p.get("id")))
+        .collect();
+    let registry = crate::sources::registry_ids(root);
     for sector in &sectors {
         let id = disp(sector.get("id"));
         let path = root.join("sectors").join(disp(sector.get("path")));
@@ -689,6 +720,30 @@ pub fn sectors(root: &Path) -> bool {
             continue;
         }
         let text = read(&path).unwrap_or_default();
+        let mapped_playbooks = str_list(sector.get("playbooks"));
+        if mapped_playbooks.is_empty() {
+            errors.push(format!("{id}: catalogue must list connected playbooks"));
+        }
+        let playbook_text =
+            section(&text, "## Connected universal playbooks", false).unwrap_or_default();
+        for p in &mapped_playbooks {
+            if !process_ids.contains(p) {
+                errors.push(format!("{id}: unknown playbook {p}"));
+            } else if !playbook_text.contains(p.as_str()) {
+                errors.push(format!(
+                    "{id}: playbook {p} is not named in the sector pack"
+                ));
+            }
+        }
+        let sources = str_list(sector.get("discovery_sources"));
+        if sources.is_empty() {
+            errors.push(format!("{id}: catalogue must list discovery_sources"));
+        }
+        for s in sources.iter().filter(|s| !registry.contains(*s)) {
+            errors.push(format!(
+                "{id}: discovery source {s} is not in the source registry"
+            ));
+        }
         for heading in [
             "## Purpose and boundary",
             "## Sector value chain",
@@ -714,12 +769,22 @@ pub fn sectors(root: &Path) -> bool {
             errors.push(format!("{id}: missing control instantiation guidance"));
         }
         if let Some(crosswalk) = section(&text, "## Connected specialist skills", false) {
-            for c in named.captures_iter(crosswalk) {
-                let name = &c[1];
+            let named_skills: Vec<String> = named
+                .captures_iter(crosswalk)
+                .map(|c| c[1].to_string())
+                .collect();
+            for name in &named_skills {
                 if !root.join("skills").join(name).join("SKILL.md").is_file() {
                     errors.push(format!("{id}: unknown specialist skill {name}"));
                 }
             }
+            if str_list(sector.get("skills")) != named_skills {
+                errors.push(format!(
+                    "{id}: catalogue skills differ from the pack's connected specialist skills"
+                ));
+            }
+        } else {
+            errors.push(format!("{id}: missing ## Connected specialist skills"));
         }
         let eval_path = root.join(disp(sector.get("evaluation_file")));
         if !eval_path.is_file() {
@@ -865,6 +930,21 @@ pub fn workflows(root: &Path) -> bool {
         }
     }
     let mut interfaces = 0;
+    match crate::workflows::generate(root) {
+        Ok(specs) => {
+            for (pid, text) in specs {
+                let committed = read(&dir.join(format!("{pid}.json"))).unwrap_or_default();
+                if committed != text {
+                    errors.push(format!(
+                        "{pid}: workflow spec is out of sync with its playbook; run `e2 build-workflows` and review the diff"
+                    ));
+                }
+            }
+        }
+        Err(e) => errors.push(format!(
+            "cannot generate workflow specs from playbooks: {e}"
+        )),
+    }
     match read_json(&dir.join("process-interfaces.json")) {
         Ok(graph) => {
             let edges = graph
@@ -950,6 +1030,30 @@ pub fn jurisdictions(root: &Path) -> bool {
         ] {
             if !truthy(data.get(key)) {
                 errors.push(format!("{name}: missing {key}"));
+            }
+        }
+        let skill_set = crate::util::skill_names(root);
+        let related = str_list(data.get("related_skills"));
+        if related.is_empty() {
+            errors.push(format!(
+                "{name}: related_skills must name at least one skill"
+            ));
+        }
+        for skill in related {
+            if !skill_set.contains(&skill) {
+                errors.push(format!("{name}: related skill not found: {skill}"));
+            }
+        }
+        let ids = crate::sources::registry_ids(root);
+        let sources = str_list(data.get("registry_sources"));
+        if sources.is_empty() {
+            errors.push(format!(
+                "{name}: registry_sources must name at least one source"
+            ));
+        }
+        for id in sources {
+            if !ids.contains(&id) {
+                errors.push(format!("{name}: registry source not found: {id}"));
             }
         }
     }

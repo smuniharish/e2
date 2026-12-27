@@ -8,6 +8,18 @@ use std::path::Path;
 
 /// Regenerates `workflows/<process>.json` from the playbook catalogue and playbooks.
 pub fn build(root: &Path) -> Result<(), String> {
+    let specs = generate(root)?;
+    for (pid, text) in &specs {
+        let path = root.join("workflows").join(format!("{pid}.json"));
+        fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+    }
+    println!("Generated {} workflow specifications", specs.len());
+    Ok(())
+}
+
+/// Builds every workflow spec in memory as `(process_id, pretty JSON text)` without writing.
+pub fn generate(root: &Path) -> Result<Vec<(String, String)>, String> {
+    let mut out = Vec::new();
     let catalog = read_json(&root.join("playbooks/catalog.json"))?;
     let bullet = Regex::new(r"^\s*-\s*\*\*(.+?):\*\*\s*(.+)").unwrap();
     let step = Regex::new(r"^\s*(\d+)\.\s+(.+)").unwrap();
@@ -78,11 +90,9 @@ pub fn build(root: &Path) -> Result<(), String> {
             "completion_record": ["outcome", "decisions", "artifacts_and_locations", "accountable_owners", "evidence_reviewed", "controls_checked", "metrics_and_baseline", "exceptions_and_residual_risks", "assumptions", "not_performed"]
         });
         let text = serde_json::to_string_pretty(&spec).map_err(|e| e.to_string())? + "\n";
-        let path = root.join("workflows").join(format!("{pid}.json"));
-        fs::write(&path, text).map_err(|e| format!("cannot write {}: {e}", path.display()))?;
+        out.push((pid, text));
     }
-    println!("Generated {} workflow specifications", processes.len());
-    Ok(())
+    Ok(out)
 }
 
 /// Checks a recorded execution against its workflow. `Err` is a usage problem; `Ok(false)` is a failed check.
@@ -230,6 +240,46 @@ pub fn validate_instance(
             )
         }) {
             errors.push("cannot mark completed with rejected/deferred gate".into());
+        }
+        // Every completion field must be present; `not_performed` may legitimately be empty.
+        let record = instance.get("completion_record");
+        for key in workflow["completion_record"]
+            .as_array()
+            .into_iter()
+            .flatten()
+        {
+            let key = disp(Some(key));
+            let field = record.and_then(|r| r.get(&key));
+            if field.is_none() || (key != "not_performed" && !truthy(field)) {
+                errors.push(format!(
+                    "completed instance missing completion_record.{key}"
+                ));
+            }
+        }
+    }
+    let required: Vec<String> = workflow["handoff_contract"]["required_fields"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|v| disp(Some(v)))
+        .collect();
+    for (i, handoff) in instance
+        .get("handoffs")
+        .and_then(Value::as_array)
+        .unwrap_or(&empty)
+        .iter()
+        .enumerate()
+    {
+        let missing: Vec<&String> = required
+            .iter()
+            .filter(|k| *k != "exceptions" && !truthy(handoff.get(k.as_str())))
+            .collect();
+        if !missing.is_empty() || handoff.get("exceptions").is_none() {
+            errors.push(format!(
+                "handoff {}: incomplete contract, missing {}",
+                i + 1,
+                list(missing)
+            ));
         }
     }
     if !errors.is_empty() {

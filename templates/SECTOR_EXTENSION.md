@@ -19,6 +19,13 @@
 | Requirement / standard | Issuer | Edition / effective date | Jurisdiction | Applicability | Canonical source | Reviewer |
 |---|---|---|---|---|---|---|
 
+## Repository wiring (checked by `e2 validate`)
+- Sector: add the pack to `sectors/catalog.json` with `skills` (identical to the pack's `## Connected specialist skills`), `playbooks` (each named in `## Connected universal playbooks`) and `discovery_sources` (registry IDs).
+- Jurisdiction: list `related_skills` and `registry_sources`; use official portals only and never state that a law applies without an applicability assessment.
+- Record significant obligations as claims in `evidence/claims.jsonl` (legal claims require qualified human review) and version-sensitive sources in `evidence/source-freshness.json`.
+- Add a record to `evidence/expert-reviews.json` in state `awaiting-review` until a qualified, independent reviewer has reviewed it.
+- Add baseline, edge-case and tradeoff sector scenarios.
+
 ## Risk classification
 | Workflow | Potential harm | Impact / likelihood rationale | Required human approval | Escalation owner | Prohibited automation |
 |---|---|---|---|---|---|

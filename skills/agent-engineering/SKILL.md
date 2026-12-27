@@ -73,6 +73,10 @@ Specifically gather: the end-to-end task and its success criteria; every externa
 - **Should:** For generative systems, plan specifically for confabulation, harmful or biased content, information leakage, intellectual-property exposure and misuse, and test for each.
 - **Should:** Assume prompt injection, insecure output handling, sensitive-data disclosure, excessive agency and unbounded consumption are possible; constrain tools and validate model output before use.
 - **Should:** Put durable project rules in instruction files the agent reads at start-up, and keep them short, specific and checked into the repository.
+- **Must:** For MCP tool servers on stdio, write nothing but protocol messages to stdout; on Streamable HTTP, validate the `Origin` header on every request, bind local servers to loopback and authenticate connections.
+- **Should:** Design agent tools as narrow, user-meaningful actions with bounded input schemas, paginated outputs and evaluation tasks that check tool choice and recovery, rather than one generic command tool.
+- **Consider:** Report tool execution failures inside the tool result where the model can see them, advertise only implemented capabilities, and keep side-effect hints advisory behind server-side authorization.
+- **Should:** Keep agent version-control actions narrow: stage only the task's own paths, get separate consent for commit, push and pull request, and stop and report on hook failures instead of forcing past them.
 
 ## Implementation patterns
 
@@ -133,6 +137,8 @@ Agent design record, threat model, tool inventory, autonomy boundary, evaluation
 - [Architecture patterns](references/architecture-patterns.md) - workflow vs agent, prompt chaining, routing, parallelisation, orchestrator-workers, evaluator-optimizer, with selection criteria and failure modes.
 - [Memory design](references/memory-design.md) - working, episodic and semantic memory, what to persist, retrieval, retention, privacy and poisoning controls.
 - [Permissions, approvals and budgets](references/permissions-approvals-budgets.md) - tool permission tiers, approval gate design, budgets and stopping conditions.
+- [MCP tool servers](references/mcp-tool-servers.md) - revision awareness, tool and schema design, error results, stdio and Streamable HTTP transport security, trust boundaries and verification.
+- [Change hygiene](references/change-hygiene.md) - version-control consent rules, no suppression of diagnostics to get green, and dependency-ordered upgrades.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

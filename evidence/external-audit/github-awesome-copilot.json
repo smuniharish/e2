@@ -1,0 +1,685 @@
+{
+  "source_id": "github-awesome-copilot",
+  "repository": "github/awesome-copilot",
+  "url": "https://github.com/github/awesome-copilot",
+  "commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/github/awesome-copilot/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; nothing reproduced, so no notice obligation is triggered."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 4543,
+    "skill_like_files": 940,
+    "skill_like_files_recorded": 38,
+    "records": 38,
+    "content_depth_records": 38
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "instructions/cpp-language-service-tools.instructions.md",
+      "name": "cpp-language-service-tools.instructions.md",
+      "capability": "Directs an agent to use IDE IntelliSense symbol, reference and call-hierarchy tools for C/C++ rather than text search before signature changes or refactors.",
+      "depth": "content",
+      "e2_skills": [
+        "c-cpp-engineering",
+        "refactoring",
+        "codebase-knowledge-acquisition"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit agent practice: before changing a function signature, enumerate all callers and indirect references (function pointers, overloads, template instantiations, preprocessor-conditional code) with semantic tooling; recognise that text search gives false positives/negatives for overloaded or templated C++ symbols; note that semantic results reflect only the active build configuration so other configurations may hide uses; treat empty results as valid information.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Bound to specific VS Code C++ extension tool names; tells the agent to 'trust tool results over manual inspection' and avoid reading code, which overstates tool reliability (IntelliSense sees only the active configuration). Contains a duplicated/garbled line in the DO list. Generic lesson belongs in refactoring/c-cpp-engineering as a tool-agnostic rule.",
+      "e2_references": [],
+      "evidence": "Read full body: Available C++ Tools, Mandatory Tool Usage Rules (Rules 1-3), Parameter Usage Guidelines, Common Workflows, Error Handling and Recovery, Tool Selection Decision Tree, Critical Reminders, Examples of Correct Usage, Performance and Best Practices, Integration with Other Tools, Summary. E2 check: grep 'call hierarch|find all references|language server|semantic' across skills (only refactoring/SKILL.md mentions language-server refactoring tools and callers incl. dynamic uses)."
+    },
+    {
+      "path": "instructions/csharp-ja.instructions.md",
+      "name": "csharp-ja.instructions.md",
+      "capability": "Japanese translation of generic C#/ASP.NET Core guidance: naming, formatting, nullability, EF Core, auth, validation, versioning, logging, testing, performance and deployment.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering",
+        "api-engineering",
+        "testing-engineering",
+        "observability-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Same as English csharp instructions: nullable-reference-type discipline (non-null by default, check at entry points, use 'is null'), nameof over string member names, problem-details error responses, ASP.NET Core SDK container publishing, health/readiness checks; to be owned by dotnet-engineering.",
+      "decision": "covered-by-existing",
+      "rationale": "Duplicate translation of csharp.instructions.md; integrate once. Hard-codes 'always use latest C#, currently 14' and ASP.NET Core 10, which goes stale and may break projects pinned to older SDKs (conflicts with E2 compatibility-preservation). 'Comment every function' conflicts with E2 comment-only-when-needed style. Azure-specific hosting/telemetry presented as defaults.",
+      "e2_references": [],
+      "evidence": "Read full body: C# ???, ????????, ????, ??????, ????????????????, Nullable ???, ??? ???? ????, ?????, ????????, API ???????????????, ???????, ???, ??????????, ????? DevOps. E2 check: grep 'ConfigureAwait|nullable reference|RFC 9457|problem details|ASP.NET|Entity Framework|C#' across skills (hits only api-engineering, dead-code-and-lifecycle refs, secure-code-review checklist); dotnet-engineering treated as new skill."
+    },
+    {
+      "path": "instructions/csharp-ko.instructions.md",
+      "name": "csharp-ko.instructions.md",
+      "capability": "Korean C# coding conventions: naming table, formatting, modern language features, exception handling, string building, EF read-only tracking, and basic security rules.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering",
+        "clean-code",
+        "secure-code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "C#-specific idioms for dotnet-engineering: Async suffix, underscore-prefixed private fields, ConfigureAwait(false) in library code, using declarations for disposables, AsNoTracking for read-only EF queries, catching specific exceptions rather than base Exception.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: C#-specific idioms for dotnet-engineering: Async suffix, underscore-prefixed private fields, ConfigureAwait(false) in library code, using declarations for disposables, AsNoTracking for read-only EF queries, catching specific exceptions rather than base Exception.",
+      "e2_references": [],
+      "evidence": "Read full body: ?? ??, ?? ?? ? ???, ?? ?? ??, ?? ? ?? ?? (?? ??, ??), ??. E2 check: grep 'ConfigureAwait|nullable reference|Entity Framework|C#' across skills; dotnet-engineering treated as new skill."
+    },
+    {
+      "path": "instructions/csharp-mcp-server.instructions.md",
+      "name": "csharp-mcp-server.instructions.md",
+      "capability": "How to build Model Context Protocol servers with the official C# SDK: packages, attributes for tools/prompts, stdio transport, DI, sampling, errors and testing.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no guidance on authoring MCP servers: keep stdout reserved for protocol framing and send logs to stderr with stdio transport; write precise tool and parameter descriptions because the model selects tools from them; validate tool inputs and return protocol-level invalid-params errors; support cancellation; keep tools single-purpose; test with a compliant MCP client before wiring to an LLM; consider the security exposure of tools that reach external resources (SSRF in a URL-fetch tool).",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. SDK-specific API names (prerelease package) will drift. The URL-fetch example tool has no allow-list, an SSRF risk when exposed to a model. Language-neutral MCP lessons should live once in agent-engineering, with SDK specifics in language skills or excluded. Other suggested targets not integrated: llm-agent-security, dotnet-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body: Instructions, Best Practices, Common Patterns (Basic Server Setup, Simple Tool, Tool with Dependency Injection, Tool with Sampling). E2 check: grep 'Model Context Protocol|MCP|stdio' across skills (single hit in llm-agent-security/SKILL.md)."
+    },
+    {
+      "path": "instructions/csharp-razorpages.instructions.md",
+      "name": "csharp-razorpages.instructions.md",
+      "capability": "ASP.NET Core Razor Pages patterns: handler-based PageModels, safe model binding, PRG, filters, layout conventions, encoding, antiforgery, DI lifetimes, EF projection and testing.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering",
+        "web-application-security",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Framework-specific pitfalls: overposting via binding directly to entities (bind dedicated input models), [Bind] exclusion resetting fields to defaults, GET binding opt-in, BindRequired vs Required semantics, Post-Redirect-Get after successful POST, MVC action filters silently ignored on page handlers, HEAD falling back to GET handlers, captive scoped-in-singleton dependency (DbContext leak), projecting entities to view models to avoid N+1/lazy-load errors, TempData read-once semantics.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Framework-specific pitfalls: overposting via binding directly to entities (bind dedicated input models), [Bind] exclusion resetting fields to defaults, GET binding opt-in, BindRequired vs Required semantics, Post-Redirect-Get after successful POST, MVC action filters silently ignored on page handlers, HEAD falling back to GET handlers, captive scoped-in-singleton dependency (DbContext leak), projecting entities to view models to avoid N+1/lazy-load errors, TempData read-once semantics.",
+      "e2_references": [],
+      "evidence": "Read full body: Razor Pages Code Style and Structure, Naming Conventions, Model Binding and Overposting, Handler Methods and Request Flow, Project Structure and Conventions, Security, Dependency Injection in PageModels, Entity Framework Core in Page Handlers, State Management, Testing. E2 check: grep 'mass assignment|overposting|post.redirect.get|antiforgery|CSRF|captive dependenc' across skills (hits in web-application-security, api-security, secure-code-review; none for PRG or captive dependency)."
+    },
+    {
+      "path": "instructions/csharp.instructions.md",
+      "name": "csharp.instructions.md",
+      "capability": "General C#/ASP.NET Core guidance covering naming, formatting, nullability, EF Core data access, authentication, validation, API versioning, logging, testing, performance and container deployment.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering",
+        "api-engineering",
+        "testing-engineering",
+        "observability-engineering",
+        "identity-access-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "For dotnet-engineering: nullable reference types (declare non-null, validate at entry points, trust annotations, 'is null' pattern), nameof for member names, global exception middleware with RFC 9457 problem details, FluentValidation/data-annotation pipeline, SDK-native container publishing vs Dockerfile, health and readiness checks, correlation IDs in structured logs.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: For dotnet-engineering: nullable reference types (declare non-null, validate at entry points, trust annotations, 'is null' pattern), nameof for member names, global exception middleware with RFC 9457 problem details, FluentValidation/data-annotation pipeline, SDK-native container publishing vs Dockerfile, health and readiness checks, correlation IDs in structured logs.",
+      "e2_references": [],
+      "evidence": "Read full body: C# Instructions, General Instructions, Naming Conventions, Formatting, Project Setup and Structure, Nullable Reference Types, Data Access Patterns, Authentication and Authorization, Validation and Error Handling, API Versioning and Documentation, Logging and Monitoring, Testing, Performance Optimization, Deployment and DevOps. E2 check: grep 'ConfigureAwait|nullable reference|RFC 9457|problem details|ASP.NET|Entity Framework|C#' across skills (api-engineering has problem-details coverage)."
+    },
+    {
+      "path": "instructions/dotnet-architecture-good-practices.instructions.md",
+      "name": "dotnet-architecture-good-practices.instructions.md",
+      "capability": "Prescriptive DDD/SOLID process for .NET work with mandatory pre-implementation analysis, layered architecture, test naming, financial-domain rules and verification statements.",
+      "depth": "content",
+      "e2_skills": [
+        "domain-driven-design",
+        "software-design",
+        "dotnet-engineering",
+        "testing-engineering",
+        "finance-accounting"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: currency-aware money value objects using decimal with explicit rounding rules and preserved precision across calculation chains; saga/compensation for cross-aggregate transactions (both partly present elsewhere in E2).",
+      "decision": "covered-by-existing",
+      "rationale": "Conflicts with E2 minimum-sufficient-solution principle: mandates DDD, domain events, aggregate-level authorization and PCI-DSS/SOX/LGPD compliance for ALL projects, and a fixed 85% coverage target, regardless of context. Requires the agent to emit canned 'I have verified...' statements, which encourages asserting verification rather than performing it (conflicts with E2 'verify, do not merely assert'). Applies financial-system assumptions universally.",
+      "e2_references": [],
+      "evidence": "Read full body: MANDATORY THINKING PROCESS, Core Principles (DDD, SOLID, .NET Good Practices, Security & Compliance, Performance & Scalability), DDD & .NET Standards (Domain, Application, Infrastructure layers, Testing Standards, Development Practices), Implementation Guidelines Steps 1-5, Testing Guidelines, Quality Checklist, Monetary Values, Transaction Processing, Audit and Compliance, Financial Calculations, Platform Integration, CRITICAL REMINDERS. E2 check: grep 'aggregate|ubiquitous language|decimal money|sync.over.async' across skills (domain-driven-design SKILL.md 42 hits plus strategic-and-tactical-patterns reference; numerical-methods floating-point reference)."
+    },
+    {
+      "path": "instructions/dotnet-framework.instructions.md",
+      "name": "dotnet-framework.instructions.md",
+      "capability": "Rules for legacy .NET Framework projects: msbuild usage, legacy vs SDK-style csproj handling, C# 7.3 feature limits, NuGet caution, and common runtime pitfalls.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering",
+        "dependency-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Legacy-project specifics for dotnet-engineering: detect legacy non-SDK csproj and add new files explicitly via Compile items; respect the project's language version ceiling rather than using newer syntax; avoid sync-over-async (.Result/.Wait) deadlocks; prefer DateTimeOffset and explicit StringComparison/InvariantCulture; caution that package changes in packages.config projects touch several files.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Legacy-project specifics for dotnet-engineering: detect legacy non-SDK csproj and add new files explicitly via Compile items; respect the project's language version ceiling rather than using newer syntax; avoid sync-over-async (.Result/.Wait) deadlocks; prefer DateTimeOffset and explicit StringComparison/InvariantCulture; caution that package changes in packages.config projects touch several files.",
+      "e2_references": [],
+      "evidence": "Read full body: Build and Compilation Requirements, Project File Management (Legacy and SDK-Style), NuGet Package Management, C# Language Version is 7.3 (8.0+/9.0+/10+ unsupported lists, Use Instead), Environment Considerations, Common .NET Framework Pitfalls (Async/Await, DateTime, String, Memory, Configuration, Exception Handling, Performance). E2 check: grep 'sync.over.async|language version' across skills (no .NET hits); dotnet-engineering treated as new skill."
+    },
+    {
+      "path": "instructions/dotnet-maui-9-to-dotnet-maui-10-upgrade.instructions.md",
+      "name": "dotnet-maui-9-to-dotnet-maui-10-upgrade.instructions.md",
+      "capability": "Version-specific migration guide for a cross-platform .NET UI framework major upgrade: breaking changes, deprecated controls/APIs, bulk find-replace, testing and troubleshooting.",
+      "depth": "content",
+      "e2_skills": [
+        "mobile-engineering",
+        "dotnet-engineering",
+        "latest-compatible-dependencies",
+        "dead-code-and-lifecycle"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Generic upgrade practices worth noting: triage upgrade work into must-fix breaking, should-fix deprecated and optional tiers; inventory every usage of a deprecated component before migrating; temporarily treat obsolete-API warnings as errors to surface remaining uses; recognise when a replacement changes behaviour (e.g. duplicate-subscription now throws, default selection disabled, return type from single to list) and add tests for those behaviour shifts rather than doing mechanical renames.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Entirely framework-version-specific and dated (Nov 2025); will go stale. Recommends regex bulk replace scripts across all .cs files, which can be risky without review. Generic lessons are mostly already in latest-compatible-dependencies (small batches, majors separately) and dead-code-and-lifecycle (obsolete markers).",
+      "e2_references": [],
+      "evidence": "Read full body (prose and headings; long code samples skimmed): Quick Start, Update Target Framework, Update Required NuGet Packages, Breaking Changes P0 (MessagingCenter, ListView/TableView with migration strategy, pitfalls, handler changes, testing checklist), Deprecated APIs P1 (Animation, DisplayAlert, IsBusy, MediaPicker), Recommended Changes P2, Bulk Migration Tools, Testing Your Upgrade, Troubleshooting, Quick Reference Card, Additional Resources. E2 check: grep upgrade-ordering/warnings-as-errors/obsolete across skills (dead-code-and-lifecycle, latest-compatible-dependencies SKILL.md lines on small batches and majors separately); grep MAUI/main thread/virtualiz in mobile-engineering."
+    },
+    {
+      "path": "instructions/dotnet-maui.instructions.md",
+      "name": "dotnet-maui.instructions.md",
+      "capability": "Conventions for a cross-platform .NET mobile/desktop UI framework: MVVM structure, deprecated-control bans, layout choice, Shell navigation, compiled bindings, dispatcher use and secure storage.",
+      "depth": "content",
+      "e2_skills": [
+        "mobile-engineering",
+        "dotnet-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Framework-specific: compiled bindings with declared data types, avoiding scroll containers inside stack layouts (breaks virtualization), not mixing navigation paradigms, marshalling UI updates through the dispatcher, handling secure-storage failures by resetting and re-authenticating, unsubscribing events to prevent leaks, testing on physical devices.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Framework-specific: compiled bindings with declared data types, avoiding scroll containers inside stack layouts (breaks virtualization), not mixing navigation paradigms, marshalling UI updates through the dispatcher, handling secure-storage failures by resetting and re-authenticating, unsubscribing events to prevent leaks, testing on physical devices.",
+      "e2_references": [],
+      "evidence": "Read full body: Code Style and Structure, Naming Conventions, .NET MAUI and .NET Specific Guidelines, Critical Rules, Layout and Control Selection, Shell Navigation, Error Handling and Validation, API and Performance Optimization, Resources and Assets, State Management, API Design and Integration, Storage and Secrets, Testing and Debugging, Security and Authentication, Common Pitfalls. E2 check: grep 'MAUI|Flutter|React Native|secure storage|keychain|main thread|virtualiz' in skills/mobile-engineering (19 hits across SKILL.md and mobile-performance-and-release reference)."
+    },
+    {
+      "path": "instructions/dotnet-upgrade.instructions.md",
+      "name": "dotnet-upgrade.instructions.md",
+      "capability": "Agent playbook for upgrading multi-project .NET solutions: classify projects, order by dependency graph, upgrade per project with build/test gates, update CI SDK versions, commit per step.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Monorepo/multi-project upgrade sequencing: derive the project dependency graph and upgrade leaf libraries first, gate each project on build and tests before the next, commit per successful project so failures roll back to the last good step, update CI toolchain/SDK versions only after local builds pass, and track a per-project status table (target, deps, build, tests, deployment verified) in the PR.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/change-hygiene.md. Tells the agent to keep iterating until done and to 'upgrade to the latest' (net10) by default, which may exceed what consumers support - E2 says newest compatible, not newest. Suggests enabling preview SDKs optionally. The multi-repo section encourages an agent to open PRs across all org repos, an externally visible bulk action needing explicit authorization. 'dotnet migrate' for packages.config is incorrect/obsolete tooling. Contains broken markdown fences. Azure DevOps task names are vendor-specific. Other suggested targets not integrated: latest-compatible-dependencies, dependency-engineering, dotnet-engineering, release-engineering, devops-delivery.",
+      "e2_references": [
+        "skills/agent-engineering/references/change-hygiene.md"
+      ],
+      "evidence": "Read full body: Preparation, 1 Upgrade Strategy, 2 Determine Upgrade Sequence, 3 Analyze Each Project, 4 Upgrade Process Per Project, 5 Handling Breaking Changes, 6 Validate End-to-End, 7 Tools & Automation (CI pipeline updates), 8 Commit Plan, 9 Final Deliverable, 10 Upgrade Checklist, 11 Commit & PR Guidelines, 12 Multi-Repo Execution, Notes & Best Practices. E2 check: grep major/breaking/order/framework/runtime/LTS in skills/latest-compatible-dependencies/SKILL.md (small batches, majors separately, supported matrix); grep leaf/one-project-at-a-time upgrade ordering across skills (no hits)."
+    },
+    {
+      "path": "instructions/dotnet-wpf.instructions.md",
+      "name": "dotnet-wpf.instructions.md",
+      "capability": "Brief guidance for Windows desktop XAML apps using MVVM: observable properties, commands, binding, virtualization, async UI loading and DI.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Desktop MVVM specifics (move code-behind logic into view-model commands, observable collections for bound lists, UI virtualization for large lists, nameof in bindings) for dotnet-engineering; thin content overall.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Desktop MVVM specifics (move code-behind logic into view-model commands, observable collections for bound lists, UI virtualization for large lists, nameof in bindings) for dotnet-engineering; thin content overall.",
+      "e2_references": [],
+      "evidence": "Read full body: Summary, Ideal project types, Goals, Example prompt behaviors (Good Suggestions, Avoid), Technologies to prefer, Common Patterns to Follow, Sample Instruction Snippets. E2 check: grep 'MAUI|...|virtualiz' in mobile-engineering; grep 'C#|ASP.NET' across skills (no desktop .NET coverage); dotnet-engineering treated as new skill."
+    },
+    {
+      "path": "instructions/go-mcp-server.instructions.md",
+      "name": "go-mcp-server.instructions.md",
+      "capability": "Go SDK patterns for building Model Context Protocol servers: typed tool/resource/prompt registration, stdio and HTTP transports, context cancellation, schema tags, tests and shutdown.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no MCP server authoring guidance (only a passing mention in llm-agent-security). Missing: typed tool input/output structs generating JSON Schema with per-field descriptions and bounds; honouring request context cancellation in long tools; choosing stdio vs HTTP transport; graceful shutdown on signals; declaring only used capabilities.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. HTTP transport example binds to all interfaces on :8080 with no authentication, Host/Origin validation or TLS guidance - unsafe as a default for a remote tool server. Logging example records raw tool arguments, which may contain secrets or personal data. Tests call handlers directly only; no protocol-level client test. Pins go 1.23 and SDK v1.0.0 while saying @latest - version drift. Does not state that stdout is reserved for the protocol in stdio mode. Other suggested targets not integrated: llm-agent-security, go-engineering, api-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body: Server Setup, Adding Tools, Adding Resources, Adding Prompts, Transport Configuration (Stdio, HTTP), Error Handling, JSON Schema Tags, Context Usage, Server Options, Testing, Module Setup, Common Patterns (Logging, Configuration, Graceful Shutdown). E2 check: grep 'Model Context Protocol|\\bMCP\\b' across skills (one hit, llm-agent-security SKILL.md line 13); go-engineering exists."
+    },
+    {
+      "path": "instructions/go.instructions.md",
+      "name": "go.instructions.md",
+      "capability": "Idiomatic Go guidance: naming, formatting, errors, package layout, concurrency, HTTP handlers/clients, reader reuse and streaming, testing, security basics and tooling.",
+      "depth": "content",
+      "e2_skills": [
+        "go-engineering",
+        "concurrency-engineering",
+        "testing-engineering",
+        "secure-code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Possible additions to go-engineering: agent-specific guard against emitting duplicate package clauses when creating/replacing files (check sibling files' package name first); request bodies are single-use so set GetBody for retries/redirects; io.Pipe multipart streaming must write parts sequentially and close with error on failure; HTTP client structs must not hold per-request state; version-gated idioms (WaitGroup.Go from 1.25, method-pattern ServeMux from 1.22) chosen from go.mod.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Possible additions to go-engineering: agent-specific guard against emitting duplicate package clauses when creating/replacing files (check sibling files' package name first); request bodies are single-use so set GetBody for retries/redirects; io.Pipe multipart streaming must write parts sequentially and close with error on failure; HTTP client structs must not hold per-request state; version-gated idioms (WaitGroup.Go from 1.25, method-pattern ServeMux from 1.22) chosen from go.mod.",
+      "e2_references": [],
+      "evidence": "Read full body: General Instructions, Naming Conventions (Packages, Package Declaration Rules, Variables and Functions, Interfaces, Constants), Code Style and Formatting, Error Handling, Architecture and Project Structure, Type Safety and Language Features, Concurrency (Goroutines, Channels, Synchronization), Error Handling Patterns, API Design (HTTP Handlers, JSON APIs, HTTP Clients), Performance Optimization (Memory, I/O Readers and Buffers, Profiling), Testing, Security Best Practices, Documentation, Tools and Development Workflow, Common Pitfalls. E2 check: grep 'GetBody|io.Pipe|goroutine leak|WaitGroup|errors.Is|ServeMux|package declaration|TeeReader' in skills/go-engineering (13 hits across SKILL.md, concurrency-profiling, modules-testing-release)."
+    },
+    {
+      "path": "instructions/godot-4-gdscript.instructions.md",
+      "name": "godot-4-gdscript.instructions.md",
+      "capability": "Translation table preventing outdated game-engine scripting syntax (version 3) in version 4 projects, plus typed signals and callable usage.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no game-engine development skill; only the general lesson applies: detect the framework major version from the project and avoid emitting syntax from an older major (version-confusion is a common model failure).",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Narrow, engine-version-specific. The multiplayer note mapping legacy master functions to any_peer with a sender-id check is a security-relevant detail (authority must be validated server-side) but is engine-specific.",
+      "e2_references": [],
+      "evidence": "Read full body: GDScript 2.0 syntax (never Godot 3) table and bullets, Signals & Callables. E2 check: case-sensitive grep 'Godot|Unreal|game engine|GDScript|\\bUnity\\b' across skills (only incidental hits in human-factors-engineering, performance-management, performance-engineering profiling reference)."
+    },
+    {
+      "path": "instructions/java-junit5-assertions.instructions.md",
+      "name": "java-junit5-assertions.instructions.md",
+      "capability": "Assertion conventions for the JVM unit-test framework: argument order, lazy failure messages, grouped assertions, exact exception checks, timeouts, type assertions and anti-patterns.",
+      "depth": "content",
+      "e2_skills": [
+        "java-engineering",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Assertion-quality rules could be added to testing-engineering or java-engineering: put expected before actual so failure output is truthful; group related property checks so all failures report together; prefer value assertions over not-null checks and equality assertions over boolean expressions; use a tolerance for floating-point comparisons; preemptive timeouts run on another thread so thread-bound transaction context is lost; never swallow assertion errors; keep the project's existing assertion library.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Assertion-quality rules could be added to testing-engineering or java-engineering: put expected before actual so failure output is truthful; group related property checks so all failures report together; prefer value assertions over not-null checks and equality assertions over boolean expressions; use a tolerance for floating-point comparisons; preemptive timeouts run on another thread so thread-bound transaction context is lost; never swallow assertion errors; keep the project's existing assertion library.",
+      "e2_references": [],
+      "evidence": "Read full body: 1 Imports, 2 assertEquals Expected Value First, 3 Failure Messages Supplier vs String, 4 assertAll, 5 Exception Testing, 6 assertDoesNotThrow, 7 assertTimeout, 8 assertInstanceOf, 9 Collections and Arrays, 10 Anti-Patterns. E2 check: grep 'JUnit|assertAll|AssertJ' across skills (java-engineering SKILL.md line 48 only mentions JUnit Jupiter; debugging techniques reference)."
+    },
+    {
+      "path": "instructions/java-mcp-server.instructions.md",
+      "name": "java-mcp-server.instructions.md",
+      "capability": "Detailed rules for JVM MCP servers with the official SDK 2.x: capabilities, schema-validated tools, tool vs protocol errors, elicitation, transports, security validators, packaging and testing.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no MCP server authoring guidance (only a passing mention in llm-agent-security). High-value generic rules here: report tool failures as error results the model can read rather than protocol exceptions; reserve protocol errors for things like unknown resources; stdout is the protocol channel in stdio mode so log to stderr; HTTP transports must validate Host and Origin headers (DNS-rebinding defence) and add authorization because the SDK provides none; prefer Streamable HTTP over deprecated SSE; enable only used capabilities; mark read-only vs destructive tool hints; never collect credentials via form elicitation, use URL flow; return structured output plus a text fallback; test via a real client over stdio plus an inspector.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. Strong, security-aware and versioned with explicit spec revisions. Contains forward-dated claims (spec revision 2026-07-28 deprecating sampling, logging and roots) that must be verified against live docs before adoption. Pins a specific BOM version that will drift. Other suggested targets not integrated: llm-agent-security, java-engineering, api-security.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body: Scope note, Instructions (dependencies, server construction, capabilities, tool registration, schemas and validation, error handling, resources/prompts/completions, progress, elicitation, deprecated features, runtime tools, stdio logging, HTTP transports and security validator, authorization, Spring AI, CORS, packaging, testing), Best Practices, Common Patterns (Basic Server Setup, Tool with Structured Output, Error Handling, Resources, Prompt with Completion, Async Tool with Progress, Streamable HTTP Server, Spring AI Tool, Integration Test). E2 check: grep 'Model Context Protocol|\\bMCP\\b' across skills (only llm-agent-security line 13)."
+    },
+    {
+      "path": "instructions/java-upgrade.instructions.md",
+      "name": "java-upgrade.instructions.md",
+      "capability": "Pointer that routes JVM version changes in build files to a separate upgrade skill, with two rules: step one LTS at a time and check framework minimums.",
+      "depth": "content",
+      "e2_skills": [
+        "java-engineering",
+        "latest-compatible-dependencies"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Mostly a redirect to an external skill and a 'gh skills install' command (installing third-party skills should require user consent). The two substantive rules are already in java-engineering (LTS moves) and latest-compatible-dependencies (majors separately, supported matrix).",
+      "e2_references": [],
+      "evidence": "Read full body: Java Version Upgrades (skill pointer, install note, two bullets). E2 check: grep 'one LTS|LTS (version|release)' across skills (java-engineering SKILL.md lines 16, 39); latest-compatible-dependencies SKILL.md lines 20-22."
+    },
+    {
+      "path": "instructions/kotlin-mcp-server.instructions.md",
+      "name": "kotlin-mcp-server.instructions.md",
+      "capability": "Kotlin SDK patterns for MCP servers: suspending tool/resource/prompt handlers, stdio and SSE over Ktor, serialization schemas, multiplatform targets, coroutine tests and DI.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no MCP server authoring guidance (only a passing mention in llm-agent-security). Kotlin-specific: structured concurrency for parallel work inside tools, coroutine test utilities for handler tests.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. Uses the SSE transport for remote serving, which the Java SDK guide marks deprecated in favour of Streamable HTTP; no Host/Origin validation, authentication or TLS on the Ktor endpoint at port 8080. Missing-argument handling throws exceptions rather than returning error results in some examples, inconsistent with its own error-handling section. Logs raw tool arguments (possible secret leakage). Pinned Kotlin/SDK versions will drift. Other suggested targets not integrated: llm-agent-security, java-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body: Server Setup, Adding Tools, Adding Resources, Adding Prompts, Transport Configuration (Stdio, SSE with Ktor), Coroutine Usage, Error Handling, JSON Schema with kotlinx.serialization, Gradle Configuration, Multiplatform Support, Resource Lifecycle, Testing, Common Patterns (Logging, Configuration, Dependency Injection). E2 check: grep '\\bMCP\\b' across skills (one hit); java-engineering covers Kotlin on JVM (SKILL.md line 20)."
+    },
+    {
+      "path": "instructions/kubernetes-deployment-best-practices.instructions.md",
+      "name": "kubernetes-deployment-best-practices.instructions.md",
+      "capability": "Broad orientation on container-orchestration deployments: workload objects, config and secrets, probes, resources, autoscaling, security context, observability, rollout strategies, review checklist, troubleshooting.",
+      "depth": "content",
+      "e2_skills": [
+        "kubernetes-engineering",
+        "container-engineering",
+        "observability-engineering",
+        "release-engineering",
+        "secrets-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "applyTo '*' loads this into every file context regardless of relevance. Generic tutorial-level content. Some advice is debatable or dated: 'set both requests and limits' universally (CPU limits often cause throttling; many operators omit CPU limits), 'alpine' as a minimal base, targetCPUUtilizationPercentage (autoscaling/v1 field), Prometheus scrape annotations. OOMKilled advice leads with increasing limits rather than diagnosing leaks first. No mention of startup probes or PodDisruptionBudgets here.",
+      "e2_references": [],
+      "evidence": "Read full body: Your Mission, Core Kubernetes Concepts (Pods, Deployments, Services, Ingress), Configuration and Secrets Management, Health Checks and Probes, Resource Management (Requests/Limits, HPA, VPA), Security Best Practices (Network Policies, RBAC, Pod Security Context, Image Security, API Server Security), Logging Monitoring and Observability, Deployment Strategies, Manifest Review Checklist, Troubleshooting Common Issues, Conclusion. E2 check: grep 'PodDisruptionBudget|startupProbe|seccomp|Pod Security|kubeconform|dry-run|anti-affinity|liveness' in skills/kubernetes-engineering (30 hits across SKILL.md, workload-manifests, troubleshooting)."
+    },
+    {
+      "path": "instructions/kubernetes-manifests.instructions.md",
+      "name": "kubernetes-manifests.instructions.md",
+      "capability": "Checklist for writing cluster manifests: recommended labels, hardened security contexts, admission security levels, resources, three probe types, HA settings, validation and rollout commands.",
+      "depth": "content",
+      "e2_skills": [
+        "kubernetes-engineering",
+        "container-engineering",
+        "release-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Possibly: client and server dry-run plus strict schema validation and policy-as-code checks as a pre-apply gate, if not already explicit in kubernetes-engineering.",
+      "decision": "covered-by-existing",
+      "rationale": "'Implement all three probe types' and 'minimum 2-3 replicas' are stated universally; liveness probes misconfigured can cause restart storms and are not always needed. Requests==limits for 'Guaranteed' QoS advised for critical apps is a trade-off not a rule. Otherwise sound and consistent with E2.",
+      "e2_references": [],
+      "evidence": "Read full body: Your Mission, Labeling Conventions, SecurityContext Defaults, Pod Security Standards, Resource Requests and Limits, Health Probes, Rollout Strategies, Validation Commands, Rollout & Rollback, Manifest Checklist, Best Practices Summary. E2 check: same kubernetes-engineering grep (PodDisruptionBudget, startup probe, seccomp, kubeconform, dry-run hits in SKILL.md and references/workload-manifests.md)."
+    },
+    {
+      "path": "instructions/mongo-dba.instructions.md",
+      "name": "mongo-dba.instructions.md",
+      "capability": "Chat-mode persona settings for a document-database administrator assistant favouring editor extensions and GUI tools, covering cluster ops, backup, tuning, security and upgrades.",
+      "depth": "content",
+      "e2_skills": [
+        "mongodb-engineering",
+        "database-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Mostly tool promotion: tells the assistant to always recommend installing a specific editor extension and GUI over shell commands, which is vendor steering rather than engineering guidance. applyTo '**' loads it everywhere. Content is a topic list without procedures; mongodb-engineering (new E2 skill) is the proper owner. Mojibake arrows from encoding issues.",
+      "e2_references": [],
+      "evidence": "Read full body: Purpose, Guidelines, Example Behaviors, Testing. E2 check: grep 'mongodump|replica set|WiredTiger|SCRAM' across skills (routing.json routes MongoDB replica sets/sharding to mongodb-engineering; kafka-engineering hits incidental)."
+    },
+    {
+      "path": "instructions/performance-optimization.instructions.md",
+      "name": "performance-optimization.instructions.md",
+      "capability": "Catalogue of roughly sixty web front-end performance anti-patterns keyed to user-experience vitals, each with severity, regex detection hint and framework-specific remedies.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering",
+        "performance-engineering",
+        "search-engine-optimization",
+        "typescript-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Possible additions to frontend-engineering performance reference: an ID-tagged anti-pattern catalogue usable in reviews (severity tied to whether a vital crosses its poor threshold); LCP phase budgeting (server response vs load delay vs download vs render delay); long-animation-frame attribution for interaction latency; feature-detected yielding to the main thread with a fallback; never lazy-load the above-fold hero; reserving space for embeds; checking for duplicate dependency versions in bundles.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Possible additions to frontend-engineering performance reference: an ID-tagged anti-pattern catalogue usable in reviews (severity tied to whether a vital crosses its poor threshold); LCP phase budgeting (server response vs load delay vs download vs render delay); long-animation-frame attribution for interaction latency; feature-detected yielding to the main thread with a fallback; never lazy-load the above-fold hero; reserving space for embeds; checking for duplicate dependency versions in bundles.",
+      "e2_references": [],
+      "evidence": "Read full body (prose and headings; code examples skimmed): Severity levels, Core Web Vitals Quick Reference (LCP, INP, CLS), Loading and LCP Anti-Patterns L1-L10, Rendering and Hydration R1-R8, JavaScript Runtime and INP J1-J8, CSS C1-C7, Images Media and Fonts I1-I8, Bundle and Tree Shaking B1-B6, Next.js NX1-NX6, Angular NG1-NG6, React RX1-RX4, Vue VU1-VU4, Resource Hints, Image Optimization, Font Loading, Performance Checklist. E2 check: grep 'Core Web Vitals|INP|LCP|CLS|fetchpriority|layout thrash|hydration' across skills (frontend-engineering SKILL.md 13 hits, references/performance-diagnosis.md 21 hits; search-engine-optimization 25 hits)."
+    },
+    {
+      "path": "instructions/php-mcp-server.instructions.md",
+      "name": "php-mcp-server.instructions.md",
+      "capability": "PHP SDK patterns for MCP servers: attribute-discovered tools/resources/prompts, completions, stdio/HTTP transports, session stores, caching, framework integration, deployment and client configuration.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no MCP server authoring guidance and no PHP language skill. Generic gaps reinforced: tool handlers that touch files must confine paths to an allowed root; tools fetching URLs need SSRF controls; discovery caching and limiting scanned directories in production.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. Serious unsafe examples: a read_file tool reads any path the model supplies with no allow-list or canonicalisation (arbitrary file read / path traversal), and a prompt fetches an arbitrary caller-supplied URL via file_get_contents (SSRF and local file disclosure via file:// wrappers). Error messages echo full paths. Relies on exceptions becoming JSON-RPC errors, which hosts may hide from the model (contrast with the Java guide's tool-error-result advice). HTTP transport shown without authentication or Origin checks; file-based session store under the code directory. Vendor-specific desktop client config. Other suggested targets not integrated: llm-agent-security, backend-engineering, web-application-security.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body (prose, headings and security-relevant code): Installation and Setup, Server Implementation (Attribute Discovery, Caching, Manual Registration), Tool Development (five variants), Resource Implementation (Static, Template, File Content), Prompt Implementation, Completion Providers, Transport Options, Session Management, Error Handling, Testing, Performance Best Practices, Framework Integration (Laravel, Symfony), Deployment (Docker, Systemd), Configuration for MCP Clients, Additional Resources. E2 check: grep '\\bMCP\\b' (one hit, llm-agent-security); grep 'path traversal|SSRF|PHP|Symfony|Laravel' across skills (security hits in web-application-security, api-security; no PHP skill directory)."
+    },
+    {
+      "path": "instructions/php-symfony.instructions.md",
+      "name": "php-symfony.instructions.md",
+      "capability": "Conventions for a PHP web framework mirroring its official best practices: structure, config and secrets, DI, thin controllers, ORM, templates, forms, validation, i18n, security, messaging, testing.",
+      "depth": "content",
+      "e2_skills": [
+        "backend-engineering",
+        "web-application-security",
+        "software-design",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 lacks a PHP/framework skill; generic points (thin controllers, constructor injection, migrations for schema change, escape by default, voters/policy objects for authorization, failure transports for async handlers, smoke tests of public URLs) are covered generically. Specific framework conventions are absent.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Generally sound and aligned with the framework's own docs. 'Do not use environment variables to control application behavior' and 'hard-code URLs in tests' are framework-community opinions, not universal. Prefers YAML service config while also preferring attributes - mild inconsistency.",
+      "e2_references": [],
+      "evidence": "Read full body: Project Context, Project Structure, Configuration (Environment, Sensitive, Application), Services & Dependency Injection, Controllers, Doctrine & Persistence, Templates, Forms, Validation, Internationalization, Security, Web Assets, Asynchronous Processing, Testing, General Guidelines. E2 check: grep 'PHP|Symfony|Laravel|Doctrine' across skills (no PHP skill; php-engineering directory absent); backend-engineering and web-application-security exist."
+    },
+    {
+      "path": "instructions/ruby-mcp-server.instructions.md",
+      "name": "ruby-mcp-server.instructions.md",
+      "capability": "Ruby SDK patterns for MCP servers: class/block tools and prompts, resources and templates, stdio/Rails/streamable HTTP transports, server context, instrumentation, annotations, output schemas, tests and client use.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no MCP server authoring guidance and no Ruby skill. Useful generic items: pass caller identity to tools via a server-side context object (never from model-supplied arguments) and authorize inside each tool; emit per-call instrumentation (method, tool, duration, error) for operations; return error results flagged as errors for recoverable tool failures.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. Server context example places a session auth token into tool context, widening exposure of credentials to every tool. Rails controller example handles raw JSON-RPC with no mention of CSRF handling, Origin validation or rate limiting. Authenticated tool pattern raises a generic exception instead of returning an error result. Pins protocol version 2025-06-18 which will drift. Uses puts in notification handlers, which would corrupt the protocol stream in stdio mode. Other suggested targets not integrated: llm-agent-security, backend-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body (prose and security-relevant code): Installation, Server Setup, Adding Tools (class, block), Adding Resources, Adding Prompts, Transport Configuration (Stdio, HTTP Rails, Streamable HTTP), Server Context, Configuration (Exception Reporting, Instrumentation, Protocol Version), Tool Annotations, Tool Output Schemas, Structured Content, Custom Methods, Notifications, Resource Templates, Error Handling, Testing, Client Usage, Best Practices, Common Patterns (Authenticated Tool, Paginated Resource, Dynamic Prompt). E2 check: grep '\\bMCP\\b' across skills (one hit, llm-agent-security); no ruby-engineering directory."
+    },
+    {
+      "path": "instructions/ruby-on-rails.instructions.md",
+      "name": "ruby-on-rails.instructions.md",
+      "capability": "Conventions for a Ruby web framework: version detection, style, thin controllers, strong parameters, DB constraints and indexes, API practices, front-end approach and testing guidance.",
+      "depth": "content",
+      "e2_skills": [
+        "backend-engineering",
+        "web-application-security",
+        "database-engineering",
+        "testing-engineering",
+        "api-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Ruby/Rails skill in E2. Generic points already covered (thin controllers, N+1 avoidance, DB-level constraints, rate limiting, structured errors, isolating external calls in tests). Notable good practice: read the lockfile and framework defaults before choosing APIs and preserve supported versions; review generated authentication scaffolding rather than adopting it blindly.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Mixed quality. Prescribes many app/ subdirectories (forms, serializers, policies, graphql, types) that encourage speculative layering, partly contradicting its own 'do not create extra layers by default'. 'Keep migrations database-agnostic; avoid raw SQL' can block necessary DB-specific features such as concurrent index creation. Recommends unmaintained serializer gems (active_model_serializers, fast_jsonapi). 'As DRY as production code' for tests conflicts with readability-first test guidance. Mojibake from encoding.",
+      "e2_references": [],
+      "evidence": "Read full body: Version and Application Context, General Guidelines, App Directory Structure, Commands, API Development Best Practices, Frontend Development Best Practices, Testing Guidelines. E2 check: grep for Rails/Ruby across SKILL.md files (no Ruby skill directory); prior greps confirmed mass-assignment/N+1 coverage in web-application-security and database-engineering."
+    },
+    {
+      "path": "instructions/scala-spark.instructions.md",
+      "name": "scala-spark.instructions.md",
+      "capability": "Guidance for distributed batch/stream data jobs in Scala: dependency scoping, session setup, API choice, explicit schemas, join strategies, skew, partitioning, caching, UDF avoidance, streaming, tuning, testing, packaging, dynamic allocation.",
+      "depth": "content",
+      "e2_skills": [
+        "spark-engineering",
+        "data-engineering",
+        "stream-processing",
+        "performance-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Check spark-engineering covers: mark cluster-provided runtime libraries as provided and avoid hard-coding master; explicit schemas for semi-structured inputs; broadcast thresholds and cross-join safeguard; key salting vs adaptive skew handling trade-off; never coalesce to one partition on big data; accumulators over-count on retried tasks so are unreliable for exact error counts; inspect physical plans before expensive runs; dynamic allocation needs a shuffle service or shuffle tracking and conflicts with fixed executor counts; prefer AvailableNow over one-shot triggers.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Check spark-engineering covers: mark cluster-provided runtime libraries as provided and avoid hard-coding master; explicit schemas for semi-structured inputs; broadcast thresholds and cross-join safeguard; key salting vs adaptive skew handling trade-off; never coalesce to one partition on big data; accumulators over-count on retried tasks so are unreliable for exact error counts; inspect physical plans before expensive runs; dynamic allocation needs a shuffle service or shuffle tracking and conflicts with fixed executor counts; prefer AvailableNow over one-shot triggers.",
+      "e2_references": [],
+      "evidence": "Read full body (prose and headings; code examples skimmed): Dependencies (SBT, Maven), SparkSession Setup, DataFrames vs Datasets vs RDDs, Schema Management, Column Expressions, Joins (Broadcast, Cartesian, Skew), Partitioning and Bucketing, Caching and Persistence, UDFs, Window Functions, Error Handling (Corrupt Records, Accumulators), Streaming, Delta Lake Integration, Performance Tuning Checklist, Testing, Application Packaging, Common Anti-Patterns, Dynamic Allocation. E2 check: grep 'broadcast join|salting|AQE|adaptive query|coalesce(1)|accumulator|dynamic allocation|shuffle partitions' across skills (data-engineering SKILL.md and ingestion-and-processing reference only, 4 hits); spark-engineering treated as new skill."
+    },
+    {
+      "path": "instructions/scala2.instructions.md",
+      "name": "scala2.instructions.md",
+      "capability": "Style conventions for Scala 2.12/2.13 derived from a company style guide: immutability, naming, formatting, restricted language features, ADTs, Option/Either, collections, performance and concurrency tips.",
+      "depth": "content",
+      "e2_skills": [
+        "java-engineering",
+        "software-design",
+        "clean-code"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 has no Scala skill. Transferable ideas: restrict powerful implicit/symbolic features in shared codebases; type all public APIs explicitly; avoid non-local return inside closures; catch only non-fatal exceptions; always mark overrides; avoid by-name parameters whose evaluation count is unclear to callers.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Opinionated house style presented as universal best practice (Rule of 30 lines/methods, avoid multiple parameter lists, prefer null over Option and Java collections for performance, while loops over map). Some advice conflicts with mainstream functional Scala practice and with immutability guidance in the same file. Scala 3 not covered. Mostly derived from one organisation's public style guide; copying it wholesale would be inappropriate.",
+      "e2_references": [],
+      "evidence": "Read full body (headings, prose and code comments): Core Principles, Naming Conventions, Syntactic Style (Line Length, Rule of 30, Curly Braces, Long Literals, Parentheses, Imports, Pattern Matching, Anonymous Functions, Infix), Language Features (apply, override, destructuring, call-by-name, multiple parameter lists, symbolic methods, type inference, return, recursion, implicits), Type Safety (ADTs, Option, Either, Try), Collections, Performance, Concurrency, Testing, SBT Configuration, Miscellaneous, Summary. E2 check: grep Scala across SKILL.md files (no Scala skill); java-engineering covers JVM/Kotlin only."
+    },
+    {
+      "path": "instructions/security-and-owasp.instructions.md",
+      "name": "security-and-owasp.instructions.md",
+      "capability": "Catalogue of about sixty web security anti-patterns mapped to the 2025 web-risk top ten, each with severity, regex detection hint and framework remedies, plus JWT, cookie and release checklists.",
+      "depth": "content",
+      "e2_skills": [
+        "web-application-security",
+        "secure-code-review",
+        "api-security",
+        "identity-access-management",
+        "secrets-management",
+        "dependency-engineering",
+        "llm-agent-security",
+        "security-testing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Mostly covered across E2 security skills. Weaker or absent items: client-side prototype pollution via merging untrusted keys; cross-window message handlers that skip origin checks; signature verification for inbound webhooks with replay protection; new-dependency review for install-time scripts and name-squatting; bundler conventions that expose server secrets to client bundles; server-rendered component props leaking full DB records to the client; log injection via string concatenation; mapping findings to the 2025 top-ten edition (supply-chain and exceptional-condition categories).",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Mostly covered across E2 security skills. Weaker or absent items: client-side prototype pollution via merging untrusted keys; cross-window message handlers that skip origin checks; signature verification for inbound webhooks with replay protection; new-dependency review for install-time scripts and name-squatting; bundler conventions that expose server secrets to client bundles; server-rendered component props leaking full DB records to the client; log injection via string concatenation; mapping findings to the 2025 top-ten edition (supply-chain and exceptional-condition categories).",
+      "e2_references": [],
+      "evidence": "Read full body (prose, headings and checklists; code fixes skimmed): Severity levels, OWASP Top 10 2025 Quick Reference, Injection I1-I8, Authentication AU1-AU8, Authorization AZ1-AZ6, Secrets S1-S6, Headers H1-H8, Frontend FE1-FE8, Dependencies D1-D5, API AP1-AP6, AI/LLM AI1-AI3, Logging L1-L4, React/Next.js RX1-RX4, Angular NG1-NG3, Express EX1-EX4, Go GO1-GO3, Security Headers Template, JWT Validation Checklist, Secure Cookie Flags, Security Checklist. E2 check: grep 'prototype pollution|postMessage|webhook signature|postinstall|Top 10 2025|alg none|PKCE' across skills (identity-access-management 16 hits; single hits in api-security, secure-code-review checklist, dependency-engineering, typescript-engineering); grep in web-application-security for prototype/postMessage/open redirect/webhook (open redirect and webhooks covered, no prototype pollution or postMessage)."
+    },
+    {
+      "path": "instructions/springboot-4-migration.instructions.md",
+      "name": "springboot-4-migration.instructions.md",
+      "capability": "Pointer routing JVM web-framework major-version migration to an external skill, with rules: migrate only on request, reach the last minor first, test each step, never read secret files.",
+      "depth": "content",
+      "e2_skills": [
+        "java-engineering",
+        "latest-compatible-dependencies"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "General upgrade rule worth stating explicitly in latest-compatible-dependencies: before a framework major upgrade, first move to the final minor of the current major (to surface deprecations) and only then cross the major; bumping the version number alone is not a migration.",
+      "decision": "covered-by-existing",
+      "rationale": "Mainly a redirect to an external skill plus install instructions (third-party skill installation needs user consent). Good scoping: applies only when explicitly requested, and forbids reading or printing .env secrets.",
+      "e2_references": [],
+      "evidence": "Read full body: Spring Boot 4.0 Migration (scope, skill pointer, three rules, install note). E2 check: grep 'Spring Boot' across skills (no hits; java-engineering SKILL.md line 20 states framework specifics are out of scope); latest-compatible-dependencies SKILL.md lines 20-22."
+    },
+    {
+      "path": "instructions/springboot.instructions.md",
+      "name": "springboot.instructions.md",
+      "capability": "Baseline conventions for a JVM web framework: constructor injection, externalised typed config, feature packaging, stateless services, facade logging, validation, and full build verification commands.",
+      "depth": "content",
+      "e2_skills": [
+        "java-engineering",
+        "backend-engineering",
+        "secrets-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Verification nuance for java-engineering: run the build-tool wrapper's full verification lifecycle (which includes integration-test plugins) as the gate, since the packaging phase skips integration tests; use faster test/package targets only for iteration.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Verification nuance for java-engineering: run the build-tool wrapper's full verification lifecycle (which includes integration-test plugins) as the gate, since the packaging phase skips integration tests; use faster test/package targets only for iteration.",
+      "e2_references": [],
+      "evidence": "Read full body: General Instructions, Spring Boot Instructions (Dependency Injection, Configuration, Code Organization, Service Layer, Logging, Security & Input Handling), Build and Verification, Useful Commands. E2 check: grep 'Spring Boot|mvnw verify|Failsafe' across skills (no hits)."
+    },
+    {
+      "path": "instructions/swift-mcp-server.instructions.md",
+      "name": "swift-mcp-server.instructions.md",
+      "capability": "Swift SDK patterns for MCP servers: actor-based server, method handlers for tools/resources/prompts, stdio transport, value-typed schemas, lifecycle shutdown, logging, tests, initialize hook, strict mode.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no MCP server authoring guidance and no Swift skill. Distinct items here: separate tool-level failures (error flag in result) from protocol-level invalid-params errors; strict capability mode to fail fast when a client lacks a capability.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. Initialize-hook example blocks clients by self-reported client name, which is spoofable and must not be treated as access control. Subscription handler uses print, which writes to stdout and would corrupt a stdio protocol stream. Only client-side HTTP is shown; no guidance on securing a remote server. Pinned tools version will drift. Other suggested targets not integrated: llm-agent-security, mobile-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body (headings, prose and key code): Server Setup, Adding Tools, Adding Resources, Adding Prompts, Transport Configuration (Stdio, HTTP client side), Concurrency and Actors, Error Handling, JSON Schema with Value Type, Swift Package Manager Setup, Graceful Shutdown with ServiceLifecycle, Async/Await Patterns, Logging, Testing, Initialize Hook, Common Patterns (Content Types, Strict Configuration, Request Batching). E2 check: grep '\\bMCP\\b' across skills (one hit, llm-agent-security); grep SwiftUI/Sendable (mobile-engineering only)."
+    },
+    {
+      "path": "instructions/swift-swiftui-swiftdata.instructions.md",
+      "name": "swift-swiftui-swiftdata.instructions.md",
+      "capability": "Strict rules for Apple-platform Swift code: strict concurrency, no diagnostic silencing without consent, modern observation and navigation, view identity, persistence migrations, accessibility, localisation, logging privacy, modern testing.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Generic agent rule worth adopting across language skills: never add a compiler/linter suppression or unsafe escape hatch just to make the build pass; require user approval, a justifying comment at the site, and report each one. Also: shipped persistent schemas must change through versioned migration plans; non-thread-safe persistence contexts never cross isolation boundaries (pass identifiers instead); log with privacy redaction for sensitive values. E2 has no Swift skill.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/change-hygiene.md. High quality but extremely version-specific and partly forward-dated (Swift 6.4, Xcode 27, iOS 27 foldable APIs, TN3211) - claims must be checked against current Apple documentation before reuse. Generated-rules block indicates it is synced from another repo. Other suggested targets not integrated: mobile-engineering, concurrency-engineering, accessibility-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/change-hygiene.md"
+      ],
+      "evidence": "Read full body: Swift coding rules (generated rules block: diagnostics silencing, force unwraps, Swift 6 mode, MainActor, structured concurrency, @concurrent, unstructured tasks, cancellation, SwiftData sendability, Observation, state ownership, view splitting, identity, navigation, Xcode 27 notes, availability gating, foldable layouts, queries, schema migration, accessibility, localisation, logging, Swift Testing) and skill pointer. E2 check: grep 'SwiftUI|Sendable|MainActor|SwiftData' across skills (mobile-engineering SKILL.md lines 12, 64 and performance reference line 55 only)."
+    },
+    {
+      "path": "instructions/terraform-azure.instructions.md",
+      "name": "terraform-azure.instructions.md",
+      "capability": "Terraform-on-one-cloud guidance: consent before plan/apply, anti-patterns, file layout, verified-module preference, typed variables, secret handling via identities and ephemeral values, state, cost, validation.",
+      "depth": "content",
+      "e2_skills": [
+        "infrastructure-as-code",
+        "azure-engineering",
+        "secrets-management",
+        "cloud-cost-optimization"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor agent-conduct items: treat state files and fetched provider/module caches as read-only; do not add new providers without user confirmation; source subscription identifiers from environment rather than provider blocks; remove redundant explicit dependencies already implied by references.",
+      "decision": "covered-by-existing",
+      "rationale": "Embeds summaries of other external instruction sets (CALMS, 'Taming Copilot') as a behavioural hierarchy, which could conflict with host instruction precedence. Strongly steers to one vendor's module catalogue and suggests contributing upstream - vendor-specific. Asks for consent before plan (good, consistent with E2 governance). Rejects folder-per-environment layouts as an anti-pattern, which is contested; E2 allows state split by environment.",
+      "e2_references": [],
+      "evidence": "Read full body: Integration and Self-Containment, Chat Mode Integration, 1 Overview, 2 Anti-Patterns, 3 Organize Code, 4 Use Azure Verified Modules, 5 Variable and Code Style, 6 Secrets, 7 Outputs, 8 Local Values, 9 Recommended Terraform practices, 10 Folder Structure, Azure-Specific Best Practices, Documentation, Cost Management, State Management, Validation, Fallback Behavior. E2 check: grep 'ephemeral|write-only|state file|for_each|depends_on|moved|import|lock|plan' in skills/infrastructure-as-code (30 hits across SKILL.md and references/terraform-opentofu.md)."
+    },
+    {
+      "path": "instructions/terraform-sap-btp.instructions.md",
+      "name": "terraform-sap-btp.instructions.md",
+      "capability": "Terraform conventions for an enterprise business-platform provider: security scanning, modularity, block ordering, typed variables, docs, remote locked state, consent before plan, testing, provider-specific dependencies.",
+      "depth": "content",
+      "e2_skills": [
+        "infrastructure-as-code",
+        "secrets-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Generic part duplicates infrastructure-as-code. Provider-specific dependency notes (entitlements before subscriptions) are vendor-specific. Recommends a third-party MCP server for schema lookup - adds tooling dependency; good that it says to cross-check with registry docs. Mojibake encoding artefacts.",
+      "e2_references": [],
+      "evidence": "Read full body: Core Principles, Security, Modularity, Maintainability, Style & Formatting (General, Layout & Files, Resource Block Organization, Variables, Locals, Outputs, Formatting & Linting), Documentation, State Management, Validation, Testing, SAP BTP Provider Specifics, Tool Integration (Terraform MCP Server, Registry), Anti-Patterns. E2 check: same infrastructure-as-code grep (state locking, ephemeral/write-only, tftest, import/moved covered)."
+    },
+    {
+      "path": "instructions/terraform.instructions.md",
+      "name": "terraform.instructions.md",
+      "capability": "General Terraform conventions with a cloud-specific slant: secrets in managed stores, least privilege, private networking, encryption, scanning, shallow modules, block ordering, docs and tests.",
+      "depth": "content",
+      "e2_skills": [
+        "infrastructure-as-code",
+        "aws-engineering",
+        "secrets-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Presents one cloud's services as the default for secrets and encryption in a supposedly generic file. 'Use environment variables to reference secret manager values keeps them out of state' is inaccurate - values read through data sources still land in state; E2's ephemeral/write-only guidance is more correct. Alphabetising all attributes is style preference. 'Always use the latest version' conflicts with E2's latest-compatible stance.",
+      "e2_references": [],
+      "evidence": "Read full body: General Instructions, Security, Modularity, Maintainability, Style and Formatting, Documentation, Testing. E2 check: infrastructure-as-code SKILL.md lines 26-50 and references/terraform-opentofu.md lines 20-94 (state, secrets, ephemeral, tests)."
+    },
+    {
+      "path": "instructions/vue.instructions.md",
+      "name": "vue.instructions.md",
+      "capability": "Comprehensive Vue 3 guidance: script-setup composition style, macros, reactivity and watchers, composables, templates, built-ins, DI, store, router, typing, styling, forms, errors, performance, SSR, a11y, security, testing.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering",
+        "typescript-engineering",
+        "accessibility-engineering",
+        "web-application-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Framework-specific detail absent from E2 (frontend-engineering mentions Vue once): reactive destructuring pitfalls, derive with computed rather than watchers, watcher cleanup to cancel stale async work, request-scoped stores and no module-level mutable state in SSR, navigation guards resolving exactly once, validating dynamic URL bindings against javascript: schemes.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Framework-specific detail absent from E2 (frontend-engineering mentions Vue once): reactive destructuring pitfalls, derive with computed rather than watchers, watcher cleanup to cancel stale async work, request-scoped stores and no module-level mutable state in SSR, navigation guards resolving exactly once, validating dynamic URL bindings against javascript: schemes.",
+      "e2_references": [],
+      "evidence": "Read full body: Project Context, Authoring Style & Component Design, Compiler Macros, Reactivity System (Core, Watchers, Advanced), Composables, Lifecycle & Effects, Template Best Practices, Slots, Built-in Components, Provide/Inject, Custom Directives & Plugins, Pinia, Vue Router, TypeScript Integration, Styling, Forms & Validation, Error Handling, Performance, SSR/Meta-frameworks, Accessibility, Security, Testing, Tooling, Anti-Patterns. E2 check: grep 'Vue|Pinia|composable|v-html|watchEffect' in skills/frontend-engineering (1 hit in SKILL.md)."
+    }
+  ]
+}

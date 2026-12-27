@@ -1,0 +1,229 @@
+{
+  "source_id": "erphq-mit-skills",
+  "repository": "erphq/skills",
+  "url": "https://github.com/erphq/skills",
+  "commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/erphq/skills/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; concepts only, nothing reproduced."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 285,
+    "skill_like_files": 251,
+    "skill_like_files_recorded": 12,
+    "records": 12,
+    "content_depth_records": 12
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "departments/customer-support/01-org-under-100/customer-satisfaction/SKILL.md",
+      "name": "customer-satisfaction",
+      "capability": "Small-company playbook for post-support satisfaction surveys, periodic loyalty scoring, negative-feedback alerts with personal follow-up, review monitoring, theme clustering and operating cadence.",
+      "depth": "content",
+      "e2_skills": [
+        "customer-experience",
+        "customer-support",
+        "customer-success"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: monitoring and replying to public review sites as part of the feedback programme; a time-bound follow-up target for low scores.",
+      "decision": "covered-by-existing",
+      "rationale": "Score targets (e.g., loyalty score thresholds by segment) are stated without sources; E2 correctly treats NPS as one signal with statistical limits and confidence intervals. Using per-agent satisfaction for hiring decisions without sample-size caution risks unfair conclusions. Vendor template and tool promotion throughout.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Process Does, Start Here (templates), Build (With Agents, Key Decisions, Common Mistakes), Maintain (Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep CSAT|NPS|fatigue|closed loop|detractor|effort in skills/customer-experience (SKILL.md 12 hits, references/cx-measurement.md 14)."
+    },
+    {
+      "path": "departments/finance-accounting/01-org-under-100/accounts-payable/SKILL.md",
+      "name": "accounts-payable",
+      "capability": "Lightweight vendor-bill process for small firms: central bill inbox, extraction to drafts, duplicate checks, vendor dedup, contractor tax forms, single approver, twice-weekly pay batches.",
+      "depth": "content",
+      "e2_skills": [
+        "accounts-payable",
+        "expense-management",
+        "treasury-cash-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Size-tier scaling guidance (what controls to omit at small volume and triggers to add POs or matrices) is lighter in E2.",
+      "decision": "covered-by-existing",
+      "rationale": "Contractor reporting threshold quoted as $600/year is US-specific and may be outdated for recent tax years; should be verified per jurisdiction and year. Auto-approve and auto-pay of recurring bills with a 10% tolerance weakens controls unless paired with vendor-master change controls. Good: independent call-back on bank-detail change requests. Vendor template promotion.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Process Does, Start Here, Build (With Agents, Key Decisions, Common Mistakes), Maintain (Weekly Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep bank detail|callback|duplicate|1099|W-9|segregation in skills/accounts-payable (SKILL.md 25, duplicate-and-fraud-analytics.md 6, ap-control-matrix.md 6)."
+    },
+    {
+      "path": "departments/human-resources/01-org-under-100/benefits/SKILL.md",
+      "name": "benefits",
+      "capability": "US small-employer benefits administration: PEO versus broker choice, plan tiers, employer contribution, retirement match design, enrolment windows, life events, continuation coverage and statutory filings.",
+      "depth": "content",
+      "e2_skills": [
+        "payroll-benefits-operations",
+        "people-operations",
+        "employee-onboarding-offboarding"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 covers benefits administration generically (enrolment, life events, invoice-to-deduction reconciliation) but lacks a benefits design workflow: contribution strategy, eligibility waiting periods, retirement-plan testing avoidance designs, broker selection, and a jurisdiction compliance calendar for continuation-coverage notices and annual filings.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 covers benefits administration generically (enrolment, life events, invoice-to-deduction reconciliation) but lacks a benefits design workflow: contribution strategy, eligibility waiting periods, retirement-plan testing avoidance designs, broker selection, and a jurisdiction compliance calendar for continuation-coverage notices and annual filings.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Process Does, Start Here, Build (With Agents, Key Decisions, Common Mistakes), Maintain (Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep COBRA|ACA|1095|safe harbor|nondiscrimination|life event|open enrollment|carrier in skills/payroll-benefits-operations (only SKILL.md line 54 generic benefits step)."
+    },
+    {
+      "path": "departments/information-technology/01-org-under-100/api-design/SKILL.md",
+      "name": "api-design",
+      "capability": "Business-platform HTTP API design: resource naming, path versioning, pagination/filtering, bulk and partial updates, problem errors, OAuth scopes, tenant limits, webhooks, GraphQL guards, deprecation, idempotency, testing.",
+      "depth": "content",
+      "e2_skills": [
+        "api-engineering",
+        "api-security",
+        "identity-access-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Small additions only: a consumer registry used to assess breaking-change impact; rejecting unknown filter parameters rather than ignoring them; per-item result arrays for bulk endpoints; dry-run validate endpoints returning a config diff with a required change-reason for audit.",
+      "decision": "covered-by-existing",
+      "rationale": "Several items outdated versus E2: cites RFC 7807 (superseded by RFC 9457); webhook HMAC signs body only with no timestamp, leaving replay open (E2 signs timestamp plus body and enforces a tolerance window); uses the obsolete Warning header and a boolean Deprecation value whereas the current Deprecation header carries a date; idempotency table omits fingerprint mismatch handling that E2 specifies. Returning total_count with cursor pagination can be expensive at scale. Vendor gateway/product promotion. Size-tier preamble is boilerplate unrelated to the content.",
+      "e2_references": [],
+      "evidence": "Read full body: Size-Tier Scope, Purpose, Key Concepts (Design Principles, Versioning Strategies, Request/Response Design, Error Handling, AuthN/AuthZ, Rate Limiting & Quotas, Documentation, Webhook Design, GraphQL Considerations, API Lifecycle Management, Idempotency Design), Workflow 1-6, Decision Guide (REST/GraphQL/gRPC, API Key vs OAuth, Pagination, Webhook vs Polling), Common Patterns (Workflow Actions, Multi-Tenant Isolation, API-First Configuration, Versioned Migration, Anti-Patterns), Checklist, ERP AI & Proto, Related. E2 check: grep Idempotency-Key|Sunset|7807|9457|webhook|HMAC|cursor|breaking change|DataLoader in skills/api-engineering (SKILL.md 27, http-api-conventions.md 12, versioning-and-compatibility.md 6); grep in-progress/replay/timestamp/depth limit (lines 65, 115, refs 75-119)."
+    },
+    {
+      "path": "departments/project-operations/01-org-under-100/billing/SKILL.md",
+      "name": "billing",
+      "capability": "Small-firm client invoicing for services: hourly, milestone and recurring-fee models, rate cards, deposits, expense rebilling, collections reminders, realization and margin tracking, monthly cadence.",
+      "depth": "content",
+      "e2_skills": [
+        "project-billing",
+        "accounts-receivable",
+        "billing-invoicing",
+        "time-and-expense-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: sending mid-period run-rate estimates to hourly clients to avoid invoice surprises; days-to-bill as a tracked metric.",
+      "decision": "covered-by-existing",
+      "rationale": "Revenue recognition statements are oversimplified and can be wrong: hourly work is recognised as performed (not as billed), and fixed-fee work is often recognised over time on progress rather than only at milestone completion; retainers depend on the performance obligation. Must defer to E2 finance skills and accounting review. Rate and markup figures are unsourced. Vendor template promotion.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Process Does, Start Here, Build (With Agents, Key Decisions 1-8, Common Mistakes), Maintain (Monthly Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep realization|milestone|retainer|deposit|pass-through|WIP|unbilled|change order in skills/project-billing (SKILL.md 32, billing-models-revenue-evm.md 9)."
+    },
+    {
+      "path": "departments/sales-crm/01-org-under-100/campaign-management/SKILL.md",
+      "name": "campaign-management",
+      "capability": "Small-team marketing campaign lifecycle: brief, landing pages, nurture emails, paid ads, webinars, link tagging and attribution, performance dashboards, retrospectives, budget and channel mix.",
+      "depth": "content",
+      "e2_skills": [
+        "demand-generation",
+        "marketing-operations",
+        "digital-marketing",
+        "marketing-strategy"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Channel and budget percentages are unsourced rules of thumb. Calls multi-touch attribution 'more accurate', which overstates it; E2's marketing skills treat attribution as model-dependent and favour incrementality testing. Lets agents launch paid campaigns and optimise bids continuously without an explicit spend-approval gate, which conflicts with E2's authorization rule for material cost. Vendor template promotion.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Process Does, Start Here, Build (With Agents, Key Decisions 1-8, Common Mistakes), Maintain (Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep UTM|attribution|MQL|campaign brief|retro|consent|CAN-SPAM|incrementality in skills/demand-generation and skills/marketing-operations (marketing-operations SKILL.md 27, utm-taxonomy-and-consent.md 32; demand-generation SKILL.md 14, funnel-and-lead-scoring.md 13)."
+    },
+    {
+      "path": "departments/supply-chain/02-org-100-to-1k/demand-planning/SKILL.md",
+      "name": "demand-planning",
+      "capability": "Mid-size demand forecasting: granularity and horizon choices, statistical plus judgement, service-level-driven buffers, component explosion, accuracy and bias dashboards, exceptions, consensus planning, industry notes.",
+      "depth": "content",
+      "e2_skills": [
+        "supply-chain-management",
+        "inventory-management",
+        "production-planning"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "MAPE presented as the default metric with generic good/excellent thresholds and redesign trigger; E2 more correctly prefers WMAPE for aggregation and warns MAPE fails for intermittent items. Claims such as planner workload reduced 70% and promotion lift figures are unsourced. Lets agents act on replenishment and production triggers with no approval gate stated. The 30-industry list is generic filler. Vendor promotion.",
+      "e2_references": [],
+      "evidence": "Read full body: Size-Tier Scope, What This Process Does, Start Here, Build (With Agents, Key Decisions, Common Mistakes), Maintain (Dashboards & Alerts, Exception Handling, Routine Tasks), Scale (Adding Complexity, Automation Opportunities, When to Redesign), By Industry 1-30, ERP AI & Proto. E2 check: grep MAPE|bias|censored|lost sales|safety stock|S&OP|MRP|intermittent in supply-chain-management, inventory-management, production-planning (24/20/26 hits in SKILL.md files plus references); confirmed censoring and intermittent-demand guidance at supply-chain-management SKILL.md 27, 37, 87, 109."
+    },
+    {
+      "path": "entrepreneurship/founding/SKILL.md",
+      "name": "founding",
+      "capability": "Opinionated early-stage founder playbook: idea filters, landing paying first customers through warm networks, sequencing first hires, investor narrative and deck, round timing, runway habits, pivot signals.",
+      "depth": "content",
+      "e2_skills": [
+        "entrepreneurship-fundraising",
+        "business-model-design",
+        "product-discovery",
+        "talent-acquisition"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Founder operating cadence and decision hygiene (one primary metric, weekly rhythm, reversible versus irreversible decision speed), sequencing of the first hires by role type, explicit pivot-versus-persevere signals with keeping the core asset, and co-founder relationship maintenance.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Founder operating cadence and decision hygiene (one primary metric, weekly rhythm, reversible versus irreversible decision speed), sequencing of the first hires by role type, explicit pivot-versus-persevere signals with keeping the core asset, and co-founder relationship maintenance.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Skill Does, Pick What to Build (Filters 1-3), First Ten Customers, Hire the First Ten (#1-3, #4-7, #8-10, Common mistakes), Tell the Story (Three audiences, Pitch deck shape, Fundraising rhythm), Operating Discipline (One number, Weekly cadence, Burn discipline, Decision-making), Pivot vs Persevere, Common Founder Traps, Related. E2 check: grep runway|pivot|co-founder|first customers|pitch|deck|TAM|bottom-up|founder-led in entrepreneurship-fundraising (29 + cap-table ref 8), business-model-design (6), product-discovery (7)."
+    },
+    {
+      "path": "investment-research/core/buy-sell-recommendations/SKILL.md",
+      "name": "buy-sell-recommendations",
+      "capability": "Framework for issuing and maintaining stock calls: action labels, conviction levels tied to sizing, scenario price targets, pre-written exit rules, variant view, triangulated evidence, scheduled reviews.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no investment-research or securities-analysis skill; only corporate finance, investor relations and fundraising touch valuation.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Produces personalised trading and position-sizing advice with no mention of regulatory status (investment-advice licensing, research disclosure, conflicts of interest, suitability), no disclaimer guidance and no human sign-off; high-impact financial domain that E2 governance would require escalating. Sizing percentages and liquidity rules are unsourced heuristics. Its generic disciplines (pre-committed falsification triggers, bear-case stress test, anchoring and sunk-cost checks) are useful decision hygiene that could inform E2 decision skills.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Skill Does, The Recommendation Itself (Action, Conviction tier, Position size, Price target, Exit triggers, Time horizon), Building Conviction (bear case, variant view, triangulate), Maintaining the Recommendation (quarterly update, kill the call, anchor honesty check), Common Errors, Related. E2 check: grep price target|equity research|buy rating|investment recommendation|securities across skills (hits only in corporate-development, investor-relations, entrepreneurship-fundraising, financial-planning-analysis, corporate-communications - none covering securities recommendations)."
+    },
+    {
+      "path": "investment-research/sectors/customer-support-tech/SKILL.md",
+      "name": "customer-support-tech",
+      "capability": "Sector primer for public-market investors on support and contact-centre software: sub-segments with named companies, tailwinds, headwinds, buyouts, metrics, thesis pitfalls, watchlist routine.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no sector or equity-research skill; this is a dated market snapshot rather than reusable method.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Mostly time-sensitive factual claims (tickers, ownership, deal dates, market size, deflection rates) with no sources or as-of dates; at least one deal date appears wrong (the Verint take-private is dated 2024, which looks inaccurate) and figures like 60-80% deflection are unsupported. Should not be used as an authority without fresh verification. Only the generic watchlist/thesis-trap habit is reusable.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Sector Is, Sub-categories (Helpdesk, CCaaS, UCaaS, VoC, AI + Chatbot, Knowledge Base, Field Service, Customer Success, WEM), Sector Economics + Trends (tailwinds, headwinds, M&A), Key Metrics, Common Thesis Traps, Investment Angles (bull, bear), Watchlist Maintenance, Related. E2 check: grep price target|equity research|investment recommendation|securities across skills (no securities-research skill); customer-support and customer-experience cover the operational domain only."
+    },
+    {
+      "path": "platforms/build-host/apps/ai-chat/SKILL.md",
+      "name": "ai-chat",
+      "capability": "Hosting-platform recipe for an agent to add a streaming model-backed chat feature with tools, history and spend tracking, configure secrets, deploy, and verify the live URL.",
+      "depth": "content",
+      "e2_skills": [
+        "llm-engineering",
+        "secrets-management",
+        "release-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Thin generated template: the four-step procedure gives no actual guidance on streaming, tool-call loops, history truncation or cost accounting despite promising them. Tied to one hosting provider's API and credential file. Generic safety rules (never print secrets, confirm destructive or ambiguous production actions, verify the deployed URL with an HTTP check before claiming success, report failing step with log excerpt) are sound and already align with E2 governance. 'Deploy if requested' lacks an explicit production-approval gate.",
+      "e2_references": [],
+      "evidence": "Read full body: What This Skill Does, When To Use, Required Context, Operating Procedure, Safety Rules, Failure Handling, Example Prompts, Expected Response. E2 check: grep stream|token cost|cost track|tool use|conversation history|budget in skills/llm-engineering (SKILL.md 13, context-models-and-cost.md 11, structured-outputs-and-tools.md 3)."
+    },
+    {
+      "path": "templates/01-org-under-100/fit-gap-matrix/SKILL.md",
+      "name": "fit-gap-matrix",
+      "capability": "One-page small-company software selection sheet: prioritised requirements, five-level fit scale, weighted totals, mandatory-requirement disqualification, trials with real users, cost and exit considerations.",
+      "depth": "content",
+      "e2_skills": [
+        "procurement",
+        "vendor-management",
+        "business-analysis",
+        "ai-solution-selection"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: proportionality guidance on when to skip a formal evaluation (very low spend, obvious peer-endorsed choice, free trial) and capping the requirement list at small scale.",
+      "decision": "covered-by-existing",
+      "rationale": "Weighting multipliers and the suggested Must/Should/Nice ratio are arbitrary heuristics. 'Just pick the category leader' can bypass security, privacy and data-residency checks that E2 procurement and vendor-management require even for cheap tools handling personal data.",
+      "e2_references": [],
+      "evidence": "Read full body: Purpose, Template Structure (Columns, Fit Rating Scale, Priority Definitions), Scoring Workflow, Decision Framework, When to Skip This Exercise, Common Mistakes, Output, Related. E2 check: grep fit-gap|weighted scoring|knock-out|must-have|total cost of ownership|exit|data portability|trial|proof of concept in procurement (10 + TCO and bid-evaluation refs), vendor-management (12), ai-solution-selection (6)."
+    }
+  ]
+}

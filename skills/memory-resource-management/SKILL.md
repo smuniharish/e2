@@ -162,6 +162,10 @@ Resource inventory with owners, bounds for every cache, queue and pool, containe
 - `kubernetes-engineering` and `container-engineering` — requests, limits, QoS and runtime configuration.
 - `observability-engineering` — metrics and alerts for saturation.
 - `debugging` — systematic investigation when evidence is inconclusive.
+- `go-engineering` - Go GC tuning with GOGC and GOMEMLIMIT, escape analysis and resource cleanup with defer.
+- `c-cpp-engineering` - native ownership with RAII, smart pointers and C cleanup patterns, verified with sanitizers and valgrind.
+- Use `java-engineering` for JVM heap and GC selection, container memory sizing, GC logs and heap-dump analysis.
+- Use `dotnet-engineering` for .NET GC modes, DATAS, heap hard limits, Span/ArrayPool and dump analysis.
 
 ## Reference files
 - [Leak hunting and profiling](references/leak-hunting-and-profiling.md) — step-by-step leak procedure and heap/resource profiling tools by ecosystem.

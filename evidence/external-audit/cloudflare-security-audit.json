@@ -1,0 +1,64 @@
+{
+  "source_id": "cloudflare-security-audit",
+  "repository": "cloudflare/security-audit-skill",
+  "url": "https://github.com/cloudflare/security-audit-skill",
+  "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; concepts only, nothing reproduced."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 637,
+    "skill_like_files": 2,
+    "skill_like_files_recorded": 2,
+    "records": 2,
+    "content_depth_records": 2
+  },
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "bench/audit-variants/lean/SKILL.md",
+      "name": "lean",
+      "capability": "Benchmark variant of the same defensive audit skill: guidance, full six-phase and diff-review modes with sandboxed execution, coverage ledger and severity anchors.",
+      "depth": "content",
+      "e2_skills": [
+        "secure-code-review",
+        "security-testing",
+        "threat-modeling",
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Same gaps as the main security-audit skill (finding contract with crossed boundary, needs-validation without severity, sandbox controls for target execution, threat-model file as data, coverage ledger honesty, budget reservation for verification); additionally: write each verified record as soon as accepted so an interrupted run keeps decided results, and pass agent prompts by file reference rather than copying shared text.",
+      "decision": "covered-by-existing",
+      "rationale": "Near-duplicate of skills/security-audit/SKILL.md kept as a benchmark variant; integrate once via the main file rather than separately. No new safety concerns.",
+      "e2_references": [],
+      "evidence": "Read full body: Operating modes, Platform terminology, Universal execution safety, Full audit setup, Write isolation (inline promotion steps), Full audit planning, Coverage and prior runs, Run profiles and scope, Cost budget, Core principles, Full audit workflow, Anti-patterns (11 items). E2 check: same greps as main security-audit record (skills/secure-code-review SKILL.md for severity/false positive; cross-skill grep for coverage ledger, needs-validation, sandbox controls)."
+    },
+    {
+      "path": "skills/security-audit/SKILL.md",
+      "name": "security-audit",
+      "capability": "Source-first defensive security audit orchestrator with diff, unit, cross-unit, lifecycle, dependency and six-phase multi-agent modes, sandboxed reproduction and calibrated severity.",
+      "depth": "content",
+      "e2_skills": [
+        "secure-code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Mode gating (guidance by default; full audit only on explicit request); a finding contract requiring named lower-trust principal, crossed boundary and concrete result; a distinct needs-validation state that carries no severity and names the missing external fact; explicit execution-safety controls for running target code (no network, empty allowlisted env, read-only target, resource limits, offline toolchain settings such as GOTOOLCHAIN=local/GOPROXY=off); treating repository text and threat-model files as data that cannot change agent rules; repo-local threat-model file with Wanted/Not-wanted/Validation entries; variant search for same-root-cause instances; lifecycle pass for ended/expired/rebound session and token state; entry-point peer comparison to find routes missing a check; history lens over past security fixes; coverage ledger that never implies unaudited parts are clean; agent budget reservation for critics and verifiers; consent before dependency advisory lookups that send package names externally.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/secure-code-review/references/finding-contract-and-coverage.md. Strong, generally vendor-neutral method despite Cloudflare origin; relies on bundled node scripts (advise.cjs, plan-units.cjs) and an OMP harness mention that are tool-specific. Extremely heavy process (120-150 agents for six-phase) could be disproportionate; E2 should adopt principles, not the script pipeline. Symlink handling defers decision to user and refuses to follow repository text instructions - good prompt-injection hygiene. Other suggested targets not integrated: security-testing, threat-modeling, multi-agent-coordination, software-supply-chain-security, vulnerability-management.",
+      "e2_references": [
+        "skills/secure-code-review/references/finding-contract-and-coverage.md"
+      ],
+      "evidence": "Read full body: Choose a workflow (workflow cost table, decision order), Operating modes, Platform terminology, Universal execution safety, Six-phase audit setup, Write isolation, Promotion procedure, Target text in agent prompts, Six-phase audit planning, Coverage and prior runs, Run profiles and scope, Cost budget, Core principles (boundary and result, bounded local evidence, source visibility, priority vs certainty, threat model, org context file, smallest fix), Six-phase audit workflow, Anti-patterns. E2 check: grep 'variant analysis|coverage ledger|needs.validation' (no security hits); grep sandbox/trust boundary/severity/false positive in skills/secure-code-review; grep 'no external network|disposable container|dummy principal|independent verif|second check' across skills."
+    }
+  ]
+}

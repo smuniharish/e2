@@ -1,4 +1,4 @@
-name: Scheduled source reachability review
+name: Scheduled source reachability and freshness review
 on:
   schedule:
     - cron: '23 6 * * 1'
@@ -20,11 +20,19 @@ jobs:
         run: |
           set -o pipefail
           cargo run --locked --release -- check-sources --network --workers 4 --timeout 10 | tee source-review.txt
+      - name: Compare recorded source versions with live sources
+        # Network-dependent and advisory: "changed" requires human review, "unknown" is not a failure.
+        # Records and skills are never edited automatically.
+        if: always()
+        run: cargo run --locked --release -- check-freshness --network --timeout 15 --report source-freshness-report.json | tee source-freshness.txt
       - name: Preserve source review result
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: source-review-${{ github.run_id }}
-          path: source-review.txt
+          path: |
+            source-review.txt
+            source-freshness.txt
+            source-freshness-report.json
           if-no-files-found: warn
           retention-days: 90

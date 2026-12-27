@@ -26,6 +26,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `business-model-design` | Design and test how an organization creates, delivers and captures value with viable economics and operating capabilities. |
 | `business-operations` | Design, measure and improve end-to-end business processes, operating cadence, service delivery and accountability. |
 | `business-strategy` | Develop, evaluate and translate business strategy into coherent choices, capabilities, measures and accountable execution. |
+| `c-cpp-engineering` | C and C++ code: undefined behaviour, object lifetimes, RAII and smart pointers, move semantics, error handling and noexcept, memory model and atomics, CMake, vcpkg/Conan and ABI, GoogleTest/Catch2, sanitizers, libFuzzer, clang-tidy, CERT rules and compiler hardening across C11-C23 and C++17-C++23. |
 | `capacity-planning` | Forecasts demand from organic and inorganic growth, finds saturation with load tests, applies utilisation targets, redundancy and queueing reasoning, and turns the result into quotas, autoscaling bounds, procurement lead times and cost. |
 | `classical-machine-learning` | Builds leakage-safe scikit-learn pipelines with deployment-faithful splits, baselines, tuning, calibration, cost-based thresholds, interpretation and error analysis. |
 | `clean-code` | Make implementation intent clear and change safe through readable naming, cohesive functions, explicit contracts and consistent conventions. Use when this discipline materially affects the task. |
@@ -62,6 +63,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `distributed-systems` | Design systems that remain correct and understandable under concurrency, partial failure, network delay, duplication, reordering and independent component change. Use when this discipline materially affects the task. |
 | `document-record-management` | Govern the creation, approval, classification, retention, retrieval and disposition of business records. |
 | `domain-driven-design` | Applies strategic and tactical domain-driven design: ubiquitous language, bounded contexts and context maps, aggregates with invariants, value objects, domain events and repositories, and judges when it is overkill. |
+| `dotnet-engineering` | C# and .NET: CLR runtime and GC, async/await, Span and memory, NuGet, testing, diagnostics, Native AOT, security and deployment. |
 | `electrical-engineering` | Design and verify electrical and power systems with explicit load, protection, insulation, grounding, thermal, EMC, fault and regulatory requirements. Use when this discipline materially affects the task. |
 | `embedded-systems` | Engineer software constrained by hardware, timing, memory, power, safety, physical interfaces and long product lifecycles. Use when this discipline materially affects the task. |
 | `employee-onboarding-offboarding` | Coordinate employee entry, role changes and exit with secure access, equipment, knowledge transfer and compliance controls. |
@@ -75,7 +77,9 @@ This is the complete index of installable skills. Always start substantive work 
 | `financial-planning-analysis` | Build transparent budgets, forecasts, scenarios and performance analysis that connect operational drivers to financial outcomes. |
 | `formal-methods` | Use mathematical specification, invariants, model checking, theorem proving and refinement where the cost of subtle failure justifies stronger assurance. Use when this discipline materially affects the task. |
 | `frontend-engineering` | Builds fast, secure, accessible web UIs through composition-based components, deliberate state and rendering choices, Core Web Vitals budgets and layered testing. |
+| `gcp-engineering` | Design, secure, operate and cost-manage workloads on Google Cloud: resource hierarchy, IAM and workload identity, Shared VPC, GKE, Cloud Run, data services, Pub/Sub, VPC Service Controls, DR and Terraform. |
 | `general-ledger-period-close` | Operate controlled journal posting, reconciliations, accruals, close calendars and period reporting. |
+| `go-engineering` | Go services and tools: goroutine scheduler, GOMAXPROCS and GOMEMLIMIT in containers, interfaces and generics, context cancellation and goroutine leaks, error wrapping, modules and govulncheck, table/fuzz/benchmark tests, pprof and trace, reproducible static builds and toolchain upgrades. |
 | `go-to-market-strategy` | Plan the coordinated launch and commercialization of an offering into a defined customer segment and market. |
 | `governance-risk-compliance` | Establish proportionate governance, risk ownership, compliance obligations, controls, evidence and escalation across an organization. |
 | `hardware-engineering` | Design and verify physical electronic or electromechanical hardware with explicit electrical, thermal, mechanical, manufacturing, reliability and lifecycle constraints. Use when this discipline materially affects the task. |
@@ -89,6 +93,8 @@ This is the complete index of installable skills. Always start substantive work 
 | `internal-audit` | Plan risk-based independent assurance and advisory work over governance, risk management and internal controls. |
 | `inventory-management` | Set and control stock records, replenishment, counts, valuation, obsolescence and inventory accuracy. |
 | `investor-relations` | Coordinate accurate, consistent and authorized communication with investors, analysts and capital-market stakeholders. |
+| `java-engineering` | Java and Kotlin on the JVM: runtime, GC and memory sizing, concurrency and virtual threads, builds, profiling, security and deployment. |
+| `kafka-engineering` | Apache Kafka topics, clients and clusters: partitions and keys, replication and acks, idempotent and transactional producers, consumer group protocols and offset commits, retention and compaction, schema compatibility, Connect and Debezium CDC, KRaft operations, security and MirrorMaker 2 DR. |
 | `knowledge-management` | Capture, curate, govern and retrieve organizational knowledge so people and agents can act on trustworthy, current information. |
 | `kubernetes-engineering` | Designs, configures and troubleshoots Kubernetes workloads, services, Gateway API routing, probes, resources, disruption budgets, autoscaling, scheduling, storage and service mesh choices. |
 | `latest-compatible-dependencies` | Keep runtimes, packages, actions and tools on the latest stable versions that are compatible with the supported platforms and verified by tests. |
@@ -109,12 +115,15 @@ This is the complete index of installable skills. Always start substantive work 
 | `mlops` | Operates models in production with reproducible training, tracking, registry promotion, progressive rollout, drift monitoring, retraining policy, model cards and rollback. |
 | `mobile-engineering` | Selects mobile stacks and builds offline-capable, secure, performant iOS and Android apps with safe staged store releases. |
 | `model-serving-inference` | Serving patterns, dynamic batching, tail-latency budgets, export and compression with accuracy gates, LLM KV-cache and batching mechanics, autoscaling, safe rollout and unit cost. |
+| `mongodb-engineering` | MongoDB document modelling, ESR-ordered indexes, explain plans, aggregation tuning, transactions, read/write concerns, replica sets, shard keys and resharding, schema validation, change streams, backup/PITR, security and diagnostics. |
 | `multi-agent-coordination` | Decompose complex engineering work across specialist AI agents or human contributors with bounded ownership, explicit contracts, controlled integration and independent verification. Use when parallel or independent contributors may materially improve coverage, throughput or assurance. |
+| `mysql-engineering` | MySQL with InnoDB: clustered primary keys, EXPLAIN ANALYZE and histograms, isolation, gap locks and deadlocks, online DDL and metadata locks, binlog/GTID, semisynchronous and group replication, backups and binlog PITR, utf8mb4, sql_mode, security and 8.0 to 8.4 LTS upgrades. |
 | `natural-language-processing` | Tokenisation effects, TF-IDF baselines, Hugging Face fine-tuning, sequence labelling, NLI, text metrics, multilingual evaluation and contamination checks. |
 | `networking-engineering` | Design, secure and operate networked systems with explicit addressing, routing, transport, latency, availability, segmentation and failure behavior. Use when this discipline materially affects the task. |
 | `numerical-methods` | Select and verify stable numerical algorithms for floating-point arithmetic, linear systems, root finding, integration, ODEs, optimisation and Monte Carlo with explicit error control. |
 | `observability-engineering` | Provide the signals and context needed to understand system behavior, detect user-impacting problems and investigate causes. Use when this discipline materially affects the task. |
 | `organizational-change-management` | Prepare people, processes and leadership for organizational changes and verify adoption and sustained behavior change. |
+| `partitioned-nosql-engineering` | Model and operate partitioned wide-column and key-value stores (Cassandra, DynamoDB): query-first keys, hot partitions, consistency and LWT, indexes, TTL and tombstones, capacity, streams, PITR and multi-region replication. |
 | `partnerships-alliances` | Evaluate, structure and manage partnerships with clear strategic fit, mutual value, governance and exit paths. |
 | `payroll-benefits-operations` | Coordinate payroll and employee benefits administration with accurate source data, approvals, reconciliation and jurisdiction-specific compliance. |
 | `people-operations` | Design fair, effective and compliant employee lifecycle processes, workforce practices and people governance. |
@@ -140,6 +149,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `quality-process-improvement` | Improve process and service quality using customer-defined requirements, measurement, root-cause analysis and controlled change. |
 | `quoting-and-cpq` | Generate accurate, governed customer quotes from approved product configuration, pricing, discounts and contract terms. |
 | `rag-engineering` | Builds retrieval-augmented generation pipelines with sound chunking, permission-aware retrieval, cited and faithful answers, abstention, freshness and end-to-end failure triage. |
+| `redis-engineering` | Redis and Valkey: data structure complexity, memory sizing, eviction and fragmentation, RDB/AOF persistence, replication and Sentinel, Cluster hash slots and hash tags, MULTI/EXEC, Lua and functions, cache stampede control, lock limits and fencing, streams, latency diagnostics and ACL/TLS hardening. |
 | `refactoring` | Improve internal structure while preserving externally observable behavior and contracts. Use when this discipline materially affects the task. |
 | `release-engineering` | Package, version, sign, publish and roll out software artifacts safely and reproducibly. Use when this discipline materially affects the task. |
 | `reliability-engineering` | Keep services within agreed user-visible reliability objectives and recover safely from expected and unexpected failures. Use when this discipline materially affects the task. |
@@ -168,6 +178,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `simplicity-engineering` | Choose the minimum sufficient design that meets the full requirement set and remains safe to operate and change. Use when this discipline materially affects the task. |
 | `software-design` | Organize code and components around cohesive responsibilities, explicit contracts and boundaries that support change. Use when this discipline materially affects the task. |
 | `software-supply-chain-security` | Protect build and release integrity with provenance attestations, signing and verification, SBOMs, pinned dependencies, hardened CI and policy gates. |
+| `spark-engineering` | Apache Spark batch and Structured Streaming jobs: execution model, physical plans and AQE, joins, skew, partitioning and file sizing, memory and OOM diagnosis, Spark UI, checkpoints, watermarks and exactly-once sinks, and Delta Lake, Iceberg or Hudi table maintenance and cost. |
 | `specification-driven-development` | Turns intent into a reviewed specification with testable acceptance criteria, then into a small-step implementation plan executed with checkpoints and kept in sync with tests and code. |
 | `statistical-analysis` | Choose, run and report statistical estimation, hypothesis tests, power, multiple-comparison control, regression diagnostics, A/B analysis and basic causal inference correctly. |
 | `storage-engineering` | Selects and sizes block, file and object storage: durability versus availability, consistency, replication and erasure coding, IOPS/throughput/latency, filesystems, snapshots, lifecycle, immutability, encryption and data locality. |

@@ -5,91 +5,463 @@
       "id": "semiconductor-manufacturing",
       "title": "Semiconductor Manufacturing",
       "path": "semiconductor-manufacturing/README.md",
-      "evaluation_file": "evaluations/sector-semiconductor-manufacturing.jsonl"
+      "evaluation_file": "evaluations/sector-semiconductor-manufacturing.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "statistical-analysis",
+        "numerical-methods",
+        "stream-processing",
+        "data-quality-engineering",
+        "computer-vision",
+        "root-cause-analysis",
+        "embedded-systems"
+      ],
+      "discovery_sources": [
+        "iso-9001",
+        "asq-six-sigma",
+        "iso-45001"
+      ]
     },
     {
       "id": "software-saas",
       "title": "Software and SaaS",
       "path": "software-saas/README.md",
-      "evaluation_file": "evaluations/sector-software-saas.jsonl"
+      "evaluation_file": "evaluations/sector-software-saas.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "production-readiness",
+        "incident-management",
+        "kubernetes-engineering",
+        "platform-engineering",
+        "api-security",
+        "cloud-cost-optimization",
+        "software-supply-chain-security",
+        "specification-driven-development"
+      ],
+      "discovery_sources": [
+        "nist-ssdf",
+        "owasp-asvs",
+        "ifrs-15-revenue"
+      ]
     },
     {
       "id": "banking-financial-services",
       "title": "Banking and Financial Services",
       "path": "banking-financial-services/README.md",
-      "evaluation_file": "evaluations/sector-banking-financial-services.jsonl"
+      "evaluation_file": "evaluations/sector-banking-financial-services.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "identity-access-management",
+        "api-security",
+        "threat-modeling",
+        "security-incident-response",
+        "postgresql-engineering",
+        "data-quality-engineering",
+        "classical-machine-learning",
+        "disaster-recovery-engineering"
+      ],
+      "discovery_sources": [
+        "iso-20022",
+        "ifrs-9-financial-instruments",
+        "coso-internal-control"
+      ]
     },
     {
       "id": "insurance",
       "title": "Insurance",
       "path": "insurance/README.md",
-      "evaluation_file": "evaluations/sector-insurance.jsonl"
+      "evaluation_file": "evaluations/sector-insurance.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "classical-machine-learning",
+        "statistical-analysis",
+        "data-quality-engineering",
+        "data-modeling",
+        "api-security",
+        "mlops"
+      ],
+      "discovery_sources": [
+        "ifrs-conceptual-framework",
+        "coso-erm",
+        "iso-31000"
+      ]
     },
     {
       "id": "healthcare-provider",
       "title": "Healthcare Provider Operations",
       "path": "healthcare-provider/README.md",
-      "evaluation_file": "evaluations/sector-healthcare-provider.jsonl"
+      "evaluation_file": "evaluations/sector-healthcare-provider.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "identity-access-management",
+        "threat-modeling",
+        "data-quality-engineering",
+        "classical-machine-learning",
+        "llm-evaluation",
+        "disaster-recovery-engineering",
+        "accessibility-engineering"
+      ],
+      "discovery_sources": [
+        "nist-privacy-framework",
+        "fda-human-factors-guidance",
+        "cdc-cerc-manual"
+      ]
     },
     {
       "id": "pharma-biotech",
       "title": "Pharmaceuticals and Biotechnology",
       "path": "pharma-biotech/README.md",
-      "evaluation_file": "evaluations/sector-pharma-biotech.jsonl"
+      "evaluation_file": "evaluations/sector-pharma-biotech.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "statistical-analysis",
+        "research-methodology",
+        "numerical-methods",
+        "data-quality-engineering",
+        "mlops",
+        "software-supply-chain-security"
+      ],
+      "discovery_sources": [
+        "fda-human-factors-guidance",
+        "iso-9001",
+        "iso-31000"
+      ]
     },
     {
       "id": "aerospace-defense",
       "title": "Aerospace and Defense",
       "path": "aerospace-defense/README.md",
-      "evaluation_file": "evaluations/sector-aerospace-defense.jsonl"
+      "evaluation_file": "evaluations/sector-aerospace-defense.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "safety-critical-engineering",
+        "embedded-systems",
+        "robotics-control-engineering",
+        "numerical-methods",
+        "secure-code-review",
+        "software-supply-chain-security",
+        "root-cause-analysis"
+      ],
+      "discovery_sources": [
+        "do-178c-overview",
+        "nasa-systems-engineering",
+        "nist-sp-800-161"
+      ]
     },
     {
       "id": "automotive",
       "title": "Automotive and Mobility",
       "path": "automotive/README.md",
-      "evaluation_file": "evaluations/sector-automotive.jsonl"
+      "evaluation_file": "evaluations/sector-automotive.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "embedded-systems",
+        "robotics-control-engineering",
+        "safety-critical-engineering",
+        "software-supply-chain-security",
+        "threat-modeling",
+        "computer-vision",
+        "root-cause-analysis"
+      ],
+      "discovery_sources": [
+        "iso-26262-overview",
+        "misra-guidance",
+        "iso-9001"
+      ]
     },
     {
       "id": "energy-utilities",
       "title": "Energy and Utilities",
       "path": "energy-utilities/README.md",
-      "evaluation_file": "evaluations/sector-energy-utilities.jsonl"
+      "evaluation_file": "evaluations/sector-energy-utilities.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "embedded-systems",
+        "robotics-control-engineering",
+        "numerical-methods",
+        "stream-processing",
+        "threat-modeling",
+        "security-incident-response",
+        "disaster-recovery-engineering"
+      ],
+      "discovery_sources": [
+        "iec-61508-overview",
+        "iso-55000",
+        "isa-18-2-overview"
+      ]
     },
     {
       "id": "construction",
       "title": "Construction and Built Environment",
       "path": "construction/README.md",
-      "evaluation_file": "evaluations/sector-construction.jsonl"
+      "evaluation_file": "evaluations/sector-construction.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "capacity-planning",
+        "data-quality-engineering",
+        "mobile-engineering",
+        "root-cause-analysis",
+        "storage-engineering"
+      ],
+      "discovery_sources": [
+        "iso-45001",
+        "iso-21502-overview",
+        "iso-55000"
+      ]
     },
     {
       "id": "retail-ecommerce",
       "title": "Retail and E-commerce",
       "path": "retail-ecommerce/README.md",
-      "evaluation_file": "evaluations/sector-retail-ecommerce.jsonl"
+      "evaluation_file": "evaluations/sector-retail-ecommerce.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "frontend-engineering",
+        "mobile-engineering",
+        "backend-engineering",
+        "api-security",
+        "stream-processing",
+        "classical-machine-learning",
+        "capacity-planning",
+        "cloud-cost-optimization"
+      ],
+      "discovery_sources": [
+        "owasp-asvs",
+        "gs1-standards",
+        "ftc-can-spam-guide"
+      ]
     },
     {
       "id": "telecommunications",
       "title": "Telecommunications",
       "path": "telecommunications/README.md",
-      "evaluation_file": "evaluations/sector-telecommunications.jsonl"
+      "evaluation_file": "evaluations/sector-telecommunications.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "networking-engineering",
+        "stream-processing",
+        "capacity-planning",
+        "kubernetes-engineering",
+        "security-incident-response",
+        "disaster-recovery-engineering"
+      ],
+      "discovery_sources": [
+        "ietf-rfcs",
+        "nist-sp-800-53",
+        "iso-20000-1-overview"
+      ]
     },
     {
       "id": "public-sector",
       "title": "Public Sector and Government",
       "path": "public-sector/README.md",
-      "evaluation_file": "evaluations/sector-public-sector.jsonl"
+      "evaluation_file": "evaluations/sector-public-sector.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "identity-access-management",
+        "cloud-security",
+        "software-supply-chain-security",
+        "ai-solution-selection",
+        "llm-agent-security",
+        "security-incident-response"
+      ],
+      "discovery_sources": [
+        "govuk-service-manual",
+        "uk-green-book",
+        "wcag22"
+      ]
     },
     {
       "id": "education",
       "title": "Education and Research Institutions",
       "path": "education/README.md",
-      "evaluation_file": "evaluations/sector-education.jsonl"
+      "evaluation_file": "evaluations/sector-education.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "identity-access-management",
+        "llm-evaluation",
+        "llm-agent-security",
+        "data-modeling"
+      ],
+      "discovery_sources": [
+        "wcag22",
+        "gdpr-regulation",
+        "plain-language-guidelines"
+      ]
     },
     {
       "id": "agriculture-food",
       "title": "Agriculture and Food Systems",
       "path": "agriculture-food/README.md",
-      "evaluation_file": "evaluations/sector-agriculture-food.jsonl"
+      "evaluation_file": "evaluations/sector-agriculture-food.jsonl",
+      "playbooks": [
+        "strategy-to-execution",
+        "requirement-to-verified-delivery",
+        "incident-to-restoration",
+        "procure-to-pay",
+        "risk-to-control-assurance",
+        "data-to-decision",
+        "supplier-to-performance",
+        "asset-to-retirement",
+        "knowledge-to-capability"
+      ],
+      "skills": [
+        "data-quality-engineering",
+        "statistical-analysis",
+        "research-methodology",
+        "embedded-systems",
+        "classical-machine-learning",
+        "capacity-planning"
+      ],
+      "discovery_sources": [
+        "gs1-standards",
+        "iso-9001",
+        "ghg-protocol-scope3"
+      ]
     }
-  ]
+  ],
+  "mapping_note": "playbooks and skills mirror each sector README; discovery_sources are registry IDs used as starting points for sector standards discovery, not a statement of applicable law or complete compliance coverage. Validated by `e2 validate sectors`."
 }

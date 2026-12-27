@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "description": "Technology coverage assessment and prioritised roadmap. Decisions follow real capability gaps, not popularity. Validated by `e2 validate audit`.",
+  "decisions": {
+    "specialist-skill": "New or existing specialist skill under a parent domain skill",
+    "reference": "Detailed reference inside an existing skill",
+    "existing-coverage": "Adequately covered by existing skills",
+    "deferred": "Known gap, intentionally deferred with reason"
+  },
+  "technologies": [
+    {
+      "area": "programming-languages",
+      "technology": "Java",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "java-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "JVM runtime, GC, class loading, virtual threads, build tooling and LTS cadence form a distinct body of practice used widely in enterprise back ends."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Kotlin",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "java-engineering"
+      ],
+      "e2_references": [
+        "skills/java-engineering/references/kotlin-jvm.md"
+      ],
+      "rationale": "Shares the JVM runtime, GC, build and deployment model with Java; the coroutine, null-safety and interop differences fit a reference rather than a duplicate skill."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Go",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "go-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Goroutine scheduler, GC, module system, context propagation and static binaries need language-specific guidance."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "C and C++",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "c-cpp-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Manual memory and lifetime management, undefined behaviour, sanitizers, ABI and toolchain practice are distinct and high-risk; combined because tooling and failure modes overlap heavily."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "C#/.NET",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "dotnet-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "CLR runtime, GC modes, async/await, NuGet and the .NET support policy need specialist guidance."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Python, Rust, TypeScript",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "python-engineering",
+        "rust-engineering",
+        "typescript-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing specialist skills retained; parents and routing now validated."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Swift",
+      "decision": "deferred",
+      "priority": "P2",
+      "e2_skills": [
+        "mobile-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Mainly relevant to Apple-platform mobile work already routed through mobile-engineering; a dedicated skill needs ARC, concurrency and platform-lifecycle depth that requires dedicated authoring and review."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Ruby",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "backend-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "No distinct E2 capability gap beyond backend-engineering for current users; revisit when a Rails-specific need is demonstrated."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "PHP",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "backend-engineering",
+        "web-application-security"
+      ],
+      "e2_references": [],
+      "rationale": "Generic backend and web-security guidance applies; runtime-specific guidance deferred until demand is evidenced."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Scala",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "java-engineering",
+        "spark-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "JVM runtime guidance is in java-engineering and Spark usage in spark-engineering; a standalone Scala skill would mostly duplicate them."
+    },
+    {
+      "area": "cloud-platforms",
+      "technology": "Google Cloud Platform",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "gcp-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Resource hierarchy, IAM, VPC and service selection differ materially from AWS and Azure; the parent cloud skill stays vendor-neutral."
+    },
+    {
+      "area": "cloud-platforms",
+      "technology": "AWS, Azure",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "aws-engineering",
+        "azure-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing specialist skills retained under cloud-platform-engineering."
+    },
+    {
+      "area": "databases",
+      "technology": "PostgreSQL",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "postgresql-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing specialist skill retained."
+    },
+    {
+      "area": "databases",
+      "technology": "MySQL",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "mysql-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "InnoDB locking, replication modes, online DDL and optimizer behaviour differ from PostgreSQL."
+    },
+    {
+      "area": "databases",
+      "technology": "MongoDB",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "mongodb-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Document modelling, aggregation, replica sets, sharding and write/read concern need product-specific guidance."
+    },
+    {
+      "area": "databases",
+      "technology": "Redis",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "redis-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Single-threaded execution, persistence modes, eviction, cluster slots and cache semantics are product-specific."
+    },
+    {
+      "area": "databases",
+      "technology": "Cassandra",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "partitioned-nosql-engineering"
+      ],
+      "e2_references": [
+        "skills/partitioned-nosql-engineering/references/cassandra.md"
+      ],
+      "rationale": "Query-first partitioned modelling is shared with DynamoDB; product differences live in references to avoid duplicating the method."
+    },
+    {
+      "area": "databases",
+      "technology": "DynamoDB",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "partitioned-nosql-engineering"
+      ],
+      "e2_references": [
+        "skills/partitioned-nosql-engineering/references/dynamodb.md"
+      ],
+      "rationale": "Shares the partitioned-model method with Cassandra; capacity, index and transaction limits live in a reference."
+    },
+    {
+      "area": "data-streaming",
+      "technology": "Apache Kafka",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "kafka-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Partitioning, consumer groups, delivery semantics, transactions and broker operations require product depth beyond stream-processing."
+    },
+    {
+      "area": "data-streaming",
+      "technology": "Apache Spark",
+      "decision": "specialist-skill",
+      "priority": "P1",
+      "e2_skills": [
+        "spark-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Execution plans, shuffles, partitioning, memory tuning and structured streaming are product-specific."
+    },
+    {
+      "area": "data-streaming",
+      "technology": "Apache Flink",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "stream-processing"
+      ],
+      "e2_references": [
+        "skills/stream-processing/references/flink.md"
+      ],
+      "rationale": "Event-time, watermark and state concepts are owned by stream-processing; Flink operational specifics are a reference."
+    },
+    {
+      "area": "data-streaming",
+      "technology": "Event-driven architecture, CDC, schema registries, queues, orchestration, lakehouses",
+      "decision": "existing-coverage",
+      "priority": "P2",
+      "e2_skills": [
+        "stream-processing",
+        "data-engineering",
+        "distributed-systems",
+        "architecture-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Covered generically by the parent skills; product-specific references deferred."
+    },
+    {
+      "area": "other",
+      "technology": "React",
+      "decision": "existing-coverage",
+      "priority": "P2",
+      "e2_skills": [
+        "frontend-engineering",
+        "typescript-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Covered at framework-neutral depth plus TypeScript."
+    },
+    {
+      "area": "other",
+      "technology": "Angular, Vue",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Framework-neutral rendering, state and accessibility guidance applies; framework skills deferred to avoid duplicating fast-changing vendor docs."
+    },
+    {
+      "area": "other",
+      "technology": "Kubernetes ecosystem, containers, service mesh",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "kubernetes-engineering",
+        "container-engineering",
+        "container-kubernetes-security",
+        "networking-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing skills; service-mesh specifics deferred."
+    },
+    {
+      "area": "other",
+      "technology": "Infrastructure as code, CI/CD",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "infrastructure-as-code",
+        "devops-delivery",
+        "release-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing skills."
+    },
+    {
+      "area": "other",
+      "technology": "Identity systems",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "identity-access-management"
+      ],
+      "e2_references": [],
+      "rationale": "Existing skill."
+    },
+    {
+      "area": "other",
+      "technology": "Search engines and vector databases",
+      "decision": "existing-coverage",
+      "priority": "P2",
+      "e2_skills": [
+        "information-retrieval",
+        "rag-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing skills cover retrieval and vector search concepts; product-specific (Elasticsearch/OpenSearch, vector DB) references deferred."
+    },
+    {
+      "area": "other",
+      "technology": "Observability platforms",
+      "decision": "existing-coverage",
+      "priority": "P2",
+      "e2_skills": [
+        "observability-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Vendor-neutral OpenTelemetry-based guidance; platform-specific references deferred."
+    },
+    {
+      "area": "other",
+      "technology": "Message brokers (RabbitMQ, SQS, Pub/Sub, Service Bus)",
+      "decision": "deferred",
+      "priority": "P2",
+      "e2_skills": [
+        "distributed-systems",
+        "stream-processing"
+      ],
+      "e2_references": [],
+      "rationale": "Generic delivery and idempotency guidance exists; broker-specific references are the next streaming priority."
+    },
+    {
+      "area": "other",
+      "technology": "Object storage",
+      "decision": "existing-coverage",
+      "priority": "P2",
+      "e2_skills": [
+        "storage-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing skill."
+    },
+    {
+      "area": "other",
+      "technology": "API gateways",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "api-engineering",
+        "platform-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Covered conceptually; product-specific guidance deferred."
+    },
+    {
+      "area": "other",
+      "technology": "Operating systems and virtualization",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "performance-engineering",
+        "memory-resource-management",
+        "networking-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Linux performance and resource guidance exists inside performance skills; a dedicated OS skill needs separate expert authoring."
+    },
+    {
+      "area": "other",
+      "technology": "Embedded and real-time systems",
+      "decision": "existing-coverage",
+      "priority": "P1",
+      "e2_skills": [
+        "embedded-systems",
+        "safety-critical-engineering",
+        "c-cpp-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Existing skills plus the new C/C++ specialist."
+    }
+  ]
+}

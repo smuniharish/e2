@@ -1,7 +1,7 @@
 //! Source registry metadata checks with optional remote reachability checks.
-use crate::util::{blocks_after, read};
-use regex::Regex;
-use std::collections::{BTreeMap, HashSet};
+use crate::util::{blocks_after, disp, read, read_json};
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::mpsc;
@@ -9,16 +9,117 @@ use std::time::Duration;
 
 const USER_AGENT: &str = "E2SourceChecker/1.0";
 
-fn read_sources(root: &Path) -> Vec<(String, Option<String>)> {
+/// One registry record; only the fields validators need.
+pub struct Source {
+    pub id: String,
+    pub url: Option<String>,
+    pub kind: Option<String>,
+    pub evidence: Option<String>,
+}
+
+fn field(block: &str, name: &str) -> Option<String> {
+    let prefix = format!("    {name}: ");
+    block
+        .lines()
+        .find_map(|l| l.strip_prefix(&prefix))
+        .map(|v| v.trim().to_string())
+}
+
+/// Parses `evidence/source-registry.yaml` (the repository's fixed, flat record layout).
+pub fn registry(root: &Path) -> Vec<Source> {
     let text = read(&root.join("evidence/source-registry.yaml")).unwrap_or_default();
-    let url = Regex::new(r"(?m)^    url: (https?://\S+)$").unwrap();
     blocks_after(&text, "  - id: ")
         .into_iter()
-        .map(|block| {
-            let id = block.lines().next().unwrap_or("").trim().to_string();
-            (id, url.captures(block).map(|c| c[1].to_string()))
+        .map(|block| Source {
+            id: block.lines().next().unwrap_or("").trim().to_string(),
+            url: field(block, "url").filter(|u| u.starts_with("http")),
+            kind: field(block, "type"),
+            evidence: field(block, "evidence"),
         })
         .collect()
+}
+
+pub fn registry_ids(root: &Path) -> BTreeSet<String> {
+    registry(root).into_iter().map(|s| s.id).collect()
+}
+
+fn read_sources(root: &Path) -> Vec<(String, Option<String>)> {
+    registry(root).into_iter().map(|s| (s.id, s.url)).collect()
+}
+
+/// Evidence class for every registry ID, from `evidence/source-types.json` (overrides win).
+pub fn evidence_classes(root: &Path) -> Result<BTreeMap<String, String>, String> {
+    let map = read_json(&root.join("evidence/source-types.json"))?;
+    let mut out = BTreeMap::new();
+    for s in registry(root) {
+        let class = map["overrides"]
+            .get(&s.id)
+            .or_else(|| s.kind.as_ref().and_then(|k| map["types"].get(k)))
+            .and_then(Value::as_str);
+        if let Some(class) = class {
+            out.insert(s.id, class.to_string());
+        }
+    }
+    Ok(out)
+}
+
+/// Every record needs an E1-E5 label and a type that maps to a declared evidence class.
+fn classification_errors(root: &Path) -> Vec<String> {
+    let map = match read_json(&root.join("evidence/source-types.json")) {
+        Ok(m) => m,
+        Err(e) => return vec![e],
+    };
+    let classes: BTreeSet<&String> = map["classes"]
+        .as_object()
+        .map(|o| o.keys().collect())
+        .unwrap_or_default();
+    let mut errors = Vec::new();
+    for (key, value) in map["types"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .chain(map["overrides"].as_object().into_iter().flatten())
+    {
+        if !value
+            .as_str()
+            .is_some_and(|c| classes.contains(&c.to_string()))
+        {
+            errors.push(format!(
+                "source-types.json: {key} maps to undeclared class {}",
+                disp(Some(value))
+            ));
+        }
+    }
+    let ids = registry_ids(root);
+    for id in map["overrides"]
+        .as_object()
+        .into_iter()
+        .flatten()
+        .map(|o| o.0)
+    {
+        if !ids.contains(id) {
+            errors.push(format!(
+                "source-types.json: override for unknown source {id}"
+            ));
+        }
+    }
+    for s in registry(root) {
+        if !matches!(
+            s.evidence.as_deref(),
+            Some("E1" | "E2" | "E3" | "E4" | "E5")
+        ) {
+            errors.push(format!("{}: evidence label must be E1-E5", s.id));
+        }
+        match &s.kind {
+            None => errors.push(format!("{}: missing type", s.id)),
+            Some(k) if map["types"].get(k).is_none() => errors.push(format!(
+                "{}: type '{k}' has no evidence class in source-types.json",
+                s.id
+            )),
+            _ => {}
+        }
+    }
+    errors
 }
 
 fn check_url(agent: &ureq::Agent, url: &str) -> (&'static str, String) {
@@ -63,6 +164,7 @@ pub fn run(root: &Path, network: bool, timeout: f64, workers: usize) -> bool {
             ));
         }
     }
+    errors.extend(classification_errors(root));
     println!("Source records: {}", sources.len());
     println!(
         "Metadata: {}",

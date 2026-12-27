@@ -12,6 +12,9 @@ A release is ready only when the applicable checks below are complete and the re
 - [ ] Workflow execution records reject unsupported completion states and incomplete approval records.
 - [ ] No stale paths, broken local Markdown links, orphaned files or unreferenced skills remain (except documented intentional assets).
 - [ ] Exporter behavior is tested for all supported targets, including preservation of existing user instructions.
+- [ ] `e2 validate routing` passes: every skill is routed, specialists name parents and signals, no cycles, and all entry points put `professional-foundations` first.
+- [ ] Inventory counts in README and IMPLEMENTATION_STATUS were regenerated with `e2 counts --write` (`e2 validate docs`).
+- [ ] No `SKILL.md` exceeds 20 KB; detail lives in linked references.
 - [ ] Security review covers path traversal, overwrite behavior, symlinks, untrusted skill names, output permissions and secret handling.
 
 ## Evidence and licensing
@@ -19,6 +22,10 @@ A release is ready only when the applicable checks below are complete and the re
 - [ ] Every source has identity, publisher, canonical URL, evidence class, caveat and redistribution status.
 - [ ] Current editions and material changes have been checked for sources used in high-impact guidance.
 - [ ] Third-party text, code, images, logos and datasets have documented reuse rights and required notices.
+- [ ] `e2 validate claims`, `freshness`, `external` and `reviews` pass, and overdue reviews are triaged rather than suppressed.
+- [ ] The latest `e2 check-freshness --network` report has been reviewed; every `changed` source has an impact decision.
+- [ ] External audit records marked `partial` are described as partial in release notes.
+- [ ] Expert review states are accurate; nothing self- or AI-reviewed is recorded as approved.
 - [ ] No source metadata check is misrepresented as a successful remote reachability or legal review.
 
 ## Quality and evaluation

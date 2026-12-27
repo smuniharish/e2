@@ -1,0 +1,206 @@
+{
+  "description": "Source lifecycle and version metadata. Reachability is not freshness: `e2 check-freshness --network` compares recorded versions with live sources and reports changed/unknown; it never edits these records or skills.",
+  "lifecycle": [
+    "discovered",
+    "inspected",
+    "version-recorded",
+    "monitored",
+    "change-detected",
+    "impact-assessed",
+    "review-assigned",
+    "update-approved",
+    "retired"
+  ],
+  "records": [
+    {
+      "source_id": "anthropic-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "719bc4d770751e89b8937629f83a2f87bcdef070",
+      "check_url": "https://github.com/anthropics/skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "astdeniss-business-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "208245b7066f1101b09fbfd728a53717a47837d4",
+      "check_url": "https://github.com/astDeniss/business-skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "cloudflare-security-audit",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "check_url": "https://github.com/cloudflare/security-audit-skill.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "cloudflare-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+      "check_url": "https://github.com/cloudflare/skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "composio-awesome-claude-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "be2a406907dbc61b73e6827ded415c96139d13a2",
+      "check_url": "https://github.com/ComposioHQ/awesome-claude-skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "erphq-mit-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
+      "check_url": "https://github.com/erphq/skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "github-awesome-copilot",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "72b50b3a8e3730d0d4f715cb8202740894414f74",
+      "check_url": "https://github.com/github/awesome-copilot.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "microsoft-code-review",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
+      "check_url": "https://github.com/microsoft/hve-core.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "microsoft-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+      "check_url": "https://github.com/microsoft/skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "murphyagi-awesome-claude-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "600e6de96d79f780ed3e9bd756730f82b3e76358",
+      "check_url": "https://github.com/murphyagi/awesome-claude-skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "obra-superpowers",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "check_url": "https://github.com/obra/superpowers.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "openai-plugins",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+      "check_url": "https://github.com/openai/plugins.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "openai-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "49f948faa9258a0c61caceaf225e179651397431",
+      "check_url": "https://github.com/openai/skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "vercel-agent-skills",
+      "lifecycle_state": "monitored",
+      "version_kind": "git-commit",
+      "recorded_version": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "check_url": "https://github.com/vercel-labs/agent-skills.git",
+      "recorded_on": "2026-12-27",
+      "last_checked": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Commit inspected for evidence/external-audit. A different HEAD means the per-file records need re-inspection and an auditable decision; skills are never rewritten automatically."
+    },
+    {
+      "source_id": "owasp-asvs",
+      "lifecycle_state": "version-recorded",
+      "version_kind": "edition",
+      "recorded_version": "5.0.0",
+      "recorded_on": "2026-12-27",
+      "check_interval_days": 365,
+      "notes": "Claims cite ASVS 5.0.0 requirement identifiers; a new edition renumbers requirements and needs claim review."
+    },
+    {
+      "source_id": "nist-sp-800-63-4",
+      "lifecycle_state": "version-recorded",
+      "version_kind": "edition",
+      "recorded_version": "SP 800-63-4 (final, 2025)",
+      "recorded_on": "2026-12-27",
+      "check_interval_days": 365,
+      "notes": "Supersedes SP 800-63-3; password-rotation claims depend on this revision."
+    },
+    {
+      "source_id": "mcp-specification",
+      "lifecycle_state": "version-recorded",
+      "version_kind": "release",
+      "recorded_version": "2026-07-28",
+      "recorded_on": "2026-12-27",
+      "check_interval_days": 90,
+      "notes": "Dated protocol revision used by skills/agent-engineering/references/mcp-tool-servers.md; transports and session model change between revisions."
+    },
+    {
+      "source_id": "gdpr-regulation",
+      "lifecycle_state": "version-recorded",
+      "version_kind": "none",
+      "recorded_on": "2026-12-27",
+      "check_interval_days": 365,
+      "version_note": "Regulation (EU) 2016/679 is amended by legislative act; track amendments and guidance through EUR-Lex and qualified legal review rather than a machine-readable version.",
+      "notes": "Legal source: changes are escalated to qualified legal review."
+    }
+  ]
+}

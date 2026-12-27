@@ -90,6 +90,8 @@ No shape is universally right. Choose per component by where its defects actuall
 - **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
 - **Should:** Test distributed behaviour under partitions, clock skew and crashes, and verify the consistency guarantees the documentation claims.
 - **Consider:** Drive behaviour with a red-green-refactor cycle: keep a list of test scenarios, turn one into a small failing test, see it fail for the expected reason, write only enough code to pass, then improve the design while all tests stay green.
+- **Should:** Verify user-facing web behaviour by driving a real browser with real input, waiting on readiness conditions rather than sleeps, and capturing screenshots and console output as evidence for each checked behaviour.
+- **Consider:** Keep functional browser checks and visual sign-off separate, checking layout at narrow and wide viewports, and report unchecked behaviours as not verified.
 
 ## Implementation patterns
 
@@ -181,6 +183,7 @@ Test strategy, risk-to-test mapping, test results, known gaps and release recomm
 ## Reference files
 - [Test techniques with examples](references/test-techniques.md) - doubles, TDD details, property-based testing, fuzzing, contract testing, mutation testing, performance tests and coverage limits.
 - [Flaky tests and suite health](references/flaky-tests-and-suite-health.md) - flakiness causes and fixes, quarantine policy, determinism techniques, suite speed and test data management.
+- [Browser QA with evidence](references/browser-qa-evidence.md) - inventory, readiness, real-input actions, evidence capture, viewports and reporting for browser-driven verification.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

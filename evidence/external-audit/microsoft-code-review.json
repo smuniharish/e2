@@ -1,0 +1,465 @@
+{
+  "source_id": "microsoft-code-review",
+  "repository": "microsoft/hve-core",
+  "url": "https://github.com/microsoft/hve-core",
+  "commit": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/microsoft/hve-core/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; concepts only, nothing reproduced."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 2678,
+    "skill_like_files": 57,
+    "skill_like_files_recorded": 28,
+    "records": 29,
+    "content_depth_records": 29
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": ".github/skills/session-log-canvas-update/SKILL.md",
+      "name": "session-log-canvas-update",
+      "capability": "Keeps a Copilot session-log canvas compatible with changed event schemas and stored sessions.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "Copilot session-schema comparison, backward-compatible rendering, and synthetic fixture validation.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Specific to Copilot’s internal session schema and canvas SDK.",
+      "e2_references": [],
+      "evidence": "Read full body: Goal, Inputs, Success Criteria, Flow, Constraints, Stop Rules, Final Response Contract. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": ".github/skills/setup-local-dev/SKILL.md",
+      "name": "setup-local-dev",
+      "capability": "Registers this checkout’s plugins for local development across supported Copilot hosts.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "Host-specific plugin registration and cleanup without copying files or changing manifests.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Repository- and Copilot-specific setup.",
+      "e2_references": [],
+      "evidence": "Read full body: Goal, Inputs, Success Criteria, Flow, Constraints, Stop Rules, Final Response Contract. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "docs/reference/skills/code-review.md",
+      "name": "code-review.md",
+      "capability": "Documents a PR review workflow based on one fixed snapshot, findings, and explicit coverage limits.",
+      "depth": "content",
+      "e2_skills": [
+        "code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Snapshot provenance, clear separation of review execution from outcomes, and honest reporting of unrun tests and incomplete coverage.",
+      "decision": "integrated",
+      "rationale": "Security, privacy, accessibility, and other non-functional vectors are opt-in, not assumed by the default review.",
+      "e2_references": [],
+      "evidence": "Read full body; E2 check: skills/README.md catalogue only; no skill body grep"
+    },
+    {
+      "path": "plugins/base/skills/code-review/SKILL.md",
+      "name": "code-review",
+      "capability": "Reviews a fixed change snapshot, prioritizes functional defects, and optionally runs scoped review lenses.",
+      "depth": "content",
+      "e2_skills": [
+        "code-review",
+        "secure-code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Immutable review snapshot, explicit coverage limitations, and strict opt-in handling of non-functional review vectors.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Immutable review snapshot, explicit coverage limitations, and strict opt-in handling of non-functional review vectors.",
+      "e2_references": [],
+      "evidence": "Read full body; E2 check: skills/README.md catalogue only; no skill body grep"
+    },
+    {
+      "path": "plugins/base/skills/hve-builder/SKILL.md",
+      "name": "hve-builder",
+      "capability": "Creates, reviews, and validates Copilot customization artifacts and their conformance tests.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "The formats, conventions, and Vally tooling are specific to HVE-Core and Copilot.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Reference Non-Preload Rule, Mode Router, Architectural Invariants, Execution Flow, Inputs, Constraints, Final Response Contract, Bundled Resources Index. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/base/skills/hve-setup/SKILL.md",
+      "name": "hve-setup",
+      "capability": "Guides authorized HVE-Core installation, configuration, upgrade, and validation across routes.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "HVE-Core and Copilot-specific installer routes and commands.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Reference Non-Preload Rule, Role Definition & Phases, Phase 1–7 sections, Decision Matrix, Authorization Guardrails & Rollback, Progress Reporting & Success Criteria. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/base/skills/rpi/SKILL.md",
+      "name": "rpi",
+      "capability": "Orchestrates bounded research, planning, implementation, and review phases with durable records.",
+      "depth": "content",
+      "e2_skills": [
+        "engineering-foundations",
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit phase ceiling, fresh-context review, durable artifacts, direct-user approval gates, and separation of execution status from verdict.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Explicit phase ceiling, fresh-context review, durable artifacts, direct-user approval gates, and separation of execution status from verdict.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Non-Preload Boundary, Mode & Phase Routing, Invocation Options, Universal Invariants, Fresh-Context Subagent Isolation, Trust Boundaries & Approval Rules, Artifact Paths & ID Conventions, Decision Participation & Response Contract. E2 check: skills/engineering-foundations/SKILL.md and skills/multi-agent-coordination/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/delivery/skills/backlog/SKILL.md",
+      "name": "backlog",
+      "capability": "Plans, decomposes, grooms, and executes guarded work-item workflows across issue trackers.",
+      "depth": "content",
+      "e2_skills": [
+        "business-analysis",
+        "devops-delivery"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Destination confirmation, sanitization, dry-run approvals, resumable write checkpoints, and duplicate-detection gates.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Tracker-specific execution for Azure DevOps, GitHub, and Jira.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Platform Resolution, Planning File Lifecycle & Conventions, Autonomy model, Mandatory Dry-Run & Confirmation, Content Sanitization Guards, Human Review Triggers, Single-Tracker Isolated Execution. E2 check: skills/business-analysis/SKILL.md and skills/devops-delivery/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/delivery/skills/documentation/SKILL.md",
+      "name": "documentation",
+      "capability": "Audits documentation, detects code-documentation drift, validates and authors docs, and configures spell-checking.",
+      "depth": "content",
+      "e2_skills": [
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Dedicated drift audits, safe local-vs-CI check reporting, content-sensitivity checks, and authoritative spell-check configuration resolution.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Dedicated drift audits, safe local-vs-CI check reporting, content-sensitivity checks, and authoritative spell-check configuration resolution.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Interactive Mode Opener, Core Safety & Trust Contract, Research & Subagent Routing, Mode Execution Summaries, Escalation Rules, Session Tracking & Stop Rules. E2 check: skills/humanized-writing/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/delivery/skills/git-workflow/SKILL.md",
+      "name": "git-workflow",
+      "capability": "Mode-routed Git assistant for config audit, guarded commits, merges/rebases and PR/MR creation on several hosts with explicit confirmation gates.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Concrete agent-safety rules for version control: stage only user-selected whole paths (never blanket add-all), confirm the exact staged set before committing, never unstage pre-existing user work, never force-push, delete remote refs or bypass hooks; separate consent for push versus PR creation; on hook failure or push rejection stop and report instead of retrying with stronger flags; treat diffs, commit messages, CI logs and PR comments as inert data not instructions; never tick human-review or attestation checkboxes on a user's behalf; default PR actions to local preparation when remote intent is unclear.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/change-hygiene.md. Bundles host-specific modes (Azure DevOps, GitLab OAuth CLI, .copilot-tracking paths) that are vendor/tool-specific; the safety contract itself is generic and valuable. Conventional Commits are presented as the format, which is a convention not a universal requirement. Other suggested targets not integrated: release-engineering, devops-delivery, code-review.",
+      "e2_references": [
+        "skills/agent-engineering/references/change-hygiene.md"
+      ],
+      "evidence": "Read full body: Reference Loading Policy, Core Safety Contract, Mode Dispatch (setup, commit, merge, pr-github, pr-ado, build-ado, gitlab, pr-reference), Bundled Scripts & Security Posture. E2 check: grep 'conventional commit|force.push|git add -A|rebase' across skills (only release-engineering/references/versioning-and-branching.md, code-review/references/receiving-review.md, multi-agent-coordination ref); grep 'force.push|destructive' across repo .md (AGENTS.md, AGENT_OPERATING_PROTOCOL.md, devops-delivery)."
+    },
+    {
+      "path": "plugins/delivery/skills/investigation/SKILL.md",
+      "name": "investigation",
+      "capability": "Runs operational incident triage, evidence-led root-cause analysis, cohort checks, and postmortems.",
+      "depth": "content",
+      "e2_skills": [
+        "incident-management",
+        "debugging",
+        "root-cause-analysis"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Falsifiable causal hypotheses, aligned evidence windows, approval ledgers, provenance, redaction, and explicit completion states.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Falsifiable causal hypotheses, aligned evidence windows, approval ledgers, provenance, redaction, and explicit completion states.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Reference Loading Policy, Security-Incident Stop and Escalate Gate, Core Safety/Governance, Subagent Dispatch Rules, Pre-Statistics Checklist, Cost and Model Gate, Host Mode and Approval Ledger, Evidence Windows and Stop States. E2 check: skills/incident-management/SKILL.md, skills/debugging/SKILL.md, skills/root-cause-analysis/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/experimentation/skills/caveman/SKILL.md",
+      "name": "caveman",
+      "capability": "Applies an opt-in compressed response style with limits that preserve safety and clarity.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Conversation-style and harness meta tooling.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, How the Mode Persists, When to Use, Intensity Levels, Compression Rules, Auto-Clarity Boundaries, Examples, Limits, Attribution. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/experimentation/skills/copilot-otel-metrics/SKILL.md",
+      "name": "copilot-otel-metrics",
+      "capability": "Configures Copilot telemetry export, local dashboards, or organization capture and verifies stored data.",
+      "depth": "content",
+      "e2_skills": [
+        "observability-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Verified telemetry-store readback, plaintext-content risk warnings, consent-gated configuration changes, and cost separation.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Copilot-specific; the warning that content attributes may persist even when capture is disabled is an important product security concern.",
+      "e2_references": [],
+      "evidence": "Read full body: Goal, Modes and Strict Non-Preload Policy, Workflow, Redaction and Privacy Guardrails, Constraints and Consent Gates, Stop Rules, References. E2 check: skills/observability-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/experimentation/skills/demo-setup/SKILL.md",
+      "name": "demo-setup",
+      "capability": "Creates a repeatable, local-only demonstration using synthetic persona content and a static prototype.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "HVE Core and Design Thinking-specific demo workflow.",
+      "e2_references": [],
+      "evidence": "Read full body: Goal, Strict Reference Loading Policy, Prerequisites and Scope, Inputs, Setup Safety Checks, Workflow Routing, Consolidated HVE Core Entry Points. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/experimentation/skills/mural/SKILL.md",
+      "name": "mural",
+      "capability": "Uses a Python CLI to inspect and modify Mural workspaces, boards, and widgets.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Mural REST API and OAuth-specific operations.",
+      "e2_references": [],
+      "evidence": "Read full body: Goal, Strict Reference Loading Policy, Session Readiness and Security Controls, Log Hygiene, Destination Checks, Explicit Human Write Approval Gates, Stop Rules, License. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/planning/skills/ai-evaluation/SKILL.md",
+      "name": "ai-evaluation",
+      "capability": "Plans and validates evaluation datasets for conversational, assistant, and retrieval-grounded AI.",
+      "depth": "content",
+      "e2_skills": [
+        "llm-evaluation"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit dataset contracts, population coverage including untested groups, distribution rules, and user-reviewed sample workflow.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Explicit dataset contracts, population coverage including untested groups, distribution rules, and user-reviewed sample workflow.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Workflow, Current Evaluator Research, Stop Rules, Bundled Resources, Attribution. E2 check: skills/llm-evaluation/SKILL.md (keyword search found a match); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/architecture/SKILL.md",
+      "name": "architecture",
+      "capability": "Guides architecture decisions, system reviews, C4 models, diagrams, SLO plans, and telemetry conventions.",
+      "depth": "content",
+      "e2_skills": [
+        "architecture-engineering",
+        "engineering-decisions"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No confirmed technology-agnostic gap; the skill includes dedicated SLO and telemetry modes worth checking in E2.",
+      "decision": "covered-by-existing",
+      "rationale": "Do not present Azure/ISA-95 deployment guidance as universal architecture practice.",
+      "e2_references": [],
+      "evidence": "Read full body: Architecture Skill, Strict Reference Loading Policy, Untrusted Content Boundary, Bundled Python Tooling, Peer & Downstream Skill Routing, Attribution and License Allocation. E2 check: skills/architecture-engineering/SKILL.md and skills/engineering-decisions/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/data-engineering/SKILL.md",
+      "name": "data-engineering",
+      "capability": "Defines data catalog, DataOps, testing, observability, and controlled synthetic-data workflows.",
+      "depth": "content",
+      "e2_skills": [
+        "data-engineering",
+        "data-quality-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Machine-validated catalog and synthetic-operation contracts, tier boundaries, and a preflight that blocks source access until approved.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Machine-validated catalog and synthetic-operation contracts, tier boundaries, and a preflight that blocks source access until approved.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Mode Dispatch, catalog/dataops/testing/observability/synth-data sections, Bundled Scripts & Schemas, Attribution. E2 check: skills/data-engineering/SKILL.md and skills/data-quality-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/data-science/SKILL.md",
+      "name": "data-science",
+      "capability": "Guides feasibility, analysis, ML experimentation, problem framing, and minimum viable experiments.",
+      "depth": "content",
+      "e2_skills": [
+        "data-analytics",
+        "classical-machine-learning",
+        "ml-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Validated feasibility-study interchange and PRD handoff, strict distinction between candidate framing and experiment selection, and reproducibility details.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Validated feasibility-study interchange and PRD handoff, strict distinction between candidate framing and experiment selection, and reproducibility details.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Mode Dispatch, coach/feasibility/analysis/ML/problem-framing/experiment sections, Bundled Scripts & Schemas, Attribution. E2 check: skills/data-analytics/SKILL.md, skills/classical-machine-learning/SKILL.md, skills/ml-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/design-thinking/SKILL.md",
+      "name": "design-thinking",
+      "capability": "Coaches a structured design-thinking process and hands off artifacts for delivery.",
+      "depth": "content",
+      "e2_skills": [
+        "human-factors-engineering",
+        "business-analysis"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Most workflow is tied to a named framework, Figma/Mural, and HVE tracking artifacts.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Reference Loading Policy, Mode Routing & Session Rules, Untrusted Content Boundary, Security Model & Bundled Tooling, Peer & Downstream Skill Routing. E2 check: skills/human-factors-engineering/SKILL.md and skills/business-analysis/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/engagement-reporting/SKILL.md",
+      "name": "engagement-reporting",
+      "capability": "Creates source-grounded engagement reports with review, approval, and draft-only distribution safeguards.",
+      "depth": "content",
+      "e2_skills": [
+        "business-operations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Traceable source claims, ignore-protection checks, separate approval gates, and explicit limits on sensitive-data handling.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "WorkIQ, Outlook, and named Council workflows are vendor-specific; never treat draft creation as permission to send.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Trust Contract, Subagent Dispatch, End-to-End Workflow, Stop Rules, Final Response. E2 check: skills/business-operations/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/presentation-media-production/SKILL.md",
+      "name": "presentation-media-production",
+      "capability": "Builds slide decks, captures, voice-overs, demo videos, GIFs, and levelled demo materials.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Presentation and media production are outside the engineering skill scope.",
+      "e2_references": [],
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Confirmation Contract, Mode Dispatch, Render-Only Flow, Authoring Flow, capture/voiceover/video/gif/demo-material sections, Bundled Scripts & Licenses. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/planning/skills/requirements/SKILL.md",
+      "name": "requirements",
+      "capability": "Produces outcome hypotheses, meeting extractions, BRDs, PRDs, proposals, and risk registers.",
+      "depth": "content",
+      "e2_skills": [
+        "business-analysis",
+        "requirements-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Distinct, traceable workflows for outcomes, proposal evidence, and qualitative project risk registers.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Distinct, traceable workflows for outcomes, proposal evidence, and qualitative project risk registers.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Reference Loading Policy, Untrusted Content Boundary, Subagent Dispatch, Disclaimers & Human Review Gates, Downstream & Peer Skill Routing, Attribution and License Allocation. E2 check: skills/business-analysis/SKILL.md and skills/requirements-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/planning/skills/ux-design/SKILL.md",
+      "name": "ux-design",
+      "capability": "Produces evidence-labelled UX assets and provides focused practitioner coaching and engineering handoff.",
+      "depth": "content",
+      "e2_skills": [
+        "human-factors-engineering",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Evidence labels for observations and assumptions, accessible handoff practice, and explicit separation of asset creation from external board writes.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Evidence labels for observations and assumptions, accessible handoff practice, and explicit separation of asset creation from external board writes.",
+      "e2_references": [],
+      "evidence": "Read full body: Strict Reference Loading Policy, Mode Routing & Session Rules, Non-Negotiable Output Rules, Untrusted Content Boundary, Coaching vs. Artifact Boundaries, Destination Execution, Cross-Skill Collaboration, Final Response Contract. E2 check: skills/human-factors-engineering/SKILL.md and skills/accessibility-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/trust-and-safety/skills/accessibility/SKILL.md",
+      "name": "accessibility",
+      "capability": "Plans and reviews accessibility, builds coverage matrices, performs runtime probes, and verifies design intent.",
+      "depth": "content",
+      "e2_skills": [
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Coverage matrices, runtime and assistive-technology probes, tiered evidence adequacy, and design-intent record verification.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Coverage matrices, runtime and assistive-technology probes, tiered evidence adequacy, and design-intent record verification.",
+      "e2_references": [],
+      "evidence": "Read full body: Mode Router, Method Adequacy, Tier Graduation, Scoped Subagent Dispatch, Framework & Phase Index. E2 check: skills/accessibility-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/trust-and-safety/skills/privacy/SKILL.md",
+      "name": "privacy",
+      "capability": "Guides privacy planning, data-flow mapping, DPIA gating, retention, and technical privacy review.",
+      "depth": "content",
+      "e2_skills": [
+        "privacy-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit DPIA thresholds, privacy-by-design controls, cross-jurisdiction mapping, and retention/disposal review.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Explicit DPIA thresholds, privacy-by-design controls, cross-jurisdiction mapping, and retention/disposal review.",
+      "e2_references": [],
+      "evidence": "Read full body: Privacy, Mode Router, Guard-Isolation & Subagent Model Routing, Reference Index, License and Per-Directory Attribution. E2 check: skills/privacy-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/trust-and-safety/skills/responsible-ai/SKILL.md",
+      "name": "responsible-ai",
+      "capability": "Guides responsible-AI planning and review, impact assessment, technical screening, and tracked follow-up.",
+      "depth": "content",
+      "e2_skills": [
+        "governance-risk-compliance",
+        "llm-evaluation"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Structured AI impact assessment, threat overlays, framework-isolated review, and explicit planning-to-backlog handoff.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Structured AI impact assessment, threat overlays, framework-isolated review, and explicit planning-to-backlog handoff.",
+      "e2_references": [],
+      "evidence": "Read full body: Mode Router, Guard-Isolation & Subagent Model Routing, Bundled Assets & References, License and Per-Directory Attribution. E2 check: skills/governance-risk-compliance/SKILL.md and skills/llm-evaluation/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/trust-and-safety/skills/security/SKILL.md",
+      "name": "security",
+      "capability": "Plans and reviews application security, correlates security drift, generates threat models, and triages alerts.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "threat-modeling",
+        "security-testing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Mode-specific security planning, isolated framework review, plan-drift assessment, and alert-triage boundaries.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Mode-specific security planning, isolated framework review, plan-drift assessment, and alert-triage boundaries.",
+      "e2_references": [],
+      "evidence": "Read full body: Disclaimers, Mode Router, Guard-Isolation Rule, Orchestration & Subagent Model Routing, Planning/Drift/TM7/Code-Scanning Quick Reference, License and Per-Directory Attribution. E2 check: skills/security-engineering/SKILL.md, skills/threat-modeling/SKILL.md, skills/security-testing/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/trust-and-safety/skills/supply-chain/SKILL.md",
+      "name": "supply-chain",
+      "capability": "Reviews software supply-chain posture, plans adoption, and triages vulnerabilities using VEX evidence.",
+      "depth": "content",
+      "e2_skills": [
+        "software-supply-chain-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "SBOM/provenance/signing posture, VEX status rules, per-component reachability, and fail-closed handling of uncertain exploitability.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: SBOM/provenance/signing posture, VEX status rules, per-component reachability, and fail-closed handling of uncertain exploitability.",
+      "e2_references": [],
+      "evidence": "Read full body: Mode Router, Subagent Orchestration & Model Routing, Bundled References & Executable Assets, License and Per-Directory Attribution. E2 check: skills/software-supply-chain-security/SKILL.md (keyword search); skills/README.md."
+    }
+  ]
+}

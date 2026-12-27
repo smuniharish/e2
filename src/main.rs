@@ -1,6 +1,7 @@
 //! `e2`: validate the E2 repository and install its Agent Skills into other projects.
 mod checks;
 mod export;
+mod governance;
 mod links;
 mod score;
 mod sources;
@@ -65,6 +66,25 @@ enum Command {
     },
     /// Regenerate workflow specs from the playbook catalogue and playbooks
     BuildWorkflows,
+    /// Regenerate evidence/external-coverage-matrix.json from the external audit records
+    BuildCoverageMatrix,
+    /// Print generated inventory counts; --write updates the marked blocks in README and IMPLEMENTATION_STATUS
+    Counts {
+        #[arg(long)]
+        write: bool,
+    },
+    /// Compare recorded source versions with live sources (read-only; never edits records)
+    CheckFreshness {
+        /// Contact remote sources (git ls-remote, HTTP HEAD)
+        #[arg(long)]
+        network: bool,
+        /// Per-request timeout in seconds
+        #[arg(long, default_value_t = 10.0)]
+        timeout: f64,
+        /// Optional path for a JSON report
+        #[arg(long)]
+        report: Option<PathBuf>,
+    },
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -78,6 +98,13 @@ enum Check {
     Jurisdictions,
     Compatibility,
     Links,
+    Routing,
+    External,
+    Claims,
+    Freshness,
+    Reviews,
+    Audit,
+    Docs,
 }
 
 #[derive(Args)]
@@ -138,6 +165,13 @@ fn run_check(root: &Path, check: Check) -> bool {
         Check::Jurisdictions => checks::jurisdictions(root),
         Check::Compatibility => checks::compatibility(root),
         Check::Links => links::run(root),
+        Check::Routing => governance::routing(root),
+        Check::External => governance::external(root),
+        Check::Claims => governance::claims(root),
+        Check::Freshness => governance::freshness(root),
+        Check::Reviews => governance::reviews(root),
+        Check::Audit => governance::audit(root),
+        Check::Docs => governance::docs(root),
     }
 }
 
@@ -252,6 +286,42 @@ fn main() -> ExitCode {
                     ExitCode::FAILURE
                 }
             }
+        }
+        Command::BuildCoverageMatrix => {
+            let root = root_or_exit(root, "build-coverage-matrix");
+            match governance::build_matrix(&root) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    eprintln!("ERROR: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        Command::Counts { write } => {
+            let root = root_or_exit(root, "counts");
+            match governance::counts(&root, write) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(e) => {
+                    eprintln!("ERROR: {e}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
+        Command::CheckFreshness {
+            network,
+            timeout,
+            report,
+        } => {
+            if timeout <= 0.0 {
+                usage_error("check-freshness", "timeout must be positive".into());
+            }
+            let root = root_or_exit(root, "check-freshness");
+            exit(governance::check_freshness(
+                &root,
+                network,
+                timeout,
+                report.as_deref(),
+            ))
         }
     }
 }

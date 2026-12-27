@@ -138,6 +138,10 @@ Module map with responsibilities and hidden decisions, interface contracts, depe
 - `testing-engineering` - contract and integration tests that pin interfaces.
 
 When recommendations conflict, use `engineering-decisions` and document the trade-off.
+- `go-engineering` - applies these design principles to Go packages, interfaces and generics.
+- `c-cpp-engineering` - applies these design principles to C and C++ interfaces, ownership and ABI boundaries.
+- Use `java-engineering` for Java and Kotlin language, JVM and build-tool specifics.
+- Use `dotnet-engineering` for C# language and .NET runtime, build and packaging specifics.
 
 ## Reference files
 - [Coupling, cohesion and dependency metrics](references/coupling-cohesion-and-metrics.md) - coupling and cohesion scales with examples, change-coupling analysis and a runnable instability calculator.

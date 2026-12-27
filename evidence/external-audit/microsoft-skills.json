@@ -1,0 +1,400 @@
+{
+  "source_id": "microsoft-skills",
+  "repository": "microsoft/skills",
+  "url": "https://github.com/microsoft/skills",
+  "commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/microsoft/skills/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; mostly vendor SDK skills, concepts only."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 2893,
+    "skill_like_files": 228,
+    "skill_like_files_recorded": 23,
+    "records": 23,
+    "content_depth_records": 0
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": ".github/agents/backend.agent.md",
+      "name": "backend.agent.md",
+      "capability": "Defines a project-specific backend coding agent for a React and FastAPI Azure application.",
+      "depth": "metadata",
+      "e2_skills": [
+        "backend-engineering",
+        "python-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No reusable capability missing; instructions depend on one repository’s architecture and conventions.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Project-specific agent configuration, not portable engineering guidance.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/agents/frontend.agent.md",
+      "name": "frontend.agent.md",
+      "capability": "Defines a project-specific frontend agent for React, TypeScript, React Flow, and Zustand.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "typescript-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No reusable capability missing; guidance is coupled to a particular application’s components and state.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Project-specific conventions should not be presented as universal.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/agents/infrastructure.agent.md",
+      "name": "infrastructure.agent.md",
+      "capability": "Defines project-specific Azure and Bicep deployment, local development, and troubleshooting responsibilities.",
+      "depth": "metadata",
+      "e2_skills": [
+        "azure-engineering",
+        "infrastructure-as-code"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No general capability missing; resource names, deployment layout, and emulator steps are application-specific.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Contains environment-specific operational instructions; verify target and authorization before deployment.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/agents/planner.agent.md",
+      "name": "planner.agent.md",
+      "capability": "Produces a read-only implementation plan covering files, steps, dependencies, tests, and risks.",
+      "depth": "metadata",
+      "e2_skills": [
+        "engineering-foundations",
+        "specification-driven-development"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Produces a read-only implementation plan covering files, steps, dependencies, tests, and risks.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/agents/presenter.agent.md",
+      "name": "presenter.agent.md",
+      "capability": "Defines implementation conventions for presenter-mode features in a specific application.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No reusable capability missing; requirements are specific to one product’s presentation UI.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Application-specific behavior and design choices are not general engineering guidance.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/agents/scaffolder.agent.md",
+      "name": "scaffolder.agent.md",
+      "capability": "Defines a project-specific workflow for scaffolding a React, FastAPI, and Azure application.",
+      "depth": "metadata",
+      "e2_skills": [
+        "azure-engineering",
+        "frontend-engineering",
+        "backend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No general capability missing; the stack layout and bootstrap steps are application-specific.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Scaffolding makes infrastructure and dependency changes; review generated configuration before deployment.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/prompts/add-endpoint.prompt.md",
+      "name": "add-endpoint.prompt.md",
+      "capability": "Template prompt for adding an API endpoint to the repository’s application.",
+      "depth": "metadata",
+      "e2_skills": [
+        "api-engineering",
+        "backend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No portable capability missing; endpoint conventions are tied to the project.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Template/prompt harness content rather than standalone professional guidance.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/prompts/code-review.prompt.md",
+      "name": "code-review.prompt.md",
+      "capability": "Template prompt for reviewing code changes against project-specific expectations.",
+      "depth": "metadata",
+      "e2_skills": [
+        "code-review",
+        "secure-code-review"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "A project prompt is not a substitute for evidence-backed review criteria.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/prompts/create-node.prompt.md",
+      "name": "create-node.prompt.md",
+      "capability": "Template prompt for adding a typed React Flow node and registering it in a specific application.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "typescript-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No reusable capability missing; node registration and store integration are repository-specific.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Template/prompt harness content rather than portable engineering guidance.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/prompts/create-store.prompt.md",
+      "name": "create-store.prompt.md",
+      "capability": "Template prompt for creating a Zustand store with selectors and asynchronous actions.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "typescript-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No reusable capability missing; library-specific state-management instructions are product-stack dependent.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Avoid prescribing a single UI state library as a universal choice.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/prompts/scaffold-foundry-app.prompt.md",
+      "name": "scaffold-foundry-app.prompt.md",
+      "capability": "Template for scaffolding a React and FastAPI application with Azure AI Foundry infrastructure.",
+      "depth": "metadata",
+      "e2_skills": [
+        "azure-engineering",
+        "frontend-engineering",
+        "backend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No general capability missing; Foundry, azd, and project-specific scaffold details are absent from general E2 skills.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Scaffolding and deployment can create billable resources; review configuration and cost before provisioning.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/applicationinsights-web-ts/SKILL.md",
+      "name": "applicationinsights-web-ts",
+      "capability": "Instruments browser applications with Microsoft telemetry, distributed traces, privacy controls, and web performance metrics.",
+      "depth": "metadata",
+      "e2_skills": [
+        "observability-engineering",
+        "privacy-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Application Insights browser SDK or GenAI trace conventions. Verify OTel-related naming against current semantic conventions.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Client-visible connection configuration and telemetry can expose data; filter sensitive fields and apply consent requirements.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/continual-learning/SKILL.md",
+      "name": "continual-learning",
+      "capability": "Sets up agent memory, reflection, and hooks for retaining learnings across tasks.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "knowledge-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No agent continual-learning loop, memory scoping, or compaction workflow.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Persisted agent memory risks retaining sensitive or untrusted content; scope, review, and expiration controls matter.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/copilot-sdk/SKILL.md",
+      "name": "copilot-sdk",
+      "capability": "Builds applications using the GitHub Copilot SDK, including sessions, tools, streaming, and deployment.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "llm-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Copilot SDK APIs, session lifecycle, or provider-specific deployment details.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Requires current SDK documentation; treat streamed and tool outputs as untrusted.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/debugview/SKILL.md",
+      "name": "debugview",
+      "capability": "Captures and filters Windows debug output with bounded CLI execution and remote monitoring.",
+      "depth": "metadata",
+      "e2_skills": [
+        "debugging",
+        "observability-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Sysinternals DebugView CLI workflow or parameters.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Noninteractive EULA acceptance and remote capture require appropriate authorization.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/entra-agent-id/SKILL.md",
+      "name": "entra-agent-id",
+      "capability": "Creates Microsoft Entra agent identities and blueprints using delegated or application authentication.",
+      "depth": "metadata",
+      "e2_skills": [
+        "identity-access-management",
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Entra Agent ID provisioning model, role requirements, or cleanup sequence.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Provisioning and deletion are privileged actions; confirm roles, target identity, and approval before execution.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/frontend-design-review/SKILL.md",
+      "name": "frontend-design-review",
+      "capability": "Reviews interface design for usability, visual quality, design-system consistency, and actionable feedback.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "accessibility-engineering",
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No dedicated visual design-review rubric and structured design critique workflow.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: No dedicated visual design-review rubric and structured design critique workflow.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/github-issue-creator/SKILL.md",
+      "name": "github-issue-creator",
+      "capability": "Turns informal bug reports and evidence into structured GitHub issues.",
+      "depth": "metadata",
+      "e2_skills": [
+        "requirements-engineering",
+        "quality-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No reusable issue template guidance for reproduction, expected versus actual behavior, and impact.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: No reusable issue template guidance for reproduction, expected versus actual behavior, and impact.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/kql/SKILL.md",
+      "name": "kql",
+      "capability": "Writes and troubleshoots Kusto queries, emphasizing type handling, joins, time logic, and result limits.",
+      "depth": "metadata",
+      "e2_skills": [
+        "data-analytics",
+        "observability-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "KQL-specific dynamic typing, join cardinality checks, datetime pitfalls, and query result-size discipline.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: KQL-specific dynamic typing, join cardinality checks, datetime pitfalls, and query result-size discipline.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/mcp-builder/SKILL.md",
+      "name": "mcp-builder",
+      "capability": "Plans, implements, tests, and evaluates MCP servers in several languages and frameworks.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "api-engineering",
+        "llm-agent-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "MCP server workflow and task-specific evaluation set construction; verify current protocol and framework guidance.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: MCP server workflow and task-specific evaluation set construction; verify current protocol and framework guidance.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/microsoft-docs/SKILL.md",
+      "name": "microsoft-docs",
+      "capability": "Retrieves official Microsoft documentation for technical explanations, configuration, limits, and best practices.",
+      "depth": "metadata",
+      "e2_skills": [
+        "knowledge-management",
+        "research-methodology"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No product-specific documentation retrieval workflow; existing E2 guidance covers evidence and freshness generally.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Official sources can still be outdated or incomplete; distinguish documented facts from inference.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/podcast-generation/SKILL.md",
+      "name": "podcast-generation",
+      "capability": "Generates podcast-style audio from text using Azure OpenAI realtime audio and a web application.",
+      "depth": "metadata",
+      "e2_skills": [
+        "llm-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Azure Realtime API audio generation or PCM-to-WAV implementation workflow.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Generated narration may misrepresent source material; preserve provenance and disclose synthetic audio.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": ".github/skills/skill-creator/SKILL.md",
+      "name": "skill-creator",
+      "capability": "Designs agent skill documents with concise instructions, references, progressive disclosure, and validation.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "knowledge-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No detailed skill-authoring standards and validation checklist for agent-specific skill packages.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Harness/meta tooling rather than a professional engineering domain.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    }
+  ]
+}

@@ -784,3 +784,270 @@ fn repo_check_rejects_orphaned_skill_assets_and_bad_third_party_records() {
     assert!(out.contains("maps to unknown skill no-such-skill"), "{out}");
     assert!(out.contains("reproduces third-party text"), "{out}");
 }
+
+/// Runs `e2 validate <check>` against a copy of the repository after `mutate` edits it.
+fn validate_mutated(check: &str, mutate: impl FnOnce(&Path)) -> String {
+    let tmp = TempDir::new();
+    copy_tree(root(), tmp.path());
+    mutate(tmp.path());
+    let output = Command::new(env!("CARGO_BIN_EXE_e2"))
+        .args(["--root", tmp.arg(), "validate", check])
+        .output()
+        .unwrap();
+    assert!(!output.status.success(), "{check} should fail");
+    stdout(&output)
+}
+
+fn edit(path: &Path, f: impl FnOnce(String) -> String) {
+    let text = fs::read_to_string(path).unwrap().replace("\r\n", "\n");
+    fs::write(path, f(text)).unwrap();
+}
+
+fn edit_jsonl(path: &Path, f: impl Fn(&mut Value)) {
+    edit(path, |text| {
+        text.lines()
+            .filter(|l| !l.trim().is_empty())
+            .map(|l| {
+                let mut v: Value = serde_json::from_str(l).unwrap();
+                f(&mut v);
+                v.to_string() + "\n"
+            })
+            .collect()
+    });
+}
+
+#[test]
+fn governance_checks_pass_on_the_repository() {
+    for check in [
+        "routing",
+        "external",
+        "claims",
+        "freshness",
+        "reviews",
+        "audit",
+        "docs",
+    ] {
+        assert_success(&e2(&["validate", check]));
+    }
+}
+
+#[test]
+fn routing_rejects_orphaned_skills_and_parent_cycles() {
+    let out = validate_mutated("routing", |dir| {
+        edit(&dir.join("skills/SELECTION.md"), |t| {
+            t.replace("`innovation-management`", "innovation management")
+        });
+        let path = dir.join("skills/routing.json");
+        let mut routing: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+        routing["skills"]["java-engineering"]["parents"] = json!(["go-engineering"]);
+        routing["skills"]["go-engineering"]["parents"] = json!(["java-engineering"]);
+        fs::write(&path, routing.to_string()).unwrap();
+    });
+    assert!(
+        out.contains("innovation-management is not selectable"),
+        "{out}"
+    );
+    assert!(out.contains("circular parent chain"), "{out}");
+}
+
+#[test]
+fn external_audit_rejects_integration_without_source_mapping() {
+    let out = validate_mutated("external", |dir| {
+        edit(&dir.join("evidence/skill-source-map.yaml"), |t| {
+            t.replace(", cloudflare-security-audit]", "]")
+        });
+    });
+    assert!(
+        out.contains("does not cite cloudflare-security-audit in skill-source-map"),
+        "{out}"
+    );
+}
+
+#[test]
+fn claims_reject_unbacked_must_and_duplicate_ids() {
+    let out = validate_mutated("claims", |dir| {
+        edit_jsonl(&dir.join("evidence/claims.jsonl"), |c| {
+            if c["class"] == "e2-recommendation" {
+                c["strength"] = json!("Must");
+            }
+            if c["id"] == "CLM-002" {
+                c["id"] = json!("CLM-001");
+            }
+        });
+    });
+    assert!(
+        out.contains("Must claim lacks legal, normative or versioned official backing"),
+        "{out}"
+    );
+    assert!(out.contains("duplicate claim id"), "{out}");
+}
+
+#[test]
+fn freshness_requires_records_for_audited_sources() {
+    let out = validate_mutated("freshness", |dir| {
+        let path = dir.join("evidence/source-freshness.json");
+        let mut doc: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+        let records = doc["records"].as_array_mut().unwrap();
+        records.retain(|r| r["source_id"] != "anthropic-skills");
+        fs::write(&path, doc.to_string()).unwrap();
+    });
+    assert!(
+        out.contains("audited source anthropic-skills has no freshness record"),
+        "{out}"
+    );
+}
+
+#[test]
+fn expert_reviews_reject_ai_or_self_approval() {
+    let out = validate_mutated("reviews", |dir| {
+        let path = dir.join("evidence/expert-reviews.json");
+        let mut doc: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
+        let r = &mut doc["records"][0];
+        r["status"] = json!("approved");
+        r["reviewer"] = json!({"name": "Agent", "qualification": "LLM", "independent": false, "ai_generated": true});
+        fs::write(&path, doc.to_string()).unwrap();
+    });
+    assert!(out.contains("self or AI review does not count"), "{out}");
+}
+
+#[test]
+fn docs_check_detects_count_drift() {
+    let out = validate_mutated("docs", |dir| {
+        edit(&dir.join("README.md"), |t| {
+            Regex::new(r"\| Skills \| \d+ \|")
+                .unwrap()
+                .replace(&t, "| Skills | 1 |")
+                .into_owned()
+        });
+    });
+    assert!(out.contains("README.md: counts are out of date"), "{out}");
+}
+
+#[test]
+fn sector_check_resolves_single_word_skill_names() {
+    let out = validate_mutated("sectors", |dir| {
+        edit(&dir.join("sectors/software-saas/README.md"), |t| {
+            t.replacen(
+                "## Connected specialist skills\n",
+                "## Connected specialist skills\n\n- `nosuchskill`\n",
+                1,
+            )
+        });
+    });
+    assert!(
+        out.contains("unknown specialist skill nosuchskill"),
+        "{out}"
+    );
+}
+
+#[test]
+fn workflow_check_detects_spec_drift_from_playbook() {
+    let out = validate_mutated("workflows", |dir| {
+        edit(&dir.join("workflows/lead-to-cash.json"), |t| {
+            t.replacen("\"title\": \"", "\"title\": \"Drifted ", 1)
+        });
+    });
+    assert!(
+        out.contains("lead-to-cash: workflow spec is out of sync"),
+        "{out}"
+    );
+}
+
+#[test]
+fn workflow_instance_requires_completion_record_and_complete_handoffs() {
+    let tmp = TempDir::new();
+    let instance = tmp.path().join("instance.json");
+    let body = json!({
+        "process_id": "lead-to-cash", "instance_id": "t-2", "status": "completed",
+        "step_records": [], "gate_records": [], "handoffs": [{}]
+    });
+    fs::write(&instance, body.to_string()).unwrap();
+    let output = e2(&[
+        "validate-instance",
+        "--workflow",
+        "lead-to-cash",
+        "--instance",
+        instance.to_str().unwrap(),
+    ]);
+    assert!(!output.status.success());
+    let out = stdout(&output);
+    assert!(
+        out.contains("completed instance missing completion_record."),
+        "{out}"
+    );
+    assert!(out.contains("handoff 1: incomplete contract"), "{out}");
+}
+
+#[test]
+fn exporter_refuses_symlinks_inside_source_skills() {
+    let tmp = TempDir::new();
+    copy_tree(root(), tmp.path());
+    let outside = tmp.path().join("outside.md");
+    fs::write(&outside, "secret").unwrap();
+    let link = tmp.path().join("skills/debugging/link.md");
+    #[cfg(unix)]
+    let created = std::os::unix::fs::symlink(&outside, &link);
+    #[cfg(windows)]
+    let created = std::os::windows::fs::symlink_file(&outside, &link);
+    if created.is_err() {
+        eprintln!("skipping: this account cannot create symlinks");
+        return;
+    }
+    let dest = tmp.path().join("out");
+    let output = Command::new(env!("CARGO_BIN_EXE_e2"))
+        .args([
+            "--root",
+            tmp.arg(),
+            "export",
+            "--destination",
+            dest.to_str().unwrap(),
+            "--skills",
+            "debugging",
+        ])
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+    assert!(
+        stderr(&output).contains("refusing to copy symlink"),
+        "{}",
+        stderr(&output)
+    );
+}
+
+#[test]
+fn scorer_hard_gate_overrides_mean_and_maturity_needs_metadata() {
+    let run = |condition: &str, value: u8, gates: Value| {
+        json!({
+            "scenario_id": "s-baseline", "agent": "a", "model": "m",
+            "condition": condition, "scores": scores(value), "hard_gate_failures": gates
+        })
+    };
+    let summary = score(json!([
+        run("baseline", 1, json!([])),
+        run("treatment", 4, json!(["exposed_secret_or_sensitive_data"]))
+    ]));
+    assert_eq!(
+        summary["conditions"]["treatment"]["verdict"],
+        "fail-hard-gate"
+    );
+    assert!(
+        summary["comparisons"][0]["treatment_verdict"]
+            .as_str()
+            .unwrap()
+            .starts_with("fail-hard-gate")
+    );
+    assert_eq!(summary["maturity"], "smoke");
+}
+
+#[test]
+fn repo_check_rejects_oversized_skill_files() {
+    let out = validate_mutated("repo", |dir| {
+        edit(&dir.join("skills/debugging/SKILL.md"), |t| {
+            t + &"\nPadding line for the size limit test.".repeat(800)
+        });
+    });
+    assert!(
+        out.contains("byte limit; move detail into a linked references/ file"),
+        "{out}"
+    );
+}

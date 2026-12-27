@@ -189,6 +189,9 @@ Shared-state inventory with owners and invariants, chosen synchronization design
 - `formal-methods` — model checking protocols and lock-free algorithms.
 - `testing-engineering` — overall test strategy into which stress and race tests fit.
 - `debugging` and `root-cause-analysis` — systematic investigation of intermittent failures.
+- `go-engineering` - goroutines, channels, context cancellation, errgroup, the race detector and goroutine-leak diagnosis in Go.
+- Use `java-engineering` for the Java Memory Model, java.util.concurrent, virtual threads and Kotlin coroutines.
+- Use `dotnet-engineering` for async/await, ValueTask, cancellation, Channels and thread-pool starvation in .NET.
 
 ## Reference files
 - [Primitives and patterns](references/primitives-and-patterns.md) — per-primitive semantics, memory ordering rules, async hazards and pool/queue sizing worked examples.

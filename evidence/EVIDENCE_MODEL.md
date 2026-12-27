@@ -26,6 +26,29 @@ For each source-backed principle, capture:
 
 Each core practice in a skill is marked with the strength of the evidence behind it. E1 becomes **Must**, E2–E3 become **Should**, and E4–E5 become **Consider**. A practice is only upgraded to a stronger label when stronger evidence is added to its source record, never for emphasis. `AGENT_OPERATING_PROTOCOL.md` section 8 defines how agents apply each strength.
 
+## Evidence classes
+
+The E-label describes strength of support. The evidence class describes what kind of authority a source has, and `source-types.json` assigns one to every registry type:
+
+| Class | What it can support |
+|---|---|
+| legal-regulatory | Obligations within the stated jurisdiction and effective dates. Applicability and interpretation need qualified legal review. |
+| normative-standard | Requirements when the standard has been adopted or is contractually required, for the cited edition. |
+| official-technical-documentation | Product behaviour for the documented version. |
+| professional-guidance | Recognised practice from professional bodies; strong defaults, not law. |
+| empirical-research | Findings within the studied population and method. |
+| vendor-recommendation | Advice from a vendor about its own or adjacent products. Never a universal requirement. |
+| community-practice | Common practice and public skill libraries. Discovery and heuristics only. |
+| e2-recommendation | E2's own engineering judgement, which must state its rationale. |
+
+## Claim-level traceability
+
+`claims.jsonl` records significant recommendations, not every sentence. Each claim lists one or more sources with the exact document, version (required for version-sensitive sources), section where available and access date, plus its class, strength, applicability, limitations, confidence and verification status. Conflicting claims must name each other and record a resolution or an escalation under `AGENT_OPERATING_PROTOCOL.md` section 11. Superseded claims name their replacement. Legal claims always require qualified human review. A **Must** claim is rejected unless it is verified and backed by a legal, normative or versioned official source.
+
+## Freshness is not reachability
+
+A URL that returns 200 may still describe an old edition, and a timeout says nothing about content. `source-freshness.json` records the version actually reviewed and its lifecycle state: discovered, inspected, version-recorded, monitored, change-detected, impact-assessed, review-assigned, update-approved or retired. When `e2 check-freshness --network` reports `changed`, a person assesses the impact on the skills that cite the source and records the decision. `unknown` (network failure, rate limit, authentication, edition without machine-readable version) is reported as uncertainty, not as a failure or a change.
+
 ## Avoid evidence inflation
 
 - A company blog is not automatically empirical evidence.

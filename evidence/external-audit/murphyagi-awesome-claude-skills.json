@@ -1,0 +1,45 @@
+{
+  "source_id": "murphyagi-awesome-claude-skills",
+  "repository": "murphyagi/awesome-claude-skills",
+  "url": "https://github.com/murphyagi/awesome-claude-skills",
+  "commit": "600e6de96d79f780ed3e9bd756730f82b3e76358",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/murphyagi/awesome-claude-skills",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Community index used to see which capabilities exist; not a quality signal."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 3,
+    "skill_like_files": 0,
+    "skill_like_files_recorded": 0,
+    "records": 1,
+    "content_depth_records": 1
+  },
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "README.md",
+      "name": "README.md",
+      "capability": "Curated link index of third-party agent skills, with a security notice and skill quality criteria (third-person descriptions, progressive disclosure, no absolute paths, scoped tools).",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering",
+        "llm-agent-security"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "The repository contains only a README, CONTRIBUTING and LICENSE; linked skills live in other repositories and were not followed. The quality criteria are enforced by the E2 validator (description length, linked references) and the curated-not-audited warning matches llm-agent-security supply-chain guidance.",
+      "e2_references": [],
+      "evidence": "Read README sections 'Security Notice' and 'Skill Quality Standards', and all headings; link list skimmed, links not followed. E2 check: src/checks.rs skill metadata checks; skills/llm-agent-security/SKILL.md"
+    }
+  ]
+}

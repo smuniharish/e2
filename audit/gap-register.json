@@ -1,0 +1,310 @@
+{
+  "baseline_commit": "6f33990",
+  "statuses": [
+    "open",
+    "in-progress",
+    "done",
+    "deferred"
+  ],
+  "gaps": [
+    {
+      "id": "GAP-001",
+      "area": "routing",
+      "severity": "high",
+      "issue": "skills/SELECTION.md names engineering-foundations as the general starting point, contradicting AGENTS.md and the protocol.",
+      "correction": "State professional-foundations first, engineering-foundations for engineering-heavy work, then specialists, playbooks, overlays and references.",
+      "verification": "e2 validate routing checks the foundation sentence in every entry point and adapter.",
+      "status": "done",
+      "evidence": "skills/SELECTION.md, skills/README.md, AGENTS.md and the protocol name professional-foundations first; `e2 validate routing` checks the order in every entry point and adapter."
+    },
+    {
+      "id": "GAP-002",
+      "area": "routing",
+      "severity": "medium",
+      "issue": "Adapter and host instruction files scope the protocol to engineering tasks only.",
+      "correction": "Reword every adapter to apply to every substantive task and keep the foundation rule identical.",
+      "verification": "e2 validate routing; export smoke test checks exported instructions.",
+      "status": "done",
+      "evidence": "Adapter wording corrected; `e2 validate routing` rejects the engineering-only phrase."
+    },
+    {
+      "id": "GAP-003",
+      "area": "routing",
+      "severity": "high",
+      "issue": "No machine-readable routing graph; orphaned, unrouted or circular specialist relationships are undetectable.",
+      "correction": "Add skills/routing.json (layers, parents, delegation) and a routing validator for orphans, cycles, missing parents and missing delegation mentions.",
+      "verification": "e2 validate routing plus regression tests for cycle and orphan detection.",
+      "status": "done",
+      "evidence": "skills/routing.json (nine layers, 200 skills); `e2 validate routing` checks selectability, parents, delegation and cycles; regression test routing_rejects_orphaned_skills_and_parent_cycles."
+    },
+    {
+      "id": "GAP-004",
+      "area": "external-knowledge",
+      "severity": "high",
+      "issue": "Third-party inspection records list repository roots only, which cannot prove individual skills were inspected.",
+      "correction": "Per-file external knowledge audit pinned to commit and git blob SHA with explicit inspection depth and decision.",
+      "verification": "e2 validate external-audit.",
+      "status": "in-progress",
+      "evidence": "Per-file records for 14 repositories in evidence/external-audit (339 records). Five sources are complete; nine are partial (for example awesome-copilot 38 of 940 files, composio 32 of 864). Partial sources are marked partial and must not be read as fully inspected."
+    },
+    {
+      "id": "GAP-005",
+      "area": "external-knowledge",
+      "severity": "medium",
+      "issue": "Source microsoft-code-review points at github.com/microsoft/skills; the code-review skill lives in microsoft/hve-core.",
+      "correction": "Correct the URL after confirming plugins/base/skills/code-review/SKILL.md exists in microsoft/hve-core.",
+      "verification": "Audit record pinned to hve-core commit; registry URL matches the audit repository.",
+      "status": "done",
+      "evidence": "microsoft-code-review now points at microsoft/hve-core and its per-file records are in evidence/external-audit/microsoft-code-review.json."
+    },
+    {
+      "id": "GAP-006",
+      "area": "external-knowledge",
+      "severity": "high",
+      "issue": "Cited agent-skill repositories (cloudflare-security-audit, microsoft-code-review, erphq-mit-skills, astdeniss-business-skills) and registered catalogues (cloudflare-skills, microsoft-skills) lack third-party licence and inspection records.",
+      "correction": "Add third-party records with licence evidence, and require one for every public_repository or public_agent_skill source that is mapped or audited.",
+      "verification": "e2 validate sources rejects cited agent-skill sources without third-party records.",
+      "status": "in-progress",
+      "evidence": "Per-file records for 14 repositories in evidence/external-audit (339 records). Five sources are complete; nine are partial (for example awesome-copilot 38 of 940 files, composio 32 of 864). Partial sources are marked partial and must not be read as fully inspected."
+    },
+    {
+      "id": "GAP-007",
+      "area": "external-knowledge",
+      "severity": "high",
+      "issue": "External inventories cannot be repeated or compared against later upstream revisions.",
+      "correction": "Add e2 inventory-external (network) that lists skill files with blob SHAs, and a coverage-matrix generator checked for reproducibility.",
+      "verification": "Integration tests for audit validation and matrix reproduction; manual network run recorded.",
+      "status": "done",
+      "evidence": "evidence/external-audit/*.json record commit SHAs and git ls-tree inventories; evidence/source-freshness.json tracks those commits; `e2 check-freshness --network` compares them with live HEAD."
+    },
+    {
+      "id": "GAP-008",
+      "area": "technology-coverage",
+      "severity": "high",
+      "issue": "No specialist skills for Java/JVM, Go, C/C++ or C#/.NET despite production prevalence and distinct runtime models.",
+      "correction": "Add java-engineering (Kotlin reference), go-engineering, c-cpp-engineering and dotnet-engineering with execution-competence scenarios.",
+      "verification": "e2 validate repo; scenarios exist; routing validated.",
+      "status": "done",
+      "evidence": "java-, go-, c-cpp- and dotnet-engineering added with references, sources and three scenarios each; Kotlin covered as a reference inside java-engineering."
+    },
+    {
+      "id": "GAP-009",
+      "area": "technology-coverage",
+      "severity": "medium",
+      "issue": "Google Cloud has no specialist coverage while AWS and Azure do.",
+      "correction": "Add gcp-engineering.",
+      "verification": "e2 validate repo and routing.",
+      "status": "done",
+      "evidence": "gcp-engineering added with IAM/landing-zone and data-service references."
+    },
+    {
+      "id": "GAP-010",
+      "area": "technology-coverage",
+      "severity": "high",
+      "issue": "MongoDB, MySQL, Redis, Cassandra and DynamoDB are only mentioned in passing.",
+      "correction": "Add mongodb-engineering, mysql-engineering, redis-engineering and partitioned-nosql-engineering (Cassandra and DynamoDB references).",
+      "verification": "e2 validate repo and routing; tuning and migration scenarios.",
+      "status": "done",
+      "evidence": "mongodb-, mysql- and redis-engineering added; Cassandra and DynamoDB covered by partitioned-nosql-engineering with one reference each."
+    },
+    {
+      "id": "GAP-011",
+      "area": "technology-coverage",
+      "severity": "medium",
+      "issue": "Kafka, Spark and Flink are covered only by generic stream-processing and data-engineering guidance.",
+      "correction": "Add kafka-engineering and spark-engineering; add a Flink reference to stream-processing.",
+      "verification": "e2 validate repo and routing.",
+      "status": "done",
+      "evidence": "kafka- and spark-engineering added; Flink added as stream-processing/references/flink.md."
+    },
+    {
+      "id": "GAP-012",
+      "area": "technology-coverage",
+      "severity": "medium",
+      "issue": "No prioritized, justified technology coverage roadmap.",
+      "correction": "Add audit/technology-coverage.json with assessed areas, decisions, rationale and next action.",
+      "verification": "e2 validate audit checks that implemented entries resolve to skills or references.",
+      "status": "done",
+      "evidence": "audit/technology-coverage.json with P1-P3 priorities, decisions and rationale, validated by `e2 validate audit`."
+    },
+    {
+      "id": "GAP-013",
+      "area": "evidence",
+      "severity": "high",
+      "issue": "No claim-level traceability for significant recommendations.",
+      "correction": "Add evidence/claims.jsonl with sources, versions, sections, classification, confidence, conflicts and supersession.",
+      "verification": "e2 validate claims plus regression tests.",
+      "status": "done",
+      "evidence": "evidence/claims.jsonl (55 claims) validated by `e2 validate claims`; regression test claims_reject_unbacked_must_and_duplicate_ids."
+    },
+    {
+      "id": "GAP-014",
+      "area": "evidence",
+      "severity": "medium",
+      "issue": "Source type is free text; evidence classes (legal, normative, official, vendor, community...) are not distinguished.",
+      "correction": "Add evidence/source-types.json mapping every registry type to an evidence class and require a mapping for each type.",
+      "verification": "e2 validate sources fails on unmapped types.",
+      "status": "done",
+      "evidence": "evidence/source-types.json maps every registry type to one of eight evidence classes; `e2 validate sources` rejects unmapped types."
+    },
+    {
+      "id": "GAP-015",
+      "area": "freshness",
+      "severity": "high",
+      "issue": "Weekly check proves reachability only; no version baseline, change detection, impact analysis or review decision.",
+      "correction": "Add evidence/source-freshness.json lifecycle records and e2 check-freshness --network that reports changes and affected skills without editing content.",
+      "verification": "e2 validate freshness offline; scheduled workflow uploads the report.",
+      "status": "done",
+      "evidence": "Lifecycle states and version metadata in evidence/source-freshness.json, `e2 validate freshness`, network `e2 check-freshness` in the scheduled workflow with report artifact."
+    },
+    {
+      "id": "GAP-016",
+      "area": "evaluation",
+      "severity": "high",
+      "issue": "Scoring has six dimensions, no run metadata and no hard-gate verdict.",
+      "correction": "Add process dimensions, required run metadata and hard-gate verdict that an average cannot override.",
+      "verification": "Integration tests for score.",
+      "status": "done",
+      "evidence": "Scorer accepts run metadata, process dimensions and hard gates, reports fail-hard-gate verdicts and maturity; regression test scorer_hard_gate_overrides_mean_and_maturity_needs_metadata."
+    },
+    {
+      "id": "GAP-017",
+      "area": "evaluation",
+      "severity": "high",
+      "issue": "Scenario inventory, smoke, pilot and controlled results are not formally distinguished; no baseline-versus-treatment protocol.",
+      "correction": "Document maturity levels and the controlled comparison protocol; record evaluation level in run results.",
+      "verification": "e2 score rejects unknown maturity level; docs reviewed.",
+      "status": "done",
+      "evidence": "evaluations/README.md defines inventory, structural, smoke, pilot, controlled and independent-expert levels; the scorer computes maturity from metadata and never infers expert validation."
+    },
+    {
+      "id": "GAP-018",
+      "area": "expert-review",
+      "severity": "high",
+      "issue": "No expert review governance or state records.",
+      "correction": "Add evidence/expert-reviews.json for priority domains with explicit states and reviewer independence rules.",
+      "verification": "e2 validate reviews rejects approval without an independent reviewer.",
+      "status": "done",
+      "evidence": "evidence/expert-reviews.json with seven states and priority domains; `e2 validate reviews` rejects self or AI approval. No review has been performed; all records are not-reviewed or awaiting-review."
+    },
+    {
+      "id": "GAP-019",
+      "area": "consistency",
+      "severity": "medium",
+      "issue": "No explicit cross-skill conflict-resolution rules.",
+      "correction": "Add precedence rules to the protocol and principles; record conflicts in claims.",
+      "verification": "Docs consistency check; claims validator flags unresolved conflicts.",
+      "status": "done",
+      "evidence": "AGENT_OPERATING_PROTOCOL.md section 11 defines the precedence rules; conflicting claims must record a resolution or escalation."
+    },
+    {
+      "id": "GAP-020",
+      "area": "sectors",
+      "severity": "medium",
+      "issue": "Sector packs are not linked or validated against playbooks, workflows and evidence.",
+      "correction": "Extend sectors/catalog.json with playbook and source links; validate them.",
+      "verification": "e2 validate sectors.",
+      "status": "done",
+      "evidence": "sectors/catalog.json lists skills, playbooks and discovery sources; `e2 validate sectors` checks them against the packs, the playbook catalogue and the registry."
+    },
+    {
+      "id": "GAP-021",
+      "area": "jurisdictions",
+      "severity": "medium",
+      "issue": "Jurisdiction packs have no validated skill or sector mapping.",
+      "correction": "Add related skills and sectors to jurisdiction packs and validate them.",
+      "verification": "e2 validate jurisdictions.",
+      "status": "done",
+      "evidence": "Each jurisdiction pack lists related_skills and registry_sources, validated by `e2 validate jurisdictions`; sector applicability stays a per-task intake question rather than a static mapping."
+    },
+    {
+      "id": "GAP-022",
+      "area": "workflows",
+      "severity": "medium",
+      "issue": "Playbook to workflow synchronization is enforced only by a test, not by e2 validate.",
+      "correction": "Make e2 validate workflows fail when generated workflows differ from committed files.",
+      "verification": "Regression test.",
+      "status": "done",
+      "evidence": "`e2 validate workflows` regenerates specs from playbooks and reports drift; regression test workflow_check_detects_spec_drift_from_playbook."
+    },
+    {
+      "id": "GAP-023",
+      "area": "safety",
+      "severity": "medium",
+      "issue": "Adapters do not state that skill files cannot enforce security; enforcement belongs to host, tools and runtime.",
+      "correction": "Add host-enforcement limitation to protocol, adapters and adapter READMEs.",
+      "verification": "e2 validate routing checks the statement in instruction adapters.",
+      "status": "done",
+      "evidence": "Host instruction files carry a 'Host enforcement:' statement checked by `e2 validate routing`; protocol sections 9 and 10."
+    },
+    {
+      "id": "GAP-024",
+      "area": "exporter",
+      "severity": "high",
+      "issue": "Exporter copy follows symbolic links, allowing content outside the repository to be exported.",
+      "correction": "Refuse symlinks during export.",
+      "verification": "Regression test (Unix symlink).",
+      "status": "done",
+      "evidence": "Exporter refuses symlinks inside source skills; regression test exporter_refuses_symlinks_inside_source_skills (skips where the account cannot create symlinks)."
+    },
+    {
+      "id": "GAP-025",
+      "area": "documentation",
+      "severity": "medium",
+      "issue": "Counts in README and IMPLEMENTATION_STATUS are maintained manually.",
+      "correction": "Validate stated counts against repository contents.",
+      "verification": "e2 validate docs.",
+      "status": "done",
+      "evidence": "Generated counts block in README.md and IMPLEMENTATION_STATUS.md; `e2 validate docs`; regression test docs_check_detects_count_drift."
+    },
+    {
+      "id": "GAP-026",
+      "area": "ci",
+      "severity": "medium",
+      "issue": "CI lacks export smoke tests and freshness reporting.",
+      "correction": "Add export smoke job and freshness report to scheduled workflow.",
+      "verification": "GitHub Actions run on final commit.",
+      "status": "done",
+      "evidence": "validate.yml exports all four targets and checks skill counts and guidance; source-review.yml runs check-freshness and uploads the report."
+    },
+    {
+      "id": "GAP-027",
+      "area": "progressive-loading",
+      "severity": "medium",
+      "issue": "The 20 KB SKILL.md limit was documented but not enforced; ten new specialist skills exceeded it.",
+      "correction": "Move detail into linked reference files and enforce the limit in `e2 validate repo`.",
+      "verification": "Regression test repo_check_rejects_oversized_skill_files.",
+      "status": "done",
+      "evidence": "Ten skills now link concepts/patterns references; checks.rs MAX_SKILL_BYTES."
+    },
+    {
+      "id": "GAP-028",
+      "area": "knowledge-accuracy",
+      "severity": "medium",
+      "issue": "Authoring agents reported version-sensitive facts they could not verify (Kafka and MirrorMaker defaults, Spark real-time mode version, Valkey fork version, MongoDB Queryable Encryption GA, MySQL CHECK and replica defaults, Redis config names); MySQL documentation was read through the Wayback Machine because the live site returned 403.",
+      "correction": "Verify each fact against current official documentation and record claims with versions.",
+      "verification": "Claims for each fact reach verification=verified in evidence/claims.jsonl.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-029",
+      "area": "expert-review",
+      "severity": "high",
+      "issue": "No independent expert review has been performed for any priority domain.",
+      "correction": "Assign qualified reviewers and record outcomes in evidence/expert-reviews.json.",
+      "verification": "`e2 validate reviews` with reviewed states.",
+      "status": "deferred",
+      "reason": "Requires qualified human reviewers who are not available to this change."
+    },
+    {
+      "id": "GAP-030",
+      "area": "evaluation",
+      "severity": "high",
+      "issue": "No controlled baseline-versus-treatment evaluation or host compatibility run has been executed.",
+      "correction": "Run repeated, blind, held-out evaluations and host smoke tests with recorded metadata.",
+      "verification": "`e2 score` reports maturity controlled; compatibility results recorded.",
+      "status": "deferred",
+      "reason": "Requires access to the host agents and models under test and independent reviewers."
+    }
+  ]
+}

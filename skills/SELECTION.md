@@ -1,6 +1,6 @@
 # Skill selection guide
 
-Use `engineering-foundations` as the general starting point. Load only the disciplines that materially affect the task.
+Start every substantive task with `professional-foundations`; for engineering-heavy work, also load `engineering-foundations`. Then load only the domain and specialist skills that materially affect the task, the matching playbook and `workflows/<id>.json` for end-to-end process work, sector or jurisdiction overlays only when they apply, and linked references only when their detail is needed. `skills/routing.json` records the layers and the parent of every specialist skill.
 
 | Task signal | Skills to consider |
 |---|---|
@@ -69,6 +69,9 @@ Use `engineering-foundations` as the general starting point. Load only the disci
 | Partnerships, alliances or channels | `partnerships-alliances`, `business-development`, `legal-contract-management`, `sales-operations` |
 | Investor, shareholder or market communication | `investor-relations`, `corporate-communications`, `finance-accounting`, `governance-risk-compliance` |
 | M&A, strategic investment or divestiture | `corporate-development`, `business-strategy`, `financial-planning-analysis`, `legal-contract-management`, `people-operations` |
+| New venture evaluation, startup financing, investor or lender materials | `entrepreneurship-fundraising`, `financial-planning-analysis`, `investor-relations`, `business-model-design` |
+| Innovation portfolio, experimentation stage gates or scaling new offerings | `innovation-management`, `product-discovery`, `business-strategy` |
+| Energy, carbon or resource footprint of software, infrastructure or hardware | `sustainability-engineering`, `cloud-cost-optimization`, `performance-engineering` |
 | Sustainability, ESG or responsible supply chain | `sustainability-esg`, `supply-chain-management`, `data-analytics`, `governance-risk-compliance` |
 | Knowledge bases or agent retrieval | `knowledge-management`, `data-engineering`, `agent-engineering`, `privacy-engineering` |
 | Facilities, physical assets or maintenance | `facilities-asset-management`, `procurement`, `business-continuity`, `safety-critical-engineering` |
@@ -259,6 +262,72 @@ Use these rows when a task needs specialist depth. Load the domain router first 
 | Write, review or debug Python code; pyproject packaging, lockfiles, typing with mypy or pyright, pytest | `python-engineering`, `testing-engineering` |
 | Python concurrency (GIL, threads, multiprocessing, asyncio), profiling, pandas memory or performance problems | `python-engineering`, `performance-engineering` |
 | Python security issues such as shell=True, pickle, yaml.load or unsafe archive extraction | `python-engineering`, `secure-code-review` |
+
+### Language, cloud, database and streaming specialists
+
+Load the parent domain skill as well; `skills/routing.json` records each specialist's parents.
+
+| Task signal | Skills to consider |
+|---|---|
+| Writing, reviewing or upgrading Go code, go.mod or Go toolchains | `go-engineering`, `software-design` |
+| Go service leaking goroutines, deadlocking or failing the race detector | `go-engineering`, `concurrency-engineering` |
+| Go process OOM-killed or CPU-throttled in a container (GOMEMLIMIT, GOMAXPROCS) | `go-engineering`, `memory-resource-management`, `container-engineering` |
+| Profiling Go CPU, heap, blocking or latency with pprof or trace | `go-engineering`, `performance-engineering` |
+| Go dependency vulnerabilities, module proxies or reproducible Go builds | `go-engineering`, `dependency-engineering`, `software-supply-chain-security` |
+| Writing or reviewing C or C++ code, classes, APIs or CMake builds | `c-cpp-engineering`, `software-design` |
+| Segfault, heap corruption, use-after-free, leak or uninitialised read in native code | `c-cpp-engineering`, `memory-resource-management` |
+| Hardening native builds, fixing buffer or integer overflows, CERT compliance | `c-cpp-engineering`, `secure-code-review` |
+| Embedded or safety-related C/C++ (firmware, MISRA subsets, certification) | `c-cpp-engineering`, `embedded-systems`, `safety-critical-engineering` |
+| Profiling or optimising C/C++ hot paths with perf, valgrind or benchmarks | `c-cpp-engineering`, `performance-engineering` |
+| Data races, atomics or lock ordering in C/C++ | `c-cpp-engineering`, `concurrency-engineering` |
+| Java/Kotlin service design, review or debugging on the JVM | `java-engineering`, `software-design` |
+| JVM GC pauses, heap sizing, OutOfMemoryError or container OOM kills | `java-engineering`, `memory-resource-management` |
+| Virtual threads, java.util.concurrent, Kotlin coroutines or thread dumps | `java-engineering`, `concurrency-engineering` |
+| Spring/Jakarta/Ktor backend services, startup and container deployment | `java-engineering`, `backend-engineering` |
+| Maven/Gradle dependency conflicts, reproducible builds or Java dependency CVEs | `java-engineering`, `software-supply-chain-security` |
+| C#/.NET application design, review or debugging | `dotnet-engineering`, `software-design` |
+| ASP.NET Core latency, thread-pool starvation or async deadlocks | `dotnet-engineering`, `concurrency-engineering` |
+| .NET GC configuration, memory growth, container OOM or dump analysis | `dotnet-engineering`, `memory-resource-management` |
+| ASP.NET Core services, hosting, containers or Native AOT publishing | `dotnet-engineering`, `backend-engineering` |
+| NuGet central package management, lock files or .NET dependency vulnerabilities | `dotnet-engineering`, `software-supply-chain-security` |
+| Google Cloud project, folder or organization policy design, landing zone | `gcp-engineering`, `cloud-platform-engineering` |
+| GCP IAM, service account keys, Workload Identity Federation, GitHub Actions to Google Cloud | `gcp-engineering`, `identity-access-management` |
+| Shared VPC, firewall policies, Cloud NAT, Private Service Connect, Google Cloud load balancers | `gcp-engineering`, `networking-engineering` |
+| GKE Autopilot or Standard, Cloud Run, Cloud Run functions deployment and scaling | `gcp-engineering`, `kubernetes-engineering` |
+| Choosing Cloud SQL, AlloyDB, Spanner, Firestore or Bigtable; Pub/Sub ordering or exactly-once | `gcp-engineering`, `database-engineering` |
+| Google Cloud billing export, budgets, committed use discounts | `gcp-engineering`, `cloud-cost-optimization` |
+| Cassandra or DynamoDB table design, partition key, clustering or sort key, single-table design | `partitioned-nosql-engineering`, `database-engineering` |
+| DynamoDB throttling, hot partitions, capacity mode, GSI or LSI choice | `partitioned-nosql-engineering`, `aws-engineering` |
+| Cassandra tombstones, large partitions, compaction, repair, consistency levels or LWT | `partitioned-nosql-engineering`, `distributed-systems` |
+| DynamoDB global tables conflicts, Cassandra multi-datacentre replication, PITR restore | `partitioned-nosql-engineering`, `disaster-recovery-engineering` |
+| DynamoDB Streams or Cassandra CDC consumers, backfill or migration into a NoSQL store | `partitioned-nosql-engineering`, `stream-processing` |
+| Designing Kafka topics, partition counts, keys or replication settings | `kafka-engineering`, `stream-processing` |
+| Kafka consumer lag, rebalance storms, duplicates or missing records | `kafka-engineering`, `stream-processing`, `observability-engineering` |
+| Kafka producer acks, idempotence or transactions (exactly-once within Kafka) | `kafka-engineering`, `distributed-systems` |
+| Schema Registry compatibility or Avro/Protobuf schema evolution on Kafka topics | `kafka-engineering`, `data-modeling` |
+| Kafka Connect or Debezium CDC connectors | `kafka-engineering`, `postgresql-engineering`, `data-engineering` |
+| KRaft upgrades, ZooKeeper migration, Kafka ACLs or MirrorMaker 2 failover | `kafka-engineering`, `disaster-recovery-engineering` |
+| Slow, failing or costly Spark jobs (skew, spill, shuffle, OOM) | `spark-engineering`, `performance-engineering` |
+| Writing or reviewing PySpark, Scala Spark or Spark SQL pipelines | `spark-engineering`, `data-engineering` |
+| Spark Structured Streaming checkpoints, watermarks, state or sinks | `spark-engineering`, `stream-processing` |
+| Delta Lake, Iceberg or Hudi compaction, vacuum, snapshot expiry or time travel | `spark-engineering`, `data-modeling` |
+| Reducing Spark cluster cost or right-sizing executors | `spark-engineering`, `cloud-cost-optimization` |
+| Designing MongoDB documents (embed versus reference, array growth, 16 MiB limit) | `mongodb-engineering`, `data-modeling` |
+| Slow MongoDB query, COLLSCAN, in-memory SORT or aggregation pipeline tuning | `mongodb-engineering`, `performance-engineering` |
+| MongoDB transactions, write concern, read concern or read preference choices | `mongodb-engineering`, `distributed-systems` |
+| Choosing or changing a MongoDB shard key, balancer issues or resharding | `mongodb-engineering`, `database-engineering`, `capacity-planning` |
+| MongoDB change streams, backup, PITR or replica set failover | `mongodb-engineering`, `stream-processing`, `disaster-recovery-engineering` |
+| Slow MySQL query, EXPLAIN or EXPLAIN ANALYZE review, index or histogram design | `mysql-engineering`, `performance-engineering` |
+| MySQL lock wait timeouts, deadlocks or isolation level choice | `mysql-engineering`, `concurrency-engineering` |
+| ALTER TABLE on a large MySQL table, metadata lock stalls, gh-ost or pt-online-schema-change | `mysql-engineering`, `database-engineering` |
+| MySQL replication lag, GTID failover, semisynchronous or group replication / InnoDB Cluster | `mysql-engineering`, `distributed-systems`, `disaster-recovery-engineering` |
+| MySQL backup, binlog point-in-time recovery or upgrade from 8.0 to 8.4 LTS | `mysql-engineering`, `disaster-recovery-engineering` |
+| Designing Redis or Valkey keys, data structures, TTLs or caching implementation | `redis-engineering`, `database-engineering` |
+| Redis memory pressure, evictions, OOM errors, big keys or fragmentation | `redis-engineering`, `capacity-planning` |
+| Redis latency spikes, SLOWLOG or blocking commands | `redis-engineering`, `performance-engineering`, `observability-engineering` |
+| Redis persistence, replication, Sentinel failover or Cluster resharding and CROSSSLOT errors | `redis-engineering`, `disaster-recovery-engineering`, `distributed-systems` |
+| Distributed locks, rate limiters or work queues built on Redis (including streams) | `redis-engineering`, `distributed-systems`, `concurrency-engineering` |
+| Redis ACLs, TLS or exposure review, or Redis versus Valkey licence questions | `redis-engineering`, `security-engineering` |
 
 ### Statistics, research methods and numerical computing
 

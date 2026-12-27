@@ -362,9 +362,9 @@ sources:
     type: public_agent_skill
     evidence: E2
     domains: [code-review, software-engineering]
-    url: https://github.com/microsoft/skills
+    url: https://github.com/microsoft/hve-core
     redistribution: inspect_per_file
-    caveat: Repository-level skill example; inspect current revision and license before adapting.
+    caveat: "Skill lives at plugins/base/skills/code-review in microsoft/hve-core (MIT for code, CC-BY-4.0 for prose per the skill's own notice); earlier records pointed at microsoft/skills in error. Inspect current revision and licence before adapting."
   - id: google-aip
     title: Google API Improvement Proposals
     publisher: Google
@@ -2813,3 +2813,237 @@ sources:
     url: https://sebokwiki.org/
     redistribution: link_only
     caveat: "Community-curated body of knowledge that summarises and points to standards; use it for concepts and terminology, and the governing standards or contract for requirements."
+  - id: openjdk-jeps
+    title: JDK Enhancement Proposals (JEP index) and JDK release project pages
+    publisher: OpenJDK
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, java, jvm, runtime, performance, security]
+    url: https://openjdk.org/jeps/0
+    redistribution: link_only
+    caveat: Preview and incubator JEPs change between releases; confirm the target JDK release and JEP status before relying on a feature.
+  - id: oracle-java-se-docs
+    title: Java Platform, Standard Edition documentation (tool references, GC tuning guide, support roadmap)
+    publisher: Oracle
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, java, jvm, runtime, operations]
+    url: https://docs.oracle.com/en/java/javase/
+    redistribution: link_only
+    caveat: Documentation is versioned per JDK release; flags and defaults differ across versions and between Oracle JDK and other OpenJDK builds.
+  - id: kotlin-docs
+    title: Kotlin documentation
+    publisher: JetBrains
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, kotlin, jvm, concurrency]
+    url: https://kotlinlang.org/docs/home.html
+    redistribution: link_only
+    caveat: Covers the current Kotlin and kotlinx library versions; check the compiler and kotlinx.coroutines versions in use.
+  - id: dotnet-docs
+    title: .NET documentation (runtime, C#, ASP.NET Core, diagnostics, deployment)
+    publisher: Microsoft
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, dotnet, csharp, runtime, performance, security, operations]
+    url: https://learn.microsoft.com/en-us/dotnet/
+    redistribution: link_only
+    caveat: Pages track the current release with per-version notes; defaults such as GC adaptation and serializer behaviour change between major versions.
+  - id: dotnet-support-policy
+    title: .NET and .NET Core official support policy
+    publisher: Microsoft
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, dotnet, lifecycle, governance]
+    url: https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core
+    redistribution: link_only
+    caveat: End-of-support dates are updated over time; check the page at decision time.
+  - id: nuget-docs
+    title: NuGet documentation
+    publisher: Microsoft
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, dotnet, dependency-management, supply-chain]
+    url: https://learn.microsoft.com/en-us/nuget/
+    redistribution: link_only
+    caveat: Feature availability (central package management, auditing, lock files) depends on the NuGet and .NET SDK version.
+  - id: go-documentation
+    title: Go documentation (language specification, GC guide, toolchains, diagnostics)
+    publisher: The Go Authors
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, runtime, concurrency, testing]
+    url: https://go.dev/doc/
+    redistribution: link_only
+    caveat: Runtime, toolchain and GODEBUG defaults change between releases; check the page against the Go version in use.
+  - id: go-vulnerability-management
+    title: Go vulnerability management (govulncheck and the Go vulnerability database)
+    publisher: The Go Authors
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, security, supply-chain]
+    url: https://go.dev/doc/security/vuln/
+    redistribution: link_only
+    caveat: Reachability analysis reduces noise but only covers known, catalogued vulnerabilities and analysed code paths.
+  - id: iso-c-wg14
+    title: ISO/IEC JTC1/SC22/WG14 - C programming language standard (ISO/IEC 9899)
+    publisher: ISO/IEC JTC1/SC22/WG14
+    type: international_standard
+    evidence: E1
+    domains: [programming-languages, c, memory-safety]
+    url: https://www.open-std.org/jtc1/sc22/wg14/
+    redistribution: link_only
+    caveat: The published ISO text is paywalled; WG14 working drafts are close but not normative. Compiler support for C23 features varies.
+  - id: iso-cpp-wg21
+    title: ISO/IEC JTC1/SC22/WG21 - C++ programming language standard (ISO/IEC 14882)
+    publisher: ISO/IEC JTC1/SC22/WG21
+    type: international_standard
+    evidence: E1
+    domains: [programming-languages, cpp, memory-safety, concurrency]
+    url: https://www.open-std.org/jtc1/sc22/wg21/
+    redistribution: link_only
+    caveat: The published ISO text is paywalled; public N-numbered drafts are close but not normative. Library and module support differ across implementations.
+  - id: clang-docs
+    title: Clang compiler user documentation (sanitizers, diagnostics, clang-tidy)
+    publisher: LLVM Project
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, c, cpp, testing, security]
+    url: https://clang.llvm.org/docs/
+    redistribution: link_only
+    caveat: Sanitizer support and flags vary by Clang version and platform; GCC and MSVC implement subsets with different options.
+  - id: sei-cert-coding-standards
+    title: SEI CERT C and C++ Coding Standards
+    publisher: Software Engineering Institute, Carnegie Mellon University
+    type: security_standard
+    evidence: E2
+    domains: [c, cpp, security]
+    url: https://www.sei.cmu.edu/library/sei-cert-c-and-c-coding-standards/
+    redistribution: link_only
+    caveat: The downloadable editions date from 2016; the maintained rules are on the SEI secure coding wiki. Rules predate C23 and C++20.
+  - id: openssf-compiler-hardening
+    title: Compiler Options Hardening Guide for C and C++
+    publisher: OpenSSF Best Practices Working Group
+    type: security_guidance
+    evidence: E2
+    domains: [c, cpp, security, build]
+    url: https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html
+    redistribution: link_only
+    caveat: Flag availability depends on compiler, linker and C library versions; some options cost performance and must be measured.
+  - id: google-cloud-docs
+    title: Google Cloud Documentation
+    publisher: Google LLC
+    type: product_documentation
+    evidence: E2
+    domains: [cloud, infrastructure, security, data-engineering]
+    url: https://docs.cloud.google.com/docs
+    redistribution: link_only
+    caveat: Quotas, defaults, release stages and regional availability change frequently; check the current product page, its release notes and the preview or GA status for the region in use.
+  - id: apache-cassandra-docs
+    title: Apache Cassandra Documentation
+    publisher: The Apache Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [databases, distributed-systems]
+    url: https://cassandra.apache.org/doc/5.0/
+    redistribution: link_only
+    caveat: Defaults, guardrails, index types and compaction options differ between 4.0, 4.1 and 5.0; read the documentation and cassandra.yaml for the deployed version. Managed Cassandra-compatible services differ.
+  - id: amazon-dynamodb-docs
+    title: Amazon DynamoDB Developer Guide
+    publisher: Amazon Web Services
+    type: product_documentation
+    evidence: E2
+    domains: [databases, cloud]
+    url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+    redistribution: link_only
+    caveat: Quotas are defaults and many are adjustable per account and region; features such as global tables consistency modes and capacity settings change; check Service Quotas and the current guide.
+  - id: confluent-schema-registry-docs
+    title: Confluent Schema Registry documentation (schema evolution and compatibility)
+    publisher: Confluent, Inc.
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, streaming]
+    url: https://docs.confluent.io/platform/current/schema-registry/index.html
+    redistribution: link_only
+    caveat: Vendor product under the Confluent Community License; compatibility semantics differ by schema format (Avro, Protobuf, JSON Schema) and managed offerings may add features.
+  - id: debezium-docs
+    title: Debezium reference documentation
+    publisher: Debezium project (Commonhaus Foundation)
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, streaming, databases]
+    url: https://debezium.io/documentation/reference/stable/
+    redistribution: link_only
+    caveat: Connector properties and defaults change between Debezium releases and differ per source database; check the connector page for the version in use.
+  - id: apache-spark-docs
+    title: Apache Spark Documentation
+    publisher: The Apache Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, streaming, performance]
+    url: https://spark.apache.org/docs/latest/
+    redistribution: link_only
+    caveat: Defaults change between releases (for example ANSI mode on by default from 4.0); vendor runtimes may change defaults and add proprietary features.
+  - id: delta-lake-docs
+    title: Delta Lake Documentation
+    publisher: Delta Lake project (Linux Foundation)
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, storage]
+    url: https://docs.delta.io/
+    redistribution: link_only
+    caveat: Open-source Delta Lake features and defaults can differ from vendor runtimes; table protocol versions limit reader and writer compatibility.
+  - id: apache-iceberg-docs
+    title: Apache Iceberg Documentation
+    publisher: The Apache Software Foundation
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, storage]
+    url: https://iceberg.apache.org/docs/latest/
+    redistribution: link_only
+    caveat: Procedures and behaviour depend on the engine integration and catalog in use; check the engine-specific pages for the version deployed.
+  - id: mongodb-docs
+    title: MongoDB Manual
+    publisher: MongoDB, Inc.
+    type: product_documentation
+    evidence: E2
+    domains: [databases, data-engineering]
+    url: https://www.mongodb.com/docs/manual/
+    redistribution: link_only
+    caveat: Vendor documentation; defaults, limits and features change by server version and feature compatibility version, and Atlas behaviour can differ from self-managed deployments.
+  - id: mysql-docs
+    title: MySQL 8.4 Reference Manual
+    publisher: Oracle Corporation
+    type: product_documentation
+    evidence: E2
+    domains: [databases]
+    url: https://dev.mysql.com/doc/refman/8.4/en/
+    redistribution: link_only
+    caveat: Vendor documentation for the 8.4 LTS series; 8.0 and 9.x manuals differ in defaults and removed features, and MariaDB or managed MySQL-compatible engines may behave differently.
+  - id: redis-docs
+    title: Redis documentation
+    publisher: Redis Ltd.
+    type: product_documentation
+    evidence: E2
+    domains: [databases, caching]
+    url: https://redis.io/docs/latest/
+    redistribution: link_only
+    caveat: Vendor documentation covering Redis Open Source and proprietary Redis products; licence terms changed from 7.4 onwards, and command availability and defaults vary by release.
+  - id: valkey-docs
+    title: Valkey documentation
+    publisher: Valkey project (Linux Foundation)
+    type: product_documentation
+    evidence: E2
+    domains: [databases, caching]
+    url: https://valkey.io/docs/
+    redistribution: link_only
+    caveat: Community project documentation for the BSD-licensed fork of Redis; behaviour diverges from Redis releases after the fork, so check the release in use.
+  - id: mcp-specification
+    title: Model Context Protocol specification
+    publisher: Model Context Protocol project
+    type: open_specification
+    evidence: E1
+    domains: [agent-tooling, api-design, security]
+    url: https://modelcontextprotocol.io/specification/latest
+    redistribution: link_only
+    caveat: "Dated revisions change message flow and transports (2026-07-28 removed protocol sessions); confirm the revision your host and SDK implement."

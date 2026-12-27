@@ -156,6 +156,10 @@ Escalate to a qualified human for payment, financial ledger or regulated-data fl
 - `production-readiness` - launch gates, SLOs and runbooks.
 - `concurrency-engineering` - races, locking and async correctness within a process.
 - `rust-engineering`, `python-engineering`, `typescript-engineering` - language-specific implementation.
+- `go-engineering` - Go-specific HTTP services, context propagation, timeouts and deployment.
+- Use `java-engineering` for JVM services: container ergonomics, startup (AOT cache/CDS), and Spring/Ktor runtime behaviour.
+- Use `dotnet-engineering` for ASP.NET Core hosting, container defaults and Native AOT services.
+- `c-cpp-engineering` - native C and C++ services: undefined behaviour, sanitizers, ABI and build hardening.
 
 ## Reference files
 - [Request lifecycle and background jobs](references/request-lifecycle-and-jobs.md) - idempotency key schema and algorithm, outbox, consumer template, DLQ and retry policy, keyset pagination, bulk operations, file handling.

@@ -22,10 +22,18 @@ Every skill must:
 5. Include at least one evaluation scenario or update an existing one.
 6. Avoid duplicating the universal constitution unnecessarily.
 7. Distinguish mandatory requirements from recommendations and hypotheses.
+8. Stay within 20 KB (`SKILL.md` is loaded whole). Move detail into linked files under `references/`; every file in the skill directory must be linked.
+9. Have an entry in `skills/routing.json`, a row in `skills/README.md` and a route in `skills/SELECTION.md`. A specialist skill declares its parent skills and selection signals; each parent must name the specialist, and the specialist must name its parent. `e2 validate routing` rejects orphans and parent cycles.
+10. Have baseline, edge-case and tradeoff scenarios that test execution (for example tuning a real query plan), not definitions.
 
 ## Evidence changes
 
 When adding a source, record its publisher/author, source type, canonical URL, applicable domains, limitations, access date and redistribution status. Do not label a source `empirical` merely because it contains numbers. Describe the study design and scope where known.
+
+- Significant, high-risk or version-sensitive recommendations get a record in `evidence/claims.jsonl` (`e2 validate claims`). A **Must** claim needs legal, normative or versioned official backing and verified status.
+- Sources whose version matters get a record in `evidence/source-freshness.json`. A changed source opens a review; never rewrite skills automatically from upstream changes.
+- An inspected external skill repository gets a per-file record in `evidence/external-audit/<source_id>.json`; regenerate the matrix with `e2 build-coverage-matrix`. Mark it `partial` unless every relevant file was read.
+- Never mark expert review as approved for AI or self review (`evidence/expert-reviews.json`).
 
 ## Validation
 

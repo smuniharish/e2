@@ -1,0 +1,256 @@
+{
+  "source_id": "obra-superpowers",
+  "repository": "obra/superpowers",
+  "url": "https://github.com/obra/superpowers",
+  "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "MIT",
+    "evidence": "https://github.com/obra/superpowers/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; nothing reproduced. Hooks and scripts not imported."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 239,
+    "skill_like_files": 16,
+    "skill_like_files_recorded": 15,
+    "records": 15,
+    "content_depth_records": 15
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "skills/brainstorming/SKILL.md",
+      "name": "brainstorming",
+      "capability": "Clarifies goals and alternatives before design, then records an approved approach.",
+      "depth": "content",
+      "e2_skills": [
+        "engineering-decisions",
+        "business-analysis"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A practical discover-options, recommend-tradeoffs, and approval checkpoint for ambiguous or nontrivial work.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A practical discover-options, recommend-tradeoffs, and approval checkpoint for ambiguous or nontrivial work.",
+      "e2_references": [],
+      "evidence": "Read full body: First, Look Before You Ask, First Message, Conversation, Play It Back, Size the Work, Written Design, Hard-Gate, Red Flags; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/diagnosing-superpowers/SKILL.md",
+      "name": "diagnosing-superpowers",
+      "capability": "Investigates Superpowers session transcripts and prepares evidence-based reports for maintainers.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "The workflow accesses private session transcripts and external issues; strict intake, read-only handling, provenance, redaction, and user approval controls are essential.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, Workflow, Quick reference, Hard rules, Red Flags; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/dispatching-parallel-agents/SKILL.md",
+      "name": "dispatching-parallel-agents",
+      "capability": "Splits independent investigations across focused agents and integrates results with verification.",
+      "depth": "content",
+      "e2_skills": [
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Parallel dispatch examples assume subagent tools and describe a specific orchestration style.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, When to Use, Pattern, Agent Prompt Structure, Common Mistakes, Verification; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/executing-plans/SKILL.md",
+      "name": "executing-plans",
+      "capability": "Executes implementation plans through isolated tasks, test cycles, a progress ledger, and final review.",
+      "depth": "content",
+      "e2_skills": [
+        "engineering-foundations",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Resumable per-task ledger, explicit rulings on plan conflicts, expected-output checks, and whole-branch review.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Resumable per-task ledger, explicit rulings on plan conflicts, expected-output checks, and whole-branch review.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, When to Use, Process, Setup, Task Loop, Final Review, Finish; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/finishing-a-development-branch/SKILL.md",
+      "name": "finishing-a-development-branch",
+      "capability": "Verifies branch state and gives the user explicit choices for integration and cleanup.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A safe finish workflow that distinguishes merge, pull request, preservation, and destructive discard, including untracked-file safeguards.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A safe finish workflow that distinguishes merge, pull request, preservation, and destructive discard, including untracked-file safeguards.",
+      "e2_references": [],
+      "evidence": "Read full body: Verify Tests, Detect Environment, Determine Base, Present Options, Execute Choice, Cleanup Workspace, Quick Reference; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/receiving-code-review/SKILL.md",
+      "name": "receiving-code-review",
+      "capability": "Validates review feedback against code and requirements before implementing changes.",
+      "depth": "content",
+      "e2_skills": [
+        "code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit verification of reviewer claims, clarification of ambiguous items, and reasoned disagreement when needed.",
+      "decision": "integrated",
+      "rationale": "The blanket prohibition on courteous acknowledgements is a stylistic preference, not a technical requirement.",
+      "e2_references": [],
+      "evidence": "Read full body: Response Pattern, Forbidden Responses, Handling Unclear Feedback, Source-Specific Handling, Implementation Order, Push Back, Examples; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/requesting-code-review/SKILL.md",
+      "name": "requesting-code-review",
+      "capability": "Requests scoped independent code review and prioritizes findings before integration.",
+      "depth": "content",
+      "e2_skills": [
+        "code-review",
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A standardized, isolated reviewer prompt and explicit review gates for substantial changes.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A standardized, isolated reviewer prompt and explicit review gates for substantial changes.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Request Review, How to Request, Common Rationalizations, Red Flags; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/subagent-driven-development/SKILL.md",
+      "name": "subagent-driven-development",
+      "capability": "Coordinates task-scoped implementers and reviewers with bounded work, reports, and integration gates.",
+      "depth": "content",
+      "e2_skills": [
+        "multi-agent-coordination"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A defined task brief, isolated change review, fix loop, and resumable progress record for agent-driven execution.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A defined task brief, isolated change review, fix loop, and resumable progress record for agent-driven execution.",
+      "e2_references": [],
+      "evidence": "Read full body: Process, Setup, Model Selection, Task Loop, Final Review, Common Rationalizations; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/systematic-debugging/SKILL.md",
+      "name": "systematic-debugging",
+      "capability": "Investigates reproducible failures and traces causes before making minimal, tested fixes.",
+      "depth": "content",
+      "e2_skills": [
+        "debugging"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "The numerical threshold for changing architecture is an unsupported universal rule; use contextual engineering judgment.",
+      "e2_references": [],
+      "evidence": "Read full body: Four Phases, Red Flags, Signals, Common Rationalizations, Quick Reference, Supporting Techniques; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/test-driven-development/SKILL.md",
+      "name": "test-driven-development",
+      "capability": "Uses failing tests to guide minimal implementation, verification, and refactoring.",
+      "depth": "content",
+      "e2_skills": [
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A concrete red-green-refactor loop that confirms a test fails for the intended reason before implementation.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A concrete red-green-refactor loop that confirms a test fails for the intended reason before implementation.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Use, Iron Law, Red-Green-Refactor, Good Tests, Rationalizations, Verification Checklist, Debugging Integration; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/using-git-worktrees/SKILL.md",
+      "name": "using-git-worktrees",
+      "capability": "Detects existing isolation and creates or validates a separate Git worktree for implementation.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Checking for existing worktree or submodule state, ignored worktree directories, clean baseline, and safe fallback behavior.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Checking for existing worktree or submodule state, ignored worktree directories, clean baseline, and safe fallback behavior.",
+      "e2_references": [],
+      "evidence": "Read full body: Detect Existing Isolation, Create Isolated Workspace, Project Setup, Verify Clean Baseline, Quick Reference; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/using-superpowers/SKILL.md",
+      "name": "using-superpowers",
+      "capability": "Enforces invocation of Superpowers skills before any agent action or response.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Harness-specific, and its blanket invocation rule can conflict with user instructions and more proportionate task handling.",
+      "e2_references": [],
+      "evidence": "Read full body: Rule, Skill Priority, Red Flags, Platform Adaptation, User Instructions; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/verification-before-completion/SKILL.md",
+      "name": "verification-before-completion",
+      "capability": "Requires fresh command output and requirement checks before claiming work is complete.",
+      "depth": "content",
+      "e2_skills": [
+        "engineering-foundations",
+        "testing-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "Its demand to rerun a full command in the same message may be disproportionate for claims with other suitable evidence.",
+      "e2_references": [],
+      "evidence": "Read full body: Gate Function, Common Failures, Red Flags, Key Patterns, When To Apply; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/writing-plans/SKILL.md",
+      "name": "writing-plans",
+      "capability": "Produces task-sized implementation plans with file boundaries, tests, interfaces, and handoff choices.",
+      "depth": "content",
+      "e2_skills": [
+        "engineering-foundations",
+        "project-program-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A plan format that binds each task to concrete files, interfaces, test evidence, review risks, and execution handoff.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A plan format that binds each task to concrete files, interfaces, test evidence, review risks, and execution handoff.",
+      "e2_references": [],
+      "evidence": "Read full body: Scope Check, File Structure, Task Right-Sizing, Step Granularity, Plan Header, Task Structure, Self-Review, Execution Handoff; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/writing-skills/SKILL.md",
+      "name": "writing-skills",
+      "capability": "Treats skill documentation as testable guidance and evaluates it against baseline scenarios.",
+      "depth": "content",
+      "e2_skills": [
+        "knowledge-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A repeatable method for baseline and post-change skill tests, trigger evaluation, and iteration from observed failures.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Much of the method depends on Claude-specific agents, paths, and tooling; its strict test mandate may not fit all documentation.",
+      "e2_references": [],
+      "evidence": "Read full body: TDD Mapping, Skill Types, Writing SKILL.md, Testing, Anti-Patterns, Deployment Checklist, Discovery Workflow; E2 check: skills/README.md catalogue only"
+    }
+  ]
+}

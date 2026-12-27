@@ -1,0 +1,775 @@
+{
+  "schema_version": 1,
+  "description": "Machine-readable skill routing graph. Validated by `e2 validate routing`. Routing is advisory; hosts load skills, E2 cannot enforce loading.",
+  "mandatory_entry": {
+    "always": "professional-foundations",
+    "engineering_heavy": "engineering-foundations"
+  },
+  "layers": [
+    {
+      "id": "professional-foundations",
+      "order": 1,
+      "location": "skills/professional-foundations/SKILL.md",
+      "load_when": "Every substantive task, first."
+    },
+    {
+      "id": "engineering-foundations",
+      "order": 2,
+      "location": "skills/engineering-foundations/SKILL.md",
+      "load_when": "Engineering-heavy work, after professional-foundations."
+    },
+    {
+      "id": "domain",
+      "order": 3,
+      "location": "skills/SELECTION.md",
+      "load_when": "The task belongs to the discipline; select by the SELECTION.md signals."
+    },
+    {
+      "id": "specialist",
+      "order": 4,
+      "location": "skills/SELECTION.md",
+      "load_when": "A named technology, product or runtime is in scope; load alongside its parent domain skill."
+    },
+    {
+      "id": "references",
+      "order": 5,
+      "location": "skills",
+      "load_when": "Only when the task needs the detail a SKILL.md links to (progressive loading)."
+    },
+    {
+      "id": "processes",
+      "order": 6,
+      "location": "playbooks/catalog.json",
+      "load_when": "End-to-end process work; load the playbook and the matching workflows/<id>.json."
+    },
+    {
+      "id": "sectors",
+      "order": 7,
+      "location": "sectors/catalog.json",
+      "load_when": "Only when the organisation's sector is relevant to the task."
+    },
+    {
+      "id": "jurisdictions",
+      "order": 8,
+      "location": "jurisdiction",
+      "load_when": "Only when a legal or regulatory jurisdiction is in scope; never to infer applicability."
+    },
+    {
+      "id": "evaluation-evidence",
+      "order": 9,
+      "location": "evidence",
+      "load_when": "Checking source support, evidence class, review status or evaluation results."
+    }
+  ],
+  "skills": {
+    "accessibility-engineering": {
+      "layer": "domain"
+    },
+    "account-management": {
+      "layer": "domain"
+    },
+    "accounts-payable": {
+      "layer": "domain"
+    },
+    "accounts-receivable": {
+      "layer": "domain"
+    },
+    "agent-engineering": {
+      "layer": "domain"
+    },
+    "ai-solution-selection": {
+      "layer": "domain"
+    },
+    "algorithm-engineering": {
+      "layer": "domain"
+    },
+    "api-engineering": {
+      "layer": "domain"
+    },
+    "api-security": {
+      "layer": "domain"
+    },
+    "architecture-engineering": {
+      "layer": "domain"
+    },
+    "aws-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "cloud-platform-engineering"
+      ],
+      "signals": [
+        "Amazon Web Services accounts, IAM, VPC, AWS-managed services"
+      ]
+    },
+    "azure-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "cloud-platform-engineering"
+      ],
+      "signals": [
+        "Microsoft Azure subscriptions, Entra ID, VNets, Azure-managed services"
+      ]
+    },
+    "backend-engineering": {
+      "layer": "domain"
+    },
+    "billing-invoicing": {
+      "layer": "domain"
+    },
+    "board-governance": {
+      "layer": "domain"
+    },
+    "brand-management": {
+      "layer": "domain"
+    },
+    "business-analysis": {
+      "layer": "domain"
+    },
+    "business-continuity": {
+      "layer": "domain"
+    },
+    "business-development": {
+      "layer": "domain"
+    },
+    "business-model-design": {
+      "layer": "domain"
+    },
+    "business-operations": {
+      "layer": "domain"
+    },
+    "business-strategy": {
+      "layer": "domain"
+    },
+    "c-cpp-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering",
+        "embedded-systems"
+      ],
+      "signals": [
+        "C or C++ code, undefined behavior, sanitizers, RAII, CMake, ABI"
+      ]
+    },
+    "capacity-planning": {
+      "layer": "domain"
+    },
+    "classical-machine-learning": {
+      "layer": "domain"
+    },
+    "clean-code": {
+      "layer": "domain"
+    },
+    "cloud-cost-optimization": {
+      "layer": "domain"
+    },
+    "cloud-platform-engineering": {
+      "layer": "domain"
+    },
+    "cloud-security": {
+      "layer": "domain"
+    },
+    "code-review": {
+      "layer": "domain"
+    },
+    "codebase-knowledge-acquisition": {
+      "layer": "domain"
+    },
+    "computer-vision": {
+      "layer": "domain"
+    },
+    "concurrency-engineering": {
+      "layer": "domain"
+    },
+    "container-engineering": {
+      "layer": "domain"
+    },
+    "container-kubernetes-security": {
+      "layer": "domain"
+    },
+    "content-marketing": {
+      "layer": "domain"
+    },
+    "corporate-communications": {
+      "layer": "domain"
+    },
+    "corporate-development": {
+      "layer": "domain"
+    },
+    "cryptography-engineering": {
+      "layer": "domain"
+    },
+    "customer-experience": {
+      "layer": "domain"
+    },
+    "customer-onboarding": {
+      "layer": "domain"
+    },
+    "customer-success": {
+      "layer": "domain"
+    },
+    "customer-support": {
+      "layer": "domain"
+    },
+    "data-analytics": {
+      "layer": "domain"
+    },
+    "data-engineering": {
+      "layer": "domain"
+    },
+    "data-modeling": {
+      "layer": "domain"
+    },
+    "data-quality-engineering": {
+      "layer": "domain"
+    },
+    "database-engineering": {
+      "layer": "domain"
+    },
+    "dead-code-and-lifecycle": {
+      "layer": "domain"
+    },
+    "debugging": {
+      "layer": "domain"
+    },
+    "deep-learning-engineering": {
+      "layer": "domain"
+    },
+    "demand-generation": {
+      "layer": "domain"
+    },
+    "dependency-engineering": {
+      "layer": "domain"
+    },
+    "devops-delivery": {
+      "layer": "domain"
+    },
+    "digital-marketing": {
+      "layer": "domain"
+    },
+    "disaster-recovery-engineering": {
+      "layer": "domain"
+    },
+    "distributed-systems": {
+      "layer": "domain"
+    },
+    "document-record-management": {
+      "layer": "domain"
+    },
+    "domain-driven-design": {
+      "layer": "domain"
+    },
+    "dotnet-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "C# or .NET code, ASP.NET Core, NuGet, async and IDisposable, CLR GC"
+      ]
+    },
+    "electrical-engineering": {
+      "layer": "domain"
+    },
+    "embedded-systems": {
+      "layer": "domain"
+    },
+    "employee-onboarding-offboarding": {
+      "layer": "domain"
+    },
+    "employee-relations": {
+      "layer": "domain"
+    },
+    "engineering-decisions": {
+      "layer": "domain"
+    },
+    "engineering-foundations": {
+      "layer": "foundation"
+    },
+    "entrepreneurship-fundraising": {
+      "layer": "domain"
+    },
+    "expense-management": {
+      "layer": "domain"
+    },
+    "facilities-asset-management": {
+      "layer": "domain"
+    },
+    "finance-accounting": {
+      "layer": "domain"
+    },
+    "financial-planning-analysis": {
+      "layer": "domain"
+    },
+    "formal-methods": {
+      "layer": "domain"
+    },
+    "frontend-engineering": {
+      "layer": "domain"
+    },
+    "gcp-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "cloud-platform-engineering"
+      ],
+      "signals": [
+        "Google Cloud projects, folders, IAM, VPC, GKE, Cloud Run, BigQuery"
+      ]
+    },
+    "general-ledger-period-close": {
+      "layer": "domain"
+    },
+    "go-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "Go code, goroutines and channels, Go modules, pprof, race detector"
+      ]
+    },
+    "go-to-market-strategy": {
+      "layer": "domain"
+    },
+    "governance-risk-compliance": {
+      "layer": "domain"
+    },
+    "hardware-engineering": {
+      "layer": "domain"
+    },
+    "human-factors-engineering": {
+      "layer": "domain"
+    },
+    "humanized-writing": {
+      "layer": "domain"
+    },
+    "identity-access-management": {
+      "layer": "domain"
+    },
+    "incident-management": {
+      "layer": "domain"
+    },
+    "information-retrieval": {
+      "layer": "domain"
+    },
+    "infrastructure-as-code": {
+      "layer": "domain"
+    },
+    "innovation-management": {
+      "layer": "domain"
+    },
+    "internal-audit": {
+      "layer": "domain"
+    },
+    "inventory-management": {
+      "layer": "domain"
+    },
+    "investor-relations": {
+      "layer": "domain"
+    },
+    "java-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "Java or Kotlin on the JVM, Maven or Gradle, GC tuning, JVM concurrency"
+      ]
+    },
+    "kafka-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "stream-processing"
+      ],
+      "signals": [
+        "Apache Kafka topics, partitions, producers, consumer groups, transactions, Connect"
+      ]
+    },
+    "knowledge-management": {
+      "layer": "domain"
+    },
+    "kubernetes-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "container-engineering"
+      ],
+      "signals": [
+        "Kubernetes workloads, manifests, controllers, scheduling, cluster operations"
+      ]
+    },
+    "latest-compatible-dependencies": {
+      "layer": "domain"
+    },
+    "learning-development": {
+      "layer": "domain"
+    },
+    "leave-and-attendance-management": {
+      "layer": "domain"
+    },
+    "legal-contract-management": {
+      "layer": "domain"
+    },
+    "llm-agent-security": {
+      "layer": "domain"
+    },
+    "llm-engineering": {
+      "layer": "domain"
+    },
+    "llm-evaluation": {
+      "layer": "domain"
+    },
+    "logistics-management": {
+      "layer": "domain"
+    },
+    "manufacturing-engineering": {
+      "layer": "domain"
+    },
+    "market-research": {
+      "layer": "domain"
+    },
+    "marketing-operations": {
+      "layer": "domain"
+    },
+    "marketing-strategy": {
+      "layer": "domain"
+    },
+    "mechanical-engineering": {
+      "layer": "domain"
+    },
+    "memory-resource-management": {
+      "layer": "domain"
+    },
+    "ml-engineering": {
+      "layer": "domain"
+    },
+    "mlops": {
+      "layer": "domain"
+    },
+    "mobile-engineering": {
+      "layer": "domain"
+    },
+    "model-serving-inference": {
+      "layer": "domain"
+    },
+    "mongodb-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "database-engineering"
+      ],
+      "signals": [
+        "MongoDB document modelling, indexes, aggregation, replica sets, sharding"
+      ]
+    },
+    "multi-agent-coordination": {
+      "layer": "domain"
+    },
+    "mysql-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "database-engineering"
+      ],
+      "signals": [
+        "MySQL or InnoDB schema, indexes, EXPLAIN, replication, online DDL"
+      ]
+    },
+    "natural-language-processing": {
+      "layer": "domain"
+    },
+    "networking-engineering": {
+      "layer": "domain"
+    },
+    "numerical-methods": {
+      "layer": "domain"
+    },
+    "observability-engineering": {
+      "layer": "domain"
+    },
+    "organizational-change-management": {
+      "layer": "domain"
+    },
+    "partitioned-nosql-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "database-engineering"
+      ],
+      "signals": [
+        "Cassandra or DynamoDB access-pattern-first modelling, partition keys, tunable consistency"
+      ]
+    },
+    "partnerships-alliances": {
+      "layer": "domain"
+    },
+    "payroll-benefits-operations": {
+      "layer": "domain"
+    },
+    "people-operations": {
+      "layer": "domain"
+    },
+    "performance-engineering": {
+      "layer": "domain"
+    },
+    "performance-management": {
+      "layer": "domain"
+    },
+    "platform-engineering": {
+      "layer": "domain"
+    },
+    "portfolio-management": {
+      "layer": "domain"
+    },
+    "postgresql-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "database-engineering"
+      ],
+      "signals": [
+        "PostgreSQL schema, query plans, MVCC, vacuum, replication, migrations"
+      ]
+    },
+    "pricing-revenue-management": {
+      "layer": "domain"
+    },
+    "privacy-engineering": {
+      "layer": "domain"
+    },
+    "problem-solving": {
+      "layer": "domain"
+    },
+    "procurement": {
+      "layer": "domain"
+    },
+    "product-discovery": {
+      "layer": "domain"
+    },
+    "product-management": {
+      "layer": "domain"
+    },
+    "product-marketing": {
+      "layer": "domain"
+    },
+    "production-planning": {
+      "layer": "domain"
+    },
+    "production-readiness": {
+      "layer": "domain"
+    },
+    "professional-foundations": {
+      "layer": "foundation"
+    },
+    "project-billing": {
+      "layer": "domain"
+    },
+    "project-program-management": {
+      "layer": "domain"
+    },
+    "python-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "Python code, packaging, typing, asyncio, CPython runtime"
+      ]
+    },
+    "quality-engineering": {
+      "layer": "domain"
+    },
+    "quality-process-improvement": {
+      "layer": "domain"
+    },
+    "quoting-and-cpq": {
+      "layer": "domain"
+    },
+    "rag-engineering": {
+      "layer": "domain"
+    },
+    "redis-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "database-engineering"
+      ],
+      "signals": [
+        "Redis or Valkey caching, data structures, persistence, eviction, cluster"
+      ]
+    },
+    "refactoring": {
+      "layer": "domain"
+    },
+    "release-engineering": {
+      "layer": "domain"
+    },
+    "reliability-engineering": {
+      "layer": "domain"
+    },
+    "requirements-engineering": {
+      "layer": "domain"
+    },
+    "research-methodology": {
+      "layer": "domain"
+    },
+    "resource-capacity-management": {
+      "layer": "domain"
+    },
+    "revenue-operations": {
+      "layer": "domain"
+    },
+    "robotics-control-engineering": {
+      "layer": "domain"
+    },
+    "root-cause-analysis": {
+      "layer": "domain"
+    },
+    "rust-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "Rust code, ownership and borrowing, Cargo, unsafe, async Rust"
+      ]
+    },
+    "safety-critical-engineering": {
+      "layer": "domain"
+    },
+    "sales-commission-operations": {
+      "layer": "domain"
+    },
+    "sales-development": {
+      "layer": "domain"
+    },
+    "sales-engineering": {
+      "layer": "domain"
+    },
+    "sales-negotiation": {
+      "layer": "domain"
+    },
+    "sales-operations": {
+      "layer": "domain"
+    },
+    "scientific-computing": {
+      "layer": "domain"
+    },
+    "search-engine-optimization": {
+      "layer": "domain"
+    },
+    "secrets-management": {
+      "layer": "domain"
+    },
+    "secure-code-review": {
+      "layer": "domain"
+    },
+    "security-engineering": {
+      "layer": "domain"
+    },
+    "security-incident-response": {
+      "layer": "domain"
+    },
+    "security-testing": {
+      "layer": "domain"
+    },
+    "service-level-management": {
+      "layer": "domain"
+    },
+    "service-management": {
+      "layer": "domain"
+    },
+    "simplicity-engineering": {
+      "layer": "domain"
+    },
+    "software-design": {
+      "layer": "domain"
+    },
+    "software-supply-chain-security": {
+      "layer": "domain"
+    },
+    "spark-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "data-engineering"
+      ],
+      "signals": [
+        "Apache Spark jobs, partitioning, shuffles, Structured Streaming, Delta or Iceberg tables"
+      ]
+    },
+    "specification-driven-development": {
+      "layer": "domain"
+    },
+    "statistical-analysis": {
+      "layer": "domain"
+    },
+    "storage-engineering": {
+      "layer": "domain"
+    },
+    "stream-processing": {
+      "layer": "domain"
+    },
+    "subcontractor-management": {
+      "layer": "domain"
+    },
+    "supply-chain-management": {
+      "layer": "domain"
+    },
+    "support-escalation-management": {
+      "layer": "domain"
+    },
+    "sustainability-engineering": {
+      "layer": "domain"
+    },
+    "sustainability-esg": {
+      "layer": "domain"
+    },
+    "systems-engineering": {
+      "layer": "domain"
+    },
+    "talent-acquisition": {
+      "layer": "domain"
+    },
+    "tax-compliance": {
+      "layer": "domain"
+    },
+    "technical-debt-management": {
+      "layer": "domain"
+    },
+    "territory-and-account-planning": {
+      "layer": "domain"
+    },
+    "testing-engineering": {
+      "layer": "domain"
+    },
+    "threat-modeling": {
+      "layer": "domain"
+    },
+    "ticket-lifecycle": {
+      "layer": "domain"
+    },
+    "time-and-expense-management": {
+      "layer": "domain"
+    },
+    "treasury-cash-management": {
+      "layer": "domain"
+    },
+    "typescript-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "TypeScript or JavaScript code, Node.js, type-level design, npm packaging"
+      ]
+    },
+    "vendor-management": {
+      "layer": "domain"
+    },
+    "vulnerability-management": {
+      "layer": "domain"
+    },
+    "warehouse-operations": {
+      "layer": "domain"
+    },
+    "web-application-security": {
+      "layer": "domain"
+    },
+    "workforce-planning": {
+      "layer": "domain"
+    }
+  }
+}

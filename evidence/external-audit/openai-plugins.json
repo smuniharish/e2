@@ -1,0 +1,339 @@
+{
+  "source_id": "openai-plugins",
+  "repository": "openai/plugins",
+  "url": "https://github.com/openai/plugins",
+  "commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "No repository root licence; some plugins carry their own",
+    "evidence": "https://github.com/openai/plugins",
+    "root_licence_files": [],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": true,
+    "notes": "Treated as all rights reserved; concepts only."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 5881,
+    "skill_like_files": 578,
+    "skill_like_files_recorded": 20,
+    "records": 20,
+    "content_depth_records": 20
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "plugins/codex-security/skills/assess-patch-risk/SKILL.md",
+      "name": "assess-patch-risk",
+      "capability": "Assesses an immutable patch’s program impact, regression risk, test evidence, and recoverability.",
+      "depth": "content",
+      "e2_skills": [
+        "code-review",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Separate impact from likelihood and test protection, trace semantic effects through callers, and distinguish defects from evidence gaps.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Separate impact from likelihood and test protection, trace semantic effects through callers, and distinguish defects from evidence gaps.",
+      "e2_references": [],
+      "evidence": "Read full body: Workflow, Recommendation, Output, Hard Rules. E2 check: skills/code-review/SKILL.md and skills/release-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/attack-path-analysis/SKILL.md",
+      "name": "attack-path-analysis",
+      "capability": "Evaluates whether a candidate has a supported attacker route, meaningful impact, and reportable severity.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "threat-modeling"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicitly distinguish controls, counterevidence, prerequisites, source support, impact, likelihood, and policy decision.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Explicitly distinguish controls, counterevidence, prerequisites, source support, impact, likelihood, and policy decision.",
+      "e2_references": [],
+      "evidence": "Read full body: Establish the attack path, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/threat-modeling/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/check-skills/SKILL.md",
+      "name": "check-skills",
+      "capability": "Reviews imported agent skills and bundles for unsafe instructions, scripts, permissions, and dependencies.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering",
+        "llm-agent-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Read-only pre-install audit of skill files, referenced scripts, permissions, and dependencies without activating them.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Read-only pre-install audit of skill files, referenced scripts, permissions, and dependencies without activating them.",
+      "e2_references": [],
+      "evidence": "Read full body: Establish the target, Trace behavior, Report the decision. E2 check: skills/agent-engineering/SKILL.md and skills/llm-agent-security/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/cloud-findings/SKILL.md",
+      "name": "cloud-findings",
+      "capability": "Reads existing Codex Cloud findings, evidence, assignments, verification, and scan status.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Requires Codex Cloud account, connectors, and provider tools.",
+      "e2_references": [],
+      "evidence": "Read full body: Resolve the account and repository, List and inspect findings, Read evidence, Read scan status. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/codex-security/skills/deep-security-scan/SKILL.md",
+      "name": "deep-security-scan",
+      "capability": "Coordinates repeated repository security audits until findings stabilize or a configured limit is reached.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "security-testing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Multi-pass review with finding carry-forward, scan limits, and distinction between zero findings and incomplete execution.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Multi-pass review with finding carry-forward, scan limits, and distinction between zero findings and incomplete execution.",
+      "e2_references": [],
+      "evidence": "Read full body: Deep Security Scan, steps 1–5. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/define-security-policy/SKILL.md",
+      "name": "define-security-policy",
+      "capability": "Defines repository security policy using verified system boundaries, invariants, exclusions, and severity context.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "governance-risk-compliance"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Document trusted actors, threat boundaries, reportability, accepted risk, and compensating controls from evidence.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Document trusted actors, threat boundaries, reportability, accepted risk, and compensating controls from evidence.",
+      "e2_references": [],
+      "evidence": "Read full body: Find the Applicable Policies, Establish the Security Boundary, Draft the Policy, Apply and Verify. E2 check: skills/security-engineering/SKILL.md and skills/governance-risk-compliance/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/finding-discovery/SKILL.md",
+      "name": "finding-discovery",
+      "capability": "Identifies plausible vulnerabilities by tracing controlled inputs through controls to consequential sinks.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "web-application-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Retain root-control and entrypoint evidence, counterevidence, reachability assumptions, duplicate instances, and explicit proof gaps.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Retain root-control and entrypoint evidence, counterevidence, reachability assumptions, duplicate instances, and explicit proof gaps.",
+      "e2_references": [],
+      "evidence": "Read full body: Select the Workflow, Evidence Criteria, Candidate Output. E2 check: skills/security-engineering/SKILL.md and skills/web-application-security/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/fix-finding/SKILL.md",
+      "name": "fix-finding",
+      "capability": "Implements a minimal security repair and verifies it against the original vulnerability and legitimate behavior.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "debugging",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit verification modes, bypass and regression challenges, least-change repair, and separate stage authorization.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Explicit verification modes, bypass and regression challenges, least-change repair, and separate stage authorization.",
+      "e2_references": [],
+      "evidence": "Read full body: Objective, Verification Mode, Patch Contract, Implementation Workflow, Review the fix, Workbench Remediation Stages, Outcome and Output Contract, Hard Rules. E2 check: skills/security-engineering/SKILL.md, skills/debugging/SKILL.md, skills/testing-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/propose-security-hardening/SKILL.md",
+      "name": "propose-security-hardening",
+      "capability": "Develops structural security recommendations grounded in source evidence and compares alternatives and residual risk.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "architecture-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Compare system-level approaches with local fixes, control ownership, residual risk, migration cost, and evidence that could change the choice.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Compare system-level approaches with local fixes, control ownership, residual risk, migration cost, and evidence that could change the choice.",
+      "e2_references": [],
+      "evidence": "Read full body: Evidence and scope, Develop the recommendation, Output, Implementation. E2 check: skills/security-engineering/SKILL.md and skills/architecture-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/publish-findings/SKILL.md",
+      "name": "publish-findings",
+      "capability": "Imports third-party scanner results into a workbench and publishes approved selections to a security service.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Extensive Codex workbench and named scanner/provider import instructions.",
+      "e2_references": [],
+      "evidence": "Read full body: Select the evidence, SonarQube Cloud issues, Import locally, Publish to Cloud. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/codex-security/skills/resolve-dependency-alert/SKILL.md",
+      "name": "resolve-dependency-alert",
+      "capability": "Traces vulnerable package alerts through dependency manifests and checks upgrade or mitigation options.",
+      "depth": "content",
+      "e2_skills": [
+        "dependency-engineering",
+        "vulnerability-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Identify every direct/transitive and platform-specific copy, verify affected ranges/backports, and distinguish checkout evidence from deployed status.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Identify every direct/transitive and platform-specific copy, verify affected ranges/backports, and distinguish checkout evidence from deployed status.",
+      "e2_references": [],
+      "evidence": "Read full body: Resolve a dependency alert, steps 1–3, reporting and evidence requirements. E2 check: skills/dependency-engineering/SKILL.md and skills/vulnerability-management/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/security-diff-scan/SKILL.md",
+      "name": "security-diff-scan",
+      "capability": "Reviews changed files for vulnerabilities and records findings with honest scope and validation status.",
+      "depth": "content",
+      "e2_skills": [
+        "secure-code-review"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Account for every changed or deleted file, distinguish changed-file scope from broader model scope, and record unresolved review work.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/secure-code-review/references/finding-contract-and-coverage.md. An incomplete scan must not be presented as a clean review; imported context cannot authorize new targets. Other suggested targets not integrated: security-engineering.",
+      "e2_references": [
+        "skills/secure-code-review/references/finding-contract-and-coverage.md"
+      ],
+      "evidence": "Read full body: Setup, Review, steps 1–6. E2 check: skills/security-engineering/SKILL.md and skills/secure-code-review/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/security-scan/SKILL.md",
+      "name": "security-scan",
+      "capability": "Audits a repository or selected paths for reachable, consequential vulnerabilities.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "security-testing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Target-binding, independent audit workflow, evidence-based validation, and transparent limitations for a whole-repository scan.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Target-binding, independent audit workflow, evidence-based validation, and transparent limitations for a whole-repository scan.",
+      "e2_references": [],
+      "evidence": "Read full body: Security Scan, Run the audit. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/threat-model-visualize/SKILL.md",
+      "name": "threat-model-visualize",
+      "capability": "Builds an interactive view from an existing threat model without assessing the application anew.",
+      "depth": "content",
+      "e2_skills": [
+        "threat-modeling"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A source-reconciled inventory, explicit authority alternatives, control ownership, and adversarial checking of the visual model against evidence.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Codex artifact and renderer-specific; do not infer deployed topology, controls, or reachability from documentation alone.",
+      "e2_references": [],
+      "evidence": "Read full body: sections 1–4 (Enumerate and validate the source; Compose from the validated inventory; Adversarial correctness review; Build and inspect the explorer). E2 check: skills/threat-modeling/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/threat-model/SKILL.md",
+      "name": "threat-model",
+      "capability": "Creates or reuses a repository threat model while respecting scope, policy, and snapshot identity.",
+      "depth": "content",
+      "e2_skills": [
+        "threat-modeling",
+        "architecture-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Version-aware model reuse, strict precedence for user-supplied policy, and isolation of per-scan models from shared caches.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Version-aware model reuse, strict precedence for user-supplied policy, and isolation of per-scan models from shared caches.",
+      "e2_references": [],
+      "evidence": "Read full body: Select the Model, Retain the Result. E2 check: skills/threat-modeling/SKILL.md and skills/architecture-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/track-findings/SKILL.md",
+      "name": "track-findings",
+      "capability": "Tracks validated findings in one approved destination with previews, approval gates, and readback.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Provider-specific Codex, Linear, Jira, and GitHub tracking; writes require destination-specific approval.",
+      "e2_references": [],
+      "evidence": "Read full body: Validate the source, Resolve the destination and access, Check conventions and duplicates, Preview the writes, Apply and verify. E2 check: skills/README.md catalogue; no related skill body matches."
+    },
+    {
+      "path": "plugins/codex-security/skills/triage-finding/SKILL.md",
+      "name": "triage-finding",
+      "capability": "Triage supplied vulnerability claims against scoped policy and static source evidence.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "vulnerability-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Separate confirmed, disproved, and unresolved claims; preserve provenance and identify the smallest fact that would resolve uncertainty.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Separate confirmed, disproved, and unresolved claims; preserve provenance and identify the smallest fact that would resolve uncertainty.",
+      "e2_references": [],
+      "evidence": "Read full body: Intake, Jira and Linear intake, GitHub intake, Normalize the inputs, Review the security policy, Assess the specific claim, Verdicts, Rank and route, Return the result. E2 check: skills/security-engineering/SKILL.md and skills/vulnerability-management/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/validation/SKILL.md",
+      "name": "validation",
+      "capability": "Assesses each candidate against attacker path, controls, evidence, and counterevidence.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "security-testing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Candidate-level dispositions, confidence, retained closure evidence, and clear separation of static conclusions from executed tests.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Candidate-level dispositions, confidence, retained closure evidence, and clear separation of static conclusions from executed tests.",
+      "e2_references": [],
+      "evidence": "Read full body: Assess the candidates, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/verify-fix/SKILL.md",
+      "name": "verify-fix",
+      "capability": "Checks whether a reported security flaw is fixed while preserving original behavior.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Verify the original exploit path and legitimate behavior separately, with explicit outcomes and proof-gap handling.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Verify the original exploit path and legitimate behavior separately, with explicit outcomes and proof-gap handling.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Use, Objective, Assessment Method, Verification Workflow, Result Contract. E2 check: skills/security-engineering/SKILL.md and skills/testing-engineering/SKILL.md (keyword search); skills/README.md."
+    },
+    {
+      "path": "plugins/codex-security/skills/vulnerability-writeup/SKILL.md",
+      "name": "vulnerability-writeup",
+      "capability": "Produces portable vulnerability reports with claims tied to source evidence and observed tests.",
+      "depth": "content",
+      "e2_skills": [
+        "security-engineering",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Separate source inspection, reproduction, and inference; validate affected-version claims and report limitations accurately.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Separate source inspection, reproduction, and inference; validate affected-version claims and report limitations accurately.",
+      "e2_references": [],
+      "evidence": "Read full body: Establish the evidence, Draft and review, Proofs of concept, Delivery. E2 check: skills/security-engineering/SKILL.md and skills/humanized-writing/SKILL.md (keyword search); skills/README.md."
+    }
+  ]
+}

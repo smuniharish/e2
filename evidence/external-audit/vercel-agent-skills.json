@@ -1,0 +1,168 @@
+{
+  "source_id": "vercel-agent-skills",
+  "repository": "vercel-labs/agent-skills",
+  "url": "https://github.com/vercel-labs/agent-skills",
+  "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "No repository licence",
+    "evidence": "https://github.com/vercel-labs/agent-skills",
+    "root_licence_files": [],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": true,
+    "notes": "Treated as all rights reserved; concepts only."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 445,
+    "skill_like_files": 10,
+    "skill_like_files_recorded": 9,
+    "records": 9,
+    "content_depth_records": 9
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "skills/composition-patterns/SKILL.md",
+      "name": "composition-patterns",
+      "capability": "Summarizes React component composition patterns and directs readers to detailed rules.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Reusable React component API patterns, including compound components, explicit variants, context boundaries, and state ownership.",
+      "decision": "integrated",
+      "rationale": "React 19 APIs must remain version-gated; the body points to rule files for details.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Apply, Rule Categories, Quick Reference, How to Use; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/deploy-to-vercel/SKILL.md",
+      "name": "deploy-to-vercel",
+      "capability": "Deploys projects to Vercel with preview defaults, team selection, linking, and status reporting.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Git pushes, project linking, deployments, and environment changes have external effects. Temporary deployments described as production URLs require careful warning and user consent; do not leak claim URLs.",
+      "e2_references": [],
+      "evidence": "Read full body: Gather Project State, Deploy Methods, No-Auth Fallback, Agent Notes, Output, Troubleshooting; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/react-best-practices/SKILL.md",
+      "name": "react-best-practices",
+      "capability": "Indexes React and Next.js performance guidance across data fetching, rendering, and bundle practices.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Framework-specific performance patterns for asynchronous waterfalls, bundle control, server work, rendering, and state updates.",
+      "decision": "integrated",
+      "rationale": "These are optimization heuristics; measure performance and validate advice against the framework and version in use.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Apply, Rule Categories, Quick Reference, How to Use; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/react-native-skills/SKILL.md",
+      "name": "react-native-skills",
+      "capability": "Indexes React Native and Expo guidance for lists, animation, navigation, UI, and configuration.",
+      "depth": "content",
+      "e2_skills": [
+        "mobile-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "React Native-specific list virtualization, native navigation, animations, safe-area behavior, and monorepo constraints.",
+      "decision": "integrated",
+      "rationale": "Prescriptive library recommendations such as FlashList or Expo packages require compatibility checks for the project.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Apply, Rule Categories, Quick Reference, How to Use; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/react-view-transitions/SKILL.md",
+      "name": "react-view-transitions",
+      "capability": "Implements React view transitions for page navigation, shared elements, and state changes.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "React-specific view-transition lifecycle, placement, type mapping, shared elements, fallbacks, and reduced-motion handling.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: React-specific view-transition lifecycle, placement, type mapping, shared elements, fallbacks, and reduced-motion handling.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Animate, Availability, Implementation Workflow, Core Concepts, Shared Elements, Common Patterns, Accessibility; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/vercel-cli-with-tokens/SKILL.md",
+      "name": "vercel-cli-with-tokens",
+      "capability": "Uses Vercel CLI with environment-based credentials for deployment and account operations.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery",
+        "secrets-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Credential lookup patterns include searching .env files and exposing values; do not print or disclose secret contents. Deployment, environment-variable, and plan operations can have external or financial side effects.",
+      "e2_references": [],
+      "evidence": "Read full body: Token, Project and Team, CLI Setup, Deploying, Environment Variables, Domains, Working Agreement, Troubleshooting; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/vercel-optimize/SKILL.md",
+      "name": "vercel-optimize",
+      "capability": "Runs a metrics-first Vercel audit and verifies evidence-backed performance recommendations.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering",
+        "cloud-cost-optimization",
+        "observability-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Entire workflow requires Vercel services, account scopes, paid observability features, and vendor scripts. It reads production metrics and may send dependency data externally; obtain approval and preserve scope. Temporary-directory commands conflict with this environment’s restrictions.",
+      "e2_references": [],
+      "evidence": "Read full body: doctrine, prerequisites, framework support, pipeline, recommendation rules, scanner rules, customer terms, failure copy; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/web-design-guidelines/SKILL.md",
+      "name": "web-design-guidelines",
+      "capability": "Audits specified interface files against a pinned Vercel web-interface checklist.",
+      "depth": "content",
+      "e2_skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A repeatable checklist-based review with concise file-and-line findings and a pinned source version.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A repeatable checklist-based review with concise file-and-line findings and a pinned source version.",
+      "e2_references": [],
+      "evidence": "Read full body: How It Works, Guidelines Source, Updating the Guidelines, Usage; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/writing-guidelines/SKILL.md",
+      "name": "writing-guidelines",
+      "capability": "Checks prose against an externally fetched Vercel writing handbook.",
+      "depth": "content",
+      "e2_skills": [
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A reproducible editorial review process with explicit, stable rules and file-level findings.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Rules are fetched live, so reviews can change over time and depend on external content; pin a version for reproducibility.",
+      "e2_references": [],
+      "evidence": "Read full body: How It Works, Guidelines Source, Usage; E2 check: skills/README.md catalogue only"
+    }
+  ]
+}

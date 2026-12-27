@@ -11,7 +11,7 @@ sources:
     compatibility: Per-folder licences vary; no files, scripts or assets imported.
     inspected:
       - https://github.com/anthropics/skills
-    integrated_into: [frontend-engineering, llm-evaluation]
+    integrated_into: [agent-engineering, frontend-engineering, llm-evaluation, testing-engineering]
   - id: openai-plugins
     licence: No repository root licence; some plugins carry their own
     licence_evidence: https://github.com/openai/plugins
@@ -29,7 +29,7 @@ sources:
     compatibility: Deprecated; superseded by openai-plugins. Concepts only.
     inspected:
       - https://github.com/openai/skills
-    integrated_into: []
+    integrated_into: [testing-engineering]
   - id: github-awesome-copilot
     licence: MIT
     licence_evidence: https://github.com/github/awesome-copilot/blob/main/LICENSE
@@ -38,7 +38,7 @@ sources:
     compatibility: Permissive; nothing reproduced, so no notice obligation is triggered.
     inspected:
       - https://github.com/github/awesome-copilot
-    integrated_into: [accessibility-engineering, container-engineering, domain-driven-design, frontend-engineering, infrastructure-as-code, kubernetes-engineering, python-engineering, rust-engineering, specification-driven-development, typescript-engineering]
+    integrated_into: [accessibility-engineering, agent-engineering, container-engineering, domain-driven-design, frontend-engineering, infrastructure-as-code, kubernetes-engineering, python-engineering, rust-engineering, specification-driven-development, typescript-engineering]
   - id: obra-superpowers
     licence: MIT
     licence_evidence: https://github.com/obra/superpowers/blob/main/LICENSE
@@ -103,7 +103,7 @@ sources:
     compatibility: Share-alike; no text reproduced.
     inspected:
       - https://cheatsheetseries.owasp.org/
-    integrated_into: [api-security, backend-engineering, container-kubernetes-security, frontend-engineering, identity-access-management, python-engineering, secrets-management, secure-code-review, security-testing, software-supply-chain-security, threat-modeling, typescript-engineering, vulnerability-management, web-application-security]
+    integrated_into: [api-security, backend-engineering, container-kubernetes-security, dotnet-engineering, frontend-engineering, identity-access-management, java-engineering, mongodb-engineering, mysql-engineering, python-engineering, redis-engineering, secrets-management, secure-code-review, security-testing, software-supply-chain-security, threat-modeling, typescript-engineering, vulnerability-management, web-application-security]
   - id: owasp-top10
     licence: CC BY-SA 4.0
     licence_evidence: https://owasp.org/www-project-top-ten/
@@ -130,7 +130,7 @@ sources:
     compatibility: Public-domain in the U.S.; independently authored anyway.
     inspected:
       - https://csrc.nist.gov/projects/ssdf
-    integrated_into: [cloud-platform-engineering, cloud-security, code-review, container-kubernetes-security, cryptography-engineering, dead-code-and-lifecycle, dependency-engineering, devops-delivery, embedded-systems, engineering-foundations, llm-agent-security, networking-engineering, release-engineering, safety-critical-engineering, secrets-management, security-engineering, security-incident-response, security-testing, software-supply-chain-security, testing-engineering, threat-modeling, vulnerability-management]
+    integrated_into: [cloud-platform-engineering, cloud-security, code-review, container-kubernetes-security, cryptography-engineering, dead-code-and-lifecycle, dependency-engineering, devops-delivery, embedded-systems, engineering-foundations, llm-agent-security, networking-engineering, secrets-management, security-engineering, security-incident-response, security-testing, software-supply-chain-security, testing-engineering, threat-modeling, vulnerability-management]
   - id: mitre-attack
     licence: MITRE ATT&CK terms of use (royalty-free; copies must carry MITRE notice)
     licence_evidence: https://attack.mitre.org/resources/legal-and-branding/terms-of-use/
@@ -148,7 +148,7 @@ sources:
     compatibility: Attribution licence; no text reproduced.
     inspected:
       - https://google.github.io/eng-practices/
-    integrated_into: [accessibility-engineering, algorithm-engineering, backend-engineering, clean-code, codebase-knowledge-acquisition, code-review, dead-code-and-lifecycle, engineering-foundations, problem-solving, quality-engineering, refactoring, requirements-engineering, rust-engineering, simplicity-engineering, specification-driven-development, technical-debt-management, testing-engineering]
+    integrated_into: [accessibility-engineering, backend-engineering, clean-code, code-review, codebase-knowledge-acquisition, dead-code-and-lifecycle, engineering-foundations, refactoring, rust-engineering, simplicity-engineering, specification-driven-development, technical-debt-management, testing-engineering]
   - id: kubernetes-docs
     licence: CC BY 4.0
     licence_evidence: https://github.com/kubernetes/website/blob/main/LICENSE
@@ -166,7 +166,7 @@ sources:
     compatibility: Facts and general methods only.
     inspected:
       - https://sre.google/workbook/table-of-contents/
-    integrated_into: [aws-engineering, azure-engineering, backend-engineering, capacity-planning, data-quality-engineering, debugging, disaster-recovery-engineering, incident-management, kubernetes-engineering, observability-engineering, platform-engineering, problem-solving, production-readiness, reliability-engineering, root-cause-analysis, statistical-analysis, stream-processing]
+    integrated_into: [aws-engineering, azure-engineering, backend-engineering, capacity-planning, data-quality-engineering, debugging, disaster-recovery-engineering, gcp-engineering, incident-management, kubernetes-engineering, observability-engineering, platform-engineering, production-readiness, release-engineering, reliability-engineering, root-cause-analysis, service-level-management, statistical-analysis, stream-processing]
   - id: aws-well-architected
     licence: Publisher documentation terms; not inspected
     licence_evidence: https://docs.aws.amazon.com/wellarchitected/latest/framework/
@@ -175,7 +175,7 @@ sources:
     compatibility: Facts and general methods only; several pages returned 404 during inspection.
     inspected:
       - https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
-    integrated_into: [architecture-engineering, aws-engineering, cloud-cost-optimization, cloud-platform-engineering, cloud-security, database-engineering, data-engineering, disaster-recovery-engineering, engineering-decisions, infrastructure-as-code, platform-engineering, postgresql-engineering, reliability-engineering, security-incident-response, storage-engineering]
+    integrated_into: [architecture-engineering, aws-engineering, cloud-cost-optimization, cloud-platform-engineering, cloud-security, data-engineering, database-engineering, disaster-recovery-engineering, engineering-decisions, infrastructure-as-code, platform-engineering, postgresql-engineering, production-readiness, reliability-engineering, security-incident-response, spark-engineering, storage-engineering]
   - id: azure-well-architected
     licence: Publisher documentation terms; not inspected
     licence_evidence: https://learn.microsoft.com/en-us/azure/well-architected/
@@ -212,3 +212,63 @@ sources:
     inspected:
       - https://pytorch.org/docs/stable/
     integrated_into: [computer-vision, deep-learning-engineering, model-serving-inference, numerical-methods, research-methodology, scientific-computing]
+  - id: cloudflare-skills
+    licence: Apache-2.0
+    licence_evidence: https://github.com/cloudflare/skills/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; vendor product skills reviewed for concepts only, none integrated.
+    inspected:
+      - https://github.com/cloudflare/skills
+      - evidence/external-audit/cloudflare-skills.json
+    integrated_into: []
+  - id: cloudflare-security-audit
+    licence: MIT
+    licence_evidence: https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; concepts only, nothing reproduced.
+    inspected:
+      - https://github.com/cloudflare/security-audit-skill/blob/main/skills/security-audit/SKILL.md
+      - evidence/external-audit/cloudflare-security-audit.json
+    integrated_into: [code-review, secure-code-review]
+  - id: microsoft-skills
+    licence: MIT
+    licence_evidence: https://github.com/microsoft/skills/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; mostly vendor SDK skills, concepts only.
+    inspected:
+      - https://github.com/microsoft/skills
+      - evidence/external-audit/microsoft-skills.json
+    integrated_into: []
+  - id: microsoft-code-review
+    licence: MIT
+    licence_evidence: https://github.com/microsoft/hve-core/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; concepts only, nothing reproduced.
+    inspected:
+      - https://github.com/microsoft/hve-core/blob/main/plugins/delivery/skills/git-workflow/SKILL.md
+      - evidence/external-audit/microsoft-code-review.json
+    integrated_into: [agent-engineering, code-review]
+  - id: erphq-mit-skills
+    licence: MIT
+    licence_evidence: https://github.com/erphq/skills/blob/main/LICENSE
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Permissive; concepts only, nothing reproduced.
+    inspected:
+      - https://github.com/erphq/skills
+      - evidence/external-audit/erphq-mit-skills.json
+    integrated_into: [account-management, accounts-payable, accounts-receivable, customer-onboarding, customer-success, general-ledger-period-close, inventory-management, production-planning, quoting-and-cpq, revenue-operations, sales-development, sales-operations, service-management, territory-and-account-planning, ticket-lifecycle]
+  - id: astdeniss-business-skills
+    licence: No repository licence
+    licence_evidence: https://github.com/astDeniss/business-skills
+    reproduction: none
+    treatment: independently_authored
+    compatibility: Treated as all rights reserved; concepts only. Licence uncertainty flagged for human review in evidence/external-audit.
+    inspected:
+      - https://github.com/astDeniss/business-skills
+      - evidence/external-audit/astdeniss-business-skills.json
+    integrated_into: []

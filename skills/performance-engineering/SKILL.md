@@ -174,6 +174,7 @@ Performance report with objective, workload model and assumptions, environment, 
 
 ## Related skills
 See the specialist routing table above; `testing-engineering` places performance tests in the overall test strategy.
+- `c-cpp-engineering` - native profiling with perf and valgrind tools, optimisation reports and C++ data-structure choices.
 
 ## Reference files
 - [Workload modelling and load testing](references/workload-and-load-testing.md) - workload model template, open versus closed generators, coordinated omission with a runnable demonstration, test plans for load, stress, spike and soak.

@@ -116,6 +116,7 @@ Cloud decision record, architecture diagram, IaC, threat model, cost model, SLOs
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.
+- Related skills": "- `gcp-engineering` - Google Cloud specialist: resource hierarchy, IAM and workload identity, Shared VPC, GKE and Cloud Run, data services, VPC Service Controls, DR and Terraform for Google Cloud.
 
 ## Reference files
 - [Cloud architecture reference](references/cloud-architecture-reference.md) - landing zone components and hierarchy across providers, tenancy patterns, region and zone selection scoring, guardrail starter set and a cross-provider pillar review checklist.

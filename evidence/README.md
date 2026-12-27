@@ -6,6 +6,12 @@ The evidence library separates source records from our interpretations and opera
 
 - `source-registry.yaml` — canonical source metadata, evidence category, domains, URL, redistribution status and caveats.
 - `skill-source-map.yaml` — source IDs connected to each skill.
+- `source-types.json` ? maps each registry `type` to one of eight evidence classes (legal-regulatory, normative-standard, official-technical-documentation, professional-guidance, empirical-research, vendor-recommendation, community-practice, e2-recommendation).
+- `claims.jsonl` ? claim-level traceability for significant recommendations: sources with exact document, version, section and access date; class; strength; verification; conflicts and supersession; human review and review dates. Checked by `e2 validate claims`.
+- `source-freshness.json` ? source lifecycle state and stable version metadata (commit SHA, release, edition, ETag, content hash). `e2 validate freshness` checks it offline; `e2 check-freshness --network` compares it with live sources and never edits records.
+- `third-party-sources.yaml` ? licence, licence evidence, inspected material and integrated skills for each third-party source.
+- `external-audit/` ? per-file inspection records for external skill repositories, with commit, inventory, depth, decision and rationale. `external-coverage-matrix.json` is generated from them by `e2 build-coverage-matrix` and checked by `e2 validate external`.
+- `expert-reviews.json` ? independent expert review states for priority domains. No review has yet been performed.
 - `EVIDENCE_MODEL.md` — evidence classification and anti-inflation policy.
 - `source-review-policy.md` — source curation, versioning and retirement procedure.
 - `e2 check-sources` (`cargo run -- check-sources`) — offline URL metadata validation and optional remote reachability checks.

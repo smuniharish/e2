@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+### Added (knowledge completeness and production-readiness remediation)
+- Eleven specialist skills justified by `audit/technology-coverage.json`: `java-engineering` (Java and Kotlin), `go-engineering`, `c-cpp-engineering`, `dotnet-engineering`, `gcp-engineering`, `mongodb-engineering`, `mysql-engineering`, `redis-engineering`, `partitioned-nosql-engineering` (Cassandra and DynamoDB), `kafka-engineering` and `spark-engineering`, each with references and baseline, edge-case and tradeoff scenarios. Flink is a `stream-processing` reference. Other assessed technologies are deferred with reasons in the roadmap.
+- References from the external audit: MCP tool servers and agent change hygiene (`agent-engineering`), browser QA evidence (`testing-engineering`) and a security finding contract (`secure-code-review`).
+- `skills/routing.json`: nine-layer routing graph with parents and selection signals for every specialist.
+- Evidence: evidence classes (`source-types.json`), claim-level traceability (`claims.jsonl`), source lifecycle and freshness records (`source-freshness.json`), per-file external audit records for 14 skill repositories (`external-audit/`) with a generated coverage matrix, expert review governance (`expert-reviews.json`, no reviews performed yet), and new registry and third-party records including the MCP specification.
+- `audit/gap-register.json`: the remediation gap register with owner area, severity, correction, verification and status.
+- CLI: `e2 validate` gains `routing`, `external`, `claims`, `freshness`, `reviews`, `audit` and `docs`; new commands `e2 counts [--write]`, `e2 build-coverage-matrix` and `e2 check-freshness [--network] [--report]`. `e2 score` records run metadata, hard-gate verdicts and evaluation maturity. Existing commands and exit codes are unchanged.
+- Checks for playbook/workflow drift, workflow completion records and handoffs, sector and jurisdiction mappings, and a 20 KB `SKILL.md` limit. The exporter refuses symlinks inside source skills.
+- 13 regression tests; CI export smoke test for all four targets; the scheduled source workflow now also uploads a freshness report.
+- Protocol sections on host enforcement limits, agent safety boundaries and conflict resolution; every entry point and adapter now loads `professional-foundations` before `engineering-foundations`.
+
+### Changed
+- Corrected inconsistent foundation routing across `AGENTS.md`, the protocol, the skills index, the selection guide and adapters.
+- README and implementation status now use generated inventory counts and distinguish implemented, validated, tested and independently reviewed work.
+
 ### Added
 - Rule strength: every core practice is marked **Must** (gate, never compromised), **Should** (default, deviations reported) or **Consider** (judgement), derived from its evidence class. The validator and tests check the labels against the evidence; they do not check or enforce agent behaviour.
 - `humanized-writing` skill for plain, specific and accurate documentation and user-facing text.

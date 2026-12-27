@@ -1,0 +1,422 @@
+{
+  "source_id": "cloudflare-skills",
+  "repository": "cloudflare/skills",
+  "url": "https://github.com/cloudflare/skills",
+  "commit": "632f781b4a1f889050af7dbf70e83375135ba1ad",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "Apache-2.0",
+    "evidence": "https://github.com/cloudflare/skills/blob/main/LICENSE",
+    "root_licence_files": [
+      "LICENSE"
+    ],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": false,
+    "notes": "Permissive; vendor product skills reviewed for concepts only, none integrated."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 260,
+    "skill_like_files": 25,
+    "skill_like_files_recorded": 25,
+    "records": 25,
+    "content_depth_records": 0
+  },
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "skills/agents-sdk/SKILL.md",
+      "name": "agents-sdk",
+      "capability": "Guides development with Cloudflare’s Agents SDK, including durable state, scheduled work, tool integrations, and approvals.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "distributed-systems"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare Agents SDK bindings, lifecycle, persistence, or SDK-specific testing guidance.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "SDK details can change; the file appropriately prioritizes current documentation.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/artifacts/SKILL.md",
+      "name": "artifacts",
+      "capability": "Explains Cloudflare’s repository artifact binding, Git operations, concurrency, error handling, and verification.",
+      "depth": "metadata",
+      "e2_skills": [
+        "distributed-systems",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare artifact binding or its disposable-handle and remote-push workflows.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Distinguishes general Git guidance from product-specific binding behavior.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/basin/SKILL.md",
+      "name": "basin",
+      "capability": "A short Basin product rebrand note and workflow selector; it is not a substantive technical guide.",
+      "depth": "metadata",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Stub-like product navigation rather than reusable engineering practices.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/cf-cli/SKILL.md",
+      "name": "cf-cli",
+      "capability": "Covers Cloudflare CLI setup, authentication, command selection, output interpretation, and cautious resource changes.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "secrets-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No `cf` command syntax, Cloudflare authentication flow, or product-specific dry-run guidance.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Explicitly warns that destructive flags can remove resources; CLI behavior is version-sensitive.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/cloudflare-app-bootstrap/SKILL.md",
+      "name": "cloudflare-app-bootstrap",
+      "capability": "Bootstraps a Cloudflare application by reusing the project, provisioning only needed resources, managing configuration, and checking a request.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "secrets-management",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare bootstrap and resource-provisioning workflow.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Correctly distinguishes local resources from remote provisioning and cautions around configuration changes.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/cloudflare-email-service/SKILL.md",
+      "name": "cloudflare-email-service",
+      "capability": "Selects and implements Cloudflare email sending or inbound routing, with setup, delivery, and configuration references.",
+      "depth": "metadata",
+      "e2_skills": [
+        "api-engineering",
+        "privacy-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare email-service bindings, API, or routing workflow.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Vendor-specific delivery and DNS configuration; consult current references.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/cloudflare-one-migrations/SKILL.md",
+      "name": "cloudflare-one-migrations",
+      "capability": "Assesses migrations from network-access vendors to Cloudflare One and maps policies while preserving review and pilot controls.",
+      "depth": "metadata",
+      "e2_skills": [
+        "identity-access-management",
+        "cloud-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No vendor-specific policy mapping or migration validation workflow.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Appropriately rejects broad automatic rules and requires approval before disabling stale policies.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/cloudflare-one/SKILL.md",
+      "name": "cloudflare-one",
+      "capability": "Configures Cloudflare One private networking, access policies, device posture, DNS, and security troubleshooting.",
+      "depth": "metadata",
+      "e2_skills": [
+        "identity-access-management",
+        "cloud-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare One configuration semantics, policy validation prompts, or product troubleshooting.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Several policy and product behaviors are version-sensitive; verify against current documentation.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/cloudflare/SKILL.md",
+      "name": "cloudflare",
+      "capability": "Routes Cloudflare product choices and troubleshooting, emphasizing current documentation and project-specific verification.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "debugging"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare product-selection map or Cloudflare-specific diagnostics.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Sound advice to investigate origin failures rather than assume the proxy is responsible.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/durable-objects/SKILL.md",
+      "name": "durable-objects",
+      "capability": "Guides Cloudflare Durable Objects design, bindings, storage, lifecycle, and deployment.",
+      "depth": "metadata",
+      "e2_skills": [
+        "distributed-systems",
+        "database-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Durable Objects architecture or Cloudflare-specific storage and migration practices.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Product-specific operational details should be checked against current documentation.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/flagship/SKILL.md",
+      "name": "flagship",
+      "capability": "Provides Cloudflare Flagship product guidance and its setup or usage workflow.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Flagship product-specific setup and operational guidance.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Vendor and product-specific.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/frameworks-on-cloudflare/SKILL.md",
+      "name": "frameworks-on-cloudflare",
+      "capability": "Routes web framework projects to the appropriate Cloudflare deployment approach.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare framework compatibility or deployment routing.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Framework support changes; consult up-to-date compatibility information.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/gateway-workers/SKILL.md",
+      "name": "gateway-workers",
+      "capability": "Guides use of Cloudflare Gateway Workers for request handling and policy integration.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-security",
+        "api-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Gateway Workers product configuration or deployment guidance.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Vendor-specific behavior should not be generalized to other gateways.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/k2/SKILL.md",
+      "name": "k2",
+      "capability": "Explains Cloudflare K2 product setup and use.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No K2-specific setup or operational practices.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Product-specific guidance; confirm current product status and documentation.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/nextjs-on-cloudflare/SKILL.md",
+      "name": "nextjs-on-cloudflare",
+      "capability": "Guides deploying Next.js applications on Cloudflare’s runtime and platform.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare-specific Next.js runtime compatibility and deployment workflow.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Runtime compatibility and framework support can change.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/programmable-flow-protection/SKILL.md",
+      "name": "programmable-flow-protection",
+      "capability": "Covers Cloudflare programmable flow protection configuration and usage.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No product-specific flow protection configuration and evaluation guidance.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Vendor-specific security controls require current documentation and local policy review.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/sandbox-migrate-to-next/SKILL.md",
+      "name": "sandbox-migrate-to-next",
+      "capability": "Describes migrating Cloudflare Sandbox projects to the next version.",
+      "depth": "metadata",
+      "e2_skills": [
+        "release-engineering",
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Cloudflare Sandbox migration steps or compatibility checks.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Version-specific migration advice should be validated against current release documentation.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/sandbox-next/SKILL.md",
+      "name": "sandbox-next",
+      "capability": "Guides development with the next version of Cloudflare Sandbox.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "container-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Sandbox-specific APIs, setup, or verification workflow.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Product-specific and subject to change.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/sandbox-stable/SKILL.md",
+      "name": "sandbox-stable",
+      "capability": "Guides development with the stable Cloudflare Sandbox offering.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "container-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Sandbox-specific APIs, setup, or operational verification.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Product-specific; avoid assuming stable and next-version behavior is interchangeable.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/turnstile-spin/SKILL.md",
+      "name": "turnstile-spin",
+      "capability": "Covers Cloudflare Turnstile integration with the Spin development environment.",
+      "depth": "metadata",
+      "e2_skills": [
+        "web-application-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "No Turnstile or Spin integration instructions.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Integration details are specific to vendor products.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/web-perf/SKILL.md",
+      "name": "web-perf",
+      "capability": "Guides web performance measurement and optimization in Cloudflare-hosted applications.",
+      "depth": "metadata",
+      "e2_skills": [
+        "performance-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Cloudflare-specific cache and delivery performance workflows; general web measurement is already covered.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Do not treat edge caching as a substitute for diagnosing origin performance.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/workers-best-practices/SKILL.md",
+      "name": "workers-best-practices",
+      "capability": "Summarizes Cloudflare Workers design, configuration, and deployment practices.",
+      "depth": "metadata",
+      "e2_skills": [
+        "backend-engineering",
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Workers-specific runtime constraints, bindings, and deployment practices.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Some runtime advice is platform-dependent and should not be generalized.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/workers-development/SKILL.md",
+      "name": "workers-development",
+      "capability": "Supports building and testing applications on the Cloudflare Workers runtime.",
+      "depth": "metadata",
+      "e2_skills": [
+        "backend-engineering",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Workers runtime APIs, local development, and platform-specific verification.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Runtime and tooling details are vendor-specific.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/workers-profiling/SKILL.md",
+      "name": "workers-profiling",
+      "capability": "Profiles Cloudflare Workers to identify execution and resource bottlenecks.",
+      "depth": "metadata",
+      "e2_skills": [
+        "performance-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Workers-specific profiling tools and interpretation of platform constraints.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Do not infer production behavior from profiling conditions that differ from deployment.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    },
+    {
+      "path": "skills/wrangler/SKILL.md",
+      "name": "wrangler",
+      "capability": "Uses Wrangler to configure, develop, and deploy Cloudflare Workers projects.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Wrangler commands, configuration, and Cloudflare deployment workflows.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Keep commands aligned to the project’s pinned Wrangler version.",
+      "e2_references": [],
+      "evidence": "metadata only (frontmatter and listing)"
+    }
+  ]
+}

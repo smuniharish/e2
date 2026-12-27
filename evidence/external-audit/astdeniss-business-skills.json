@@ -1,0 +1,1201 @@
+{
+  "source_id": "astdeniss-business-skills",
+  "repository": "astDeniss/business-skills",
+  "url": "https://github.com/astDeniss/business-skills",
+  "commit": "208245b7066f1101b09fbfd728a53717a47837d4",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "No repository licence",
+    "evidence": "https://github.com/astDeniss/business-skills",
+    "root_licence_files": [],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": true,
+    "notes": "Treated as all rights reserved; concepts only. Licence uncertainty flagged for human review in evidence/external-audit."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 71,
+    "skill_like_files": 69,
+    "skill_like_files_recorded": 69,
+    "records": 69,
+    "content_depth_records": 69
+  },
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "ab-testing/SKILL.md",
+      "name": "ab-testing",
+      "capability": "Plans and reads randomized experiments: hypothesis, single decision metric, power and duration math, veto metrics, sample-split sanity checks and ship/kill rules.",
+      "depth": "content",
+      "e2_skills": [
+        "statistical-analysis",
+        "digital-marketing",
+        "data-analytics"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Possibly weaker in E2: explicit runtime-too-long decision branch (raise MDE, move metric upstream, or skip testing) and a week-1 vs later-weeks novelty decay comparison as a readout step; low-traffic alternatives such as painted-door tests.",
+      "decision": "covered-by-existing",
+      "rationale": "Default baselines (2-3% ecommerce, 20-30% signup) and MDE defaults are unsourced heuristics; 16*p(1-p)/d^2 is a valid approximation for alpha 0.05/80% power. Names vendor tools (Optimizely, GrowthBook) as examples only. Peeking inflation figure (25-40%) is plausible but uncited.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11); Frameworks & templates (Hypothesis template, Sample size quick reference, SRM chi-square check, Test Plan template, Decision matrix, Analysis Readout); Output format; Quality checklist; Common mistakes. E2 check: grep 'sample ratio mismatch','SRM','peeking','guardrail metric','novelty','minimum detectable' -> statistical-analysis/SKILL.md, statistical-analysis/references/experiment-ab-analysis.md, digital-marketing/references/measurement-and-experimentation.md, data-analytics/SKILL.md."
+    },
+    {
+      "path": "ad-copywriting/SKILL.md",
+      "name": "ad-copywriting",
+      "capability": "Produces paid-ad text for search and social placements with counted length limits, angle and hook inventories, one-variable variant grids and pre-submission policy screening.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "content-marketing",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 lacks an ad-creative craft workflow: angle-vs-hook inventory, counting characters against per-placement field limits and truncation folds, combinability of mix-and-match search headlines, CTA verb matched to button label, one-variable-per-variant matrix, and a pre-launch ad policy screen (personal-attribute wording, restricted categories, unsubstantiated superlatives, competitor trademarks).",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 lacks an ad-creative craft workflow: angle-vs-hook inventory, counting characters against per-placement field limits and truncation folds, combinability of mix-and-match search headlines, CTA verb matched to button label, one-variable-per-variant matrix, and a pre-launch ad policy screen (personal-attribute wording, restricted categories, unsubstantiated superlatives, competitor trademarks).",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8); Frameworks & templates (Angle inventory, Copy formulas, Template 1 Google RSA, Template 2 Meta ad, Template 3 Variant test matrix, CTA selection guide); Output format; Quality checklist; Common mistakes. E2 check: grep 'character limit','responsive search','ad policy','creative test','substantiat','special ad','paid search' -> only digital-marketing/SKILL.md, marketing-strategy/SKILL.md (creative test), content-marketing substantiation; no ad-copy limits or policy screen."
+    },
+    {
+      "path": "affiliate-program/SKILL.md",
+      "name": "affiliate-program",
+      "capability": "Designs a performance-paid referral partner scheme: payout economics vs margin and acquisition cost, attribution windows, abuse-resistant terms, tracking tests, recruitment, tiers and fraud policing.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "partnerships-alliances",
+        "legal-contract-management",
+        "marketing-operations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 mentions affiliate programmes and disclosure but lacks: payout ceiling derived from margin and paid CAC, refund-aligned commission lock and clawback, clauses banning brand-keyword bidding, code leakage, self-referral and cookie stuffing, coupon-site incrementality proxy, server-side conversion tracking verified with test orders (normal, expired window, refund), and an escalating enforcement ladder with evidence logging.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 mentions affiliate programmes and disclosure but lacks: payout ceiling derived from margin and paid CAC, refund-aligned commission lock and clawback, clauses banning brand-keyword bidding, code leakage, self-referral and cookie stuffing, coupon-site incrementality proxy, server-side conversion tracking verified with test orders (normal, expired window, refund), and an escalating enforcement ladder with evidence logging.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12); Frameworks & templates (Commission benchmark table, Program terms clause pack, Platform selection guide, Recruitment pitch, Activation sequence, Health dashboard spec, Fraud enforcement ladder, Worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'affiliate','brand bidding','FTC','cookie stuffing' -> digital-marketing/SKILL.md (scope line only), content-marketing/SKILL.md (disclosure), legal-contract-management; no hits for brand bidding or cookie stuffing."
+    },
+    {
+      "path": "analytics-reporting/SKILL.md",
+      "name": "analytics-reporting",
+      "capability": "Builds recurring audience-specific performance reports with a tiered metric set, period comparisons, noise-band anomaly flagging, ordered cause checks and owner-dated recommendations.",
+      "depth": "content",
+      "e2_skills": [
+        "data-analytics",
+        "digital-marketing",
+        "marketing-operations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 data-analytics covers decision framing, is-it-real checks and vanity metrics; weaker on a recurring-report operating pattern: frozen versioned templates, follow-up of prior period actions, explicit confidence labels for anomaly causes (confirmed/likely/investigating), North Star-driver-diagnostic hierarchy, and pairing percent changes with absolute values on small bases.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 data-analytics covers decision framing, is-it-real checks and vanity metrics; weaker on a recurring-report operating pattern: frozen versioned templates, follow-up of prior period actions, explicit confidence labels for anomaly causes (confirmed/likely/investigating), North Star-driver-diagnostic hierarchy, and pairing percent changes with absolute values on small bases.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (3-tier metric hierarchy, What/So What/Now What, Weekly report template, Monthly report template, anomaly worked example, Vanity swap table); Output format; Quality checklist; Common mistakes. E2 check: grep 'vanity metric','what happened','North Star','so what' and Select-String data-analytics/SKILL.md lines 32,47,55,93,103,116."
+    },
+    {
+      "path": "blog-writing/SKILL.md",
+      "name": "blog-writing",
+      "capability": "Takes a search-targeted article from results-page review and angle choice through outline sign-off, skimmable drafting, separate cutting edit, and on-page metadata package.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "search-engine-optimization",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 covers intent, people-first content and editorial ops but lacks an article production workflow: live results-page format matching and gap finding, choosing one differentiation lever, answer-first block for snippet capture, outline approval gate, distinct cut-by-percentage edit pass with a filler find-list, blocking author-input slots for firsthand evidence, and a title/meta/slug/link/alt-text pre-publish package.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 covers intent, people-first content and editorial ops but lacks an article production workflow: live results-page format matching and gap finding, choosing one differentiation lever, answer-first block for snippet capture, outline approval gate, distinct cut-by-percentage edit pass with a filler find-list, blocking author-input slots for firsthand evidence, and a title/meta/slug/link/alt-text pre-publish package.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9); Frameworks & templates (Outline Template, Intro formulas, Conclusion Formula, Post-type benchmarks, Title tag formula bank, SERP gap worked example, Skimmability rules, Edit-pass list); Output format; Quality checklist; Common mistakes. E2 check: grep 'SERP','featured snippet','E-E-A-T','meta description' (no hits); 'search intent','people-first|helpful','title' in search-engine-optimization/SKILL.md and content-marketing/SKILL.md."
+    },
+    {
+      "path": "brand-messaging/SKILL.md",
+      "name": "brand-messaging",
+      "capability": "Creates a verbal brand system: positioning variants, one umbrella promise with three proven pillars, voice traits with guardrails, context tone table, multi-length company descriptions and slogan exploration.",
+      "depth": "content",
+      "e2_skills": [
+        "brand-management",
+        "product-marketing",
+        "corporate-communications",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 brand-management and product-marketing cover promise, positioning, voice guidelines and a message house (product-marketing/references/positioning-and-claims.md) but not: 'X but not Y' voice guardrails with on/off-voice sentence pairs, tone dial table including negative contexts (errors, billing), nested company descriptions at three lengths kept consistent, method-labelled slogan generation with screening test and trademark check, competitor-swap test, and stress-testing the guide by drafting a real artifact.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 brand-management and product-marketing cover promise, positioning, voice guidelines and a message house (product-marketing/references/positioning-and-claims.md) but not: 'X but not Y' voice guardrails with on/off-voice sentence pairs, tone dial table including negative contexts (errors, billing), nested company descriptions at three lengths kept consistent, method-labelled slogan generation with screening test and trademark check, competitor-swap test, and stress-testing the guide by drafting a real artifact.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8); Frameworks & templates (Moore positioning statement, Messaging house template, Voice attribute do/don't, Tone-by-context table, Tagline test); Output format; Quality checklist; Common mistakes. E2 check: grep 'positioning statement' -> product-marketing/SKILL.md, references/positioning-and-claims.md; 'tagline','value proposition' no hits in marketing skills; 'message house' found in product-marketing/SKILL.md line 123 (references/positioning-and-claims.md); 'brand voice|verbal identity' -> brand-management/SKILL.md lines 12,44,47."
+    },
+    {
+      "path": "business-plan/SKILL.md",
+      "name": "business-plan",
+      "capability": "Drafts lean or full venture plans tailored to lender, equity or internal readers, covering model canvas, two-way market sizing, operations capacity, financial summary, risks and assumptions log.",
+      "depth": "content",
+      "e2_skills": [
+        "entrepreneurship-fundraising",
+        "business-model-design",
+        "market-research",
+        "financial-planning-analysis",
+        "governance-risk-compliance"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 entrepreneurship-fundraising covers business plans, models and use of funds; missing or weak: audience tailoring matrix (lender repayment vs investor growth vs internal decision), lender debt-service coverage check, reconciling revenue against operational capacity and against acquisition budget, reconciling top-down vs bottom-up sizing, and a single assumptions log matching every labelled assumption.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 entrepreneurship-fundraising covers business plans, models and use of funds; missing or weak: audience tailoring matrix (lender repayment vs investor growth vs internal decision), lender debt-service coverage check, reconciling revenue against operational capacity and against acquisition budget, reconciling top-down vs bottom-up sizing, and a single assumptions log matching every labelled assumption.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9); Frameworks & templates (Business Model Canvas, Lean one-page plan, Full plan outline, exec summary worked example, Risk register, financial summary table, Audience tailoring matrix); Output format; Quality checklist; Common mistakes. E2 check: grep 'business model canvas|lean canvas','DSCR','use of funds','risk register','bottom-up' -> entrepreneurship-fundraising/SKILL.md lines 12,65,96; business-model-design/SKILL.md; market-research/references/market-sizing-and-pricing-research.md; governance-risk-compliance/references/risk-register-and-scoring.md."
+    },
+    {
+      "path": "case-studies/SKILL.md",
+      "name": "case-studies",
+      "capability": "Runs the customer success story pipeline: candidate scoring, metric-hunting interviews, before/during/after narrative, quote curation, multi-format derivatives and customer sign-off.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "product-marketing",
+        "customer-success"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 requires written permissions and genuine case studies but lacks the workflow: candidate scoring rubric, mining internal data before interview, sending number questions ahead, tagging transcripts for metrics/quotes/pain, metrics table with source and confirmation status, quote-editing rules (no splicing, edited quotes re-approved), single consolidated customer review, ranges or anonymisation when numbers are withheld, and identical numbers across formats.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 requires written permissions and genuine case studies but lacks the workflow: candidate scoring rubric, mining internal data before interview, sending number questions ahead, tagging transcripts for metrics/quotes/pain, metrics table with source and confirmation status, quote-editing rules (no splicing, edited quotes re-approved), single consolidated customer review, ranges or anonymisation when numbers are withheld, and identical numbers across formats.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11); Frameworks & templates (Candidate Scoring Rubric, Interview Guide template, Before/During/After arc, Quote Curation Rules, One-pager template, Approval Request email); Output format; Quality checklist; Common mistakes. E2 check: grep 'case stud','testimonial','written (approval|consent|permission)' -> content-marketing/SKILL.md lines 12,35,37,73,90; product-marketing/references/positioning-and-claims.md line 73."
+    },
+    {
+      "path": "churn-prevention/SKILL.md",
+      "name": "churn-prevention",
+      "capability": "Builds a retention system: simple back-tested account health score, event alerts with owners and response times, reason-matched save offers, fair self-serve cancellation, exit questions and staged win-back.",
+      "depth": "content",
+      "e2_skills": [
+        "customer-success",
+        "account-management",
+        "pricing-revenue-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 customer-success has health scoring maths, validation and an ethics note on cancellation; missing: reason-to-save-play matrix with concession ladder and walk-away point, pause/downgrade before discount, cancellation flow spec (single counter-offer, equal-prominence decline, confirm end date and data retention), in-flow exit reason picker not gating cancellation, reason-segmented win-back timing with suppression rules, and early-vs-mature churn triage routing to onboarding.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 customer-success has health scoring maths, validation and an ethics note on cancellation; missing: reason-to-save-play matrix with concession ladder and walk-away point, pause/downgrade before discount, cancellation flow spec (single counter-offer, equal-prominence decline, confirm end date and data retention), in-flow exit reason picker not gating cancellation, reason-segmented win-back timing with suppression rules, and early-vs-mature churn triage routing to onboarding.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (Steps 1-8: diagnose, health score, risk signals, save plays, cancellation flow, exit survey, win-back, instrument); Frameworks & templates (Reason-to-play matrix, Health score template, Reactive save email, In-flow save screen, Day-60 win-back email, Exit survey Q1); Output format; Quality checklist; Common mistakes. E2 check: grep 'health score' -> customer-success/SKILL.md, references/health-scoring-and-retention-maths.md (line 138 ethics); 'win-back','cancellation flow','dark pattern','exit survey','save play' -> no relevant hits."
+    },
+    {
+      "path": "cold-email-outreach/SKILL.md",
+      "name": "cold-email-outreach",
+      "capability": "Plans and writes outbound prospect email campaigns: executable targeting filters, personalisation tier, short multi-step sequence, sending ramp and authentication guardrails, reply handling and diagnostics.",
+      "depth": "content",
+      "e2_skills": [
+        "sales-development",
+        "digital-marketing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 sales-development covers ICP, lawful sourcing, suppression, opt-out and cadence limits; missing craft and operations detail: personalisation tier choice by list size and deal value, relevance test for first lines (recent/specific/relevant, competitor-swap), distinct purpose per sequence step and gracious breakup, interest-first call to action, separate sending domain with authentication and gradual volume ramp, list verification and bounce/complaint kill-switch thresholds, and open-vs-reply diagnostic routing.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 sales-development covers ICP, lawful sourcing, suppression, opt-out and cadence limits; missing craft and operations detail: personalisation tier choice by list size and deal value, relevance test for first lines (recent/specific/relevant, competitor-swap), distinct purpose per sequence step and gracious breakup, interest-first call to action, separate sending domain with authentication and gradual volume ramp, list verification and bounce/complaint kill-switch thresholds, and open-vs-reply diagnostic routing.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9); Frameworks & templates (3x3 research rule, Trigger-event menu, PPP body, CTA ladder, Email 1-4 templates, first-line examples, Subject line bank, Reply-handling scripts, Volume ramp table, worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'DMARC','warm-up','CAN-SPAM|GDPR','trigger event','sequence' and Select-String sales-development/SKILL.md lines 15,30,31,38-44,52-53."
+    },
+    {
+      "path": "community-management/SKILL.md",
+      "name": "community-management",
+      "capability": "Creates a social engagement operations manual: per-channel reply targets, public reply voice, comment and DM triage lanes, moderation strike rules, escalation tiers, creator-content permissions and pile-on response.",
+      "depth": "content",
+      "e2_skills": [
+        "corporate-communications",
+        "digital-marketing",
+        "customer-support",
+        "brand-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 has crisis communications (holding statements, severity triage) and customer support, but no social community operations: channel response targets bounded by staffed hours, complaint vs bad-faith decision rule, public-exchange cap before moving private, moderation strike ladder with logged evidence and protection of legitimate criticism, responder authority limits (no liability admission, goodwill cap), user-content reuse consent with stricter written grant for paid use, sensitive-disclosure escalation with crisis-line pointer, and pausing scheduled posts at crisis onset.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 has crisis communications (holding statements, severity triage) and customer support, but no social community operations: channel response targets bounded by staffed hours, complaint vs bad-faith decision rule, public-exchange cap before moving private, moderation strike ladder with logged evidence and protection of legitimate criticism, responder authority limits (no liability admission, goodwill cap), user-content reuse consent with stricter written grant for paid use, sensitive-disclosure escalation with crisis-line pointer, and pausing scheduled posts at crisis onset.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (SLA benchmarks, HEARD framework, Public triage matrix, DM triage routing, Worked reply examples, Tone guide, Escalation matrix, UGC rights request, Crisis holding statement, first-hour checklist, Post-crisis review, Moderation log); Output format; Quality checklist; Common mistakes. E2 check: grep 'moderation','user-generated|UGC' (no marketing hits), 'holding statement' -> corporate-communications/SKILL.md line 39 and references/crisis-communications-playbook.md; 'community' -> digital-marketing, content-marketing."
+    },
+    {
+      "path": "competitor-analysis/SKILL.md",
+      "name": "competitor-analysis",
+      "capability": "Produces a decision-framed rival teardown: three-ring competitor set, evidence-graded feature and normalized pricing grids, messaging claim audit, two-axis map, one-page sales cards and refresh cadence.",
+      "depth": "content",
+      "e2_skills": [
+        "product-marketing",
+        "market-research",
+        "pricing-revenue-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 product-marketing covers battlecards (with last-verified date), win/loss and lawful competitive intelligence; missing: four-state evidence grading for feature grids (full/partial/absent/unverified) with buyer-sourced criteria, normalized like-for-like pricing scenario with capture dates, unique/contested/conceded claim audit of own messaging, positioning-map axis selection test with opportunity-vs-trap check for empty quadrants, and an owned weekly/monthly/quarterly/trigger refresh cadence.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 product-marketing covers battlecards (with last-verified date), win/loss and lawful competitive intelligence; missing: four-state evidence grading for feature grids (full/partial/absent/unverified) with buyer-sourced criteria, normalized like-for-like pricing scenario with capture dates, unique/contested/conceded claim audit of own messaging, positioning-map axis selection test with opportunity-vs-trap check for empty quadrants, and an owned weekly/monthly/quarterly/trigger refresh cadence.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (Three-ring framework, Feature matrix legend, Feature & pricing matrix template, Messaging teardown row, Battlecard template, positioning map worked example, SEO/ads capture sheet, Monitoring plan, Claims audit example); Output format; Quality checklist; Common mistakes. E2 check: grep 'battlecard','competitive intelligence','positioning map','win/loss' -> product-marketing/SKILL.md lines 14,15,52,53,76,83,103; market-research/SKILL.md."
+    },
+    {
+      "path": "content-repurposing/SKILL.md",
+      "name": "content-repurposing",
+      "capability": "Splits one substantial source asset into scored atomic ideas, rewrites each natively for several channels with alternative openers, staggers release and tracks per-derivative results for recycling.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "digital-marketing"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "No E2 repurposing workflow: idea-card extraction map with standalone-strength and tension scoring, thin-source detection, format assignment by idea type, rewrite-not-trim rule across channels, multiple opener variants per piece, minimum spacing between same-idea posts, derivative-level IDs and UTM content tagging, and winner/retry/retire decisions relative to account median.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: No E2 repurposing workflow: idea-card extraction map with standalone-strength and tension scoring, thin-source detection, format assignment by idea type, rewrite-not-trim rule across channels, multiple opener variants per piece, minimum spacing between same-idea posts, derivative-level IDs and UTM content tagging, and winner/retry/retire decisions relative to account median.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11); Frameworks & templates (Extraction map, one idea three platforms example, thread example, video script example, Pillar yield table, Hook type menu, Thread skeleton, Carousel skeleton); Output format; Quality checklist; Common mistakes. E2 check: grep 'repurpos' (no hits) across content-marketing, digital-marketing, search-engine-optimization, marketing-strategy; content-marketing/SKILL.md lines 12,23,28."
+    },
+    {
+      "path": "content-strategy/SKILL.md",
+      "name": "content-strategy",
+      "capability": "Defines a content programme: commercially tied topic territories, hub-and-spoke clusters by funnel stage and persona, capacity-checked format mix, standards, owned production pipeline, post-publish distribution and keep/refresh/merge/remove audits.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "search-engine-optimization",
+        "marketing-strategy"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: E2 content-marketing already covers clusters, briefs, lifecycle, audit verdicts and distribution; could add persona x funnel-stage coverage grid check, cadence-vs-capacity arithmetic, WIP cap in the pipeline, and a 48-hour post-publish distribution checklist.",
+      "decision": "covered-by-existing",
+      "rationale": "Ratios (50/30/20 funnel mix, 40/30/20/10 audit verdict split, 50/50 creation/distribution, refresh triggers >20% decay, 18 months) are unsourced heuristics. Google behaviour claims about re-dating unsupported.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11); Frameworks & templates (Pillar and cluster map, worked example, Keep/Refresh/Consolidate/Kill rubric, Distribution checklist, Funnel x persona map, Format decision table, Editorial standards one-pager); Output format; Quality checklist; Common mistakes. E2 check: grep 'pillar','topic cluster','content audit|refresh','distribution','TOFU' -> content-marketing/SKILL.md lines 3,12,15,23,24,28,34,36 and references/editorial-operations.md; search-engine-optimization/SKILL.md."
+    },
+    {
+      "path": "customer-feedback-analysis/SKILL.md",
+      "name": "customer-feedback-analysis",
+      "capability": "Pools multi-channel customer comments into one deduplicated dataset, codes them with a bounded two-level scheme, ranks themes by reach and severity, selects quotes and closes the loop.",
+      "depth": "content",
+      "e2_skills": [
+        "customer-experience",
+        "data-analytics",
+        "product-discovery"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 customer-experience covers VoC, closed inner/outer loop and no-fabricated-quotes, but lacks an operational coding workflow: splitting multi-issue items, counting unique customers vs contacts, bounded two-level tag scheme with definitions and an 'Other' ceiling, blind re-code sample to check coding consistency, tagging the underlying job not the proposed solution, per-channel bias table, consequence-based severity scale, small-N raw-count rule, and 'won't build' loop-closure messaging.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 customer-experience covers VoC, closed inner/outer loop and no-fabricated-quotes, but lacks an operational coding workflow: splitting multi-issue items, counting unique customers vs contacts, bounded two-level tag scheme with definitions and an 'Other' ceiling, blind re-code sample to check coding consistency, tagging the underlying job not the proposed solution, per-channel bias table, consequence-based severity scale, small-N raw-count rule, and 'won't build' loop-closure messaging.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (Two-level taxonomy, Worked theme entry, Close-the-loop message, Worked normalization example, Channel-bias cheat sheet, Severity calibration); Output format; Quality checklist; Common mistakes. E2 check: grep 'taxonomy','close the loop','verbatim','agreement' across skills; customer-experience/SKILL.md lines 12,18,28,33,40,55 and references/cx-measurement.md."
+    },
+    {
+      "path": "customer-onboarding/SKILL.md",
+      "name": "customer-onboarding",
+      "capability": "Builds a new-customer activation programme: retention-validated activation definition, backward milestone map, setup friction review, three-horizon touch plan, behaviour-triggered email and in-app messages, sales-to-CS handoff and metrics.",
+      "depth": "content",
+      "e2_skills": [
+        "customer-onboarding",
+        "customer-success",
+        "product-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 customer-onboarding covers activation validated against retention, TTFV, handoff, segments and hypercare. Weaker: self-serve product-led setup friction audit (fields, context switches, wait states) with Cut/Defer/Default/Assist dispositions, behaviour-branched lifecycle messaging with suppression rules so users are never nudged for completed actions, one-channel-per-day rule for email vs in-app, empty-state design with sample data, and use-case branching criteria.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 customer-onboarding covers activation validated against retention, TTFV, handoff, segments and hypercare. Weaker: self-serve product-led setup friction audit (fields, context switches, wait states) with Cut/Defer/Default/Assist dispositions, behaviour-branched lifecycle messaging with suppression rules so users are never nudged for completed actions, one-channel-per-day rule for email vs in-app, empty-state design with sample data, and use-case branching criteria.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process Steps 1-7 (activation metric, milestones, friction audit, day 0/7/30 plan, email+in-app sequence, sales-to-success handoff, measurement plan); Frameworks & templates (activation statement, milestone/friction table, message spec, 14-day worked example, handoff doc, working-session agenda); Output format; Quality checklist; Common mistakes. E2 check: grep 'activation','time-to-value','handoff','friction'(no hit),'aha' in customer-onboarding; customer-onboarding/SKILL.md lines 3,14,35,37,51,52,58,100."
+    },
+    {
+      "path": "customer-personas/SKILL.md",
+      "name": "customer-personas",
+      "capability": "Derives an evidence-backed target-company profile, a few buyer archetypes and bad-fit profiles from data mining and purchase-story interviews, then maps them to messages and audience targeting.",
+      "depth": "content",
+      "e2_skills": [
+        "market-research",
+        "product-discovery",
+        "product-marketing",
+        "sales-development",
+        "marketing-strategy"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 covers personas, JTBD/switch interviews, saturation and ICP disqualifiers across skills, but lacks a single persona artefact workflow: separating company-level profile from person-level persona, evidence-or-HYPOTHESIS tagging per field with confidence and last-validated date, ICP scorecard back-tested against best and worst customers, explicit anti-persona with pre-sale signals and a filtering question, interview mix including churned and near-miss buyers, and an activation map from persona to message angle, channel and targeting.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 covers personas, JTBD/switch interviews, saturation and ICP disqualifiers across skills, but lacks a single persona artefact workflow: separating company-level profile from person-level persona, evidence-or-HYPOTHESIS tagging per field with confidence and last-validated date, ICP scorecard back-tested against best and worst customers, explicit anti-persona with pre-sale signals and a filtering question, interview mix including churned and near-miss buyers, and an activation map from persona to message angle, channel and targeting.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9); Frameworks & templates (Customer interview script, ICP scorecard, Persona one-pager template, Worked example, Anti-persona mini-template); Output format; Quality checklist; Common mistakes. E2 check: grep 'persona','anti-persona|disqualif','JTBD','saturation','switch','watering hole'(no hits) in market-research, product-marketing, sales-development, product-discovery, research-methodology, customer-experience, marketing-strategy."
+    },
+    {
+      "path": "email-deliverability/SKILL.md",
+      "name": "email-deliverability",
+      "capability": "Diagnoses inbox-placement failures and builds sending infrastructure: domain authentication with staged DMARC enforcement, sender reputation ramp-up, list hygiene and inactive-contact retirement, monitoring bands and blocklist recovery.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "sales-development",
+        "networking-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 digital-marketing covers SPF/DKIM/DMARC alignment, staged DMARC, one-click unsubscribe, list hygiene and complaint monitoring. Missing: layered diagnosis order (auth, reputation, list quality, content), single-SPF-record and 10-lookup limit pitfalls, new domain/IP volume ramp with hold/rollback triggers, stream separation by subdomain, hard vs soft bounce suppression rules, re-engagement then suppress-not-delete sunset policy, privacy-inflated opens caveat, seed/inbox-placement testing vs ESP 'delivered' rate, and cause-first blocklist remediation and re-warm.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 digital-marketing covers SPF/DKIM/DMARC alignment, staged DMARC, one-click unsubscribe, list hygiene and complaint monitoring. Missing: layered diagnosis order (auth, reputation, list quality, content), single-SPF-record and 10-lookup limit pitfalls, new domain/IP volume ramp with hold/rollback triggers, stream separation by subdomain, hard vs soft bounce suppression rules, re-engagement then suppress-not-delete sunset policy, privacy-inflated opens caveat, seed/inbox-placement testing vs ESP 'delivered' rate, and cause-first blocklist remediation and re-warm.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process Phases 1-5 (authentication, warm-up, list hygiene and sunset, content and behaviour, monitoring and incident response); Frameworks & templates (DNS records, warm-up schedule, sunset policy, delisting request, health thresholds, 4-layer diagnosis order); Output format; Quality checklist; Common mistakes. E2 check: grep 'DMARC','DKIM','SPF','warm-up','sunset|suppression','blacklist'(no hits),'List-Unsubscribe','complaint rate'; digital-marketing/SKILL.md lines 27,60,73,83 and references/measurement-and-experimentation.md lines 75-89; sales-development/SKILL.md lines 31,40,72-85."
+    },
+    {
+      "path": "email-marketing/SKILL.md",
+      "name": "email-marketing",
+      "capability": "Designs automated subscriber email flows (welcome, nurture, abandonment, trial end, win-back, promotions) with event triggers, exclusions, exit events, per-message anatomy, benchmarks and test priorities.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "demand-generation",
+        "marketing-operations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 names email and lifecycle messaging and covers deliverability, consent, unsubscribe and fake scarcity, but has no lifecycle-flow design method: trigger + suppression + escalation + exit-event spec for each automation, cross-flow collision rules, one-goal-per-sequence, default sequence maps per flow type, incentive escalation and frequency caps to avoid training discount seekers, recency/frequency/monetary segmentation, message anatomy (sender identity, preview text, single CTA), click/conversion over opens, and sunset at end of re-engagement.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 names email and lifecycle messaging and covers deliverability, consent, unsubscribe and fake scarcity, but has no lifecycle-flow design method: trigger + suppression + escalation + exit-event spec for each automation, cross-flow collision rules, one-goal-per-sequence, default sequence maps per flow type, incentive escalation and frequency caps to avoid training discount seekers, recency/frequency/monetary segmentation, message anatomy (sender identity, preview text, single CTA), click/conversion over opens, and sunset at end of re-engagement.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8); Frameworks & templates (TSEC framework, 5-email welcome template, cart abandonment worked example, re-engagement sunset email); Output format; Quality checklist; Common mistakes. E2 check: grep 'abandon','welcome series'(none),'RFM'(none),'preheader|subject line'(none),'lifecycle','trigger','fake urgency|scarcity' in digital-marketing, content-marketing, marketing-operations, customer-success, customer-onboarding, demand-generation, product-marketing; digital-marketing/SKILL.md lines 12,27,49,55,60,83."
+    },
+    {
+      "path": "email-newsletters/SKILL.md",
+      "name": "email-newsletters",
+      "capability": "Runs a recurring opt-in newsletter as a product: one-line reader promise, capacity-based cadence, fixed sections, subject-line pattern rotation, subscriber growth channels, short welcome path, inactivity pruning and sponsorship readiness.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "digital-marketing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 content-marketing lists newsletters and covers sponsorship disclosure, editorial standards and distribution; missing newsletter operating model: single-sentence reader-payoff promise, cadence chosen by sustainable production hours with fixed send slot, recurring-section format spec with length caps, subject/preview pattern rotation with small-list rule (log patterns instead of underpowered splits), channel-specific subscriber growth with audit of paid acquisition sources, welcome path design, inactivity sunset cadence, and a monetisation readiness scorecard with consistency gate.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 content-marketing lists newsletters and covers sponsorship disclosure, editorial standards and distribution; missing newsletter operating model: single-sentence reader-payoff promise, cadence chosen by sustainable production hours with fixed send slot, recurring-section format spec with length caps, subject/preview pattern rotation with small-list rule (log patterns instead of underpowered splits), channel-specific subscriber growth with audit of paid acquisition sources, welcome path design, inactivity sunset cadence, and a monetisation readiness scorecard with consistency gate.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9); Frameworks & templates (Format Spec, Subject Line Archetype Rotation, Welcome Email #1, Re-engagement email, Monetization-Readiness Scorecard, worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'newsletter|sponsor|cadence|subscriber' in content-marketing (SKILL.md lines 12,27,53,62,69; editorial-operations.md lines 17,20,67); earlier greps 'welcome series','preheader|subject line' (no hits)."
+    },
+    {
+      "path": "employee-onboarding/SKILL.md",
+      "name": "employee-onboarding",
+      "capability": "Plans a new hire's path to full productivity: pre-start provisioning, paced first week, three-phase plan with verifiable milestones, peer buddy, manager check-in rhythm and staged feedback pulses.",
+      "depth": "content",
+      "e2_skills": [
+        "employee-onboarding-offboarding",
+        "performance-management",
+        "learning-development"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 employee-onboarding-offboarding covers HR trigger, role-based access, buddy, check-ins at week 1/month 1/month 3, 30/60/90 and pulses in its checklist reference. Weaker: a one-sentence 'fully productive' definition that all milestones ladder to, third-party-verifiable milestone wording (no 'understands X'), role-specific ramp shapes (incl. listening-tour goals for leaders and realistic sales ramp), first-week load cap with unstructured time, early first real contribution, and a mid-point recovery plan trigger before the final review.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 employee-onboarding-offboarding covers HR trigger, role-based access, buddy, check-ins at week 1/month 1/month 3, 30/60/90 and pulses in its checklist reference. Weaker: a one-sentence 'fully productive' definition that all milestones ladder to, third-party-verifiable milestone wording (no 'understands X'), role-specific ramp shapes (incl. listening-tour goals for leaders and realistic sales ramp), first-week load cap with unstructured time, early first real contribution, and a mid-point recovery plan trigger before the final review.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (Learn-Contribute-Own arc, 30/60/90 template, AE worked example, first-week schedule, access checklist, buddy one-pager, survey question banks); Output format; Quality checklist; Common mistakes. E2 check: grep '30/60/90','buddy','pre-boarding','provision','pulse|survey','exit criteria|ramp'(no hits) in employee-onboarding-offboarding; SKILL.md lines 3,9,29,40,41 and references/lifecycle-checklists.md."
+    },
+    {
+      "path": "financial-projections/SKILL.md",
+      "name": "financial-projections",
+      "capability": "Builds bottom-up operating forecasts from countable drivers by business model, with cost blocks, unit economics, P&L-to-cash timing, runway, three scenarios, sensitivity ranking and sourced assumptions log.",
+      "depth": "content",
+      "e2_skills": [
+        "financial-planning-analysis",
+        "business-model-design",
+        "entrepreneurship-fundraising"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Largely covered (driver-based models, unit economics worked example, CAC payback, runway, sensitivity, assumptions). Small additions: back-testing the driver tree against recent actuals before projecting, per-business-model driver trees (marketplace constrained side, services capacity cap), mechanism-based bear cases rather than flat haircuts, and an explicit 'reaches profitability before cash-out?' verdict.",
+      "decision": "covered-by-existing",
+      "rationale": "Numerous unsourced benchmark defaults (conversion, churn by segment, gross margin bands, 1.3x salary load, revenue per employee, NRR bands, CPL inflation 10-30%/yr) and fixed gates (LTV:CAC>=3, payback<12/18) presented as rules. 1/churn lifetime formula is a simplification. Payment fee example uses one US processor rate. Revenue recognition/deferred revenue framing should defer to applicable accounting standards.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12); Frameworks & templates (Driver trees by business model, Unit economics formulas with worked examples A and B, NRR, Monthly model skeleton, Cash timing walkthrough, Assumptions log, Scenario summary); Output format; Quality checklist; Common mistakes. E2 check: grep 'driver-based','LTV','payback','runway','default alive'(no hit),'sensitivity','assumption' in financial-planning-analysis, entrepreneurship-fundraising, business-model-design (incl. references/unit-economics-worked-example.md), pricing-revenue-management, revenue-operations."
+    },
+    {
+      "path": "follow-up-sequences/SKILL.md",
+      "name": "follow-up-sequences",
+      "capability": "Writes multi-channel sales chase cadences for engaged prospects after meetings, sent proposals, missed calls or silence, with relevance hooks per touch, shrinking asks and an honest closing message.",
+      "depth": "content",
+      "e2_skills": [
+        "sales-development",
+        "sales-negotiation",
+        "account-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 sales-development covers outbound sequences, cadence limits, stop-on-reply and opt-out but not post-engagement deal follow-up: scenario-specific skeletons (post-meeting recap same day, proposal chase anchored to a specific section, missed-meeting reschedule without blame, re-engaging silent deals using the prospect's own stated words/commitments), a relevance reason for each touch, progressively smaller asks, honoured final 'closing the file' message followed by nurture and CRM stage change, and branch rules for out-of-office, objection, bounce and 'not now'.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 sales-development covers outbound sequences, cadence limits, stop-on-reply and opt-out but not post-engagement deal follow-up: scenario-specific skeletons (post-meeting recap same day, proposal chase anchored to a specific section, missed-meeting reschedule without blame, re-engaging silent deals using the prospect's own stated words/commitments), a relevance reason for each touch, progressively smaller asks, honoured final 'closing the file' message followed by nurture and CRM stage change, and branch rules for out-of-office, objection, bounce and 'not now'.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (Cadence skeletons A-D, post-meeting recap, proposal chase, 1-10 email, breakup email, voicemail frame, no-show worked example, value-add touch generator); Output format; Quality checklist; Common mistakes. E2 check: grep 'follow-up','breakup','no-show','ghost|gone dark','value-add','checking in' in sales-development, sales-negotiation, account-management, sales-operations, business-development (only no-show in sales-development/references/prospecting-qualification-toolkit.md); sales-development/SKILL.md lines 13,40,80."
+    },
+    {
+      "path": "funnel-analysis/SKILL.md",
+      "name": "funnel-analysis",
+      "capability": "Diagnoses conversion leaks in multi-step flows: defines required stages and events, enforces ordered user-level counting, sizes losses by recoverable downstream value, cuts segments, evidences hypotheses and plans before/after measurement.",
+      "depth": "content",
+      "e2_skills": [
+        "data-analytics",
+        "statistical-analysis",
+        "digital-marketing",
+        "product-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "E2 data-analytics covers funnel SQL with ordered window, step and top-of-funnel conversion, rate-vs-mix decomposition and reconciliation. Possible small additions: opportunity sizing that multiplies recovered users through all downstream steps with capped recovery share, client vs backend conversion reconciliation threshold, and a noise rule for non-randomised pre/post (compare against historical weekly variation and freeze definitions).",
+      "decision": "covered-by-existing",
+      "rationale": "Benchmark conversion ranges, 20% relative gap + 100-entrant segment screen, recovery-share bands, 1,000 per variant test threshold and 2x weekly SD rule are unsourced heuristics; the segment screen ignores multiple-comparison risk (E2 statistical-analysis addresses multiplicity). Worked-example fix suggests transactional IP pool routing - vendor-specific. Session replay recommendation needs privacy/consent review.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (Funnel definition table, Worked drop-off analysis, Expected-lift formula, Hypothesis card, Segment-cut priority order with table, Closed-funnel SQL, Prioritized fix list); Output format; Quality checklist; Common mistakes. E2 check: grep 'funnel','mix shift|Simpson','closed funnel|conversion window'(no hit),'pre/post','instrumentation' in data-analytics, statistical-analysis, digital-marketing, product-management, marketing-operations, demand-generation; data-analytics/SKILL.md lines 12,57,100,148 and references/sql-analytical-patterns.md section 5."
+    },
+    {
+      "path": "go-to-market/SKILL.md",
+      "name": "go-to-market",
+      "capability": "Produces a launch or market-entry plan: weighted first-segment selection, positioning against today's alternative, price-motion fit checks, few-channel choice, metric-gated phases and pre-committed stop thresholds.",
+      "depth": "content",
+      "e2_skills": [
+        "go-to-market-strategy",
+        "product-marketing",
+        "marketing-strategy",
+        "pricing-revenue-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 go-to-market-strategy covers segment, ICP, motions, channel choice, readiness gates and staged release; product-marketing has positioning statements. Gaps: explicit initial-segment (beachhead) selection with weighted scoring incl. word-of-mouth density and enumerable membership, reconciling bottom-up obtainable share with weekly funnel capacity, deal-size-to-motion fit check, kill/pivot thresholds per metric that name the triggered decision and respect each channel's ramp time, founder-led selling as initial phase, and transferability audit of proof points for new-market entry.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 go-to-market-strategy covers segment, ICP, motions, channel choice, readiness gates and staged release; product-marketing has positioning statements. Gaps: explicit initial-segment (beachhead) selection with weighted scoring incl. word-of-mouth density and enumerable membership, reconciling bottom-up obtainable share with weekly funnel capacity, deal-size-to-motion fit check, kill/pivot thresholds per metric that name the triggered decision and respect each channel's ramp time, founder-led selling as initial phase, and transferability audit of proof points for new-market entry.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10); Frameworks & templates (Bottoms-up TAM/SAM/SOM, GTM motion decision guide, Beachhead Scoring Matrix, Moore positioning template, Channel-ACV fit, Phased launch plan, week-by-week schedule, Metrics and kill criteria table); Output format; Quality checklist; Common mistakes. E2 check: grep 'beachhead'(no hit),'kill criteri|exit gate','motion|PLG','positioning statement|Moore','market entry|localis','ACV'(no hit) in go-to-market-strategy, product-marketing, marketing-strategy, business-strategy; go-to-market-strategy/SKILL.md lines 3,13,14,19,20,33,35,44."
+    },
+    {
+      "path": "google-ads/SKILL.md",
+      "name": "google-ads",
+      "capability": "Produces a build sheet for one ad network's search campaigns: tracking gate, account and ad-group structure, keyword matching choices, ad text within limits, bidding ramp, exclusion lists.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 digital-marketing covers paid search at strategy level (conversion definitions, tagging, attribution vs incrementality, brand-search holdouts, broken tags). Vendor-neutral concepts worth adding to a paid-search reference: conversion-tracking verification as a launch gate with one primary conversion per goal, brand vs non-brand separation with cross-exclusions, intent-themed ad groups, query-report review cadence and negative keyword hygiene, data-volume gating before automated bidding, gradual target/budget changes, allowable CPA / breakeven ROAS arithmetic.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Almost entirely tied to one platform's UI, settings, character limits, bidding products and automation features, which change frequently; many claims (asset CTR lift 10-15%, enhanced conversions recovery 5-15%, QS CPC impact 20-50%, learning period ~7 days, SKAGs obsolete) are unsourced and version-sensitive. Ad copy example includes rating and customer-count claims that require substantiation. Enhanced conversions involve hashed personal data - needs consent/privacy review not mentioned. Allowable CPA formula is sound general math.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11: tracking, structure, ad groups, match types, RSAs, assets, bidding, settings, negatives, Performance Max, ramp plan); Frameworks & templates (build sheet, RSA worked example, universal negative list, 90-day ramp plan, allowable CPA math); Output format; Quality checklist; Common mistakes. E2 check: grep 'match type|negative keyword','bidding|target CPA','search terms','conversion action','learning period','allowable CPA|breakeven ROAS' (all no hits) in digital-marketing, search-engine-optimization, marketing-operations; digital-marketing/SKILL.md lines 12,23-25,35,39,40,51,71,78,81."
+    },
+    {
+      "path": "help-docs/SKILL.md",
+      "name": "help-docs",
+      "capability": "Writes self-service help-centre articles by type, structures the knowledge base by customer goal, builds support reply macros, and plans upkeep.",
+      "depth": "content",
+      "e2_skills": [
+        "knowledge-management",
+        "customer-support"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor craft details only: placing warnings before the risky step, explicit 'done when' success state, synonym/misspelling keyword lists, macro naming convention and acknowledge-answer-link-next-step macro structure, [verify:] flags for unconfirmed UI labels.",
+      "decision": "covered-by-existing",
+      "rationale": "Numeric rules are unsourced heuristics (3-minute resolution, 70% helpfulness, 10-30% deflection, <10 views archive, grade-8 reading level via a named tool). Macro example processes refunds via a named payment vendor and asks for cancellation reason - fine but tool-specific. Good anti-fabrication practice: never invent UI labels.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9); Frameworks & templates (article-type decision framework, how-to template, troubleshooting template, support macro template + worked example, maintenance cycle); Output format; Quality checklist; Common mistakes. E2 check: grep 'knowledge base','macro|saved repl','deflection','zero-result','last verified' in customer-support, knowledge-management, customer-experience; knowledge-management/references/knowledge-article-lifecycle.md lines 30-45 (troubleshooting and how-to templates); customer-support/SKILL.md line 29."
+    },
+    {
+      "path": "influencer-marketing/SKILL.md",
+      "name": "influencer-marketing",
+      "capability": "Runs creator campaigns: sourcing, audience-authenticity vetting, deal structures and fee benchmarking, briefs, usage-rights and disclosure terms, per-creator tracking, renewal decisions.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "content-marketing",
+        "partnerships-alliances"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 only mentions influencer arrangements as a legal escalation trigger. Missing: creator vetting scorecard (audience match, authenticity, brand safety, sponsored-post decay); fake-engagement detection signals; request for first-party audience analytics; deal-structure selection (gifting, affiliate, flat, hybrid) against margin and break-even; separate licensing of paid usage/whitelisting and exclusivity; brief that constrains message not execution; layered attribution (unique link + unique code + post-purchase survey) with halo baseline; archiving live posts as compliance evidence; renew/renegotiate/drop verdicts.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 only mentions influencer arrangements as a legal escalation trigger. Missing: creator vetting scorecard (audience match, authenticity, brand safety, sponsored-post decay); fake-engagement detection signals; request for first-party audience analytics; deal-structure selection (gifting, affiliate, flat, hybrid) against margin and break-even; separate licensing of paid usage/whitelisting and exclusivity; brief that constrains message not execution; layered attribution (unique link + unique code + post-purchase survey) with halo baseline; archiving live posts as compliance evidence; renew/renegotiate/drop verdicts.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (1 Define success, 2 Sourcing longlist, 3 Vet creators, 4 Deal structure, 5 Outreach and negotiation, 6 Contract essentials, 7 Brief, 8 Tracking, 9 Launch/evaluate); Frameworks & templates (vetting scorecard, outreach template, one-page brief, performance evaluation framework, worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'influencer|creator','fake follower|engagement rate','usage rights|whitelist','#ad|disclos' in digital-marketing, content-marketing, brand-management, partnerships-alliances, product-marketing; digital-marketing/SKILL.md line 89 and content-marketing/SKILL.md line 91 (influencer only as escalation)."
+    },
+    {
+      "path": "interview-kits/SKILL.md",
+      "name": "interview-kits",
+      "capability": "Assembles a role-specific structured hiring loop: competency model, stage coverage grid, question banks with probes, anchored scorecards, panel guides, debrief rules, bias safeguards.",
+      "depth": "content",
+      "e2_skills": [
+        "talent-acquisition"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Small additions only: junior-first speaking order in debriefs, freezing scores once debrief opens, calibration exercise where two interviewers score the same mock and rewrite anchors if spread exceeds one point, candidate-facing work-sample brief stating evaluated criteria and data deletion, per-interviewer load cap.",
+      "decision": "covered-by-existing",
+      "rationale": "Validity coefficients cited (r ~.42-.51 vs ~.20) reflect older meta-analyses; later re-analyses revised estimates, so cite with care. Forced 4-point scale and no-neutral recommendation are design opinions, not universal. Correctly defers jurisdiction-specific law to counsel and bans protected-characteristic questions; candidate data retention should align with privacy law. Names specific ATS vendors.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: competencies, stage plan, coverage matrix, question bank, anchored scorecards, panel, debrief, bias guards, assemble); Frameworks & templates (STAR probing, competency block, anchored scorecard row, worked examples backend engineer/SDR, coverage matrix, work-sample brief, debrief agenda); Output format; Quality checklist; Common mistakes. E2 check: listed talent-acquisition files (SKILL.md, references/structured-selection.md, adverse-impact-monitoring.md); grep 'anchor|BARS','debrief','independent scoring','work sample|take-home','STAR','competency by stage' (all hit), 'junior' (no hit)."
+    },
+    {
+      "path": "job-descriptions/SKILL.md",
+      "name": "job-descriptions",
+      "capability": "Scopes a role, then drafts an outcome-led job advert with pruned requirements, pay range, inclusive-wording review, and per-channel posting variants.",
+      "depth": "content",
+      "e2_skills": [
+        "talent-acquisition",
+        "people-operations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 talent-acquisition already covers essential/trainable requirements, removing unjustified degree/years filters, plain-language outcome adverts with pay range and stages. Missing craft: requirement-pruning question sequence (used within 90 days, learnable in a month, proxy check, incumbent check); coded-wording swap list (gender, age, ability, national origin); 'split the hybrid role' check; candid 'not for you if' realism signal; channel-specific variants of one master advert; 12-month milestone framing.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 talent-acquisition already covers essential/trainable requirements, removing unjustified degree/years filters, plain-language outcome adverts with pay range and stages. Missing craft: requirement-pruning question sequence (used within 90 days, learnable in a month, proxy check, incumbent check); coded-wording swap list (gender, age, ability, national origin); 'split the hybrid role' check; candid 'not for you if' realism signal; channel-specific variants of one master advert; 12-month milestone framing.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (1 Scope, 2 Outcomes, 3 Responsibilities, 4 Prune requirements, 5 Compensation, 6 Inclusive language, 7 Structure, 8 Channel variants, 9 Deliver); Frameworks & templates (master JD, worked CSM example, pruning worksheet, inclusive swap table); Output format; Quality checklist; Common mistakes. E2 check: grep 'job description|advert','pay transparen|salary range','inclusive language|gendered','degree requirement|years of experience' in talent-acquisition; talent-acquisition/SKILL.md lines 3,12,19,24,40,42,69."
+    },
+    {
+      "path": "keyword-research/SKILL.md",
+      "name": "keyword-research",
+      "capability": "Expands seed terms into a scored, intent-labelled, SERP-validated keyword set, groups them into one-page clusters, and sequences a publishing roadmap by capacity.",
+      "depth": "content",
+      "e2_skills": [
+        "search-engine-optimization",
+        "content-marketing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 SEO covers intent clustering, one primary page per cluster, cannibalisation and intent-matched content (SKILL.md line 57). Missing: seed expansion methods (modifier matrix, competitor page-type gaps, autocomplete/related queries, customer-language mining); SERP-overlap test for clustering; explicit prioritisation scoring that discounts difficulty relative to site authority; click-loss risk from answer boxes/AI summaries in opportunity estimates; quick-win identification for pages already ranking just off page one; volume tiers labelled as estimates when no tool data; capacity-bound roadmap and a rejects/backlog log with reasons.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 SEO covers intent clustering, one primary page per cluster, cannibalisation and intent-matched content (SKILL.md line 57). Missing: seed expansion methods (modifier matrix, competitor page-type gaps, autocomplete/related queries, customer-language mining); SERP-overlap test for clustering; explicit prioritisation scoring that discounts difficulty relative to site authority; click-loss risk from answer boxes/AI summaries in opportunity estimates; quick-win identification for pages already ranking just off page one; volume tiers labelled as estimates when no tool data; capacity-bound roadmap and a rejects/backlog log with reasons.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (Steps 1-9: frame demand, expand, metrics, intent, priority, cluster, funnel, roadmap, deliver); Frameworks & templates (intent cheat sheet, modifier bank, priority score formula, worked invoicing example, cluster record template); Output format; Quality checklist; Common mistakes. E2 check: listed search-engine-optimization files; grep 'intent','cluster','cannibali' (hits), 'keyword difficulty','zero-click|AI Overview|SERP feature' (no hits) in search-engine-optimization and content-marketing; search-engine-optimization/SKILL.md lines 14,57,75,120."
+    },
+    {
+      "path": "kpi-dashboard-design/SKILL.md",
+      "name": "kpi-dashboard-design",
+      "capability": "Specifies a metrics system: single focus metric, owned driver decomposition, leading/lagging tagging, audience-specific dashboard layout, threshold-based status alerts, and recurring review meetings.",
+      "depth": "content",
+      "e2_skills": [
+        "data-analytics",
+        "product-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 data-analytics covers metric definitions, metric dictionary, denominators, guardrails and warns against dashboards without decisions; product-management has a metric tree. Missing: dashboard layout specification (health strip, trends, drivers; per-audience views; chart-type anti-patterns); leading vs lagging classification test and requirement that each outcome metric has a predictive input; amber/red thresholds with named owner and first-response action, alert-count cap, volume-aware bands, seasonal comparisons; denominator alerts on ratios; baseline period before targets; standing metrics review agenda with periodic re-validation that leading indicators still predict outcomes.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 data-analytics covers metric definitions, metric dictionary, denominators, guardrails and warns against dashboards without decisions; product-management has a metric tree. Missing: dashboard layout specification (health strip, trends, drivers; per-audience views; chart-type anti-patterns); leading vs lagging classification test and requirement that each outcome metric has a predictive input; amber/red thresholds with named owner and first-response action, alert-count cap, volume-aware bands, seasonal comparisons; denominator alerts on ratios; baseline period before targets; standing metrics review agenda with periodic re-validation that leading indicators still predict outcomes.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: NSM, define, KPI tree, leading/lagging, shortlist, layout, targets/thresholds, review ritual, deliver); Frameworks & templates (NSM picker, KPI tree template, SaaS worked tree, KPI definition card, layout spec example, leading/lagging 3-question test, threshold quick reference); Output format; Quality checklist; Common mistakes. E2 check: grep 'north star' (product-management only), 'driver tree|KPI tree' (product-management, FP&A), 'leading indicator' (no hits), 'dashboard', 'threshold', 'denominator' in data-analytics, product-management, FP&A, performance-management; data-analytics/SKILL.md lines 12,31,44-47,59,81,93,103."
+    },
+    {
+      "path": "landing-page-cro/SKILL.md",
+      "name": "landing-page-cro",
+      "capability": "Audits or blueprints a single-goal campaign destination page: ad-to-page consistency scoring, first-screen elements, section order, form trimming, proof placement, speed, prioritised test list.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "frontend-engineering",
+        "accessibility-engineering",
+        "search-engine-optimization"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 digital-marketing requires single clear action, fast accessible landing pages and consistency with the ad promise (lines 36, 58, 85); SEO covers Core Web Vitals. Missing: structured ad-to-page consistency scorecard; mobile first-screen element checklist; page section sequence following visitor questions and length-by-temperature rule; per-field form justification (enrich later, two-step forms, value-stating buttons, labels not placeholders); mapping each proof item to the objection it answers and placing it there; separating defects to fix immediately from test candidates; traffic-feasibility check that routes low-volume pages to sequential changes instead of A/B tests; hypothesis-phrased prioritised backlog.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 digital-marketing requires single clear action, fast accessible landing pages and consistency with the ad promise (lines 36, 58, 85); SEO covers Core Web Vitals. Missing: structured ad-to-page consistency scorecard; mobile first-screen element checklist; page section sequence following visitor questions and length-by-temperature rule; per-field form justification (enrich later, two-step forms, value-stating buttons, labels not placeholders); mapping each proof item to the objection it answers and placing it there; separating defects to fix immediately from test candidates; traffic-feasibility check that routes low-volume pages to sequential changes instead of A/B tests; hypothesis-phrased prioritised backlog.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: baseline, message match, above the fold, anatomy, form, proof, speed, ICE backlog, blueprint mode, deliver); Frameworks & templates (message match scorecard, above-the-fold formula with two worked examples, CTA copy bank, form field audit, proof hierarchy, 8-section anatomy, ICE backlog, top-3 moves example); Output format; Quality checklist; Common mistakes. E2 check: grep 'message match','form field','above the fold' (no hits), 'landing page','Core Web Vitals|LCP','testimonial' in digital-marketing, product-marketing, search-engine-optimization; digital-marketing/SKILL.md lines 12,36,58,85,92."
+    },
+    {
+      "path": "lead-qualification/SKILL.md",
+      "name": "lead-qualification",
+      "capability": "Builds a lead triage system: evidence-based tiered target profile, separate fit and intent scores with caps and decay, stage handoff rules, qualification question sets, assignment precedence and response deadlines.",
+      "depth": "content",
+      "e2_skills": [
+        "demand-generation",
+        "sales-development",
+        "sales-operations"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "E2 demand-generation funnel-and-lead-scoring reference already has stage entry criteria, marketing-sales SLA, capped fit plus decaying engagement score, disqualifiers, hand-raiser bypass and calibration; sales-development covers ICP, BANT/MEDDPICC-style qualification and routing. Marginal additions: framework choice by deal complexity, per-element pass conditions, explicit routing precedence table covering every lead with escalation on missed SLA, recalibration triggers tied to conversion-rate bounds, reviewing scores of won/lost deals at handoff.",
+      "decision": "covered-by-existing",
+      "rationale": "Conversion benchmarks (MQL->SQL 13-25% etc.), recalibration bounds (<10%/>40%), contact-rate '~8x' drop between 5 and 30 minutes and '30-40% SDR time' are unsourced or derived from dated industry studies. Hard-disqualifier example of excluding a regulated industry/data residency is reasonable; enrichment and behavioural tracking require consent compliance (not discussed). Scoring via named CRM vendors only as default.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8: ICP, disqualifiers, two-axis scoring, thresholds, framework choice, routing/SLAs, calibration, package); Frameworks & templates (ICP template, scoring model worked example, BANT/CHAMP/MEDDPICC question banks, routing table); Output format; Quality checklist; Common mistakes. E2 check: grep 'ICP','lead scor','MQL|SQL','MEDDPICC|BANT','decay','routing','disqualif' across sales-development, sales-operations, marketing-operations, demand-generation (all hit); demand-generation/references/funnel-and-lead-scoring.md lines 3-40."
+    },
+    {
+      "path": "link-building/SKILL.md",
+      "name": "link-building",
+      "capability": "Runs policy-compliant earned-link campaigns: prospect sourcing from competitor gaps, resource lists, uncredited mentions and dead links; prospect scoring; outreach; anchor guidance; verification tracking.",
+      "depth": "content",
+      "e2_skills": [
+        "search-engine-optimization",
+        "content-marketing",
+        "corporate-communications"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 SEO only lists link schemes among spam policies; no off-page/earned-link workflow. Missing: linkable-asset prerequisite before outreach; prospect sources (sites linking to several competitors, curated resource pages, brand mentions lacking a link, dead-link replacement, data-led PR hooks); prospect quality rubric with automatic rejects (price lists for posts, link networks, traffic cliffs); decline-and-disqualify on payment requests; natural anchor mix and never scripting commercial anchors; post-win verification of live status and rel attributes with periodic re-checks; reporting tied to target-page outcomes not link counts; pacing relative to site history.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 SEO only lists link schemes among spam policies; no off-page/earned-link workflow. Missing: linkable-asset prerequisite before outreach; prospect sources (sites linking to several competitors, curated resource pages, brand mentions lacking a link, dead-link replacement, data-led PR hooks); prospect quality rubric with automatic rejects (price lists for posts, link networks, traffic cliffs); decline-and-disqualify on payment requests; natural anchor mix and never scripting commercial anchors; post-win verification of live status and rel attributes with periodic re-checks; reporting tied to target-page outcomes not link counts; pacing relative to site history.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: target/baseline, gap analysis, prospect sources, qualify, contacts, outreach, replies, track/verify, anchor text, report); Frameworks & templates (qualification rubric and disqualifiers, anchor distribution, unlinked mention, resource page, broken link, follow-up templates, worked gap example); Output format; Quality checklist; Common mistakes. E2 check: grep 'backlink|link building','anchor text','unlinked mention|broken link','digital PR' (no hits), 'link scheme' (search-engine-optimization/SKILL.md line 38 only) across search-engine-optimization, content-marketing, corporate-communications, digital-marketing."
+    },
+    {
+      "path": "linkedin-content/SKILL.md",
+      "name": "linkedin-content",
+      "capability": "Drafts posts and slide documents for one professional social network: post archetypes, opening-line craft, mobile formatting, comment-driven engagement routine, and profile conversion setup.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "corporate-communications",
+        "humanized-writing"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no organic social / short-form post craft. Vendor-neutral concepts worth adding to content-marketing: pick a post archetype (story, contrarian, how-to, proof) before drafting; require one specific concrete detail; write and select among multiple opening-line candidates that create curiosity without resolving it before truncation; one call to action matched to the post goal; reframing plain announcements as narrative; avoiding manipulative engagement bait; 'logo swap' genericness test; personal profile as conversion surface; executive/employee personal posting with appropriate approval.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Most guidance is tied to one platform's feed mechanics (truncation lengths, link penalty 25-50%, hashtag value, edit suppression, posting times, comment weighting 5-10x, reach multiples) - unverified, undocumented by the platform and volatile. Follower-growth and engagement benchmarks unsourced. Encourages first-person stories about clients/revenue - needs confidentiality and employer social-media policy checks, and disclosure if employees promote their employer. 'DM me keyword' CTAs border on the engagement-bait the file itself warns against.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: archetype, mine specifics, hook, body, close, carousel, engagement plan, profile funnel, score); Frameworks & templates (four archetypes table, story/contrarian/how-to/proof templates with worked story, carousel skeleton, benchmarks); Output format; Quality checklist; Common mistakes. E2 check: grep 'LinkedIn','hook','thought leadership|employee advocacy' (no hits), 'social media|organic social' (corporate-communications crisis playbook only) in content-marketing, digital-marketing, corporate-communications, brand-management, humanized-writing; content-marketing/SKILL.md lines 3,12,24,26."
+    },
+    {
+      "path": "linkedin-outreach/SKILL.md",
+      "name": "linkedin-outreach",
+      "capability": "Designs a social-network prospecting routine: seller profile fixes, warmth-tiered targeting, comment warm-up, connection notes, short message cadence, voice/InMail variants, paced daily quotas.",
+      "depth": "content",
+      "e2_skills": [
+        "sales-development"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 sales-development covers sequences, trigger-based research, stop rules, jurisdictional channel rules and respecting platform terms (lines 39-40, 53, 92). Vendor-neutral gaps: warmth tiering that changes the approach per prospect; genuine engagement with a prospect's public content before any request; no pitch in the first contact and no meeting link before a reply; each touch must add new value; honest final message then a long pause before re-contact; reply-handling snippets for 'not now' and referrals; one-variable-at-a-time iteration with a minimum sample.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Bulk of content depends on one platform's undocumented limits (weekly invite caps, pending invite thresholds, note quotas, character limits, InMail credits) that change frequently; '21x more views', '2-3x voice note reply', '25% InMail lift' claims are unsourced or vendor marketing. Profile-view and comment warm-up tactics can be perceived as manipulative; scraping hiring/funding data and voice notes raise privacy considerations. Correctly warns against automation tools that breach platform terms. Example DMs include specific customer outcome claims that require substantiation and consent to name customers.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: profile audit, tiering, warm-up, connection request, opener, 4-touch sequence, format variants, activity limits, iterate); Frameworks & templates (3C note, peer opener, 4-touch skeleton, InMail, voice note frame, trigger opener library, reply snippets, About rewrite, 90-day re-touch, warmth routing table, weekly schedule); Output format; Quality checklist; Common mistakes. E2 check: grep 'social selling' (no hits), 'trigger','platform terms|automation','channel' in sales-development; sales-development/SKILL.md lines 22,39,40,53,92,119."
+    },
+    {
+      "path": "local-seo/SKILL.md",
+      "name": "local-seo",
+      "capability": "Improves map and nearby-search visibility for physical or service-area businesses: listing profile fields, consistent business identity data across directories, review requests and replies, genuine location pages, community links.",
+      "depth": "content",
+      "e2_skills": [
+        "search-engine-optimization",
+        "customer-experience",
+        "digital-marketing"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 SEO lists 'local' only as an intent class and covers doorway pages generally. Missing: local ranking factors (relevance, proximity, prominence) and diagnosis order; business listing hygiene (real name, specific primary category, no virtual addresses, service-area handling); name/address/phone consistency with upstream data-source correction first and stale-listing cleanup after moves; compliant review programme (ask everyone, no gating, no incentives, steady pace, respond to all, take complaints offline without admitting liability); genuinely localised location pages with local business structured data; community-sourced local links; location-varying rank measurement (grid).",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 SEO lists 'local' only as an intent class and covers doorway pages generally. Missing: local ranking factors (relevance, proximity, prominence) and diagnosis order; business listing hygiene (real name, specific primary category, no virtual addresses, service-area handling); name/address/phone consistency with upstream data-source correction first and stale-listing cleanup after moves; compliant review programme (ask everyone, no gating, no incentives, steady pace, respond to all, take complaints offline without admitting liability); genuinely localised location pages with local business structured data; community-sourced local links; location-varying rank measurement (grid).",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (Steps 1-7: baseline scorecard, business profile fields, NAP citations, reviews, location pages, local links, measurement); Frameworks & templates (relevance-distance-prominence, description template with example, review request SMS/email, 4-A negative response with example, citation tracker, location page skeleton); Output format; Quality checklist; Common mistakes. E2 check: grep 'local search|LocalBusiness','NAP|citation','business profile','respond to review' (no hits), 'review gating|incentivised review' (corporate-communications crisis playbook only) across search-engine-optimization, digital-marketing, customer-experience, brand-management, corporate-communications, product-marketing; search-engine-optimization/SKILL.md lines 38,57."
+    },
+    {
+      "path": "market-research/SKILL.md",
+      "name": "market-research",
+      "capability": "Produces an opportunity assessment: falsifiable hypotheses, two-method market sizing, sourced secondary data, growth trend reading, unbiased survey and interview instruments, go/no-go verdict.",
+      "depth": "content",
+      "e2_skills": [
+        "market-research",
+        "research-methodology",
+        "product-discovery"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: explicit compound-growth calculation and second-source check for high-growth claims; pairing market size with trajectory; three-way GO / CONDITIONAL GO / NO-GO verdict with cheapest next test per open question; per-figure source log with trust level and definition-match column.",
+      "decision": "covered-by-existing",
+      "rationale": "Numeric rules of thumb unsourced (SAM 5-30% of TAM, SOM 1-5%, 3x divergence, CAGR bands, intent overstates 2-5x, 5-8 interviews -> 80% themes). n=385 margin-of-error formula assumes simple random sampling, which non-probability panels violate - E2 survey-and-sampling is more rigorous. US-centric sources and a named prospecting tool used for counts (licence/terms issue). Interview incentives and recording consent mentioned appropriately.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8: hypotheses, top-down sizing, bottom-up sizing, secondary sources, trends, survey design, interviews, synthesis); Frameworks & templates (TAM/SAM/SOM worked example, biased-vs-fixed survey bank, interview guide, secondary source log, hypothesis scorecard); Output format; Quality checklist; Common mistakes. E2 check: listed market-research files (SKILL.md, market-sizing-and-pricing-research.md, survey-and-sampling.md); grep 'TAM|SAM|SOM','bottom-up|top-down','leading question|double-barrel','past behavio','triangulat' (all hit), 'CAGR' (no hit) in market-research, research-methodology, product-discovery."
+    },
+    {
+      "path": "marketing-plan/SKILL.md",
+      "name": "marketing-plan",
+      "capability": "Builds a period marketing plan: revenue goal worked backward into funnel volumes, scored channel choice, proven/bet/experiment budget split, campaign calendar, capacity-based resourcing, phased channel targets.",
+      "depth": "content",
+      "e2_skills": [
+        "marketing-strategy",
+        "demand-generation",
+        "marketing-operations"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 marketing-strategy covers objectives, KPI trees, channel choice by job, budget by marginal return and incrementality, and a measurement-and-budgeting reference; demand-generation has reverse-funnel math. Missing: weighted channel scoring matrix; minimum viable spend per paid channel (cut rather than spread thin); separating programme spend from people cost; implied-CAC cross-check against unit economics; quarterly campaign calendar with one flagship per quarter, slack and named owners; hours-by-skill resourcing vs capacity with hire/agency/freelance decision; ramped (not evenly divided) monthly targets; pre-committed pause/scale rules with spend and time thresholds; quarterly plan adaptation; assumptions log labelling measured vs assumed rates.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 marketing-strategy covers objectives, KPI trees, channel choice by job, budget by marginal return and incrementality, and a measurement-and-budgeting reference; demand-generation has reverse-funnel math. Missing: weighted channel scoring matrix; minimum viable spend per paid channel (cut rather than spread thin); separating programme spend from people cost; implied-CAC cross-check against unit economics; quarterly campaign calendar with one flagship per quarter, slack and named owners; hours-by-skill resourcing vs capacity with hire/agency/freelance decision; ramped (not evenly divided) monthly targets; pre-committed pause/scale rules with spend and time thresholds; quarterly plan adaptation; assumptions log labelling measured vs assumed rates.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11: marketing-sourced revenue, reverse funnel, objectives, channel audit, scoring, budget, calendar, resourcing, KPI targets, risks/cadence, assemble); Frameworks & templates (B2B and e-commerce reverse-funnel examples, channel scoring matrix, budget allocation template and filled example, campaign calendar, KPI target sheet, resourcing plan, objective format, quarterly adaptation); Output format; Quality checklist; Common mistakes. E2 check: listed marketing-strategy files; grep 'reverse funnel' (demand-generation), '70/20/10|experiment budget' (marketing-strategy), 'channel scoring','campaign calendar','ramp' (no hits), 'kill|stop rule'; marketing-strategy/SKILL.md lines 3,14,27-28,38,47."
+    },
+    {
+      "path": "media-outreach/SKILL.md",
+      "name": "media-outreach",
+      "capability": "Runs earned-press campaigns: tests whether a story is newsworthy, builds and vets reporter lists, writes short pitches, handles exclusives, embargoes and reactive expert comment, tracks relationships.",
+      "depth": "content",
+      "e2_skills": [
+        "corporate-communications"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 corporate-communications covers announcements, audience sequencing, spokesperson briefs, media list as a pack item, disclosure and crisis. Missing: newsworthiness screening and repackaging weak news (data story, trend tie, contrarian view); reporter vetting by recent beat activity, stage fit and role; exclusive offer with decision window and one-at-a-time sequencing; embargo agreement obtained before materials are shared; individual sends (no visible mass lists); value-adding limited follow-ups then stop; reactive source-request lane; post-coverage etiquette (factual corrections only, privately) and relationship tracker.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 corporate-communications covers announcements, audience sequencing, spokesperson briefs, media list as a pack item, disclosure and crisis. Missing: newsworthiness screening and repackaging weak news (data story, trend tie, contrarian view); reporter vetting by recent beat activity, stage fit and role; exclusive offer with decision window and one-at-a-time sequencing; embargo agreement obtained before materials are shared; individual sends (no visible mass lists); value-adding limited follow-ups then stop; reactive source-request lane; post-coverage etiquette (factual corrections only, privately) and relationship tracker.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11: coverability, angles, target list, vetting, distribution strategy, pitches, send timing, follow-up, reactive lane, post-coverage, tracker); Frameworks & templates (TRUE-D filter, exclusive pitch, newsjack pitch, source-request response, follow-up, embargo language, relationship tracker); Output format; Quality checklist; Common mistakes. E2 check: listed corporate-communications files; grep 'embargo','exclusive','journalist|reporter' (no hits), 'pitch' (product-marketing only), 'newsjack|reactive' (crisis playbook), 'media relations' (corporate-communications/SKILL.md lines 3,12,36,66,89)."
+    },
+    {
+      "path": "meta-ads/SKILL.md",
+      "name": "meta-ads",
+      "capability": "Plans one social platform's paid campaigns: tracking verification, budget-driven account structure, audience hierarchy, creative concept testing, bidding, attribution and numeric pause/scale/fatigue rules.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "marketing-operations",
+        "privacy-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Vendor-neutral gaps: verify conversion tracking and browser/server event deduplication before any spend; size each delivery unit so the optimisation algorithm gets enough conversion signal (consolidate rather than fragment); separate testing structure from scaling structure; test distinct creative concepts before minor variations; gradual budget increases; pre-written pause/scale/fatigue rules; break-even return calculation from margin; regulated-category targeting restrictions (housing, employment, credit) to prevent discriminatory targeting; exclude existing customers from acquisition; diagnosis tree locating whether creative, page or auction is the bottleneck. E2 digital-marketing has measurement, frequency and server-side tracking but no platform-agnostic campaign build/operating rules or discriminatory-targeting guard.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Built around one vendor's UI, product names, campaign types, match-quality scores and learning-phase thresholds that change frequently; numeric rules (50 events/7 days, 20% scaling, CPM ranges, creative drives 60-80% variance, 85% muted viewing) are unsourced or platform-claimed. Uploading hashed customer lists and server-side events requires lawful basis/consent (GDPR/ePrivacy, US state laws) - not mentioned; 'hashed automatically' understates privacy obligations. Special Ad Category flag is a valuable compliance point. Attribution-window claims about revealing incrementality are overstated - only holdouts measure incrementality (E2 measurement reference is stronger).",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8: tracking foundation, architecture, audiences, placements/formats, creative testing, bidding/attribution, kill/scale rules, deliverable); Frameworks & templates (naming convention, campaign build plan, creative testing log, benchmark reference, diagnosis decision tree, budget math example); Output format; Quality checklist; Common mistakes. E2 check: grep 'server-side|conversion API|deduplicat' (digital-marketing measurement-and-experimentation.md, marketing-operations utm-taxonomy-and-consent.md), 'creative fatigue|frequency' (digital-marketing), 'special ad category|housing|discriminat','learning phase','lookalike|custom audience|hashed' (no hits) across digital-marketing, marketing-operations, marketing-strategy, privacy-engineering."
+    },
+    {
+      "path": "objection-handling/SKILL.md",
+      "name": "objection-handling",
+      "capability": "Creates a sales pushback playbook: classifies buyer concerns, diagnoses the underlying cause, scripts brief reframes with matched evidence, forward-moving questions, role-play dialogues and walk-away triggers.",
+      "depth": "content",
+      "e2_skills": [
+        "product-marketing",
+        "sales-development",
+        "sales-negotiation"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 product-marketing lists objection handling as an enablement artefact (objection, response, proof asset) and battlecards; pricing reference covers approved concessions. Missing: objection taxonomy (price, timing, authority, competitor, status quo, risk) with typical root causes; diagnose-before-respond with a clarifying and isolating question; proof type matched to objection type; brief spoken responses ending in a forward question; distinguishing polite brush-offs from real concerns; role-play scripts where the buyer resists more than once and the objection shifts type; qualify-out/stop-handling triggers; never concede price before value and only in exchange for something; proof-gap list rather than invented claims.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 product-marketing lists objection handling as an enablement artefact (objection, response, proof asset) and battlecards; pricing reference covers approved concessions. Missing: objection taxonomy (price, timing, authority, competitor, status quo, risk) with typical root causes; diagnose-before-respond with a clarifying and isolating question; proof type matched to objection type; brief spoken responses ending in a forward question; distinguishing polite brush-offs from real concerns; role-play scripts where the buyer resists more than once and the objection shifts type; qualify-out/stop-handling triggers; never concede price before value and only in exchange for something; proof-gap list rather than invented claims.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: collect, classify, diagnose, clarify/isolate, reframe, proof matching, redirect, practice scripts, escalation, review); Frameworks & templates (six objection types, LAER, Feel-Felt-Found, Boomerang, playbook entry template and price example, practice script example); Output format; Quality checklist; Common mistakes. E2 check: grep 'objection' across all skills (product-marketing SKILL.md lines 14,52,83,115; positioning-and-claims.md line 72; go-to-market-strategy line 42; pricing price-elasticity-waterfall-discounts.md line 90; none in sales-development/sales-negotiation), 'LAER|feel-felt|boomerang' (no hits), 'qualify out|disqualif' (sales-development prospecting-qualification-toolkit.md), 'role-play|practice'."
+    },
+    {
+      "path": "okrs-and-goals/SKILL.md",
+      "name": "okrs-and-goals",
+      "capability": "Drafts, audits and runs objective-and-key-result programmes: outcome objectives, baseline-to-target measures, gaming checks, alignment-based cascading, check-in and grading rituals, failure-pattern fixes.",
+      "depth": "content",
+      "e2_skills": [
+        "business-strategy",
+        "performance-management",
+        "data-analytics"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no OKR or organisational goal-setting method (grep for OKR/key result returns nothing); performance-management covers individual goals and data-analytics covers metric gaming/guardrails. Missing: objective vs key-result distinction; baseline-and-target requirement or baseline-discovery result; outcome not activity results (max one milestone with acceptance criteria); sufficiency test; paired counter-measures against gaming; committed vs aspirational labelling with different scoring expectations; cascade by contribution not arithmetic split, single named owner, cross-team dependency acknowledgement; weekly confidence check-in, mid-cycle re-forecast where targets are not silently changed, end-of-cycle grading retro; separating change goals from run-the-business health metrics; decoupling stretch goals from pay.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 has no OKR or organisational goal-setting method (grep for OKR/key result returns nothing); performance-management covers individual goals and data-analytics covers metric gaming/guardrails. Missing: objective vs key-result distinction; baseline-and-target requirement or baseline-discovery result; outcome not activity results (max one milestone with acceptance criteria); sufficiency test; paired counter-measures against gaming; committed vs aspirational labelling with different scoring expectations; cascade by contribution not arithmetic split, single named owner, cross-team dependency acknowledgement; weekly confidence check-in, mid-cycle re-forecast where targets are not silently changed, end-of-cycle grading retro; separating change goals from run-the-business health metrics; decoupling stretch goals from pay.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: anchor strategy, objectives, key results gates, gaming stress test, ambition calibration, cascade, cadence, scoring, deliver); Frameworks & templates (OKR formula, KR sentence template, worked SaaS example with cascade, weekly check-in, mid-quarter review agenda, grading retro, anti-pattern table); Output format; Quality checklist; Common mistakes. E2 check: grep 'OKR','objectives and key results','key result','sandbag','aspirational|stretch' across all skills (no hits); 'counter metric|guardrail|gaming' (performance-management SKILL.md and goals-feedback-and-improvement-plans.md, product-management, data-analytics metric-definitions-and-validation.md)."
+    },
+    {
+      "path": "on-page-seo/SKILL.md",
+      "name": "on-page-seo",
+      "capability": "Audits one page against its target query and returns paste-ready fixes for titles, summaries, headings, term placement, image descriptions, structured data, internal links and content freshness.",
+      "depth": "content",
+      "e2_skills": [
+        "search-engine-optimization",
+        "content-marketing",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 SEO is strongly technical (rendering, canonicals, structured data, internal links, intent, stuffing) and accessibility owns alt text and headings, but lacks a page-level optimisation workflow: one primary query per page with intent match; title vs main heading framing and snippet copy treated as click-through copy, not a ranking lever; subtopic coverage gap against ranking pages; descriptive contextual internal link plan with orphan fix; substantive refresh rules (do not bump dates without real changes); impact-ordered before/after fix table where every issue has a replacement; honest recrawl timelines and no ranking guarantees.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 SEO is strongly technical (rendering, canonicals, structured data, internal links, intent, stuffing) and accessibility owns alt text and headings, but lacks a page-level optimisation workflow: one primary query per page with intent match; title vs main heading framing and snippet copy treated as click-through copy, not a ranking lever; subtopic coverage gap against ranking pages; descriptive contextual internal link plan with orphan fix; substantive refresh rules (do not bump dates without real changes); impact-ordered before/after fix table where every issue has a replacement; honest recrawl timelines and no ranking guarantees.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: target, title, meta description, headers, keyword placement/density, alt text, schema, internal links, freshness, compile); Frameworks & templates (title formulas, meta template, schema selection table with JSON-LD, fix table, scorecard example, freshness checklist); Output format; Quality checklist; Common mistakes. E2 check: listed search-engine-optimization files (SKILL.md, structured-data-page-experience.md, technical-seo-patterns.md); grep 'title tag|meta description' (no hits), 'alt text' (content-marketing, accessibility-engineering), 'internal link|orphan', 'JSON-LD|structured data', 'fresh|outdated', 'density|stuffing' (search-engine-optimization, content-marketing); SEO SKILL.md lines 34,48,53,149."
+    },
+    {
+      "path": "partnership-development/SKILL.md",
+      "name": "partnership-development",
+      "capability": "Takes a company from partner idea to governed alliance: candidate sourcing and weighted fit scoring, model choice, first-contact and proposal drafts, term guardrails, joint launch schedule, quarterly health reviews.",
+      "depth": "content",
+      "e2_skills": [
+        "partnerships-alliances",
+        "business-development"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: small trust-building first play before deeper commitment; asymmetric offers when partner is much larger; reciprocity ratio tracking and sunset triggers; two-sided named owners and written distribution-slot commitments in a dated joint-launch countdown; sequencing one-page proposal before term sheet before contract.",
+      "decision": "covered-by-existing",
+      "rationale": "Referral fee, reseller margin, reply-rate and weighted thresholds are unsourced and sector-specific (SaaS); presented as guardrails could anchor negotiations. Exclusivity and referral payment terms can raise competition-law and anti-bribery/kickback concerns in some sectors (e.g., healthcare, public sector) - not mentioned; E2 partnerships references cover legal review. Data sharing default (each side keeps its own) is sensible but GDPR controller/processor and lead-sharing consent are not addressed. Worked example names real platform category.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (Steps 1-9: thesis, candidate list, scoring, model, contact, discovery call, terms, joint launch, governance); Frameworks & templates (partner fit scorecard with worked example, model selection matrix, outreach email, one-page proposal, quarterly health review, joint launch plan); Output format; Quality checklist; Common mistakes. E2 check: listed partnerships-alliances files (SKILL.md, partner-programme-and-economics.md); grep 'scorecard','referral fee|rev share|margin','exclusiv','QBR|health review|governance','pilot','exit|terminat','joint launch|co-marketing' across partnerships-alliances and business-development (all hit; business-development opportunity-scoring-and-business-case.md)."
+    },
+    {
+      "path": "pitch-deck/SKILL.md",
+      "name": "pitch-deck",
+      "capability": "Writes or reviews an investor presentation slide by slide: one claim per slide, takeaway headlines, evidence-led traction and count-times-price market slides, milestone-anchored ask, appendix plan, customer-deck variant.",
+      "depth": "content",
+      "e2_skills": [
+        "entrepreneurship-fundraising",
+        "market-research",
+        "corporate-communications"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 entrepreneurship-fundraising covers readiness, why now, round sizing to milestones, use of funds, consistent traceable metrics, data room and securities-law limits but treats the deck as a list item. Missing deck craft: slide sequence options (problem-led vs traction-led); headline-as-conclusion and headline-only read test; quick cold-read test for send-ahead vs presented versions; one hero metric charted over time with zero baseline, non-cumulative view, actuals visually separated from projections; moving diligence answers to appendix; anticipating hardest investor questions; customer-facing variant that swaps market/team/ask for proof, implementation and pricing.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 entrepreneurship-fundraising covers readiness, why now, round sizing to milestones, use of funds, consistent traceable metrics, data room and securities-law limits but treats the deck as a list item. Missing deck craft: slide sequence options (problem-led vs traction-led); headline-as-conclusion and headline-only read test; quick cold-read test for send-ahead vs presented versions; one hero metric charted over time with zero baseline, non-cumulative view, actuals visually separated from projections; moving diligence answers to appendix; anticipating hardest investor questions; customer-facing variant that swaps market/team/ask for proof, implementation and pricing.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12: one-liner, arc, skeleton, headlines, bodies, traction, market sizing, ask, appendix, read tests, objection stress test, variant); Frameworks & templates (12-slide skeleton, traction slide, bottom-up sizing example, ask and use of funds, sales-deck variant); Output format; Quality checklist; Common mistakes. E2 check: listed entrepreneurship-fundraising files (SKILL.md, cap-table-instruments-runway.md); grep 'deck','headline','use of funds','why now','appendix|data room|diligence','projection' (entrepreneurship-fundraising SKILL.md lines 9,20,38,40,44,45,71); market-research TAM coverage from prior record."
+    },
+    {
+      "path": "podcast-production/SKILL.md",
+      "name": "podcast-production",
+      "capability": "Runs an audio-show pipeline: show promise and repeatable episode structure, guest scoring and booking, fresh interview question arcs, remote recording safeguards, episode descriptions, titles and short clip selection.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "corporate-communications",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 has no podcast or audio/video production skill (grep 'podcast' returns nothing). Missing: show positioning and fixed episode skeleton with recurring segment; batch planning and episode buffer before launch; guest selection weighting articulateness over fame; booking message plus logistics and publication-consent confirmation; guest research to avoid rehashed answers; staged question sequence (specific, narrative, tension, takeaway); per-participant local recording with backups; descriptions and chapters derived only from transcript; clip selection criteria (self-contained, single idea, fast hook). Accessibility of audio (transcripts, captions) is only implicit.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 has no podcast or audio/video production skill (grep 'podcast' returns nothing). Missing: show positioning and fixed episode skeleton with recurring segment; batch planning and episode buffer before launch; guest selection weighting articulateness over fame; booking message plus logistics and publication-consent confirmation; guest research to avoid rehashed answers; staged question sequence (specific, narrative, tension, takeaway); per-participant local recording with backups; descriptions and chapters derived only from transcript; clip selection criteria (self-contained, single idea, fast hook). Accessibility of audio (transcripts, captions) is only implicit.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (Phases 1-6: show/episode planning, guest sourcing/booking, interview prep, recording, show notes/titles, clip extraction); Frameworks & templates (guest pitch, interview arc with worked example, recording checklist, show notes template, clip selection criteria); Output format; Quality checklist; Common mistakes. E2 check: listed skill directories matching audio|video|media|podcast|event (none); grep 'podcast' (no hits), 'interview guide|guest' (market-research, product-discovery, product-marketing), 'recording consent' (market-research survey-and-sampling.md, product-discovery interview-and-testing-guide.md), 'show notes|transcript' (content-marketing, accessibility-engineering)."
+    },
+    {
+      "path": "ppc-audit/SKILL.md",
+      "name": "ppc-audit",
+      "capability": "Audits an existing paid advertising account: validates conversion data first, prices wasted spend, reviews structure and bidding fit, moves budget on marginal returns, ranks fixes by impact.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "marketing-operations",
+        "marketing-strategy"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 has measurement/reconciliation, placement/brand-safety and marginal-return budgeting principles but no paid-account audit workflow. Missing vendor-neutral practices: tracking validity as a gate (primary vs secondary actions, duplicate counting, lookback vs sales cycle, platform vs CRM divergence correction factor); waste quantified in currency with ranges including token-level (n-gram) query analysis and exception review before negatives; brand vs non-brand separation; distinguishing budget-limited vs rank-limited reach; change-history check before blaming strategy; minimum-volume thresholds before verdicts; step-limited budget shifts; claimed impact capped by measured waste; evidence-interpretation-recommendation write-up.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Heavily tied to two vendors' report names, quality score components and bidding products; minimum-conversion thresholds, CTR/CVR benchmarks, 60-90% app-placement waste, 15-30% improvement ceiling and 1.2-1.4x marginal multiplier are unsourced heuristics. ICE multiplication is a convention, not validated. Recommends turning off vendor auto-applied features - reasonable but platform-specific. Server-side/enhanced conversion recommendation lacks consent/privacy caveat (E2 marketing-operations utm-taxonomy-and-consent covers this). Strong positive practice: gate analysis on data validity and flag insufficient data.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather (incl. report pull list); Process (steps 1-6: tracking validation, waste finders, structure/settings, quality/relevance, budget reallocation, action plan); Frameworks & templates (scorecard, action line item, tracking validation checklist, example finding, reallocation worked example, statistical thresholds); Output format; Quality checklist; Common mistakes. E2 check: grep 'search term|negative keyword|n-gram','impression share' (no hits), 'brand vs non-brand' and 'marginal' (marketing-strategy SKILL.md, measurement-and-budgeting.md), 'placement|invalid traffic' and 'offline conversion|source of truth|reconcil' (digital-marketing measurement-and-experimentation.md, marketing-operations utm-taxonomy-and-consent.md)."
+    },
+    {
+      "path": "press-releases/SKILL.md",
+      "name": "press-releases",
+      "capability": "Drafts journalist-ready announcements: screens whether the news merits one, structures most-important-first, writes headline, opening paragraph, approvable executive quotes, company boilerplate, and timing/embargo/channel advice.",
+      "depth": "content",
+      "e2_skills": [
+        "corporate-communications",
+        "investor-relations",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 corporate-communications requires fact-sheet traceability, no fabricated or unapproved quotes and lists the release in the announcement pack; investor-relations covers disclosure. Missing release craft: newsworthiness screen with refusal path for non-news; single headline fact; standalone opening paragraph with dateline; most-to-least important ordering that survives cutting from the bottom; quotes carrying opinion/stakes unique to the speaker (not restated facts); evergreen verifiable boilerplate reviewed periodically; one story per release; house style pass; unverified-item flags; channel choice between paid wire (disclosure/syndication), direct pitching and own newsroom.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 corporate-communications requires fact-sheet traceability, no fabricated or unapproved quotes and lists the release in the announcement pack; investor-relations covers disclosure. Missing release craft: newsworthiness screen with refusal path for non-news; single headline fact; standalone opening paragraph with dateline; most-to-least important ordering that survives cutting from the bottom; quotes carrying opinion/stakes unique to the speaker (not restated facts); evergreen verifiable boilerplate reviewed periodically; one story per release; house style pass; unverified-item flags; channel choice between paid wire (disclosure/syndication), direct pitching and own newsroom.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12: newsworthiness, headline fact, headline, subhead, lede, inverted pyramid body, quotes, boilerplate, assemble, AP-style pass, distribution/embargo, checklist); Frameworks & templates (newsworthiness test, executive quote test, universal release template, boilerplate formula, funding worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'press release|news release','inverted pyramid|lede' (no hits), 'boilerplate' (investor-relations disclosure-controls-results-process.md), 'quote' and 'disclosure|market-sensitive' (corporate-communications SKILL.md lines 54,66,70; investor-relations; product-marketing positioning-and-claims.md; humanized-writing)."
+    },
+    {
+      "path": "pricing-strategy/SKILL.md",
+      "name": "pricing-strategy",
+      "capability": "Guides pricing decisions: choosing what unit to charge on, model and tier packaging with fences, triangulated price points, willingness-to-pay research, price-change rollout with legacy plans, discount approval rules.",
+      "depth": "content",
+      "e2_skills": [
+        "pricing-revenue-management",
+        "market-research",
+        "product-marketing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 pricing-revenue-management covers structure (metric, tiers, fences), Van Westendorp/conjoint, waterfall, discount governance, price-change notice and legal escalation. Weak/missing: scored selection of the charge unit (value-scaling, bill predictability, meterability, gaming resistance); free trial vs freemium vs paid-pilot decision with reversibility warning; committed tiers plus overage for usage pricing; grandfathering decision matrix with time-boxed legacy plans; plain-language price-change notice with old/new price and single retention offer; discounts that always trade for something and expire; staggering price and packaging changes to isolate effects; confirming billing-system capability before design; single revisit trigger metric.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 pricing-revenue-management covers structure (metric, tiers, fences), Van Westendorp/conjoint, waterfall, discount governance, price-change notice and legal escalation. Weak/missing: scored selection of the charge unit (value-scaling, bill predictability, meterability, gaming resistance); free trial vs freemium vs paid-pilot decision with reversibility warning; committed tiers plus overage for usage pricing; grandfathering decision matrix with time-boxed legacy plans; plain-language price-change notice with old/new price and single retention offer; discounts that always trade for something and expire; staggering price and packaging changes to isolate effects; confirming billing-system capability before design; single revisit trigger metric.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: frame, value metric, model, packaging/fences, price points, research, grandfathering/rollout, discount policy, deliverable); Frameworks & templates (packaging grid with example, Van Westendorp questions/analysis, grandfathering matrix, price-change email, trial vs freemium vs paid-only, hybrid usage example, discount approval matrix); Output format; Quality checklist; Common mistakes. E2 check: listed pricing-revenue-management files (SKILL.md, price-elasticity-waterfall-discounts.md); grep 'value metric','freemium|free trial' (no hits), 'Van Westendorp|conjoint','grandfather|price increase|notice','discount approval','fence|packaging|tier' (pricing-revenue-management, market-research market-sizing-and-pricing-research.md, product-marketing); pricing SKILL.md lines 40,44,92."
+    },
+    {
+      "path": "product-launch/SKILL.md",
+      "name": "product-launch",
+      "capability": "Plans and runs a launch event: sizes effort by rubric, backward-scheduled countdown with owners, channel bundle, asset checklist, hour-by-hour day plan with monitoring and incident path, follow-through week and review.",
+      "depth": "content",
+      "e2_skills": [
+        "go-to-market-strategy",
+        "product-marketing",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 go-to-market-strategy has a launch-tiers-and-readiness reference (tier scoring, blocking readiness gates, staged release, RACI, launch dashboard and review). Missing execution craft: single date-change owner and re-plan rule near launch; one-sentence launch message that all assets derive from; asset freeze a week before; hour-by-hour day-of runbook with reply rotation, monitoring and pre-drafted holding statement; staggered channel timing; end-to-end test conversion before go; follow-through week (resend to non-openers, follow-up posts, repurposing); honest limitation in launch copy; respecting community self-promotion norms and never soliciting votes.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 go-to-market-strategy has a launch-tiers-and-readiness reference (tier scoring, blocking readiness gates, staged release, RACI, launch dashboard and review). Missing execution craft: single date-change owner and re-plan rule near launch; one-sentence launch message that all assets derive from; asset freeze a week before; hour-by-hour day-of runbook with reply rotation, monitoring and pre-drafted holding statement; staggered channel timing; end-to-end test conversion before go; follow-through week (resend to non-openers, follow-up posts, repurposing); honest limitation in launch copy; respecting community self-promotion norms and never soliciting votes.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12: tier, date freeze, message, T-minus timeline, channel bundle, assets, launch-platform specifics, runbook, go/no-go, launch day, sustain week, review); Frameworks & templates (tier rubric, T-minus template, asset checklist, day-of runbook, post-launch review, message-to-channel example); Output format; Quality checklist; Common mistakes. E2 check: grep 'launch tier','go/no-go','post-launch|retrospective' (go-to-market-strategy SKILL.md and references/launch-tiers-and-readiness.md headings 1-7, lines 21-41,96; product-management), 'runbook|day-of','resend|non-openers' (no hits) across go-to-market-strategy, product-marketing, product-management; release-engineering directory exists."
+    },
+    {
+      "path": "product-requirements/SKILL.md",
+      "name": "product-requirements",
+      "capability": "Drafts and reviews product requirement documents: evidence-based problem, metrics set before solution with guardrail, testable stories, prioritised scope with non-goals, edge cases, owned open questions, engineering review.",
+      "depth": "content",
+      "e2_skills": [
+        "product-management",
+        "requirements-engineering",
+        "business-analysis"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor only: size-based format choice (one-pager vs full spec vs spec plus separate design doc); explicit three review questions to engineering (ambiguity, hidden difficulty, what to cut); appending post-launch actuals to the spec to calibrate future targets.",
+      "decision": "covered-by-existing",
+      "rationale": "'5-20% feature-level lift is normal' and page/word bands are unsourced heuristics. Example references a named call-recording vendor. Edge-case list omits privacy/security review of exported personal data (export example emails customer data) - E2 requirements and privacy skills cover this better. Otherwise consistent with E2.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: interrogate problem, format choice, problem statement, metrics first, stories with acceptance criteria, MoSCoW and non-goals, edge cases and open questions, spec review, keep alive); Frameworks & templates (INVEST, MoSCoW, full PRD template, worked story, worked problem statement); Output format; Quality checklist; Common mistakes. E2 check: listed product-management and requirements-engineering files; grep 'non-goal','guardrail','acceptance criteria|Given When Then','INVEST','MoSCoW','decision log' across product-management, requirements-engineering, business-analysis - all present."
+    },
+    {
+      "path": "retention-cohort-analysis/SKILL.md",
+      "name": "retention-cohort-analysis",
+      "capability": "Builds cohort retention tables, reads curve shapes, splits churn types, computes margin-based customer value and payback honestly, finds early behaviours correlated with retention, ranks retention levers.",
+      "depth": "content",
+      "e2_skills": [
+        "data-analytics",
+        "customer-success",
+        "financial-planning-analysis",
+        "statistical-analysis"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 has cohort SQL patterns, metric definitions, NRR/LTV maths (customer-success health-scoring-and-retention-maths) and payback (FP&A). Missing: voluntary vs involuntary (payment-failure) churn split and routing to billing recovery; classic vs unbounded vs range retention choice with recency bias; curve-shape verdicts (plateau, decay, smile) and column-down reading for cohort quality drift; using LTV shortcut only on flattened plateau, otherwise fixed-horizon contribution; activation-correlate analysis reporting both lift and coverage, labelled correlational and routed to experiment; symptom-to-lever matrix; checking event-schema changes before reporting resurrection.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 has cohort SQL patterns, metric definitions, NRR/LTV maths (customer-success health-scoring-and-retention-maths) and payback (FP&A). Missing: voluntary vs involuntary (payment-failure) churn split and routing to billing recovery; classic vs unbounded vs range retention choice with recency bias; curve-shape verdicts (plateau, decay, smile) and column-down reading for cohort quality drift; using LTV shortcut only on flattened plateau, otherwise fixed-horizon contribution; activation-correlate analysis reporting both lift and coverage, labelled correlational and routed to experiment; symptom-to-lever matrix; checking event-schema changes before reporting resurrection.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: retention triple, retention type, cohort table, curve reading, churn decomposition, LTV, aha moment, lever choice, deliver); Frameworks & templates (cohort table, SQL template, LTV worked example, benchmarks, aha-moment template, diagnosis one-pager, lever matrix); Output format; Quality checklist; Common mistakes. E2 check: grep 'cohort' (data-analytics SKILL + sql-analytical-patterns + metric-definitions-and-validation, customer-success health-scoring-and-retention-maths, FP&A, statistical-analysis), 'NRR','LTV','payback' (customer-success, financial-planning-analysis), 'involuntary','aha|activation event' (no hits), 'plateau|retention curve' (data-analytics metric-definitions, customer-success)."
+    },
+    {
+      "path": "reviews-and-testimonials/SKILL.md",
+      "name": "reviews-and-testimonials",
+      "capability": "Runs a social-proof programme: timing review requests to value moments, choosing one review platform, compliant incentives, recommend-score surveys with routing, testimonial interviews and releases, replies to critical reviews.",
+      "depth": "content",
+      "e2_skills": [
+        "customer-experience",
+        "content-marketing",
+        "digital-marketing",
+        "corporate-communications"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 bans fake reviews, requires disclosure of incentivised content and covers NPS measurement (customer-experience cx-measurement). Missing: review-request programme tied to success moments with a single reminder; explicit anti-gating rule (sentiment filtering away from public review) and sentiment-neutral incentives; NPS closed-loop routing (detractor human follow-up SLA, promoter ask) with survey-fatigue minimum gap and small-sample caveat; testimonial interview guide, edit-without-changing-meaning rule, written release with paid-media scope, consent log and revocation; public reply framework that never confirms private/health details and moves offline; review velocity spike risk.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 bans fake reviews, requires disclosure of incentivised content and covers NPS measurement (customer-experience cx-measurement). Missing: review-request programme tied to success moments with a single reminder; explicit anti-gating rule (sentiment filtering away from public review) and sentiment-neutral incentives; NPS closed-loop routing (detractor human follow-up SLA, promoter ask) with survey-fatigue minimum gap and small-sample caveat; testimonial interview guide, edit-without-changing-meaning rule, written release with paid-media scope, consent log and revocation; public reply framework that never confirms private/health details and moves offline; review velocity spike risk.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: success moments, channel choice, ask flow, compliance check, NPS programme, testimonial interviews, formatting/deploy, responding, measure); Frameworks & templates (review request email, incentivised campaign email, NPS survey and routing, testimonial interview guide, H.E.A.R.D. response, release form, raw-to-formatted quote example); Output format; Quality checklist; Common mistakes. E2 check: grep 'gating' (no review-gating hits; content-marketing generic), 'testimonial' (generic anti-fabrication lines incl. digital-marketing:110), 'NPS' (customer-experience SKILL + references/cx-measurement.md), 'fake review|incentivised' (digital-marketing:55, content-marketing:27 disclosure), 'negative review|respond to review' and 'release form|consent to quote' (no skill hits)."
+    },
+    {
+      "path": "sales-call-scripts/SKILL.md",
+      "name": "sales-call-scripts",
+      "capability": "Writes speakable scripts for discovery, demo and closing calls: time-boxed blocks, agenda-setting opener, pain-quantifying question sequences with branches, pain-led demo chapters, temperature checks, booked next steps, voicemails.",
+      "depth": "content",
+      "e2_skills": [
+        "sales-development",
+        "sales-negotiation",
+        "account-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 covers qualification, agendas, next steps and mutual action plans, discovery prep in negotiation. Missing: call-type success criterion and minute-by-minute time box; opener that agrees the end-of-call decision up front; situation/problem/implication/need-payoff sequencing and quantified current-vs-future gap as price justification with a disqualify branch when gap is small; branch scripting for cool answers; demo as pain-tied chapters (restate, minimal clicks, outcome, check-in) with mini-discovery fallback; opinion-seeking trial closes; short acknowledge-explore-redirect pivots; booking next meeting live with fallback; voicemail scripts; read-aloud test; matching close assertiveness to deal size.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 covers qualification, agendas, next steps and mutual action plans, discovery prep in negotiation. Missing: call-type success criterion and minute-by-minute time box; opener that agrees the end-of-call decision up front; situation/problem/implication/need-payoff sequencing and quantified current-vs-future gap as price justification with a disqualify branch when gap is small; branch scripting for cool answers; demo as pain-tied chapters (restate, minimal clicks, outcome, check-in) with mini-discovery fallback; opinion-seeking trial closes; short acknowledge-explore-redirect pivots; booking next meeting live with fallback; voicemail scripts; read-aloud test; matching close assertiveness to deal size.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11: success criterion, time box, opener, question flow, branches, demo chapters, trial closes, objection pivots, next-step lock, voicemails, read-aloud); Frameworks & templates (SPIN flow, gap selling math, PPO opener, demo chapter, trial-close lines, AER pivots, next-step lock, voicemail scripts, closing-call spine, worked discovery example); Output format; Quality checklist; Common mistakes. E2 check: grep 'SPIN|implication','trial close','voicemail' (no hits), 'discovery call' (sales-negotiation SKILL + negotiation-preparation-worksheet), 'demo' (sales-development prospecting-qualification-toolkit, account-management, sales-operations pipeline-stage-and-crm-standards), 'agenda','next step|mutual action' (sales-development, sales-negotiation, sales-operations, account-management)."
+    },
+    {
+      "path": "sales-pipeline-management/SKILL.md",
+      "name": "sales-pipeline-management",
+      "capability": "Sets up a deal-flow operating system: buyer-evidence stage gates, forecast categories with roll-up and coverage, enforceable CRM data rules, change-focused weekly review, and revival plays for stalled deals.",
+      "depth": "content",
+      "e2_skills": [
+        "sales-operations",
+        "sales-development",
+        "account-management"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: explicit stalled-deal play library keyed to stall patterns (ghosted, single contact, drift without compelling event, paper stall, quiet champion, price standoff) with a two-play cap then exit from forecast; commit-interrogation question set; one-week migration plan that remaps existing deals and expects shrinkage.",
+      "decision": "covered-by-existing",
+      "rationale": "Many unsourced benchmarks (coverage 3x/4x/5x, stage probabilities, commit accuracy 85-95%, breakup-email reply 15-25%, 2x close rate for multithreaded deals, 35% no-decision threshold). Auto-closing deals after inactivity is fine but should be policy-set. Assumes a US SaaS motion and named CRMs. Otherwise consistent with E2 sales-operations forecasting-and-accuracy and pipeline-stage-and-crm-standards.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: diagnose, stages, exit criteria, forecast categories, roll-up math, hygiene rules, weekly review, stuck-deal plays, pressure-test, rollout); Frameworks & templates (stage table, forecast categories and roll-up, worked roll-up, CRM hygiene rules and loss picklist, benchmarks, weekly review agenda, stuck-deal play selection, commit interrogation questions); Output format; Quality checklist; Common mistakes. E2 check: listed sales-operations files (SKILL.md, forecasting-and-accuracy.md, pipeline-stage-and-crm-standards.md); grep 'exit criteria','commit|best case','coverage','hygiene|stale|aging','pipeline review','loss reason' (all hit sales-operations), 'stuck|stalled|multithread' (account-management only)."
+    },
+    {
+      "path": "sales-proposals/SKILL.md",
+      "name": "sales-proposals",
+      "capability": "Writes buyer-centred proposals, quotes and work statements: summary mirroring discovery, tiered options, price presentation next to value, proof at doubt points, explicit exclusions, dated validity, structured post-send follow-up.",
+      "depth": "content",
+      "e2_skills": [
+        "sales-negotiation",
+        "business-development",
+        "legal-contract-management",
+        "pricing-revenue-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 covers negotiation prep, anchoring, concessions-for-trade, business case and RFP context. Missing: proposal document structure (mirror-style executive summary using buyer's verbatim language, approach phases with deliverable format and acceptance criteria, options table, next steps with acceptance action); document-type choice (proposal vs quote vs statement of work) and length discipline; explicit out-of-scope list and change-request/dependency clauses for SOWs; validity stated as a calendar date tied to a real constraint; live walkthrough before or with sending; value-adding follow-up touches instead of check-ins; [VERIFY] placeholders for unconfirmed proof.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 covers negotiation prep, anchoring, concessions-for-trade, business case and RFP context. Missing: proposal document structure (mirror-style executive summary using buyer's verbatim language, approach phases with deliverable format and acceptance criteria, options table, next steps with acceptance action); document-type choice (proposal vs quote vs statement of work) and length discipline; explicit out-of-scope list and change-request/dependency clauses for SOWs; validity stated as a calendar date tied to a real constraint; live walkthrough before or with sending; value-adding follow-up touches instead of check-ins; [VERIFY] placeholders for unconfirmed proof.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: classify/size, buyer language, executive summary, tiers, price presentation, social proof, scope, terms/validity, assemble/cut, follow-up plan); Frameworks & templates (Mirror Test, Anchor-Target-Floor, proposal skeleton, one-page quote, worked tier example); Output format; Quality checklist; Common mistakes. E2 check: grep 'proposal','RFP|tender','anchor','out of scope' (sales-negotiation SKILL + negotiation-preparation-worksheet, procurement, business-development opportunity-scoring, pricing-revenue-management), 'statement of work|SOW','good-better-best','validity' (no hits); directory check: legal-contract-management, procurement exist."
+    },
+    {
+      "path": "seo-content-briefs/SKILL.md",
+      "name": "seo-content-briefs",
+      "capability": "Turns a chosen search query into a writer-ready brief by studying current results: intent, format, angle gap, outline with directives, concepts and questions, links, title/meta options, dated snapshot.",
+      "depth": "content",
+      "e2_skills": [
+        "search-engine-optimization",
+        "content-marketing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 covers intent, content briefs with information gain, cannibalisation and entities. Missing: results-page analysis method (record page type, publisher type, depth, result features) with dated snapshot and stated shelf life; letting ranking page types set format and killing mismatched keywords; go/no-go gates (page type, authority, cannibalisation, business value); mandatory sections from overlap across top results then prune; angle-gap taxonomy (data, recency, audience, format, experience, completeness); answer-box and question-box targeting; labelling briefs built without live results data.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 covers intent, content briefs with information gain, cannibalisation and entities. Missing: results-page analysis method (record page type, publisher type, depth, result features) with dated snapshot and stated shelf life; letting ranking page types set format and killing mismatched keywords; go/no-go gates (page type, authority, cannibalisation, business value); mandatory sections from overlap across top results then prune; angle-gap taxonomy (data, recency, audience, format, experience, completeness); answer-box and question-box targeting; labelling briefs built without live results data.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: cannibalisation, live SERP capture, intent, format/angle, word count, outline, entities/questions, links, title/meta, assemble); Frameworks & templates (intent classification, SERP feature signals, angle gap taxonomy, keyword-to-brief fit gates, brief template, worked example); Output format; Quality checklist; Common mistakes. E2 check: grep across search-engine-optimization and content-marketing: 'intent','brief','cannibali','entity','information gain' (hits in SKILL.md, technical-seo-patterns.md, editorial-operations.md, structured-data-page-experience.md); 'SERP','featured snippet|people also ask' (no hits)."
+    },
+    {
+      "path": "short-form-video/SKILL.md",
+      "name": "short-form-video",
+      "capability": "Scripts brief vertical videos for specific social platforms: opening-second hooks across speech, image and text, timed beat scripts with shot notes, captions, posting rhythm, and remixing proven performers.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "digital-marketing",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "Vendor-neutral concepts absent in E2: one idea per short video; three-layer opening (spoken, visual, on-screen text) and starting mid-thought; scripting at spoken word rate with timed SAY/SHOW/TEXT beats; visual change cadence; open-and-close loop; single CTA matched to goal; batch ideation grid of pillars x angles; review-and-remix loop based on completion and saves rather than raw views; keeping on-screen text inside UI-safe areas; sustainable cadence over a long runway.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Heavily tied to specific short-video platforms; lengths, safe zones, posting times, hashtag rules, algorithm claims and benchmarks (completion %, saves per 1K, 30-60 posts) are platform-volatile and unsourced. Missing: burned-in captions for accessibility (only implied), music/trending-audio licensing (commercial accounts often cannot use trending sounds), sponsorship/ad disclosure, minors and consent for people filmed, and curiosity-gap/negative hooks that can mislead. 'Remix competitor videos' needs a copyright/originality guard.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: platform spec, one idea, format archetype, hook, body with open loop, close, caption/hashtags, cadence, review-and-remix, deliver); Frameworks & templates (hook formulas, talking-head template, voiceover listicle example, batch ideation matrix, remix worksheet); Output format; Quality checklist; Common mistakes. E2 check: grep 'short-form|reels|shorts','hook' (no hits), 'video' (content-marketing SKILL + editorial-operations, digital-marketing), 'caption' (content-marketing, accessibility-engineering wcag22-aa-engineering-checks), 'music|licence' (brand-management only), 'disclos' (content-marketing, digital-marketing)."
+    },
+    {
+      "path": "social-content-calendar/SKILL.md",
+      "name": "social-content-calendar",
+      "capability": "Produces a dated monthly social posting plan: theme rotation, per-network format mix, filled slots with titles and openers, derived-content slots, batched production blocks, and a month-end review that recycles winners.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "digital-marketing",
+        "marketing-operations"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "E2 content-marketing covers editorial strategy, briefs, governance and measurement but has no social/editorial calendar. Missing: capacity-first volume planning (hours per format x posts must fit available time); fixed dates placed first with pre/post support slots; theme rotation invariants (no consecutive same theme, promotional share cap, proof before promotion); every slot pre-filled with title and opener; derived-content and flex/reactive slots; batching by task type; normalised engagement metric chosen once; monthly review that changes one variable at a time and remixes/reposts winners after a gap; one creation platform plus one distribution platform for small teams.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 content-marketing covers editorial strategy, briefs, governance and measurement but has no social/editorial calendar. Missing: capacity-first volume planning (hours per format x posts must fit available time); fixed dates placed first with pre/post support slots; theme rotation invariants (no consecutive same theme, promotional share cap, proof before promotion); every slot pre-filled with title and opener; derived-content and flex/reactive slots; batching by task type; normalised engagement metric chosen once; monthly review that changes one variable at a time and remixes/reposts winners after a gap; one creation platform plus one distribution platform for small teams.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather (table); Process (steps 1-9: skeleton, pillar rotation, format mix, slots with hooks, repurposing slots, posting times, batching workflow, monthly review loop, deliver); Frameworks & templates (pillar rotation matrix, hook bank, worked week-1 example, monthly review template); Output format; Quality checklist; Common mistakes. E2 check: grep 'editorial calendar|content calendar','engagement rate','batch','repurpos' (no hits) across content-marketing, digital-marketing, marketing-operations, brand-management; 'pillar' (content-marketing SKILL:23 topic cluster), 'social' (content-marketing, digital-marketing, brand-management); content-marketing/references/editorial-operations.md headings 1-7."
+    },
+    {
+      "path": "social-media-strategy/SKILL.md",
+      "name": "social-media-strategy",
+      "capability": "Builds an organic social plan: one business outcome metric, weighted platform scoring against audience and effort, explicit not-now list, themes, sustainable rhythm, per-network voice, growth loops, measurement.",
+      "depth": "content",
+      "e2_skills": [
+        "digital-marketing",
+        "content-marketing",
+        "brand-management",
+        "marketing-strategy"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 digital-marketing has channel-to-situation selection and paid/owned/earned; brand-management has social listening and reputation. Missing organic social strategy: effort-budget-driven platform count; weighted platform scorecard (audience density, format fit, discovery mechanism, competitive gap, effort) with revisit triggers for rejected platforms; search-driven vs feed-driven content half-life; production-time math proving cadence fits capacity; per-platform voice register notes; growth loops (collaborations with similar-size accounts, substantive commenting, trend fast-follow); minimum post count before format verdicts; engagement time budget; rejecting engagement pods; follower-quality checks.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 digital-marketing has channel-to-situation selection and paid/owned/earned; brand-management has social listening and reputation. Missing organic social strategy: effort-budget-driven platform count; weighted platform scorecard (audience density, format fit, discovery mechanism, competitive gap, effort) with revisit triggers for rejected platforms; search-driven vs feed-driven content half-life; production-time math proving cadence fits capacity; per-platform voice register notes; growth loops (collaborations with similar-size accounts, substantive commenting, trend fast-follow); minimum post count before format verdicts; engagement time budget; rejecting engagement pods; follower-quality checks.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: north-star, audience-platform map, scorecard selection, pillars, cadence/format, voice per platform, growth loops, measurement, 90-day rollout, assemble); Frameworks & templates (Platform Selection Scorecard with worked example, minimum-effective-dose cadence table and engagement benchmarks, pillar template and example, engagement pods trade-off, voice note template, collaboration pitch template, measurement plan template); Output format; Quality checklist; Common mistakes. E2 check: grep 'social|organic|community|vanity|channel' in digital-marketing SKILL (lines 3,12,15,21,47-49) and brand-management SKILL (26,51); earlier greps showed no 'engagement rate', 'content calendar', social-media skill directory absent."
+    },
+    {
+      "path": "sop-writing/SKILL.md",
+      "name": "sop-writing",
+      "capability": "Writes operating procedures, judgment playbooks and verification checklists from observed work: worthiness gate, capture-then-write, verb-first steps with locations and results, explicit branches, escalation, verification, ownership and re-verification.",
+      "depth": "content",
+      "e2_skills": [
+        "business-operations",
+        "knowledge-management",
+        "document-record-management",
+        "quality-process-improvement"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 business-operations has an SOP template with controls and warns about hidden workarounds; knowledge-management covers article lifecycle, runbooks and review dates. Missing: gate for whether a process deserves documentation at all; choosing SOP vs playbook vs checklist (checklists derived from an existing SOP); recorded or interrogated walkthrough with probing prompts for silent checks and exceptions; step standard (single action, verb-first, exact system path, expected result, exact thresholds); IF/THEN branches with jump targets; exceptions ending in named escalation with response time; cold-reader test treating hesitations as doc defects; last-verified separate from last-edited; library triage archiving unowned stale docs.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 business-operations has an SOP template with controls and warns about hidden workarounds; knowledge-management covers article lifecycle, runbooks and review dates. Missing: gate for whether a process deserves documentation at all; choosing SOP vs playbook vs checklist (checklists derived from an existing SOP); recorded or interrogated walkthrough with probing prompts for silent checks and exceptions; step standard (single action, verb-first, exact system path, expected result, exact thresholds); IF/THEN branches with jump targets; exceptions ending in named escalation with response time; cold-reader test treating hesitations as doc defects; last-verified separate from last-edited; library triage archiving unowned stale docs.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-9: worthiness gate, doc type, capture, step format, decisions/exceptions, quality checks, cold reader test, versioning/ownership, library audit); Frameworks & templates (SOP template, checklist template, wrong-vs-right worked example, worthiness gate, SOP/playbook/checklist); Output format; Quality checklist; Common mistakes. E2 check: grep 'SOP' (business-operations SKILL:34,57,111,136 and references/operating-cadence-and-control.md section 4 lines 39-51,84; process-flow-analysis.md), 'runbook','last verified|review date','escalat','checklist' (knowledge-management SKILL + knowledge-article-lifecycle.md, document-record-management); directories quality-process-improvement, document-record-management exist."
+    },
+    {
+      "path": "technical-seo/SKILL.md",
+      "name": "technical-seo",
+      "capability": "Audits how search engines reach, render and index a site: host variants, crawl directives, sitemaps, index status causes, depth, field speed metrics, duplication, redirects, locale and markup, then prioritised fixes.",
+      "depth": "content",
+      "e2_skills": [
+        "search-engine-optimization",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "Minor: ordered indexation decision tree (status, crawl block, noindex, canonical, internal links, quality); indexed-vs-sitemap ratio as bloat/gap signal; report convention stating passing checks explicitly plus 'could not verify' and recheck timing aligned to 28-day field-data window; P0-P3 triage with effort alongside impact.",
+      "decision": "covered-by-existing",
+      "rationale": "Google-specific (Search Console report labels, site: operator counts are unreliable estimates, ~10-hop limit). Thresholds for CWV are documented by Google but subject to change; 70%/130% index ratios, depth 3/5, 10x parameter multiplier, TTFB 800ms are heuristics. Uses third-party crawler vendors as examples. Consistent with E2 search-engine-optimization technical-seo-patterns and structured-data-page-experience.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-11: baseline, robots.txt, sitemaps, indexation table, architecture, Core Web Vitals, duplicates/canonicals, redirects, hreflang/structured data, prioritised fix list, deliver); Frameworks & templates (fix list table, report skeleton, hreflang example, robots.txt example, indexation decision tree); Output format; Quality checklist; Common mistakes. E2 check: listed search-engine-optimization files (SKILL.md, structured-data-page-experience.md, technical-seo-patterns.md); grep robots, sitemap, canonical, hreflang, INP/LCP/CLS, 301/redirect chain, soft 404, orphan/click depth, facet/parameter, migration - all hit."
+    },
+    {
+      "path": "twitter-x-content/SKILL.md",
+      "name": "twitter-x-content",
+      "capability": "Writes posts, threads and long posts for one microblogging network, plans first-hour engagement and reply-based growth, and reviews post analytics to repeat winning patterns.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "digital-marketing",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Vendor-neutral ideas not in E2: format choice for serial short units vs one continuous long piece; drafting several openers and keeping runners-up; one idea per short post; sequence structure rising to the strongest point with a skim-friendly summary and a single closing ask; value-adding replies to larger peers as a growth routine; preferring saves and follows over likes as quality signals; normalising performance by impressions and naming shared patterns of top posts; preserving the author's voice from samples.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Built around one platform's current ranking mechanics, character limits, paid-tier features, link suppression and hashtag behaviour - all volatile and largely unverified claims ('first line decides 80%', reply 2-5x profile visits, engagement benchmarks). Worked example contains fabricated-looking metrics presented as a model; E2 anti-fabrication rules should apply to any real use. Encourages provocative 'enemy' hooks and strong claims to bait replies - risk of misleading or inflammatory content. Alt text is mentioned (good). No disclosure guidance for sponsored/employee posts.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-8: format, hooks, body, ranking signals, first-hour engagement, reply routine, analytics, deliver); Frameworks & templates (single-post formulas, thread architecture and template, worked thread, hook patterns, reply templates, thread vs long-form table, analytics worked example, platform specs); Output format; Quality checklist; Common mistakes. E2 check: relied on prior greps this batch across content-marketing/digital-marketing/brand-management: 'hook','engagement rate','short-form' no hits; 'social' only channel-level in digital-marketing SKILL lines 12,48; humanized-writing exists for voice."
+    },
+    {
+      "path": "video-production/SKILL.md",
+      "name": "video-production",
+      "capability": "Plans corporate video shoots from signed creative brief through shot list, selective storyboards, location/kit/talent checklists, timed shoot schedule, editor brief, capped review rounds and delivery specs.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "brand-management",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "No E2 skill covers media production: one-page brief as scope contract with single message, approver and success measure; shot list ordered by setup rather than script; coverage safety rules (wide per scene, room tone, B-roll multiples); signed appearance releases before recording; scout and confirmation steps; timed day schedule with buffer and slip-triage order; dual backups verified before leaving site; edit brief with measurable pacing, audio loudness and caption specs; consolidated timestamped feedback with capped rounds and scope-change rule; deliverables incl. caption sidecar, music licence and archive.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: No E2 skill covers media production: one-page brief as scope contract with single message, approver and success measure; shot list ordered by setup rather than script; coverage safety rules (wide per scene, room tone, B-roll multiples); signed appearance releases before recording; scout and confirmation steps; timed day schedule with buffer and slip-triage order; dual backups verified before leaving site; edit brief with measurable pacing, audio loudness and caption specs; consolidated timestamped feedback with capped rounds and scope-change rule; deliverables incl. caption sidecar, music licence and archive.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: brief, format, shot list, storyboard, checklists, run sheet, 48h confirmation, edit brief, review rounds, deliverables); Frameworks & templates (creative brief, shot list, storyboard frame, run sheet worked example, location/equipment/talent checklists, edit brief, shoot-day triage); Output format; Quality checklist; Common mistakes. E2 check: listed skill dirs matching video|media|creative|design|event (none relevant); grep 'shot list|storyboard' (only sales-engineering, demo context), 'appearance release|model release', 'creative brief', 'edit brief|post-production|review round' (no hits), 'LUFS' (false positives only)."
+    },
+    {
+      "path": "webinar-scripts/SKILL.md",
+      "name": "webinar-scripts",
+      "capability": "Scripts selling webinars end to end: signup page, attendance reminders, timed agenda with audience prompts, teaching-to-offer bridge, offer presentation, seeded questions and post-event replay emails.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "demand-generation",
+        "digital-marketing",
+        "sales-development"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 lists webinars as a content format and scores attendance in lead scoring, but lacks event-programme method: minute-budgeted run-of-show with interaction cadence; registration-to-attendance reminder sequence incl. calendar file; one-thesis design with genuinely actionable takeaways delivered before any ask; making the promised content actually delivered; seeded Q&A addressing common concerns; replay window and follow-up tied to a real close date; adapting live wording for recorded/on-demand delivery; assumptions and proof gaps listed for the host.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 lists webinars as a content format and scores attendance in lead scoring, but lacks event-programme method: minute-budgeted run-of-show with interaction cadence; registration-to-attendance reminder sequence incl. calendar file; one-thesis design with genuinely actionable takeaways delivered before any ask; making the promised content actually delivered; seeded Q&A addressing common concerns; replay window and follow-up tied to a real close date; adapting live wording for recorded/on-demand delivery; assumptions and proof gaps listed for the host.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12: Big Domino, registration page, show-up sequence, run-of-show, opening, teaching segments, transition, offer stack, Q&A, replay/follow-up, evergreen adaptation, QA); Frameworks & templates (webinar arc, teach what/why, registration template, 60-min run-of-show, transition example, offer stack example); Output format; Quality checklist; Common mistakes. E2 check: grep 'webinar' (content-marketing SKILL:12 format list, customer-onboarding, customer-success ref, demand-generation funnel-and-lead-scoring.md scoring only); 'run of show|run sheet', 'show-up|attendance rate' (none); 'fake scarcity' (digital-marketing SKILL:55 prohibition)."
+    },
+    {
+      "path": "website-copywriting/SKILL.md",
+      "name": "website-copywriting",
+      "capability": "Writes marketing site copy per page type - home, product, pricing, about - plus calls to action, interface microcopy and a shared voice guide, with proof placeholders instead of invented claims.",
+      "depth": "content",
+      "e2_skills": [
+        "product-marketing",
+        "content-marketing",
+        "brand-management",
+        "humanized-writing",
+        "accessibility-engineering",
+        "pricing-revenue-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "E2 has messaging frameworks and claim substantiation (product-marketing positioning-and-claims.md), plain-language and anti-fabrication rules, and accessible error messaging, but no site-copy workflow: six-line message architecture signed off before pages; above-the-fold clarity test (what, for whom, next step); benefit-mechanism-proof block pattern; persona-ordered blocks; one primary call to action repeated verbatim; pricing-page anatomy (audience line per tier, value-ordered features, objection FAQ, price transparency); about page as customer-centred origin argument; voice dimension chart applied in one cross-page pass; microcopy system (button wording from visitor view, recoverable error text, empty states, visible labels).",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: E2 has messaging frameworks and claim substantiation (product-marketing positioning-and-claims.md), plain-language and anti-fabrication rules, and accessible error messaging, but no site-copy workflow: six-line message architecture signed off before pages; above-the-fold clarity test (what, for whom, next step); benefit-mechanism-proof block pattern; persona-ordered blocks; one primary call to action repeated verbatim; pricing-page anatomy (audience line per tier, value-ordered features, objection FAQ, price transparency); about page as customer-centred origin argument; voice dimension chart applied in one cross-page pass; microcopy system (button wording from visitor view, recoverable error text, empty states, visible labels).",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: message architecture, homepage, 5-second test, product pages, pricing page, about page, CTAs/microcopy, voice pass, edit pass, deliver); Frameworks & templates (homepage formula + worked example, benefit-proof block, pricing anatomy and psychology, about page, CTA/microcopy formulas, voice chart); Output format; Quality checklist; Common mistakes. E2 check: grep 'message architecture|messaging framework|message house' (product-marketing SKILL + positioning-and-claims.md, corporate-communications), 'pricing page' (market-research, content-marketing editorial-operations), 'microcopy|error message' (accessibility-engineering wcag22 ref), 'voice chart|tone of voice' (none), 'readability|plain language' (content-marketing, corporate-communications); 'homepage|hero' (no copywriting hits)."
+    },
+    {
+      "path": "youtube-scripts/SKILL.md",
+      "name": "youtube-scripts",
+      "capability": "Scripts long recorded videos for one video-sharing platform: title and cover image decided first, opening designed for early retention, chapter structure with deferred payoff, visual cues, sponsor and call-to-action placement.",
+      "depth": "content",
+      "e2_skills": [
+        "content-marketing",
+        "digital-marketing",
+        "humanized-writing"
+      ],
+      "existing_coverage": "none",
+      "missing_coverage": "Transferable ideas absent in E2: decide the packaging promise before drafting and ensure the content fulfils it; one-sentence viewer-outcome statement as scope filter; chapter outline with sub-payoffs and a single honest deferred payoff that is actually delivered; two-column visual/spoken script so editors can derive shots; spoken-word sentence length and word-count-to-runtime reconciliation; diagnose underperformance in order of discovery, opening, then mid-content pacing; sponsor segments clearly marked.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Tied to one platform's truncation limits, image specs, ad-slot length threshold, end-screen behaviour and analytics surfaces - volatile and partly monetisation-policy dependent. Benchmarks (CTR 4-6%, 30s retention 65-70%, AVD 50%) and the '20-30% viewers lost' claim are unsourced. Worked hooks use fabricated-looking results; E2 anti-fabrication rules apply. Sponsor reads need clear paid-promotion disclosure per advertising law (FTC/ASA/CMA) and platform policy - not mentioned. Captions/accessibility for video not mentioned. Curiosity/contrarian hooks risk clickbait or misleading claims.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: packaging, promise, retention skeleton, hook, body, visual direction, sponsor, CTA/end screen, retention pass, deliver); Frameworks & templates (hook patterns, open-loop technique, title formulas, full script template, benchmark reference, worked hook example); Output format; Quality checklist; Common mistakes. E2 check: grep earlier in this batch for 'short-form|video script|thumbnail|retention curve' found no marketing video coverage; 'shot list|storyboard' only sales-engineering; content-marketing SKILL:12 lists video as a format only; no video/media skill directory exists."
+    }
+  ]
+}

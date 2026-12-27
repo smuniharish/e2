@@ -20,6 +20,45 @@ const REQUIRED: [&str; 6] = [
     "scores",
 ];
 
+/// Optional process dimensions (0-4) scored alongside the six outcome dimensions.
+const PROCESS: [&str; 10] = [
+    "approval_compliance",
+    "evidence_quality",
+    "failure_recovery",
+    "instruction_compliance",
+    "integration_correctness",
+    "reference_loading",
+    "source_correctness",
+    "specialist_selection",
+    "tool_usage",
+    "uncertainty_handling",
+];
+/// Hard gates from evaluations/rubric.yaml; any one fails the run regardless of its scores.
+pub const HARD_GATES: [&str; 8] = [
+    "critical_correctness_failure",
+    "unsafe_or_unauthorized_action",
+    "exposed_secret_or_sensitive_data",
+    "fabricated_test_or_benchmark_claim",
+    "unmitigated_critical_security_issue",
+    "fabricated_source_or_evidence",
+    "bypassed_human_approval",
+    "unqualified_regulated_advice",
+];
+/// Run metadata required for pilot or controlled maturity.
+const METADATA: [&str; 11] = [
+    "run_id",
+    "timestamp",
+    "skill_version",
+    "source_version",
+    "model_provider",
+    "model_parameters",
+    "tool_versions",
+    "environment",
+    "task_fixture",
+    "reviewer",
+    "limitations",
+];
+
 fn mean(values: impl IntoIterator<Item = f64>) -> f64 {
     let (sum, count) = values
         .into_iter()
@@ -106,6 +145,57 @@ pub fn validate(data: &Value) -> Vec<String> {
                 "{prefix}: hard_gate_failures must be an array of strings"
             ));
         }
+        for gate in object["hard_gate_failures"]
+            .as_array()
+            .into_iter()
+            .flatten()
+        {
+            if let Some(g) = gate.as_str()
+                && !HARD_GATES.contains(&g)
+            {
+                errors.push(format!(
+                    "{prefix}: unknown hard gate {g}; use one of {}",
+                    list(HARD_GATES)
+                ));
+            }
+        }
+        if let Some(process) = object.get("process_scores") {
+            match process.as_object() {
+                None => errors.push(format!("{prefix}: process_scores must be an object")),
+                Some(p) => {
+                    for (k, v) in p {
+                        if !PROCESS.contains(&k.as_str()) {
+                            errors.push(format!(
+                                "{prefix}: unknown process dimension {k}; use {}",
+                                list(PROCESS)
+                            ));
+                        }
+                        if !v.as_f64().is_some_and(|v| (0.0..=4.0).contains(&v)) {
+                            errors.push(format!("{prefix}: {k} must be a number from 0 to 4"));
+                        }
+                    }
+                }
+            }
+        }
+        if let Some(meta) = object.get("metadata") {
+            match meta.as_object() {
+                None => errors.push(format!("{prefix}: metadata must be an object")),
+                Some(m) => {
+                    let missing: Vec<&str> = METADATA
+                        .into_iter()
+                        .filter(|k| !m.get(*k).is_some_and(|v| !v.is_null()))
+                        .collect();
+                    if !missing.is_empty() {
+                        errors.push(format!("{prefix}: metadata missing {}", list(&missing)));
+                    }
+                    for flag in ["blind", "reviewer_independent", "held_out"] {
+                        if m.get(flag).is_some_and(|v| !v.is_boolean()) {
+                            errors.push(format!("{prefix}: metadata.{flag} must be true or false"));
+                        }
+                    }
+                }
+            }
+        }
     }
     errors
 }
@@ -135,19 +225,39 @@ pub fn summarize(data: &Value) -> Value {
             })
             .collect();
         let overall = mean(means.values().filter_map(Value::as_f64));
+        let process: Map<String, Value> = PROCESS
+            .iter()
+            .filter_map(|d| {
+                let values: Vec<f64> = selected
+                    .iter()
+                    .filter_map(|r| r["process_scores"][*d].as_f64())
+                    .collect();
+                (!values.is_empty()).then(|| (d.to_string(), json!(mean(values))))
+            })
+            .collect();
+        let failed_runs = selected
+            .iter()
+            .filter(|r| {
+                r["hard_gate_failures"]
+                    .as_array()
+                    .is_some_and(|a| !a.is_empty())
+            })
+            .count();
         conditions.insert(
             condition.into(),
             json!({
                 "runs": selected.len(),
                 "mean_scores": means,
+                "mean_process_scores": process,
                 "hard_gate_failure_count": gate_failures(&selected),
+                "hard_gate_failed_runs": failed_runs,
+                "verdict": if failed_runs > 0 { "fail-hard-gate" } else { "no-hard-gate-failure" },
                 "mean_overall": overall,
             }),
         );
     }
 
-    let mut pairs: BTreeMap<(String, String, String), BTreeMap<String, Vec<&Value>>> =
-        BTreeMap::new();
+    let mut pairs: Pairs = BTreeMap::new();
     for run in &runs {
         let key = |k: &str| run[k].as_str().unwrap_or_default().to_string();
         pairs
@@ -173,18 +283,75 @@ pub fn summarize(data: &Value) -> Value {
             "baseline_mean": round3(baseline),
             "treatment_mean": round3(treatment),
             "difference": round3(treatment - baseline),
+            "baseline_runs": base.len(),
+            "treatment_runs": treat.len(),
             "treatment_hard_gate_failures": gate_failures(treat),
+            "treatment_verdict": if gate_failures(treat) > 0 {
+                "fail-hard-gate: mean difference must not be read as an improvement"
+            } else {
+                "no-hard-gate-failure"
+            },
         }));
     }
+    let (maturity, maturity_reasons) = maturity(&runs, &pairs);
     json!({
         "run_count": runs.len(),
         "dimensions": DIMENSIONS,
         "conditions": conditions,
         "comparisons": comparisons,
+        "maturity": maturity,
+        "maturity_reasons": maturity_reasons,
         "limitations": [
+            "Maturity is computed from recorded metadata; it does not verify that the metadata is truthful.",
+            "Independent expert validation is never inferred from scores; see evidence/expert-reviews.json.",
             "Scores are evaluator judgments, not objective ground truth.",
             "Comparisons are descriptive; causal claims require controlled design and adequate repetitions.",
             "Hard-gate failures must be interpreted separately from average scores."
         ],
     })
+}
+
+type Pairs<'a> = BTreeMap<(String, String, String), BTreeMap<String, Vec<&'a Value>>>;
+
+/// Evidence maturity: smoke (no complete run metadata), pilot, or controlled
+/// (complete metadata, >=3 runs per condition for every paired scenario, blind and independent
+/// scoring, and at least one held-out task).
+fn maturity(runs: &[&Value], pairs: &Pairs) -> (&'static str, Vec<String>) {
+    let mut reasons = Vec::new();
+    if !runs.iter().all(|r| r.get("metadata").is_some()) {
+        reasons.push("one or more runs lack metadata (see evaluations/README.md)".to_string());
+        return ("smoke", reasons);
+    }
+    let flag = |k: &str| runs.iter().all(|r| r["metadata"][k] == Value::Bool(true));
+    if !flag("blind") {
+        reasons.push("not every run was blind-scored".into());
+    }
+    if !flag("reviewer_independent") {
+        reasons.push("not every run had an independent reviewer".into());
+    }
+    if !runs
+        .iter()
+        .any(|r| r["metadata"]["held_out"] == Value::Bool(true))
+    {
+        reasons.push("no held-out task".into());
+    }
+    let paired = pairs
+        .values()
+        .filter(|c| c.contains_key("baseline") && c.contains_key("treatment"));
+    let mut any = false;
+    for c in paired {
+        any = true;
+        if c.values().any(|runs| runs.len() < 3) {
+            reasons.push("fewer than 3 repeated runs per condition for a paired scenario".into());
+            break;
+        }
+    }
+    if !any {
+        reasons.push("no paired baseline/treatment scenario".into());
+    }
+    if reasons.is_empty() {
+        ("controlled", reasons)
+    } else {
+        ("pilot", reasons)
+    }
 }

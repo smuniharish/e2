@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "description": "Independent expert review register for high-risk domains. Validated by `e2 validate reviews`.",
+  "states": [
+    "not-reviewed",
+    "awaiting-review",
+    "in-review",
+    "changes-required",
+    "reviewed-with-limitations",
+    "approved",
+    "superseded"
+  ],
+  "rules": [
+    "Only a named, qualified, independent human reviewer can move a record beyond awaiting-review.",
+    "AI-generated, author or self review never counts as independent review.",
+    "This file records claims about review; it cannot authenticate reviewer identity. Keep signed review evidence in the organisation's records system.",
+    "Regardless of review status, regulated, financial, legal and safety-critical outputs still require qualified human review before use."
+  ],
+  "priority_skills": [
+    "accounts-payable",
+    "accounts-receivable",
+    "billing-invoicing",
+    "board-governance",
+    "c-cpp-engineering",
+    "corporate-development",
+    "embedded-systems",
+    "employee-onboarding-offboarding",
+    "employee-relations",
+    "entrepreneurship-fundraising",
+    "expense-management",
+    "finance-accounting",
+    "financial-planning-analysis",
+    "formal-methods",
+    "general-ledger-period-close",
+    "governance-risk-compliance",
+    "human-factors-engineering",
+    "internal-audit",
+    "investor-relations",
+    "leave-and-attendance-management",
+    "legal-contract-management",
+    "manufacturing-engineering",
+    "payroll-benefits-operations",
+    "people-operations",
+    "performance-management",
+    "pricing-revenue-management",
+    "privacy-engineering",
+    "quality-engineering",
+    "robotics-control-engineering",
+    "safety-critical-engineering",
+    "systems-engineering",
+    "talent-acquisition",
+    "tax-compliance",
+    "treasury-cash-management"
+  ],
+  "records": [
+    {
+      "id": "REV-FIN",
+      "domain": "Finance and accounting",
+      "skills": [
+        "finance-accounting",
+        "general-ledger-period-close",
+        "accounts-payable",
+        "accounts-receivable",
+        "billing-invoicing",
+        "expense-management",
+        "financial-planning-analysis",
+        "treasury-cash-management",
+        "internal-audit"
+      ],
+      "sectors": [],
+      "required_expertise": "Qualified accountant (e.g. CPA, CA, ACCA or equivalent) with financial reporting and close experience",
+      "review_scope": "Accounting treatments, period-close controls, revenue recognition guidance, audit trail and segregation-of-duties statements against IFRS/US GAAP sources.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-TAX",
+      "domain": "Tax",
+      "skills": [
+        "tax-compliance"
+      ],
+      "sectors": [],
+      "required_expertise": "Qualified tax professional for each in-scope jurisdiction",
+      "review_scope": "Tax determination workflow, jurisdiction escalation rules and the boundary between preparation support and tax advice.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-LEGAL",
+      "domain": "Legal and contract operations",
+      "skills": [
+        "legal-contract-management",
+        "governance-risk-compliance",
+        "board-governance"
+      ],
+      "sectors": [],
+      "required_expertise": "Qualified lawyer in the relevant jurisdiction with commercial contracting experience",
+      "review_scope": "Contract review workflow, legal-risk escalation, approval boundaries and the statement that outputs are not legal advice.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-HR",
+      "domain": "Employment and HR",
+      "skills": [
+        "employee-relations",
+        "payroll-benefits-operations",
+        "talent-acquisition",
+        "leave-and-attendance-management",
+        "people-operations",
+        "performance-management",
+        "employee-onboarding-offboarding"
+      ],
+      "sectors": [],
+      "required_expertise": "Employment-law counsel and a senior HR practitioner per jurisdiction",
+      "review_scope": "Investigations, discipline, selection fairness, payroll and leave guidance against jurisdiction-specific employment law.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-CORPFIN",
+      "domain": "Investment and corporate finance",
+      "skills": [
+        "investor-relations",
+        "corporate-development",
+        "entrepreneurship-fundraising"
+      ],
+      "sectors": [],
+      "required_expertise": "Corporate-finance or securities professional (and securities counsel for disclosure topics)",
+      "review_scope": "Valuation, fundraising, M&A and disclosure guidance, including selective-disclosure and offering-exemption boundaries.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-HEALTH",
+      "domain": "Healthcare",
+      "skills": [
+        "privacy-engineering",
+        "human-factors-engineering"
+      ],
+      "sectors": [
+        "healthcare-provider"
+      ],
+      "required_expertise": "Clinical safety officer or health-informatics professional and health-privacy counsel",
+      "review_scope": "Healthcare sector overlay, patient-data handling and clinical-safety escalation.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-PHARMA",
+      "domain": "Pharmaceutical and biotechnology",
+      "skills": [
+        "quality-engineering",
+        "manufacturing-engineering"
+      ],
+      "sectors": [
+        "pharma-biotech"
+      ],
+      "required_expertise": "GxP quality professional (QA/QP) with validation experience",
+      "review_scope": "Pharma sector overlay, GxP data integrity, validation and change control guidance.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-SAFETY",
+      "domain": "Safety-critical engineering",
+      "skills": [
+        "safety-critical-engineering",
+        "embedded-systems",
+        "robotics-control-engineering",
+        "formal-methods",
+        "c-cpp-engineering"
+      ],
+      "sectors": [
+        "automotive",
+        "energy-utilities"
+      ],
+      "required_expertise": "Functional-safety engineer certified for the relevant standard (e.g. IEC 61508, ISO 26262)",
+      "review_scope": "Hazard analysis, safety integrity, coding-standard and verification guidance.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-AERO",
+      "domain": "Aerospace and defence",
+      "skills": [
+        "systems-engineering",
+        "safety-critical-engineering"
+      ],
+      "sectors": [
+        "aerospace-defense"
+      ],
+      "required_expertise": "Airworthiness/software assurance engineer familiar with DO-178C/ARP4754A",
+      "review_scope": "Aerospace overlay, assurance levels, configuration management and certification-boundary statements.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    },
+    {
+      "id": "REV-FINSERV",
+      "domain": "Regulated financial services",
+      "skills": [
+        "treasury-cash-management",
+        "governance-risk-compliance",
+        "pricing-revenue-management"
+      ],
+      "sectors": [
+        "banking-financial-services",
+        "insurance"
+      ],
+      "required_expertise": "Compliance officer or risk professional in a regulated bank or insurer",
+      "review_scope": "Banking and insurance overlays, model risk, conduct and prudential escalation rules.",
+      "status": "not-reviewed",
+      "reviewer": null,
+      "review_date": null,
+      "evidence_reviewed": [],
+      "findings": [],
+      "corrections_required": [],
+      "next_review_date": null,
+      "qualified_human_review_required_for_outputs": true,
+      "note": "Authored and self-checked by AI-assisted contributors only. No independent expert has reviewed this content."
+    }
+  ]
+}

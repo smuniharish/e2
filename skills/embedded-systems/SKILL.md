@@ -190,6 +190,7 @@ Hardware/software interface specification, resource budgets, timing analysis, ha
 - `numerical-methods` - reference implementations before fixed-point conversion.
 - `release-engineering` - reproducible builds and signed releases.
 - `software-supply-chain-security` - provenance of firmware and dependencies.
+- `c-cpp-engineering` - language-level C and C++ practices (undefined behaviour, warnings, sanitizers on host builds, static analysis) for firmware code.
 
 ## Reference files
 - [Real-time firmware engineering](references/realtime-firmware-engineering.md) - WCET and schedulability, interrupt design, memory-constrained programming, watchdogs, fixed-point arithmetic, firmware update safety and hardware-in-the-loop testing.

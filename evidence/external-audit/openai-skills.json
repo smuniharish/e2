@@ -1,0 +1,724 @@
+{
+  "source_id": "openai-skills",
+  "repository": "openai/skills",
+  "url": "https://github.com/openai/skills",
+  "commit": "49f948faa9258a0c61caceaf225e179651397431",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "No repository licence; repository deprecated",
+    "evidence": "https://github.com/openai/skills",
+    "root_licence_files": [],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": true,
+    "notes": "Deprecated; superseded by openai-plugins. Concepts only."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 783,
+    "skill_like_files": 44,
+    "skill_like_files_recorded": 44,
+    "records": 44,
+    "content_depth_records": 12
+  },
+  "status": "complete",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "skills/.curated/aspnet-core/SKILL.md",
+      "name": "aspnet-core",
+      "capability": "Guides ASP.NET Core app-model selection, implementation, testing, security, and version upgrades.",
+      "depth": "metadata",
+      "e2_skills": [
+        "dotnet-engineering",
+        "backend-engineering",
+        "api-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Framework-specific decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR, and gRPC, plus framework upgrade guidance.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Framework-specific decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR, and gRPC, plus framework upgrade guidance.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Workflow, Default Operating Assumptions, Reference Guide, Execution Notes. E2 check: skills/README.md; skills/backend-engineering/SKILL.md; planned dotnet-engineering target."
+    },
+    {
+      "path": "skills/.curated/chatgpt-apps/SKILL.md",
+      "name": "chatgpt-apps",
+      "capability": "Scaffolds ChatGPT Apps that combine MCP servers, widget interfaces, security metadata, local testing, and submission.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering",
+        "api-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Specific Apps SDK tool annotations, widget metadata and CSP, bridge state synchronization, developer-mode validation, and public-app submission process.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The detailed API and deployment workflow is tied to ChatGPT and OpenAI product conventions.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Mandatory Docs-First Workflow, Prompt Guidance, app archetypes, starting-point order, Build Workflow, Interactive State Guidance, Output Expectations, References. E2 check: skills/agent-engineering/SKILL.md; skills/api-engineering/SKILL.md; skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/cli-creator/SKILL.md",
+      "name": "cli-creator",
+      "capability": "Designs and packages durable, composable command-line tools from APIs, SDKs, specifications, or existing workflows.",
+      "depth": "metadata",
+      "e2_skills": [
+        "software-design",
+        "api-engineering",
+        "rust-engineering",
+        "typescript-engineering",
+        "python-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Reusable CLI contracts for stable JSON, discovery and ID resolution, dry-run writes, safe authentication, installation outside a repo, and cross-directory smoke tests.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Reusable CLI contracts for stable JSON, discovery and ID resolution, dry-run writes, safe authentication, installation outside a repo, and cross-directory smoke tests.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Start, Choose the Runtime, Command Contract, Auth and Config, Build Workflow, language defaults, Companion Skill. E2 check: skills/api-engineering/SKILL.md; skills/rust-engineering/SKILL.md; skills/typescript-engineering/SKILL.md; skills/python-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/cloudflare-deploy/SKILL.md",
+      "name": "cloudflare-deploy",
+      "capability": "Routes Cloudflare deployment needs to platform products and provides authentication and troubleshooting guidance.",
+      "depth": "metadata",
+      "e2_skills": [
+        "cloud-platform-engineering",
+        "devops-delivery"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Cloudflare Workers, Pages, data, networking, security, AI, and infrastructure-product selection and Wrangler deployment specifics.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Deployment may require escalated network access; the skill appropriately suggests seeking permission before escalation.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Prerequisites, Authentication, Quick Decision Trees, Product Index, Troubleshooting. E2 check: skills/cloud-platform-engineering/SKILL.md; skills/devops-delivery/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/define-goal/SKILL.md",
+      "name": "define-goal",
+      "capability": "Refines a vague request into a measurable objective with scope, verification evidence, and a stopping condition.",
+      "depth": "metadata",
+      "e2_skills": [
+        "requirements-engineering",
+        "problem-solving"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A reusable goal-quality rubric for measurable evidence, ambiguity handling, and explicit stop conditions; its goal-tool creation mechanics are harness-specific.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Calls for creating goals through a particular tool, which is not general professional knowledge.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Workflow, Goal Quality Bar, Quantification Heuristics, Clarifying Questions. E2 check: skills/requirements-engineering/SKILL.md; skills/problem-solving/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-code-connect-components/SKILL.md",
+      "name": "figma-code-connect-components",
+      "capability": "Finds code components corresponding to published Figma components and creates confirmed Code Connect mappings.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Design-component discovery, structural and property matching, human confirmation for ambiguous candidates, and mapping failure recovery.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Requires an eligible Figma plan and published team-library components; do not imply mapping is available for every workspace.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Skill Boundaries, Prerequisites, Required Workflow, Examples, Best Practices, Common Issues, Understanding Code Connect. E2 check: skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-create-design-system-rules/SKILL.md",
+      "name": "figma-create-design-system-rules",
+      "capability": "Analyzes a project and generates actionable coding-agent rules for Figma-to-code consistency.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Systematic derivation of project-specific component, token, styling, accessibility, and testing rules from codebase evidence.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The examples prescribe agent-specific rule-file locations and Figma tool behavior, so should not be treated as universal repo conventions.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Supported Rule Files, Required Workflow, Rule Categories, Examples, Best Practices, Common Issues, Understanding Design System Rules. E2 check: skills/frontend-engineering/SKILL.md; skills/human-factors-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-create-new-file/SKILL.md",
+      "name": "figma-create-new-file",
+      "capability": "Creates a Figma design or FigJam file after resolving the destination plan.",
+      "depth": "metadata",
+      "e2_skills": [
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Figma file creation, plan selection, editor-type constraints, and output URL handling.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Creates an external design artifact; confirm the target plan when multiple options exist.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Skill Arguments, Workflow, Important Notes. E2 check: skills/human-factors-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-generate-design/SKILL.md",
+      "name": "figma-generate-design",
+      "capability": "Builds Figma screens from code or descriptions using existing design-system components, variables, and styles.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Ordered Figma library discovery, token reuse, incremental section construction, design-node tracking, visual checks, and recovery from tool errors.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The Figma API snippets and write workflow are product-specific; it requires loading the companion Figma-use skill before writes.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Skill Boundaries, Prerequisites, Parallel Workflow, Required Workflow, updating screens, Reference Docs, Error Recovery, Best Practices. E2 check: skills/frontend-engineering/SKILL.md; skills/human-factors-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-generate-library/SKILL.md",
+      "name": "figma-generate-library",
+      "capability": "Orchestrates a phased Figma design-system build with user checkpoints, token foundations, components, and QA.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Design-library build sequencing, variable scopes and aliases, bounded variant matrices, state tracking, sequential writes, and approval checkpoints.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The instruction to persist a state ledger to disk and use named Figma APIs is tied to that tool environment; honor repository and user data-handling constraints instead of treating it as universal.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Mandatory Workflow, Critical Rules, State Management, Reuse Decision Matrix, User Checkpoints, Naming Conventions, Token Architecture, Anti-Patterns, Reference Docs, Scripts. E2 check: skills/frontend-engineering/SKILL.md; skills/human-factors-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-implement-design/SKILL.md",
+      "name": "figma-implement-design",
+      "capability": "Translates a Figma design into production UI code with design-system reuse and visual validation.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A repeatable design-context and screenshot retrieval sequence, asset handling, Figma-to-project token mapping, and state-by-state visual comparison.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Visual fidelity should not override accessibility or existing project conventions; the skill acknowledges both constraints.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Skill Boundaries, Prerequisites, Required Workflow, Implementation Rules, Examples, Best Practices, Common Issues. E2 check: skills/frontend-engineering/SKILL.md; skills/accessibility-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma-use/SKILL.md",
+      "name": "figma-use",
+      "capability": "Provides guardrails for JavaScript-based Figma Plugin API reads and writes, including incremental edits and verification.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Figma-specific API pitfalls, page context resets, ID tracking, variable scopes, async completion, and structured recovery and validation.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "API behavior is specific to the Figma MCP runtime and should be checked against its current typings and tool capabilities.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Critical Rules, Page Rules, Return Is Your Output Channel, Editor Mode, Incremental Workflow, Error Recovery, Pre-Flight Checklist, Discover Conventions, Reference Docs, Snippet Examples. E2 check: skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/figma/SKILL.md",
+      "name": "figma",
+      "capability": "Retrieves Figma design context, screenshots, variables, and assets to guide production implementation.",
+      "depth": "metadata",
+      "e2_skills": [
+        "frontend-engineering",
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A required design-context then screenshot retrieval order, node-level refetching for truncated responses, project-token reuse, and visual fidelity checks.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Its asset instructions apply specifically to the Figma MCP asset endpoint.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Figma MCP Integration Rules, Required flow, Implementation rules, Asset handling, Link-based prompting, References. E2 check: skills/frontend-engineering/SKILL.md; skills/human-factors-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/gh-address-comments/SKILL.md",
+      "name": "gh-address-comments",
+      "capability": "Retrieves pull-request feedback, asks which threads to address, and applies selected fixes.",
+      "depth": "metadata",
+      "e2_skills": [
+        "code-review",
+        "devops-delivery"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A GitHub-specific comment retrieval and user-selection loop before making review-driven changes.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Requires elevated network access for all GitHub CLI calls; access escalation should remain scoped and consent-based.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Prerequisites, Inspect comments, Ask the user for clarification, If user chooses comments. E2 check: skills/code-review/SKILL.md; skills/devops-delivery/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/gh-fix-ci/SKILL.md",
+      "name": "gh-fix-ci",
+      "capability": "Inspects failed GitHub Actions checks and logs, proposes a repair, and waits for approval before implementation.",
+      "depth": "metadata",
+      "e2_skills": [
+        "devops-delivery",
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "GitHub Actions-specific check and log retrieval, external-provider boundaries, approval-gated fixes, and post-fix check guidance.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The workflow explicitly limits log inspection to GitHub Actions and treats other CI providers as out of scope; preserve that scope rather than attempting unsupported provider access.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Inputs, Quick start, Workflow, Bundled Resources. E2 check: skills/devops-delivery/SKILL.md; skills/testing-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/hatch-pet/SKILL.md",
+      "name": "hatch-pet",
+      "capability": "Creates, validates, visually reviews, and packages animated sprite atlases using image generation and deterministic processing.",
+      "depth": "content",
+      "e2_skills": [
+        "computer-vision",
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Its atlas geometry, sprite animation-state constraints, transparency QA, identity consistency, and image-worker orchestration are specific to the pet workflow.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Highly specialized Codex pet-generation and worker-orchestration workflow; retain explicit consent and source attribution for brand-inspired assets and avoid copying protected marks.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, Generation Delegation, Storage Controls, Brand Discovery, Pet-Safe Styles, Transparency And Effects, Visible Progress Plan, Default Workflow, Lightweight Visual Workers, Subagent Delegation, Repair Workflow, Rules, Acceptance Criteria. E2 check: skills/computer-vision/SKILL.md; skills/agent-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/jupyter-notebook/SKILL.md",
+      "name": "jupyter-notebook",
+      "capability": "Creates reproducible experiment or tutorial notebooks and validates their structure and execution.",
+      "depth": "metadata",
+      "e2_skills": [
+        "python-engineering",
+        "data-analytics"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Notebook-specific scaffolding, safe targeted edits, focused runnable cells, top-to-bottom execution, and clear reporting when execution is unavailable.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Notebook-specific scaffolding, safe targeted edits, focused runnable cells, top-to-bottom execution, and clear reporting when execution is unavailable.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: When to use, Decision tree, Workflow, Templates and helper script, Temp and output conventions, Dependencies, Environment, Reference map. E2 check: skills/python-engineering/SKILL.md; skills/data-analytics/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/linear/SKILL.md",
+      "name": "linear",
+      "capability": "Uses Linear to clarify project-management requests, inspect issues, and perform scoped issue or project changes.",
+      "depth": "metadata",
+      "e2_skills": [
+        "project-program-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Linear-specific workspace setup, identifier verification, read-before-write batching, and confirmation before bulk changes.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Contains vendor-specific OAuth and MCP configuration instructions that can change local agent settings.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Prerequisites, Required Workflow, Available Tools, Practical Workflows, Tips, Troubleshooting. E2 check: skills/project-program-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/migrate-to-codex/SKILL.md",
+      "name": "migrate-to-codex",
+      "capability": "Migrates selected Claude Code configuration and agent artifacts into Codex files and validates the result.",
+      "depth": "metadata",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Product-specific configuration conversion, safe scope boundaries, dry-run/validation loops, and manual-review reporting for unsupported constructs.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Its autonomy rules authorize replacing or deleting generated artifacts without asking; require clear user scope and approval for destructive changes, and never modify unrelated source config.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Autonomy, Migration Order, Self-Healing Loop, Commands. E2 check: skills/agent-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/netlify-deploy/SKILL.md",
+      "name": "netlify-deploy",
+      "capability": "Links a web project to Netlify and guides preview or production deployment using its CLI.",
+      "depth": "metadata",
+      "e2_skills": [
+        "devops-delivery",
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Netlify CLI authentication, site linking, preview-first deployment, build configuration, and post-deploy reporting.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The API-token example places a secret in shell environment; avoid exposing values in logs or asking users to paste credentials.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Prerequisites, Authentication Pattern, Workflow, Handling netlify.toml, Example Full Workflow, Error Handling, Troubleshooting, Environment Variables, Tips, Reference. E2 check: skills/devops-delivery/SKILL.md; skills/cloud-platform-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/notion-knowledge-capture/SKILL.md",
+      "name": "notion-knowledge-capture",
+      "capability": "Structures decisions, how-tos, FAQs, and other conversation knowledge into linked Notion pages.",
+      "depth": "metadata",
+      "e2_skills": [
+        "knowledge-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Notion-specific page schema selection, source linking, backlinks, and synchronized updates to existing knowledge.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Writing to a Notion workspace is an external side effect; confirm the destination and intended content before creation or edits.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Quick start, Workflow, Define the capture, Locate destination, Extract and structure, Create/update in Notion, Link and surface, References and examples. E2 check: skills/knowledge-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/notion-meeting-intelligence/SKILL.md",
+      "name": "notion-meeting-intelligence",
+      "capability": "Prepares meeting agendas and pre-reads by gathering Notion context and cited research.",
+      "depth": "metadata",
+      "e2_skills": [
+        "knowledge-management",
+        "project-program-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Meeting-specific agenda templates, owner/timebox assignment, explicit decisions and expected outputs, and linked follow-up tracking.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The research enrichment step should distinguish sourced facts from opinion, as the skill advises.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Quick start, Workflow, Gather inputs, Choose format, Build the agenda/pre-read, Enrich with research, Finalize and share, References and examples. E2 check: skills/knowledge-management/SKILL.md; skills/project-program-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/notion-research-documentation/SKILL.md",
+      "name": "notion-research-documentation",
+      "capability": "Searches and synthesizes Notion sources into cited briefs, comparisons, and reports.",
+      "depth": "metadata",
+      "e2_skills": [
+        "research-methodology",
+        "knowledge-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Traceable source IDs, contradiction and evidence-gap recording, output-format selection, and linking published findings to source pages.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The suggestion to quote critical facts directly should be balanced with applicable privacy and copyright constraints.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Quick start, Workflow, Gather sources, Select the format, Synthesize, Create the doc, Finalize and handoff, References and examples. E2 check: skills/research-methodology/SKILL.md; skills/knowledge-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/notion-spec-to-implementation/SKILL.md",
+      "name": "notion-spec-to-implementation",
+      "capability": "Turns Notion specifications into linked plans and tasks with acceptance criteria and progress tracking.",
+      "depth": "metadata",
+      "e2_skills": [
+        "requirements-engineering",
+        "project-program-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Specification-to-task traceability, ambiguity capture, task sizing, dependency links, and synchronized status reporting in Notion.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Creating plans and tasks changes an external workspace; verify the target databases and required properties before writing.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Quick start, Workflow, Locate and read the spec, Choose plan depth, Create tasks, Link artifacts, Track progress, References and examples. E2 check: skills/requirements-engineering/SKILL.md; skills/project-program-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/openai-docs/SKILL.md",
+      "name": "openai-docs",
+      "capability": "Routes OpenAI product and Codex questions to current official documentation with source-specific verification.",
+      "depth": "metadata",
+      "e2_skills": [
+        "llm-engineering",
+        "research-methodology"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Provider documentation routing, freshness checks, API schema verification, and bounded uncertainty when official sources do not establish an answer.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Product snapshots and guidance can become stale; the skill explicitly prioritizes current official docs and bounded claims.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: API Key Setup, Workflow Configuration, Source Priority, product snapshots, Codex self-knowledge, Surface Map, Boundaries And Output, Workflow, Quality rules, Tooling notes. E2 check: skills/llm-engineering/SKILL.md; skills/research-methodology/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/pdf/SKILL.md",
+      "name": "pdf",
+      "capability": "Extracts or creates PDFs and checks rendered pages for layout and legibility defects.",
+      "depth": "metadata",
+      "e2_skills": [
+        "document-record-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "PDF-specific extraction and generation tool selection plus render-and-inspect checks for clipping, spacing, tables, and glyphs.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: PDF-specific extraction and generation tool selection plus render-and-inspect checks for clipping, spacing, tables, and glyphs.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: When to use, Workflow, Temp and output conventions, Dependencies, Environment, Rendering command, Quality expectations, Final checks. E2 check: skills/document-record-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/playwright-interactive/SKILL.md",
+      "name": "playwright-interactive",
+      "capability": "Uses a persistent Playwright session for iterative web or Electron functional and visual QA.",
+      "depth": "content",
+      "e2_skills": [
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Shared QA inventories, real-input functional checks, separate visual signoff, viewport-fit validation, persistent browser reuse, and Electron launch/reload handling.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/testing-engineering/references/browser-qa-evidence.md. The prescribed unsandboxed runtime is a broad security posture; use the least-privileged supported environment and request approval before relaxing isolation. Other suggested targets not integrated: frontend-engineering.",
+      "e2_references": [
+        "skills/testing-engineering/references/browser-qa-evidence.md"
+      ],
+      "evidence": "Read full body: Preconditions, One-time setup, Core Workflow, Bootstrap, Choose Session Mode, Start or Reuse Web Session, Start or Reuse Electron Session, Reuse Sessions During Iteration, Checklists, Screenshot Examples, Viewport Fit Checks, Dev Server, Cleanup, Common Failure Modes. E2 check: skills/testing-engineering/SKILL.md; skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/playwright/SKILL.md",
+      "name": "playwright",
+      "capability": "Drives browser interactions from a terminal using snapshots, stable element references, and captured artifacts.",
+      "depth": "metadata",
+      "e2_skills": [
+        "testing-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "CLI-oriented Playwright automation with refreshed DOM references, interaction troubleshooting, artifact handling, and an explicit preference not to substitute test specs.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: CLI-oriented Playwright automation with refreshed DOM references, interaction troubleshooting, artifact handling, and an explicit preference not to substitute test specs.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Prerequisite check, Quick start, Core workflow, snapshot guidance, Recommended patterns, Wrapper script, References, Guardrails. E2 check: skills/testing-engineering/SKILL.md; skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/render-deploy/SKILL.md",
+      "name": "render-deploy",
+      "capability": "Plans Render deployments through a Blueprint or direct service creation, then verifies service health and logs.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery",
+        "cloud-platform-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Render-specific deployment-path selection, Blueprint validation, environment-secret handling, deployment verification, and basic runtime triage.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The instructions include pushing generated config and starting deployments; require user authorization before commits, pushes, or production-impacting actions.",
+      "e2_references": [],
+      "evidence": "Read full body: Prerequisites, When to Use, Happy Path, Source Path, Deployment Method, Prerequisites Check, Blueprint Workflow, Direct Service Creation, Post-deploy verification, Troubleshooting. E2 check: skills/devops-delivery/SKILL.md; skills/cloud-platform-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/screenshot/SKILL.md",
+      "name": "screenshot",
+      "capability": "Captures desktop, application, or region screenshots using OS-appropriate helpers and destinations.",
+      "depth": "metadata",
+      "e2_skills": [
+        "testing-engineering",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Cross-platform desktop capture selection, permission preflight, app/window/region targeting, and explicit output-path reporting.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Cross-platform desktop capture selection, permission preflight, app/window/region targeting, and explicit output-path reporting.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Save-location rules, Tool priority, macOS permission preflight, macOS/Linux helper, multi-display behavior, Linux prerequisites, Windows helper, Direct OS commands, Error handling. E2 check: skills/testing-engineering/SKILL.md; skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/security-best-practices/SKILL.md",
+      "name": "security-best-practices",
+      "capability": "Selects language- and framework-specific security references and applies them to secure coding or requested reviews.",
+      "depth": "metadata",
+      "e2_skills": [
+        "secure-code-review",
+        "security-engineering",
+        "web-application-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Explicit supported-language scope, reference selection by stack, and prioritization of critical issues during passive code changes.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Explicit supported-language scope, reference selection by stack, and prioritization of critical issues during passive code changes.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Overview, Workflow, Workflow Decision Tree, Overrides, Report Format, Fixes, General Security Advice. E2 check: skills/secure-code-review/SKILL.md; skills/security-engineering/SKILL.md; skills/web-application-security/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/security-ownership-map/SKILL.md",
+      "name": "security-ownership-map",
+      "capability": "Analyzes repository history to map code maintainers, sensitive ownership, bus factor, and co-change clusters.",
+      "depth": "content",
+      "e2_skills": [
+        "vulnerability-management",
+        "software-supply-chain-security"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Git-history-derived ownership topology, sensitive-path weighting, co-change clustering, bounded graph queries, and orphaned-code reporting.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Git-history-derived ownership topology, sensitive-path weighting, co-change clustering, bounded graph queries, and orphaned-code reporting.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, Requirements, Workflow, Quick start, Sensitivity rules, Output artifacts, LLM query helper, Basic security queries, Summary format, Graph persistence, Notes. E2 check: skills/vulnerability-management/SKILL.md; skills/software-supply-chain-security/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/security-threat-model/SKILL.md",
+      "name": "security-threat-model",
+      "capability": "Produces a repository-grounded threat model covering boundaries, assets, attacker paths, risk, assumptions, and mitigations.",
+      "depth": "metadata",
+      "e2_skills": [
+        "threat-modeling"
+      ],
+      "existing_coverage": "full",
+      "missing_coverage": "",
+      "decision": "covered-by-existing",
+      "rationale": "The workflow appropriately pauses for context confirmation; a report written to disk should remain subject to the userâ€™s requested output and repository policy.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Quick start, Workflow, scope/system model, boundaries/assets/entry points, attacker capabilities, abuse paths, prioritization, user validation, mitigations, quality check, risk guidance, References. E2 check: skills/threat-modeling/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/sentry/SKILL.md",
+      "name": "sentry",
+      "capability": "Queries Sentry issues and events read-only and returns concise, privacy-conscious production error summaries.",
+      "depth": "metadata",
+      "e2_skills": [
+        "observability-engineering",
+        "incident-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Sentry-specific issue, event, and root-cause query workflows with output limits and PII/stack-trace redaction.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Avoid printing raw stack traces or personal data; the skill appropriately calls for redaction and token protection.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Quick start, Core tasks, API fallback, Inputs and defaults, Output formatting rules, Golden test inputs. E2 check: skills/observability-engineering/SKILL.md; skills/incident-management/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/speech/SKILL.md",
+      "name": "speech",
+      "capability": "Generates single or batch speech clips with controlled delivery instructions and basic audio quality review.",
+      "depth": "content",
+      "e2_skills": [
+        "natural-language-processing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Audio-generation workflow, text-preservation rules, voice constraints, rate and length limits, and disclosure that generated speech is synthetic.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Uses OpenAI-specific models and API behavior; never ask users to paste API keys or change the bundled CLI without approval.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use, Decision tree, Workflow, Temp and output conventions, Dependencies, Environment, Defaults and rules, Instruction augmentation, Examples, Guidance by use case, CLI notes, Reference map. E2 check: skills/natural-language-processing/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/transcribe/SKILL.md",
+      "name": "transcribe",
+      "capability": "Transcribes audio with optional diarization, speaker hints, and format-specific output checks.",
+      "depth": "metadata",
+      "e2_skills": [
+        "natural-language-processing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Audio transcription workflow, diarization selection, speaker reference handling, chunking, and transcript boundary validation.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Uses OpenAI model identifiers and API constraints; protect credentials and validate speaker attribution rather than treating diarization as certain.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Workflow, Decision rules, Output conventions, Dependencies, Environment, Skill path, CLI quick start, Reference map. E2 check: skills/natural-language-processing/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/vercel-deploy/SKILL.md",
+      "name": "vercel-deploy",
+      "capability": "Creates Vercel preview deployments by default and supports production deploys only when explicitly requested.",
+      "depth": "metadata",
+      "e2_skills": [
+        "devops-delivery",
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Vercel-specific CLI authentication fallback, preview-first behavior, and deployment URL reporting.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The fallback claim URL can transfer deployment control; present it carefully and do not probe the deployed URL when the skill explicitly prohibits that.",
+      "e2_references": [],
+      "evidence": "Read frontmatter and full body: Prerequisites, Quick Start, Fallback, Production Deploys, Output, Troubleshooting. E2 check: skills/devops-delivery/SKILL.md; skills/frontend-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/winui-app/SKILL.md",
+      "name": "winui-app",
+      "capability": "Bootstraps, builds, launches, and reviews Windows desktop applications using WinUI 3 and the Windows App SDK.",
+      "depth": "content",
+      "e2_skills": [
+        "dotnet-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "WinUI-specific packaging choices, stock-control-first design, adaptive layouts, setup readiness checks, and objective app-launch verification.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: WinUI-specific packaging choices, stock-control-first design, adaptive layouts, setup readiness checks, and objective app-launch verification.",
+      "e2_references": [],
+      "evidence": "Read full body: Required Flow, Common Routes, Environment Rules, Reference Rules. E2 check: planned dotnet-engineering target; skills/frontend-engineering/SKILL.md; skills/accessibility-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.curated/yeet/SKILL.md",
+      "name": "yeet",
+      "capability": "Automates branch staging, committing, pushing, and drafting or updating a GitHub pull request.",
+      "depth": "content",
+      "e2_skills": [
+        "devops-delivery",
+        "release-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "End-to-end GitHub CLI publication, repository PR-template handling, and preservation of existing PR review state and meaningful body content.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Stages all files and pushes remote changes; never do so without explicit user authorization, and do not retry failed pushes by pulling from a default branch without review.",
+      "e2_references": [],
+      "evidence": "Read full body: Prerequisites, Naming conventions, PR template discovery, Workflow, Determining the PR, PR Title, PR Body Contents. E2 check: skills/devops-delivery/SKILL.md; skills/release-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.system/imagegen/SKILL.md",
+      "name": "imagegen",
+      "capability": "Chooses an image-generation mode, structures prompts, and checks generated or edited raster assets.",
+      "depth": "content",
+      "e2_skills": [
+        "computer-vision",
+        "deep-learning-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Prompt and reference-image handling, edit invariants, safe output placement, and explicit fallback consent when built-in image generation is unavailable.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The built-in versus CLI behavior and API-key requirements are tool-specific; preserve the rule not to request secrets in chat.",
+      "e2_references": [],
+      "evidence": "Read full body: Top-level modes and rules, When to use, When not to use, Decision tree, Workflow, Prompt augmentation, Taxonomy, Shared prompt schema, Examples, Prompting best practices, Guidance by asset type, Fallback CLI mode, Reference map. E2 check: skills/computer-vision/SKILL.md; skills/deep-learning-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.system/openai-docs/SKILL.md",
+      "name": "openai-docs",
+      "capability": "Routes OpenAI and Codex questions to current primary documentation, with API-schema checks and bounded uncertainty.",
+      "depth": "content",
+      "e2_skills": [
+        "llm-engineering",
+        "research-methodology"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "OpenAI-specific documentation routing, model freshness procedures, API schema verification, and Codex surface distinctions.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Its product-specific snapshots can age; defer to freshly retrieved official guidance over static summary material.",
+      "e2_references": [],
+      "evidence": "Read full body: API Key Setup, Workflow Configuration, Source Priority, product snapshots, Codex self-knowledge, Surface Map, Boundaries And Output, Workflow, Reference map, Quality rules, Tooling notes. E2 check: skills/llm-engineering/SKILL.md; skills/research-methodology/SKILL.md."
+    },
+    {
+      "path": "skills/.system/plugin-creator/SKILL.md",
+      "name": "plugin-creator",
+      "capability": "Scaffolds Codex plugin manifests, optional folders, marketplace entries, and basic validation.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Codex plugin manifest structure, marketplace policies, optional integration folders, and validation rules; these are harness-specific.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "The script can overwrite marketplace entries with force; use that only with explicit replacement intent.",
+      "e2_references": [],
+      "evidence": "Read full body: Quick Start, What this skill creates, Marketplace workflow, Required behavior, Reference to exact spec sample, Validation. E2 check: skills/agent-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.system/skill-creator/SKILL.md",
+      "name": "skill-creator",
+      "capability": "Designs, structures, validates, and iterates reusable agent skills with progressive disclosure.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A concrete skill-authoring lifecycle, concise trigger metadata, resource organization, validation, and iteration from usage.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "This concerns building agent-specific artifacts rather than a general professional discipline; avoid imposing its file conventions as universal standards.",
+      "e2_references": [],
+      "evidence": "Read full body: About Skills, Core Principles, Anatomy of a Skill, Progressive Disclosure Design Principle, Skill Creation Process, Skill Naming, Steps 1â€“6. E2 check: skills/agent-engineering/SKILL.md."
+    },
+    {
+      "path": "skills/.system/skill-installer/SKILL.md",
+      "name": "skill-installer",
+      "capability": "Lists and installs Codex skills from curated collections or specified GitHub repository paths.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Codex-specific skill discovery, repository-path installation, destination collision behavior, and networked install fallback.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Installation uses network and may access private repositories through existing credentials; avoid exposing or forwarding tokens.",
+      "e2_references": [],
+      "evidence": "Read full body: Communication, Scripts, Behavior and Options, Notes. E2 check: skills/agent-engineering/SKILL.md."
+    }
+  ]
+}

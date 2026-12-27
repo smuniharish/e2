@@ -63,6 +63,13 @@ fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
     for entry in fs::read_dir(from)? {
         let entry = entry?;
         let target = to.join(entry.file_name());
+        // Never follow links inside a source skill: they could pull files from outside the library.
+        if entry.file_type()?.is_symlink() {
+            return Err(std::io::Error::other(format!(
+                "refusing to copy symlink {}",
+                entry.path().display()
+            )));
+        }
         if entry.path().is_dir() {
             copy_dir(&entry.path(), &target)?;
         } else {

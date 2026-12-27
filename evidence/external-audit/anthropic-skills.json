@@ -1,0 +1,315 @@
+{
+  "source_id": "anthropic-skills",
+  "repository": "anthropics/skills",
+  "url": "https://github.com/anthropics/skills",
+  "commit": "719bc4d770751e89b8937629f83a2f87bcdef070",
+  "inspected_on": "2026-12-27",
+  "licence": {
+    "licence": "Apache-2.0 (per-skill LICENSE.txt; no repository root licence)",
+    "evidence": "https://github.com/anthropics/skills/blob/main/skills/skill-creator/LICENSE.txt",
+    "root_licence_files": [],
+    "redistribution": "none; concepts only, E2 text independently authored",
+    "human_review_required": true,
+    "notes": "Per-folder licences vary; no files, scripts or assets imported."
+  },
+  "inventory": {
+    "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
+    "total_files": 484,
+    "skill_like_files": 20,
+    "skill_like_files_recorded": 19,
+    "records": 19,
+    "content_depth_records": 19
+  },
+  "status": "partial",
+  "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
+  "records": [
+    {
+      "path": "skills/academy-guide/SKILL.md",
+      "name": "academy-guide",
+      "capability": "Recommends current Claude Academy learning resources when a user is seeking product instruction.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Requires fetching a live vendor catalog; it warns against invented or weak-match recommendations.",
+      "e2_references": [],
+      "evidence": "Read full body: Purpose, Rules, The catalog; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/algorithmic-art/SKILL.md",
+      "name": "algorithmic-art",
+      "capability": "Creates seeded, interactive generative artwork and an accompanying aesthetic concept.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Requires Anthropic-branded viewer-template details and repeated craftsmanship claims; its mandated output artifacts are creative work.",
+      "e2_references": [],
+      "evidence": "Read full body: philosophy creation, conceptual seed, p5.js implementation, interactive artifact, variations, creative process, resources; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/brand-guidelines/SKILL.md",
+      "name": "brand-guidelines",
+      "capability": "Applies Anthropic color, typography, and visual identity rules to artifacts.",
+      "depth": "content",
+      "e2_skills": [
+        "brand-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "The specific palette, typography, and styling rules are proprietary brand choices, not general brand practice.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, Brand Guidelines, Features, Technical Details; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/canvas-design/SKILL.md",
+      "name": "canvas-design",
+      "capability": "Creates visual artwork through a design concept followed by a canvas composition.",
+      "depth": "content",
+      "e2_skills": [
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A general visual-composition method for balancing hierarchy, spacing, palette, and final-artifact inspection.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A general visual-composition method for balancing hierarchy, spacing, palette, and final-artifact inspection.",
+      "e2_references": [],
+      "evidence": "Read full body: Design Philosophy, Subtle Reference, Canvas Creation, Final Step, Multi-Page Option; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/claude-api/SKILL.md",
+      "name": "claude-api",
+      "capability": "Vendor reference for building on one LLM provider's SDK: model IDs, pricing, thinking/effort settings, tool loops, caching, hosted agents and migration subcommands.",
+      "depth": "content",
+      "e2_skills": [
+        "llm-engineering",
+        "agent-engineering",
+        "llm-evaluation",
+        "model-serving-inference"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Generic, provider-neutral practices worth absorbing: treat model knowledge as possibly stale and verify API shapes against live docs before coding; check stop reason before consuming output and handle refusal/schema-enforcement stops; return all parallel tool results together and report failed tools as error results rather than dropping them; validate streamed tool inputs before executing; verify cache hits via usage counters to detect silent prefix invalidators; require user approval before any eval/replay run that spends money; 'no change recommended' as valid outcome of cost/latency optimisation; confirm migration scope before editing.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Heavily provider-specific and time-sensitive (model tables, prices, beta header names, dated tool versions); mandates a single default flagship model and forbids cost-motivated downgrades, which conflicts with E2 llm-engineering guidance to choose models by evaluation, cost and latency. Defaults users to a vendor-hosted agent runtime without asking, a lock-in and data-retention concern. Instructs reading external live docs, which is sound. Some guidance (auth credential discovery via CLI) is vendor tooling only.",
+      "e2_references": [],
+      "evidence": "Read full body: frontmatter, Before You Start, Output Requirement, Defaults, API Drift warning, Subcommands, Language Detection, Which Surface Should I Use, Building an Agent (four approaches), Should I Build an Agent, Architecture, Current Models and per-model sections, Authentication, Thinking & Effort, Compaction, Message Threads, Prompt Caching, Fast Mode, Task Budgets, Provider Clients, Context Editing, Mid-Conversation System Messages, Managed Agents, Server Tools, Document & File Input, Tool Use Patterns, Other API Surfaces, Workload Identity Federation, Reading Guide, Common Pitfalls (lines 238-665 read via heading/lead-in extraction, long lines truncated). E2 check: grep 'prompt cach|stop_reason|refusal' across skills; grep cach/refusal/tool call/schema/cost in skills/llm-engineering (SKILL.md, references/structured-outputs-and-tools.md, references/context-models-and-cost.md)."
+    },
+    {
+      "path": "skills/discernment-nudge/SKILL.md",
+      "name": "discernment-nudge",
+      "capability": "Adds concise reflection questions after consequential advice or analysis, with explicit opt-outs.",
+      "depth": "content",
+      "e2_skills": [
+        "ai-solution-selection"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A calibrated post-answer prompt to scrutinize concrete assumptions, evidence, and unknown user context.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A calibrated post-answer prompt to scrutinize concrete assumptions, evidence, and unknown user context.",
+      "e2_references": [],
+      "evidence": "Read full body: Why, When to offer, When not to, Writing the prompts, Output format; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/doc-coauthoring/SKILL.md",
+      "name": "doc-coauthoring",
+      "capability": "Guides users through collaborative document drafting, refinement, and reader testing.",
+      "depth": "content",
+      "e2_skills": [
+        "humanized-writing",
+        "business-analysis"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A staged co-authoring flow, context gathering, section-by-section iteration, and reader testing with an unfamiliar reader.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A staged co-authoring flow, context gathering, section-by-section iteration, and reader testing with an unfamiliar reader.",
+      "e2_references": [],
+      "evidence": "Read full body: When to Offer, Stages 1–3, Final Review, Tips for Effective Guidance; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/docx/SKILL.md",
+      "name": "docx",
+      "capability": "Processes Word files, including XML-level editing, comments, tracked changes, and rendered-output checks.",
+      "depth": "content",
+      "e2_skills": [
+        "document-record-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "DOCX-specific operations, tracked-change integrity, package validation, and visual rendering checks.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: DOCX-specific operations, tracked-change integrity, package validation, and visual rendering checks.",
+      "e2_references": [],
+      "evidence": "Read full body: creation, editing, verification, tracked changes, comments, dependencies; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/frontend-design/SKILL.md",
+      "name": "frontend-design",
+      "capability": "Plans and critiques distinctive web interfaces, with deliberate visual, interaction, and copy choices.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering",
+        "accessibility-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A distinctiveness-focused design-planning pass, anti-template critique, and practical interface-copy guidance.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A distinctiveness-focused design-planning pass, anti-template critique, and practical interface-copy guidance.",
+      "e2_references": [],
+      "evidence": "Read full body: Ground designs, Design principles, Process, Restraint and self-critique, More on writing; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/internal-comms/SKILL.md",
+      "name": "internal-comms",
+      "capability": "Routes internal announcements and updates to format-specific company writing examples.",
+      "depth": "content",
+      "e2_skills": [
+        "corporate-communications",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Selecting a communication format and consulting audience-specific examples before drafting.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Selecting a communication format and consulting audience-specific examples before drafting.",
+      "e2_references": [],
+      "evidence": "Read full body: When to use, How to use, Keywords; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/mcp-builder/SKILL.md",
+      "name": "mcp-builder",
+      "capability": "Plans, implements, tests, and evaluates MCP servers for external service integrations.",
+      "depth": "content",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "MCP server-specific transport, schema, annotations, pagination, structured outputs, inspector checks, and read-only evaluations.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/agent-engineering/references/mcp-tool-servers.md. Recommends a specific SDK version and streamable HTTP posture that may change; verify against current protocol and framework docs. Other suggested targets not integrated: api-engineering.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md"
+      ],
+      "evidence": "Read full body: Overview, four-phase Process, Reference Files; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/pdf/SKILL.md",
+      "name": "pdf",
+      "capability": "Reads, transforms, creates, and extracts information from PDF documents using common libraries and utilities.",
+      "depth": "content",
+      "e2_skills": [
+        "document-record-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "PDF-specific extraction, OCR, form, merge/split, metadata, protection, and rendering workflows.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: PDF-specific extraction, OCR, form, merge/split, metadata, protection, and rendering workflows.",
+      "e2_references": [],
+      "evidence": "Read full body: Overview, Quick Start, Python Libraries, Command-Line Tools, Common Tasks, Quick Reference; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/pptx/SKILL.md",
+      "name": "pptx",
+      "capability": "Creates, reads, and edits PowerPoint packages with design structure and technical validation.",
+      "depth": "content",
+      "e2_skills": [
+        "human-factors-engineering",
+        "humanized-writing"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "PowerPoint-specific structured decks, OOXML-safe edits, slide narrative, template handling, and schema plus visual QA.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: PowerPoint-specific structured decks, OOXML-safe edits, slide narrative, template handling, and schema plus visual QA.",
+      "e2_references": [],
+      "evidence": "Read full body: PPTX workflow, scripts, pptxgenjs gotchas, structured decks, editing/templates, deck flow, design ideas; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/skill-creator/SKILL.md",
+      "name": "skill-creator",
+      "capability": "Describes creating and testing Claude skills through example prompts and iterative evaluation.",
+      "depth": "content",
+      "e2_skills": [
+        "knowledge-management"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Testing skill triggers and behavior against baselines, with repeated evaluation and iteration.",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Claude-specific tools, runtime paths, and evaluator scripts bind this process to its platform.",
+      "e2_references": [],
+      "evidence": "Read full body: workflow, communicating, creating, anatomy, progressive disclosure, testing, deployment checklist; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/slack-gif-creator/SKILL.md",
+      "name": "slack-gif-creator",
+      "capability": "Builds short animated GIFs using Pillow helpers and Slack-oriented size constraints.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "GIF dimensions and optimization guidance is Slack-specific; listed dependencies and utility modules need to exist in the target environment.",
+      "e2_references": [],
+      "evidence": "Read full body: Slack Requirements, Core Workflow, Drawing, Utilities, Animation Concepts, Optimization, Dependencies; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/theme-factory/SKILL.md",
+      "name": "theme-factory",
+      "capability": "Offers preset color and font themes for slide decks and other artifacts.",
+      "depth": "content",
+      "e2_skills": [
+        "human-factors-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "A consent-based process for previewing and applying a consistent visual theme.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: A consent-based process for previewing and applying a consistent visual theme.",
+      "e2_references": [],
+      "evidence": "Read full body: Purpose, Usage Instructions, Themes Available, Theme Details, Application Process, Create your Own Theme; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/web-artifacts-builder/SKILL.md",
+      "name": "web-artifacts-builder",
+      "capability": "Packages complex React-based web projects into single-file Claude artifacts.",
+      "depth": "content",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "",
+      "decision": "excluded-vendor-specific",
+      "rationale": "Claude artifact packaging, scripts, and prescribed stack are platform/tooling-specific; optional testing is deferred until requested or needed.",
+      "e2_references": [],
+      "evidence": "Read full body: workflow, Design & Style Guidelines, Quick Start, Testing/Visualizing, Reference; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "skills/webapp-testing/SKILL.md",
+      "name": "webapp-testing",
+      "capability": "Tests local web applications with Playwright using rendered-state inspection and user actions.",
+      "depth": "content",
+      "e2_skills": [
+        "testing-engineering"
+      ],
+      "existing_coverage": "partial",
+      "missing_coverage": "Browser-driven verification, server lifecycle, DOM reconnaissance, console checks, and screenshot-based review.",
+      "decision": "integrated",
+      "rationale": "Integrated as independently authored guidance in skills/testing-engineering/references/browser-qa-evidence.md. The directive to wait for network idle can hang on apps with persistent connections; use appropriate readiness conditions. Avoid exposing sensitive local data in screenshots. Other suggested targets not integrated: frontend-engineering.",
+      "e2_references": [
+        "skills/testing-engineering/references/browser-qa-evidence.md"
+      ],
+      "evidence": "Read full body: Decision Tree, helper usage, Reconnaissance, Common Pitfall, Best Practices, References; E2 check: skills/README.md catalogue only"
+    },
+    {
+      "path": "template/SKILL.md",
+      "name": "template",
+      "capability": "An empty skill-authoring scaffold with placeholder name, description, and instructions.",
+      "depth": "content",
+      "e2_skills": [],
+      "existing_coverage": "none",
+      "missing_coverage": "",
+      "decision": "excluded-out-of-scope",
+      "rationale": "This is a template, not an operational capability.",
+      "e2_references": [],
+      "evidence": "Read full body: frontmatter and placeholder instruction heading; E2 check: skills/README.md catalogue only"
+    }
+  ]
+}

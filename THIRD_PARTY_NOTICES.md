@@ -17,6 +17,7 @@ Skill files do not cite sources. Provenance is kept in the evidence layer instea
 - [evidence/source-registry.yaml](evidence/source-registry.yaml): what each source is, its evidence class, and its redistribution status.
 - [evidence/skill-source-map.yaml](evidence/skill-source-map.yaml): which sources informed which skill.
 - [evidence/third-party-sources.yaml](evidence/third-party-sources.yaml): for each third-party source, its licence, the licence evidence, the material actually inspected, how it was treated, and the skills it informed.
+- [evidence/external-audit/](evidence/external-audit/): per-file inspection records for external skill repositories, at the recorded commit. A licence recorded there is an observation, not legal advice; uncertain licences are flagged for human review.
 
 ## Licences of the sources
 
@@ -35,6 +36,9 @@ Skill files do not cite sources. Provenance is kept in the evidence layer instea
 | anthropics/skills | Per-skill licence files (Apache-2.0 in the skills inspected) | Independent authoring; no skill files, scripts or assets imported |
 | obra/superpowers, github/awesome-copilot | MIT | Independent authoring; no skill files, scripts or assets imported |
 | openai/plugins, openai/skills (deprecated), vercel-labs/agent-skills | No repository licence (some sub-folders carry their own) | Independent authoring only; no files imported |
+| cloudflare/skills | Apache-2.0 | Reviewed per file for concepts; nothing imported |
+| cloudflare/security-audit-skill, microsoft/skills, microsoft/hve-core, erphq/skills | MIT | Independent authoring; no skill files, scripts or assets imported |
+| astDeniss/business-skills | No repository licence | Treated as all rights reserved; concepts only, flagged for human licence review |
 | Awesome Claude Skills indexes (murphyagi: MIT; ComposioHQ: no licence) | As stated | Used only to see which capabilities exist; no content used |
 | Government and intergovernmental publications (for example NIST, US regulators, ILO, OECD, EU law) | Public-domain government work, or the publisher's reuse terms | Facts and requirements restated in E2's own words; nothing copied |
 | Paid standards (ISO, IEC, ISA, ASME and similar) | All rights reserved | Only public overview pages were read; requirements described in general terms, never quoted. The registry caveat says so for each standard |
