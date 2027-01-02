@@ -80,7 +80,7 @@ Open a problem record when: an incident is major; the same symptom recurs (for e
 Contract vs internal targets: contractual SLAs bind the provider and need margin; internal targets and SLOs can be tighter and drive engineering; operational indicators diagnose but are not commitments. Do not report internal component uptime as customer availability.
 
 ## Core practices
-- **Must:** Operate services under a documented management system that defines scope, service requirements, roles and the incident, request, problem, change, configuration, release, availability, continuity, capacity, supplier and reporting practices, with internal audit, management review and continual improvement.
+- **Must:** Operate services under a documented management system proportionate to the organisation, covering the service-management practices in use, with periodic audit or review and continual improvement.
 - **Must:** Define service-management processes with owners and quality objectives, retain records as evidence of operation, and handle nonconformities with root-cause-based corrective action and verification.
 - **Must:** Assess business impact for critical services, set recovery objectives, keep continuity and availability arrangements that meet them, and exercise those arrangements on a schedule.
 - **Should:** Place each service practice in the end-to-end value chain so that intake, hand-offs, suppliers and outputs to customers have explicit owners and interfaces.

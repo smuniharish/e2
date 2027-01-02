@@ -1,0 +1,192 @@
+{
+  "process_id": "strategy-to-execution",
+  "required_inputs": [
+    "Mandate from the board or executive committee naming the decision owner and decision deadline",
+    "Approved risk appetite statement and delegated authority matrix for capital and operating spend",
+    "Current financial and operating performance by segment reconciled to the ledger",
+    "Financial envelope and funding limits from financial planning",
+    "Capacity of constrained skills and current portfolio commitments",
+    "Customer, competitor, market and regulatory evidence with source, date and confidence",
+    "Material risk exposure handed off from risk-to-control-assurance and trusted performance evidence from data-to-decision, where available"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Strategy lead (process owner) with the decision owner",
+      "inputs": ["Board or executive mandate", "Risk appetite statement", "Known non-negotiable constraints"],
+      "outputs": ["Strategy brief draft: strategic question, decision owner, deadline, horizon, constraints"],
+      "completion_criteria": "The strategic question is phrased as a choice between alternatives, the decision owner and deadline are confirmed in writing by the sponsor, and every non-negotiable constraint is listed with its source.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Board chair or chief executive who issued the mandate"},
+      "next": [{"to": 2, "when": "always"}]
+    },
+    {
+      "step": 2,
+      "owner_role": "Strategy analyst with financial planning and market research specialists",
+      "inputs": ["Strategy brief draft", "Ledger-reconciled segment performance", "Customer and market evidence"],
+      "outputs": ["Fact base with source, date and confidence per claim", "Register of material uncertainties", "Business-as-usual trajectory"],
+      "completion_criteria": "Segment revenue, margin and capital intensity tie to the ledger, every material claim carries source, date and confidence, and the business-as-usual trajectory is modelled with its own growth or decline rather than as zero.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P20D", "escalate_to": "Strategy lead"},
+      "next": [{"to": 3, "when": "always"}]
+    },
+    {
+      "step": 3,
+      "owner_role": "Strategy lead with the executive team",
+      "inputs": ["Fact base", "One-page diagnosis of critical issues", "Scenarios with signposts"],
+      "outputs": ["Option longlist and screened shortlist", "Explicit list of what the organization will not do under each option"],
+      "completion_criteria": "A shortlist of three to five materially different options exists, including business as usual and a do-minimum option, each naming the segments, activities or investments it excludes, with the screening rationale for discarded options recorded.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P15D", "escalate_to": "Decision owner"},
+      "next": [{"to": 4, "when": "always"}]
+    },
+    {
+      "step": 4,
+      "owner_role": "Financial planning lead with the strategy lead and an independent challenger",
+      "inputs": ["Option shortlist", "Mandated discount rate", "Reference-class optimism adjustments", "Scenarios"],
+      "outputs": ["Options and trade-off record with NPV, sensitivity, switching values, scenario robustness and feasibility findings"],
+      "completion_criteria": "Each shortlisted option has an independently reproduced appraisal at the mandated rate with optimism adjustment, sensitivity on its top three drivers, switching values, a result under every scenario, a capability and capacity check, and a reversibility rating.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P20D", "escalate_to": "Decision owner"},
+      "next": [
+        {"to": 5, "when": "an option is preferred and its switching values lie outside the plausible error range of the driving assumptions"},
+        {"to": 2, "when": "the preference is fragile because a switching value lies inside the uncertainty range; buy evidence on that assumption first"},
+        {"to": 3, "when": "every shortlisted option breaches risk appetite or affordability"}
+      ]
+    },
+    {
+      "step": 5,
+      "owner_role": "Strategy lead with data owners and financial planning",
+      "inputs": ["Approved choice set", "Metric definitions from data owners"],
+      "outputs": ["Outcome/KPI tree with three to five objectives, leading and lagging indicators, baselines, targets and kill criteria"],
+      "completion_criteria": "Every objective has one lagging outcome measure and at least one leading indicator, each defined by formula, unit, population, data source, owner and current baseline, and each objective has a dated kill or pivot criterion.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Strategy lead"},
+      "next": [{"to": 6, "when": "always"}]
+    },
+    {
+      "step": 6,
+      "owner_role": "Portfolio manager with financial planning and initiative sponsors",
+      "inputs": ["Outcome/KPI tree", "Financial envelope", "Constrained-skill capacity", "Current portfolio commitments"],
+      "outputs": ["Funded initiative portfolio with owners, budgets by year, capacity draw, milestones and stage gates", "List of unfunded proposals with reasons"],
+      "completion_criteria": "Total initiative spend by year sits within the approved envelope, demand on each constrained skill sits within available capacity, every initiative names one accountable owner and maps to at least one objective, and unfunded proposals are listed with reasons.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P15D", "escalate_to": "Decision owner"},
+      "next": [
+        {"to": 7, "when": "portfolio fits envelope and capacity"},
+        {"to": 5, "when": "the outcome set cannot be funded within the envelope and objectives must be descoped"}
+      ]
+    },
+    {
+      "step": 7,
+      "owner_role": "Delivery lead (strategy office) with receiving process owners",
+      "inputs": ["Funded initiative portfolio", "Dependency information from functions and suppliers"],
+      "outputs": ["Dependency map", "Decision, assumption and risk log", "Acknowledged handoffs to portfolio-to-project-delivery and idea-to-product-launch"],
+      "completion_criteria": "Every cross-functional dependency has a providing owner and a need-by date, every conflicting claim on the same resource has a recorded decision, and each initiative handoff carries the required contract fields plus a receiving acknowledgement.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Decision owner for unresolved cross-functional conflicts"},
+      "next": [{"to": 8, "when": "always"}]
+    },
+    {
+      "step": 8,
+      "owner_role": "Process owner chairing monthly operating reviews; decision owner chairing quarterly refreshes",
+      "inputs": ["KPI tree actuals", "Initiative status and spend", "Signpost observations", "Assumption test results"],
+      "outputs": ["Monthly operating review record", "Quarterly strategy refresh decision log with continue, adapt or stop decisions"],
+      "completion_criteria": "Each monthly review records indicator actuals against target with variance owners, and each quarterly refresh records a continue, adapt or stop decision per initiative justified by remaining value versus remaining cost, with resources from stopped work released by a stated date.",
+      "on_failure": {"action": "compensate", "max_attempts": 1, "timeout": "P30D", "escalate_to": "Decision owner", "compensation": "When an initiative is stopped after partial spend: halt new commitments, release budget and people to the portfolio, close or novate supplier contracts, inform affected staff and customers through their owners, and record sunk cost and lessons without using them to justify continuation."},
+      "next": [
+        {"to": "end", "when": "the strategy horizon closes and the final outcome review is recorded"},
+        {"to": 8, "when": "no trigger is breached; continue the operating cadence"},
+        {"to": 6, "when": "evidence warrants reallocating funds or capacity between initiatives without changing the strategic choices"},
+        {"to": 3, "when": "a signpost or falsified assumption invalidates the chosen strategy"}
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Strategic framing gate",
+      "after_step": 1,
+      "criterion": "The strategic question is written as a choice with a named decision owner, deadline, horizon, non-negotiable constraints and the approved risk appetite it must respect.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Decision owner/sponsor",
+      "rationale": "Analysis effort and later accountability depend on one person owning the question; a framing agreed by analysts alone tends to be reopened at the choice stage.",
+      "conditions": "Always applies; a refresh triggered at step 8 that reuses an unchanged framing may confirm the existing record instead of re-approving.",
+      "on_reject": "1"
+    },
+    {
+      "gate": "Strategic choice gate",
+      "after_step": 4,
+      "criterion": "The selected choice set beats a modelled business-as-usual baseline on a reproducible appraisal with sensitivity, switching values and scenario tests, states what stops, and any exposure outside risk appetite is accepted by the board or its delegated body.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Board or executive committee holding delegated strategic authority",
+      "rationale": "Strategic choices commit capital, shape the workforce and can be hard to reverse; fiduciary and risk-appetite decisions belong to the governing body, not to analysts or agents.",
+      "conditions": "Applies to every new strategy and to any refresh that changes where to play or how to win; competition-law sensitive moves additionally need counsel sign-off before approval.",
+      "on_reject": "3"
+    },
+    {
+      "gate": "Funding commitment gate",
+      "after_step": 6,
+      "criterion": "Initiative budgets fit the approved financial envelope and constrained-skill capacity, every initiative has an accountable owner and kill criteria, funding is released for the next stage only, and unfunded proposals are published with reasons.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Investment committee or finance leader with delegated budget authority",
+      "rationale": "Releasing funds is the binding commitment of the process; spend authority must stay with the delegated budget holder and be separated from the initiative sponsors who requested it.",
+      "conditions": "Applies at each funding release; reallocations within an approved tolerance may be approved by the portfolio manager and reported at the next review.",
+      "on_reject": "6"
+    },
+    {
+      "gate": "Execution handoff gate",
+      "after_step": 7,
+      "criterion": "Each funded initiative is acknowledged by its receiving process owner with the required handoff fields, and every unresolved cross-functional dependency conflict carries a recorded decision.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Receiving process owners (portfolio-to-project-delivery, idea-to-product-launch) with the decision owner for conflicts",
+      "rationale": "Ownership transfer is only real when the receiver accepts it; an agent can check field completeness but cannot accept accountability on a person's behalf.",
+      "conditions": "Applies to every initiative leaving the strategy process; initiatives run directly by the strategy office record self-acknowledgement by the named owner.",
+      "on_reject": "7"
+    },
+    {
+      "gate": "Strategy refresh gate",
+      "after_step": 8,
+      "criterion": "At each quarterly refresh or trigger breach, signposts, assumption tests and indicator trends are reviewed against pre-agreed triggers, and continue, adapt or stop decisions rest on forward-looking value only.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Decision owner/sponsor; board when the refresh changes strategic choices",
+      "rationale": "Stop and pivot decisions affect staff, customers and suppliers and are prone to sunk-cost bias, so they need an accountable human decision with recorded rationale.",
+      "conditions": "Applies at quarterly refreshes and on any trigger breach; routine monthly reviews with no breach proceed without this gate.",
+      "on_reject": "8"
+    }
+  ],
+  "exception_handling": [
+    "Decision owner cannot be named or authority is disputed -> pause at step 1 and escalate to the board chair or chief executive for a written mandate -> Process owner",
+    "Preferred option lies outside risk appetite -> present it with explicit board acceptance and an expiry date or drop it from the shortlist -> Decision owner",
+    "Competition-law sensitive move (exclusivity, pricing coordination, market allocation) or regulated-market entry -> stop analysis of that option and obtain counsel advice before the strategic choice gate -> Strategy lead with legal counsel",
+    "Financial envelope is cut mid-cycle -> re-rank the whole portfolio including in-flight work, stop or pause the bottom items and release their resources -> Portfolio manager",
+    "Pressure to change assumptions to make a target work -> show the gap and gap-closing actions instead; record the request -> Financial planning lead",
+    "Strategy implies workforce restructuring -> route through the authorized HR and legal owners before any communication -> Decision owner",
+    "Receiving process rejects or quarantines a handoff -> return to step 7 with the missing fields or conflicts listed -> Delivery lead"
+  ],
+  "agent_permissions": {
+    "may": [
+      "assemble and source-tag the fact base and reconcile segment data to provided ledger extracts",
+      "compute NPV, sensitivity and switching values with reproducible scripts and show the inputs",
+      "draft option descriptions, diagnosis, outcome trees and metric definitions for human review",
+      "check initiative portfolios against envelope and capacity figures supplied by finance",
+      "maintain the decision, assumption and risk log and prepare monthly review packs"
+    ],
+    "must_not": [
+      "select the strategy, accept risk outside appetite or approve funding releases",
+      "adjust assumptions to reach a target without evidence or present a target as a forecast",
+      "publish forward-looking statements or share confidential plans beyond the approved distribution",
+      "collect competitor information by pretexting or contact competitors about prices or markets",
+      "acknowledge a handoff on behalf of a receiving process owner",
+      "initiate or communicate workforce changes"
+    ]
+  },
+  "completion_record": [
+    "Strategy brief with decision owner, horizon and constraints",
+    "Options and trade-off record including business-as-usual baseline, rejected options and screening rationale",
+    "Independent reproduction evidence for the appraisal and the switching values reported",
+    "Strategic choice gate decision with any risk-appetite acceptance and its expiry",
+    "Outcome/KPI tree with metric definitions, baselines, targets and kill criteria",
+    "Funded initiative portfolio and published list of unfunded proposals",
+    "Handoff acknowledgements from receiving processes",
+    "Quarterly decision log with continue, adapt and stop decisions and resources released",
+    "Residual risks, open assumptions and work not performed"
+  ]
+}

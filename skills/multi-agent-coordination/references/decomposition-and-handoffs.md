@@ -84,6 +84,8 @@ A report is a claim, not evidence. The lead treats it as untrusted until verifie
 6. **Disposition findings** from review packages: accepted and fixed, accepted as risk with owner, or rejected with reason.
 7. **Report truthfully**: which agents actually ran, which work was verified by whom, and which checks were not possible.
 
+Recovery: integrate packages one at a time onto a recorded baseline. If integrated verification fails, return to the last verified baseline and re-apply packages singly to isolate the cause; return a failing package to its owner with the failing evidence rather than patching it silently. If a contributor acted outside its contract (edited unowned files, ran a privileged action), discard that output, record the deviation and, for external effects, follow the owning system's incident or rollback process.
+
 ## 7. When not to parallelise
 - The task is small or a single coherent change; one agent finishes faster than the coordination overhead.
 - Failures are related or the root cause is unknown.

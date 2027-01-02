@@ -50,7 +50,7 @@ def possible_duplicates(invoices, day_window=30, amount_tol=0.01):
     return hits
 ```
 
-On a sample where invoice 1 is `INV-000123` and invoice 2 is `inv 123` from the same supplier, it flags them as "same normalised number"; an invoice with the same amount 23 days later is flagged as "same amount within window"; the same number from a different supplier is not flagged by this function (use the cross-supplier test).
+On a sample where invoice 1 is `INV-000123` and invoice 2 is `inv 123` from the same supplier, it flags them as "same normalised number"; an invoice with the same amount 23 days later is flagged as "same amount within window"; the same number from a different supplier is not flagged by this function (use the cross-supplier test). Alphabetic prefixes are kept, so `INV-001` and `1` do not normalise to the same value; they are caught only by the same-amount test unless you add supplier-specific prefix stripping.
 
 For large populations, replace pairwise comparison inside a supplier with sorting by amount and scanning a sliding date window, or use the database: self-join on supplier and normalised number, and on supplier, currency and amount with a date-difference condition.
 

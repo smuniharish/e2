@@ -70,7 +70,7 @@ Never invent entries, alter records to meet targets or present definitive tax, l
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Design controls so that control environment, risk assessment, control activities, information and communication, and monitoring are all present, functioning and working together, with fraud risk assessed explicitly and deficiencies reported promptly to those able to correct them.
@@ -95,6 +95,10 @@ Never invent entries, alter records to meet targets or present definitive tax, l
 - Control "exists" but no evidence -> undocumented review -> require signed, dated evidence.
 - Claiming IFRS or GAAP compliance from generic advice -> no framework check -> route to a qualified accountant.
 - SoD conflicts from emergency access never removed -> periodic access recertification.
+
+## Error correction
+- Correct posted errors with approved reversing or correcting journals that reference the original entry and support; never delete or overwrite posted entries.
+- Errors affecting a closed period follow the reopen or next-period procedure in `general-ledger-period-close`; prior-period errors and restatements follow the applicable framework and must be escalated to the controller and auditors.
 
 ## Escalation and limitations
 Escalate to the controller, CFO, audit committee, external auditor or qualified adviser when: a judgement could be material; fraud, override or collusion is suspected; a control deficiency could be significant; a prior-period error is found; a regulator, lender covenant or filing deadline is affected; or law, standard edition or applicability is uncertain. This skill cannot certify compliance or the effectiveness of internal control.

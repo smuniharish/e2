@@ -105,6 +105,10 @@ Contractor `C019` is enabled but absent from the HR feed: either the contractor 
 - **Exit details shared widely** -> privacy and dignity harm -> need-to-know communication.
 - **Data lost on deletion** -> mailbox and files deleted before handover or despite legal hold -> disable first, delete after retention and hold checks.
 
+## Failure recovery
+- Revocation fails part-way (connector error, unmanaged app, offline device): record each unrevoked account in the exceptions queue, have the system owner disable it manually, confirm with a fresh access report and close the item only on evidence. Escalate to security if a leaver's access is still live past the target time.
+- Wrong or premature termination: restore access only after HR corrects the record and the manager re-approves, not by an ad hoc re-enable. Disable before delete: deleted mailboxes, wiped devices and released licences may not be recoverable, so apply retention holds before any deletion.
+
 ## Escalation and limitations
 Escalate to security for high-risk exits, suspected data exfiltration or privileged access; to employment counsel for dismissals, garden leave, notice, settlement agreements and deductions from final pay; to the privacy owner for monitoring or data retention questions. This skill does not decide whether an exit is lawful.
 

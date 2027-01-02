@@ -67,7 +67,7 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 - **Language and stack**: prototype in Python with NumPy/SciPy; move hot kernels to compiled code (C, C++, Fortran, Rust, Julia or JIT) only after profiling, keeping the Python version as a test oracle.
 
 ## Core practices
-- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Must:** Name the ISO/IEC 25010:2023 quality characteristics that matter for this product and make each one measurable; do not rely on the withdrawn 2011 list.
 - **Must:** Plan verification and validation before computing: prove the code solves its equations through convergence and benchmark tests, estimate numerical error in each result, and only then validate predictions against independent experimental data using pre-agreed accuracy requirements and quantified uncertainty.
 - **Should:** Classify software by criticality and scale rigour - requirements traceability, independent verification and configuration control - to that class.
 - **Should:** Make builds deterministic so independent parties can rebuild the same source and get bit-identical artifacts.
@@ -150,6 +150,7 @@ See [Verification, validation and reproducible computational research](reference
 ## Escalation and limitations
 - Results used for safety, medical, regulatory or major financial decisions require qualified domain experts and formal V&V evidence; this skill does not certify credibility for such uses.
 - Model-form uncertainty may be unquantifiable with available data; say so instead of reporting narrow intervals.
+- If an error is found in a result that has already been shared or published, tell the result owner and known users promptly, re-run verification on the corrected code or data, issue a dated correction with the changed numbers and their impact on conclusions, and leave retraction or erratum decisions to the authors and the publication or decision owner.
 
 ## Expected output
 Computational methods report, assumptions, numerical verification evidence (convergence tables, error estimates), validation comparison and uncertainty, reproducibility manifest and provenance records, performance results and scientific limitations.

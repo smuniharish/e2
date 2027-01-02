@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Feed quality, maintenance, supplier and demand learning back into planning.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Demand plan gate:** demand signals are reconciled into one plan with forecast bias measured, firm orders and service commitments prioritized by an agreed rule, and assumptions and gaps decided in the sales and operations planning review.
+- **Capacity commitment gate:** rough-cut and detailed capacity checks show the master schedule within key-resource capacity, or each overload has an approved decision (leveling, overtime, alternate routing, subcontracting or schedule change); frozen-fence changes have explicit approval.
+- **Material readiness gate:** shortages inside lead time are resolved or rescheduled, and every material substitution or deviation has engineering and quality approval with traceability before work orders are released.
+- **Work order release gate:** the work order references the current approved revision of bill of materials, routing, specification and quality plan, and the kit, tooling, gauge calibration and maintenance status are confirmed.
+- **Product release gate:** required inspections and tests are complete with records; nonconforming product is segregated; any use-as-is, rework, scrap or return disposition is authorized by the review board, with customer concession where the contract requires it.
+- **Plan change gate:** schedule changes that breach time fences or alter customer commitments are approved by the authorized planning owner with the impact on orders, inventory and cost stated.
 
 ## Specialist skills to load
 - `production-planning`
@@ -71,7 +72,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Unconstrained forecasts; hidden bottlenecks; undocumented substitutions; releasing unapproved revisions.
+- Unconstrained forecasts passed to the schedule without rough-cut capacity checks.
+- Hidden bottlenecks: the constraint is not scheduled first, so throughput is lost while other centers build work in progress.
+- Undocumented material substitutions that break genealogy and may introduce new failure modes.
+- Releasing work orders against superseded or unapproved drawing, routing or specification revisions.
+- Inaccurate bills of materials, routings or stock records producing false shortages and wrong orders.
+- Nonconforming product mixed with good stock because it was not physically segregated and status-controlled.
+- Schedule changes inside the frozen fence made informally, causing nervousness and expediting.
 
 
 ## Agent and automation boundaries

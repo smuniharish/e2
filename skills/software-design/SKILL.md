@@ -61,6 +61,7 @@ Covers decomposition, information hiding, coupling and cohesion, interface and e
 - Duplication is cheaper than the wrong abstraction; wait for the third real occurrence before generalising, unless the duplicated logic is a correctness rule that must never diverge.
 - Design principles (single responsibility, open-closed, substitution, interface segregation, dependency inversion) are heuristics for spotting problems, not targets to maximise.
 - Keep hot paths concrete; indirection has measurable cost in tight loops and on constrained hardware.
+- Place input validation and authorization in the module that owns the trust boundary and the data, not in callers that may be bypassed.
 
 ## Core practices
 - **Should:** Make every implementation honour the contract its supertype or interface promises - no stronger preconditions, no weaker postconditions, no broken invariants - and prove it with shared contract tests, so callers never need to know which implementation they hold.
@@ -136,12 +137,13 @@ Module map with responsibilities and hidden decisions, interface contracts, depe
 - `architecture-engineering` - deployable boundaries and system-wide quality attributes.
 - `simplicity-engineering` - challenge abstractions that the requirements do not need.
 - `testing-engineering` - contract and integration tests that pin interfaces.
-
-When recommendations conflict, use `engineering-decisions` and document the trade-off.
+- `security-engineering` - trust boundaries, authorization and validation placement for the modules designed here.
 - `go-engineering` - applies these design principles to Go packages, interfaces and generics.
 - `c-cpp-engineering` - applies these design principles to C and C++ interfaces, ownership and ABI boundaries.
 - Use `java-engineering` for Java and Kotlin language, JVM and build-tool specifics.
 - Use `dotnet-engineering` for C# language and .NET runtime, build and packaging specifics.
+
+When recommendations conflict, use `engineering-decisions` and document the trade-off.
 
 ## Reference files
 - [Coupling, cohesion and dependency metrics](references/coupling-cohesion-and-metrics.md) - coupling and cohesion scales with examples, change-coupling analysis and a runnable instability calculator.

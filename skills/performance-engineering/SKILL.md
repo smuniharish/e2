@@ -160,6 +160,11 @@ Sampling at 99 Hz avoids lockstep with periodic timers. Runtime-specific profile
 - Latency rises with run length: leaks, growing queues, compaction, unbounded caches, or connection churn.
 - Results differ between runs by more than the effect: pin CPU frequency and placement where possible, isolate noisy neighbours, increase run count.
 
+## Recovery when a test or change goes wrong
+- A load test degrades a shared or production system: trigger the stop switch, confirm offered load has fallen to zero at the generator, watch the system return to baseline, and notify the system owner; queued or retried work (messages, emails, payments) triggered by synthetic requests may not be reversible, so use test tenants and idempotent or stubbed side effects before starting.
+- An optimisation ships and production regresses or correctness breaks: roll back or disable it behind its flag first, then investigate with the recorded baseline; do not tune forward under incident pressure.
+- A soak test finds a leak or exhaustion late: record the time-to-failure as a finding, keep the failing build's profiles and heap dumps (handled as sensitive data), and do not extend the release with a restart schedule unless the owner accepts that risk explicitly.
+
 ## Security, reliability and performance
 - Load tests against shared or production systems need authorisation, rate caps and a stop switch; never point a generator at third-party endpoints.
 - Use synthetic or masked data; profiles and heap dumps can contain secrets and personal data.

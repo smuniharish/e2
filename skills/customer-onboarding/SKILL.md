@@ -62,6 +62,8 @@ Signed scope, entitlements, commercial commitments, exclusions and dates; custom
 | Requested feature outside contract | Log as a change request; route to account owner; do not promise |
 | Data quality too poor to migrate | Agree cleansing ownership and a reduced first scope; do not load unknown-quality data to hit a date |
 | Go-live date at risk | Phase the go-live (pilot group, then wider) rather than skipping readiness gates |
+| Cutover fails or post-load reconciliation breaks | Before users transact in the new system, restore the rollback point and reopen the source; once live transactions exist, rollback loses them, so the sponsor decides between forward-fix and rollback with re-entry, based on recorded transaction counts |
+| Source system already decommissioned or data deleted | Treat as irreversible; do not decommission or delete source data until production reconciliation is signed and the customer's retention owner approves |
 
 Use the simplest process that meets the required control and service outcome. Separate facts, assumptions, estimates and policy choices. Human approval is required for customer contract changes, scope expansion, data deletion, production cutover and any commitment to dates beyond agreed capacity.
 

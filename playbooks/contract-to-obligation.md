@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Close, archive and retain records under applicable policy and law.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Intake and authority gate:** Risk tier and review path are assigned, and the business owner, budget, approval chain and authorised signatory are confirmed from the delegation matrix.
+- **Deviation approval gate:** Every outside-fallback or ambiguous clause is approved by counsel and every commercial trade-off by the authorised business owner; no fallback outside the playbook is offered without approval.
+- **Execution integrity gate:** The executed version is verified identical to the approved version, counterparty identity matches registration records, and both signatories held authority.
+- **Obligation register gate:** Every obligation has owner, trigger, due date, evidence and reminder; notice dates are independently recalculated; downstream procure-to-pay or lead-to-cash owners have acknowledged constraining terms.
+- **Change and termination gate:** Amendments, renewals, notices, settlements and terminations are approved by the authorised owner with counsel, and notices follow the contract's form and timing.
+- **Closure and retention gate:** Exit obligations are evidenced, surviving obligations remain registered, and the record has an approved retention trigger with no disposition under legal hold.
 
 ## Specialist skills to load
 - `legal-contract-management`
@@ -69,7 +70,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Treating AI output as legal advice; signing without authority; missing renewal obligations; poor version control.
+- Treating AI output as legal advice or inventing fallbacks outside the approved playbook under deadline pressure.
+- Signing without authority, or with the wrong contracting entity or counterparty name.
+- Version drift at signature: the executed copy differs from the approved draft.
+- Reviewing the main body only while schedules or incorporated online terms override negotiated positions.
+- Missing renewal and notice obligations because the register has no owner or notice dates were never independently checked.
+- Records disposed of while a dispute or legal hold applies, or exit data-deletion never evidenced.
 
 
 ## Agent and automation boundaries

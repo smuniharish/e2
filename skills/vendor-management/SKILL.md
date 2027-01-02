@@ -99,9 +99,10 @@ Example: 480 lines due, 456 on time, 449 on time and complete gives OTIF 93.5 pe
 - **Ignored fourth parties** -> data or capacity lost at a sub-tier -> disclosure and change-approval clauses.
 - **No exit plan** -> lock-in during disputes -> exit plan with data, assets and transition steps tested for critical suppliers.
 - **Bank-detail change by email** -> payment fraud -> verify through an independent, pre-registered channel.
+- **Sudden supplier failure** (insolvency, cyber incident, site loss) -> activate the continuity plan with `business-continuity`, secure data, tooling and inventory held by the supplier, and invoke termination-assistance or step-in rights through `legal-contract-management`. Delivery delays are usually recoverable; loss of data, tooling or a sole qualified source often is not, so exit readiness must exist before the event.
 
 ## Escalation and limitations
-Escalate suspected fraud or bank-detail tampering, security or privacy incidents, sanctions matches, forced or child labour indicators, safety incidents, supplier insolvency signals and disputes involving termination or legal claims. The skill structures oversight and analysis; it does not certify a supplier's controls, give legal advice or authorise payments, terminations or contract changes.
+Escalate suspected fraud or bank-detail tampering, security or privacy incidents, sanctions matches, forced or child labour indicators, safety incidents, supplier insolvency signals and disputes involving termination or legal claims. The skill structures oversight and analysis; it does not certify a supplier's controls, give legal advice or authorise payments, terminations or contract changes. Tier 1 designation, red-band commercial consequences, acceptance of residual risk above appetite, renewal or exit decisions and notices to suppliers need approval by the relationship owner's manager or the holder named in the escalation matrix, with legal review for termination.
 
 ## Expected output
 Supplier tiering, onboarding gate record, obligation register, scorecard definition and results, risk assessment with residual scores, corrective-action plan, review minutes, concentration analysis, renewal or exit recommendation and exit plan.

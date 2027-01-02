@@ -66,7 +66,7 @@ Covers stakeholder identification, elicitation, analysis, specification, validat
 
 ## Core practices
 - **Must:** Write each requirement as a single, necessary, unambiguous, feasible and verifiable statement with a unique identifier, and maintain bidirectional traceability from stakeholder needs to verification.
-- **Must:** Specify quality requirements across the product quality characteristics - functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety - with measurable targets.
+- **Must:** Consider every product quality characteristic in ISO/IEC 25010:2023 (functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety), and specify measurable quality requirements with targets for each one relevant to the context, recording why the others were excluded.
 - **Should:** Plan elicitation by stakeholder and information type, confirm elicitation results with the sources, and analyse needs before deriving solution requirements.
 - **Should:** Express key quality requirements as scenarios with stimulus, environment, response and measurable response measure, and prioritise them with stakeholders.
 - **Consider:** Use constrained sentence patterns for ubiquitous, state-driven, event-driven, optional-feature and unwanted-behaviour requirements to reduce ambiguity.

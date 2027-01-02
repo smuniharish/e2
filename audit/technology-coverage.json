@@ -87,7 +87,7 @@
         "mobile-engineering"
       ],
       "e2_references": [],
-      "rationale": "Mainly relevant to Apple-platform mobile work already routed through mobile-engineering; a dedicated skill needs ARC, concurrency and platform-lifecycle depth that requires dedicated authoring and review."
+      "rationale": "Reviewed 2027-01: Swift use in E2's audience is predominantly Apple-platform apps routed through mobile-engineering; server-side Swift demand is not evidenced. A dedicated skill would need ARC, Swift concurrency and strict data-race checking depth that requires separate authoring and review; revisit if a Swift-specific capability gap is reported."
     },
     {
       "area": "programming-languages",
@@ -98,7 +98,7 @@
         "backend-engineering"
       ],
       "e2_references": [],
-      "rationale": "No distinct E2 capability gap beyond backend-engineering for current users; revisit when a Rails-specific need is demonstrated."
+      "rationale": "Reviewed 2027-01: no distinct gap beyond backend-engineering, secure-code-review and database skills for current users; a Rails reference (ActiveRecord query shape, migrations, background jobs) is the likely first step if demand is demonstrated, not a standalone language skill."
     },
     {
       "area": "programming-languages",
@@ -110,7 +110,7 @@
         "web-application-security"
       ],
       "e2_references": [],
-      "rationale": "Generic backend and web-security guidance applies; runtime-specific guidance deferred until demand is evidenced."
+      "rationale": "Reviewed 2027-01: generic backend and web-application-security guidance covers the main risks (injection, session handling, deserialization); runtime- and framework-specific guidance (PHP-FPM, Laravel, Symfony) deferred until demand is evidenced."
     },
     {
       "area": "programming-languages",
@@ -122,7 +122,7 @@
         "spark-engineering"
       ],
       "e2_references": [],
-      "rationale": "JVM runtime guidance is in java-engineering and Spark usage in spark-engineering; a standalone Scala skill would mostly duplicate them."
+      "rationale": "Reviewed 2027-01: JVM runtime, GC and build guidance is in java-engineering and the dominant Scala workload (Spark) is in spark-engineering; a standalone Scala skill or reference would mostly duplicate them. Revisit for effect-system (Cats Effect, ZIO) or Akka/Pekko demand."
     },
     {
       "area": "cloud-platforms",
@@ -281,13 +281,16 @@
     {
       "area": "other",
       "technology": "Angular, Vue",
-      "decision": "deferred",
+      "decision": "reference",
       "priority": "P3",
       "e2_skills": [
         "frontend-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Framework-neutral rendering, state and accessibility guidance applies; framework skills deferred to avoid duplicating fast-changing vendor docs."
+      "e2_references": [
+        "skills/frontend-engineering/references/angular-patterns.md",
+        "skills/frontend-engineering/references/vue-patterns.md"
+      ],
+      "rationale": "Framework-specific reactivity, SSR/hydration, testing and upgrade policy differ enough from framework-neutral guidance to justify references; a separate skill would duplicate the frontend workflow."
     },
     {
       "area": "other",
@@ -353,14 +356,16 @@
     {
       "area": "other",
       "technology": "Message brokers (RabbitMQ, SQS, Pub/Sub, Service Bus)",
-      "decision": "deferred",
+      "decision": "reference",
       "priority": "P2",
       "e2_skills": [
         "distributed-systems",
         "stream-processing"
       ],
-      "e2_references": [],
-      "rationale": "Generic delivery and idempotency guidance exists; broker-specific references are the next streaming priority."
+      "e2_references": [
+        "skills/distributed-systems/references/message-brokers-and-queues.md"
+      ],
+      "rationale": "Broker-specific delivery contracts, dead-lettering, ordering and backpressure now live in one reference with a Kafka contrast; Kafka depth stays in kafka-engineering."
     },
     {
       "area": "other",
@@ -376,27 +381,32 @@
     {
       "area": "other",
       "technology": "API gateways",
-      "decision": "deferred",
+      "decision": "reference",
       "priority": "P3",
       "e2_skills": [
         "api-engineering",
         "platform-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Covered conceptually; product-specific guidance deferred."
+      "e2_references": [
+        "skills/api-engineering/references/api-gateways.md"
+      ],
+      "rationale": "Gateway versus service responsibilities, authentication boundaries, approximate rate limiting and failure modes are covered with product notes for Envoy, Kong, Amazon API Gateway and Azure API Management."
     },
     {
       "area": "other",
       "technology": "Operating systems and virtualization",
-      "decision": "deferred",
+      "decision": "reference",
       "priority": "P3",
       "e2_skills": [
+        "platform-engineering",
         "performance-engineering",
         "memory-resource-management",
-        "networking-engineering"
+        "container-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Linux performance and resource guidance exists inside performance skills; a dedicated OS skill needs separate expert authoring."
+      "e2_references": [
+        "skills/platform-engineering/references/operating-systems-and-virtualization.md"
+      ],
+      "rationale": "Isolation choices, cgroup v2 and Windows resource control, supervision, golden images, patching and OS lifecycle are operator decisions for the platform team; kernel tuning stays in the performance skills and a dedicated OS skill remains unnecessary."
     },
     {
       "area": "other",
@@ -410,6 +420,136 @@
       ],
       "e2_references": [],
       "rationale": "Existing skills plus the new C/C++ specialist."
+    },
+    {
+      "area": "other",
+      "technology": "FastAPI and Django",
+      "decision": "reference",
+      "priority": "P1",
+      "e2_skills": [
+        "python-engineering"
+      ],
+      "e2_references": [
+        "skills/python-engineering/references/fastapi-django.md"
+      ],
+      "rationale": "The two dominant Python web frameworks carry framework-specific failure modes (threadpool and pool sizing, dependency scopes and max_concurrency, ORM N+1, migrations, async scope) and fast-moving version floors; a reference under python-engineering covers them without duplicating the language skill."
+    },
+    {
+      "area": "other",
+      "technology": "Spring Boot",
+      "decision": "reference",
+      "priority": "P1",
+      "e2_skills": [
+        "java-engineering"
+      ],
+      "e2_references": [
+        "skills/java-engineering/references/spring-boot.md"
+      ],
+      "rationale": "Most Java services run on Spring Boot; auto-configuration, proxy-based transactions, Actuator exposure, virtual threads and the 3.x to 4.x migration with short OSS support windows (4.0 OSS ended 2026-12-31) need framework-level guidance beyond JVM runtime coverage."
+    },
+    {
+      "area": "other",
+      "technology": "ASP.NET Core",
+      "decision": "reference",
+      "priority": "P1",
+      "e2_skills": [
+        "dotnet-engineering"
+      ],
+      "e2_references": [
+        "skills/dotnet-engineering/references/aspnet-core.md"
+      ],
+      "rationale": "The default .NET web stack; hosting behind proxies, middleware order, DI lifetimes, Minimal APIs versus controllers, auth and Data Protection, and the LTS/STS support policy (.NET 10 LTS and .NET 11 STS both end 2028-11-14) are specific enough to warrant a reference in dotnet-engineering rather than a separate skill."
+    },
+    {
+      "area": "other",
+      "technology": "Agent2Agent (A2A) protocol",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "multi-agent-coordination"
+      ],
+      "e2_references": [
+        "skills/multi-agent-coordination/references/a2a-agent-interoperability.md"
+      ],
+      "rationale": "A2A 1.0.0 is the released open specification for cross-vendor agent interoperability; Agent Card trust, version negotiation, task lifecycle and authentication need concrete guidance, complementary to MCP tool integration, within the multi-agent-coordination skill."
+    },
+    {
+      "area": "other",
+      "technology": "Agent observability and feedback (OpenTelemetry GenAI conventions)",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "agent-engineering"
+      ],
+      "e2_references": [
+        "skills/agent-engineering/references/agent-observability-and-feedback.md"
+      ],
+      "rationale": "Tracing agent runs, tool calls and token usage relies on OpenTelemetry GenAI conventions that moved to a dedicated repository (v0.1.0, 2026-11-21, Development status) with breaking renames; a reference keeps instrumentation and feedback loops version-aware."
+    },
+    {
+      "area": "other",
+      "technology": "Embeddings and reranking",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "rag-engineering"
+      ],
+      "e2_references": [
+        "skills/rag-engineering/references/embeddings-and-reranking.md"
+      ],
+      "rationale": "Embedding model selection, quantized retrieval with rescoring, and cross-encoder reranking determine RAG quality and cost; library APIs (Sentence Transformers v6.3.0) change between releases, so the detail sits in a reference under rag-engineering."
+    },
+    {
+      "area": "other",
+      "technology": "LLM inference optimization (vLLM and similar servers)",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "model-serving-inference"
+      ],
+      "e2_references": [
+        "skills/model-serving-inference/references/inference-optimization.md"
+      ],
+      "rationale": "Batching, KV-cache, quantization and speculative decoding trade latency, throughput and quality; fast-moving server releases (vLLM v0.36.0, 2026-12-25) and quantization fallback behaviour need version-stated guidance within model-serving-inference."
+    },
+    {
+      "area": "other",
+      "technology": "Next.js",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "e2_references": [
+        "skills/frontend-engineering/references/nextjs-server-rendering.md"
+      ],
+      "rationale": "Server/client component boundaries, caching and revalidation, and Server Action security are framework-specific and high-risk; the frontend skill's workflow still applies."
+    },
+    {
+      "area": "other",
+      "technology": "Desktop apps: Electron, Tauri",
+      "decision": "reference",
+      "priority": "P3",
+      "e2_skills": [
+        "frontend-engineering"
+      ],
+      "e2_references": [
+        "skills/frontend-engineering/references/desktop-tauri-electron.md"
+      ],
+      "rationale": "Web front ends in desktop shells add privileged-process IPC, isolation, code signing and update integrity concerns not covered by browser guidance."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Node.js runtime",
+      "decision": "reference",
+      "priority": "P2",
+      "e2_skills": [
+        "typescript-engineering"
+      ],
+      "e2_references": [
+        "skills/typescript-engineering/references/nodejs-runtime.md"
+      ],
+      "rationale": "Event loop, backpressure, worker threads, module loading, LTS lifecycle and the permission model are runtime concerns beyond the TypeScript language guidance."
     }
   ]
 }

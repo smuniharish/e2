@@ -164,3 +164,7 @@ The row-value comparison matches the index order because both sort keys descend 
 | Access | Serve through an authorization check or short-lived signed URLs; set `Content-Disposition: attachment` for untrusted content. |
 | Processing | Image/document conversion runs in a sandboxed worker with CPU, memory and time limits. |
 | Scanning | Malware scanning before the file becomes available to other users where the threat model requires it. |
+
+## Outbox relay
+
+Transactional outbox relay: concurrent relays claim unpublished rows with `FOR UPDATE SKIP LOCKED` (PostgreSQL 9.5+), publish, then set `published_at` in the same transaction. Consumers must still deduplicate: a crash after publish and before commit republishes.

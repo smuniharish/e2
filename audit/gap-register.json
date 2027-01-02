@@ -311,11 +311,157 @@
       "id": "GAP-031",
       "area": "external-knowledge",
       "severity": "medium",
-      "issue": "The completed per-file external audit recorded 259 capabilities as deferred-roadmap: E2 owners exist but the capability is not yet covered. Largest clusters: corporate development and M&A operations, security engineering specifics, frontend (including internationalisation and localisation), scientific computing, digital and content marketing, SEO, .NET specifics, agent engineering, and finance close topics such as fixed assets, leases and consolidation.",
+      "issue": "The completed per-file external audit recorded 288 capabilities as deferred-roadmap: E2 owners exist but the capability is not yet covered. Largest clusters: corporate development and M&A operations, security engineering specifics, frontend (including internationalisation and localisation), scientific computing, digital and content marketing, SEO, .NET specifics, agent engineering, and finance close topics such as fixed assets, leases and consolidation.",
       "correction": "Prioritise the deferred-roadmap rows in evidence/external-coverage-matrix.json by risk and demand, read the full source body where only metadata was read, and integrate as references in the owning skills with independent authoring and source mapping.",
       "verification": "Records move from deferred-roadmap to integrated in evidence/external-audit; e2 validate external passes.",
-      "status": "deferred",
+      "status": "in-progress",
       "reason": "Each integration needs content-depth reading, independent authoring and, for finance, legal and regulated topics, qualified review; doing 259 integrations well is a roadmap, not part of this remediation."
+    },
+    {
+      "id": "GAP-032",
+      "area": "governance",
+      "severity": "high",
+      "issue": "The date validator accepted impossible calendar dates (for example 2026-02-30), so freshness and review intervals could be computed from invalid dates.",
+      "correction": "Parse dates as real calendar dates with leap-year handling; reject invalid ones.",
+      "verification": "Unit tests for invalid dates in src/governance.rs; e2 validate freshness/reviews pass.",
+      "status": "done",
+      "evidence": "days() rejects impossible dates (unit test civil_days covers Feb 30, Apr 31, non-leap Feb 29 and century rules); e2 validate passes."
+    },
+    {
+      "id": "GAP-033",
+      "area": "workflows",
+      "severity": "high",
+      "issue": "Workflow instance schema did not describe the completion record and handoff fields the workflow model implies, and generated workflows used generic stage gates copied across processes.",
+      "correction": "Process-specific semantics per playbook (gates, owners, evidence, failure modes) merged by build-workflows into schema 2.0; instance schema gains completion_record and handoffs.",
+      "verification": "e2 build-workflows; e2 validate workflows checks owner and completion-criteria semantics per step.",
+      "status": "done",
+      "evidence": "schemas/workflow-instance.schema.json and process-workflow v2 define completion records, handoffs, skipped-step evidence and high-risk not_applicable rationale; test workflow_instance_requires_completion_record_and_complete_handoffs passes."
+    },
+    {
+      "id": "GAP-034",
+      "area": "workflows",
+      "severity": "medium",
+      "issue": "The workflow semantics validator rejected legitimate short owner roles such as CFO (minimum length too strict).",
+      "correction": "Owner role minimum 2 characters; completion criteria minimum 20 characters.",
+      "verification": "e2 validate workflows passes for all 20 workflows including record-to-report.",
+      "status": "done",
+      "evidence": "Owner role minimum is 2 characters and completion criteria 20; e2 validate workflows passes on all 20 processes."
+    },
+    {
+      "id": "GAP-035",
+      "area": "external-knowledge",
+      "severity": "high",
+      "issue": "Many covered-by-existing external audit decisions were made from file metadata only, without showing which E2 section covers the capability.",
+      "correction": "covered-by-existing requires content-depth inspection and e2_sections anchors that resolve to real headings; deferred items need priority, owner, acceptance criteria and dependencies; duplicates name what supersedes them; nested licences recorded; inspection stages computed per file.",
+      "verification": "e2 validate external enforces each rule; coverage matrix rebuilt.",
+      "status": "done",
+      "evidence": "Every covered-by-existing record now has content-depth inspection and resolving e2_sections anchors (887 content-depth records); validator enforces both; test external_audit_rejects_misstated_stages_and_unresolved_sections."
+    },
+    {
+      "id": "GAP-036",
+      "area": "claims",
+      "severity": "high",
+      "issue": "241 Must practices in SKILL.md files were not traced to any claim, and verified claims did not say how they were verified.",
+      "correction": "Every Must is traced to a claim by practice text and skill; verified claims carry verification_basis; Must e2-recommendations need at least one source.",
+      "verification": "e2 validate claims (practice_errors) passes with zero untraced Musts.",
+      "status": "done",
+      "evidence": "195 practice claims (CLM-065..CLM-259) trace every Must; 30 overstated Musts reworded to match their sources; every verified claim states verification_basis; test claims_require_every_must_practice_to_be_traced."
+    },
+    {
+      "id": "GAP-037",
+      "area": "principles",
+      "severity": "high",
+      "issue": "Principles were short pages without procedure, worked examples, failure modes, review criteria, precedence or governance metadata.",
+      "correction": "All 26 principles rewritten to sections A-N; principles/index.json governance with conflicts and precedence; 78 principle scenarios; new validator.",
+      "verification": "e2 validate principles passes; unit tests in src/principles.rs.",
+      "status": "done",
+      "evidence": "26 principles rewritten to the A-N structure with governance in principles/index.json and 78 principle scenarios; e2 validate principles passes; test principles_require_the_a_to_n_structure."
+    },
+    {
+      "id": "GAP-038",
+      "area": "skills",
+      "severity": "high",
+      "issue": "No record existed of an individual, content-level review of each skill against explicit criteria; reviews checked structure only.",
+      "correction": "18-dimension rubric (audit/skill-quality-rubric.json); one review per skill in audit/skill-reviews.json bound to sha256 hashes of every reviewed file so edits invalidate the review.",
+      "verification": "e2 validate skill-reviews; e2 quality-report.",
+      "status": "done",
+      "evidence": "audit/skill-reviews.json holds 200 rubric reviews bound to SHA-256 file hashes (29 accepted, 171 accepted-with-limitations, all internal-ai-review); test skill_reviews_go_stale_when_reviewed_content_changes."
+    },
+    {
+      "id": "GAP-039",
+      "area": "skills",
+      "severity": "medium",
+      "issue": "Eight skills had only the generic trigger 'Use when this discipline materially affects the task', weakening routing.",
+      "correction": "Replaced with concrete task triggers.",
+      "verification": "e2 validate routing passes; no description contains the generic-only trigger.",
+      "status": "done",
+      "evidence": "Concrete triggers written for the 8 skills; e2 validate routing passes."
+    },
+    {
+      "id": "GAP-040",
+      "area": "freshness",
+      "severity": "medium",
+      "issue": "Source freshness had 18 records and a single review interval regardless of risk, volatility or legal significance; there was no way to see what a changed source affects.",
+      "correction": "A freshness record for every registered source with a risk classification driving the review interval; impact analysis (e2 impact --source) lists affected claims, skills, references, workflows, evaluations and principles.",
+      "verification": "e2 validate freshness; e2 check-freshness --network --report includes impact and work items.",
+      "status": "done",
+      "evidence": "404 freshness records with risk, volatility, version and legal classification and capped intervals; e2 impact lists dependants; test freshness_rejects_invalid_classification_and_overlong_interval."
+    },
+    {
+      "id": "GAP-041",
+      "area": "ci",
+      "severity": "medium",
+      "issue": "CI ran on Linux only and had no dependency advisory, licence or secret scanning.",
+      "correction": "Ubuntu and Windows matrix; cargo-deny (advisories, licences, bans, sources) via deny.toml; gitleaks over full history with checksum-verified binary and a justified .gitleaksignore.",
+      "verification": "CI run on the pushed SHA passes all jobs.",
+      "status": "done",
+      "evidence": ".github/workflows/validate.yml runs on ubuntu and windows, plus cargo-deny and checksum-verified gitleaks jobs; deny.toml and .gitleaksignore committed."
+    },
+    {
+      "id": "GAP-042",
+      "area": "process",
+      "severity": "medium",
+      "issue": "A session interruption lost the output of several parallel work batches (claims, some external audits and technology references); partial files were left on disk.",
+      "correction": "Batches re-run from their recorded inputs; every merge is re-validated by the repository checks rather than trusted.",
+      "verification": "All checks pass after merge; no orphaned assets (e2 validate repo).",
+      "status": "done",
+      "evidence": "All batches re-run and merged; all 18 validators and 55 tests pass after merge. src/workflows.rs was reconstructed from the session log after an accidental truncation and re-verified by build-workflows and the workflow tests."
+    },
+    {
+      "id": "GAP-043",
+      "area": "knowledge",
+      "severity": "medium",
+      "issue": "42 claims remain awaiting-verification, mostly ISO/IEC standards that could not be read (iso.org refused automated access) and pre-training-cutoff version facts.",
+      "correction": "A reviewer with access to the official texts verifies each claim and updates verification and verification_basis.",
+      "verification": "e2 validate claims reports no 'not yet verified' warnings.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-044",
+      "area": "evidence",
+      "severity": "medium",
+      "issue": "Network freshness checks could not reach 119 sources from the maintainer environment (TLS interception), and 2 sources (github-awesome-copilot, pcaob-as-2315) changed upstream.",
+      "correction": "Run e2 check-freshness --network from an unrestricted runner (the scheduled source-review workflow) and review the impact list of each changed source.",
+      "verification": "Freshness report with no unavailable results; changed sources have a recorded review.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-045",
+      "area": "governance",
+      "severity": "high",
+      "issue": "All 200 skill content reviews are internal AI-assisted reviews; no qualified human has reviewed any domain, including the 13 expert-review domains.",
+      "correction": "Recruit independent reviewers per evidence/expert-reviews.json and record reviews with reviewer identity, qualification and evidence.",
+      "verification": "e2 validate reviews shows approved or reviewed-with-limitations records from independent humans.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-046",
+      "area": "knowledge",
+      "severity": "low",
+      "issue": "Content reviews flagged residual issues: some SKILL.md files are within 300 bytes of the size limit; mobile guidance lacks Apple and Android primary sources; internationalisation, GraphQL/gRPC depth and non-vLLM inference engines are thin.",
+      "correction": "Add references with primary sources for these areas; move detail out of near-limit SKILL.md files.",
+      "verification": "Affected reviews re-run with ratings of meets for the flagged dimensions.",
+      "status": "open"
     }
   ]
 }

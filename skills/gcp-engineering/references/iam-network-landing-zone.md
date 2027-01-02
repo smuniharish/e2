@@ -118,3 +118,9 @@ Enable firewall rules logging on deny rules and sensitive allows; check hit coun
 | Sustainability | Regions chosen with carbon data where latency allows? Idle non-production scheduled off? |
 
 Record each finding with risk, owner, decision and due date.
+
+## Failure recovery
+
+- Org policy or VPC Service Controls change breaks workloads: roll back by reverting the policy in version control and re-applying; for new perimeters and constraints, use dry-run mode first and review violations before enforcement.
+- Partial Terraform apply: do not hand-edit resources; read the plan and state, fix the cause, re-run plan and apply, and import or remove state entries only with review.
+- Irreversible or hard-to-reverse actions need explicit approval and a tested alternative: locking bucket retention, destroying CMEK key versions (data becomes unreadable), promoting a Cloud SQL replica (breaks replication), deleting projects or datasets beyond their recovery window, and disabling audit logs.

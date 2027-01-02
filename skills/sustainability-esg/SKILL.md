@@ -89,10 +89,10 @@ Organizational structure and ownership percentages; operations, sites and value 
 **When to stop**: unverified data being published, offsets netted into totals, target claims without base-year evidence, or legal uncertainty on mandatory reporting or claims.
 
 ## Core practices
-- **Must:** Determine material topics by assessing the significance of actual and potential impacts on the economy, environment and people, including human rights, and report each with its management approach, metrics and stakeholder input.
+- **Must:** Determine material topics by assessing the significance of actual and potential impacts on the economy, environment and people, and report how each is managed with its metrics.
 - **Must:** Account for scope 1 and scope 2 emissions using a consistent organizational boundary, all required greenhouse gases, documented emission factors, base-year recalculation rules and dual location-based and market-based scope 2 reporting.
 - **Must:** Screen all 15 scope 3 categories, report relevant ones with documented methods, data quality and exclusions, and prioritize improvement where emissions or influence are largest.
-- **Must:** Disclose sustainability and climate-related risks and opportunities that could reasonably affect prospects, covering governance, strategy, risk management, and metrics and targets, connected to financial statements.
+- **Must:** Where IFRS S1/S2 or an equivalent regime applies, disclose sustainability and climate-related risks and opportunities that could reasonably affect prospects, covering governance, strategy, risk management, and metrics and targets.
 - **Should:** Run risk-based due diligence across own operations and business relationships to identify, prevent, mitigate, track and communicate adverse impacts and provide for remediation.
 
 ## Implementation patterns
@@ -142,6 +142,8 @@ Owner: Facilities energy lead | Review: Sustainability controller | Frequency: q
 
 ## Escalation and limitations
 Mandatory reporting applicability, filing deadlines, liability, assurance requirements and claim legality depend on jurisdiction and change often (jurisdiction-specific; confirm locally; use `jurisdiction/` packs as discovery aids). Escalate to legal and qualified sustainability advisers before publishing mandatory disclosures or comparative and offset-based claims; to the board or audit committee for target approval and material risk conclusions; to `internal-audit` or external assurers for assurance scoping. This skill does not provide legal, audit or assurance opinions.
+
+If an error or unsupported claim is found after publication, do not quietly fix the next report: quantify it against the significance threshold, restate with the reason where it is significant, inform the disclosure owner, legal and, where assured, the assurer, and withdraw or correct public claims through `corporate-communications`. Workforce metrics such as injury rates, pay gaps and diversity data come from personal records; calculate them from access-controlled extracts, aggregate before sharing and suppress groups small enough to identify individuals.
 
 ## Expected output
 Reporting basis document, materiality assessment and matrix with rationale, due diligence plan, metric definitions, GHG inventory workbook and methodology statement, factor register, target and transition plan summary, climate risk assessment, disclosure draft, claims register with evidence and assurance evidence pack.

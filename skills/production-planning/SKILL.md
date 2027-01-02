@@ -17,7 +17,7 @@ Turn demand into a feasible, economical plan for materials, capacity and labour,
 - Diagnosing shortages, late orders, schedule nervousness or low equipment effectiveness.
 
 ## Scope and non-goals
-Planning and control of manufacturing or assembly operations. Process design and equipment engineering belong to `manufacturing-engineering`; replenishment of purchased stock and counts to `inventory-management`; supplier commitments to `procurement`; quality systems to `quality-process-improvement`; long-term capacity investment to `capacity-planning`. The skill does not change ERP master data or release orders without authorisation.
+Planning and control of manufacturing or assembly operations. Process design and equipment engineering belong to `manufacturing-engineering`; replenishment of purchased stock and counts to `inventory-management`; supplier commitments to `procurement`; quality management systems to `quality-engineering` and SPC or improvement projects to `quality-process-improvement`; long-term capacity investment to `capacity-planning`. The skill does not change ERP master data or release orders without authorisation.
 
 ## Required inputs and context
 Demand (forecast and orders) by item and period; bills of materials with quantities, scrap and effectivity; routings with work centres, setup and run times; item master (lead times, lot-size rules, safety stock, yield); on-hand, allocated and scheduled receipts; work-centre capacity calendars, efficiency and utilisation; constraints (tooling, skills, shelf life); policies for overtime, subcontracting and inventory; customer priorities.
@@ -106,6 +106,10 @@ Example: 2 machines x 8 h x 5 days x 0.85 utilisation x 0.95 efficiency = 64.6 h
 - **Ignoring the constraint** -> lost throughput -> schedule and protect the bottleneck first.
 - **S&OP as a forecast meeting** -> no decisions -> require executive decisions on gaps.
 - **OEE gamed by ideal-cycle assumptions** -> false comfort -> validated ideal rates and loss categories.
+- **Edge cases missed by the planning run** -> wrong or impossible orders -> check engineering-change effectivity dates, phantom BOM levels, negative on-hand balances, shelf-life or lot expiry, and co-product or by-product outputs before releasing.
+
+## Recovering from a bad planning run
+If an MRP run, parameter change or mass release used wrong data, stop further releases, keep the bad run's output for comparison, and correct the data before rerunning. Unreleased planned orders can be regenerated. Firmed and released work orders need planner review before cancellation. Purchase orders and schedule lines already sent to suppliers are external commitments: cancelling or changing them needs buyer or procurement approval and may incur cost. Report what was reversed, what could not be reversed and the impact on customer dates.
 
 ## Escalation and limitations
 Escalate plan changes inside the frozen fence, capacity gaps needing investment or overtime approval, quality or safety-driven holds, supplier shortages that affect customer commitments, and data errors that invalidate planning. Optimisation results depend on data quality and modelling assumptions; validate them with planners and on the shop floor.

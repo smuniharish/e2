@@ -12,7 +12,8 @@
     ],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": false,
-    "notes": "Permissive; vendor product skills reviewed for concepts only, none integrated."
+    "notes": "Permissive; vendor product skills reviewed for concepts only, none integrated.",
+    "nested": []
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -418,5 +419,17 @@
       "e2_references": [],
       "evidence": "metadata only (frontmatter and listing)"
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "not-started",
+    "supporting_references_inspected": "not-started",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "complete",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

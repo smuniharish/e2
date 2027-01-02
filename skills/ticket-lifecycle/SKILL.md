@@ -118,6 +118,8 @@ Tickets carry personal data and sometimes credentials pasted by customers: provi
 ## Escalation and limitations
 Contractual target changes require the owner of `service-level-management` and commercial approval. Retention and deletion periods are legal and policy decisions (jurisdiction-specific; confirm locally). Tool-specific configuration syntax varies; verify against the installed product version.
 
+If an automation misfires (mass auto-close, wrong priority or clock pauses applied in bulk), disable the rule first, identify affected tickets from the event history, restore their previous state and clock values with a logged corrective transition (reason "automation rollback"), and tell affected customers when they were sent a wrong closure message. Manual edits to clock values or SLA results, bulk closures, and deletions of ticket records need approval from the service owner and, for contractual reports, the `service-level-management` owner; record the approver in the history, and never edit history events themselves.
+
 ## Expected output
 Ticket type and field model, priority matrix with definitions and examples, state transition table, clock and pause specification with calendars, reopen and merge rules, automation specification, test journeys, and an ageing and quality dashboard with definitions.
 

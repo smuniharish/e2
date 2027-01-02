@@ -62,7 +62,7 @@ Covers leave policy, accrual mechanics, absence process, time and attendance con
 
 ## Core practices
 - **Must:** Provide at least the statutory minimum annual paid holiday, including an uninterrupted block where required, and take care that leave arrangements do not cause workers to lose minimum entitlements.
-- **Must:** Protect maternity and family leave: guarantee the leave and cash benefits required, protect employment and the right to return, and prevent discrimination linked to pregnancy, leave or caring responsibilities.
+- **Must:** Limit the Must to maternity protection, or add a registered source for family responsibilities (see proposed ILO C156) before keeping the wider wording.
 - **Must:** Recognise accumulating paid absences as a liability as service is rendered, measured at the additional amount expected to be paid for unused entitlement, and non-accumulating absences when they occur.
 - **Should:** Make leave and attendance decisions that are evidence-based, principles-led and outcomes-driven, treating people fairly and consistently.
 - **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication and relationship management - especially in absence and return-to-work conversations.
@@ -116,7 +116,7 @@ Escalate entitlement disputes, protected leave issues, dismissals linked to abse
 - `privacy-engineering` - health and absence data handling.
 
 ## Reference files
-- [Leave accrual calculations](references/leave-accrual-calculations.md) - accrual methods, proration, FTE and hours changes, carryover, exit settlement, liability estimate and test cases.
+- [Leave accrual calculations](references/leave-accrual-calculations.md) - accrual methods, proration, FTE and hours changes, carryover, exit settlement, liability estimate, test cases and correcting calculation errors.
 - [Time and attendance controls](references/time-and-attendance-controls.md) - time capture, overtime approval, working time checks, exception handling, absence analytics and privacy.
 
 ## Agent conduct and safety

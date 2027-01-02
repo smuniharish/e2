@@ -115,7 +115,7 @@ B003, A2, rails, VDD_1V0, DMM, 1.00 +/-0.03 V, 1.004 V, Y, at 20 degC
 
 ## Troubleshooting
 - Unpowered: measure resistance of each rail to ground to find shorts before applying power.
-- Powered: use a current-limited bench supply; a thermal camera finds shorted parts quickly.
+- Powered: use a current-limited bench supply; a thermal camera finds shorted parts quickly. If current reaches the limit or a part heats, remove power at once, do not raise the limit to "see what happens", tag the board and continue diagnosis unpowered.
 - No boot: check rails, reset release timing, clock presence and amplitude, boot-strap levels, then debug-port connectivity.
 - Intermittent faults: correlate with temperature (freeze spray, heat gun under control), vibration and supply variation; check solder joints under magnification or X-ray.
 
@@ -128,6 +128,7 @@ B003, A2, rails, VDD_1V0, DMM, 1.00 +/-0.03 V, 1.004 V, Y, at 20 degC
 - Safety-relevant circuits, mains-connected designs, medical, automotive or aerospace hardware require qualified review and the applicable certification route.
 - Stop and escalate when a design depends on unverified datasheet assumptions, when tests reveal stress beyond derated limits, or when a change would affect certification.
 - This skill cannot certify EMC, safety or regulatory compliance, or approve production release.
+- Fabrication release, prototype or production component orders and last-time buys commit money and are hard to reverse; they need approval from the design owner and budget holder.
 
 ## Expected output
 Hardware requirements and budgets; schematic and layout review findings; power-integrity, thermal and derating analysis; component lifecycle and sourcing risk register; DFT and bring-up plan; bring-up and characterisation log; design verification report; change and revision record; manufacturing handoff notes.

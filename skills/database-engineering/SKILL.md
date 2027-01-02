@@ -1,6 +1,6 @@
 ---
 name: database-engineering
-description: Select, model, query and operate data stores with explicit consistency, integrity, performance, availability and lifecycle guarantees. Use when this discipline materially affects the task.
+description: Select, model, query and operate data stores with explicit consistency, integrity, performance, availability and lifecycle guarantees. Use when choosing a database, designing schemas, indexes or transactions, diagnosing slow queries or lock contention, planning migrations, replication, backup and restore, or changing a production data store.
 ---
 
 # Database Engineering
@@ -10,6 +10,8 @@ Select, model, query and operate data stores with explicit consistency, integrit
 
 ## When to use
 Use for schema design, database selection, query optimization, migrations, indexing, replication, caching and data access layers. Typical triggers: a slow endpoint dominated by database time, a concurrency bug (double booking, lost update), a risky schema change, a new store being proposed, a backup or failover review, a cache being added, or embeddings that need similarity search.
+
+Do not use it as the primary skill for analytical or dimensional model design (`data-modeling`), pipeline ingestion and backfills (`data-engineering`) or regional recovery strategy (`disaster-recovery-engineering`). Production failover, restores over live data, contract-phase drops of columns or tables, and bulk data corrections change or can destroy data: run them only with approval from the database or service owner through the change process, with a verified backup or restore point taken first.
 
 ## Specialist routing
 | Task signal | Route to |
@@ -64,7 +66,7 @@ Specifically gather: engine and version, access patterns with frequencies, data 
 | Vector extension or dedicated vector database? | Extension when collection size, QPS and filters fit the existing database; dedicated engine for very large collections, specialised indexes or independent scaling |
 
 ## Core practices
-- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Must:** Name the ISO/IEC 25010:2023 quality characteristics that matter for this product and make each one measurable; do not rely on the withdrawn 2011 list.
 - **Should:** Test distributed behaviour under partitions, clock skew and crashes, and verify the consistency guarantees the documentation claims.
 - **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
 - **Should:** Balance system design, operations, security, reliability, cost and performance as explicit, revisited decisions rather than one-time choices.

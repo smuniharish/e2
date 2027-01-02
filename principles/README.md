@@ -1,6 +1,26 @@
 # Professional and engineering principles
 
-These principles are cross-cutting decision aids. They are not all formal standards and should be applied in context. Each page includes a counterexample or limitation and a practical check.
+These principles are cross-cutting decision aids. They are not all formal standards and should be applied in context.
+
+Every page follows the same structure, sections A to N:
+
+| Section | Content |
+|---|---|
+| A–D | Statement, intent, scope and rationale |
+| E | Procedure: numbered steps, escalation triggers, what to record |
+| F | Decision criteria |
+| G | Six worked examples |
+| H | Counterexamples and legitimate exceptions |
+| I | Failure modes with detection, impact and recovery |
+| J | Review questions with evidence required and accept/reject rules |
+| K | Limitations |
+| L | Relationships and precedence with other principles |
+| M | Skills, workflows, claims and scenarios that apply it |
+| N | Registered sources, separated from E2's own recommendations |
+
+[`index.json`](index.json) is the governance record for each principle: owner role, version, review date, change history, linked skills and workflows, conflicts with a stated precedence and rationale, claims, sources and scenario ids. Scenarios that test application, conflict resolution and misapplication live in [`../evaluations/principle-scenarios.jsonl`](../evaluations/principle-scenarios.jsonl).
+
+`e2 validate principles` enforces the section structure, the minimum depth of each section, resolving links, registered sources, governance consistency, scenario coverage and the absence of sentences copied between principles. It cannot judge whether the advice is right; no principle has yet been reviewed by an independent domain expert.
 
 - [Correctness before optimization](correctness-before-optimization.md)
 - [Minimum sufficient complexity](minimum-sufficient-complexity.md)

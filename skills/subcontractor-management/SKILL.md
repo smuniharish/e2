@@ -102,6 +102,10 @@ Example: a 480,000 package claimed at 62 percent complete (297,600); inspection 
 ## Escalation and limitations
 Stop work and escalate for imminent danger, serious incidents, unlicensed high-risk work, suspected forced labour or wage theft, security or data incidents, falsified certificates and disputed payments with legal implications. Worker classification, licensing, payment-security and retention rules require qualified local advice. The skill does not certify safety, sign contracts, approve payments or provide legal advice.
 
+Human approval points: award and lower-tier approval by the holder of delegated commercial authority; each payment certificate and retention release by the certifying manager named in the contract; variations above the package's delegated limit by the budget owner; stop-work lifting by the safety lead; suspension, termination or contra-charges only after legal review.
+
+Recovery when a subcontractor fails part-way (insolvency, abandonment, repeated serious nonconformance): secure the site and make work safe; revoke access and recover prime-owned assets, data and drawings; measure and record work in place jointly or with witnessed evidence before anyone else touches it; stop further payment and hold retention pending legal advice on set-off; check bonds, guarantees or step-in rights; protect directly engaged lower tiers and workers from unpaid-wage harm where the law or prime contract requires; then re-procure the remaining scope with a revised work package. Rework and re-procurement are recoverable; an injury, an unsafe handover, data loss or a payment made to an insolvent party generally is not, so those controls come first.
+
 ## Expected output
 Make-or-buy rationale, work-package definition, prequalification file, evaluation record, flow-down matrix, responsibility and interface matrix, onboarding records, inspection and permit records, payment certificates with valuation evidence, variation register, nonconformance and incident log, closeout record and subcontractor performance evaluation.
 

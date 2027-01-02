@@ -117,11 +117,14 @@ Worked examples (trade study with sensitivity, budget with contingency, reliabil
 - Integration failure: compare both sides against the controlled interface version; check for undocumented assumptions (timing, units, endianness, grounding, tolerances).
 - Requirements churn: trace changes to stakeholder or technical causes; check whether needs were validated.
 - Budget breach: find the largest contributors, check estimate maturity, and evaluate design options at system level before taking margin from others.
+- Verification failure: stop the affected test sequence, make the article and facility safe, preserve data and configuration state, and raise a nonconformance. Disposition is rework, redesign, retest or a deviation or waiver request; only the requirement owner's authority can approve the latter two. Re-run regression verification on every requirement the fix could touch. Treat destructive or life-limited tests (qualification units, one-shot devices, limited cycles) as irreversible: confirm procedure, configuration and test readiness review approval before starting.
+- Integration step fails: return to the last verified configuration baseline rather than debugging on a partially integrated build.
 
 ## Escalation and limitations
 - Decisions affecting safety, mission success, contract scope or regulatory compliance belong to the accountable authority and qualified engineers.
 - Escalate negative margins, unresolved interface conflicts, unverifiable requirements and review exit criteria that cannot be met.
 - This skill cannot approve reviews, accept deliverables, waive requirements or certify systems.
+- Technical data packages, interface documents and test results can be proprietary, classified or export-controlled; confirm their marking and the recipient's authorisation with the programme's security or trade-compliance owner before sharing them with suppliers or external tools.
 
 ## Expected output
 ConOps; stakeholder and system requirements with traceability; architecture description and trade study reports; interface register and control documents; TPM and margin reports; risk register; integration plan; verification matrix and validation plan; review entry and exit criteria and action logs.

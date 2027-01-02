@@ -109,3 +109,20 @@ Partitions >= max(T / P, T / C, peak consumer instances), rounded up to allow gr
 Costs of over-partitioning: more broker files and memory, more controller metadata, smaller producer batches and longer unavailability on broker failure.
 
 Increasing partitions: `kafka-topics.sh --alter --topic t --partitions N` is online but remaps keys; partitions cannot be decreased. For ordered topics, create a new topic, dual-write or bridge, drain consumers of the old topic, then switch.
+
+## 8. Offset resets and rollback
+An offset reset is an authorised production change: rewinding replays side effects into sinks, and moving forward skips records, which is irreversible once retention deletes them.
+```bash
+# 1. Stop every member; the tool refuses to reset a group with active members.
+# 2. Save the current position as the rollback point.
+kafka-consumer-groups.sh --bootstrap-server "$BS" --command-config admin.properties --group orders-projector \
+  --reset-offsets --all-topics --to-current --dry-run --export > orders-projector-before.csv
+# 3. Preview, then apply, the intended reset.
+kafka-consumer-groups.sh --bootstrap-server "$BS" --command-config admin.properties --group orders-projector \
+  --reset-offsets --topic orders.v1 --to-datetime 2026-12-01T00:00:00.000 --dry-run
+#    re-run with --execute instead of --dry-run after review
+# Rollback: --reset-offsets --from-file orders-projector-before.csv --execute (group stopped again)
+```
+- Rewind only when the sink is idempotent or the replayed range is agreed with the sink owner.
+- `--to-datetime` resolves per partition by record timestamp; producer-set timestamps that are wrong or out of order shift the start point, so check the dry-run offsets against known records.
+- For transactional or `read_committed` pipelines, reset the input group only; output topics already contain the earlier results.

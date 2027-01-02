@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Monitor triggers and reassess when context, systems or obligations change.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Risk criteria gate:** Anchored likelihood and consequence scales, appetite, tolerance and the acceptance matrix are approved by the accountable body before any risk is scored, and assurer independence threats are declared with safeguards.
+- **Assessment challenge gate:** Each material risk has a cause-event-consequence statement, single owner and an inherent rating with evidence and confidence that the second line has challenged.
+- **Treatment and acceptance gate:** Every risk above tolerance has a costed treatment with owner and date or an acceptance signed by the authority named in the acceptance matrix with an expiry date.
+- **Test independence gate:** Testers are independent of control design and operation, the population is proven complete, and sample size and selection method are fixed before testing starts.
+- **Findings rating gate:** Findings are rated on the published scale with root cause, compensating controls are credited only when tested, and management actions have owners and dates; rating disputes are escalated, not negotiated.
+- **Governance reporting gate:** The accountable governance body receives residual risk against appetite, scope limitations, accepted risks with expiry and overdue remediation, and minutes its decisions.
 
 ## Specialist skills to load
 - `governance-risk-compliance`
@@ -69,7 +70,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Risk heat maps without evidence; control existence mistaken for effectiveness; self-review conflicts.
+- Risk heat maps without evidence: ratings scored before criteria are approved or without cited rationale.
+- Control existence mistaken for effectiveness: walkthrough or policy review treated as an operating test.
+- Self-review conflicts: control designers or operators testing their own controls.
+- Sampling from an unreconciled or filtered population, or replacing exception samples.
+- Risk accepted above tolerance by someone without authority, or acceptances left running past expiry.
+- Findings closed on a management status update without independent retest.
 
 
 ## Agent and automation boundaries

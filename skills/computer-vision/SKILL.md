@@ -78,7 +78,7 @@ Metric selection:
 - **Consider:** Monitor for training-serving skew by logging the exact features the model saw in production, prefer a simple working pipeline before sophisticated models, and treat label quality as a first-class engineering problem.
 
 ## Implementation patterns
-Fine-tuning a torchvision backbone with its matching transforms (verify the weights enum for the installed version):
+Fine-tuning a torchvision backbone with its matching transforms (the `weights=` enum API needs torchvision 0.13 or later and `transforms.v2` is stable from 0.16; verify against the installed version):
 ```python
 import torch
 from torch import nn
@@ -169,6 +169,8 @@ See [vision metrics and evaluation](references/cv-metrics-and-evaluation.md) and
 - Facial recognition, biometric identification, surveillance, medical diagnosis and safety-critical perception require legal, ethical and domain review; this skill does not certify fitness for those uses.
 - Bias assessment needs representative data and lawful access to group attributes; if unavailable, state the limitation rather than claiming fairness.
 - Offline metrics cannot guarantee field performance under unseen conditions; require staged rollout and monitoring.
+- Rollback: keep the previous model, preprocessing module and thresholds deployable as one versioned unit; if live precision, recall proxies or score distributions breach the agreed tolerance, revert to that unit rather than retuning thresholds in production. Actions already taken on wrong predictions (rejected parts, flagged people) are not undone by rollback; route them to human re-review.
+- Human approval: the product or process owner approves the operating point and error-cost trade-off before launch; a privacy or data-protection owner approves collection, retention and reuse of person-identifying imagery; domain experts sign off medical, safety or security uses. The agent prepares evidence and does not make these decisions.
 
 ## Expected output
 - Task framing with error costs and operating point.

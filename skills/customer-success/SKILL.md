@@ -111,6 +111,13 @@ Usage and stakeholder data are personal and commercially sensitive: use them onl
 ## Escalation and limitations
 Contract changes, discounts, credits and commitments need delegated commercial authority. Automated decisions about customers with legal or significant effects need privacy review. Statistical models of churn are estimates; disclose uncertainty and validation results when presenting forecasts.
 
+Human approval: the customer success leader approves health-score releases and playbook changes that alter who gets contacted; the account owner approves any renewal, pricing or contract communication; privacy review approves new uses of usage or personal data. Agents may compute scores, draft plans and prepare review packs, but do not contact customers or change CRM risk status that triggers automated outreach without that approval.
+
+Recovery:
+- A new score version that fails re-validation or produces band churn rates out of order: revert to the previous validated version or to simple rules, tell managers which accounts moved, and re-run back-testing before re-release. Keep versions so past decisions can be explained.
+- An intervention that raised churn or complaints in the holdout comparison: stop it, report the result, and do not scale; contacts already made cannot be undone, so brief account owners on affected accounts.
+- A lost renewal is irreversible for the term: code the reason, record the value-evidence gap, hand win-back or off-boarding to the account owner and feed the cause into the product and onboarding loop.
+
 ## Expected output
 Success plans, segmentation and coverage model, signal dictionary, health score with validation report, retention dashboard (logo churn, GRR, NRR, cohort curves), intervention and experiment log, business review packs, renewal risk register and product feedback record.
 

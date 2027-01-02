@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Review fulfillment exceptions and improve promise accuracy.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Order acceptance gate:** Customer entity, contracted price, configuration, credit exposure and restricted-party/export screening are verified, or each hold is released by the authorised credit or trade compliance owner.
+- **Promise commitment gate:** The date and quantities communicated to the customer are backed by an available-to-promise or capable-to-promise result; expedites, partials, substitutions and frozen-fence changes are approved before communication.
+- **Release-to-ship gate:** Item identity, configuration, lot/serial and quality release are verified by someone independent of the picker or builder, and export, certificate and dangerous-goods documents for the destination are complete.
+- **Delivery acceptance gate:** Proof of delivery or acceptance exists for every shipped line, and each discrepancy has an approved replacement, return or credit decision within authority.
+- **Billing handoff gate:** Billing quantities reconcile to accepted delivery quantities less approved credits, and the billing, warranty and onboarding handoffs carry the order and proof-of-delivery references.
+- **Promise accuracy review gate:** The process owner accepts the root-cause analysis of missed promises and fulfilment exceptions and approves the corrective actions and any change to promise rules.
 
 ## Specialist skills to load
 - `sales-operations`
@@ -70,7 +71,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Promise before feasibility; incorrect configuration; missing export/regulatory checks; lost proof of delivery.
+- Promise before feasibility: dates quoted from on-hand stock that includes quarantined, held or already-allocated units.
+- Configuration or substitution changed after confirmation without re-validating the order or telling the customer.
+- Export, sanctions or dangerous-goods checks run only at order entry and not again at release-to-ship.
+- Carrier damage or loss reported after the contractual claim period, forfeiting recovery.
+- Missing or unmatched proof of delivery, so billing runs on shipped rather than accepted quantities and disputes follow.
+- Replacement shipments billed alongside the original lines because the lost shipment was never flagged.
 
 
 ## Agent and automation boundaries

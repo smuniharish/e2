@@ -33,11 +33,11 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 9. Analyze themes, root causes and avoidable demand; assign prevention work.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Triage completeness gate:** the case has a verified contact, type (incident, request, question or complaint), impact and urgency scored on the published matrix with a reason for any override, a vulnerability flag where indicated, and running response and update clocks.
+- **Escalation ownership gate:** each escalation has a trigger, level, a single accepting case owner, an escalation manager at the higher levels, a written brief with a specific ask, and a check for related cases or a wider incident.
+- **Customer commitment gate:** refunds, credits, goodwill, fault admissions, delivery dates and policy exceptions offered to the customer are approved within delegated authority, with legal review for admissions or regulatory matters.
+- **Resolution confirmation gate:** the fix or answer is verified with evidence the customer can check, and the customer has confirmed it or the agreed confirmation period has passed with notice; complaints received a final response stating any review or referral route.
+- **Problem ownership gate:** recurring themes and avoidable demand are linked to problem records that the owning product or service team has accepted, with a prevention action, owner and due date.
 
 ## Specialist skills to load
 - `customer-support`
@@ -68,7 +68,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Ticket closure as success; repeated transfers; exposing sensitive data; unowned escalations; premature closure.
+- Treating ticket closure as success while reopen and repeat-contact rates rise.
+- Tickets bouncing between teams because hand-off acceptance criteria are undefined.
+- Passwords, secrets or unnecessary personal data pasted into tickets, screenshots or knowledge articles.
+- Escalations with no single owner, brief or ask, so pressure rises without progress.
+- Closing before the customer confirms, or parking cases in pause states to stop the clock.
+- Complaints logged as ordinary tickets, losing the review route and trend analysis.
+- Promising dates or compensation before engineering or the authorized approver has committed.
 
 
 ## Agent and automation boundaries

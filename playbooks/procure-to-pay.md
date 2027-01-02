@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Review supplier performance, risks, renewal and exit/transition readiness.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Requisition gate:** need, specification, quantity and budget owner are confirmed; existing stock, contracts and internal options were checked first; the requirement has not been split to stay below an approval threshold.
+- **Sourcing route gate:** category position and competition method are recorded with reasons; any single- or sole-source route has written justification and a named approver; evaluation gates, weights and price formula are locked and timestamped before requests are released.
+- **Supplier due diligence gate:** every shortlisted supplier has clear sanctions and restricted-party screening, current certifications and insurance, risk-proportionate security, privacy, financial and labor checks, and every evaluator has a conflict-of-interest declaration on file.
+- **Award approval gate:** the award recommendation, lifecycle cost comparison and negotiated terms are approved by the holder of delegated spend authority, who is neither the requester nor an evaluator, before any contract or purchase order is issued.
+- **Payment release gate:** purchase order, receipt and invoice agree within tolerance or each variance is approved by the buyer or receiver; tax and entity details are valid; bank details were verified through an independent channel; the payment proposal is released under dual authorization by people who neither processed nor approved the invoice.
+- **Renewal decision gate:** renew, renegotiate, re-tender or exit is decided before the notice window using scorecard trend, risk changes and a market check; critical suppliers have a tested exit plan.
 
 ## Specialist skills to load
 - `procurement`
@@ -72,7 +73,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Single-source without rationale; price-only selection; split purchases; conflicts of interest; weak receipt evidence.
+- Single-source awards with no recorded justification, or specifications written around a preferred supplier so only one bid can comply.
+- Price-only selection that ignores lifecycle cost, quality failures and supply risk.
+- Requirements split below approval thresholds, or purchases made outside agreed contracts (maverick spend).
+- Undeclared conflicts of interest, or one person acting as requester, evaluator and approver.
+- Receipts recorded without inspection evidence, so the invoice is matched against an unverified delivery.
+- Bank-detail changes accepted on email instruction, or the same invoice paid twice through different channels.
+- Contracts auto-renew silently because no one owned the notice date.
 
 
 ## Agent and automation boundaries

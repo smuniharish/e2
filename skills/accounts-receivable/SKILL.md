@@ -51,12 +51,15 @@ Customer master (legal entity, group hierarchy, billing contacts, credit limit a
 | Payment plan request | Written plan within approved authority, with monitoring | Informal promises not recorded |
 | Customer insolvency signal | Stop new credit exposure, notify legal, assess specific allowance | Continuing to ship on open terms |
 | Consumer debtor | Apply consumer-protection and collection-conduct rules (jurisdiction-specific; confirm locally) | Business-to-business tactics or harassment |
+| Foreign-currency receipt short by bank charges or exchange difference | Apply in full to the invoice and post the difference to the policy account within an approved small-balance tolerance; above tolerance, treat as a short payment | Leaving small residuals open indefinitely or creating a deduction for every cent |
+| Receipt paid to the wrong group entity, or customer nets off amounts you owe them | Record an intercompany transfer or set-off only where a contract or written agreement allows, with finance approval | Silently netting AR against AP |
+| Overpayment or duplicate payment by the customer | Hold as a credit balance, confirm with the customer, then refund (verified details) or apply to future invoices as they instruct | Keeping the excess or applying it without instruction |
 
 Do not treat issuing an invoice as proof that revenue was earned. Use no coercive, misleading or unlawful collection tactics.
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Must:** Measure the loss allowance on receivables from expected credit losses that reflect past experience, current conditions and reasonable, supportable forecasts; where the framework is IFRS-based, trade receivables without a significant financing component carry lifetime expected losses, and a provision matrix is an acceptable practical method.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
@@ -83,6 +86,7 @@ Do not treat issuing an invoice as proof that revenue was earned. Use no coerciv
 - Allowance set by a flat percentage with no evidence -> loss-rate analysis and forward-looking overlay documented.
 - Credit balances never refunded or reviewed -> periodic review; unclaimed-property rules are jurisdiction-specific.
 - Write-offs used to clear reconciliation differences -> require root cause before any write-off.
+- Cash misapplied, credit note issued in error or write-off later recovered -> recoverable inside the ledger: reverse and re-post with a reason and approval, never edit or delete the original entry, and tell the customer if statements or dunning were affected. A refund paid out in error is not reversible by the entity; request return of funds, record a receivable from the recipient and escalate to treasury if the details were fraudulent.
 
 ## Escalation and limitations
 Escalate to credit manager, controller or legal: insolvency or restructuring notices, threats of litigation, consumer complaints, suspected fraud or lapping, sanctions hits on payers, material allowance judgements, and write-offs above authority. This skill does not provide legal advice on enforcement or an accounting opinion on the allowance.

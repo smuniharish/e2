@@ -158,6 +158,8 @@ Run with `go test -fuzz=FuzzParseHeader -fuzztime=60s`.
 ## Security, reliability and performance
 Dynamic tools and fuzzers can corrupt data, send emails, trigger payments and exhaust resources; run them in isolated environments with outbound side effects stubbed. Protect scan results, which are a map of weaknesses. Rotate any credentials discovered by secret scanning before removing them from history.
 
+If a test run causes side effects (corrupted data, sent messages, locked accounts, or traffic reaching a production endpoint), stop the run, notify the environment owner, restore from the pre-run snapshot or seed data, and record what happened and which test caused it; if production or real users were affected, escalate through `security-incident-response` or `incident-management`.
+
 ## Escalation and limitations
 Escalate immediately on discovery of live secrets, evidence of compromise or Critical exploitable findings in production; follow `security-incident-response`. Testing against third-party systems or production requires explicit written authorization. Passing tests and scans is evidence for the tested properties only; it does not certify the system as secure or compliant.
 

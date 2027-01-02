@@ -95,7 +95,18 @@ Common obligation families to extract: reporting and certifications; audit coope
 | Executed copies missing | Record integrity failure |
 | Share of spend under expired contracts | Commercial and legal exposure |
 
-## 9. Agent-assisted extraction quality control
+## 9. Recovery when a lifecycle control fails
+| Failure found | Immediate action | Recoverability |
+|---|---|---|
+| Notice window missed; contract auto-renewed | Tell the business owner and counsel; check for other exits (termination for convenience, change of control, persistent SLA failure) and whether the counterparty will agree a short extension or early exit | Usually contractual only by agreement; do not withhold payment or stop performing unilaterally |
+| Wrong contracting entity or unauthorised signatory | Stop performance changes, route to counsel for ratification, amendment or novation | Recoverable with counterparty cooperation |
+| Unapproved version executed | Compare against the approved draft, list the differences, route material ones to counsel and the approver | Differences bind until amended |
+| Own obligation missed or about to be missed | Notify the obligation owner and counsel, check cure periods and notice duties, send any required notice in the contract's form | Cure-period breaches are often recoverable; termination triggers may not be |
+| Register data wrong (dates, parties, values) | Correct from the executed copy, recalculate calendars, review other contracts extracted in the same batch | Recoverable |
+
+Record each failure and its root cause in the portfolio health report and adjust the intake or extraction step that let it through.
+
+## 10. Agent-assisted extraction quality control
 
 - Extract with clause citation for every field; never infer a date from metadata or email.
 - Run a deterministic check on dates (end after start, notice before expiry).

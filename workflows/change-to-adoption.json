@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "change-to-adoption",
   "title": "Change to Adoption",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,13 @@
   "outcome": "Achieve sustained adoption while controlling transition risk and unintended effects.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Approved change decision with named sponsor and funding",
+    "Description of the current and intended future state (process, technology, structure, policy or behaviour)",
+    "Affected groups with headcount, locations, roles and timing",
+    "Concurrent change calendar for the affected groups",
+    "Employment, consultation, accessibility and health-and-safety obligations relevant to the change (confirmed by HR/legal)",
+    "Baseline measures for the behaviours and outcomes the benefits depend on",
+    "Operational owner who will run the changed process after handover"
   ],
   "roles": [
     {
@@ -47,84 +45,365 @@
     {
       "step": 1,
       "activity": "Define change rationale, affected groups, scope, sponsor and measurable outcomes.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Change sponsor with change lead",
+      "inputs": [
+        "Change decision",
+        "Strategic objective",
+        "Baseline measures"
+      ],
+      "outputs": [
+        "Case for change with scope, affected groups, sponsor and adoption/outcome measures"
+      ],
+      "completion_criteria": "The case for change names the sponsor, states which behaviours must change for which groups, and defines adoption, proficiency and benefit measures each with a baseline value and target date.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Portfolio or transformation board"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Assess impacts, readiness, capacity, resistance, accessibility and stakeholder risks.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Change lead with HR business partner and business analyst",
+      "inputs": [
+        "Case for change",
+        "Change calendar",
+        "Readiness survey and interview data (aggregated)"
+      ],
+      "outputs": [
+        "Change impact assessment",
+        "Stakeholder map",
+        "Readiness assessment"
+      ],
+      "completion_criteria": "Every affected group has an impact rating across process, role, tools, skills and workload; change-load hot spots are identified from the concurrent calendar; readiness is measured per group with anonymity preserved; consultation, accessibility and safety implications have an HR/legal owner.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P15D",
+        "escalate_to": "HR/employee relations lead and legal for consultation or employment impacts"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "impacts and people risks have owners and the change can proceed as scoped"
+        },
+        {
+          "to": 1,
+          "when": "assessment shows scope, timing or outcomes must change (for example change saturation or a consultation requirement)"
+        },
+        {
+          "to": "end",
+          "when": "sponsor withdraws the change after reviewing impacts; decision and rationale recorded"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Co-design future state with users and process owners.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Process owner with representative users",
+      "inputs": [
+        "Impact assessment",
+        "Current-state process models",
+        "User and accessibility needs"
+      ],
+      "outputs": [
+        "Future-state design validated by users, including exception paths and roles"
+      ],
+      "completion_criteria": "Future-state process, roles and tools are walked through by representatives of each high-impact group, including users with accessibility needs, and every recorded objection is either resolved in the design or logged with a reason for not changing it.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P20D",
+        "escalate_to": "Change sponsor"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Plan communications, training, support, migration and transition controls.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Change lead with learning, service desk and project manager",
+      "inputs": [
+        "Future-state design",
+        "Stakeholder map",
+        "Migration and cutover constraints"
+      ],
+      "outputs": [
+        "Training and communications plan",
+        "Support model",
+        "Migration and transition control plan with rollback criteria"
+      ],
+      "completion_criteria": "Role-based training is scheduled close to first use with a competence check per role, line managers are briefed before their teams, support desk volume is sized for go-live, and each migration step has a rollback trigger and owner.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Project or programme manager"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Pilot with representative users; measure usability, safety and operational impact.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Pilot lead with operations owner",
+      "inputs": [
+        "Transition plan",
+        "Pilot cohort selection criteria",
+        "Pilot success thresholds"
+      ],
+      "outputs": [
+        "Pilot results: task success, errors, support volume, safety and operational impact"
+      ],
+      "completion_criteria": "The pilot cohort matches the population on role, site, experience and accessibility needs; results are measured against thresholds set before the pilot; safety or customer-impacting incidents are reported in full rather than averaged away.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Change sponsor"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "pilot meets thresholds or gaps are fixable without redesign"
+        },
+        {
+          "to": 3,
+          "when": "pilot exposes a design flaw that cannot be fixed by training or support"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Address feedback and readiness gaps; obtain go/no-go approval.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Change sponsor with operations owner (decision); change lead (evidence)",
+      "inputs": [
+        "Pilot results",
+        "Readiness checklist",
+        "Change authorisation for technical changes"
+      ],
+      "outputs": [
+        "Go/no-go decision with recorded conditions"
+      ],
+      "completion_criteria": "Each readiness criterion (competence evidence, support coverage, tested rollback, data migration reconciliation, consultation complete) is marked met or waived by a named authority, and the go/no-go decision is recorded with the people who made it.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 1,
+        "timeout": "P5D",
+        "escalate_to": "Change sponsor"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "go decision recorded"
+        },
+        {
+          "to": 4,
+          "when": "no-go because training, support or migration readiness gaps remain"
+        },
+        {
+          "to": "end",
+          "when": "sponsor cancels the change; pilot users are returned to the prior process"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Deploy in controlled waves with rollback/contingency and support coverage.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Deployment lead with service owner",
+      "inputs": [
+        "Go decision",
+        "Wave plan",
+        "Rollback and contingency plan"
+      ],
+      "outputs": [
+        "Wave deployment records with incidents, support volume and rollback decisions"
+      ],
+      "completion_criteria": "Each wave goes live only after the previous wave's incident, support-volume and error thresholds are within limits; floor support is present for the agreed hypercare period; any rollback is executed and recorded with the trigger that caused it.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 1,
+        "timeout": "P2D",
+        "escalate_to": "Change sponsor and service owner",
+        "compensation": "Roll back the affected wave to the prior process and tools, restore prior access and data, communicate the reversal to affected users, and return to step 6 for a fresh go/no-go."
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "all planned waves deployed"
+        },
+        {
+          "to": 6,
+          "when": "rollback invoked for a wave; deployment paused pending a new go/no-go"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Measure adoption and outcome realization, not training attendance alone.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Change lead with benefits owner",
+      "inputs": [
+        "System usage data",
+        "Proficiency assessments",
+        "Outcome measures",
+        "Feedback channels"
+      ],
+      "outputs": [
+        "Adoption dashboard by cohort with proficiency and outcome realisation"
+      ],
+      "completion_criteria": "Adoption is reported per cohort as actual use of the new way of working and observed proficiency, alongside outcome measures against baseline; cohorts below threshold are named with diagnosed causes rather than reported as training completion.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Change sponsor"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "adoption and proficiency thresholds met across cohorts"
+        },
+        {
+          "to": 4,
+          "when": "cohorts below threshold need reinforcement, retraining or support changes"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Transfer ownership to operations and retire obsolete processes/access.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Operations owner with identity and access administrator",
+      "inputs": [
+        "Adoption evidence",
+        "Runbooks and support model",
+        "List of obsolete processes, tools and access"
+      ],
+      "outputs": [
+        "Signed operational handover",
+        "Retirement record for obsolete processes, tools and access"
+      ],
+      "completion_criteria": "The operations owner has accepted ownership with runbooks, support and measures; obsolete procedures are withdrawn and superseded documents archived; legacy access and workarounds are removed and the removal is verified.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P15D",
+        "escalate_to": "Change sponsor"
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Review unintended consequences and sustain improvements.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Benefits owner with process owner",
+      "inputs": [
+        "Post-handover measures",
+        "Incident and complaint data",
+        "Feedback"
+      ],
+      "outputs": [
+        "Sustainment review with unintended consequences and reinforcement actions"
+      ],
+      "completion_criteria": "After the agreed sustainment period, sustained use and outcome measures are compared to target; unintended effects on workload, safety, customers or other teams are recorded with owners; feedback that changed the design is reported back to users.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P30D",
+        "escalate_to": "Portfolio or transformation board"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "always"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Case for change gate",
+      "criterion": "A named sponsor has approved the scope, affected groups and adoption, proficiency and benefit measures with baselines and target dates.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Change sponsor",
+      "rationale": "Without sponsor-owned measures the change cannot later be judged on adoption rather than go-live.",
+      "conditions": "Always applies; small local changes may use a short-form case agreed by the process owner.",
+      "on_reject": 1
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "People impact gate",
+      "criterion": "Impacts per group, change saturation, consultation and employment-law duties, accessibility and health-and-safety effects have HR, legal or safety owners and treatments before design is fixed.",
+      "after_step": 2,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "HR/employee relations lead with legal counsel; health and safety lead where safety is affected",
+      "rationale": "Role, contract or workload changes can trigger consultation and discrimination obligations that cannot be repaired after implementation.",
+      "conditions": "May be confirmed by HR without legal review when no role, contract, location, pay or safety change is involved; the confirmation is still recorded.",
+      "on_reject": 2
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Pilot exit gate",
+      "criterion": "A representative pilot met the thresholds set before it started, and safety, customer and operational incidents are within limits.",
+      "after_step": 5,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Operations owner of the pilot area",
+      "rationale": "The people who will run the changed process must confirm that pilot evidence reflects their operational reality.",
+      "conditions": "Pilot may be skipped only for low-impact changes with a documented rationale approved by the sponsor.",
+      "on_reject": 3
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Go/no-go gate",
+      "criterion": "Competence evidence, support coverage, tested rollback, reconciled migration and completed consultation are each met or waived by a named authority; technical changes have change authorisation.",
+      "after_step": 6,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Change sponsor jointly with the receiving operations owner (not the project team alone)",
+      "rationale": "Go-live commits users, customers and operations to a new way of working; the delivery team cannot be the sole judge of its own readiness.",
+      "conditions": "Always applies; each later wave inherits the decision only within the thresholds recorded here.",
+      "on_reject": 4
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Wave progression gate",
+      "criterion": "Incident, support-volume and error thresholds from the go/no-go decision are within limits for the completed wave before the next wave starts.",
+      "after_step": 7,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Service owner",
+      "rationale": "Proceeding while an earlier wave is unstable multiplies impact and support load.",
+      "conditions": "Single-wave deployments apply this gate once at the end of hypercare.",
+      "on_reject": 6
+    },
+    {
+      "gate": "Sustained adoption gate",
+      "criterion": "Operations has accepted ownership, obsolete processes and access are retired, and adoption and outcome measures are sustained per cohort over the agreed period.",
+      "after_step": 9,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Receiving operations owner with benefits owner",
+      "rationale": "Declaring success at go-live hides relapse; the people accountable for run and benefits must accept the evidence.",
+      "conditions": "Sustainment period is set at the case-for-change gate and proportionate to the change.",
+      "on_reject": 8
     }
   ],
   "specialist_skills": [
@@ -163,35 +442,37 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Consultation or collective-bargaining duty identified after design starts -> pause decisions affecting the group, engage HR/legal, revise timeline -> HR/employee relations lead",
+    "Change saturation for a group (overlapping go-lives) -> resequence waves or descope with the portfolio owner -> change sponsor",
+    "Pilot cohort unrepresentative or self-selected -> extend pilot to missing segments before go/no-go -> pilot lead",
+    "Safety or customer-harm incident during a wave -> invoke rollback criteria, report through incident process, hold further waves -> service owner",
+    "Legacy access or workaround still in use after retirement date -> investigate why, fix capability gap, then remove -> operations owner",
+    "Readiness or survey data identifies individuals in small groups -> suppress or aggregate before reporting -> change lead with privacy owner"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "draft impact assessments, stakeholder maps, communications and training plans for review",
+      "aggregate readiness and adoption data with small-cell suppression",
+      "check readiness criteria against recorded evidence and flag gaps",
+      "prepare go/no-go and wave progression packs"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "send communications to affected staff or customers without approval",
+      "make or imply decisions on roles, redundancies, contracts or individual performance",
+      "record a go/no-go, consultation outcome or waiver on behalf of a human",
+      "report training attendance as adoption",
+      "remove or change user access in production"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "case for change with sponsor and baseline measures",
+    "impact, stakeholder and readiness assessments",
+    "HR/legal/safety determinations and consultation evidence",
+    "pilot thresholds and results",
+    "go/no-go decision with approvers and waived criteria",
+    "wave records including any rollback",
+    "adoption and outcome measures by cohort",
+    "operational handover and retirement evidence",
+    "unintended consequences and sustainment actions"
   ]
 }

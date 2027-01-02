@@ -2,25 +2,318 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Process workflow definition",
   "type": "object",
-  "required": ["schema_version", "process_id", "title", "trigger", "outcome", "required_inputs", "roles", "steps", "decision_gates", "specialist_skills", "expected_artifacts", "measures", "handoff_contract", "exception_handling", "agent_permissions", "completion_record"],
+  "required": [
+    "schema_version",
+    "process_id",
+    "title",
+    "trigger",
+    "outcome",
+    "required_inputs",
+    "roles",
+    "steps",
+    "decision_gates",
+    "specialist_skills",
+    "expected_artifacts",
+    "measures",
+    "handoff_contract",
+    "exception_handling",
+    "agent_permissions",
+    "completion_record"
+  ],
   "properties": {
-    "schema_version": {"type": "string"},
-    "process_id": {"type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
-    "title": {"type": "string", "minLength": 1},
-    "lifecycle_status": {"enum": ["reference_workflow"]},
-    "trigger": {"type": "string", "minLength": 1},
-    "outcome": {"type": "string", "minLength": 1},
-    "required_inputs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
-    "roles": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["role", "accountability"], "properties": {"role": {"type": "string"}, "accountability": {"type": "string"}}, "additionalProperties": false}},
-    "steps": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["step", "activity", "completion_criteria"], "properties": {"step": {"type": "integer", "minimum": 1}, "activity": {"type": "string"}, "completion_criteria": {"type": "string"}}, "additionalProperties": false}},
-    "decision_gates": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["gate", "criterion", "approval_required", "approver"], "properties": {"gate": {"type": "string"}, "criterion": {"type": "string"}, "approval_required": {"type": "boolean"}, "approver": {"type": "string"}}, "additionalProperties": false}},
-    "specialist_skills": {"type": "array", "items": {"type": "string"}},
-    "expected_artifacts": {"type": "array", "items": {"type": "string"}},
-    "measures": {"type": "array", "items": {"type": "string"}},
-    "handoff_contract": {"type": "object"},
-    "exception_handling": {"type": "array", "items": {"type": "string"}},
-    "agent_permissions": {"type": "object", "required": ["may", "must_not"], "properties": {"may": {"type": "array", "items": {"type": "string"}}, "must_not": {"type": "array", "minItems": 1, "items": {"type": "string"}}}},
-    "completion_record": {"type": "array", "items": {"type": "string"}}
+    "schema_version": {
+      "const": "2.0"
+    },
+    "process_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "lifecycle_status": {
+      "enum": [
+        "reference_workflow"
+      ]
+    },
+    "trigger": {
+      "type": "string",
+      "minLength": 1
+    },
+    "outcome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "accountability"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "accountability": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "step",
+          "activity",
+          "owner_role",
+          "outputs",
+          "completion_criteria",
+          "on_failure",
+          "next"
+        ],
+        "properties": {
+          "step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "activity": {
+            "type": "string"
+          },
+          "owner_role": {
+            "type": "string",
+            "minLength": 8
+          },
+          "inputs": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "outputs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "completion_criteria": {
+            "type": "string",
+            "minLength": 8
+          },
+          "on_failure": {
+            "type": "object",
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "enum": [
+                  "rework",
+                  "retry",
+                  "escalate",
+                  "compensate",
+                  "block",
+                  "abort"
+                ]
+              },
+              "max_attempts": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "timeout": {
+                "type": "string",
+                "pattern": "^P(\\d+[YMWD])*(T(\\d+[HMS])+)?$"
+              },
+              "escalate_to": {
+                "type": "string"
+              },
+              "compensation": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "next": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "to",
+                "when"
+              ],
+              "properties": {
+                "to": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "const": "end"
+                    }
+                  ]
+                },
+                "when": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decision_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "gate",
+          "criterion",
+          "after_step",
+          "risk_tier",
+          "approval_required",
+          "rationale"
+        ],
+        "properties": {
+          "gate": {
+            "type": "string"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "after_step": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "risk_tier": {
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "approval_required": {
+            "type": "boolean"
+          },
+          "approver": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "on_reject": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "risk_tier": {
+              "const": "high"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "approval_required": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "specialist_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "measures": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "handoff_contract": {
+      "type": "object"
+    },
+    "exception_handling": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "agent_permissions": {
+      "type": "object",
+      "required": [
+        "may",
+        "must_not"
+      ],
+      "properties": {
+        "may": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "must_not": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "completion_record": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      }
+    }
   },
   "additionalProperties": true
 }

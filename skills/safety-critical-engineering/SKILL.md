@@ -71,7 +71,7 @@ Specifically: intended use and users, operating environment and modes, the certi
 
 ## Core practices
 - **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
-- **Must:** Classify hazards by severity, exposure and controllability, and carry the resulting integrity requirements through design, verification and safety cases.
+- **Must:** Classify hazards using the scheme of the applicable safety standard (for example severity, exposure and controllability under ISO 26262), and carry the resulting integrity requirements through design, verification and safety cases.
 - **Must:** Match objectives to the software level, keep requirements-to-code-to-test traceability, and demonstrate structural coverage appropriate to that level.
 - **Should:** Model the system as a control structure and analyse unsafe control actions and their causal scenarios to find hazards that arise from interactions as well as from component failures.
 - **Should:** Present the safety argument as an explicit structure of claims, strategies, context, assumptions and evidence, so reviewers can find gaps and challenge reasoning.
@@ -117,6 +117,8 @@ Security threats can create hazards and security fixes can break safety; link th
 
 ## Escalation and limitations
 Escalate every integrity-level assignment, residual-risk acceptance, deviation from a standard, tool qualification decision, field incident and unresolved hazard to the accountable safety engineer or assessor. Standards texts are paywalled and edition-specific; this skill gives orientation only and its numeric bands must be checked against the governing edition.
+
+After release, a field safety issue follows the same discipline: record it, assess it against the hazard log, and let the accountable safety engineer decide on interim operating restrictions, field action, recall or regulator notification under the applicable scheme. Any corrective change re-enters impact analysis, verification and independent review before it is deployed; an agent only drafts the analysis and never decides on or announces a field action.
 
 ## Expected output
 Safety plan, hazard analysis, traceability matrix, assurance evidence, independent review records and residual-risk approvals; or, for an agent, draft material clearly marked as requiring qualified review.

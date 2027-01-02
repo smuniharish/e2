@@ -10,7 +10,22 @@
     "root_licence_files": [],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": true,
-    "notes": "Community index used to see which capabilities exist; no content used."
+    "notes": "Community index used to see which capabilities exist; no content used.",
+    "nested": [
+      "artifacts-builder/LICENSE.txt",
+      "brand-guidelines/LICENSE.txt",
+      "canvas-design/LICENSE.txt",
+      "document-skills/docx/LICENSE.txt",
+      "document-skills/pdf/LICENSE.txt",
+      "document-skills/pptx/LICENSE.txt",
+      "document-skills/xlsx/LICENSE.txt",
+      "internal-comms/LICENSE.txt",
+      "mcp-builder/LICENSE.txt",
+      "skill-creator/LICENSE.txt",
+      "slack-gif-creator/LICENSE.txt",
+      "theme-factory/LICENSE.txt",
+      "webapp-testing/LICENSE.txt"
+    ]
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -18,7 +33,7 @@
     "skill_like_files": 864,
     "skill_like_files_recorded": 864,
     "records": 865,
-    "content_depth_records": 2
+    "content_depth_records": 9
   },
   "status": "complete",
   "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
@@ -66,16 +81,25 @@
       "path": "changelog-generator/SKILL.md",
       "name": "changelog-generator",
       "capability": "Turns commit history into user-facing release notes.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "release-engineering"
       ],
-      "existing_coverage": "partial",
-      "missing_coverage": "",
+      "existing_coverage": "Changelogs and release notes generated from commit history grouped by change type with user-facing wording, linked to tags and versions, and plain reader-first writing.",
+      "missing_coverage": "Channel-specific variants (app-store text, customer email update) are not templated.",
       "decision": "covered-by-existing",
-      "rationale": "Release notes and change communication are covered by release-engineering.",
-      "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: changelogs and release notes generated from commit history grouped by change type with user-facing wording, linked to tags and versions, and plain reader-first writing. Remaining difference: Channel-specific variants (app-store text, customer email update) are not templated.",
+      "e2_references": [
+        "skills/humanized-writing/SKILL.md",
+        "skills/release-engineering/SKILL.md",
+        "skills/release-engineering/references/versioning-and-branching.md"
+      ],
+      "evidence": "Content inspection: read changelog-generator/SKILL.md at be2a406907db; compared with skills/release-engineering/references/versioning-and-branching.md#4. Tags, changelogs and release notes; skills/release-engineering/SKILL.md#Workflow; skills/humanized-writing/SKILL.md#When to use",
+      "e2_sections": [
+        "skills/release-engineering/references/versioning-and-branching.md#4. Tags, changelogs and release notes",
+        "skills/release-engineering/SKILL.md#Workflow",
+        "skills/humanized-writing/SKILL.md#When to use"
+      ]
     },
     {
       "path": "competitive-ads-extractor/SKILL.md",
@@ -4647,7 +4671,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Known gap, not yet integrated. Missing in E2: Consumer-side practice for collecting third-party web data: honouring robots rules as a crawler, site terms and content licences, personal-data screening, politeness and rate budgets, provenance capture, and never bypassing CAPTCHAs or access controls. The file is a vendor wrapper without legal or ethical guardrails, but exposes a real E2 gap: backoff is covered, robots rules only from the site-owner side, and sales-development merely bans terms-breaching scraping.",
       "e2_references": [],
-      "evidence": "Read full body: Setup; Core Workflows (Scrape a Single Page, Crawl an Entire Site, Extract Structured Data, Batch Scrape Multiple URLs, Map Website Structure, Monitor and Manage Crawl Jobs); Known Pitfalls; Quick Reference. E2 check: grep 'scrap|robots.txt|captcha|crawl' over skills (robots only as site-owner rules in search-engine-optimization/SKILL.md and references/technical-seo-patterns.md; abuse view in api-security/SKILL.md; one terms line in sales-development/references/prospecting-qualification-toolkit.md); grep 'terms of service|polite|429' (backoff in data-engineering/references/orchestration-and-backfills.md, backend-engineering/references/runtime-operations.md; no crawler-etiquette or scraping-legality guidance). Blob 064c46018ce3 at the recorded commit."
+      "evidence": "Read full body: Setup; Core Workflows (Scrape a Single Page, Crawl an Entire Site, Extract Structured Data, Batch Scrape Multiple URLs, Map Website Structure, Monitor and Manage Crawl Jobs); Known Pitfalls; Quick Reference. E2 check: grep 'scrap|robots.txt|captcha|crawl' over skills (robots only as site-owner rules in search-engine-optimization/SKILL.md and references/technical-seo-patterns.md; abuse view in api-security/SKILL.md; one terms line in sales-development/references/prospecting-qualification-toolkit.md); grep 'terms of service|polite|429' (backoff in data-engineering/references/orchestration-and-backfills.md, backend-engineering/references/runtime-operations.md; no crawler-etiquette or scraping-legality guidance). Blob 064c46018ce3 at the recorded commit.",
+      "priority": "P2",
+      "why_it_matters": "Crawling third-party sites carries legal, privacy and reliability risks.",
+      "acceptance_criteria": [
+        "data-engineering adds a consumer-side web data collection practice honouring robots rules and terms",
+        "Personal-data screening links to privacy-engineering",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "data-engineering",
+        "privacy-engineering"
+      ],
+      "owner_role": "Data engineering lead"
     },
     {
       "path": "composio-skills/fireflies-automation/SKILL.md",
@@ -12620,17 +12656,26 @@
       "path": "content-research-writer/SKILL.md",
       "name": "content-research-writer",
       "capability": "Research-backed writing with citations and outline iteration.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "content-marketing",
         "humanized-writing"
       ],
-      "existing_coverage": "partial",
-      "missing_coverage": "",
+      "existing_coverage": "Content brief with audience, outline and required evidence, expert and first-party evidence gathering, claim-source matrix with verified dated sources, and reader-first drafting and revision.",
+      "missing_coverage": "Interactive section-by-section feedback on hooks and voice preservation while co-writing is not described as a separate loop.",
       "decision": "covered-by-existing",
-      "rationale": "Covered by content-marketing and humanized-writing.",
-      "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: content brief with audience, outline and required evidence, expert and first-party evidence gathering, claim-source matrix with verified dated sources, and reader-first drafting and revision. Remaining difference: Interactive section-by-section feedback on hooks and voice preservation while co-writing is not described as a separate loop.",
+      "e2_references": [
+        "skills/content-marketing/SKILL.md",
+        "skills/humanized-writing/SKILL.md"
+      ],
+      "evidence": "Content inspection: read content-research-writer/SKILL.md at be2a406907db; compared with skills/content-marketing/SKILL.md#Key concepts; skills/content-marketing/SKILL.md#Workflow; skills/content-marketing/SKILL.md#Verification and acceptance; skills/humanized-writing/SKILL.md#Workflow",
+      "e2_sections": [
+        "skills/content-marketing/SKILL.md#Key concepts",
+        "skills/content-marketing/SKILL.md#Workflow",
+        "skills/content-marketing/SKILL.md#Verification and acceptance",
+        "skills/humanized-writing/SKILL.md#Workflow"
+      ]
     },
     {
       "path": "developer-growth-analysis/SKILL.md",
@@ -12740,16 +12785,28 @@
       "path": "internal-comms/SKILL.md",
       "name": "internal-comms",
       "capability": "Writes internal communications such as status reports and incident updates.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "humanized-writing"
       ],
       "existing_coverage": "partial",
-      "missing_coverage": "",
-      "decision": "covered-by-existing",
-      "rationale": "Covered by humanized-writing and incident communication guidance in incident-management.",
+      "missing_coverage": "Routine internal update formats (3P progress/plans/problems, company newsletters, FAQ answers, incident and leadership updates) with format selection by audience and example-first drafting.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Routine internal update formats (3P progress/plans/problems, company newsletters, FAQ answers, incident and leadership updates) with format selection by audience and example-first drafting. corporate-communications covers announcement packs and audience sequencing and humanized-writing covers plain prose, but neither provides the routine internal-update formats this skill is built on.",
       "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "evidence": "Content inspection: read internal-comms/SKILL.md at be2a406907db; compared with E2 skills corporate-communications, humanized-writing",
+      "priority": "P3",
+      "why_it_matters": "Routine internal updates are frequent and benefit from fixed, audience-matched formats.",
+      "acceptance_criteria": [
+        "corporate-communications provides formats for progress updates, newsletters and FAQ answers",
+        "Format selection by audience is documented with examples",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "corporate-communications",
+        "humanized-writing"
+      ],
+      "owner_role": "Internal communications lead"
     },
     {
       "path": "invoice-organizer/SKILL.md",
@@ -12781,31 +12838,50 @@
       "path": "lead-research-assistant/SKILL.md",
       "name": "lead-research-assistant",
       "capability": "Identifies and researches sales leads.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "sales-development"
       ],
-      "existing_coverage": "partial",
-      "missing_coverage": "",
+      "existing_coverage": "ICP fit and trigger scoring to rank target companies, lawful contact sourcing and research-based personalised outreach structure.",
+      "missing_coverage": "Deriving the ICP by reading the seller's own codebase is not described; scraping of personal profiles is deliberately constrained by lawful-sourcing rules.",
       "decision": "covered-by-existing",
-      "rationale": "Covered by sales-development.",
-      "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: ICP fit and trigger scoring to rank target companies, lawful contact sourcing and research-based personalised outreach structure. Remaining difference: Deriving the ICP by reading the seller's own codebase is not described; scraping of personal profiles is deliberately constrained by lawful-sourcing rules.",
+      "e2_references": [
+        "skills/sales-development/SKILL.md",
+        "skills/sales-development/references/prospecting-qualification-toolkit.md"
+      ],
+      "evidence": "Content inspection: read lead-research-assistant/SKILL.md at be2a406907db; compared with skills/sales-development/references/prospecting-qualification-toolkit.md#1. ICP fit and trigger scoring; skills/sales-development/references/prospecting-qualification-toolkit.md#3. Outreach structure; skills/sales-development/SKILL.md#Workflow",
+      "e2_sections": [
+        "skills/sales-development/references/prospecting-qualification-toolkit.md#1. ICP fit and trigger scoring",
+        "skills/sales-development/references/prospecting-qualification-toolkit.md#3. Outreach structure",
+        "skills/sales-development/SKILL.md#Workflow"
+      ]
     },
     {
       "path": "mcp-builder/SKILL.md",
       "name": "mcp-builder",
       "capability": "Guides building MCP servers that expose external services as agent tools.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "agent-engineering"
       ],
-      "existing_coverage": "",
+      "existing_coverage": "partial",
       "missing_coverage": "MCP server design: tool schemas, error results, stdio/HTTP transport security, capability minimisation.",
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: MCP server design: tool schemas, error results, stdio/HTTP transport security, capability minimisation.",
       "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "evidence": "Content inspection: read mcp-builder/SKILL.md at be2a406907db; compared with E2 skills agent-engineering",
+      "priority": "P1",
+      "why_it_matters": "MCP servers expose tools to agents and are a direct security boundary.",
+      "acceptance_criteria": [
+        "agent-engineering adds MCP server design for tool schemas, error results and capability minimisation",
+        "Transport security for stdio and HTTP is checked with llm-agent-security",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "agent-engineering"
+      ],
+      "owner_role": "Agent platform lead"
     },
     {
       "path": "meeting-insights-analyzer/SKILL.md",
@@ -12837,16 +12913,27 @@
       "path": "skill-creator/SKILL.md",
       "name": "skill-creator",
       "capability": "Guides authoring new agent skills.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "agent-engineering"
       ],
       "existing_coverage": "partial",
-      "missing_coverage": "",
-      "decision": "covered-by-existing",
-      "rationale": "Skill authoring conventions are enforced by the E2 validator and documented in CONTRIBUTING; mirror of the anthropic-skills skill-creator.",
+      "missing_coverage": "Authoring reusable agent skills: frontmatter name and description that drive triggering, progressive disclosure into references and scripts, bundled resources and iterative testing against example prompts.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Authoring reusable agent skills: frontmatter name and description that drive triggering, progressive disclosure into references and scripts, bundled resources and iterative testing against example prompts. agent-engineering only advises keeping instruction files short and checked in; it has no skill-package authoring method.",
       "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "evidence": "Content inspection: read skill-creator/SKILL.md at be2a406907db; compared with E2 skills agent-engineering",
+      "priority": "P2",
+      "why_it_matters": "E2 is itself a skill library; a skill authoring method keeps new skills consistent and well-triggered.",
+      "acceptance_criteria": [
+        "agent-engineering adds a skill authoring reference covering frontmatter, progressive disclosure and bundled resources",
+        "New skills are tested against example prompts before release",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "agent-engineering"
+      ],
+      "owner_role": "Agent platform lead"
     },
     {
       "path": "skill-share/SKILL.md",
@@ -12943,17 +13030,41 @@
       "path": "webapp-testing/SKILL.md",
       "name": "webapp-testing",
       "capability": "Drives a local web app with a browser automation tool to verify behaviour.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "testing-engineering",
         "frontend-engineering"
       ],
-      "existing_coverage": "",
-      "missing_coverage": "Browser QA loop evidence capture.",
+      "existing_coverage": "partial",
+      "missing_coverage": "A browser QA loop for local web apps: server lifecycle helper, waiting for network idle before inspecting the DOM, reconnaissance-then-action selector discovery, and screenshot and console-log evidence capture.",
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Browser QA loop evidence capture.",
       "e2_references": [],
-      "evidence": "metadata only: SKILL.md frontmatter description read by the E2 lead via git show; E2 check: skills/README.md and SELECTION.md"
+      "evidence": "Content inspection: read webapp-testing/SKILL.md at be2a406907db; compared with E2 skills testing-engineering, frontend-engineering",
+      "priority": "P2",
+      "why_it_matters": "Agent-driven browser checks need reliable waits and captured evidence.",
+      "acceptance_criteria": [
+        "testing-engineering adds a browser QA loop: server lifecycle, waiting for network idle, reconnaissance before action",
+        "Screenshots and console logs are captured as evidence",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "testing-engineering",
+        "frontend-engineering"
+      ],
+      "owner_role": "Quality engineering lead"
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "partial",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "needs-human-review",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

@@ -122,6 +122,7 @@ Note: stdev of all values gives overall sigma (Pp/Ppk style); for within-subgrou
 - Shifted mean: check tool wear, offsets, material lot, fixture wear and temperature.
 - Increased spread: check gauge, fixture clamping, machine condition and incoming material variation.
 - Intermittent escapes: check reaction plans, containment boundaries and whether detection operates as designed.
+- Suspect product or a failed change: quarantine all product made since the last good check (work in progress, stock and in-transit), use lot traceability to bound the population, and have the quality authority decide customer notification and recall; reverting to the last validated process settings is itself a change that needs approval and verification, and product already shipped cannot be recovered by reverting the process.
 
 ## Escalation and limitations
 - Product safety, regulated products and special characteristics need qualified engineering and quality approval.

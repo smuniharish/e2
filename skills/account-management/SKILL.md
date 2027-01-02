@@ -59,6 +59,13 @@ Expansion priority: rank whitespace by evidenced need x fit x relationship acces
 
 KAM programme design: select key accounts on agreed, documented criteria; staff them with a named coordinator who can mobilise cross-functional resources; secure an executive sponsor per account; formalise only as much as the portfolio size needs; and review account selection annually.
 
+Edge cases that change the default:
+- Customer acquired, merged or restructured: re-map the buying group from scratch, check assignment and change-of-control clauses with legal, and treat the renewal as at risk until the new decision-maker is known.
+- Parent and subsidiary contracts, or revenue held through a reseller or partner: define the account boundary and cohort before computing retention, and agree with the partner who owns the customer relationship.
+- Multi-currency portfolios: compute retention in constant currency as well as reported currency so exchange movements are not read as expansion or contraction.
+- Multi-year prepaid or ramped contracts: measure retention on contracted recurring value per period, not on cash or bookings.
+- Customer asks for a concession outside delegated authority (credit, discount, free scope, non-standard term): record it and route to the approver; do not signal acceptance.
+
 ## Core practices
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Know the target customer and competitors, set a budget, choose channels deliberately and measure what each channel returns.
@@ -86,6 +93,8 @@ KAM programme design: select key accounts on agreed, documented criteria; staff 
 - Renewal surprise -> late engagement -> start strategic renewals two quarters ahead.
 - Nominal KAM -> title without resources -> give coordinators cross-functional access and executive sponsorship.
 - NRR inflated by mixing in new logos or price changes without disclosure -> loose definitions -> fixed cohort and stated components.
+- Termination or non-renewal notice received -> usually recoverable only within the notice period -> confirm the effective date from the contract, run a recovery review with an executive sponsor, and agree a documented exit or transition plan if the customer still leaves. A missed notice deadline (auto-renewal or lapse) cannot be undone unilaterally; any remedy is a new negotiation approved by sales leadership and legal.
+- Retention or value figures already shared with the board or the customer prove wrong -> notify finance and the original recipients, restate with the corrected definition, and record the cause.
 
 ## Escalation and limitations
 Escalate disputes, credits, unapproved discounts and contract variations to sales leadership, finance and legal; security or privacy incidents to the incident process; roadmap requests to product. This skill does not set revenue recognition, credit or legal positions.

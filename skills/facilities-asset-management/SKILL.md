@@ -103,6 +103,10 @@ Examples: MTBF 1,200 h and MTTR 8 h give availability 0.9934. A protective devic
 - **Deferring renewal without stating risk** -> unmanaged risk -> documented risk acceptance.
 - **Contractors without permits or competence checks** -> serious incidents -> permit-to-work and supervision.
 
+## Failure recovery
+- Failed return to service or maintenance-induced failure: perform the post-maintenance test before handback; if it fails, keep the asset isolated under the permit, tag it out of service, record the failure mode and arrange the standby or alternative service before investigating.
+- Deferred renewal of a critical asset can fail irreversibly (for example structural, pressure or life-safety systems); record the accepted risk, interim controls and the approver, and re-assess when condition data changes.
+
 ## Escalation and limitations
 Escalate safety-critical asset failures, statutory inspection gaps, high-consequence risk acceptance, major capital decisions and contractor safety concerns to accountable owners and competent professionals. Reliability statistics need adequate failure data; with sparse data, state the uncertainty and use engineering judgement and manufacturer information. The skill does not certify equipment as safe.
 

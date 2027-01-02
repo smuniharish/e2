@@ -75,6 +75,9 @@ Annual-only targets can cause effort to collapse early for those far from target
 ### Retroactive plan changes
 Do not change rates, quotas or credit rules for a period already worked without the participant terms allowing it and HR, legal and finance approval. Some jurisdictions require written commission agreements and set rules on when commission is earned and payable on termination; these are jurisdiction-specific; confirm locally.
 
+### Correcting a run after payment
+When an error is found after payout (wrong credit, rate or payroll file), stop further processing of the affected calculation, quantify the error per participant from the retained calculation inputs, and correct underpayments in the next run. Recover overpayments only under the written plan terms and after HR and legal approval, because deductions from pay are restricted in many jurisdictions; tell each affected participant before any recovery. Record the root cause, fix the rule or data, re-run the reconciliation and give accounting the adjusted figures for the contract-cost balances.
+
 ## Core practices
 - **Must:** Identify which commissions are incremental costs of obtaining customer contracts, capitalise them when recovery is expected unless the one-year practical expedient is elected and applicable, and amortise them on a systematic basis consistent with the transfer of the related goods or services, including anticipated renewals where relevant.
 - **Must:** Provide accounting with the data to apply the contract-cost rules - commissions by contract, renewal-commission levels compared with initial ones, expected customer life, cancellations for impairment testing and amortisation changes - and never reverse a recognised impairment where the applicable framework prohibits it.

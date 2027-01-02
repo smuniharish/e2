@@ -1,0 +1,235 @@
+{
+  "process_id": "data-to-decision",
+  "required_inputs": [
+    "Decision to be made, its owner and deadline",
+    "Options under consideration and the action threshold that would change the choice",
+    "Cost of a wrong decision in each direction (false positive and false negative)",
+    "Existing metric definitions and data dictionary entries",
+    "Data sources with owners, access permissions, sensitivity classification and purpose restrictions",
+    "Reference figures that results must reconcile to (for example ledger or official reported numbers)",
+    "Decision authority for the resulting action"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Decision owner with lead analyst",
+      "inputs": ["Business question", "Options", "Deadline"],
+      "outputs": ["Decision brief: decision, owner, population, horizon, options and action threshold"],
+      "completion_criteria": "The decision brief states which choice the analysis will inform, the named decision owner, the population and time horizon, and a quantified threshold at which the owner would act differently; requests with no decision attached are recorded as reporting requests instead.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P5D", "escalate_to": "Decision owner's manager or sponsor"},
+      "next": [
+        {"to": 2, "when": "decision and action threshold agreed"},
+        {"to": "end", "when": "no decision or action threshold can be stated; request redirected to the reporting backlog with reason"}
+      ]
+    },
+    {
+      "step": 2,
+      "owner_role": "Lead analyst with metric owner",
+      "inputs": ["Decision brief", "Metric dictionary"],
+      "outputs": ["Versioned metric definitions with formula, grain, denominator, exclusions and freshness"],
+      "completion_criteria": "Every metric used in the decision has a versioned definition (formula, unit, grain, denominator, exclusions, freshness requirement) agreed with the metric owner, and any departure from the published definition is labelled and justified.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P5D", "escalate_to": "Data governance or metric owner"},
+      "next": [{"to": 3, "when": "always"}]
+    },
+    {
+      "step": 3,
+      "owner_role": "Data engineer with data owner and privacy owner",
+      "inputs": ["Metric definitions", "Source catalogue and lineage", "Access request"],
+      "outputs": ["Data lineage and source assessment", "Approved access with purpose and minimisation record"],
+      "completion_criteria": "Each metric traces to an authoritative source with lineage, refresh time and known quality limitations; access is granted by the data owner for this purpose only; personal or sensitive fields are justified, minimised or pseudonymised, with privacy review recorded when required.",
+      "on_failure": {"action": "block", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Data owner; privacy officer for personal or sensitive data"},
+      "next": [
+        {"to": 4, "when": "authoritative sources and approved access confirmed"},
+        {"to": 2, "when": "no authoritative source can support a metric as defined; metric must be redefined or replaced"}
+      ]
+    },
+    {
+      "step": 4,
+      "owner_role": "Data engineer or analyst preparing the dataset",
+      "inputs": ["Approved sources", "Validation rules", "Privacy controls"],
+      "outputs": ["Reproducible prepared dataset with validation results"],
+      "completion_criteria": "Extraction and transformation run from versioned code parameterised by a fixed data interval; row counts and key totals reconcile to source; grain is verified after each join; validation checks (nulls, duplicates, ranges, freshness) pass or failures are recorded; outputs contain only approved fields.",
+      "on_failure": {"action": "retry", "max_attempts": 2, "timeout": "P3D", "escalate_to": "Data source owner for upstream defects"},
+      "next": [
+        {"to": 5, "when": "blocking validation checks pass"},
+        {"to": 3, "when": "failures trace to source defects or lineage gaps that preparation cannot fix"}
+      ]
+    },
+    {
+      "step": 5,
+      "owner_role": "Lead analyst",
+      "inputs": ["Prepared dataset", "Decision brief"],
+      "outputs": ["Exploration notes on distributions, missingness, bias, outliers and candidate confounders"],
+      "completion_criteria": "Distributions, missingness patterns, outliers, censored or immature periods and selection or survivorship bias are documented per key variable, and plausible confounders for the decision question are listed before any method is chosen.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P3D", "escalate_to": "Analytics lead"},
+      "next": [{"to": 6, "when": "always"}]
+    },
+    {
+      "step": 6,
+      "owner_role": "Lead analyst with method reviewer",
+      "inputs": ["Exploration notes", "Decision brief", "Error cost"],
+      "outputs": ["Analysis plan: method, hypotheses, assumptions, comparison groups and stopping rules"],
+      "completion_criteria": "The chosen method (descriptive, diagnostic, predictive or causal) is justified against the question and data, assumptions are listed with how each will be checked, and for confirmatory or experimental work hypotheses, primary metric and stopping rule are fixed before outcomes are examined.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P3D", "escalate_to": "Analytics lead"},
+      "next": [{"to": 7, "when": "always"}]
+    },
+    {
+      "step": 7,
+      "owner_role": "Independent reviewer (analyst not involved in the build)",
+      "inputs": ["Analysis code and outputs", "Reference figures", "Analysis plan"],
+      "outputs": ["Validation record: reproduction, reconciliation, uncertainty, robustness and alternative explanations"],
+      "completion_criteria": "A reviewer reproduces headline numbers from the versioned code and data; totals reconcile to the reference figures or differences are explained; uncertainty intervals and at least one robustness check are reported; alternative explanations are tested or stated as untested.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P5D", "escalate_to": "Analytics lead"},
+      "next": [
+        {"to": 8, "when": "results reproduced and robust enough for the decision threshold"},
+        {"to": 6, "when": "method is inappropriate or assumptions fail"},
+        {"to": 4, "when": "calculation or data preparation error found"}
+      ]
+    },
+    {
+      "step": 8,
+      "owner_role": "Lead analyst",
+      "inputs": ["Validated results", "Caveats", "Decision brief"],
+      "outputs": ["Recommendation and caveats separating observation, inference and recommendation"],
+      "completion_criteria": "The communication labels each statement as observation, inference or recommendation, states uncertainty in the decision's units, discloses exclusions and data limitations, and uses causal language only where the design supports it.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P2D", "escalate_to": "Analytics lead"},
+      "next": [{"to": 9, "when": "always"}]
+    },
+    {
+      "step": 9,
+      "owner_role": "Decision owner",
+      "inputs": ["Recommendation and caveats", "Options", "Delegated authority"],
+      "outputs": ["Recorded decision with action owner, expected effect, monitoring metric and rollback trigger"],
+      "completion_criteria": "The decision owner records the chosen option (including 'no action'), the action owner, the expected effect size and date, the metric that will be monitored and the threshold at which the action will be reversed or revisited.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Sponsor or body holding decision authority"},
+      "next": [
+        {"to": 10, "when": "decision and monitoring plan recorded"},
+        {"to": 1, "when": "decision owner reframes the question or the options change materially"}
+      ]
+    },
+    {
+      "step": 10,
+      "owner_role": "Decision owner with lead analyst",
+      "inputs": ["Monitoring data", "Archived analysis", "Expected effect"],
+      "outputs": ["Archived reproducible analysis", "Outcome review comparing realised and expected effect"],
+      "completion_criteria": "Code, data snapshot or query with interval, environment and definitions are archived so the analysis reruns to the same result; at the review date realised effect is compared with expected and the gap is attributed to execution, model error or external change.",
+      "on_failure": {"action": "compensate", "max_attempts": 1, "timeout": "P30D", "escalate_to": "Decision owner", "compensation": "If the rollback trigger is breached, reverse or pause the action through its owner and record the reversal; if the analysis cannot be reproduced, mark it non-reproducible in the decision record."},
+      "next": [{"to": "end", "when": "always"}]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Decision framing gate",
+      "after_step": 1,
+      "criterion": "A named decision owner has agreed the decision, options, population, horizon and a quantified action threshold.",
+      "risk_tier": "low",
+      "approval_required": true,
+      "approver": "Decision owner",
+      "rationale": "Only the decision owner can confirm the threshold that makes the analysis decision-relevant; the cost of the gate is a short confirmation.",
+      "conditions": "Always applies; recurring decisions may reuse an approved brief until its options or thresholds change.",
+      "on_reject": 1
+    },
+    {
+      "gate": "Data access and privacy gate",
+      "after_step": 3,
+      "criterion": "Sources are authoritative with lineage, access is approved by the data owner for this purpose, and personal or sensitive data is minimised with privacy review recorded where required.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Data owner; privacy officer when personal, special-category or sensitive data is used",
+      "rationale": "Using data beyond its permitted purpose or without minimisation creates legal and trust harm that cannot be undone after the analysis.",
+      "conditions": "Aggregated non-personal data needs data-owner access approval only; privacy review applies whenever individuals can be identified or inferred.",
+      "on_reject": 3
+    },
+    {
+      "gate": "Data quality gate",
+      "after_step": 4,
+      "criterion": "Automated blocking checks pass: source reconciliation of counts and totals, grain after joins, null, duplicate and range rules, and freshness within the defined limit.",
+      "risk_tier": "low",
+      "approval_required": false,
+      "approver": "Automated validation; failures routed to data source owner",
+      "rationale": "Deterministic checks are better run by automation every time; a failure blocks progression rather than being waived by a human under deadline pressure.",
+      "conditions": "Failures are non-retryable until the cause is fixed; any waiver requires the decision owner to accept the limitation in writing at the decision commitment gate.",
+            "on_reject": 4
+    },
+    {
+      "gate": "Method commitment gate",
+      "after_step": 6,
+      "criterion": "Method, assumptions, comparison groups and, for confirmatory work, hypotheses, primary metric and stopping rule are fixed and peer-reviewed before outcomes are examined.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Analytics lead or designated method reviewer",
+      "rationale": "Choosing methods after seeing results enables cherry-picking and false positives.",
+      "conditions": "Exploratory analyses may proceed without pre-commitment if results are labelled exploratory and not used alone for high-impact decisions.",
+      "on_reject": 6
+    },
+    {
+      "gate": "Independent validation gate",
+      "after_step": 7,
+      "criterion": "A reviewer not involved in the build has reproduced headline numbers, reconciled them to reference figures and checked uncertainty, robustness and alternative explanations.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Independent analyst reviewer; finance for results that must reconcile to reported figures",
+      "rationale": "Author self-review misses join fan-out, leakage and confounding errors that drive wrong high-impact decisions.",
+      "conditions": "Low-impact, reversible decisions may use a lighter peer check; pricing, credit, workforce, safety and externally reported results always require full independent validation.",
+      "on_reject": 6
+    },
+    {
+      "gate": "Decision commitment gate",
+      "after_step": 9,
+      "criterion": "The decision owner records the chosen action with its owner, expected effect, monitoring metric and rollback trigger, explicitly accepting stated caveats.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Decision owner within delegated authority",
+      "rationale": "The analysis informs but does not make the decision; accountability for acting on uncertain evidence sits with the authorised owner.",
+      "conditions": "Always applies; decisions beyond the owner's authority go to the body holding it.",
+      "on_reject": 8
+    },
+    {
+      "gate": "Outcome review gate",
+      "after_step": 10,
+      "criterion": "Realised effect is compared with expected at the review date, the analysis is archived reproducibly, and lessons on metrics or methods are fed back to metric owners.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Decision owner",
+      "rationale": "Without outcome review, forecast and causal errors repeat unnoticed in later decisions.",
+      "conditions": "Review date is set at the decision commitment gate; reversible minor decisions may be reviewed in a periodic batch.",
+      "on_reject": 10
+    }
+  ],
+  "exception_handling": [
+    "Results contradict ledger or officially reported figures -> stop distribution, reconcile with finance before any recommendation -> lead analyst with finance",
+    "Pressure to reach a predetermined conclusion or to drop unfavourable segments -> record the request, keep full results, escalate to analytics lead and sponsor -> analytics lead",
+    "Metric definition changes mid-analysis -> version the change, rerun affected outputs, annotate trends -> metric owner",
+    "Small-cell or re-identification risk in outputs -> suppress or aggregate before sharing -> privacy owner",
+    "Monitoring shows rollback trigger breached -> reverse or pause the action and record the reversal -> action owner",
+    "Upstream data incident discovered after decision -> assess whether conclusions change, notify decision owner -> data source owner"
+  ],
+  "agent_permissions": {
+    "may": [
+      "draft decision briefs, metric definitions and analysis plans",
+      "run reproducible queries and transformations on approved data within granted access",
+      "execute validation checks and report failures",
+      "produce analyses and charts with explicit uncertainty and caveats",
+      "archive analysis code and metadata"
+    ],
+    "must_not": [
+      "request, broaden or use data access beyond the approved purpose",
+      "change published metric definitions without owner approval",
+      "act as the independent validator of its own analysis",
+      "present correlational results as causal or omit exclusions and caveats",
+      "make or execute the business decision"
+    ]
+  },
+  "completion_record": [
+    "decision brief with owner and action threshold",
+    "metric definition versions",
+    "data lineage, access approvals and privacy review",
+    "validation check results and source reconciliation",
+    "analysis plan and any deviations",
+    "independent validation record",
+    "recommendation with caveats as communicated",
+    "recorded decision, monitoring metric and rollback trigger",
+    "archived code and data references",
+    "outcome review: realised vs expected"
+  ]
+}

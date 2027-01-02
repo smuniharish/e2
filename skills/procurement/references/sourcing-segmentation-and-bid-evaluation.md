@@ -66,10 +66,10 @@ Three bids pass every gate.
 | B | 389,000 | 10.00 | 6.4 | 8 | 5 | 5 |
 | C | 455,000 | 8.55 | 9.0 | 6 | 7 | 8 |
 
-Price score for A = 389,000 / 412,000 x 10 = 9.44. Weighted total for A:
+Price score for A = 389,000 / 412,000 x 10 = 9.4417 (shown rounded as 9.44; totals use the unrounded score). Weighted total for A:
 
 ```text
-(35 x 9.44 + 30 x 8.2 + 15 x 7 + 10 x 8 + 10 x 6) / 10 = 82.15 out of 100
+(35 x 9.4417 + 30 x 8.2 + 15 x 7 + 10 x 8 + 10 x 6) / 10 = 82.15 out of 100
 ```
 
 | Bidder | Weighted total (35/30/15/10/10) | Rank | Sensitivity total (50/15/15/10/10) | Rank |

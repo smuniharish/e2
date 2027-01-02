@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Retain records and track control deficiencies and remediation.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Close scope gate:** accounting framework and edition, entities, period, materiality and reporting deadlines are confirmed, and the close calendar names a preparer, a different reviewer, due time and evidence for every task before period end.
+- **Interface completeness gate:** record counts and amounts from every subledger and bank feed agree to ledger postings at period-end cut-off, and inactive or unmapped accounts received no postings.
+- **Reconciliation review gate:** every in-scope balance-sheet account is reconciled and reviewed by someone other than the preparer; suspense and clearing balances are zero or itemized and aged; intercompany pairs agree before elimination.
+- **Journal approval gate:** every manual, top-side and estimate journal has support, a preparer different from the approver, and controller review where it exceeds the defined threshold or is high-risk.
+- **Statement sign-off gate:** material judgments, estimates, going-concern assessment, subsequent events and disclosures are reviewed and approved by the controller and CFO, with qualified accounting or tax review where treatment is uncertain, before the period is locked and statements are released.
+- **Deficiency remediation gate:** control deficiencies are rated against the published scale, significant ones are reported to the audit committee, and remediation is closed only after an independent retest.
 
 ## Specialist skills to load
 - `finance-accounting`
@@ -70,7 +71,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Unsupported journals; late reconciliations; spreadsheet control gaps; mixing management estimates with facts.
+- Journals posted without support, or approved by the person who prepared them.
+- Reconciliations completed after sign-off, or reconciling differences plugged to suspense and never cleared.
+- Spreadsheet calculations for accruals and estimates with no version control, input checks or independent recalculation.
+- Management estimates presented as if they were measured facts, without stated assumptions or sensitivity.
+- Intercompany differences eliminated by plugging rather than resolved in transaction currency.
+- Periods reopened informally, so post-close adjustments bypass review.
+- Control deficiencies closed on a management status update instead of retest evidence.
 
 
 ## Agent and automation boundaries

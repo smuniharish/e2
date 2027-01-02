@@ -33,11 +33,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 9. Capture lessons from incidents, projects and customer feedback.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Performance gap gate:** the business owner confirms a measurable gap with baseline and that knowledge or skill, not process, tooling or incentives, is a material cause.
+- **Authoritative source gate:** every source is current and controlled or expert-attributed, and the policy owner resolves source conflicts before content is written.
+- **Content validation gate:** a reviewer independent of the author confirms accuracy, representative users succeed at the task, accessibility passes and confidentiality and usage rights are cleared.
+- **Publication and retrieval gate:** before release into workflow tools or AI retrieval, permissions are enforced in every index, superseded versions are excluded and retrieval evaluation meets agreed thresholds.
+- **Competence sign-off gate:** a qualified assessor signs off competence from assessed performance, recording evidence and expiry for regulated tasks.
+- **Content freshness gate:** an automated check confirms no published item is past its review date, unowned or coexisting with a newer version in search or AI indexes.
 
 ## Specialist skills to load
 - `knowledge-management`
@@ -66,7 +67,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Wiki dumping; no content owner; training attendance as competence; conflicting instructions.
+- **Training as the default fix:** a course is built for a gap caused by an unclear process or poor tool; classify causes first.
+- **Wiki dumping:** bulk-migrated, unreviewed pages bury the validated answer and contradict each other.
+- **No content owner:** articles decay after the author moves on; nobody acts on flags or review dates.
+- **Training attendance as competence:** completion records stand in for assessed performance, including on regulated tasks.
+- **Conflicting instructions:** the knowledge base restates a policy that has since changed instead of linking to the controlled source.
+- **Stale or unrestricted AI corpus:** assistants retrieve superseded or restricted content because indexes ignore freshness and permissions.
 
 
 ## Agent and automation boundaries

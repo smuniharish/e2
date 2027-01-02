@@ -83,6 +83,12 @@ Never upload personal data to an advertising platform, enrichment vendor or AI t
 - **Unreviewed admin access** and personal API keys in automation.
 - **Silent integration failures** -> missing leads and stale suppression.
 
+## Failure and recovery
+- **Send or audience upload reached people who should have been suppressed**: pause remaining sends and audience syncs, remove the audience from ad platforms, record who received what and why the control failed, and escalate to the privacy owner, who decides on any notification; a delivered message cannot be recalled.
+- **Consent sync failure**: treat affected records as not consented for the purpose until sync is restored and reconciled against the consent store; replay missed withdrawals before any new send.
+- **Non-conforming tags found after launch**: correct the links for the remaining flight; analytics data already collected is usually not rewritten, so map the bad values in reporting and note the gap rather than editing historical data silently.
+- **Bad bulk update, merge or import in the CRM**: stop the job, restore from the pre-change export or the platform's restore function, and check whether merged records can be unmerged; take an export before any bulk change, because some merges and deletions are irreversible.
+
 ## Escalation and limitations
 Escalate legal interpretations of consent, legitimate interest, cross-border transfer and advertising rules to privacy or legal counsel; security issues with tools or integrations to security; definition disputes to the revenue or analytics owner. This skill gives operational patterns, not legal advice.
 

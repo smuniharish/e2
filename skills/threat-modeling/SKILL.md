@@ -146,6 +146,8 @@ Threat models themselves are sensitive: they describe weaknesses and unmitigated
 ## Escalation and limitations
 Escalate to a qualified security architect when the system handles regulated data, payments, safety functions, cryptographic protocol design, or multi-tenant isolation at scale, or when a residual High risk would be accepted. A threat model reduces unknowns but cannot prove the absence of threats; it is bounded by the modellers' knowledge and the accuracy of the architecture inputs.
 
+If modelling shows that a High threat is likely exploitable in a running system today, treat it as a vulnerability, not a register entry: report it through the organisation's vulnerability or incident process (`vulnerability-management`, `security-incident-response`) the same day, restrict the details to people who need them, and do not try to prove it against production without written authorisation from the system owner. If a mitigation later fails its verification or is bypassed, reopen the threat, restore its previous rating and add a compensating control or detection until the fix is verified. Risk acceptances expire; re-approve or re-treat them when they lapse or when a precondition changes.
+
 ## Expected output
 - Scoped DFD (diagram-as-code preferred) with trust boundaries and entry points.
 - Threat register with category, abuse case, tactic/technique tag, rating, controls, treatment, owner and verification.

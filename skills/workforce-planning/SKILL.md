@@ -99,9 +99,10 @@ Plan summary table (per segment and quarter): demand FTE, supply FTE, gap, plann
 - **Plan disconnected from budget** -> unfunded plans -> joint HR-finance sign-off.
 - **Redundancy as default lever** -> lost capability and fairness risk -> redeployment and reskilling first; legal review.
 - **Personal data overexposure** -> privacy risk -> aggregate where possible; restrict named succession data.
+- **Individual flight-risk or performance scores driving decisions** -> unfair or unlawful outcomes and loss of trust -> use predictive models at segment level for planning; any individual-level scoring needs privacy, legal and bias review before use.
 
 ## Escalation and limitations
-Escalate restructuring, redundancy, transfers of undertakings, collective consultation and worker classification questions to employment counsel; budget conflicts to finance leadership; significant workforce risks to the risk owner. Forecasts are uncertain; present ranges, not certainties.
+Escalate restructuring, redundancy, transfers of undertakings, collective consultation and worker classification questions to employment counsel; budget conflicts to finance leadership; significant workforce risks to the risk owner. Forecasts are uncertain; present ranges, not certainties. The workforce plan and its cost are approved by the accountable executive with joint HR and finance sign-off; hiring freezes, reductions, redeployments and any communication to employees or their representatives need that approval plus counsel review where jurisdiction requires it. The agent prepares analysis and options only. Reversible actions (contingent labour, staged hiring) can be adjusted when a trigger fires; redundancies and dismissals are effectively irreversible, so they need the strongest evidence and approval.
 
 ## Expected output
 - Segmentation and critical-role list.

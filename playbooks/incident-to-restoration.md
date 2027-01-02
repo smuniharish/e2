@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Run blameless review, identify systemic causes and track corrective actions to closure.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Severity declaration gate:** severity is assigned from documented impact criteria, a single incident commander is named, and the major-incident procedure is invoked whenever its thresholds are met; any later downgrade is a recorded decision.
+- **Notification duty gate:** safety, personal-data, sector-regulator and contractual notification duties are assessed with the awareness time recorded, and each notification is made, or a decision not to notify is recorded with its rationale, by the designated owner.
+- **External statement gate:** customer, public and regulator statements state verified facts and the next update time, and any statement about cause, data exposure, liability or compensation is approved by communications and legal before release.
+- **Emergency change gate:** each restoration action (rollback, failover, repair or workaround) is authorised by the expedited change authority with a backout path, and evidence needed for investigation is captured before destructive steps.
+- **Recovery verification gate:** user-facing service indicators stay within objective for the agreed observation window, data integrity is reconciled, and for security incidents eradication is confirmed before normal operation is declared.
+- **Incident closure gate:** the blameless review is complete, systemic causes are identified beyond individual error, corrective actions have owners and dates in the register, and open causes are transferred to problem management.
 
 ## Specialist skills to load
 - `service-management`
@@ -69,7 +70,14 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Premature root-cause claims; unsafe fixes; blame; loss of evidence; closing without verified recovery.
+- **Late or contested command:** several leaders direct responders; name one incident commander at triage and route executive input through that person.
+- **Severity managed for metrics:** incidents are downgraded to protect targets; require documented criteria and a recorded decision for any downgrade.
+- **Missed notification clock:** regulatory or contractual deadlines start at awareness and pass unnoticed; record awareness time and assess duties at step 2.
+- **Loss of evidence:** restarts, re-imaging or log rotation destroy what investigators need; snapshot and preserve before destructive actions.
+- **Unsafe fixes:** untested changes made under pressure widen the outage; prefer tested rollback, failover or flag disable under emergency change authority.
+- **Premature root-cause claims:** an early hypothesis is published as fact; communicate verified facts only and keep hypotheses in the decision log.
+- **Closing without verified recovery:** the incident closes when symptoms pause; hold closure until indicators stay within objective for the observation window.
+- **Blame and shallow review:** analysis stops at human error; look for the system conditions that made the error likely and track actions to verified closure.
 
 
 ## Agent and automation boundaries

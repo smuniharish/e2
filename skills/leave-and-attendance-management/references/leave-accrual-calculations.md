@@ -70,3 +70,12 @@ Example: 300 employees, average 4 unused days, average daily cost 210 including 
 | Leaver 30 June, upfront 25, taken 15 | Exit | -2.50 |
 | Monthly rounding drift | 12 x round(2.0833, 2) | 24.96 shows the drift risk |
 | Leave year change or migration | Old and new year | Balance preserved, no double grant |
+
+## 10. Correcting calculation errors
+When a rule or configuration error is found after balances have been issued or paid:
+1. Freeze further automated adjustments for the affected rule; do not overwrite balances in place.
+2. Recalculate every affected worker from source data (dates, FTE history, leave taken) under the corrected rule, including leavers in the period.
+3. Produce a difference schedule: balance corrections, underpaid or overpaid leave pay and payout, and statutory minimum shortfalls.
+4. Underpayments and statutory shortfalls are corrected in the worker's favour; any reduction of a balance already communicated, or recovery of overpaid pay, needs HR and payroll approval and a lawful basis (confirm locally), with notice to the worker before it takes effect.
+5. Post corrections through payroll's retro process with an audit trail, tell affected workers what changed and why, and add the failing case to the test suite.
+Balance increases and back-pay are straightforward to apply; reductions and recoveries can be contested and may be unlawful, so treat them as irreversible in practice until approved.

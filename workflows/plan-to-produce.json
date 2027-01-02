@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "plan-to-produce",
   "title": "Plan to Produce",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,14 @@
   "outcome": "Deliver conforming output at required time and cost while managing capacity, materials and risk.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Demand signals: firm orders, forecast with bias history and replenishment requirements",
+    "Customer service commitments and order priority rules",
+    "Approved bill of materials, routings, specifications and quality plans with current revision",
+    "Inventory position by status (available, hold, quarantine) and open purchase and work orders",
+    "Work-center capacity, labor rosters, tooling and planned maintenance windows",
+    "Supplier lead times and qualified-supplier capacity constraints",
+    "Time-fence policy and authority for schedule changes",
+    "Applicable product safety and regulatory requirements for the output"
   ],
   "roles": [
     {
@@ -47,84 +46,367 @@
     {
       "step": 1,
       "activity": "Validate demand signals, order priorities, forecast bias and service commitments.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Demand planner with sales and operations planning (S&OP) leader",
+      "inputs": [
+        "Order book",
+        "Statistical forecast",
+        "Forecast-accuracy and bias history",
+        "Customer commitments"
+      ],
+      "outputs": [
+        "Demand plan",
+        "S&OP decision minutes"
+      ],
+      "completion_criteria": "One consensus demand plan exists with forecast bias and error measured against recent actuals; censored demand from stock-out periods is flagged; firm orders and committed customers are prioritized by the published rule; S&OP minutes record the executive decision, assumptions and open gaps with owners.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "S&OP executive sponsor"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Translate demand into master schedule and feasible production quantities.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Master scheduler",
+      "inputs": [
+        "Approved demand plan",
+        "Inventory and backlog targets",
+        "Time-fence policy"
+      ],
+      "outputs": [
+        "Master production schedule"
+      ],
+      "completion_criteria": "Master production schedule disaggregates the plan by item and period, respects frozen and slushy time fences, reflects make-to-stock or make-to-order strategy and inventory targets, and every change inside the frozen fence carries a recorded approval.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P2D",
+        "escalate_to": "Production planning manager"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Check capacity, labor, tooling, maintenance windows and material availability.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Capacity planner with maintenance planner and production supervisors",
+      "inputs": [
+        "Master production schedule",
+        "Routings",
+        "Labor rosters",
+        "Maintenance schedule",
+        "Tooling status"
+      ],
+      "outputs": [
+        "Capacity plan",
+        "Overload resolution decisions"
+      ],
+      "completion_criteria": "Rough-cut load on each key resource and the constraint is compared with demonstrated capacity net of planned maintenance and labor shrinkage; each overload has a recorded decision (leveling, overtime, alternate routing, subcontracting or schedule change) with approver; tooling availability is confirmed for the horizon.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P3D",
+        "escalate_to": "Operations manager"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "load is within capacity or every overload has an approved resolution"
+        },
+        {
+          "to": 2,
+          "when": "overload cannot be resolved and the master schedule must change"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Run material requirements and resolve shortages, substitutions and supplier risks.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Material planner with buyer and manufacturing engineer",
+      "inputs": [
+        "Capacity-checked schedule",
+        "BOM",
+        "Inventory position by status",
+        "Open supply orders",
+        "Supplier risk signals"
+      ],
+      "outputs": [
+        "Material plan",
+        "Shortage and substitution log"
+      ],
+      "completion_criteria": "MRP netting uses inventory position with quarantined and held stock excluded; exception messages (past-due, expedite, cancel) are actioned; each shortage inside lead time is resolved, rescheduled or escalated; any substitution or deviation has a controlled engineering and quality approval referenced in the log.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 2,
+        "timeout": "P2D",
+        "escalate_to": "Supply chain manager"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "material available or approved substitution in place for the release window"
+        },
+        {
+          "to": 2,
+          "when": "shortage cannot be resolved within lead time and orders must be rescheduled"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Release controlled work orders, routings, specifications and quality plans.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Production planner with quality engineer",
+      "inputs": [
+        "Material plan",
+        "Approved document revisions",
+        "Kit and tooling check",
+        "Gauge calibration status"
+      ],
+      "outputs": [
+        "Released work orders",
+        "Work instructions and quality plan at point of use"
+      ],
+      "completion_criteria": "Each released work order references the current approved revision of BOM, routing, drawing or specification and quality plan; the pre-release kit check confirms materials, tooling and calibrated gauges; work instructions at the workstation match the released revision.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 1,
+        "timeout": "P1D",
+        "escalate_to": "Quality manager"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Execute production with traceability, work instructions and process controls.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Production supervisor and trained operators",
+      "inputs": [
+        "Released work orders",
+        "Control plan",
+        "Work instructions",
+        "Lot or serial identifiers"
+      ],
+      "outputs": [
+        "Production records with traceability",
+        "SPC and process-control records"
+      ],
+      "completion_criteria": "Operation completions are recorded against the work order with operator, equipment, material lots and timestamps; control-plan checks and SPC on special characteristics are recorded at the defined frequency; any out-of-control signal triggered the reaction plan and containment record.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 1,
+        "timeout": "PT2H",
+        "escalate_to": "Quality manager",
+        "compensation": "On an out-of-control or safety signal, stop the operation, quarantine all product made since the last good check, record the affected lots and hand the suspect quantity to nonconformance review before restarting."
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Inspect and test outputs; segregate nonconforming product and manage disposition.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Quality inspector with material review board",
+      "inputs": [
+        "Produced lots",
+        "Inspection and test plan",
+        "Acceptance criteria"
+      ],
+      "outputs": [
+        "Inspection record",
+        "Nonconformance reports and dispositions"
+      ],
+      "completion_criteria": "Every characteristic in the inspection plan has a recorded result from a capable measurement system; nonconforming units are physically segregated and status-blocked; each nonconformance has a disposition (use-as-is, rework, repair, scrap, return) authorized by the review board, with customer concession where contractually required.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 1,
+        "timeout": "P2D",
+        "escalate_to": "Quality manager"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "lot accepted or all nonconformances dispositioned as scrap, return or use-as-is"
+        },
+        {
+          "to": 6,
+          "when": "disposition is rework or repair under a controlled instruction"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Record yield, scrap, downtime, labor, material consumption and genealogy.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Production supervisor with cost accountant",
+      "inputs": [
+        "Production and inspection records",
+        "Material issues",
+        "Downtime log",
+        "Labor bookings"
+      ],
+      "outputs": [
+        "Yield, scrap and downtime record",
+        "Genealogy record",
+        "Inventory and WIP postings"
+      ],
+      "completion_criteria": "Good quantity, scrap with reason codes, downtime with cause codes, labor hours and material consumption are posted to the work order; component lots link to finished lots so a forward and backward trace test succeeds; inventory and WIP movements reconcile to the work-order quantities with no negative balances.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P2D",
+        "escalate_to": "Plant controller"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Reconcile schedule attainment and constraints; adjust plan with controlled authority.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Production planning manager",
+      "inputs": [
+        "Schedule attainment data",
+        "Constraint performance",
+        "Order status against commitments"
+      ],
+      "outputs": [
+        "Production performance review",
+        "Approved plan adjustments"
+      ],
+      "completion_criteria": "Schedule attainment and on-time completion are computed from transaction data with written definitions; the constraint's losses are quantified; plan adjustments are approved by the authorized owner with impact on customer orders, inventory and cost stated, and affected customers are informed through the order owner.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P5D",
+        "escalate_to": "Operations director"
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "period reviewed and adjustments approved"
+        },
+        {
+          "to": 2,
+          "when": "attainment gap requires replanning within the current horizon"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Feed quality, maintenance, supplier and demand learning back into planning.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Process owner (operations) with quality, maintenance, procurement and demand leads",
+      "inputs": [
+        "Performance review",
+        "Quality escapes and Pareto",
+        "Maintenance failure data",
+        "Supplier scorecards",
+        "Forecast error"
+      ],
+      "outputs": [
+        "Parameter and master-data change requests",
+        "Corrective actions with owners"
+      ],
+      "completion_criteria": "Lead times, lot sizes, safety stock and yield factors are updated through change control where actuals diverged beyond tolerance; chronic losses have root-cause actions with owners and effectiveness checks; supplier, maintenance and forecast-bias findings are logged as inputs to the next S&OP cycle.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P30D",
+        "escalate_to": "Operations director"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "always"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Demand plan gate",
+      "criterion": "demand signals are reconciled into one plan with forecast bias measured, firm orders and service commitments prioritized by an agreed rule, and assumptions and gaps decided in the sales and operations planning review.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "S&OP executive sponsor",
+      "rationale": "The demand plan commits capacity, inventory and working capital across functions; an executive decision prevents competing plans.",
+      "conditions": "Monthly S&OP cycle; urgent order insertions between cycles go through the Plan change gate.",
+      "on_reject": "1"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Capacity commitment gate",
+      "criterion": "rough-cut and detailed capacity checks show the master schedule within key-resource capacity, or each overload has an approved decision (leveling, overtime, alternate routing, subcontracting or schedule change); frozen-fence changes have explicit approval.",
+      "after_step": 3,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Operations manager (overtime or subcontracting within budget authority)",
+      "rationale": "Overtime, subcontracting and schedule changes commit cost and affect customer dates.",
+      "conditions": "Each planning cycle; skipped for repeat schedules with no overload and no fence breach.",
+      "on_reject": "2"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Material readiness gate",
+      "criterion": "shortages inside lead time are resolved or rescheduled, and every material substitution or deviation has engineering and quality approval with traceability before work orders are released.",
+      "after_step": 4,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Manufacturing engineer and quality engineer for substitutions; material planner for availability",
+      "rationale": "Undocumented substitutions can create unsafe or noncompliant product and break genealogy.",
+      "conditions": "Approval required whenever a substitution or deviation is proposed; plain availability confirmation without substitution is a planner check.",
+      "on_reject": "4"
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Work order release gate",
+      "criterion": "the work order references the current approved revision of bill of materials, routing, specification and quality plan, and the kit, tooling, gauge calibration and maintenance status are confirmed.",
+      "after_step": 5,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Production planner with quality engineer sign-off for first release of a new revision",
+      "rationale": "Building to a superseded or unapproved revision produces nonconforming product at volume.",
+      "conditions": "Every release; repeat releases of an unchanged revision may rely on an automated revision and kit check with planner confirmation.",
+      "on_reject": "5"
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Product release gate",
+      "criterion": "required inspections and tests are complete with records; nonconforming product is segregated; any use-as-is, rework, scrap or return disposition is authorized by the review board, with customer concession where the contract requires it.",
+      "after_step": 7,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Quality manager or authorized material review board",
+      "rationale": "Releasing nonconforming product creates safety, regulatory and customer exposure that is costly to recall.",
+      "conditions": "Every lot; safety or regulated characteristics require qualified quality approval and may not be dispositioned use-as-is without customer or regulator acceptance.",
+      "on_reject": "7"
+    },
+    {
+      "gate": "Plan change gate",
+      "criterion": "schedule changes that breach time fences or alter customer commitments are approved by the authorized planning owner with the impact on orders, inventory and cost stated.",
+      "after_step": 9,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Production planning manager; commercial owner where customer dates change",
+      "rationale": "Informal changes cause schedule nervousness, expediting and broken promises.",
+      "conditions": "Applies to changes inside the frozen fence or affecting committed orders; changes outside the fences follow normal MPS maintenance.",
+      "on_reject": "9"
     }
   ],
   "specialist_skills": [
@@ -165,35 +447,41 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Suspect product may have shipped -> trace affected lots forward through genealogy, place stock on hold, notify customers via quality per contract -> Quality manager",
+    "Safety or regulatory characteristic not capable -> stop production of affected items, contain, escalate to qualified engineering and quality -> Quality manager",
+    "Critical supplier shortage affects customer commitments -> evaluate approved alternates, reschedule, inform order owners -> Supply chain manager",
+    "Unplanned failure of the constraint resource -> invoke maintenance priority, reschedule around the constraint, update capacity plan -> Maintenance manager",
+    "Master-data error (BOM, routing, lead time) invalidates planning -> freeze affected releases, correct through change control, rerun MRP -> Production planning manager",
+    "Request to release an unapproved revision under schedule pressure -> refuse release; route to engineering change approval -> Quality manager",
+    "Operator safety incident -> stop, make safe, report per safety procedure before resuming -> Site safety lead"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "Measure forecast bias and error and flag censored demand",
+      "Run rough-cut capacity and MRP calculations and highlight exceptions",
+      "Recompute sample MRP records and parameters for verification",
+      "Check work-order revisions against the approved document register",
+      "Compute yield, scrap, OEE and schedule attainment from transaction data with stated assumptions",
+      "Draft S&OP packs, performance reviews and corrective-action proposals"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "Release work orders or change schedules inside the frozen fence",
+      "Approve material substitutions, deviations or nonconformance dispositions",
+      "Release quarantined or held product",
+      "Change BOMs, routings or planning parameters without change control",
+      "Commit delivery dates to customers",
+      "Override process-control reaction plans or safety stops"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "Demand plan version and S&OP decisions",
+    "Master production schedule with fence-change approvals",
+    "Capacity plan and overload decisions",
+    "Material plan with shortage and substitution approvals",
+    "Work orders with released revisions",
+    "Inspection records, nonconformances and dispositions",
+    "Yield, scrap, downtime and genealogy records",
+    "Production performance review and approved plan adjustments",
+    "Parameter changes, corrective actions and open risks"
   ]
 }

@@ -17,7 +17,8 @@ Skill files do not cite sources. Provenance is kept in the evidence layer instea
 - [evidence/source-registry.yaml](evidence/source-registry.yaml): what each source is, its evidence class, and its redistribution status.
 - [evidence/skill-source-map.yaml](evidence/skill-source-map.yaml): which sources informed which skill.
 - [evidence/third-party-sources.yaml](evidence/third-party-sources.yaml): for each third-party source, its licence, the licence evidence, the material actually inspected, how it was treated, and the skills it informed.
-- [evidence/external-audit/](evidence/external-audit/): per-file inspection records for external skill repositories, at the recorded commit. A licence recorded there is an observation, not legal advice; uncertain licences are flagged for human review.
+- [evidence/external-audit/](evidence/external-audit/): per-file inspection records for external skill repositories, at the recorded commit. A licence recorded there is an observation, not legal advice; uncertain licences are flagged for human review. Licence files below a repository root are listed per audit, because the root licence may not cover every file.
+- [evidence/external-discovery.json](evidence/external-discovery.json): repositories found but not yet inspected. Nothing from them has been used; candidates with unclear, copyleft, share-alike or nested licences are flagged for human review before any inspection.
 
 ## Licences of the sources
 

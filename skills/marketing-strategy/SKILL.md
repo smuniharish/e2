@@ -103,6 +103,7 @@ Decide which customers to serve, what value to offer them, through which channel
 ## Escalation and limitations
 - Escalate large budget shifts, new market entry and changes affecting brand or legal exposure to the budget owner and legal.
 - Escalate targeting involving children, sensitive data, health, financial products or political content to legal and privacy specialists.
+- Recovery: if a live claim is found to be unsubstantiated or non-compliant, pause the affected placements, notify the claim owner and legal, and correct or withdraw it before relaunch. If an experiment is compromised (tracking break, contamination between test and control, concurrent campaign change), stop it, record why, and do not reuse its estimate. Reverse a budget shift that underperforms in steps, keeping a holdout so the reversal itself can be measured.
 - Models and experiments estimate effects with uncertainty; this skill cannot guarantee future returns or remove the need for judgement.
 
 ## Expected output

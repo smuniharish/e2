@@ -138,6 +138,8 @@ Removal steps, each followed by a test run:
 4. Delete the registry and the unused interface once no references remain; use `dead-code-and-lifecycle` checks if the registry was part of a published API.
 5. Record the revisit trigger: "introduce a format interface when a second export format is a committed requirement".
 
+If any step breaks a test or a consumer, revert that step alone and investigate before continuing; do not push later steps on top of a failing one.
+
 What was removed: a mutable global registry (shared state across tests), a string-keyed lookup that could fail at runtime, an interface with one implementation, and two concepts a reader had to learn. What was kept: the behaviour, the tests and a clear seam (a function) that can be wrapped later.
 
 ## 5. When complexity is the right answer

@@ -67,6 +67,13 @@ Covers configuration, pricing mechanics, approvals, quote documents, versioning 
 ### Price changes
 Introduce price changes with an effective date in the future, decide explicitly whether open quotes are honoured until expiry, and never edit a price book entry in place; end-date it and create a new one so historical quotes remain reproducible.
 
+### Correcting errors
+| Situation | Recovery |
+|---|---|
+| Quote sent with an error, not yet accepted | Withdraw it, tell the customer, and issue a new quote version that re-runs approvals; keep the withdrawn version |
+| Error found after acceptance | Do not edit the accepted quote, contract or order; raise an amendment or corrective quote through legal and finance, treated as a potential contract modification |
+| Quote-to-order integration failed part-way | Retry idempotently with the acceptance key, then reconcile quote, order and billing records before any manual fix |
+
 ### When to involve accounting before approval
 Involve accounting when a quote contains any flagged revenue-recognition fact, when it amends a live contract, or when the commercial value is above an agreed threshold. Do not ask sellers to restructure deals to achieve an accounting outcome; that decision belongs to finance leadership with accounting advice.
 

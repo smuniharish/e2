@@ -138,4 +138,4 @@ dr.exactly.once.source.support=enabled
 | Supported APIs | `kafka-cluster.sh api-versions` (4.4) | Matches client expectations |
 | Group state | `kafka-consumer-groups.sh --describe --group g --state` | Stable, expected members |
 
-Partition reassignment: generate with `kafka-reassign-partitions.sh --generate`, review, execute with `--throttle` to limit replication bandwidth, `--verify` until complete (which also removes throttles).
+Partition reassignment: generate with `kafka-reassign-partitions.sh --generate`, save the "current partition replica assignment" it prints as the rollback plan, review, execute with `--throttle` to limit replication bandwidth, `--verify` until complete (which also removes throttles). If the move overloads brokers, `--cancel` with the same reassignment file stops in-progress moves; partitions already moved stay moved until the saved assignment is executed back.

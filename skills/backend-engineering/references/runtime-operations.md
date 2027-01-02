@@ -140,3 +140,12 @@ CREATE POLICY tenant_isolation ON orders
 - **Queue lag grows**: compare processing rate with arrival rate; look for a poison message, a slow downstream, or concurrency capped below need; check for repeated redeliveries of the same IDs.
 - **Intermittent duplicates**: correlate message IDs and idempotency keys in logs; look for lease expiry, client timeouts shorter than server processing, and retries in both the client library and application code.
 - **Memory growth**: unbounded in-process caches, request bodies read fully into memory, or result sets loaded without limits; use bounded caches and streaming.
+
+## Failure recovery
+
+code and configuration changes roll back by redeploying the previous artifact or flipping the flag; schema changes stay reversible only when done as expand-migrate-contract, with the destructive contract step (dropping columns or tables) run last, after a verified backup. DLQ messages are re-driven after a fix; a mistaken bulk update needs a compensating change from an audit trail or backup. External side effects already emitted (charges, emails, webhooks) cannot be recalled - issue compensating actions (refund, correction notice) through the owning process and record the incident.
+
+## Health endpoints
+
+- `GET /livez` -> 200 if the process can still make progress (event loop or worker pool responsive). No dependency checks: a database outage must not restart every instance.
+- `GET /readyz` -> 200 only when startup is complete, the process is not draining, and critical dependencies are reachable (cached check, short timeout). 503 during drain.

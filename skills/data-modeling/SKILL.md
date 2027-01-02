@@ -164,6 +164,7 @@ SCD type 2 load SQL, lakehouse maintenance and layering conventions are in the r
 - Totals differ between two dashboards: compare grain, filters, dimension versions (as-is versus as-was) and time zone of date keys.
 - Fact load drops rows: inner join to a dimension with a missing member; switch to lookup with unknown member and alert.
 - Type 2 dimension grows explosively: a frequently changing attribute is versioned; move it to type 1, a mini-dimension or a snapshot.
+- Wrong history or a grain change already published: build the corrected model as a new version alongside the current one, replay source changes in chronological order so SCD type 2 validity ranges are rebuilt correctly, reconcile totals against the old version and the source, and switch consumers only after the owner signs off; keep the prior version until the switch is validated. An insert-only fact load (`ON CONFLICT DO NOTHING`) does not correct rows that changed at source; use a merge or partition overwrite for restatements.
 
 ## Security, reliability and performance
 - Classify columns; keep direct identifiers out of broadly shared marts or mask them; prefer surrogate keys in facts.

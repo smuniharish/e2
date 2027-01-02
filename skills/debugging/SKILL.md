@@ -11,6 +11,10 @@ Find and explain root causes using reproducible evidence rather than patching sy
 ## When to use
 Use for defects, incidents, flaky tests, performance regressions, unexpected behavior and production diagnostics. Use it especially under time pressure, when a "quick fix" seems obvious, or when earlier fixes did not work.
 
+Do not use it to coordinate a live incident (`incident-management`), to run a systemic post-incident analysis across teams (`root-cause-analysis`) or to investigate suspected compromise (`security-incident-response`); use it inside those efforts for the technical diagnosis.
+
+Production diagnostics need authorization: attaching a debugger or profiler to production processes, taking heap or core dumps, enabling verbose or payload logging, and replaying production data all require approval from the service owner. Dumps and captured payloads may contain secrets and personal data; store them access-restricted and encrypted, redact before sharing, and delete them when the investigation closes.
+
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.
 

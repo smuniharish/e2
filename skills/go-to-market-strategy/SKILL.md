@@ -101,6 +101,7 @@ Get an offering to the customers who need it, through a route that can reach and
 - **Ignoring local requirements** in new geographies. Fix: market-specific legal, tax and language checks.
 - **Over-promising roadmap** to close launch deals. Fix: approved roadmap language.
 - **No kill criteria**. Fix: review thresholds to scale, adjust or withdraw.
+- **Launch has to be halted** (defect, compliance problem, readiness collapse). Fix: pause paid campaigns and new sign-ups or orders first, honour commitments already made to customers, tell sales, support and partners what to say, and re-gate before relaunch. Campaign pauses and staged rollouts are reversible; public announcements, published prices and signed contracts are not, so get approval before those steps.
 
 ## Escalation and limitations
 - Escalate launches in regulated sectors, new jurisdictions, products affecting safety, health, finance or children to legal and compliance before announcement.

@@ -10,7 +10,8 @@
     "root_licence_files": [],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": true,
-    "notes": "Treated as all rights reserved; concepts only."
+    "notes": "Treated as all rights reserved; concepts only.",
+    "nested": []
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -111,7 +112,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: React-specific view-transition lifecycle, placement, type mapping, shared elements, fallbacks, and reduced-motion handling.",
       "e2_references": [],
-      "evidence": "Read full body: When to Animate, Availability, Implementation Workflow, Core Concepts, Shared Elements, Common Patterns, Accessibility; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: When to Animate, Availability, Implementation Workflow, Core Concepts, Shared Elements, Common Patterns, Accessibility; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "View transitions affect usability and motion sensitivity.",
+      "acceptance_criteria": [
+        "frontend-engineering adds view-transition lifecycle and fallback guidance",
+        "Reduced-motion handling is required",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "frontend-engineering",
+        "accessibility-engineering"
+      ],
+      "owner_role": "Frontend lead"
     },
     {
       "path": "skills/vercel-cli-with-tokens/SKILL.md",
@@ -160,7 +173,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: A repeatable checklist-based review with concise file-and-line findings and a pinned source version.",
       "e2_references": [],
-      "evidence": "Read full body: How It Works, Guidelines Source, Updating the Guidelines, Usage; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: How It Works, Guidelines Source, Updating the Guidelines, Usage; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "A repeatable checklist review gives consistent UI findings.",
+      "acceptance_criteria": [
+        "accessibility-engineering or frontend-engineering adds a checklist-based UI review",
+        "Findings cite file and line with a pinned source version",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "owner_role": "Frontend lead"
     },
     {
       "path": "skills/writing-guidelines/SKILL.md",
@@ -177,5 +202,17 @@
       "e2_references": [],
       "evidence": "Read full body: How It Works, Guidelines Source, Usage; E2 check: skills/README.md catalogue only"
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "partial",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "needs-human-review",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

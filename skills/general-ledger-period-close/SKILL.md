@@ -60,7 +60,7 @@ Never backdate or post unsupported journals to meet targets. Material judgements
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Treat journal approval, reconciliation review, period lock and access to posting as control activities supported by IT general controls, monitor them, and report deficiencies promptly to those who can correct them.
 - **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
@@ -88,6 +88,10 @@ Never backdate or post unsupported journals to meet targets. Material judgements
 - Unexplained suspense growing month on month -> clearing rules, owner and aging thresholds.
 - Period reopened informally -> reopen requires approval and is logged; re-lock verified.
 - Flux explanations that restate the number ("increased due to higher costs") -> require driver and evidence.
+
+## Failure recovery
+- Error found after lock: assess materiality with the controller, then either reopen under the logged reopen control or correct in the next period with disclosure as policy and framework permit; post reversing or correcting journals, never delete entries.
+- Failed interface or partial subledger load: stop dependent close tasks, reconcile control totals to identify missing or duplicated records, reload or correct through the interface, and re-agree totals before continuing.
 
 ## Escalation and limitations
 Escalate to the controller or CFO: potential material misstatement, prior-period error, unreconciled material difference, suspected fraud or journal override, events after the period that may adjust, disagreements on estimates, and any request to bypass close controls. This skill cannot conclude on accounting treatment or certify financial statements.

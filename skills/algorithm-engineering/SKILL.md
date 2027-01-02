@@ -125,6 +125,7 @@ The small value range forces duplicates; k ranges past len(xs) to cover the boun
 - **Custom structure where the library has one** -> bugs and maintenance cost -> use the standard implementation unless a measured need exists.
 - **Stack overflow from recursion** on deep input -> convert to an explicit stack or bound depth.
 - **Overflow and precision** -> 32-bit index or sum overflow, float accumulation error -> wider types, checked arithmetic, compensated summation; route numerics to `numerical-methods`.
+- **Replacement algorithm misbehaves in production** -> an input shape or scale the tests missed -> ship the new path behind a switch, run it in shadow against the old one and compare outputs before cutover, and keep the old path until the comparison is clean; switching back is then recoverable. Where the algorithm's output is persisted or acted on (records merged or deleted by deduplication, re-ranked orders already fulfilled), run it first in report-only mode, keep a restorable copy of affected data, and obtain the data owner's approval before the destructive run.
 
 ## Escalation and limitations
 Escalate when correctness must be guaranteed for safety, security or financial outcomes beyond what testing can show (consider `formal-methods`), when an exact algorithm is computationally infeasible and an approximation changes business meaning, or when cryptographic or randomness quality matters (`cryptography-engineering`). Benchmarks on a development machine do not certify production performance.

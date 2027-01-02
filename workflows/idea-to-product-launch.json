@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "idea-to-product-launch",
   "title": "Idea to Product Launch",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,12 @@
   "outcome": "Move from problem evidence to a launched, supportable product increment with measurable outcomes.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Strategic opportunity or customer problem handed off from strategy-to-execution, with sponsor and objective link",
+    "Named product decision owner and discovery timebox",
+    "Existing evidence: analytics, support tickets, sales and win/loss notes, earlier research",
+    "Research ethics, consent and personal-data handling rules for participant recruitment",
+    "Product, security, privacy, accessibility and release policies that apply to the target market",
+    "Budget and team capacity available for discovery and the first increment"
   ],
   "roles": [
     {
@@ -47,84 +44,373 @@
     {
       "step": 1,
       "activity": "Capture opportunity, target users, jobs, context and constraints.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Product manager with the product decision owner",
+      "inputs": [
+        "Strategic opportunity handoff",
+        "Existing customer and usage evidence"
+      ],
+      "outputs": [
+        "Opportunity brief with problem statement, target users, jobs, constraints and pre-declared decision thresholds"
+      ],
+      "completion_criteria": "The opportunity brief states the user problem without prescribing a solution, names the target segment and job, links to a strategic objective, sets a discovery deadline and records the evidence thresholds for proceed, iterate, pivot and stop before any research starts.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "Product decision owner"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Conduct discovery interviews and triangulate qualitative and quantitative evidence.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "User researcher with the product trio (product, design, engineering)",
+      "inputs": [
+        "Opportunity brief",
+        "Approved research plan, consent form and incentive"
+      ],
+      "outputs": [
+        "Discovery evidence: anonymised interview notes, synthesis by segment, disconfirming evidence, prevalence data"
+      ],
+      "completion_criteria": "Interviews reached recorded saturation in each target segment including non-users and participants with access needs, every participant gave informed consent, and each problem theme shows the count of participants and segments plus any disconfirming cases and supporting quantitative data.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 1,
+        "timeout": "P20D",
+        "escalate_to": "Privacy officer or research ethics reviewer when recruitment involves children, patients, vulnerable people or sensitive data"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Assess desirability, feasibility, viability, usability, accessibility and risk.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Product manager with engineering lead, designer, finance partner and accessibility specialist",
+      "inputs": [
+        "Discovery evidence",
+        "Assumption map",
+        "Feasibility spike results",
+        "Unit-economics estimate"
+      ],
+      "outputs": [
+        "Assessment of desirability, feasibility, viability, usability, accessibility and risk with a proceed, iterate, pivot or stop recommendation"
+      ],
+      "completion_criteria": "The one to three riskiest assumptions have been tested with throwaway prototypes or experiments, each result is compared with its pre-declared threshold, a feasibility spike used real systems or data, and the viability estimate states unit economics with ranges.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Product decision owner"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "the riskiest assumptions met their thresholds and the decision owner chose to proceed"
+        },
+        {
+          "to": 2,
+          "when": "results are mixed and the timebox allows another discovery round"
+        },
+        {
+          "to": 1,
+          "when": "evidence supports a pivot to a different problem or segment"
+        },
+        {
+          "to": "end",
+          "when": "a critical assumption is falsified and no credible pivot exists; record the stop decision"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Define product hypothesis, scope boundaries, non-goals and measurable success criteria.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Product manager",
+      "inputs": [
+        "Proceed decision",
+        "Validated problems and assessment"
+      ],
+      "outputs": [
+        "Product hypothesis with outcome metric, guardrails, scope boundaries and non-goals"
+      ],
+      "completion_criteria": "The hypothesis names one outcome metric whose event, filter and denominator are defined, a measured baseline, a target with a time window, at least one guardrail metric, and an explicit list of non-goals agreed by the decision owner.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "Product decision owner"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Prioritize a thin valuable increment; record assumptions and experiments.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Product manager with the delivery team",
+      "inputs": [
+        "Product hypothesis",
+        "Delivery team effort estimates",
+        "Regulatory, security and accessibility obligations"
+      ],
+      "outputs": [
+        "Prioritised thin increment",
+        "Assumption and experiment log",
+        "Product requirements and roadmap (now, next, later)"
+      ],
+      "completion_criteria": "The first increment is the smallest slice expected to move the outcome metric, its effort range comes from the delivery team, obligations are scheduled as constraints rather than scored, and every remaining assumption has an experiment or owner.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Product decision owner"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Design service journey, architecture, data, security, privacy and operational support.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Architecture lead with security, privacy, accessibility and operations owners",
+      "inputs": [
+        "Thin increment scope",
+        "Quality-attribute scenarios",
+        "Data classification"
+      ],
+      "outputs": [
+        "Service journey",
+        "Architecture decision records",
+        "Threat model",
+        "Privacy assessment",
+        "Support and operations model"
+      ],
+      "completion_criteria": "The service journey covers onboarding, failure and support paths, architecture decisions are recorded with alternatives and consequences, the threat model covers every trust boundary carrying sensitive data, a privacy assessment is completed where personal data is processed, and the support model names who answers and who is paged.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Architecture authority"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Build in increments with test strategy, release controls and feedback instrumentation.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Engineering lead (delivered through requirement-to-verified-delivery)",
+      "inputs": [
+        "Approved design",
+        "Traceable requirements handed to requirement-to-verified-delivery"
+      ],
+      "outputs": [
+        "Increments meeting the definition of done",
+        "Test evidence",
+        "Feature flags and tested rollback",
+        "Outcome and guardrail instrumentation"
+      ],
+      "completion_criteria": "Each increment passes the shared definition of done including automated, accessibility and security tests, the release sits behind a flag or equivalent exposure control with a rehearsed rollback, and the outcome and guardrail metrics emit data in a pre-production check.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P30D",
+        "escalate_to": "Delivery lead"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "the increment is verified"
+        },
+        {
+          "to": 6,
+          "when": "build reveals that a design decision or risk treatment no longer holds"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Prepare pricing/packaging, positioning, enablement, support, legal and operational readiness.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Product marketing manager with pricing, finance, legal, sales enablement, support and operations owners",
+      "inputs": [
+        "Verified increment",
+        "Positioning and claim evidence",
+        "Pricing analysis",
+        "Support runbooks"
+      ],
+      "outputs": [
+        "Approved price and packaging",
+        "Positioning and claim register",
+        "Sales and support enablement",
+        "Legal terms",
+        "Operational readiness evidence"
+      ],
+      "completion_criteria": "Price books carry an effective date and finance has reviewed revenue effects, every external claim has evidence and required legal review in the claim register, support staff have completed enablement with runbooks available, and customer-facing terms are approved for the launch markets.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Product sponsor"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Run launch-readiness review; obtain required approvals and stage rollout.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Release manager with product manager, service owner and support lead",
+      "inputs": [
+        "Launch readiness checklist",
+        "Rollout plan with rings, thresholds and durations"
+      ],
+      "outputs": [
+        "Signed launch readiness record",
+        "Rollout log per ring with health and outcome readings against control"
+      ],
+      "completion_criteria": "The readiness checklist is signed by the named approvers before the first external exposure, and each rollout ring ran for its planned duration with health and guardrail readings compared against a control and within thresholds.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P14D",
+        "escalate_to": "Product sponsor",
+        "compensation": "Disable the flag or roll back to the last known-good version, notify customers already exposed through the support channel, honour any pre-orders, trials or prices already offered, and record the breach before retrying."
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "every ring met its thresholds and general availability is approved"
+        },
+        {
+          "to": 7,
+          "when": "a ring breached a health or guardrail threshold and was rolled back"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Monitor adoption, reliability, customer outcomes and economics; iterate or retire.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Product manager with service owner, customer success and finance partner",
+      "inputs": [
+        "Outcome and guardrail metrics",
+        "Incident and defect records",
+        "Support themes",
+        "Revenue and cost to serve"
+      ],
+      "outputs": [
+        "Post-launch review",
+        "Persevere, iterate, pivot or retire decision",
+        "Updated roadmap and confidence scores"
+      ],
+      "completion_criteria": "At the review date fixed in the hypothesis, adoption, activation, defect and incident rates, customer outcome and unit economics are reported against target with cohort breakdowns, and the decision and its evidence are recorded.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P90D",
+        "escalate_to": "Product decision owner"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "the increment meets its outcome target and moves to steady-state ownership, or a retirement with customer migration is complete"
+        },
+        {
+          "to": 5,
+          "when": "the decision is to iterate with a further increment"
+        },
+        {
+          "to": 2,
+          "when": "the decision is to pivot and new problem evidence is needed"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Discovery decision gate",
+      "criterion": "discovery results are compared with the proceed, iterate, pivot or stop thresholds declared before research began, and the riskiest value, usability, feasibility and viability assumptions have evidence from people who match the target users, including those with access needs.",
+      "after_step": 3,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Product decision owner with an independent reviewer of the evidence",
+      "rationale": "Teams that ran the research are prone to confirmation bias; a decision owner checking against frozen thresholds stops validation theatre before engineering money is spent.",
+      "conditions": "Always applies; a stop decision ends the process and is archived with anonymised evidence for reuse.",
+      "on_reject": "2"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Build investment gate",
+      "criterion": "the product hypothesis has a defined outcome metric with baseline, target and guardrails, the thin increment and its non-goals are agreed, the delivery team has estimated effort, and funding is released for that increment only.",
+      "after_step": 5,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Product sponsor with delegated budget authority",
+      "rationale": "This is the first commitment of engineering capacity and money; staged funding keeps later increments contingent on evidence.",
+      "conditions": "Applies to each new increment; increments funded within an approved product budget tolerance may be approved by the product decision owner.",
+      "on_reject": "4"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Design risk gate",
+      "criterion": "threat model, privacy assessment, accessibility approach and operational support model are complete, and every high risk has a treatment or a named acceptor with an expiry date.",
+      "after_step": 6,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Security owner and privacy officer, with the architecture authority for irreversible design decisions",
+      "rationale": "Security, privacy and accessibility constraints are gates rather than trade-offs, and acceptance of residual high risk needs a named accountable person independent of the delivery team.",
+      "conditions": "Always applies when personal data, payments, safety functions or new trust boundaries are involved; a change confined to existing assessed components may reuse the prior assessment with a recorded check.",
+      "on_reject": "6"
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Claims and pricing gate",
+      "criterion": "price and packaging are approved by the pricing authority after finance review of revenue effects, and every external product claim is recorded with evidence and has passed legal review where comparative, performance, security, health, financial or environmental.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Pricing committee chair with finance, and legal counsel for regulated or comparative claims",
+      "rationale": "Published prices and claims create customer, consumer-protection and revenue-recognition consequences that the product team cannot approve for itself.",
+      "conditions": "Applies before any external publication; internal-only or free beta releases without pricing or public claims record the gate as not applicable.",
+      "on_reject": "8"
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "General availability gate",
+      "criterion": "each staged rollout ring met its pre-declared health and outcome thresholds against a control, rollback was exercised, support and operations confirm readiness, and no Critical or High security finding remains open.",
+      "after_step": 9,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Product sponsor with the service owner",
+      "rationale": "Full exposure is the production change with the widest customer impact; automated ring checks inform the decision but the service owner must accept operational responsibility.",
+      "conditions": "Applies before exposure to all customers; features held at a limited ring behind a flag remain under the ring thresholds without this gate.",
+      "on_reject": "9"
+    },
+    {
+      "gate": "Post-launch outcome gate",
+      "criterion": "adoption, reliability, customer outcome and unit economics are compared with the success criteria at the agreed review date, and a persevere, iterate, pivot or retire decision is recorded; retirement includes customer notice and migration terms reviewed by legal and account owners.",
+      "after_step": 10,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Product decision owner; legal and account owners also approve retirements affecting contracts",
+      "rationale": "Without a recorded outcome decision launches are counted as success by default; retirement touches contracts and customer trust.",
+      "conditions": "Applies at each scheduled review; earlier review is triggered by a guardrail breach or major incident.",
+      "on_reject": "10"
     }
   ],
   "specialist_skills": [
@@ -165,35 +451,41 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Research would involve children, patients, vulnerable people or employees discussing their employer -> block recruitment until ethics and privacy review approve -> User researcher",
+    "Fake-door or pricing experiment proposed for a regulated or safety-related service -> do not run; use concierge or pilot with disclosure instead -> Product manager with legal",
+    "Stakeholder demands a feature with no validated problem -> record it as an unvalidated request and test it in discovery rather than adding scope -> Product manager",
+    "Must-be obligation (regulatory, accessibility, security) discovered during build -> schedule as a constraint and replan the increment, not trade it away -> Product decision owner",
+    "Rollout ring breaches a guardrail -> automatic halt or flag disable, then incident-to-restoration if customers are harmed -> Release manager",
+    "Competitor confidential information offered during research or positioning -> refuse, do not forward, notify legal -> Product marketing manager",
+    "Launch date fixed by an external commitment -> keep date and make scope the variable with a written minimum -> Product sponsor"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "synthesise anonymised research notes and count theme prevalence with participant identifiers",
+      "draft opportunity briefs, hypotheses, assumption maps and experiment cards",
+      "compute outcome metrics from defined events and compare them with thresholds",
+      "maintain the claim register and flag claims lacking evidence",
+      "prepare launch readiness checklists and monitor ring metrics against thresholds",
+      "trigger an automatic rollback or flag disable when a pre-approved threshold is breached"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "recruit or contact research participants without approved consent and ethics review",
+      "move decision thresholds after results are known or report stated intent as demand",
+      "publish product claims, prices or roadmap statements",
+      "expand rollout beyond the approved ring or declare general availability",
+      "accept security, privacy or accessibility risk on behalf of named owners",
+      "use production personal data in prototypes, demos or fixtures"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "Opportunity brief with pre-declared decision thresholds",
+    "Discovery evidence with saturation and consent records",
+    "Discovery decision with confidence and remaining risks",
+    "Product hypothesis, outcome metric definitions and non-goals",
+    "Architecture decision records, threat model and privacy assessment with risk acceptances",
+    "Claim register and pricing approval",
+    "Signed launch readiness record and rollout log per ring",
+    "Post-launch review with persevere, iterate, pivot or retire decision",
+    "Open risks, assumptions and work not performed"
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "incident-to-restoration",
   "title": "Incident to Restoration",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,13 @@
   "outcome": "Protect people and assets, contain harm, restore service safely and learn without blame.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Detection signal: alert, customer report escalated from customer-issue-to-resolution, supplier notice or staff observation",
+    "Documented severity criteria and major-incident thresholds",
+    "On-call roster with incident commander, communications and specialist contacts, including deputies",
+    "Service catalogue entry with service owner, dependencies, objectives and contractual commitments",
+    "Notification duty register: safety, personal-data, sector-regulator and contractual reporting obligations with designated owners",
+    "Runbooks, tested rollback and failover procedures, and continuity plans available out of band",
+    "Emergency change authority and evidence-preservation procedure"
   ],
   "roles": [
     {
@@ -47,84 +45,358 @@
     {
       "step": 1,
       "activity": "Triage severity, scope, safety implications and incident commander authority.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "On-call responder, then incident commander",
+      "inputs": [
+        "Detection signal",
+        "Severity criteria",
+        "Service catalogue entry"
+      ],
+      "outputs": [
+        "Incident record with severity, affected services, scope estimate and named incident commander"
+      ],
+      "completion_criteria": "An incident record exists with a timestamped detection time, a severity chosen against the documented criteria, the affected services and customer population estimated, any safety implication flagged, and one incident commander named who has accepted command.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "PT15M",
+        "escalate_to": "Duty incident manager"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Protect people first; initiate emergency or regulatory notification paths when required.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Incident commander with safety officer and designated legal or compliance owner",
+      "inputs": [
+        "Incident record",
+        "Notification duty register"
+      ],
+      "outputs": [
+        "Safety actions taken",
+        "Notification assessment with awareness time and decision per duty",
+        "Emergency service contacts made where required"
+      ],
+      "completion_criteria": "People at risk have been warned, moved or protected and emergency services called where needed, the awareness time is recorded, and each potentially triggered notification duty has a decision by its designated owner with the deadline that applies.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "PT1H",
+        "escalate_to": "Safety officer for life-safety issues; designated compliance owner or data protection officer for notification duties"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Preserve evidence and logs; avoid destructive troubleshooting and uncontrolled changes.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Technical lead with security incident responder where compromise is possible",
+      "inputs": [
+        "Incident record",
+        "Evidence-preservation procedure"
+      ],
+      "outputs": [
+        "Preserved logs, snapshots, memory captures and configuration state with chain-of-custody notes",
+        "Change freeze on affected components"
+      ],
+      "completion_criteria": "Logs, snapshots or images of affected components are captured to protected storage with hash and custodian recorded before any restart, re-image or log rotation, and non-incident changes to affected components are frozen.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "PT1H",
+        "escalate_to": "Incident commander, who decides whether harm reduction outweighs evidence loss and records the decision"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Establish a shared timeline, roles, communication cadence and decision log.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Incident commander with communications lead and scribe",
+      "inputs": [
+        "Incident record",
+        "On-call roster",
+        "Communication templates"
+      ],
+      "outputs": [
+        "Shared timeline",
+        "Role assignments",
+        "Decision log",
+        "Internal and external update cadence"
+      ],
+      "completion_criteria": "A single shared timeline and decision log are live, the communications lead, scribe and specialist leads are assigned by name, and the next internal and customer update times are published according to severity.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "PT30M",
+        "escalate_to": "Duty incident manager"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Contain impact using reversible, authorized mitigations.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Technical lead under incident commander authority",
+      "inputs": [
+        "Timeline and decision log",
+        "Runbooks",
+        "Overload and degradation controls"
+      ],
+      "outputs": [
+        "Containment actions with authoriser and time",
+        "Impact trend after containment"
+      ],
+      "completion_criteria": "Each containment action (traffic shedding, feature disable, isolation, credential revocation, account suspension) is reversible or explicitly approved as irreversible, is logged with its authoriser, and the impact indicator shows the spread has stopped or the residual spread is explained.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "PT2H",
+        "escalate_to": "Incident commander",
+        "compensation": "Reverse containment actions that caused collateral harm (re-enable features, restore isolated healthy components, reissue revoked credentials to legitimate users) and log the side effects for the customer impact assessment."
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Diagnose hypotheses using evidence; parallelize independent specialist investigations.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Specialist investigators coordinated by the technical lead",
+      "inputs": [
+        "Preserved evidence",
+        "Telemetry, traces and change history",
+        "Supplier status"
+      ],
+      "outputs": [
+        "Hypothesis log with supporting and refuting evidence",
+        "Candidate restoration options"
+      ],
+      "completion_criteria": "Each hypothesis in the log cites the evidence that supports or refutes it, independent investigation threads have named owners and check-in times, recent changes and dependency failures have been checked, and at least one restoration option is ready with its risk stated.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 2,
+        "timeout": "PT4H",
+        "escalate_to": "Incident commander to engage further specialists or the supplier's contractual escalation route"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "a restoration option is ready"
+        },
+        {
+          "to": 5,
+          "when": "new impact or spread requires additional containment"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Restore service through tested rollback, failover, repair or controlled workaround.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Technical lead executing under emergency change authority",
+      "inputs": [
+        "Approved restoration option",
+        "Backout path",
+        "Runbook"
+      ],
+      "outputs": [
+        "Executed restoration change record",
+        "Data reconciliation plan where writes were lost or duplicated"
+      ],
+      "completion_criteria": "The restoration change is executed as approved with start and end times, its backout path remained available throughout, and any data written during failover or degraded operation is identified for reconciliation.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "PT2H",
+        "escalate_to": "Incident commander",
+        "compensation": "Back out the restoration change to the last stable state, reconcile writes lost or duplicated during failover, and record the attempt before selecting another option."
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Verify recovery against customer, safety, security and service-level criteria.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service owner with incident commander and security lead where relevant",
+      "inputs": [
+        "Service-level indicators",
+        "Synthetic checks",
+        "Data integrity checks",
+        "Security eradication checks"
+      ],
+      "outputs": [
+        "Recovery verification record"
+      ],
+      "completion_criteria": "User-facing indicators measured as close to the user as practical stay within objective for the full agreed observation window, data integrity reconciliation is complete or its residual gap is quantified, and for security incidents no persistence or attacker access remains on the evidence available.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "PT4H",
+        "escalate_to": "Incident commander"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "recovery is verified"
+        },
+        {
+          "to": 7,
+          "when": "indicators are not within objective and another restoration option should be tried"
+        },
+        {
+          "to": 6,
+          "when": "the symptom returned, showing the working hypothesis was wrong"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Communicate status and resolution to affected stakeholders.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Communications lead with account owners and designated notification owners",
+      "inputs": [
+        "Recovery verification record",
+        "Customer impact assessment",
+        "Approved statement templates"
+      ],
+      "outputs": [
+        "Resolution notices to customers and internal stakeholders",
+        "Regulatory follow-up reports where required",
+        "Service credit assessment routed to commercial authority"
+      ],
+      "completion_criteria": "Every affected customer segment and internal stakeholder group received a resolution notice with verified facts and what happens next, required regulator follow-ups were submitted by the designated owner within their deadline, and service-credit eligibility is assessed against contracts.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "P1D",
+        "escalate_to": "Communications lead and legal counsel"
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Run blameless review, identify systemic causes and track corrective actions to closure.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Problem manager facilitating a blameless review with responders and service owner",
+      "inputs": [
+        "Timeline and decision log",
+        "Hypothesis log",
+        "Recovery record",
+        "Customer and stakeholder feedback"
+      ],
+      "outputs": [
+        "Post-incident review",
+        "Corrective action register entries",
+        "Problem records for unresolved causes",
+        "Risk and control updates for risk-to-control-assurance"
+      ],
+      "completion_criteria": "The review is held within the agreed period, identifies contributing system conditions beyond individual actions, assigns each corrective action an owner, due date and effectiveness measure, and the risk register owner has acknowledged the incident handoff.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Service owner's line leadership"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "always"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Severity declaration gate",
+      "criterion": "severity is assigned from documented impact criteria, a single incident commander is named, and the major-incident procedure is invoked whenever its thresholds are met; any later downgrade is a recorded decision.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Incident commander (duty incident manager for major incidents)",
+      "rationale": "Severity drives staffing, communication cadence and notification clocks; an alert may propose it automatically, but a human must own the declaration and any downgrade.",
+      "conditions": "Always applies; when the commander cannot be reached within the triage time the duty incident manager assumes command.",
+      "on_reject": "1"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Notification duty gate",
+      "criterion": "safety, personal-data, sector-regulator and contractual notification duties are assessed with the awareness time recorded, and each notification is made, or a decision not to notify is recorded with its rationale, by the designated owner.",
+      "after_step": 2,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Designated legal or compliance owner (data protection officer for personal data; safety officer for safety events)",
+      "rationale": "Notification duties and deadlines are jurisdiction- and sector-specific legal determinations; missing them creates separate regulatory breaches.",
+      "conditions": "Applies when personal data, safety, regulated services or contractual notice clauses may be affected; otherwise the commander records 'not applicable' with reasons and the gate is reviewed at closure.",
+      "on_reject": "2"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "External statement gate",
+      "criterion": "customer, public and regulator statements state verified facts and the next update time, and any statement about cause, data exposure, liability or compensation is approved by communications and legal before release.",
+      "after_step": 4,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Communications lead with legal counsel",
+      "rationale": "Admissions, cause statements and compensation offers can carry legal and contractual consequences; pre-approved status templates keep routine updates fast.",
+      "conditions": "Pre-approved holding and status templates containing only impact, actions and next update time may be released by the communications lead without legal review.",
+      "on_reject": "4"
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Emergency change gate",
+      "criterion": "each restoration action (rollback, failover, repair or workaround) is authorised by the expedited change authority with a backout path, and evidence needed for investigation is captured before destructive steps.",
+      "after_step": 6,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Expedited change authority (incident commander or on-call manager delegate); service owner for data-loss trade-offs",
+      "rationale": "Restoration changes under pressure are a common cause of wider outages and data loss; a single accountable authoriser with a backout path limits that risk without a full change board.",
+      "conditions": "Pre-approved runbook actions such as flag disable or rollback to the last known-good release are authorised by the incident commander alone; failovers that may lose writes need the service owner.",
+      "on_reject": "6"
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Recovery verification gate",
+      "criterion": "user-facing service indicators stay within objective for the agreed observation window, data integrity is reconciled, and for security incidents eradication is confirmed before normal operation is declared.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Service owner with the security incident lead for security events",
+      "rationale": "Declaring recovery stops the response; a premature declaration leaves customers harmed and attackers present.",
+      "conditions": "Always applies; the observation window scales with severity and traffic volume.",
+      "on_reject": "7"
+    },
+    {
+      "gate": "Incident closure gate",
+      "criterion": "the blameless review is complete, systemic causes are identified beyond individual error, corrective actions have owners and dates in the register, and open causes are transferred to problem management.",
+      "after_step": 10,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Problem manager with the service owner",
+      "rationale": "Closure without tracked actions guarantees recurrence; an owner outside the immediate responders checks the review is blameless and complete.",
+      "conditions": "Low-severity incidents with a known error and existing problem record may close with a short review referencing that record.",
+      "on_reject": "10"
     }
   ],
   "specialist_skills": [
@@ -163,35 +435,41 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Life-safety risk -> safety actions and emergency services take priority over service restoration and evidence preservation -> Incident commander with safety officer",
+    "Suspected security compromise or insider involvement -> restrict incident channel membership, involve security incident response, preserve evidence before containment that alerts the attacker -> Security incident lead",
+    "Supplier-caused incident -> engage supplier through the contractual escalation route, record references and supplier commitments in the timeline -> Service owner",
+    "Concurrent incidents compete for the same responders -> duty incident manager sets priority between incidents and records the decision -> Duty incident manager",
+    "Continuity threshold reached (recovery objective at risk) -> invoke business continuity plan and crisis management team -> Incident commander",
+    "Executive directs engineers outside the plan -> route the request through the incident commander and record it in the decision log -> Incident commander",
+    "Customer requests compensation or service credit during the incident -> record and route to commercial authority; make no promise in incident communications -> Communications lead"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "correlate alerts, traces, logs and recent changes and propose severity against documented criteria",
+      "maintain the shared timeline and decision log from responder inputs",
+      "draft status updates from pre-approved templates for human release",
+      "execute pre-approved, reversible runbook actions when the incident commander instructs",
+      "check recovery indicators against objectives and report data integrity reconciliation results",
+      "draft the post-incident review timeline and corrective action entries"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "declare or downgrade severity, or declare recovery",
+      "decide or send regulatory, safety or contractual notifications",
+      "publish statements about cause, data exposure, liability or compensation",
+      "run destructive or irreversible actions (re-imaging, data deletion, failover with possible write loss) without explicit authorisation",
+      "delete, rotate or alter logs and evidence",
+      "attribute fault to individuals in records or summaries"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "Incident record with detection, awareness, containment and restoration times",
+    "Severity decisions including any downgrade and who made it",
+    "Notification assessments, notifications sent and decisions not to notify",
+    "Evidence inventory with custody records",
+    "Timeline and decision log including emergency change authorisations",
+    "Stakeholder updates as released",
+    "Recovery verification record and data reconciliation results",
+    "Post-incident review, corrective action register entries and problem records",
+    "Risk and control handoff acknowledgement, residual risks and work not performed"
   ]
 }

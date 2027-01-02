@@ -59,7 +59,7 @@ Exclusivity: grant only for a defined scope, period and performance conditions, 
 Anti-bribery and competition (jurisdiction-specific; confirm locally): business development involving public bodies, state-owned enterprises, intermediaries or agents carries elevated bribery risk; use due diligence, written agreements, fee justification and payment controls. Do not share or receive competitors' future pricing, bids or strategy in partnership talks; use a clean team or aggregated data when assessment truly requires it.
 
 ## Core practices
-- **Must:** Never offer, promise or give an undue advantage, directly or through an agent, consultant or partner, to an official or decision maker to obtain or retain business; screen intermediaries, justify their fees and control payments.
+- **Must:** Keep the prohibition, but note that private-sector bribery and intermediary controls depend on national law, and register a source for them (for example the OECD 2021 Anti-Bribery Recommendation or applicable national statute).
 - **Should:** Ground plans in a clear description of the business, market analysis, organisation, offering, funding needs and financial projections.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Carry out risk-based due diligence: identify, prevent, mitigate and account for adverse impacts in operations and supply chains.

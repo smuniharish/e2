@@ -26,7 +26,7 @@ Covers in-process and single-host concurrency: threads, tasks, locks, atomics, q
 - Test infrastructure available: race detectors, sanitizers, stress harnesses, deterministic schedulers, CI parallelism.
 
 ## Key concepts
-- **Data race**: two accesses to the same memory location from different threads, at least one a write, with no happens-before ordering between them. In C, C++ and unsafe Rust this is undefined behaviour; in Java and Go it yields unspecified or torn values. Race detectors find these.
+- **Data race**: two accesses to the same memory location from different threads, at least one a write, with no happens-before ordering between them. In C, C++ and unsafe Rust this is undefined behaviour; in Java a racy read may observe a stale value (or a torn value for non-volatile `long`/`double`); in Go, races on multiword values such as slices, interfaces and maps can corrupt memory or crash the program. Race detectors find these.
 - **Race condition**: a correctness bug where the outcome depends on timing, even if every access is synchronized (check-then-act, read-modify-write split across two locked sections, TOCTOU on files). Race detectors usually do not find these; invariants and tests do.
 - **Happens-before**: the partial order created by synchronization (lock release then acquire, atomic release then acquire, thread start/join, channel send then receive). Only effects ordered by happens-before are guaranteed visible.
 - **Atomicity vs visibility vs ordering**: an atomic operation is indivisible; visibility is whether another thread observes the write; ordering is whether surrounding reads and writes can be reordered around it. Locks provide all three for the protected region.
@@ -170,6 +170,7 @@ More patterns, sanitizer commands and a review checklist are in the reference fi
 - Hang: capture all thread or task stacks (for example `jstack <pid>`, SIGQUIT for a Go binary, `py-spy dump --pid <pid>`, or a debugger attach). Look for cycles of threads waiting on locks held by each other, or every pool worker waiting on the same future.
 - Intermittent wrong result: add assertions on invariants at lock release, run under a race detector, then increase contention (more threads, fewer cores via CPU affinity, injected yields) to raise the reproduction rate.
 - Rising latency without CPU saturation: check lock wait time, permit wait time, connection-pool wait time and event-loop lag; queueing is often hidden inside a pool.
+- Race already corrupted production data: contain first (disable the feature flag, drop to a single writer or roll back the release), then use the written invariants to find affected records and their time window, and repair with reviewed, idempotent compensating updates. Duplicated external side effects (payments, emails, messages) cannot be rolled back and need business-owner handling. Data repair and customer-visible remediation need approval from the data or service owner before execution.
 
 ## Security, reliability and performance
 - TOCTOU races on files, permissions or balances are security bugs; use atomic operations at the authority (exclusive-create open flags, conditional database updates).

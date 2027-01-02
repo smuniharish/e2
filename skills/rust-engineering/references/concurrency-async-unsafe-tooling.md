@@ -224,7 +224,7 @@ Workspace with shared dependency versions:
 # Root Cargo.toml (virtual manifest)
 [workspace]
 members = ["crates/core", "crates/cli"]
-resolver = "3"            # virtual workspaces must set it explicitly; "3" matches the edition 2024 default (use "2" for older toolchains)
+resolver = "3"            # set it explicitly in virtual workspaces (Cargo warns otherwise); "3" matches the edition 2024 default (use "2" for older toolchains)
 
 [workspace.package]
 edition = "2024"

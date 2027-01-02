@@ -62,7 +62,10 @@ TIER_RULES = {
 }
 
 def check(tool, args, actor, env):
-    tool.schema.validate(args)                         # raises on invalid arguments
+    try:
+        tool.schema.validate(args)
+    except ValidationError as exc:                     # return a denial the loop can show the model
+        return Denied(f"invalid arguments: {exc}")
     if tool.tier not in env.allowed_tiers:
         return Denied(f"tool tier {tool.tier} not allowed in {env.name}")
     if not tool.authorize(actor, args):                # uses the actor's permissions

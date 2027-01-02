@@ -109,6 +109,11 @@ Lockfile, update, vulnerability and licence procedures are detailed in [Lockfile
 - Licence scan only covers direct dependencies -> copyleft obligations missed -> include transitive graph.
 - Ignoring advisories because "the code path is unused" without evidence -> exploitable path missed -> document reachability analysis.
 
+Recovery and approvals:
+- A breaking update reached main or production: revert the manifest and lockfile change together, redeploy the previous artifact, then reintroduce the update as a dedicated change.
+- A malicious or compromised package version was installed or executed in CI, developer machines or production: treat it as a security incident (`security-incident-response`), pin or block the version, and rotate credentials and tokens that were reachable from those environments.
+- Vulnerability exceptions are approved by the security owner and licence exceptions by legal, each with an expiry date and a named remediation owner.
+
 ## Expected output
 Dependency decision record with capability, alternatives, versions, license, provenance, risks, tests and maintenance owner; for updates, a change summary with changelog notes and test evidence; for advisories, an impact assessment and remediation or exception record.
 

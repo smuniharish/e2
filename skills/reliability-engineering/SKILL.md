@@ -1,6 +1,6 @@
 ---
 name: reliability-engineering
-description: Keep services within agreed user-visible reliability objectives and recover safely from expected and unexpected failures. Use when this discipline materially affects the task.
+description: Keep services within agreed user-visible reliability objectives and recover safely from expected and unexpected failures. Use when setting SLOs and error budgets, designing for redundancy, graceful degradation, retries and overload protection, running incident response or postmortems, or planning production fault injection.
 ---
 
 # Reliability Engineering
@@ -37,7 +37,7 @@ Reliability-specific inputs: critical user journeys and who the users are, exist
 5. Map dependencies, failure domains, capacity limits and common-mode risks.
 6. Design timeouts, bounded retries, backpressure, bulkheads, graceful degradation and overload behavior.
 7. Establish backup, restore, failover, disaster recovery and incident response procedures.
-8. Test failure scenarios through controlled fault injection and game days.
+8. Test failure scenarios through controlled fault injection and game days. Fault injection in production needs approval from the service owner, a defined blast radius, abort criteria and a rollback path.
 9. Use alerts tied to user impact and maintain runbooks with owners.
 10. Learn from incidents through blameless analysis and prioritized corrective actions.
 11. Report SLO attainment and budget spend regularly; apply the error budget policy and revisit SLO targets when they no longer match user happiness.

@@ -88,6 +88,12 @@ Never fabricate customer quotes or personas, publish identifiable feedback witho
 ## Escalation and limitations
 Escalate safety issues, potential legal or regulatory breaches, vulnerable-customer situations and data-protection concerns from feedback to the designated owners immediately. Recording, survey and contact consent rules are jurisdiction-specific; confirm locally. Cross-functional changes need the owning executives' commitment; CX can diagnose and coordinate but not unilaterally change other functions' processes.
 
+Human approval and recovery:
+- The programme owner approves survey launches, contact frequency rules and any customer follow-up campaign; privacy or legal approves new uses of recordings, verbatims or linked personal data. Agents draft and analyse but do not send surveys or contact customers without that approval.
+- A survey sent to the wrong audience (opted-out, deceased, vulnerable or already-complaining customers) or with a broken link cannot be recalled: stop the send, suppress further waves, record the affected list, and let the owner decide whether an apology or correction is sent.
+- An improvement that worsens the targeted measure or shifts cost elsewhere (for example deflection that raises repeat contacts) is reverted or paused through the owning function's change process, using the staggered-rollout comparison as evidence; do not keep it because the survey score rose.
+- Metric definition or wording changes break trends; run old and new in parallel for one period and annotate the series instead of silently rebasing.
+
 ## Expected output
 Journey maps and service blueprints with evidence; measurement framework with metric definitions, sampling and limits; analysis with confidence intervals and linkage to outcomes; prioritised root-cause backlog with owners; closed-loop procedures; improvement verification results; governance cadence and reporting.
 

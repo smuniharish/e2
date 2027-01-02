@@ -140,3 +140,10 @@ Pre-write each rule, apply it consistently and report counts removed:
 6. Close (5 min): anything not asked, referrals to others who handle the task, thanks and incentive.
 
 Note-taking: separate observation (what they said or did) from interpretation; tag each note with anonymised participant ID, segment and timestamp so synthesis stays traceable.
+
+## Recovery when research goes wrong
+
+- **Incidence or completes far below plan mid-field**: pause, check the screener and the frame before buying more sample; widening quotas or switching to a cheaper panel changes the population, so record it and get the decision owner's agreement before continuing.
+- **Fraud or a routing error found after fieldwork**: apply the pre-written removal rules, re-run the analysis, and report the count removed; if the affected cases cannot be identified, mark the affected estimates as unusable rather than patching them.
+- **Error found in a delivered report**: tell the decision owner which findings change, issue a dated correction with the reason, and withdraw superseded figures from decks and models; numbers already published externally need the owner's and, where relevant, legal or communications approval to correct.
+- **Consent or data-handling breach**: stop processing the affected data and escalate to the privacy owner; deletion is irreversible, so confirm retention and legal-hold obligations first.

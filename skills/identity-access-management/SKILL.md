@@ -81,8 +81,8 @@ MFA strength ordering (strongest first): hardware security key or platform passk
 
 ## Core practices
 - **Must:** Specify and verify requirements for password storage, multi-factor and phishing-resistant authentication, session lifecycle, OAuth and OIDC client and server behaviour, token handling and authorization enforcement at a level matched to account and data risk.
-- **Must:** Follow the current OAuth security profile: authorization code with S256 PKCE for public clients and as the default for confidential ones, exact redirect URI matching, no implicit or password grants, and sender-constrained or rotated refresh tokens for public clients.
-- **Must:** Size authenticator and session rules to the required assurance level: long passwords without composition rules checked against breached lists, salted memory-hard storage, bounded consecutive failures, phishing-resistant options at higher levels, and reauthentication timeouts that tighten as assurance rises.
+- **Must:** Follow RFC 9700 (OAuth 2.0 Security BCP) and, as E2 policy, go beyond it: authorization code with S256 PKCE for all clients, exact redirect URI matching, no implicit or password grants, and sender-constrained or rotated refresh tokens for public clients.
+- **Must:** Size authenticator and session rules to the required assurance level: long passwords without composition rules checked against breached lists, salted storage with a deliberately slow password hashing function (prefer a memory-hard one), bounded consecutive failures, phishing-resistant options at higher levels, and reauthentication timeouts that tighten as assurance rises.
 - **Should:** Implement authentication, session, password storage, OAuth and authorization controls following established defensive guidance, such as memory-hard password hashing with calibrated parameters, PKCE for every authorization code flow, exact redirect matching, refresh token rotation and deny-by-default policy enforcement.
 
 ## Implementation patterns
@@ -157,6 +157,8 @@ def can(subject, action, resource) -> bool:
 - Users locked out by MFA loss: provide pre-generated recovery codes and multiple enrolled authenticators; define a verified recovery process with delay and notification.
 - Refresh token reuse alarms in normal use: check for concurrent refresh in multiple tabs or app instances; serialize refreshes in the client or allow a short grace window while still rotating.
 - Clock skew rejects valid tokens: allow small leeway (seconds, not minutes) and fix time sync.
+- Signing key or client secret exposed: treat as a security incident (`security-incident-response`); issue a new key, remove the compromised `kid` from the JWKS once in-flight tokens are handled, revoke refresh tokens and sessions issued under it, force re-authentication and rotate affected client secrets.
+- Authentication or federation configuration changes can lock everyone out, including administrators: keep a tested break-glass account outside the change, roll out to a pilot group first and have a rehearsed rollback before changing production IdP, MFA or conditional-access policy.
 
 ## Security, reliability and performance
 Password hashing parameters trade login latency and server memory against attacker cost; size login capacity accordingly and rate limit to prevent hashing from becoming a denial-of-service vector. Identity providers are critical dependencies: plan for IdP outages (existing sessions continue, clear error pages) without creating bypasses. Cache JWKS and policy data with bounded staleness.

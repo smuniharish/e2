@@ -135,7 +135,7 @@ Topic specifications (partitions, key, RF, `min.insync.replicas`, cleanup policy
 - `capacity-planning`: broker, disk and partition sizing for peak load.
 
 ## Reference files
-- [Producers, consumers and delivery](references/producers-consumers-delivery.md): producer internals, transactions and fencing, group protocols and migration, offset commit patterns, backpressure, lag diagnosis and partition sizing.
+- [Producers, consumers and delivery](references/producers-consumers-delivery.md): producer internals, transactions and fencing, group protocols and migration, offset commit patterns, backpressure, lag diagnosis, partition sizing and offset reset with rollback.
 - [Operations, schemas, Connect and DR](references/operations-schemas-connect-dr.md): KRaft operations and upgrades, retention and compaction, schema registry procedures, Connect and Debezium, security configuration, MirrorMaker 2 and diagnostics runbooks.
 - [Implementation patterns, troubleshooting](references/patterns-and-troubleshooting.md) - detail moved out of this file for progressive loading.
 

@@ -94,6 +94,13 @@ Corporate strategy and capital allocation criteria (hurdle rate, leverage limits
 ## Escalation and limitations
 Escalate to the investment committee, legal counsel, tax advisers, auditors or qualified valuers when: price exceeds walk-away value; a red flag suggests fraud, sanctions, bribery, data breach or material misstatement; competition or foreign-investment risk is significant; related parties or conflicts of interest exist; a public company is involved (disclosure and insider rules); fairness or formal valuation opinions are needed. Outputs are decision support, not opinions.
 
+Human approval: the agent prepares analysis; the investment committee or board approves each gate, price above the approved range and any change to walk-away conditions; counsel approves information exchange with competitors, filings and public statements; finance and auditors sign off purchase accounting. Contacting targets, advisers or regulators, signing NDAs or term sheets and releasing data rooms require explicit authorisation.
+
+When the deal fails part-way:
+- Before signing (diligence red flag, price gap, committee rejection): stop, record the reasons and sunk costs, return or destroy confidential information as the NDA requires, and keep the thesis for re-screening. This is recoverable.
+- Between signing and closing (clearance refused or conditioned, financing withdrawn, material adverse finding): follow the agreement's termination, remedy and break-fee terms with counsel; do not start integration actions to "save time". Break fees, public announcements and employee communications already made are irreversible and need managed follow-up with `corporate-communications`.
+- After closing (synergies missed, key talent or customers lost): re-baseline the tracker with the committee, decide corrective action, impairment review with finance, or separation; record the variance honestly rather than re-labelling the case.
+
 ## Expected output
 Investment thesis and screening matrix; valuation workbook and range with sensitivities; diligence plan and red-flag report; synergy case; deal economics and financing summary; regulatory and clean-team plan; investment committee paper; integration plan, synergy tracker and post-deal review.
 

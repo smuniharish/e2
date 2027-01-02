@@ -46,8 +46,40 @@ pub const AUDIT_DECISIONS: &[&str] = &[
     "excluded-out-of-scope",
     "excluded-vendor-specific",
     "excluded-licence",
+    "duplicate-or-superseded",
     "pending-review",
 ];
+
+/// Audit inspection stages, in order; computed stages are checked against the records.
+pub const INSPECTION_STAGES: &[&str] = &[
+    "repository_discovered",
+    "inventory_collected",
+    "file_metadata_inspected",
+    "skill_content_inspected",
+    "supporting_references_inspected",
+    "scripts_and_assets_inspected",
+    "capabilities_identified",
+    "licence_assessed",
+    "mapping_decided",
+    "verification_completed",
+];
+const STAGE_STATES: &[&str] = &["complete", "partial", "not-started", "needs-human-review"];
+
+/// `path#Heading` resolves when the file exists and has a Markdown heading with exactly that text.
+pub fn anchor_resolves(root: &Path, anchor: &str) -> bool {
+    let Some((file, heading)) = anchor.split_once('#') else {
+        return false;
+    };
+    if !safe_rel(file) || heading.trim().is_empty() {
+        return false;
+    }
+    read(&root.join(file)).is_ok_and(|text| {
+        text.lines().any(|l| {
+            let t = l.trim_start();
+            t.starts_with('#') && t.trim_start_matches('#').trim() == heading.trim()
+        })
+    })
+}
 
 const REVIEW_STATES: &[&str] = &[
     "not-reviewed",
@@ -67,7 +99,15 @@ pub fn days(date: &str) -> Option<i64> {
     let y: i64 = date[0..4].parse().ok()?;
     let m: i64 = date[5..7].parse().ok()?;
     let d: i64 = date[8..10].parse().ok()?;
-    if !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+    let leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
+    let month_days = match m {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if leap => 29,
+        2 => 28,
+        _ => return None,
+    };
+    if !(1..=month_days).contains(&d) {
         return None;
     }
     let y = if m <= 2 { y - 1 } else { y };
@@ -500,12 +540,52 @@ pub fn external_errors(root: &Path) -> (Vec<String>, usize) {
                 "covered-by-existing" | "deferred-roadmap" if targets.is_empty() => {
                     errors.push(format!("{at}: {decision} must name the relevant E2 skills"));
                 }
-                "covered-by-existing" if depth == "listing" => {
+                _ => {}
+            }
+            if decision == "covered-by-existing" {
+                if depth != "content" {
                     errors.push(format!(
-                        "{at}: coverage cannot be judged from a listing alone"
+                        "{at}: covered-by-existing requires content-depth inspection, not {depth}"
                     ));
                 }
-                _ => {}
+                let sections = str_list(r.get("e2_sections"));
+                if sections.is_empty() {
+                    errors.push(format!(
+                        "{at}: covered-by-existing must cite the exact E2 sections (e2_sections)"
+                    ));
+                }
+                for a in &sections {
+                    if !anchor_resolves(root, a) {
+                        errors.push(format!("{at}: E2 section anchor does not resolve: {a}"));
+                    }
+                }
+            }
+            if decision == "deferred-roadmap" {
+                if !["P1", "P2", "P3"].contains(&s(r, "priority")) {
+                    errors.push(format!(
+                        "{at}: deferred-roadmap needs priority P1, P2 or P3"
+                    ));
+                }
+                for key in ["why_it_matters", "owner_role"] {
+                    if s(r, key).is_empty() {
+                        errors.push(format!("{at}: deferred-roadmap needs {key}"));
+                    }
+                }
+                if str_list(r.get("acceptance_criteria")).is_empty() {
+                    errors.push(format!("{at}: deferred-roadmap needs acceptance_criteria"));
+                }
+                if !r["dependencies"].is_array() {
+                    errors.push(format!("{at}: deferred-roadmap needs a dependencies list"));
+                }
+            }
+            if decision == "duplicate-or-superseded" {
+                let by = s(r, "superseded_by");
+                let exists = records.iter().any(|o| s(o, "path") == by);
+                if by.is_empty() || by == p || !exists {
+                    errors.push(format!(
+                        "{at}: duplicate-or-superseded must name another recorded path in superseded_by"
+                    ));
+                }
             }
         }
         if status == "complete" && pending > 0 {
@@ -532,6 +612,90 @@ pub fn external_errors(root: &Path) -> (Vec<String>, usize) {
                     "external-audit/{name}: inventory.{key} must equal {actual} (counted from records)"
                 ));
             }
+        }
+        let nested = lic["nested"].as_array();
+        match nested {
+            None => errors.push(format!(
+                "external-audit/{name}: licence.nested must list licence files below the root (may be empty)"
+            )),
+            Some(n) if !n.is_empty() && lic["human_review_required"] != json!(true) => {
+                errors.push(format!(
+                    "external-audit/{name}: nested licences found; the root licence does not cover every file, set human_review_required"
+                ))
+            }
+            _ => {}
+        }
+        let skill_records: Vec<&Value> = records
+            .iter()
+            .filter(|r| SKILL_LIKE.is_match(s(r, "path")))
+            .collect();
+        let content_skill = skill_records
+            .iter()
+            .filter(|r| s(r, "depth") == "content")
+            .count();
+        let expected = |stage: &str| -> Option<&str> {
+            Some(match stage {
+                "repository_discovered" => "complete",
+                "inventory_collected" => {
+                    if inv["total_files"].is_u64() {
+                        "complete"
+                    } else {
+                        "not-started"
+                    }
+                }
+                "file_metadata_inspected" => {
+                    if count("skill_like_files") == Some(skill_like) {
+                        "complete"
+                    } else {
+                        "partial"
+                    }
+                }
+                "skill_content_inspected" => match content_skill {
+                    0 => "not-started",
+                    n if n == skill_records.len() => "complete",
+                    _ => "partial",
+                },
+                "mapping_decided" => {
+                    if pending == 0 && status == "complete" {
+                        "complete"
+                    } else {
+                        "partial"
+                    }
+                }
+                "licence_assessed" => {
+                    if lic["human_review_required"] == json!(true) {
+                        "needs-human-review"
+                    } else {
+                        "complete"
+                    }
+                }
+                _ => return None,
+            })
+        };
+        let stages = &doc["inspection_stages"];
+        for stage in INSPECTION_STAGES {
+            let got = s(stages, stage);
+            if !STAGE_STATES.contains(&got) {
+                errors.push(format!(
+                    "external-audit/{name}: inspection_stages.{stage} must be one of {STAGE_STATES:?}"
+                ));
+                continue;
+            }
+            if let Some(want) = expected(stage)
+                && got != want
+            {
+                errors.push(format!(
+                    "external-audit/{name}: inspection_stages.{stage} is {got} but the records show {want}"
+                ));
+            }
+        }
+        if s(stages, "verification_completed") == "complete"
+            && (s(&doc["independent_review"], "reviewer").is_empty()
+                || days(s(&doc["independent_review"], "date")).is_none())
+        {
+            errors.push(format!(
+                "external-audit/{name}: verification_completed requires an independent_review with reviewer and date"
+            ));
         }
         if status == "complete" && count("skill_like_files") != Some(skill_like) {
             errors.push(format!(
@@ -575,12 +739,17 @@ pub fn coverage_matrix(root: &Path) -> Result<Value, String> {
                 }
                 rows.push(json!({
                     "source_id": id,
+                    "source_commit": s(&doc, "commit"),
                     "external_path": s(r, "path"),
                     "capability": s(r, "capability"),
                     "decision": decision,
+                    "inspection_depth": s(r, "depth"),
                     "e2_skill": skill,
                     "e2_references": r.get("e2_references").cloned().unwrap_or(json!([])),
+                    "e2_sections": r.get("e2_sections").cloned().unwrap_or(json!([])),
                     "scenarios": scenarios.get(&skill).cloned().unwrap_or_default(),
+                    "licence_state": if doc["licence"]["human_review_required"] == json!(true) { "needs-human-review" } else { "assessed" },
+                    "reviewer_status": if s(&doc["independent_review"], "reviewer").is_empty() { "not-independently-reviewed" } else { "independently-reviewed" },
                 }));
             }
         }
@@ -608,8 +777,79 @@ pub fn build_matrix(root: &Path) -> Result<(), String> {
     Ok(())
 }
 
+const DISCOVERY: &str = "evidence/external-discovery.json";
+
+/// Discovered candidates are tree-level only; they must never be presented as inspected.
+pub fn discovery_errors(root: &Path) -> Vec<String> {
+    let mut errors = Vec::new();
+    let path = root.join(DISCOVERY);
+    if !path.exists() {
+        return errors;
+    }
+    let Ok(doc) = read_json(&path) else {
+        return vec![format!("{DISCOVERY}: invalid JSON")];
+    };
+    let audited: BTreeSet<String> = files_with_ext(&root.join("evidence/external-audit"), "json")
+        .iter()
+        .filter_map(|p| read_json(p).ok())
+        .map(|d| s(&d, "repository").to_lowercase())
+        .collect();
+    let Some(candidates) = doc["candidates"].as_array() else {
+        return vec![format!("{DISCOVERY}: candidates must be a list")];
+    };
+    let mut seen = BTreeSet::new();
+    for c in candidates {
+        let repo = s(c, "repository");
+        let at = format!("{DISCOVERY}: {repo}");
+        if !repo.contains('/') || !seen.insert(repo.to_lowercase()) {
+            errors.push(format!("{at}: repository must be a unique owner/name"));
+        }
+        if !SHA.is_match(s(c, "commit")) {
+            errors.push(format!("{at}: commit must be a git SHA"));
+        }
+        if !c["total_files"].is_u64() || !c["skill_like_files"].is_u64() {
+            errors.push(format!("{at}: total_files and skill_like_files required"));
+        }
+        if !["high", "medium", "low"].contains(&s(c, "relevance"))
+            || s(c, "recommended_next_step").is_empty()
+        {
+            errors.push(format!(
+                "{at}: relevance (high|medium|low) and recommended_next_step required"
+            ));
+        }
+        let licence = s(c, "licence_spdx");
+        let restrictive = licence.is_empty()
+            || ["NOASSERTION", "CC-BY-SA", "MPL", "GPL"]
+                .iter()
+                .any(|w| licence.contains(w));
+        let nested = c["nested_licence_files"]
+            .as_array()
+            .is_some_and(|n| !n.is_empty());
+        if (restrictive || nested) && c["licence_human_review_required"] != json!(true) {
+            errors.push(format!(
+                "{at}: unclear, share-alike, copyleft or nested licences require licence_human_review_required"
+            ));
+        }
+        match s(c, "state") {
+            "discovered-not-inspected" if audited.contains(&repo.to_lowercase()) => errors.push(
+                format!("{at}: has an inspection record; set state to promoted"),
+            ),
+            "discovered-not-inspected" => {}
+            "promoted" if !audited.contains(&repo.to_lowercase()) => errors.push(format!(
+                "{at}: promoted requires an evidence/external-audit record for the repository"
+            )),
+            "promoted" => {}
+            _ => errors.push(format!(
+                "{at}: state must be discovered-not-inspected or promoted"
+            )),
+        }
+    }
+    errors
+}
+
 pub fn external(root: &Path) -> bool {
     let (mut errors, total) = external_errors(root);
+    errors.extend(discovery_errors(root));
     match (coverage_matrix(root), read_json(&root.join(MATRIX))) {
         (Ok(fresh), Ok(committed)) if fresh == committed => {}
         (Err(e), _) => errors.push(e),
@@ -734,7 +974,24 @@ pub fn claims_errors(root: &Path) -> (Vec<String>, Vec<String>, usize) {
         {
             errors.push(format!("{at}: invalid verification '{verification}'"));
         }
-        if strength == "Must" {
+        if verification == "verified" && s(c, "verification_basis").len() < 20 {
+            errors.push(format!(
+                "{at}: a verified claim must document its verification_basis"
+            ));
+        }
+        if strength == "Must" && class == "e2-recommendation" {
+            // E2's own mandatory rule: reasoned, supported and honest about verification.
+            if sources.is_empty() {
+                errors.push(format!(
+                    "{at}: an E2 Must recommendation needs at least one supporting source"
+                ));
+            }
+            if verification != "verified" {
+                warnings.push(format!(
+                    "{at}: E2 Must recommendation whose supporting sources are not yet verified"
+                ));
+            }
+        } else if strength == "Must" {
             let backed = source_classes.contains("legal-regulatory")
                 || source_classes.contains("normative-standard")
                 || (version_sensitive
@@ -749,6 +1006,9 @@ pub fn claims_errors(root: &Path) -> (Vec<String>, Vec<String>, usize) {
                     "{at}: unsupported Must claim (verification is {verification})"
                 ));
             }
+        }
+        if !s(c, "reviewer").is_empty() && days(s(c, "review_date")).is_none() {
+            errors.push(format!("{at}: a reviewed claim needs review_date"));
         }
         for key in ["applicability", "limitations"] {
             if s(c, key).is_empty() {
@@ -798,7 +1058,57 @@ pub fn claims_errors(root: &Path) -> (Vec<String>, Vec<String>, usize) {
             _ => {}
         }
     }
+    errors.extend(practice_errors(root, &claims));
     (errors, warnings, claims.len())
+}
+
+/// Every `- **Must:**` practice in a SKILL.md must be traced to a claim whose `practice`
+/// is the exact text and whose `skills` include that skill; stale traces are errors too.
+fn practice_errors(root: &Path, claims: &[Value]) -> Vec<String> {
+    let mut errors = Vec::new();
+    let must = Regex::new(r"(?m)^\s*- \*\*Must:\*\* (.*\S)\s*$").unwrap();
+    let mut stated: BTreeSet<(String, String)> = BTreeSet::new();
+    for path in skill_files(root) {
+        let skill = path
+            .parent()
+            .and_then(|p| p.file_name())
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
+        let text = read(&path).unwrap_or_default();
+        for c in must.captures_iter(&text) {
+            stated.insert((skill.clone(), c[1].to_string()));
+        }
+    }
+    let mut traced: BTreeSet<(String, String)> = BTreeSet::new();
+    for c in claims {
+        let practice = s(c, "practice");
+        if practice.is_empty() {
+            continue;
+        }
+        if s(c, "strength") != "Must" {
+            errors.push(format!(
+                "claims: {}: a Must practice needs a Must claim",
+                s(c, "id")
+            ));
+        }
+        for skill in str_list(c.get("skills")) {
+            let key = (skill.clone(), practice.to_string());
+            if !stated.contains(&key) {
+                errors.push(format!(
+                    "claims: {}: practice text no longer appears as a Must in {skill}",
+                    s(c, "id")
+                ));
+            }
+            traced.insert(key);
+        }
+    }
+    for (skill, text) in stated.difference(&traced) {
+        let short: String = text.chars().take(70).collect();
+        errors.push(format!(
+            "skills/{skill}: Must practice has no traced claim: \"{short}\""
+        ));
+    }
+    errors
 }
 
 pub fn claims(root: &Path) -> bool {
@@ -912,6 +1222,40 @@ pub fn freshness_errors(root: &Path) -> (Vec<String>, Vec<String>, usize) {
             }
         }
     }
+    for r in &records {
+        let at = format!("freshness: {}", s(r, "source_id"));
+        let c = &r["classification"];
+        let level = |k: &str| ["high", "medium", "low"].contains(&s(c, k));
+        if !level("risk") || !level("volatility") {
+            errors.push(format!(
+                "{at}: classification.risk and classification.volatility must be high, medium or low"
+            ));
+            continue;
+        }
+        for k in ["version_sensitive", "legal_significance"] {
+            if !c[k].is_boolean() {
+                errors.push(format!("{at}: classification.{k} must be true or false"));
+            }
+        }
+        if s(c, "rationale").is_empty() {
+            errors.push(format!("{at}: classification.rationale required"));
+        }
+        let max = max_interval(c);
+        let interval = r["check_interval_days"].as_i64().unwrap_or(0);
+        if interval > max {
+            errors.push(format!(
+                "{at}: check_interval_days {interval} exceeds {max} allowed for its risk class"
+            ));
+        }
+    }
+    // Every registered source is tracked so that a change can be traced to its impact.
+    for id in &ids {
+        if !seen.contains(id) {
+            errors.push(format!(
+                "freshness: registered source {id} has no freshness record"
+            ));
+        }
+    }
     // Every externally audited source must be tracked.
     for path in files_with_ext(&root.join("evidence/external-audit"), "json") {
         let id = path.file_stem().unwrap().to_string_lossy().to_string();
@@ -922,6 +1266,136 @@ pub fn freshness_errors(root: &Path) -> (Vec<String>, Vec<String>, usize) {
         }
     }
     (errors, warnings, records.len())
+}
+
+/// Longest review interval permitted by a source's risk classification.
+pub fn max_interval(c: &Value) -> i64 {
+    let mut max = 730;
+    if c["risk"] == "high" {
+        max = max.min(365);
+    }
+    if c["volatility"] == "medium" || c["version_sensitive"] == json!(true) {
+        max = max.min(180);
+    }
+    if c["legal_significance"] == json!(true) {
+        max = max.min(180);
+    }
+    if c["volatility"] == "high" {
+        max = max.min(90);
+    }
+    max
+}
+
+/// Everything in E2 that depends on a source: claims, skills, references, workflows,
+/// evaluations, sectors, jurisdictions and principles. Used to plan human review of a change.
+pub fn impact(root: &Path, source: &str) -> Value {
+    let skills = skills_citing(root, source);
+    let mut claims = Vec::new();
+    let mut references = BTreeSet::new();
+    for line in read(&root.join("evidence/claims.jsonl"))
+        .unwrap_or_default()
+        .lines()
+    {
+        let Ok(c) = serde_json::from_str::<Value>(line) else {
+            continue;
+        };
+        if c["sources"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|x| s(x, "id") == source)
+        {
+            claims.push(s(&c, "id").to_string());
+            references.extend(str_list(c.get("references")));
+        }
+    }
+    let token = format!("(source: {source})");
+    let principles: Vec<String> = files_with_ext(&root.join("principles"), "md")
+        .into_iter()
+        .filter(|p| read(p).is_ok_and(|t| t.contains(&token)))
+        .map(|p| p.file_stem().unwrap().to_string_lossy().to_string())
+        .collect();
+    let skill_set: BTreeSet<&String> = skills.iter().collect();
+    let workflows: Vec<String> = read_json(&root.join("playbooks/catalog.json"))
+        .ok()
+        .and_then(|c| c["processes"].as_array().cloned())
+        .unwrap_or_default()
+        .iter()
+        .filter(|p| {
+            str_list(p.get("skills"))
+                .iter()
+                .any(|k| skill_set.contains(k))
+        })
+        .map(|p| s(p, "id").to_string())
+        .collect();
+    let sectors: Vec<String> = read_json(&root.join("sectors/catalog.json"))
+        .ok()
+        .and_then(|c| c["sectors"].as_array().cloned())
+        .unwrap_or_default()
+        .iter()
+        .filter(|x| {
+            str_list(x.get("discovery_sources"))
+                .iter()
+                .any(|i| i == source)
+                || str_list(x.get("skills"))
+                    .iter()
+                    .any(|k| skill_set.contains(k))
+        })
+        .map(|x| s(x, "id").to_string())
+        .collect();
+    let jurisdictions: Vec<String> = files_with_ext(&root.join("jurisdiction"), "json")
+        .into_iter()
+        .filter(|p| read(p).is_ok_and(|t| t.contains(&format!("\"{source}\""))))
+        .map(|p| rel(root, &p))
+        .collect();
+    let evaluations: Vec<String> = read(&root.join("evaluations/scenarios.jsonl"))
+        .unwrap_or_default()
+        .lines()
+        .filter_map(|l| serde_json::from_str::<Value>(l).ok())
+        .filter(|v| skill_set.contains(&s(v, "skill").to_string()))
+        .map(|v| s(&v, "id").to_string())
+        .collect();
+    json!({
+        "claims": claims,
+        "skills": skills,
+        "references": references,
+        "workflows": workflows,
+        "evaluations": evaluations,
+        "sectors": sectors,
+        "jurisdictions": jurisdictions,
+        "principles": principles,
+    })
+}
+
+/// Prints the impact of a source change and the review work items it creates.
+pub fn impact_report(root: &Path, source: &str) -> bool {
+    if !crate::sources::registry_ids(root).contains(source) {
+        println!("ERROR: {source} is not in the source registry");
+        return false;
+    }
+    let i = impact(root, source);
+    let work: Vec<String> = work_items(source, &i);
+    let out = json!({"source_id": source, "impact": i, "work_items": work,
+        "note": "Impact is derived from recorded mappings. Knowledge is never rewritten automatically; each item needs review and approval."});
+    println!("{}", serde_json::to_string_pretty(&out).unwrap());
+    true
+}
+
+fn work_items(source: &str, i: &Value) -> Vec<String> {
+    let mut out = Vec::new();
+    for c in str_list(i.get("claims")) {
+        out.push(format!("Re-verify claim {c} against the changed {source}"));
+    }
+    for k in str_list(i.get("skills")) {
+        out.push(format!("Review skills/{k} guidance derived from {source}"));
+    }
+    for p in str_list(i.get("principles")) {
+        out.push(format!("Review principles/{p}.md evidence section"));
+    }
+    for j in str_list(i.get("jurisdictions")) {
+        out.push(format!("Qualified review of {j}"));
+    }
+    out
 }
 
 pub fn freshness(root: &Path) -> bool {
@@ -983,13 +1457,14 @@ pub fn check_freshness(
             "observed_version": observed,
             "status": status,
             "detail": detail,
-            "affected_skills": skills_citing(root, id),
+            "impact": if status == "unchanged" || status == "not-checked" { Value::Null } else { impact(root, id) },
+            "work_items": if status == "changed" { json!(work_items(id, &impact(root, id))) } else { json!([]) },
         }));
     }
     let summary = json!({
         "generated_by": "e2 check-freshness",
         "network": network,
-        "note": "changed means review is required; unknown means the check could not establish freshness (network, rate limit, authentication or missing metadata) and is not evidence that the source changed or is invalid. Records are never edited automatically.",
+        "note": "changed means review is required and work_items list what to re-review; removed-or-moved, access-restricted, rate-limited, unavailable and unknown mean the check could not establish freshness (network, rate limit, authentication or missing metadata) and is not evidence that the source changed or is invalid. Records are never edited automatically.",
         "changed": changed,
         "results": results,
     });
@@ -1071,8 +1546,22 @@ fn probe(kind: &str, url: &str, recorded: &str, timeout: f64) -> (&'static str, 
                         None => ("unknown", String::new(), format!("server sent no {header}")),
                     }
                 }
-                Ok(resp) => ("unknown", String::new(), format!("HTTP {}", resp.status())),
-                Err(e) => ("unknown", String::new(), format!("request failed: {e}")),
+                Ok(resp) => {
+                    let code = resp.status().as_u16();
+                    let status = match code {
+                        404 | 410 => "removed-or-moved",
+                        401 | 403 => "access-restricted",
+                        429 => "rate-limited",
+                        500..=599 => "unavailable",
+                        _ => "unknown",
+                    };
+                    (
+                        status,
+                        String::new(),
+                        format!("HTTP {code}; not evidence that the source is invalid"),
+                    )
+                }
+                Err(e) => ("unavailable", String::new(), format!("request failed: {e}")),
             }
         }
         _ => (
@@ -1432,6 +1921,236 @@ pub fn counts(root: &Path, write: bool) -> Result<(), String> {
     Ok(())
 }
 
+// ---------------------------------------------------------------- skill content reviews
+
+/// SHA-256 of a file's text with line endings normalised, so reviews survive checkout settings.
+pub fn content_hash(path: &Path) -> Option<String> {
+    use sha2::{Digest, Sha256};
+    let text = read(path).ok()?;
+    Some(
+        Sha256::digest(text.as_bytes())
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect(),
+    )
+}
+
+/// SKILL.md and every reference file of a skill, relative to the repository root.
+pub fn skill_review_files(root: &Path, skill: &str) -> Vec<String> {
+    let mut files = vec![format!("skills/{skill}/SKILL.md")];
+    for p in files_with_ext(&root.join(format!("skills/{skill}/references")), "md") {
+        files.push(rel(root, &p));
+    }
+    files
+}
+
+const REVIEWER_TYPES: &[&str] = &[
+    "internal-ai-review",
+    "maintainer-review",
+    "independent-expert-review",
+];
+const RATINGS: &[&str] = &["meets", "partial", "gap", "not-applicable"];
+const OUTCOMES: &[&str] = &["accepted", "accepted-with-limitations", "needs-work"];
+
+pub fn skill_review_errors(root: &Path) -> (Vec<String>, Vec<String>, usize) {
+    let mut errors = Vec::new();
+    let mut warnings = Vec::new();
+    let Some(rubric) = load(root, "audit/skill-quality-rubric.json", &mut errors) else {
+        return (errors, warnings, 0);
+    };
+    let dims: Vec<(String, bool)> = rubric["dimensions"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(|d| (s(d, "id").to_string(), d["critical"] == json!(true)))
+        .collect();
+    for d in rubric["dimensions"].as_array().into_iter().flatten() {
+        if str_list(d.get("acceptance_criteria")).len() < 2 || s(d, "rejection_signal").is_empty() {
+            errors.push(format!(
+                "skill-quality-rubric: {} needs >= 2 acceptance_criteria and a rejection_signal",
+                s(d, "id")
+            ));
+        }
+    }
+    if dims.len() < 18 {
+        errors.push("skill-quality-rubric: all 18 quality dimensions are required".into());
+    }
+    let Some(doc) = load(root, "audit/skill-reviews.json", &mut errors) else {
+        return (errors, warnings, 0);
+    };
+    let reviews = doc["reviews"].as_array().cloned().unwrap_or_default();
+    let mut seen = BTreeSet::new();
+    for r in &reviews {
+        let skill = s(r, "skill");
+        let at = format!("skill-reviews: {skill}");
+        if !seen.insert(skill.to_string()) {
+            errors.push(format!("{at}: duplicate review"));
+        }
+        if !root.join(format!("skills/{skill}/SKILL.md")).is_file() {
+            errors.push(format!("{at}: no such skill"));
+            continue;
+        }
+        if days(s(r, "reviewed_on")).is_none() {
+            errors.push(format!("{at}: reviewed_on must be a valid date"));
+        }
+        let kind = s(r, "reviewer_type");
+        if !REVIEWER_TYPES.contains(&kind) {
+            errors.push(format!(
+                "{at}: reviewer_type must be one of {REVIEWER_TYPES:?}"
+            ));
+        }
+        if kind == "independent-expert-review" && s(r, "expert_review_id").is_empty() {
+            errors.push(format!(
+                "{at}: independent expert reviews must reference evidence/expert-reviews.json"
+            ));
+        }
+        // Reviews are bound to exact file contents: any later edit makes the review stale.
+        let files = &r["files"];
+        let expected = skill_review_files(root, skill);
+        for f in &expected {
+            match (s(files, f), content_hash(&root.join(f))) {
+                ("", _) => errors.push(format!("{at}: {f} was not reviewed")),
+                (h, Some(now)) if h != now => errors.push(format!(
+                    "{at}: {f} changed after review; re-review and update its hash"
+                )),
+                _ => {}
+            }
+        }
+        for f in files.as_object().into_iter().flatten().map(|(k, _)| k) {
+            if !expected.contains(f) {
+                errors.push(format!(
+                    "{at}: reviewed file {f} no longer belongs to the skill"
+                ));
+            }
+        }
+        let ratings = &r["dimensions"];
+        let mut critical_gap = false;
+        for (d, critical) in &dims {
+            let rating = s(&ratings[d], "rating");
+            if !RATINGS.contains(&rating) {
+                errors.push(format!("{at}: dimension {d} needs a rating in {RATINGS:?}"));
+                continue;
+            }
+            if rating != "meets" && s(&ratings[d], "note").len() < 15 {
+                errors.push(format!("{at}: {d} rated {rating} must explain why in note"));
+            }
+            if rating == "gap" && *critical {
+                critical_gap = true;
+            }
+        }
+        let outcome = s(r, "outcome");
+        if !OUTCOMES.contains(&outcome) {
+            errors.push(format!("{at}: outcome must be one of {OUTCOMES:?}"));
+        }
+        if outcome == "accepted" && critical_gap {
+            errors.push(format!(
+                "{at}: cannot be accepted with a gap in a critical dimension"
+            ));
+        }
+        if outcome != "accepted" && str_list(r.get("limitations")).is_empty() {
+            errors.push(format!("{at}: {outcome} must list limitations"));
+        }
+        if outcome == "needs-work" {
+            warnings.push(format!("{at}: review found work outstanding"));
+        }
+        if str_list(r.get("findings")).is_empty() {
+            errors.push(format!(
+                "{at}: record the substantive findings of the review"
+            ));
+        }
+    }
+    for k in skill_names(root) {
+        if !seen.contains(&k) {
+            errors.push(format!("skill-reviews: {k} has no content review"));
+        }
+    }
+    (errors, warnings, reviews.len())
+}
+
+pub fn skill_reviews(root: &Path) -> bool {
+    let (errors, warnings, n) = skill_review_errors(root);
+    println!("Skill content reviews: {n}");
+    finish(
+        &errors,
+        &warnings,
+        "every skill and reference has a current content review against the rubric",
+        "reviews are internal unless reviewer_type is independent-expert-review; they are not domain-expert sign-off.",
+    )
+}
+
+/// Per-skill quality evidence assembled from recorded data; nothing is inferred.
+pub fn quality_report(root: &Path, output: Option<&Path>) -> bool {
+    let reviews: BTreeMap<String, Value> = read_json(&root.join("audit/skill-reviews.json"))
+        .ok()
+        .and_then(|d| d["reviews"].as_array().cloned())
+        .unwrap_or_default()
+        .into_iter()
+        .map(|r| (s(&r, "skill").to_string(), r))
+        .collect();
+    let mut scenarios: BTreeMap<String, BTreeMap<String, usize>> = BTreeMap::new();
+    for l in read(&root.join("evaluations/scenarios.jsonl"))
+        .unwrap_or_default()
+        .lines()
+    {
+        if let Ok(v) = serde_json::from_str::<Value>(l) {
+            *scenarios
+                .entry(s(&v, "skill").to_string())
+                .or_default()
+                .entry(s(&v, "category").to_string())
+                .or_default() += 1;
+        }
+    }
+    let mut traced: BTreeMap<String, usize> = BTreeMap::new();
+    for l in read(&root.join("evidence/claims.jsonl"))
+        .unwrap_or_default()
+        .lines()
+    {
+        if let Ok(v) = serde_json::from_str::<Value>(l)
+            && !s(&v, "practice").is_empty()
+        {
+            for k in str_list(v.get("skills")) {
+                *traced.entry(k).or_default() += 1;
+            }
+        }
+    }
+    let sources = source_map(root);
+    let mut rows = Vec::new();
+    for k in skill_names(root) {
+        let text = read(&root.join(format!("skills/{k}/SKILL.md"))).unwrap_or_default();
+        let musts = text.lines().filter(|l| l.contains("**Must:**")).count();
+        let r = reviews.get(&k);
+        let stale = r.is_some_and(|r| {
+            skill_review_files(root, &k)
+                .iter()
+                .any(|f| content_hash(&root.join(f)).as_deref() != Some(s(&r["files"], f)))
+        });
+        rows.push(json!({
+            "skill": k,
+            "review_outcome": r.map(|r| s(r, "outcome")).unwrap_or("not-reviewed"),
+            "reviewer_type": r.map(|r| s(r, "reviewer_type")).unwrap_or(""),
+            "review_stale": stale,
+            "must_practices": musts,
+            "practice_claims": traced.get(&k).copied().unwrap_or(0),
+            "references": skill_review_files(root, &k).len() - 1,
+            "sources": sources.get(&k).map(Vec::len).unwrap_or(0),
+            "scenarios": scenarios.get(&k).cloned().unwrap_or_default(),
+        }));
+    }
+    let out = json!({"generated_by": "e2 quality-report", "skills": rows});
+    let text = serde_json::to_string_pretty(&out).unwrap() + "\n";
+    match output {
+        Some(p) => {
+            if let Err(e) = std::fs::write(p, &text) {
+                println!("ERROR: cannot write {}: {e}", p.display());
+                return false;
+            }
+            println!("Wrote {}", p.display());
+        }
+        None => print!("{text}"),
+    }
+    true
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1442,6 +2161,12 @@ mod tests {
         assert_eq!(days("2000-03-01"), Some(11_017));
         assert_eq!(days("2024-13-01"), None);
         assert_eq!(days("24-01-01"), None);
+        assert_eq!(days("2026-02-31"), None);
+        assert_eq!(days("2026-04-31"), None);
+        assert_eq!(days("2023-02-29"), None);
+        assert_eq!(days("2024-02-29"), Some(19_782));
+        assert_eq!(days("1900-02-29"), None);
+        assert_eq!(days("2000-02-29"), Some(11_016));
     }
 
     #[test]

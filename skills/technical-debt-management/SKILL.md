@@ -173,6 +173,8 @@ See [Debt assessment playbook](references/debt-assessment-playbook.md) for detec
 - Escalate debt that creates security, safety, legal or data-loss exposure to the relevant owners immediately rather than queuing it.
 - End-of-support platforms with regulatory implications require management decisions on risk acceptance.
 - Estimates of interest are approximations; decisions with large investment need review by engineering leadership and finance partners.
+- A rewrite, re-platforming or funded initiative needs an explicit decision by engineering leadership and the product owner, recorded with the conditions that would stop it. Risk acceptance for end-of-support or security debt is signed by the system's risk owner, not the team alone.
+- When a paydown goes wrong part-way (parity differences, rising errors, schedule overrun): route traffic back to the old path through the facade or flag, keep the characterisation tests, and re-scope; a half-finished strangler that still serves users is an acceptable stopping point if recorded. Schema changes and data migrations are the irreversible step: take a verified backup, rehearse on a copy, keep old and new readable during cutover, and get the data owner's approval before removing the legacy store.
 
 ## Expected output
 - Hotspot analysis with method, window and top candidates.

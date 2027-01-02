@@ -122,6 +122,13 @@ const token = randomBytes(32).toString("base64url");
 - **No version in ciphertext** -> rotation impossible without downtime.
 - **JWT signed with weak HMAC secret** -> offline brute force. Fix: 256-bit random secrets or asymmetric signatures.
 
+## Failure handling and approvals
+- Suspected key compromise: disable the key for new operations, rotate to a new key, re-encrypt or re-sign affected data, revoke dependent certificates and tokens, and hand the exposure-window assessment to `security-incident-response`. Data already decrypted or signatures already accepted cannot be recalled.
+- Failed rotation or re-encryption job: keep the old key enabled for reads, make the job resumable and idempotent by recording the key version per record, and do not schedule old-key deletion until a full scan shows no record still needs it.
+- Irreversible actions: scheduling KMS key deletion, crypto-shredding, destroying HSM key material and revoking a CA or intermediate certificate are permanent; they require a named key owner's approval, a confirmed backup or re-encryption check, and a record in the cryptographic inventory.
+- TLS or certificate change breaks clients: roll back to the previous known-good configuration, then widen compatibility deliberately (for example temporarily re-enable a TLS 1.2 suite) with the security owner's acceptance and an expiry date, never by disabling certificate validation.
+- Qualified review: novel protocols, custom constructions, FIPS or other compliance claims, and post-quantum migration plans need sign-off by a qualified cryptographer or the security architecture owner; the agent provides analysis, not approval.
+
 ## Specialist routing
 | Task signal | Skill |
 |---|---|

@@ -33,11 +33,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 9. Reconcile financial records and inventory; retain disposal evidence.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Asset classification gate:** operations, safety and finance owners approve asset classes, owning roles, criticality scales and mandatory inventory attributes.
+- **Register completeness gate:** an automated check confirms each new entry has a unique tag, all mandatory attributes and a value that ties to the purchase order or build record.
+- **Lifecycle decision gate:** the budget holder approves repair, replace, upgrade, redeploy or retain on equivalent annual cost and risk, and any renewal deferral names the risk accepted.
+- **Decommission readiness gate:** dependent service owners and the records manager confirm the replacement is validated, data has migrated and no legal hold blocks disposal.
+- **Sanitization and disposal gate:** information security verifies sanitization independently of the performer, credentials are revoked and hazardous items have lawful transfer documentation.
+- **Derecognition approval gate:** the financial controller approves the disposal journal and register retirement, prepared by someone else, and the subledger reconciles.
 
 ## Specialist skills to load
 - `facilities-asset-management`
@@ -67,7 +68,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Spreadsheet inventory drift; no owner; insecure disposal; replacing on age alone.
+- **Spreadsheet inventory drift:** the register diverges from reality because discovery scans and physical samples are never reconciled to it.
+- **No owner:** assets without a custodian go unpatched, unmaintained and unrecovered at leaver or contract end.
+- **Replacing on age alone:** time-based renewal ignores condition and failure pattern, spending capital without reducing risk.
+- **Silent renewal deferral:** replacement is postponed without anyone recording the operational or safety risk accepted.
+- **Decommission before migration:** an asset is switched off while a dependent service or held record still relies on it.
+- **Insecure disposal:** media leave custody deleted but not sanitized, or credentials and licences tied to the asset stay live.
+- **Books not closed:** disposed assets remain on the ledger or register, overstating value and hiding losses.
 
 
 ## Agent and automation boundaries

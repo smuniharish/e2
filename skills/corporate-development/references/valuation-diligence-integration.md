@@ -21,7 +21,7 @@ Sensitivity of enterprise value:
 | 9% | 217.5 | 246.2 |
 | 11% | 167.8 | 183.4 |
 
-Reading: a one-point change in WACC moves value by roughly 15-25%; present the range and say which assumptions drive it. Checks: growth below long-run nominal economy growth; WACC in the same currency and inflation basis as cash flows; terminal-year capex and working capital consistent with growth; a mid-year convention, if used, applied consistently.
+Reading: in this example a one-point change in WACC moves value by about 12-16% (+16% at 9%, -12% at 11%, holding g at 2.5%); present the range and say which assumptions drive it. Checks: growth below long-run nominal economy growth; WACC in the same currency and inflation basis as cash flows; terminal-year capex and working capital consistent with growth; a mid-year convention, if used, applied consistently.
 
 ## 2. Equity bridge
 

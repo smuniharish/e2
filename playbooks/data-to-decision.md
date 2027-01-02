@@ -34,11 +34,13 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Retain reproducible analysis and evaluate realized decision impact.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Decision framing gate:** A named decision owner has agreed the decision, options, population, horizon and a quantified action threshold.
+- **Data access and privacy gate:** Sources are authoritative with lineage, access is approved by the data owner for this purpose, and personal or sensitive data is minimised with privacy review recorded where required.
+- **Data quality gate:** Automated blocking checks pass: source reconciliation of counts and totals, grain after joins, null, duplicate and range rules, and freshness within the defined limit.
+- **Method commitment gate:** Method, assumptions, comparison groups and, for confirmatory work, hypotheses, primary metric and stopping rule are fixed and peer-reviewed before outcomes are examined.
+- **Independent validation gate:** A reviewer not involved in the build has reproduced headline numbers, reconciled them to reference figures and checked uncertainty, robustness and alternative explanations.
+- **Decision commitment gate:** The decision owner records the chosen action with its owner, expected effect, monitoring metric and rollback trigger, explicitly accepting stated caveats.
+- **Outcome review gate:** Realised effect is compared with expected at the review date, the analysis is archived reproducibly, and lessons on metrics or methods are fed back to metric owners.
 
 ## Specialist skills to load
 - `data-analytics`
@@ -69,7 +71,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Dashboard without decision; metric drift; causal claims from correlation; hidden data exclusions.
+- Dashboard without decision: analysis built with no owner, options or action threshold.
+- Metric drift: definitions changed mid-stream without versioning, breaking comparisons.
+- Causal claims from correlation or from exploratory segment-mining presented as confirmatory.
+- Hidden data exclusions, join fan-out or immature periods that change the answer but are not disclosed.
+- Data used beyond its approved purpose or without minimisation of personal fields.
+- No outcome review, so forecast and attribution errors repeat in the next decision.
 
 
 ## Agent and automation boundaries

@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Review unintended consequences and sustain improvements.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Case for change gate:** A named sponsor has approved the scope, affected groups and adoption, proficiency and benefit measures with baselines and target dates.
+- **People impact gate:** Impacts per group, change saturation, consultation and employment-law duties, accessibility and health-and-safety effects have HR, legal or safety owners and treatments before design is fixed.
+- **Pilot exit gate:** A representative pilot met the thresholds set before it started, and safety, customer and operational incidents are within limits.
+- **Go/no-go gate:** Competence evidence, support coverage, tested rollback, reconciled migration and completed consultation are each met or waived by a named authority; technical changes have change authorisation.
+- **Wave progression gate:** Incident, support-volume and error thresholds from the go/no-go decision are within limits for the completed wave before the next wave starts.
+- **Sustained adoption gate:** Operations has accepted ownership, obsolete processes and access are retired, and adoption and outcome measures are sustained per cohort over the agreed period.
 
 ## Specialist skills to load
 - `organizational-change-management`
@@ -69,7 +70,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Change fatigue; one-way communications; pilot bias; declaring success at go-live.
+- Change fatigue: go-lives stacked on the same groups because no concurrent-change view exists.
+- One-way communications with no feedback channel, so objections surface as workarounds after go-live.
+- Pilot bias: volunteers or expert users chosen, hiding problems the wider population will hit.
+- Consultation or employment-law duties discovered after the design is fixed.
+- Go/no-go decided by the delivery team alone, with readiness criteria quietly waived to hold the date.
+- Declaring success at go-live or on training attendance while legacy processes and access stay in use.
 
 
 ## Agent and automation boundaries

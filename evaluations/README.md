@@ -8,7 +8,7 @@ This directory contains scenario definitions and a scoring utility. A scenario i
 cargo run -- validate evaluations
 ```
 
-The inventory validator checks JSONL structure, unique IDs, skill coverage and the three scenario categories (baseline, edge-case and tradeoff). It does not invoke a model.
+The inventory validator checks JSONL structure, unique IDs, skill coverage and the three required scenario categories (baseline, edge-case and tradeoff). Three optional categories test harder behaviour: `adversarial` (an attacker or manipulative input), `recovery` (something has already gone wrong) and `multi-step` (dependent stages where an early error must be caught). Six security skills must have at least one adversarial scenario. Principle scenarios live in `principle-scenarios.jsonl` and are checked by `e2 validate principles`. It does not invoke a model.
 
 ## Run an evaluation
 

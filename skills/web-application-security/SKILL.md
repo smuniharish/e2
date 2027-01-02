@@ -15,7 +15,7 @@ Give engineers concrete, correct defences for the vulnerability classes that dom
 - Hardening a legacy application before exposure to the internet.
 
 ## Scope and non-goals
-Covers server-side and browser-side web vulnerability classes and HTTP-level hardening. API-specific authorization, resource limits and business-flow abuse belong to `api-security`. Login, MFA, sessions and OAuth belong to `identity-access-management`. Finding defects in existing code is `secure-code-review`; test design is `security-testing`. Framework-specific frontend practice lives in `frontend-engineering`; edge and cloud configuration in `cloud-security`.
+Covers server-side and browser-side web vulnerability classes and HTTP-level hardening. API-specific authorization, resource limits and business-flow abuse belong to `api-security`. Login, MFA, sessions, OAuth and the authorization model and its enforcement for server-rendered pages belong to `identity-access-management`. Finding defects in existing code is `secure-code-review`; test design is `security-testing`. Framework-specific frontend practice lives in `frontend-engineering`; edge and cloud configuration in `cloud-security`.
 
 ## Required inputs and context
 - Framework, template engine and versions (auto-escaping and CSRF defaults differ).
@@ -73,7 +73,7 @@ CSP choice:
 ## Core practices
 - **Must:** Define and verify concrete requirements for input validation, output encoding, injection prevention, file handling, HTTP security headers and cookie attributes at a verification level matched to the application's risk.
 - **Should:** Apply the defence specific to each vulnerability class, such as parameterised queries, context-aware encoding, synchronizer or SameSite-based CSRF protection, allowlisted outbound requests and safe parser configuration, rather than generic input filtering.
-- **Should:** Prioritise effort on the most prevalent and damaging web risk categories, especially broken access control, injection, security misconfiguration and vulnerable components, and track them as a baseline for every release.
+- **Should:** Prioritise effort on the most prevalent and damaging web risk categories, especially broken access control, security misconfiguration, software supply chain failures (vulnerable components) and injection as ranked in the OWASP Top 10:2025, and track them as a baseline for every release.
 
 ## Implementation patterns
 Parameterised query (Python DB-API; placeholder style depends on driver):
@@ -146,12 +146,13 @@ Generate a fresh unpredictable nonce per response and add it to every legitimate
 - CSP breaks the page: deploy report-only, collect violations, move inline scripts to files or add nonces, then enforce.
 - SameSite breaks a third-party login or payment return: confirm whether the return is a top-level GET (works with `Lax`) or a cross-site POST (needs a design change or `None` with CSRF tokens).
 - Framework escaping seems off: check for raw filters, components rendering HTML, or server-side rendering of JSON into script tags.
+- A header change breaks production: roll back at the single layer that sets it. HSTS cannot be rolled back quickly because browsers cache it for `max-age`, and preload-list removal takes months; ramp `max-age` from minutes to the target and confirm every subdomain serves HTTPS before adding `includeSubDomains` or `preload`.
 
 ## Security, reliability and performance
 Sanitisers and parsers can be expensive; bound input sizes before processing. File scanning and image processing should run in isolated workers with resource limits. Security headers are cheap; set them globally. Keep proof-of-concept payloads in tests non-destructive.
 
 ## Escalation and limitations
-Escalate when a vulnerability is already exploited, when user data may have been exposed, or when a fix requires breaking a public contract. This skill does not replace a penetration test of the deployed system or review by a qualified application security specialist for high-risk applications.
+Escalate when a vulnerability is already exploited, when user data may have been exposed, or when a fix requires breaking a public contract. Enforcing a new CSP, relaxing CORS, submitting a domain to the HSTS preload list or deploying security fixes to production needs approval from the service owner through the normal change process. This skill does not replace a penetration test of the deployed system or review by a qualified application security specialist for high-risk applications.
 
 ## Expected output
 - Per-feature input and sink inventory with the control applied to each.

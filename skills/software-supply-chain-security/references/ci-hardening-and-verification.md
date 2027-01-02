@@ -75,7 +75,7 @@ spec:
         images.containers.map(image, verifyImageSignatures(image, [attestors.release])).all(e, e > 0)
       message: "images must be signed by the release workflow"
 ```
-Clusters still on Kyverno releases before 1.14 only have the legacy `ClusterPolicy` with `verifyImages` and `attestors[].entries[].keyless.{subject,issuer}`; versions from 1.13 accept a per-rule `failureAction: Enforce`, older ones use `spec.validationFailureAction`. Test with: (a) a signed release image (admitted), (b) an unsigned image (rejected), (c) an image signed from a non-release workflow (rejected). Exempt only system namespaces explicitly.
+Clusters still on Kyverno releases before 1.14 only have the legacy `ClusterPolicy` with `verifyImages` and `attestors[].entries[].keyless.{subject,issuer}`; versions from 1.13 accept a per-rule `failureAction: Enforce`, older ones use `spec.validationFailureAction`. Test with: (a) a signed release image (admitted), (b) an unsigned image (rejected), (c) an image signed from a non-release workflow (rejected). Exempt only system namespaces explicitly. Kyverno's 1.18 documentation plans removal of `ClusterPolicy` in 1.20, so treat legacy policies as a migration item rather than a long-term configuration, and re-check the current Kyverno documentation before relying on either type.
 
 ## 4. Pinning lint
 Simple check that every remote action reference uses a SHA:

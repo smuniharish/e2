@@ -1,0 +1,1705 @@
+{
+  "schema_version": "1.0",
+  "principles": [
+    {
+      "id": "accountability-at-handoffs",
+      "title": "Accountability at handoffs",
+      "group": "business",
+      "version": "2.0.0",
+      "owner_role": "End-to-end process owner (operations excellence)",
+      "skills": [
+        "multi-agent-coordination",
+        "incident-management",
+        "support-escalation-management",
+        "ticket-lifecycle",
+        "employee-onboarding-offboarding",
+        "business-operations"
+      ],
+      "workflows": [
+        "customer-issue-to-resolution",
+        "incident-to-restoration",
+        "hire-to-retire"
+      ],
+      "related": [
+        "explicit-contracts",
+        "process-understanding-before-automation",
+        "human-oversight-for-high-impact",
+        "minimum-sufficient-complexity",
+        "no-unearned-claims"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Formal acceptance steps and handoff records add overhead for small teams and low-risk work.",
+          "precedence": "minimum-sufficient-complexity sets formality; an owner must always exist",
+          "rationale": "Mechanism weight should follow consequence and distance, but unowned items are never an acceptable simplification."
+        },
+        {
+          "principle": "no-unearned-claims",
+          "tension": "Fast acceptance of delegated work conflicts with checking the evidence behind completion claims.",
+          "precedence": "no-unearned-claims governs acceptance evidence",
+          "rationale": "Accepting a handoff transfers accountability, so the receiver must verify claims before taking it on."
+        }
+      ],
+      "claims": [],
+      "sources": [
+        "google-sre-book",
+        "coso-internal-control",
+        "iia-three-lines",
+        "iso-20000-1-overview",
+        "bitner-service-blueprinting"
+      ],
+      "scenarios": [
+        "PRN-accountability-at-handoffs-01",
+        "PRN-accountability-at-handoffs-02",
+        "PRN-accountability-at-handoffs-03"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "context-before-change",
+      "title": "Context before change",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Principal engineer for architecture and change safety",
+      "skills": [
+        "codebase-knowledge-acquisition",
+        "refactoring",
+        "code-review",
+        "technical-debt-management",
+        "agent-engineering"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "incident-to-restoration"
+      ],
+      "related": [
+        "process-understanding-before-automation",
+        "explicit-contracts",
+        "reversible-decisions",
+        "test-risk-not-lines",
+        "security-at-trust-boundaries"
+      ],
+      "conflicts": [
+        {
+          "principle": "security-at-trust-boundaries",
+          "tension": "Active exposure demands immediate change before consumers of the affected path are known.",
+          "precedence": "security-at-trust-boundaries for containment; context-before-change before any permanent change",
+          "rationale": "Reversible containment limits harm while the consumer analysis that decides the permanent fix is completed."
+        },
+        {
+          "principle": "reversible-decisions",
+          "tension": "Complete context may take longer than the change window allows.",
+          "precedence": "reversible-decisions governs strategy when context is incomplete",
+          "rationale": "Flags, canaries and expand-contract make residual unknowns survivable instead of blocking delivery indefinitely."
+        }
+      ],
+      "claims": [],
+      "sources": [
+        "google-engineering-practices",
+        "feathers-legacy-code",
+        "iso-42010",
+        "c4-model",
+        "dora-research"
+      ],
+      "scenarios": [
+        "PRN-context-before-change-01",
+        "PRN-context-before-change-02",
+        "PRN-context-before-change-03"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "correctness-before-optimization",
+      "title": "Correctness before optimization",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Principal engineer for performance and correctness",
+      "skills": [
+        "algorithm-engineering",
+        "performance-engineering",
+        "testing-engineering",
+        "numerical-methods",
+        "refactoring",
+        "specification-driven-development",
+        "code-review"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "incident-to-restoration"
+      ],
+      "related": [
+        "measure-before-optimizing",
+        "test-risk-not-lines",
+        "quality-attributes-conflict",
+        "minimum-sufficient-complexity",
+        "explicit-contracts",
+        "failures-are-normal"
+      ],
+      "conflicts": [
+        {
+          "principle": "measure-before-optimizing",
+          "tension": "Measurement may show a large gain for a change whose before-and-after comparison reveals a behavioral deviation.",
+          "precedence": "The deviation wins until the behavior owner approves it as a specified semantic change.",
+          "rationale": "A faster result that is different is a behavior change, and consumers depend on the behavior, not the speed."
+        },
+        {
+          "principle": "failures-are-normal",
+          "tension": "During an incident, approved degraded modes may need to run before a full behavioral comparison is possible.",
+          "precedence": "Approved, time-limited degraded modes may take precedence, provided the exception is recorded and closed afterwards.",
+          "rationale": "Restoring service matters, but the relaxation must be deliberate, bounded and reversed, not a silent permanent change."
+        },
+        {
+          "principle": "quality-attributes-conflict",
+          "tension": "Efficiency gains are sometimes only possible by weakening consistency, precision or other guarantees.",
+          "precedence": "Such trades are made explicitly under quality attributes can conflict with owner approval; never implicitly as an optimization.",
+          "rationale": "Implicit trades hide lost guarantees from the people who depend on them."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-correctness-before-optimization-01",
+        "PRN-correctness-before-optimization-02",
+        "PRN-correctness-before-optimization-03"
+      ],
+      "sources": [
+        "iso-25010",
+        "iso-29148",
+        "feathers-legacy-code",
+        "kent-beck-tdd",
+        "hypothesis-docs"
+      ]
+    },
+    {
+      "id": "customer-outcomes-over-activity",
+      "title": "Customer outcomes over activity",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Chief customer officer",
+      "skills": [
+        "customer-success",
+        "customer-experience",
+        "customer-support",
+        "customer-onboarding",
+        "product-discovery"
+      ],
+      "workflows": [
+        "customer-issue-to-resolution",
+        "service-design-to-operation"
+      ],
+      "related": [
+        "outcomes-over-output",
+        "incentives-shape-behavior",
+        "metrics-need-definitions",
+        "stakeholder-impact-is-system-impact",
+        "unit-economics-before-scale",
+        "privacy-by-minimization"
+      ],
+      "conflicts": [
+        {
+          "principle": "privacy-by-minimization",
+          "tension": "Observing customer outcomes precisely may require collecting more customer data than privacy minimization allows.",
+          "precedence": "The lawful and proportionate measurement approach wins, and the resulting measurement gap is recorded.",
+          "rationale": "Better outcome measurement never justifies unlawful or disproportionate data collection about the customers it is meant to serve."
+        },
+        {
+          "principle": "unit-economics-before-scale",
+          "tension": "Improving customer outcomes can raise cost to serve beyond what the service can sustain.",
+          "precedence": "Escalate the conflict as an explicit trade-off decision under unit economics rather than resolving it silently for either side.",
+          "rationale": "A customer outcome that bankrupts the service is not sustainable, and cost cutting that silently harms customers breaks this principle."
+        },
+        {
+          "principle": "incentives-shape-behavior",
+          "tension": "Activity targets tied to pay drive contact volume rather than customer progress.",
+          "precedence": "Pair any activity incentive with an outcome measure and customer-harm guardrails that take precedence over the activity target.",
+          "rationale": "Rewarded activity crowds out outcomes unless the incentive itself is anchored to the customer's result."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-customer-outcomes-over-activity-01",
+        "PRN-customer-outcomes-over-activity-02",
+        "PRN-customer-outcomes-over-activity-03"
+      ],
+      "sources": [
+        "christensen-jobs-to-be-done",
+        "iso-10004-overview",
+        "keiningham-nps-growth",
+        "ascarza-retention-futility",
+        "fader-hardie-retention",
+        "govuk-service-manual"
+      ]
+    },
+    {
+      "id": "evidence-before-claims",
+      "title": "Evidence before claims",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Head of marketing compliance and claims governance",
+      "skills": [
+        "product-marketing",
+        "investor-relations",
+        "sustainability-esg",
+        "corporate-communications",
+        "sales-engineering",
+        "governance-risk-compliance"
+      ],
+      "workflows": [
+        "idea-to-product-launch",
+        "lead-to-cash",
+        "record-to-report"
+      ],
+      "related": [
+        "evidence-over-intuition",
+        "no-unearned-claims",
+        "metrics-need-definitions",
+        "stakeholder-impact-is-system-impact",
+        "human-oversight-for-high-impact"
+      ],
+      "conflicts": [
+        {
+          "principle": "stakeholder-impact-is-system-impact",
+          "tension": "Protective safety communication may be needed before evidence is complete, while the claim bar requires substantiation first.",
+          "precedence": "Protective communication takes precedence for that communication only and must be labelled preliminary, with a correction path once evidence arrives.",
+          "rationale": "Delaying a warning to perfect substantiation can harm the people the claim rules exist to protect."
+        },
+        {
+          "principle": "no-unearned-claims",
+          "tension": "An external claim may be approved on the basis of an internal test report whose accuracy has not been confirmed.",
+          "precedence": "No unearned claims must be satisfied first; an inaccurate internal report cannot be cured by external approval.",
+          "rationale": "The external claim inherits any defect in the report that substantiates it, so the report's integrity is a precondition."
+        },
+        {
+          "principle": "evidence-over-intuition",
+          "tension": "Internal decisions may act on graded, partial evidence that is too weak to support a public statement.",
+          "precedence": "Evidence over intuition governs the internal choice; this principle's higher bar governs any statement made about it externally.",
+          "rationale": "Outsiders rely on claims without seeing the evidence, so the evidence must be stronger than what suffices for a reversible internal choice."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-evidence-before-claims-01",
+        "PRN-evidence-before-claims-02",
+        "PRN-evidence-before-claims-03"
+      ],
+      "sources": [
+        "icc-marketing-code",
+        "esma-apm-guidelines",
+        "ifrs-conceptual-framework",
+        "ghg-protocol-corporate",
+        "gri-standards"
+      ]
+    },
+    {
+      "id": "evidence-over-intuition",
+      "title": "Evidence over intuition",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Head of decision science and analytics",
+      "skills": [
+        "professional-foundations",
+        "engineering-decisions",
+        "research-methodology",
+        "statistical-analysis",
+        "problem-solving",
+        "data-analytics"
+      ],
+      "workflows": [
+        "data-to-decision",
+        "strategy-to-execution"
+      ],
+      "related": [
+        "evidence-before-claims",
+        "no-unearned-claims",
+        "metrics-need-definitions",
+        "measure-before-optimizing",
+        "reversible-decisions",
+        "human-oversight-for-high-impact"
+      ],
+      "conflicts": [
+        {
+          "principle": "reversible-decisions",
+          "tension": "Evidence that would settle the choice cannot arrive before the decision deadline, while waiting has its own cost.",
+          "precedence": "Prefer reversible decisions governs the immediate action; this principle governs the later confirmation against collected evidence.",
+          "rationale": "Acting reversibly caps the cost of being wrong while preserving the obligation to test the intuition once data exists."
+        },
+        {
+          "principle": "metrics-need-definitions",
+          "tension": "A decision leans on a metric whose definition is disputed, so the evidence appears to support opposite options.",
+          "precedence": "Resolve and record the metric definition first, then weigh the evidence.",
+          "rationale": "Evidence measured against an unstable definition cannot discriminate between options and invites motivated reinterpretation."
+        },
+        {
+          "principle": "human-oversight-for-high-impact",
+          "tension": "Graded evidence leaves residual uncertainty that an analyst could accept alone to move faster.",
+          "precedence": "For high-impact decisions the named human approver accepts residual uncertainty explicitly; evidence grading informs but does not replace that approval.",
+          "rationale": "Accountability for irreducible uncertainty belongs to someone with authority over the consequences, not to the analysis."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-evidence-over-intuition-01",
+        "PRN-evidence-over-intuition-02",
+        "PRN-evidence-over-intuition-03"
+      ],
+      "sources": [
+        "kohavi-online-controlled-experiments",
+        "asa-pvalue-statement",
+        "uk-green-book",
+        "klein-premortem",
+        "sep-simpsons-paradox",
+        "anthropic-building-effective-agents"
+      ]
+    },
+    {
+      "id": "explicit-contracts",
+      "title": "Explicit contracts",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "API and integration architecture lead",
+      "skills": [
+        "api-engineering",
+        "data-quality-engineering",
+        "software-design",
+        "specification-driven-development",
+        "legal-contract-management",
+        "llm-engineering"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "contract-to-obligation"
+      ],
+      "related": [
+        "accountability-at-handoffs",
+        "context-before-change",
+        "security-at-trust-boundaries",
+        "minimum-sufficient-complexity",
+        "failures-are-normal"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Versioned specifications, compatibility tooling and deprecation policy add overhead, especially early in a product's life.",
+          "precedence": "minimum-sufficient-complexity sets formality; relied-upon error semantics must always be explicit",
+          "rationale": "Formality should match consumer count and consequence, but undefined failure behavior is never an acceptable simplification."
+        },
+        {
+          "principle": "security-at-trust-boundaries",
+          "tension": "A contract may promise well-formed input, tempting providers to skip validation.",
+          "precedence": "security-at-trust-boundaries",
+          "rationale": "Contracts describe obligations; enforcement at the boundary is still required because counterparties can violate them."
+        }
+      ],
+      "claims": [
+        "CLM-032"
+      ],
+      "sources": [
+        "parnas-modularity",
+        "liskov-substitution",
+        "semver",
+        "microsoft-api",
+        "google-aip",
+        "confluent-schema-registry-docs",
+        "anthropic-building-effective-agents",
+        "unidroit-principles"
+      ],
+      "scenarios": [
+        "PRN-explicit-contracts-01",
+        "PRN-explicit-contracts-02",
+        "PRN-explicit-contracts-03"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "failures-are-normal",
+      "title": "Failures are normal",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Reliability engineering lead",
+      "skills": [
+        "reliability-engineering",
+        "distributed-systems",
+        "disaster-recovery-engineering",
+        "incident-management",
+        "business-continuity",
+        "testing-engineering"
+      ],
+      "workflows": [
+        "incident-to-restoration",
+        "service-design-to-operation"
+      ],
+      "related": [
+        "operability-is-part-of-design",
+        "reversible-decisions",
+        "minimum-sufficient-complexity",
+        "test-risk-not-lines",
+        "quality-attributes-conflict",
+        "explicit-contracts",
+        "security-at-trust-boundaries"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Resilience mechanisms such as redundancy, circuit breakers and failover add components that can themselves fail.",
+          "precedence": "Handle failures that the documented failure model rates as material; accept the rest explicitly.",
+          "rationale": "Resilience machinery is justified only where it removes more expected harm than the failure modes it introduces."
+        },
+        {
+          "principle": "security-at-trust-boundaries",
+          "tension": "Availability pressure favors cached or fail-open decisions when an authorization dependency is down.",
+          "precedence": "Fail closed for privilege changes and sensitive writes; a bounded, logged degraded mode requires security owner approval.",
+          "rationale": "Security invariants protect against harms that an outage does not justify."
+        }
+      ],
+      "claims": [
+        "CLM-053"
+      ],
+      "scenarios": [
+        "PRN-failures-are-normal-01",
+        "PRN-failures-are-normal-02",
+        "PRN-failures-are-normal-03"
+      ],
+      "sources": [
+        "google-sre-book",
+        "aws-well-architected",
+        "kleppmann-ddia",
+        "jepsen",
+        "iso-22301",
+        "nist-sp-800-34"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "human-oversight-for-high-impact",
+      "title": "Human oversight for high-impact decisions",
+      "group": "business",
+      "version": "2.0.0",
+      "owner_role": "AI and decision governance lead",
+      "skills": [
+        "governance-risk-compliance",
+        "human-factors-engineering",
+        "ml-engineering",
+        "agent-engineering",
+        "employee-relations",
+        "talent-acquisition"
+      ],
+      "workflows": [
+        "risk-to-control-assurance",
+        "hire-to-retire",
+        "data-to-decision"
+      ],
+      "related": [
+        "least-privilege",
+        "privacy-by-minimization",
+        "reversible-decisions",
+        "accountability-at-handoffs",
+        "stakeholder-impact-is-system-impact"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Per-case human approval adds steps, staff and delay to automated processes.",
+          "precedence": "For decisions classified high impact and hard to reverse, human oversight takes precedence; for low-impact, reversible decisions, automate with monitoring and sampling.",
+          "rationale": "Approval cost is justified only where errors are severe or hard to undo; ceremonial review elsewhere adds cost and fatigue without protection."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-human-oversight-for-high-impact-01",
+        "PRN-human-oversight-for-high-impact-02",
+        "PRN-human-oversight-for-high-impact-03"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "nist-ai-rmf",
+        "nist-ai-risk",
+        "acas-code-disciplinary-grievance",
+        "us-uniform-guidelines-selection"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "incentives-shape-behavior",
+      "title": "Incentives shape behavior",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Chief people officer (reward and conduct)",
+      "skills": [
+        "sales-commission-operations",
+        "territory-and-account-planning",
+        "performance-management",
+        "governance-risk-compliance",
+        "revenue-operations",
+        "llm-evaluation"
+      ],
+      "workflows": [
+        "lead-to-cash",
+        "hire-to-retire",
+        "risk-to-control-assurance"
+      ],
+      "related": [
+        "metrics-need-definitions",
+        "customer-outcomes-over-activity",
+        "outcomes-over-output",
+        "human-oversight-for-high-impact",
+        "stakeholder-impact-is-system-impact",
+        "accountability-at-handoffs"
+      ],
+      "conflicts": [
+        {
+          "principle": "customer-outcomes-over-activity",
+          "tension": "An incentive on a primary sales or productivity measure can pressure staff into outcomes that harm customers.",
+          "precedence": "Customer and stakeholder harm guardrails take precedence over the primary measure when they conflict.",
+          "rationale": "Rewarding the primary measure at customers' expense creates conduct and reputational risk that outweighs the gain."
+        },
+        {
+          "principle": "human-oversight-for-high-impact",
+          "tension": "Performance-linked rewards can bias the people making or certifying high-impact decisions.",
+          "precedence": "Independence of control, audit and evaluation functions overrides any performance-linked reward for those functions.",
+          "rationale": "Oversight only protects against bad decisions when the overseer does not profit from approving them."
+        },
+        {
+          "principle": "accountability-at-handoffs",
+          "tension": "An incentive that rewards one side of a handoff can push problems to the other side.",
+          "precedence": "Design shared or balancing measures across the handoff and assign the downstream effect to a named owner.",
+          "rationale": "Local optimization at a handoff hides its cost in the next team's work."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-incentives-shape-behavior-01",
+        "PRN-incentives-shape-behavior-02",
+        "PRN-incentives-shape-behavior-03"
+      ],
+      "sources": [
+        "chung-sales-bonus-plans",
+        "coso-internal-control",
+        "scullen-2000-rater-effects",
+        "denisi-murphy-2017-performance-appraisal"
+      ]
+    },
+    {
+      "id": "least-privilege",
+      "title": "Least privilege",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Security architecture lead",
+      "skills": [
+        "identity-access-management",
+        "cloud-security",
+        "secrets-management",
+        "agent-engineering",
+        "employee-onboarding-offboarding",
+        "container-kubernetes-security"
+      ],
+      "workflows": [
+        "hire-to-retire",
+        "incident-to-restoration",
+        "asset-to-retirement"
+      ],
+      "related": [
+        "security-at-trust-boundaries",
+        "privacy-by-minimization",
+        "human-oversight-for-high-impact",
+        "operability-is-part-of-design",
+        "accountability-at-handoffs"
+      ],
+      "conflicts": [
+        {
+          "principle": "operability-is-part-of-design",
+          "tension": "Responders need broad access quickly during incidents, while narrow, time-bound grants slow emergency action.",
+          "precedence": "Use pre-approved, time-bound break-glass elevation with logging and post-incident review; never resolve the tension by permanently widening standing grants.",
+          "rationale": "Break-glass access restores operability when needed while keeping the blast radius of everyday credentials small and every emergency use attributable."
+        }
+      ],
+      "claims": [
+        "CLM-018"
+      ],
+      "scenarios": [
+        "PRN-least-privilege-01",
+        "PRN-least-privilege-02",
+        "PRN-least-privilege-03"
+      ],
+      "sources": [
+        "nist-sp-800-53",
+        "owasp-llm-top10",
+        "kubernetes-docs",
+        "github-actions-security-docs",
+        "aws-well-architected"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "measure-before-optimizing",
+      "title": "Measure before optimizing",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Performance engineering lead",
+      "skills": [
+        "performance-engineering",
+        "observability-engineering",
+        "capacity-planning",
+        "statistical-analysis",
+        "cloud-cost-optimization",
+        "memory-resource-management"
+      ],
+      "workflows": [
+        "service-design-to-operation",
+        "data-to-decision"
+      ],
+      "related": [
+        "correctness-before-optimization",
+        "evidence-over-intuition",
+        "metrics-need-definitions",
+        "minimum-sufficient-complexity",
+        "unit-economics-before-scale",
+        "reversible-decisions"
+      ],
+      "conflicts": [
+        {
+          "principle": "correctness-before-optimization",
+          "tension": "A measured performance gain may come with a change in behavior.",
+          "precedence": "Correctness and safety gates apply before any measured gain is considered.",
+          "rationale": "A measured improvement is worthless if the optimized result is wrong."
+        },
+        {
+          "principle": "reversible-decisions",
+          "tension": "During an incident there may be no time to profile before acting.",
+          "precedence": "Reversible incident mitigation may precede measurement; measurement must follow to confirm the cause and the effect.",
+          "rationale": "Reversibility bounds the cost of acting without data, and later measurement keeps the fix honest."
+        },
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "A measured gain can be real yet small relative to the cache, concurrency layer or extra service needed to obtain it.",
+          "precedence": "Keep the optimization only when the measured gain is material against the stated objective and pays for its lifecycle complexity.",
+          "rationale": "Statistically real but immaterial speedups still impose permanent operating and maintenance costs."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-measure-before-optimizing-01",
+        "PRN-measure-before-optimizing-02",
+        "PRN-measure-before-optimizing-03"
+      ],
+      "sources": [
+        "brendan-gregg-use",
+        "gunther-usl-2008",
+        "little-law-2011",
+        "grafana-k6-docs",
+        "google-sre-book",
+        "nist-sematech-handbook"
+      ]
+    },
+    {
+      "id": "metrics-need-definitions",
+      "title": "Metrics need definitions",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Data and analytics governance lead",
+      "skills": [
+        "data-analytics",
+        "data-quality-engineering",
+        "financial-planning-analysis",
+        "service-level-management",
+        "revenue-operations",
+        "observability-engineering",
+        "statistical-analysis"
+      ],
+      "workflows": [
+        "data-to-decision",
+        "record-to-report",
+        "strategy-to-execution"
+      ],
+      "related": [
+        "measure-before-optimizing",
+        "outcomes-over-output",
+        "incentives-shape-behavior",
+        "evidence-over-intuition",
+        "evidence-before-claims",
+        "unit-economics-before-scale",
+        "privacy-by-minimization",
+        "reversible-decisions"
+      ],
+      "conflicts": [
+        {
+          "principle": "reversible-decisions",
+          "tension": "Urgent, reversible decisions may need to act on a provisional figure before its definition is governed and reconciled.",
+          "precedence": "Internal reversible decisions may use a provisional definition written beside the figure; external, contractual and pay-linked figures may not.",
+          "rationale": "Delay can cause more harm than a bounded provisional measure, but published and contractual figures create obligations that cannot be reversed."
+        },
+        {
+          "principle": "privacy-by-minimization",
+          "tension": "Finer grain and full lineage make a metric more precise and auditable but may require more personal data.",
+          "precedence": "Privacy and employment obligations set the permitted grain; the definition is written within that limit.",
+          "rationale": "Metric precision does not justify collecting or retaining personal data beyond the purpose."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-metrics-need-definitions-01",
+        "PRN-metrics-need-definitions-02",
+        "PRN-metrics-need-definitions-03"
+      ],
+      "sources": [
+        "esma-apm-guidelines",
+        "google-sre-book",
+        "otel-semconv",
+        "ifrs-conceptual-framework",
+        "nist-sematech-handbook"
+      ]
+    },
+    {
+      "id": "minimum-sufficient-complexity",
+      "title": "Minimum sufficient complexity",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Chief architect",
+      "skills": [
+        "simplicity-engineering",
+        "software-design",
+        "architecture-engineering",
+        "engineering-decisions",
+        "dependency-engineering",
+        "technical-debt-management",
+        "agent-engineering"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "service-design-to-operation"
+      ],
+      "related": [
+        "quality-attributes-conflict",
+        "operability-is-part-of-design",
+        "reversible-decisions",
+        "context-before-change",
+        "measure-before-optimizing",
+        "correctness-before-optimization"
+      ],
+      "conflicts": [
+        {
+          "principle": "operability-is-part-of-design",
+          "tension": "Simplifying a design can remove logging, metrics, health checks or runbooks that operators need.",
+          "precedence": "Operational capabilities required by operability count as essential complexity and are not removed to simplify.",
+          "rationale": "A simpler design that cannot be operated safely moves complexity into incidents."
+        },
+        {
+          "principle": "reversible-decisions",
+          "tension": "Keeping a future option open may need slightly more structure than the simplest design.",
+          "precedence": "Lower lifecycle complexity wins unless reversibility argues otherwise, and the reason is recorded.",
+          "rationale": "A small, recorded investment in optionality can be cheaper than a later irreversible rewrite."
+        },
+        {
+          "principle": "quality-attributes-conflict",
+          "tension": "The simplest design may not meet prioritized quality attributes such as availability or security.",
+          "precedence": "Quality attributes can conflict settles which qualities are required; this principle then chooses the simplest design that meets them.",
+          "rationale": "Simplicity is a selection rule among compliant designs, not a licence to drop required qualities."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-minimum-sufficient-complexity-01",
+        "PRN-minimum-sufficient-complexity-02",
+        "PRN-minimum-sufficient-complexity-03"
+      ],
+      "sources": [
+        "ousterhout-software-design",
+        "parnas-modularity",
+        "google-engineering-practices",
+        "fowler-refactoring",
+        "iso-25010"
+      ]
+    },
+    {
+      "id": "no-unearned-claims",
+      "title": "No unearned claims",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Engineering quality and assurance lead",
+      "skills": [
+        "engineering-foundations",
+        "testing-engineering",
+        "code-review",
+        "agent-engineering",
+        "llm-evaluation",
+        "quality-engineering",
+        "internal-audit"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "risk-to-control-assurance"
+      ],
+      "related": [
+        "evidence-over-intuition",
+        "evidence-before-claims",
+        "test-risk-not-lines",
+        "accountability-at-handoffs",
+        "minimum-sufficient-complexity"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Pressure to keep reports short can drop disclosure of skipped, flaky or failed checks.",
+          "precedence": "Minimum sufficient complexity governs only the length and form of the report; disclosure of unperformed or failed checks is never trimmed.",
+          "rationale": "A brief report stays useful only if it is accurate about what was and was not verified."
+        },
+        {
+          "principle": "test-risk-not-lines",
+          "tension": "Required checks may not have run because of time or environment limits while the work is otherwise finished.",
+          "precedence": "Test risk, not lines decides which checks are required; when they did not run, the gap is disclosed and escalated rather than reported as complete.",
+          "rationale": "Reviewers and approvers can only accept residual risk they are told about."
+        },
+        {
+          "principle": "evidence-before-claims",
+          "tension": "An accurate internal report may be taken as permission to publish an external claim built on it.",
+          "precedence": "The internal report must be truthful under this principle; publication separately requires substantiation and approval under evidence before claims.",
+          "rationale": "Reporting integrity and external substantiation are distinct obligations with different audiences and evidence bars."
+        }
+      ],
+      "claims": [
+        "CLM-005"
+      ],
+      "scenarios": [
+        "PRN-no-unearned-claims-01",
+        "PRN-no-unearned-claims-02",
+        "PRN-no-unearned-claims-03"
+      ],
+      "sources": [
+        "istqb-ctfl-syllabus",
+        "iia-global-internal-audit-standards",
+        "nist-genai-profile",
+        "anthropic-building-effective-agents",
+        "nist-ssdf"
+      ]
+    },
+    {
+      "id": "operability-is-part-of-design",
+      "title": "Operability is part of design",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Site reliability engineering lead",
+      "skills": [
+        "production-readiness",
+        "observability-engineering",
+        "service-level-management",
+        "release-engineering",
+        "incident-management",
+        "service-management"
+      ],
+      "workflows": [
+        "service-design-to-operation",
+        "incident-to-restoration"
+      ],
+      "related": [
+        "failures-are-normal",
+        "reversible-decisions",
+        "least-privilege",
+        "accountability-at-handoffs",
+        "minimum-sufficient-complexity",
+        "metrics-need-definitions"
+      ],
+      "conflicts": [
+        {
+          "principle": "least-privilege",
+          "tension": "Operators want standing privileged production access to diagnose incidents quickly.",
+          "precedence": "Least privilege prevails; operability needs are met with read-only diagnostic tooling and time-limited, logged break-glass access.",
+          "rationale": "Standing privilege creates persistent exposure, while scoped just-in-time access preserves both speed and control."
+        },
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Comprehensive telemetry, dashboards and tooling add cost and moving parts.",
+          "precedence": "Operability depth follows the service's criticality tier.",
+          "rationale": "Telemetry that answers no operator question is cost without benefit."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-operability-is-part-of-design-01",
+        "PRN-operability-is-part-of-design-02",
+        "PRN-operability-is-part-of-design-03"
+      ],
+      "sources": [
+        "google-sre-book",
+        "google-sre-workbook",
+        "aws-well-architected",
+        "otel-semconv",
+        "iso-20000-1-overview",
+        "dora-research"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "outcomes-over-output",
+      "title": "Outcomes over output",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Portfolio and benefits realization lead",
+      "skills": [
+        "product-management",
+        "portfolio-management",
+        "project-program-management",
+        "organizational-change-management",
+        "business-analysis",
+        "llm-evaluation"
+      ],
+      "workflows": [
+        "portfolio-to-project-delivery",
+        "idea-to-product-launch",
+        "change-to-adoption"
+      ],
+      "related": [
+        "customer-outcomes-over-activity",
+        "metrics-need-definitions",
+        "evidence-over-intuition",
+        "reversible-decisions",
+        "no-unearned-claims",
+        "incentives-shape-behavior"
+      ],
+      "conflicts": [
+        {
+          "principle": "customer-outcomes-over-activity",
+          "tension": "For customer-facing initiatives both principles apply and may suggest different outcome definitions.",
+          "precedence": "This principle requires a stated intended change; the customer principle supplies that change as the customer's outcome with harm guardrails.",
+          "rationale": "Using both keeps the initiative result-oriented while ensuring the result is measured from the customer's side."
+        },
+        {
+          "principle": "reversible-decisions",
+          "tension": "An outcome may be unmeasurable at acceptable cost before commitment, tempting either paralysis or an unchecked bet.",
+          "precedence": "Reversible decisions governs how much to commit before outcome evidence exists; this principle still requires a post-delivery outcome check.",
+          "rationale": "Staging commitment limits losses from a wrong outcome hypothesis without abandoning outcome accountability."
+        },
+        {
+          "principle": "incentives-shape-behavior",
+          "tension": "Rewards tied to velocity, milestones or features shipped push teams to maximise output.",
+          "precedence": "Outcome measures and benefit reviews take precedence over output counts when judging and rewarding initiatives.",
+          "rationale": "Teams produce whatever is rewarded, so output-based rewards undercut the intended change."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-outcomes-over-output-01",
+        "PRN-outcomes-over-output-02",
+        "PRN-outcomes-over-output-03"
+      ],
+      "sources": [
+        "govuk-service-manual",
+        "uk-green-book",
+        "iso-21502-overview",
+        "dora-research",
+        "kohavi-online-controlled-experiments"
+      ]
+    },
+    {
+      "id": "privacy-by-minimization",
+      "title": "Privacy by minimization",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Privacy engineering lead",
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "document-record-management",
+        "observability-engineering",
+        "llm-agent-security",
+        "talent-acquisition"
+      ],
+      "workflows": [
+        "data-to-decision",
+        "hire-to-retire",
+        "asset-to-retirement"
+      ],
+      "related": [
+        "least-privilege",
+        "security-at-trust-boundaries",
+        "human-oversight-for-high-impact",
+        "stakeholder-impact-is-system-impact",
+        "operability-is-part-of-design"
+      ],
+      "conflicts": [
+        {
+          "principle": "operability-is-part-of-design",
+          "tension": "Diagnostics and security investigations benefit from verbose logs and long retention that contain personal data.",
+          "precedence": "Allow time-bound, access-restricted expansion of logging with redaction at source and automatic expiry; do not make expanded collection permanent.",
+          "rationale": "Investigations need detail for a limited period and population; permanent collection creates exposure long after the need ends."
+        }
+      ],
+      "claims": [
+        "CLM-001"
+      ],
+      "scenarios": [
+        "PRN-privacy-by-minimization-01",
+        "PRN-privacy-by-minimization-02",
+        "PRN-privacy-by-minimization-03"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "nist-sp-800-53",
+        "nist-privacy-framework",
+        "nist-sp-800-88",
+        "owasp-llm-top10"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "process-understanding-before-automation",
+      "title": "Understand the process before automating it",
+      "group": "business",
+      "version": "2.0.0",
+      "owner_role": "Head of business process excellence",
+      "skills": [
+        "business-operations",
+        "business-analysis",
+        "quality-process-improvement",
+        "agent-engineering",
+        "organizational-change-management"
+      ],
+      "workflows": [
+        "change-to-adoption",
+        "procure-to-pay",
+        "hire-to-retire"
+      ],
+      "related": [
+        "context-before-change",
+        "human-oversight-for-high-impact",
+        "accountability-at-handoffs",
+        "reversible-decisions",
+        "outcomes-over-output"
+      ],
+      "conflicts": [
+        {
+          "principle": "reversible-decisions",
+          "tension": "Deadline pressure to launch automation before variants and exceptions have been studied.",
+          "precedence": "reversible-decisions permits a bounded pilot with human fallback as the discovery method",
+          "rationale": "A narrow, reversible launch on well-understood cases generates real process evidence without exposing unstudied variants to automation."
+        },
+        {
+          "principle": "human-oversight-for-high-impact",
+          "tension": "A stable, well-understood process may still make decisions with significant effects on people.",
+          "precedence": "human-oversight-for-high-impact sets the minimum human involvement",
+          "rationale": "Process stability does not remove the need for human review of high-impact decisions."
+        }
+      ],
+      "claims": [],
+      "sources": [
+        "iiba-babok",
+        "omg-bpmn",
+        "little-law-2011",
+        "nist-ai-rmf",
+        "anthropic-building-effective-agents",
+        "apqc-pcf"
+      ],
+      "scenarios": [
+        "PRN-process-understanding-before-automation-01",
+        "PRN-process-understanding-before-automation-02",
+        "PRN-process-understanding-before-automation-03"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "quality-attributes-conflict",
+      "title": "Quality attributes can conflict",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Solution architecture lead",
+      "skills": [
+        "architecture-engineering",
+        "engineering-decisions",
+        "requirements-engineering",
+        "threat-modeling",
+        "privacy-engineering",
+        "reliability-engineering",
+        "cloud-cost-optimization"
+      ],
+      "workflows": [
+        "service-design-to-operation",
+        "requirement-to-verified-delivery"
+      ],
+      "related": [
+        "minimum-sufficient-complexity",
+        "correctness-before-optimization",
+        "measure-before-optimizing",
+        "privacy-by-minimization",
+        "security-at-trust-boundaries",
+        "strategy-requires-tradeoffs",
+        "reversible-decisions"
+      ],
+      "conflicts": [
+        {
+          "principle": "privacy-by-minimization",
+          "tension": "Performance, analytics or usability improvements can require collecting or retaining more personal data.",
+          "precedence": "Privacy obligations are gates and are never weighed against other attributes.",
+          "rationale": "Legal privacy duties cannot be outscored by convenience or speed gains."
+        },
+        {
+          "principle": "security-at-trust-boundaries",
+          "tension": "Performance or usability changes can bypass validation or enforcement at trust boundaries.",
+          "precedence": "Mandatory security controls are gates; trade-offs are made only among options that keep enforcement points intact.",
+          "rationale": "Bypassing a trust boundary converts a performance gain into an exploitable weakness."
+        },
+        {
+          "principle": "reversible-decisions",
+          "tension": "Evidence on how an attribute trade-off will play out is often weak at design time.",
+          "precedence": "When evidence is weak, prefer the option that keeps the decision reversible and set revisit triggers.",
+          "rationale": "Reversible trade-offs can be corrected cheaply when real usage shows the balance was wrong."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-quality-attributes-conflict-01",
+        "PRN-quality-attributes-conflict-02",
+        "PRN-quality-attributes-conflict-03"
+      ],
+      "sources": [
+        "iso-25010",
+        "sei-atam",
+        "aws-well-architected",
+        "google-sre-book",
+        "kleppmann-ddia",
+        "nygard-adr"
+      ]
+    },
+    {
+      "id": "reversible-decisions",
+      "title": "Prefer reversible decisions under uncertainty",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Architecture and decision governance lead",
+      "skills": [
+        "engineering-decisions",
+        "release-engineering",
+        "database-engineering",
+        "api-engineering",
+        "business-strategy"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "strategy-to-execution"
+      ],
+      "related": [
+        "context-before-change",
+        "evidence-over-intuition",
+        "failures-are-normal",
+        "operability-is-part-of-design",
+        "strategy-requires-tradeoffs",
+        "human-oversight-for-high-impact",
+        "stakeholder-impact-is-system-impact"
+      ],
+      "conflicts": [
+        {
+          "principle": "strategy-requires-tradeoffs",
+          "tension": "Some strategic commitments create value precisely because they are binding and hard to reverse.",
+          "precedence": "A deliberate commitment approved by the accountable owner overrides the general preference for reversibility.",
+          "rationale": "Credible commitment can be a source of advantage; the principle requires recognizing one-way doors, not avoiding them."
+        },
+        {
+          "principle": "stakeholder-impact-is-system-impact",
+          "tension": "Reverting a change can harm customers, staff or partners who have already adapted to it.",
+          "precedence": "When reversal harms affected people more than adjusting forward, prefer the forward adjustment and record why.",
+          "rationale": "Reversibility is about total harm, not about restoring a technical prior state."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-reversible-decisions-01",
+        "PRN-reversible-decisions-02",
+        "PRN-reversible-decisions-03"
+      ],
+      "sources": [
+        "aws-well-architected",
+        "nygard-adr",
+        "klein-premortem",
+        "kohavi-online-controlled-experiments",
+        "semver",
+        "uk-green-book"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "security-at-trust-boundaries",
+      "title": "Security at trust boundaries",
+      "group": "engineering",
+      "version": "2.0.0",
+      "owner_role": "Application security lead",
+      "skills": [
+        "threat-modeling",
+        "api-security",
+        "web-application-security",
+        "secure-code-review",
+        "llm-agent-security",
+        "security-engineering"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "service-design-to-operation"
+      ],
+      "related": [
+        "least-privilege",
+        "explicit-contracts",
+        "privacy-by-minimization",
+        "test-risk-not-lines",
+        "human-oversight-for-high-impact"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Receiver-side authentication, authorization and validation on every crossing add code, latency and duplicated checks, especially between services owned by one team.",
+          "precedence": "Boundary enforcement is never removed from externally reachable or cross-tenant interfaces; inside one trust zone, checks may rely on a documented, tested upstream control owned by the same team.",
+          "rationale": "Exploitable flaws concentrate where trust changes, so complexity is justified there; adding controls where no trust change occurs only adds cost."
+        },
+        {
+          "principle": "privacy-by-minimization",
+          "tension": "Boundary logging and inspection for security can capture more personal data than a purpose needs.",
+          "precedence": "Log the security-relevant attributes of rejected crossings with redaction at source; expand capture only time-bound and access-restricted.",
+          "rationale": "Detection needs context about the crossing, rarely the full personal payload."
+        }
+      ],
+      "claims": [
+        "CLM-002"
+      ],
+      "scenarios": [
+        "PRN-security-at-trust-boundaries-01",
+        "PRN-security-at-trust-boundaries-02",
+        "PRN-security-at-trust-boundaries-03"
+      ],
+      "sources": [
+        "owasp-asvs",
+        "nist-sp-800-53",
+        "owasp-api-security",
+        "owasp-llm-top10",
+        "owasp-cheat-sheets",
+        "mitre-capec"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "stakeholder-impact-is-system-impact",
+      "title": "Stakeholder impact is system impact",
+      "group": "business",
+      "version": "2.0.0",
+      "owner_role": "Change and governance lead",
+      "skills": [
+        "organizational-change-management",
+        "business-analysis",
+        "sustainability-esg",
+        "governance-risk-compliance",
+        "corporate-communications"
+      ],
+      "workflows": [
+        "change-to-adoption",
+        "strategy-to-execution",
+        "supplier-to-performance"
+      ],
+      "related": [
+        "customer-outcomes-over-activity",
+        "human-oversight-for-high-impact",
+        "incentives-shape-behavior",
+        "privacy-by-minimization",
+        "strategy-requires-tradeoffs",
+        "reversible-decisions",
+        "unit-economics-before-scale",
+        "security-at-trust-boundaries"
+      ],
+      "conflicts": [
+        {
+          "principle": "unit-economics-before-scale",
+          "tension": "Improving unit economics can shift costs onto suppliers, staff or communities.",
+          "precedence": "Legal duties and severe or irremediable harms are gates; other impacts are weighed explicitly by the accountable owner.",
+          "rationale": "Financial gains that depend on unacknowledged displaced costs are fragile and can create legal and reputational exposure."
+        },
+        {
+          "principle": "security-at-trust-boundaries",
+          "tension": "Urgent security actions may not allow time for stakeholder consultation.",
+          "precedence": "Life, safety and urgent security actions proceed first, with notification and support immediately after.",
+          "rationale": "Delay can cause greater harm to the same stakeholders that consultation aims to protect."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-stakeholder-impact-is-system-impact-01",
+        "PRN-stakeholder-impact-is-system-impact-02",
+        "PRN-stakeholder-impact-is-system-impact-03"
+      ],
+      "sources": [
+        "oecd-rbc",
+        "gri-standards",
+        "iso-31000",
+        "iso-37000-governance",
+        "weiner-2009-readiness"
+      ],
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N depth structure with governance metadata, conflicts and scenarios."
+        }
+      ]
+    },
+    {
+      "id": "strategy-requires-tradeoffs",
+      "title": "Strategy requires tradeoffs",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Chief strategy officer",
+      "skills": [
+        "business-strategy",
+        "portfolio-management",
+        "corporate-development",
+        "go-to-market-strategy",
+        "product-management"
+      ],
+      "workflows": [
+        "strategy-to-execution",
+        "portfolio-to-project-delivery"
+      ],
+      "related": [
+        "unit-economics-before-scale",
+        "reversible-decisions",
+        "quality-attributes-conflict",
+        "outcomes-over-output",
+        "stakeholder-impact-is-system-impact",
+        "evidence-over-intuition"
+      ],
+      "conflicts": [
+        {
+          "principle": "reversible-decisions",
+          "tension": "When options are close, committing firmly to one strategic choice risks locking in a mistake.",
+          "precedence": "Within the appraisal error band, reversibility and lower exit cost decide between options.",
+          "rationale": "When evidence cannot separate options, the cheaper-to-undo choice limits the cost of being wrong."
+        },
+        {
+          "principle": "stakeholder-impact-is-system-impact",
+          "tension": "Strategic exclusions, such as exiting a segment, impose costs on customers, staff or communities.",
+          "precedence": "Legal duties and baseline obligations are excluded from trade-off ranking; remaining stakeholder effects are weighed explicitly and mitigated in the choice.",
+          "rationale": "A strategy that ignores who bears the cost of its exclusions creates risks it has not priced."
+        },
+        {
+          "principle": "unit-economics-before-scale",
+          "tension": "A strategically chosen segment may not yet have viable unit economics.",
+          "precedence": "Strategy chooses the segment; unit economics decides whether and how fast it can be scaled, within a recorded investment envelope.",
+          "rationale": "Separating choice from scaling pace prevents strategy being used to justify unbounded losses."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-strategy-requires-tradeoffs-01",
+        "PRN-strategy-requires-tradeoffs-02",
+        "PRN-strategy-requires-tradeoffs-03"
+      ],
+      "sources": [
+        "barney-1991-rbv",
+        "uk-green-book",
+        "coso-erm",
+        "cooper-portfolio-1999",
+        "iso-21504-overview"
+      ]
+    },
+    {
+      "id": "test-risk-not-lines",
+      "title": "Test risk, not lines",
+      "group": "engineering",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Quality engineering lead",
+      "skills": [
+        "testing-engineering",
+        "quality-engineering",
+        "security-testing",
+        "code-review",
+        "llm-evaluation",
+        "safety-critical-engineering",
+        "requirements-engineering"
+      ],
+      "workflows": [
+        "requirement-to-verified-delivery",
+        "risk-to-control-assurance"
+      ],
+      "related": [
+        "correctness-before-optimization",
+        "no-unearned-claims",
+        "failures-are-normal",
+        "security-at-trust-boundaries",
+        "minimum-sufficient-complexity",
+        "metrics-need-definitions",
+        "incentives-shape-behavior",
+        "reversible-decisions"
+      ],
+      "conflicts": [
+        {
+          "principle": "minimum-sufficient-complexity",
+          "tension": "Property-based, fault-injection and mutation testing add tooling and maintenance cost that may exceed the risk of a modest behavior.",
+          "precedence": "Depth of verification follows rated impact; heavy techniques are reserved for high-impact behaviors.",
+          "rationale": "Test machinery is itself a cost and a source of flakiness, justified only where it detects failures that matter."
+        },
+        {
+          "principle": "reversible-decisions",
+          "tension": "Emergency fixes may need to ship before the full risk-based test set exists.",
+          "precedence": "Ship a targeted regression test with compensating controls such as staged rollout, and schedule the remaining tests with an owner and date.",
+          "rationale": "Delaying an urgent fix can cause more harm than a bounded, monitored release, provided the gap is recorded and not reported as tested."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-test-risk-not-lines-01",
+        "PRN-test-risk-not-lines-02",
+        "PRN-test-risk-not-lines-03"
+      ],
+      "sources": [
+        "istqb-ctfl-syllabus",
+        "google-engineering-practices",
+        "hypothesis-docs",
+        "owasp-asvs",
+        "jepsen",
+        "odc-chillarege-1992",
+        "nist-ssdf"
+      ]
+    },
+    {
+      "id": "unit-economics-before-scale",
+      "title": "Unit economics before scale",
+      "group": "business",
+      "version": "2.0.0",
+      "last_reviewed": "2026-12-27",
+      "history": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-27",
+          "change": "Rewritten to the A-N decision framework"
+        }
+      ],
+      "owner_role": "Chief financial officer (FP&A lead)",
+      "skills": [
+        "business-model-design",
+        "financial-planning-analysis",
+        "pricing-revenue-management",
+        "cloud-cost-optimization",
+        "entrepreneurship-fundraising",
+        "go-to-market-strategy"
+      ],
+      "workflows": [
+        "strategy-to-execution",
+        "lead-to-cash"
+      ],
+      "related": [
+        "strategy-requires-tradeoffs",
+        "customer-outcomes-over-activity",
+        "metrics-need-definitions",
+        "reversible-decisions",
+        "evidence-over-intuition",
+        "evidence-before-claims"
+      ],
+      "conflicts": [
+        {
+          "principle": "strategy-requires-tradeoffs",
+          "tension": "An approved strategic investment phase may call for scaling a segment whose contribution is currently negative.",
+          "precedence": "Strategy decides which segments matter; negative contribution is tolerated only within an explicit, recorded envelope with kill triggers.",
+          "rationale": "Deliberate investment is legitimate only when its cost and the path to positive economics are bounded and monitored."
+        },
+        {
+          "principle": "customer-outcomes-over-activity",
+          "tension": "Reducing cost to serve can degrade customer outcomes, and better outcomes can raise cost to serve.",
+          "precedence": "Escalate as a designed trade-off decision rather than defaulting to either margin or outcome.",
+          "rationale": "Both sustainable economics and customer value are required; a silent default sacrifices one without accountability."
+        },
+        {
+          "principle": "evidence-before-claims",
+          "tension": "Pressure to present attractive LTV, CAC or payback figures to investors can outrun the observed data.",
+          "precedence": "External statements of unit metrics follow evidence before claims: consistent definitions and forecast figures labelled as forecasts.",
+          "rationale": "Investors and lenders rely on these numbers without seeing the cohorts behind them."
+        }
+      ],
+      "claims": [],
+      "scenarios": [
+        "PRN-unit-economics-before-scale-01",
+        "PRN-unit-economics-before-scale-02",
+        "PRN-unit-economics-before-scale-03"
+      ],
+      "sources": [
+        "openstax-managerial-accounting",
+        "teece-2010-business-models",
+        "finops-framework",
+        "fader-hardie-retention",
+        "cgma-management-accounting-principles"
+      ]
+    }
+  ]
+}

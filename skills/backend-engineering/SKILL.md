@@ -96,13 +96,11 @@ Retry only when the operation is idempotent (or protected by an idempotency key)
 - **Consider:** Shape layers as deep modules: a use-case interface that hides transactions, retries and persistence detail is better than thin pass-through layers that merely forward calls.
 
 ## Implementation patterns
-Keyset pagination: filter on the sort key plus a unique tiebreaker (`(created_at, id) < ($2, $3)`), order by the same columns, fetch page size + 1, back it with a matching index, and keep cursors opaque, validated and capped (full query in [Request lifecycle and background jobs](references/request-lifecycle-and-jobs.md)).
+Keyset pagination: filter and order on the sort key plus a unique tiebreaker, fetch page size + 1 over a matching index, and keep cursors opaque, validated and capped (full query in [Request lifecycle and background jobs](references/request-lifecycle-and-jobs.md)).
 
-Transactional outbox relay: concurrent relays claim unpublished rows with `FOR UPDATE SKIP LOCKED` (PostgreSQL 9.5+), publish, then set `published_at` in the same transaction. Consumers must still deduplicate: a crash after publish and before commit republishes.
+Transactional outbox relay: claim rows with `SKIP LOCKED`, publish, mark published; consumers still deduplicate ([details](references/request-lifecycle-and-jobs.md#outbox-relay)).
 
-Health endpoints:
-- `GET /livez` -> 200 if the process can still make progress (event loop or worker pool responsive). No dependency checks: a database outage must not restart every instance.
-- `GET /readyz` -> 200 only when startup is complete, the process is not draining, and critical dependencies are reachable (cached check, short timeout). 503 during drain.
+Health endpoints: liveness never checks dependencies; readiness fails during startup, drain and critical-dependency loss ([details](references/runtime-operations.md#health-endpoints)).
 
 ## Verification and acceptance
 - Duplicate-request test: the same idempotency key sent twice concurrently yields one side effect and identical responses.
@@ -139,7 +137,11 @@ Health endpoints:
 - Bulkhead pools per dependency so one slow dependency cannot consume all workers; stream large exports as jobs writing to object storage.
 
 ## Escalation and limitations
-Escalate to a qualified human for payment, financial ledger or regulated-data flows; for changes to tenant isolation models; for data migrations on large production tables; and when the delivery guarantees of a broker or provider are unclear. This skill cannot certify that a service is secure, compliant or production ready; those need `security-engineering`, `production-readiness` and domain review.
+Escalate to a qualified human for payment, financial ledger or regulated-data flows; for changes to tenant isolation models; for data migrations on large production tables; and when the delivery guarantees of a broker or provider are unclear. Approval sits with the service owner, plus the data owner for destructive migrations or backfills and the payments or finance owner for money-moving flows; an agent may prepare the change and rollback plan but not run it in production without that approval.
+
+Recovery from failed changes and emitted side effects: [failure recovery](references/runtime-operations.md#failure-recovery).
+
+This skill cannot certify that a service is secure, compliant or production ready; those need `security-engineering`, `production-readiness` and domain review.
 
 ## Expected output
 - Layer map and request-lifecycle description for the change, including authorization and transaction boundaries.

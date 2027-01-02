@@ -81,7 +81,7 @@ spec:
             readOnlyRootFilesystem: true
             capabilities: {drop: ["ALL"]}
 ```
-The built-in `sleep` preStop action is stable from Kubernetes 1.34 (beta and enabled by default from 1.30); on older clusters use `exec: {command: ["sleep", "10"]}`, which needs a `sleep` binary in the image. The startup probe allows up to 120 s of boot before liveness takes over.
+The built-in `sleep` preStop action is stable from Kubernetes 1.34 (beta and enabled by default from 1.30); on older clusters use `exec: {command: ["sleep", "10"]}`, which needs a `sleep` binary in the image. The startup probe allows up to 120 s of boot before liveness takes over. `readOnlyRootFilesystem: true` needs an `emptyDir` mounted at every path the app writes (commonly `/tmp`); without it the container fails at start with permission errors.
 
 ## 2. PodDisruptionBudget and HPA
 

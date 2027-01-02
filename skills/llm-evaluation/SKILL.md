@@ -150,6 +150,7 @@ CI gate (sketch): fail the job when any hard gate fails or when the treatment's 
 - Scores swing between runs with no change: check temperature, provider-side model updates, grader randomness and dataset ordering; measure run-to-run variance on the unchanged baseline.
 - Grader disagrees with humans on one class: inspect confusion matrix, add rubric examples for that class, or switch that criterion to a programmatic check.
 - Pass rate suspiciously high: search for overlap between few-shot examples or tuning data and test items; test on newly written items.
+- Run fails part-way (timeouts, rate limits, provider errors): do not compare variants on whatever items happened to finish; re-run the missing items under the same pinned configuration, compare only on items complete for both variants, and report the error rate per variant. Errors concentrated in one slice (for example long inputs timing out) bias the result, so count them as failures for that variant rather than dropping them.
 
 ## Security, reliability and performance
 - Evaluation datasets often contain sensitive production data; minimise, redact or synthesise, and control access.

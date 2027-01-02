@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Review experience, reliability, cost and outcomes continuously.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Service ownership gate:** a named service owner accepts end-to-end accountability, including supplier and cross-team failures, for a bounded service.
+- **Service level commitment gate:** SLOs are achievable given dependency objectives, external SLAs keep margin below internal targets and recovery objectives come from an approved impact analysis.
+- **Design risk acceptance gate:** residual security, privacy, safety and failure risks from threat modelling and use-error analysis are within appetite or accepted with expiry by the accountable risk owner.
+- **Pilot entry gate:** alerts, runbooks, on-call cover, capacity headroom and a rehearsed rollback exist before real users or data enter the pilot.
+- **Operational acceptance gate:** pilot exit criteria are met and the receiving support owner, independent of the delivery team, accepts the service with listed defects and residual risks.
+- **Catalogue publication gate:** catalogue entry, SLA wording and knowledge articles match the approved service definition before publication, with legal review for external terms.
 
 ## Specialist skills to load
 - `service-management`
@@ -69,7 +70,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Designing only frontstage UI; unclear service owner; no operational readiness; measuring availability alone.
+- **Frontstage-only design:** the interface is redesigned while backstage handoffs, supplier steps and support processes that cause the pain stay unchanged; blueprint the whole service.
+- **Unclear service owner:** failures at team or supplier boundaries have nobody accountable; name one owner before design starts.
+- **SLA tighter than dependencies:** published targets exceed what the dependency chain can deliver, guaranteeing breach; derive SLOs from dependency objectives.
+- **No operational readiness:** go-live without tested alerts, runbooks, on-call cover or rollback; operations accept only with evidence.
+- **Testing with colleagues:** usability is validated by staff or designers rather than representative users and operators, including assistive-technology users.
+- **Measuring availability alone:** component uptime is reported while customer effort, restore time and cost per unit deteriorate.
 
 
 ## Agent and automation boundaries

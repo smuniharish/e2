@@ -67,7 +67,7 @@ Small samples: with fewer than roughly 30 selections per group, impact ratios sw
 
 ## Core practices
 - **Must:** Prohibit distinctions in selection based on protected characteristics such as race, colour, sex, religion, political opinion, national extraction or social origin unless a characteristic is a genuine, inherent job requirement, and remove criteria that impair equal opportunity without job justification.
-- **Must:** Keep records of selection rates by group at each stage where lawful, treat a rate below four-fifths of the highest group's rate as a trigger to investigate, and test practical and statistical significance before drawing conclusions.
+- **Must:** Where US federal law applies (or a comparable local test), keep records of selection rates by group at each stage where lawful, treat a rate below four-fifths of the highest group's rate as a trigger to investigate, and test practical and statistical significance.
 - **Should:** Make hiring decisions evidence-based and principles-led, using job-related criteria and documented rationale that balance organisational need with fair treatment of candidates.
 - **Should:** Prefer selection methods with demonstrated validity, especially structured interviews, job knowledge tests and work samples, and weigh their validity against subgroup differences when combining them.
 - **Should:** Combine recruiting expertise with ethical practice, clear candidate communication, accessible processes and accountable stakeholder management.
@@ -116,6 +116,8 @@ print(ratios, flags)  # {'group_a': 1.0, 'group_b': 0.75} ['group_b']
 
 ## Escalation and limitations
 Escalate to employment counsel for any flagged adverse impact you cannot explain, use of criminal record, credit, health or immigration checks, rejection of a candidate after an accommodation request, AI hiring tools subject to local audit or notice rules, and any complaint of discrimination. Escalate to an industrial-organisational psychologist or qualified assessor before building or validating tests. This skill cannot certify a test as valid or a process as lawful.
+
+When a stage goes wrong part-way (assessment platform outage, wrong questions or time limits given to some candidates, scoring or ranking-tool error, candidate data sent to the wrong recipient): pause decisions at that stage, identify every affected candidate, offer a re-sit or rescore under the standard conditions, and record the incident and remedy. Treat candidate data disclosure as a privacy incident for the privacy owner. Rejections and unissued offers can be corrected by reconsideration; a sent offer or rejection letter, a completed background check and a rescinded offer have external and legal effect, so the decision owner approves them and employment counsel approves any offer withdrawal.
 
 ## Expected output
 - Approved requisition and job analysis summary with essential, trainable and preferred criteria.

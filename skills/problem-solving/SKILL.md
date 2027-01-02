@@ -62,6 +62,12 @@ Covers framing, decomposition, hypothesis management, test design, solution sele
 - Stop decomposing when a branch is small enough to test directly.
 - A "5 whys" chain is a prompt, not a proof: each link needs evidence, and branching chains are normal.
 
+When tests or fixes go wrong:
+- Before any test that changes a system, record how to undo it and the observation that means "stop"; if the test worsens the symptom, revert first and log the result as evidence.
+- If no hypothesis survives, return to step 2: the facts, the measurement itself or the problem statement are likely wrong (a broken metric is a common hidden cause).
+- If the signal is intermittent, increase repetitions per test, define an "inconclusive" result, and do not reject a hypothesis on one clean run.
+- Tests that touch production, customer-visible behaviour, data or spend need the system owner's approval; irreversible actions (data deletion, customer communication, contract changes) are never used as diagnostic tests.
+
 ## Core practices
 - **Should:** Troubleshoot systematically: gather observations, form hypotheses, test them by comparing predictions with the system's actual behaviour, and prefer simple, reversible tests before invasive ones.
 - **Should:** Define the problem and success measure, measure the current state, analyse causes with data, improve, and put controls in place so the gain is sustained.

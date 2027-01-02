@@ -128,6 +128,13 @@ Verify identity before account changes; use step-up verification for high-risk a
 ## Escalation and limitations
 Legal claims, regulator contact, threats of harm, safety issues, suspected fraud and data breaches go to the designated owners immediately. Consumer-protection deadlines for complaints and refunds are jurisdiction-specific; confirm locally. Queueing models are approximations; validate against observed results before using them for budget or contractual commitments.
 
+Human approval: refunds, credits and goodwill above the agent's limit, account recovery, ownership or payout-detail changes, data exports and bulk or macro replies to many customers need the named approver or maker-checker before sending or executing. Routing, tier and staffing-model changes are approved by the support operations owner. Agents may draft replies and plans but do not send customer communications or perform account actions without that authority.
+
+Recovery:
+- A wrong answer or macro sent at scale: stop the macro, identify affected cases from the send log, send a correction with the right guidance, and reopen cases whose resolution depended on it. Sent messages cannot be recalled.
+- A wrong refund, charge or account change: reverse it through the controlled path with maker-checker and record both actions; if an account was handed to the wrong person after weak identity checks, treat it as a security incident (`security-incident-response`) because exposed data cannot be recalled.
+- A routing or staffing change that drops service level or loses contacts: revert to the previous rules or roster, work the stranded backlog oldest first, and review before re-trying.
+
 ## Expected output
 Support operating model (scope, channels, tiers, routing), demand analysis, interval staffing plan with assumptions and sensitivity, case replies and records, complaint log, knowledge updates, QA results and a weekly operations review with corrective actions.
 

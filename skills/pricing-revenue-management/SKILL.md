@@ -88,6 +88,13 @@ Product and segment definitions; cost to serve (variable and fixed); transaction
 - Hidden fees, drip pricing or misleading reference prices.
 - Launching rebates or free periods without telling finance.
 
+## Recovery when a price change goes wrong
+- **Wrong price loaded** (price book, CPQ or checkout error): stop new quotes or sales at that price, restore the last approved price book, and quantify affected transactions. Overcharges are refunded or credited promptly and finance is told of the revenue effect; undercharges usually cannot be recovered from customers without a contractual right, so involve legal before asking.
+- **Published price or offer cannot be honoured** (advertised in error): consumer-protection rules in some jurisdictions may require honouring or specific correction steps; route to legal before withdrawing it.
+- **Experiment causes harm** (guardrail breach on churn, complaints or refunds, or a fairness complaint): stop the arm under its stop rule, return affected customers to the control price, and review whether any customer should be compensated.
+- **Increase triggers churn above the break-even loss**: do not reverse list prices ad hoc; use the pre-approved concession set for at-risk segments and take a revised plan to the pricing committee.
+- Announced price increases and signed contract terms are hard to reverse; treat them as one-way decisions needing the approver in the discount matrix or pricing committee, not an agent.
+
 ## Escalation and limitations
 Escalate to legal for any contact with competitors on prices, resale price conditions, price discrimination concerns, public-sector or regulated prices, consumer price displays and subscription auto-renewal terms; to finance for revenue recognition and margin approvals above delegated limits; to the pricing committee or leadership for strategic changes. This skill does not provide legal or accounting conclusions.
 

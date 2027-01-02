@@ -1,6 +1,6 @@
 ---
 name: ml-engineering
-description: Engineer the complete machine-learning lifecycle: data, features, training, evaluation, deployment, monitoring and governance. Use when this discipline materially affects the task.
+description: Engineer the complete machine-learning lifecycle: data, features, training, evaluation, deployment, monitoring and governance. Use when building, evaluating, deploying or monitoring a machine-learning model, designing features or training pipelines, choosing offline and online metrics, or governing model risk and drift.
 ---
 
 # ML Engineering
@@ -10,6 +10,8 @@ Engineer the complete machine-learning lifecycle: data, features, training, eval
 
 ## When to use
 Use for predictive, classification, ranking, forecasting, recommendation, anomaly detection and other learned systems, especially when a task spans several lifecycle stages (framing, data, modelling, evaluation, deployment, monitoring) or when it is not yet clear which ML specialty applies.
+
+Do not use it as the sole skill for a single-stage task that a specialist owns (for example only tuning a PyTorch training loop, only serving latency, or only prompt design); route through the table below. Rule-based automation and descriptive analytics with no learned model are out of scope.
 
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.
@@ -76,7 +78,7 @@ Prefer batch scoring when inputs are known ahead of time and freshness of hours 
 Stop when the model meets the acceptance thresholds with uncertainty considered, further gains are within fold-to-fold noise, or the remaining errors are dominated by label noise measured by human disagreement.
 
 ## Core practices
-- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Must:** Name the ISO/IEC 25010:2023 quality characteristics that matter for this product and make each one measurable; do not rely on the withdrawn 2011 list.
 - **Should:** Manage AI risk continuously across four functions: govern (roles and policy), map (context and impacts), measure (test and monitor) and manage (prioritise and treat).
 - **Should:** Track parameters, code version, data, metrics and artifacts for every training run so models can be reproduced, compared and promoted deliberately.
 - **Consider:** Start with simple heuristics and a reliable pipeline, measure before optimising, and watch for training-serving skew.
@@ -99,6 +101,12 @@ Stop when the model meets the acceptance thresholds with uncertainty considered,
 - Feedback loops: the model's actions shape future labels, so retraining reinforces past decisions; mitigated with holdout or exploration groups.
 - Pipeline drift: the serving feature pipeline changes independently of the model; mitigated with shared feature code and contract tests.
 - Unowned models: no owner, model card or review cadence; mitigated with a model inventory.
+
+## Security, privacy and escalation
+- Training and evaluation data often contain personal or confidential data: minimise features to what the decision needs, record the lawful basis and retention with the data owner, and route privacy questions to `privacy-engineering` before collecting new data.
+- Treat external datasets, pretrained weights and serialized artefacts as untrusted: prefer safe formats, pin sources and hashes, and check for poisoned or mislabelled data from uncontrolled sources (see `mlops` for artefact handling).
+- Models that affect people's access to credit, employment, housing, healthcare, education or legal outcomes need documented impact assessment, fairness review and a named human approver for promotion; do not promote them on offline metrics alone.
+- If a deployed model breaches its rollback criteria or causes harm, roll back to the previous approved version or the baseline rule, notify the decision owner, and investigate before retraining.
 
 ## Reference files
 - [ML lifecycle and evaluation design](references/ml-lifecycle-evaluation-design.md): stage-by-stage lifecycle with artefacts and gates, evaluation design template, split and metric selection, and acceptance criteria.

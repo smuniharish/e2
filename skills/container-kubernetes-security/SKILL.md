@@ -235,6 +235,10 @@ More manifests, audit queries and a review checklist are in [Kubernetes hardenin
 ## Escalation and limitations
 Escalate to security incident handling if you observe container escape indicators, unexpected privileged pods, new cluster-wide bindings or stolen service account tokens. Managed control planes limit what you can inspect; consult the provider's shared responsibility description. This skill cannot certify compliance with any benchmark without a full assessment.
 
+Rollout and rollback: hardening controls can take production down (default-deny egress, `enforce: restricted` on a namespace with non-compliant pods, fail-closed webhooks, RBAC removals). Stage each change: `warn`/`audit` modes or a dry run first, then one non-production namespace, then production with the previous manifest or label set kept ready to re-apply. If an admission webhook outage blocks all writes, the documented break-glass is to scope or remove the webhook configuration by a cluster administrator, not to grant wider rights to workloads. Evidence of compromise (pods, logs, tokens) should be preserved before cleanup; deleting a suspect pod destroys it.
+
+Human approval: the cluster owner or platform security lead approves PSA exceptions, cluster-scoped RBAC and admission policy changes, fail-open versus fail-closed choices and any change to production network policy; incident responders decide containment actions. The agent may write manifests, run dry runs and read-only audits, and must not apply changes to shared clusters without that approval.
+
 ## Expected output
 Hardened Dockerfiles and manifests; namespace PSA labels; RBAC roles and review results; NetworkPolicy set with connectivity test evidence; admission policies with negative tests; secrets handling design; runtime detection rules; findings register with owners.
 

@@ -64,8 +64,8 @@ Covers detection (static, dynamic, telemetry), classification of findings, depre
 
 ## Core practices
 - **Must:** Reduce attack surface by removing unused code, features, dependencies and endpoints, and keep each release's components traceable so removals can be audited and reverted.
-- **Must:** Signal deprecation of public API in a minor release with documentation and a replacement, and remove it only in a major release.
-- **Must:** For HTTP APIs, announce deprecation with the standard deprecation response header and a link to migration documentation, and announce the removal time with the sunset header.
+- **Must:** For SemVer-versioned public APIs, signal deprecation in a minor release with documentation and a replacement or migration path where one exists, and remove it only in a major release; other versioning schemes need an equivalent published policy.
+- **Must:** For HTTP APIs, announce deprecation with the Deprecation response header (RFC 9745) and a deprecation link to migration documentation, and once a removal date is set announce it with the Sunset header (RFC 8594), no earlier than the deprecation date.
 - **Should:** Review removal changes like any other change: small, focused, with tests and a clear description of consumers checked and the rollback plan.
 - **Should:** Use the language's own deprecation mechanisms and warning categories, and test that deprecated paths emit the expected warning while still working.
 

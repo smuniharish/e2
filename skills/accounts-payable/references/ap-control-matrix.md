@@ -63,5 +63,5 @@ Some jurisdictions require tax withholding on certain supplier payments or annua
 Worked DPO example: average AP 1,800,000; period purchases 5,400,000 over 90 days -> 1,800,000 / 5,400,000 x 90 = 30 days.
 
 ## 7. Supplier finance arrangements
-When the buyer uses a funder to pay suppliers early (reverse factoring), capture: terms of the arrangement, payable amounts under it, the amounts already paid by the funder, and the range of payment due dates compared with ordinary payables. These feed liquidity analysis and, under IFRS Accounting Standards, specific disclosures; whether the liability remains a trade payable is an accounting judgement for qualified review.
+When the buyer uses a funder to pay suppliers early (reverse factoring), capture: terms of the arrangement, payable amounts under it, the amounts already paid by the funder, and the range of payment due dates compared with ordinary payables. These feed liquidity analysis and, under IFRS Accounting Standards, the supplier finance disclosures added to IAS 7 and IFRS 7 by amendments effective for annual periods beginning on or after 1 January 2024; whether the liability remains a trade payable is an accounting judgement for qualified review.
 Freshness: check current disclosure requirements under the applicable framework; last reviewed 2026-12.

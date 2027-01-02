@@ -126,6 +126,8 @@ Avoid incentives based on article counts; they produce duplicates and low-value 
 3. Archive with redirect; remove from default search and AI indexes.
 4. Retain or delete archived content according to record retention rules (see `document-record-management`).
 
+Archiving is reversible (restore the state and re-index); deletion is not. For bulk retirement or migration, export the affected set with metadata first, run it on a sample domain, check that redirects resolve and that top-demand searches still return validated articles, and only then proceed; if search success drops, restore from the export. Content under legal hold or with evidential value is never deleted by the knowledge owner.
+
 ## 9. Tacit knowledge transfer
 
 - Maintain an expert directory by topic with backup experts.

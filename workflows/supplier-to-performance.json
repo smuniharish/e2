@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "supplier-to-performance",
   "title": "Supplier to Performance",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,12 @@
   "outcome": "Maintain a capable, resilient and responsible supplier ecosystem throughout the relationship.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Award or renewal record from procure-to-pay, or the performance/risk signal that triggered review",
+    "Supplier master data and twelve months of spend by supplier",
+    "Description of the goods or service, the data and systems the supplier will access and the business activities that depend on it",
+    "Third-party risk appetite, tiering criteria and escalation matrix",
+    "Current contract, service levels, notice and renewal dates where the supplier is an incumbent",
+    "Delegated authority for contract signature, termination and risk acceptance"
   ],
   "roles": [
     {
@@ -47,79 +44,348 @@
     {
       "step": 1,
       "activity": "Classify supplier criticality, substitutability, spend, access and concentration risk.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Supplier relationship owner with category manager",
+      "inputs": [
+        "Award or trigger record",
+        "Spend data",
+        "Dependency and data-access description"
+      ],
+      "outputs": [
+        "Supplier risk tier",
+        "Concentration analysis"
+      ],
+      "completion_criteria": "A tier is assigned from dependency, substitutability, time to switch, data and system access, regulatory relevance and spend, with the scoring recorded; concentration by supplier, region and known sub-tier is quantified (for example HHI) for the affected category.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "Third-party risk lead"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Perform proportionate due diligence for financial, security, privacy, quality, ethics and continuity.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Third-party risk analyst, independent of the relationship owner",
+      "inputs": [
+        "Supplier risk tier",
+        "Supplier disclosures",
+        "Screening services"
+      ],
+      "outputs": [
+        "Due diligence file",
+        "Inherent and residual risk scores"
+      ],
+      "completion_criteria": "Due diligence depth matches the tier: Tier 1 rests on verified evidence (certificates, audit or test results, financial statements), restricted-party screening is clear and dated, fourth parties handling data or critical capacity are disclosed, and residual scores credit only verified controls.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 2,
+        "timeout": "P20D",
+        "escalate_to": "Third-party risk lead"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "no hard-gate finding and residual risk within appetite or treatable by contract terms"
+        },
+        {
+          "to": 9,
+          "when": "incumbent supplier has a hard-gate finding (sanctions match, forced-labour indicator, bribery, unremediated breach)"
+        },
+        {
+          "to": "end",
+          "when": "new supplier fails a hard gate; hand the need back to procure-to-pay for re-sourcing"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Define measurable service, quality, delivery and improvement requirements.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Relationship owner with the business service owner and quality lead",
+      "inputs": [
+        "Due diligence file",
+        "Business service levels",
+        "Continuity objectives"
+      ],
+      "outputs": [
+        "Scorecard definition",
+        "Service, quality and delivery requirements"
+      ],
+      "completion_criteria": "Four to six scorecard metrics each have a definition, denominator, system-of-record data source, floor, target, weight and consequence band, and hard gates that override the composite score are listed; supplier service levels support the dependent business recovery objectives.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Category manager"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Agree contract, data handling, audit rights, incident notification and exit provisions.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Category manager with legal; signed by authorised signatory",
+      "inputs": [
+        "Scorecard definition",
+        "Due diligence findings requiring contractual treatment"
+      ],
+      "outputs": [
+        "Executed contract and SLA",
+        "Obligation register"
+      ],
+      "completion_criteria": "The executed contract contains measurable SLAs with remedies, data-processing terms, audit rights, an incident notification window, approval of subcontractor changes, insurance and certification duties, and exit terms covering transition assistance, data return and certified deletion; obligations and notice dates are in the register.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 3,
+        "timeout": "P30D",
+        "escalate_to": "Legal counsel and category director"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "contract executed by an authorised signatory"
+        },
+        {
+          "to": 3,
+          "when": "supplier will not accept measurable requirements; revise requirements or return to sourcing"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Onboard with least-privilege access, contacts, escalation and contingency plans.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Relationship owner; access approved by system and data owners; master data maintained by accounts payable",
+      "inputs": [
+        "Executed contract",
+        "Access requirements",
+        "Supplier bank and contact details"
+      ],
+      "outputs": [
+        "Onboarding gate record",
+        "Access grants with expiry",
+        "Supplier contingency plan"
+      ],
+      "completion_criteria": "Supplier bank details are verified through an independent pre-registered channel by someone other than the requester, access is scoped to named systems with expiry dates, the incident contact path has been tested, and Tier 1 suppliers have a documented contingency plan.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Third-party risk lead"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Monitor scorecards, incidents, financial health, corrective actions and concentration.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Relationship owner with supplier performance analyst",
+      "inputs": [
+        "Receipts, inspections and ticket data",
+        "Risk intelligence feeds",
+        "Corrective-action log"
+      ],
+      "outputs": [
+        "Periodic scorecard",
+        "Trigger alerts",
+        "Corrective-action status"
+      ],
+      "completion_criteria": "Each period's scorecard is recomputed from receipts, inspections and tickets rather than supplier self-reports, certificate and insurance expiries are tracked, and trigger events (credit downgrade, ownership change, sanctions listing, incident notice, adverse media) are logged within the agreed detection time.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "P7D",
+        "escalate_to": "Category manager"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "scheduled review due under the tier cadence"
+        },
+        {
+          "to": 8,
+          "when": "trigger event or hard-gate breach detected between reviews"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Conduct periodic business reviews and validate claimed improvements.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Relationship owner chairing; business users and supplier account lead attend",
+      "inputs": [
+        "Scorecard trend",
+        "Corrective-action log",
+        "Upcoming contract events"
+      ],
+      "outputs": [
+        "Review minutes with decisions",
+        "Verified improvement evidence",
+        "Renewal recommendation where due"
+      ],
+      "completion_criteria": "The review records scorecard trend, root causes of misses and corrective-action effectiveness verified against system data (not the supplier's claim), and any renewal decision is recorded at least one notice period plus sourcing lead time before expiry.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P14D",
+        "escalate_to": "Category manager"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "green or amber band with improvement plan on track and no renewal action needed"
+        },
+        {
+          "to": 8,
+          "when": "red band, two consecutive amber periods, or a renewal or re-tender decision is due"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Reassess on material changes, incidents, ownership changes or risk signals.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Third-party risk analyst with relationship owner",
+      "inputs": [
+        "Trigger or review outcome",
+        "Due diligence file",
+        "Concentration analysis"
+      ],
+      "outputs": [
+        "Updated risk assessment and tier",
+        "Recommended treatment"
+      ],
+      "completion_criteria": "Inherent and residual risk are re-scored after the triggering change using only verified controls, the tier and review cadence are confirmed or changed, and a treatment (accept, remediate, dual-source, re-tender or exit) is recommended with evidence.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Third-party risk committee"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "residual risk within appetite and performance acceptable"
+        },
+        {
+          "to": 2,
+          "when": "material change in ownership, scope or data access requires renewed due diligence"
+        },
+        {
+          "to": 9,
+          "when": "residual risk exceeds appetite, performance is red, or exit or re-tender is recommended"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Plan remediation, alternate sourcing, transition or termination when needed.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Relationship owner with category manager; exit decision by executive sponsor",
+      "inputs": [
+        "Recommended treatment",
+        "Exit plan",
+        "Alternate source options"
+      ],
+      "outputs": [
+        "Corrective action plan or executed transition",
+        "Exit closure record"
+      ],
+      "completion_criteria": "Either a corrective action with containment, verified root cause, permanent fix and effectiveness check is closed, or the exit is complete: replacement supply is live, supplier access is revoked, assets recovered, data return or certified deletion received and contractual obligations closed.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P90D",
+        "escalate_to": "Executive sponsor and business continuity lead",
+        "compensation": "If the transition stalls part-way, keep the incumbent under contractual transition assistance, activate the contingency plan or buffer stock for dependent activities, retain only the access the incumbent needs to complete handover, and record any data not yet returned or deleted as an open risk."
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "corrective action verified effective and the relationship continues"
+        },
+        {
+          "to": "end",
+          "when": "exit completed and obligations closed; re-sourcing handed to procure-to-pay"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Supplier tiering gate",
+      "criterion": "third-party risk, independent of the relationship owner, validates the criticality tier and concentration position that set due diligence depth and review cadence.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Third-party risk lead",
+      "rationale": "Tier sets due diligence depth, contract terms and review cadence; an under-tiered critical supplier escapes all downstream controls.",
+      "conditions": "Routine Tier 3 suppliers with no data or system access may be tiered by a documented rule without individual approval.",
+      "on_reject": 1
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Due diligence clearance gate",
+      "criterion": "due diligence proportionate to the tier is complete, restricted-party screening is clear and no hard-gate finding (sanctions, bribery, forced labour, unremediated breach) remains open.",
+      "after_step": 2,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Third-party risk lead; compliance officer for sanctions, bribery or human-rights findings",
+      "rationale": "Sanctions, forced-labour and bribery findings carry legal exposure that good commercial terms cannot offset.",
+      "conditions": "Applies before any contract or access is granted and again after material ownership or scope change; for incumbents a failed clearance routes to remediation or exit rather than abort.",
+      "on_reject": "abort"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Contract execution gate",
+      "criterion": "an authorised signatory, after legal review, signs terms covering measurable SLAs, data handling, audit rights, incident notification, subcontractor approval and exit.",
+      "after_step": 4,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Authorised signatory under the delegated authority matrix after legal review",
+      "rationale": "Signature creates binding spend and liability; missing exit or audit terms cannot be added cheaply later.",
+      "conditions": "Catalogue or framework call-offs under pre-approved terms skip individual signature but still record the obligation register entry.",
+      "on_reject": 4
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Onboarding readiness gate",
+      "criterion": "bank details are verified through an independent channel, access is least-privilege with expiry and the incident contact path is tested before the first order or data transfer.",
+      "after_step": 5,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "System or data owner for access; accounts payable supervisor for bank details",
+      "rationale": "Bank-detail fraud and over-broad supplier access are the most common onboarding failures and require a second person.",
+      "conditions": "Suppliers with no system access and no payments outside purchase-card limits need only the bank-detail check.",
+      "on_reject": 5
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Corrective action escalation gate",
+      "criterion": "a red scorecard band, repeated amber or any hard-gate breach triggers a formal corrective-action request and contractual consequences approved by the category owner.",
+      "after_step": 7,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Category manager; executive sponsor for Tier 1 suppliers",
+      "rationale": "Scorecards without consequences do not change supplier behaviour; escalation invokes contractual remedies that need authority.",
+      "conditions": "Triggered only by the consequence bands defined in step 3; green results continue at normal cadence.",
+      "on_reject": 6
+    },
+    {
+      "gate": "Exit decision gate",
+      "criterion": "the executive sponsor chooses remediate, dual-source, re-tender or exit on residual risk, scorecard trend, switching cost and a tested exit plan.",
+      "after_step": 8,
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Executive sponsor with legal and business continuity lead",
+      "rationale": "Termination or transition can interrupt dependent services and trigger contractual disputes; it needs authority and a tested fallback.",
+      "conditions": "Required for any termination, re-tender or reduction in a Tier 1 or Tier 2 supplier's scope; Tier 3 exits at contract expiry may be decided by the category manager.",
+      "on_reject": 8
     }
   ],
   "specialist_skills": [
@@ -158,35 +424,37 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Request to change supplier bank details by email or phone -> freeze payments to the new details, verify through the pre-registered contact, log as potential fraud if unverified -> accounts payable supervisor",
+    "Supplier notifies a security or privacy incident affecting our data -> invoke incident-to-restoration, assess notification duties with privacy counsel, restrict supplier access pending containment -> security incident lead",
+    "Supplier insolvency signal or sudden ownership change -> immediate reassessment at step 8, activate contingency stock or second source for Tier 1 items -> category manager",
+    "Fourth party substituted without approval -> treat as contract breach, request disclosure and due diligence on the new sub-tier before further data or capacity flows -> third-party risk lead",
+    "Auto-renewal date approaches without a recorded decision -> issue non-renewal notice to preserve options unless the authorised owner confirms renewal -> category manager",
+    "Mandatory certification or insurance lapses -> suspend new orders under the hard-gate rule until valid evidence is received -> relationship owner"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "compute scorecards, OTIF, defect ppm and concentration indices from system-of-record extracts",
+      "monitor certificate, insurance and notice-date expiries and raise alerts",
+      "screen public risk signals and summarise them as evidence for analyst review",
+      "draft corrective-action requests, review packs and exit plans",
+      "compare contract clauses against the required-terms checklist and list gaps"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "change supplier bank details or release payments",
+      "grant, extend or revoke supplier system access without the owner's approval",
+      "clear a sanctions or adverse-media match or downgrade a hard-gate finding",
+      "sign, renew, terminate or amend contracts or send notices to suppliers",
+      "rely on supplier self-reported metrics as the scorecard source"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "supplier tier with scoring rationale and approver",
+    "due diligence file with screening dates and verified-evidence list",
+    "contract reference, obligation register and notice dates",
+    "onboarding gate record including independent bank-detail verification",
+    "scorecard history with metric definitions and data sources",
+    "corrective actions with root cause and effectiveness evidence",
+    "risk reassessments and treatment decisions",
+    "exit or transition evidence: access revocation, asset recovery, data return or deletion certificate"
   ]
 }

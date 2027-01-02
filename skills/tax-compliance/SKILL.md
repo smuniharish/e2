@@ -51,9 +51,9 @@ Legal-entity list with registrations; jurisdictions of operation and the activit
 | Aggressive planning idea | Refer to tax leadership and policy; consider reputational and legal risk | Implementing without approval |
 
 ## Core practices
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
-- **Must:** Measure current tax at the rates and laws enacted or substantively enacted at the reporting date, recognise deferred tax on temporary differences between carrying amounts and tax bases, and recognise deferred tax assets only to the extent that future taxable profit is probable.
+- **Must:** Under IFRS, measure current tax at the rates and laws enacted or substantively enacted at the reporting date, recognise deferred tax on temporary differences between carrying amounts and tax bases, and recognise deferred tax assets only to the extent that future taxable profit is probable; under other frameworks apply the equivalent income-tax standard.
 - **Should:** Price related-party transactions at arm's length, selecting the most appropriate method on the basis of a functional and comparability analysis, and keep documentation consistent across tax types.
 - **Should:** Start from the destination principle for cross-border value-added taxes on services and intangibles, then confirm the actual place-of-supply, registration and reverse-charge rules of each jurisdiction involved.
 
@@ -82,6 +82,8 @@ Legal-entity list with registrations; jurisdictions of operation and the activit
 
 ## Escalation and limitations
 Escalate to tax leadership and qualified advisers: any tax position or interpretation, new jurisdictions, permanent-establishment or residency questions, uncertain tax positions, prior-period errors, audits and disputes, penalties, voluntary disclosures and transfer-pricing policy changes. Filings and payments require authorised signatories. This skill supports but never replaces professional tax advice.
+
+If a filing or payment deadline is at risk or has been missed, or a submitted return or payment is found wrong: tell the owner and tax leadership the same day, establish facts and the amount, and let the adviser decide between an extension request, a late filing, an amended return or a voluntary disclosure; record the decision and evidence. A submitted return, payment or response to an authority cannot be recalled, so the pre-submission review and authorised sign-off are the main control. Verify that notices and payment requests genuinely come from the authority through its official channel before acting, because fake tax notices are a common fraud route. Taxpayer identifiers, payroll and intercompany pricing data are confidential; share workpapers only with the named preparer, reviewer and adviser.
 
 ## Expected output
 Obligation register and calendar, tax data exception reports, return reconciliation packages, provision and ETR workpapers, deferred tax schedule, transfer-pricing evidence file, notice and audit log, status and risk report with adviser actions.

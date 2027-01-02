@@ -80,7 +80,7 @@ Time trends: line charts. Category comparison: sorted bars from zero. Distributi
 ## Implementation patterns
 Metric dictionary entry: name, question answered, definition, numerator and denominator, grain, inclusions and exclusions, source tables, latency and restatement policy, owner, caveats, guardrails, version history.
 
-Deduplicate to the stated grain before aggregating (executed in the reference):
+Deduplicate to the stated grain before aggregating (the ROW_NUMBER pattern is executed in the reference on SQLite; `DATE_TRUNC` below is PostgreSQL syntax):
 ```sql
 WITH ranked AS (
   SELECT *, ROW_NUMBER() OVER (PARTITION BY order_id ORDER BY updated_at DESC) AS rn
@@ -118,6 +118,10 @@ More specifically:
 
 ## Escalation and limitations
 Escalate when findings will drive high-impact decisions (pricing, layoffs, credit, safety), when data involve sensitive personal attributes, when results contradict trusted financial figures, or when pressure exists to reach a predetermined conclusion. Observational analytics cannot establish causation without design; say so.
+
+Human approval: the metric owner approves new or changed metric definitions before they replace published ones; the decision owner (and finance, legal or privacy owners where relevant) approves analyses before they are used for high-impact decisions or published externally. Agents may build and run analyses on permitted data but do not publish dashboards, send results to external parties or change governed metric definitions without that approval.
+
+Recovery when a published number is wrong: stop or flag the affected dashboard or brief, tell the people who received it what was wrong and which decisions may have relied on it, publish a corrected version with a dated change note and the root cause (definition, join fan-out, pipeline gap), and add a check that would have caught it. Decisions already acted on cannot be undone by the correction; the decision owner decides whether to revisit them.
 
 ## Expected output
 Analysis plan, metric dictionary, data-quality report, reproducible analysis, dashboard/brief, caveats and decision/action log.

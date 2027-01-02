@@ -29,6 +29,9 @@ Identify the audience, what they need to do after reading, the channel and the e
 - Match the existing voice of the project unless the task is to change it; consistency matters more than personal preference.
 - Keep necessary hedges ("may", "in our tests") where uncertainty is real; remove only reflexive hedging.
 - Formatting serves scanning, not decoration: headings for navigation, tables for comparisons, prose for reasoning.
+- Leave fixed wording alone: legal, regulatory, contractual and safety text, quotations, and generated API reference; flag problems to the owner instead of rewriting them.
+- Text destined for translation or localisation: prefer short literal sentences, avoid idioms and wordplay, and keep terms identical across strings.
+- Keep the original text and return changes as a diff or change note so the owner can reject any edit.
 
 ## Core practices
 - **Should:** Write for the reader: put the main point first, use short sentences, common words and active voice, and organise by what the reader needs to do.
@@ -60,6 +63,7 @@ Pair with `content-marketing` or `corporate-communications` when the text has a 
 - Do not fabricate quotes, testimonials, metrics or citations to make text more convincing.
 - Do not remove required legal, safety, security or attribution notices.
 - Redact secrets and personal data from examples and reports.
+- Do not publish, send or merge revised text externally without the content owner's approval.
 
 ## Completion checklist
 Before reporting completion, state what was rewritten, which claims were removed or flagged, which checks were performed and any wording that still needs owner confirmation.

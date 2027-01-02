@@ -181,6 +181,8 @@ More HCL (tests, `removed` blocks, lifecycle rules, policy checks, pipeline layo
 - Unknown resource in plan after manual change: run `terraform plan -refresh-only`, decide revert or codify.
 - Provider authentication errors in CI: check the pipeline identity, federated credentials and assumed role; never fall back to long-lived personal keys.
 - Dependency cycles: break by splitting resources or passing IDs explicitly; avoid unnecessary `depends_on`.
+- Apply failed partway: do not re-run blindly. State records what completed; re-plan from the same commit, fix the cause and apply a fresh reviewed plan. If a stateful resource was destroyed, restore from its snapshot or backup and `import` it rather than letting the tool create an empty replacement.
+- State lost or corrupted: stop all applies, restore the previous version from backend versioning, then confirm with a plan that no unexpected changes appear.
 See [Terraform and OpenTofu reference](references/terraform-opentofu.md) for detailed procedures.
 
 ## Security, reliability and performance

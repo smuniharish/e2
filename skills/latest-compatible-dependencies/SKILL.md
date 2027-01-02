@@ -11,6 +11,8 @@ Prevent dependency drift without breaking users. Stale dependencies accumulate v
 ## When to use
 Use when adding a new dependency, choosing a version for a new project, reviewing automated update pull requests, planning periodic upgrade work, responding to a vulnerability advisory, or auditing how far behind a project is. Pair with `dependency-engineering` for whether a dependency should exist at all.
 
+Do not use this skill to decide whether to adopt a dependency, assess licences or provenance (`dependency-engineering`), run an incident response to an actively exploited vulnerability (`security-engineering`), version the project's own releases (`release-engineering`), or upgrade database engines and stateful platforms whose upgrade is a data migration (`database-engineering` and the engine's own skill). Supply-chain attack controls (signing, provenance, dependency confusion) belong to `software-supply-chain-security`.
+
 ## Required inputs and context
 Identify every manifest and lockfile, the supported runtime and platform matrix, the project's own compatibility promise to consumers, the test and CI coverage, and any pinned or held-back versions with their reasons. Use the package registry, release notes and advisory databases as sources; record when online lookups were not possible.
 
@@ -30,9 +32,23 @@ Identify every manifest and lockfile, the supported runtime and platform matrix,
 - Libraries should declare the widest compatible range they test; applications should lock exact resolved versions.
 - Automated update tools reduce effort but do not replace changelog review and tests.
 - Pin CI actions and container images to immutable digests or commit hashes and update the pins deliberately.
+- Versions below 1.0.0 carry no stability promise under semantic versioning, and calendar-versioned or non-semver projects signal nothing through the number; read the release notes and treat every such bump as potentially breaking.
+- Dropping a runtime or platform version, raising a library's declared minimum, or any major upgrade that changes behaviour visible to consumers needs approval from the project owner; record it as a breaking change for `release-engineering`.
+
+## Edge cases
+- **Yanked or withdrawn release**: never select it as "latest"; if already locked, move to the replacement and record the reason.
+- **Conflicting constraints** (peer dependencies, two packages requiring incompatible ranges of a third): do not force-override resolution to get a newer version; hold back, open an upstream issue, and record the hold.
+- **No compatible fix for a vulnerability** (fix only in a new major, or abandoned package): assess reachability, apply a mitigation or vendored patch with an owner, and escalate the residual risk to the security owner.
+- **Platform-specific artefacts** (native wheels, binaries, base images per architecture): verify the new version ships for every platform in the supported matrix before upgrading.
+- **Offline or private registries**: record that latest-version or advisory lookups could not be made; do not infer currency from the mirror.
+
+## Failure and rollback
+- An upgrade that fails verification is reverted by restoring the previous manifest and lockfile together; never hand-edit the lockfile to a mix of versions.
+- If a regression appears after merge, revert the upgrade commit, pin the previous version with a recorded hold, and reproduce in isolation before retrying.
+- Upgrades that also rewrite persistent state (data files, caches, database schema or serialisation formats) may not be reversible by downgrading the package; back up the state and confirm a downgrade path before applying them outside a test environment.
 
 ## Core practices
-- **Must:** Read version numbers as major.minor.patch: majors may break the public API, minors add compatible features, patches fix compatible bugs.
+- **Must:** Add: 'for 0.y.z versions treat any release as potentially breaking, and apply this only to packages that declare SemVer.'
 - **Should:** Check release and end-of-support dates for every runtime, framework and platform in use, and plan upgrades before support ends.
 - **Should:** Query known vulnerabilities by exact package and version, and confirm whether the affected code path is reachable before prioritising.
 - **Should:** Check project health signals - maintenance activity, branch protection, code review, pinned dependencies, token permissions and vulnerability handling - before trusting or shipping a component.

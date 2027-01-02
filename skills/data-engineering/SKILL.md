@@ -1,6 +1,6 @@
 ---
 name: data-engineering
-description: Build trustworthy, governed and observable data movement and transformation systems from source to consumption. Use when this discipline materially affects the task.
+description: Build trustworthy, governed and observable data movement and transformation systems from source to consumption. Use when building or reviewing batch or streaming pipelines, ingestion, ELT/ETL transformations, data contracts, lineage, backfills, orchestration or the lakehouse and warehouse layers that feed analytics and ML.
 ---
 
 # Data Engineering
@@ -10,6 +10,8 @@ Build trustworthy, governed and observable data movement and transformation syst
 
 ## When to use
 Use for ingestion, ETL/ELT, streaming, batch processing, data products, analytics pipelines and data platform changes. Typical triggers: a new source to integrate, a pipeline that is late or produces duplicates, a backfill, a move from batch to streaming, a data platform migration, or a governance requirement (lineage, retention, access).
+
+Do not use it as the primary skill for dimensional or semantic model design (`data-modeling`), quality rules and contracts on their own (`data-quality-engineering`), OLTP schema and query tuning (`database-engineering`) or ML feature and training pipelines (`mlops`, `ml-engineering`); route through the table below.
 
 ## Specialist routing
 | Task signal | Route to |
@@ -104,6 +106,8 @@ More patterns are in the references.
 - Retrying data-quality failures automatically -> bad data published on the third attempt -> treat as non-retryable.
 - Skewed join -> one straggler task dominates runtime -> salting, adaptive skew handling, or hot-key separation.
 - Small-file explosion from frequent appends -> slow reads and metadata pressure -> coalesce before write and compact.
+
+Recovery from a bad publication: stop downstream schedules that consume the affected output, repoint consumers to the last validated version or table snapshot (time travel or retained partition), mark the affected interval as suspect in the catalogue, fix and rerun only the bounded interval, then re-validate before republishing. Backfills or restatements that change financial, regulatory or externally shared outputs need approval from the data owner and notice to affected consumers before they run.
 
 ## Expected output
 Data flow and ownership map, contracts, quality rules, lineage, retention/access policy, operational metrics and recovery procedure. For implementation work also: DAG or job code with idempotent writes, backfill and rerun runbook, test evidence for idempotency and recovery, and cost estimate.

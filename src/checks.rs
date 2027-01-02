@@ -6,11 +6,22 @@ use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::path::Path;
 
 const CATEGORIES: [&str; 3] = ["baseline", "edge-case", "tradeoff"];
+/// Optional categories; a skill may add them on top of the three required ones.
+const EXTRA_CATEGORIES: [&str; 3] = ["multi-step", "adversarial", "recovery"];
+/// Skills whose core risk is an attacker must be tested against one.
+const ADVERSARIAL_REQUIRED: [&str; 6] = [
+    "security-engineering",
+    "llm-agent-security",
+    "web-application-security",
+    "api-security",
+    "threat-modeling",
+    "security-incident-response",
+];
 /// SKILL.md files are loaded whole; longer detail belongs in linked reference files.
 const MAX_SKILL_BYTES: usize = 20 * 1024;
 
 fn categories_complete(found: &BTreeSet<String>) -> bool {
-    found.len() == 3 && CATEGORIES.iter().all(|c| found.contains(*c))
+    CATEGORIES.iter().all(|c| found.contains(*c))
 }
 
 fn parse_frontmatter(
@@ -502,6 +513,20 @@ pub fn evaluations(root: &Path) -> bool {
                 list(&kinds)
             ));
         }
+        if ADVERSARIAL_REQUIRED.contains(&skill.as_str()) && !kinds.contains("adversarial") {
+            errors.push(format!("{skill}: needs at least one adversarial scenario"));
+        }
+    }
+    for row in &rows {
+        let category = disp(row.get("category"));
+        if !CATEGORIES.contains(&category.as_str())
+            && !EXTRA_CATEGORIES.contains(&category.as_str())
+        {
+            errors.push(format!(
+                "{}: unknown category {category}",
+                disp(row.get("id"))
+            ));
+        }
     }
     let categories: BTreeSet<String> = rows.iter().map(|r| disp(r.get("category"))).collect();
     let rubric = read(&root.join("evaluations/rubric.yaml")).unwrap_or_default();
@@ -927,6 +952,14 @@ pub fn workflows(root: &Path) -> bool {
                 .and_then(|p| p.get("must_not")),
         ) {
             errors.push(format!("{pid}: missing agent prohibitions"));
+        }
+    }
+    for pid in known.keys() {
+        let body = read(&root.join("playbooks").join(format!("{pid}.md"))).unwrap_or_default();
+        let playbook = crate::workflows::parse_playbook(&body);
+        match read_json(&root.join("playbooks/semantics").join(format!("{pid}.json"))) {
+            Ok(sem) => errors.extend(crate::workflows::semantics_errors(pid, &playbook, &sem)),
+            Err(e) => errors.push(format!("{pid}: missing process semantics: {e}")),
         }
     }
     let mut interfaces = 0;

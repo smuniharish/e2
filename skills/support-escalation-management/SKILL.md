@@ -113,6 +113,8 @@ Escalation channels are a target for social engineering; verify identity before 
 ## Escalation and limitations
 Apologies, admissions, compensation, service credits and public statements may have legal and contractual consequences; route them through the delegated authority and legal review. Regulatory notification duties belong to designated owners (jurisdiction-specific; confirm locally). This skill does not set contractual terms.
 
+Workarounds and fixes applied under escalation pressure still go through change control: data repairs, restores, bulk updates or configuration changes in a customer's environment need a backup or tested rollback, the customer's written consent and approval by the engineering lead before execution, because corrupting or deleting customer data cannot be undone by a later apology. If a workaround fails or makes things worse, revert it, tell the customer in the next update, and raise the level rather than trying untested alternatives.
+
 ## Expected output
 Escalation matrix and levels, on-call and contact lists, escalation brief, customer and internal update log, decision record, de-escalation and closure record, post-escalation review and escalation trend report.
 

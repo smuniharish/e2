@@ -114,6 +114,7 @@ Requirement rewrite example:
 - **No traceability** -> scope creep and untested requirements -> maintain links and run coverage checks.
 - **Analyst as decision maker** -> priorities lack authority -> analysts recommend; owners decide.
 - **No evaluation after go-live** -> benefits never confirmed -> plan solution evaluation as part of the scope.
+- **Baselined requirement proves wrong during build or acceptance** -> silent rework or disputed acceptance -> raise a change request, trace impact to design, tests and dependent requirements, get the decision owner's approval, then re-baseline and re-run affected acceptance tests.
 
 ## Escalation and limitations
 Escalate conflicting requirements that cross authority boundaries, requirements with legal, privacy, safety or financial-control implications, and scope changes beyond agreed tolerance to the decision owner and qualified specialists. Business analysis clarifies and documents decisions; it does not certify regulatory compliance or replace system-level verification.

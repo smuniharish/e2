@@ -90,7 +90,7 @@ Impact heatmap (rows are groups, columns dimensions, cells rated 0-3) highlights
 - **Survey results not acted on** -> loss of trust -> report back what changed because of feedback.
 
 ## Escalation and limitations
-Escalate redundancies, contract changes, consultation duties, discrimination or accessibility risks, health and safety impacts, industrial-relations disputes and individual performance or conduct issues to HR, legal and the designated authority. Readiness surveys involve personal data: minimise, aggregate and protect respondent anonymity. This skill does not replace employment-law advice or professional support for wellbeing concerns.
+Escalate redundancies, contract changes, consultation duties, discrimination or accessibility risks, health and safety impacts, industrial-relations disputes and individual performance or conduct issues to HR, legal and the designated authority. Readiness surveys involve personal data: minimise, aggregate and protect respondent anonymity. This skill does not replace employment-law advice or professional support for wellbeing concerns. If go-live causes disruption beyond the agreed thresholds (service levels missed, safety or customer harm), the sponsor decides between the pre-agreed contingency, a temporary return to the old process and a pause; tell affected staff what happens next and why.
 
 ## Expected output
 Change definition and success measures; stakeholder and impact assessment; change load view; readiness assessment; sponsor roadmap and change agent plan; engagement and communication plan; training and support plan; resistance management plan; go-live readiness decision; adoption and proficiency dashboard; reinforcement and sustainment plan; lessons learned.

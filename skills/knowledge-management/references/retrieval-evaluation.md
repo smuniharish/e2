@@ -68,6 +68,7 @@ Automated graders, including model-based judges, need calibration against human 
 - Revoke a test user's access and confirm removal from results within the agreed propagation time.
 - Delete or archive a test document and confirm it disappears from indexes and caches within the agreed time.
 - Pass criterion: zero restricted content exposure. Any exposure is a security incident, not a quality defect.
+- On exposure in production: disable the assistant or search connector for the affected corpus, purge the affected entries from indexes and answer caches, hand the access logs to the security and privacy owners (who decide on notification), fix the permission mapping at the source, and re-run the full permission suite before re-enabling. Exposure already read by users cannot be undone; containment limits further spread only.
 
 ## 5. Injection and integrity tests
 

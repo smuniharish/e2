@@ -188,6 +188,7 @@ Standard error of a Monte Carlo mean estimate is sigma / sqrt(N): one more decim
 ## Escalation and limitations
 - Safety-critical, financial-settlement or regulatory computations need independent numerical review and formal verification evidence.
 - This skill cannot guarantee global optima for non-convex problems, cannot certify that a model is valid for reality, and cannot make an ill-conditioned problem well-conditioned without changing it.
+- If a numerical defect is found in results already used for decisions or publication, stop further use, identify affected outputs by code version and input range, recompute with the fixed method, and notify the owners of downstream decisions with the size of the error; do not silently replace published numbers.
 
 ## Expected output
 - Numerical design note: problem statement, scaling, conditioning estimate, chosen algorithms, precision and tolerances with justification.

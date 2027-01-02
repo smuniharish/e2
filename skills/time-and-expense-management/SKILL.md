@@ -58,7 +58,7 @@ Applicable working-time and overtime rules and collective agreements; employment
 | Retroactive time correction after payroll or billing | Audited adjustment with reason and approval; reissue downstream corrections |
 
 ## Core practices
-- **Must:** Record hours actually worked, including additional hours and rest periods, in line with applicable working-time standards and agreements, and use the records to protect pay accuracy and worker health.
+- **Must:** Record hours actually worked, including additional hours and rest periods, where law, agreements or pay rules require it, and use the records to protect pay accuracy and worker health.
 - **Must:** Process personal data in time and expense records lawfully, fairly and transparently, for specified purposes, minimised, accurate, retained no longer than necessary and secured; assess monitoring for necessity and proportionality.
 - **Should:** Use approved time and cost data as inputs to project cost, schedule and earned-value control with clear coding and cut-off.
 - **Should:** Apply fair, consistently communicated policies for time recording, overtime and reimbursement, with training and a route to raise concerns.
@@ -89,6 +89,8 @@ Applicable working-time and overtime rules and collective agreements; employment
 
 ## Escalation and limitations
 Escalate to HR and employment counsel for working-time breaches, misclassification and overtime pay questions; to tax for allowance and benefit treatment; to privacy for monitoring and retention; to investigations for suspected fraud; to finance for material corrections after close. This skill does not provide legal or tax conclusions.
+
+When an error has already flowed downstream (wrong hours sent to payroll, duplicate reimbursement paid, wrong rate billed to a client), do not edit the locked record: post an audited adjustment, reissue the payroll, billing or ledger correction through the owning process, and tell the affected person or client. Underpayments are corrected in the next available run. Recovering an overpayment by deduction from wages is restricted in many jurisdictions and needs the worker's written agreement or legal confirmation and HR approval first; reimbursements already paid and client invoices already issued cannot be silently reversed. If a validation rule or integration fails part-way through a period, stop further postings, reconcile what was sent against the approved source, and rerun only the missing or wrong items.
 
 ## Expected output
 Time and expense policy drafts; code structure; validation rule specification and test results; approval matrix; exception and analytics reports; reconciliation of time to payroll and billing; utilisation and realisation report; privacy and monitoring assessment input; improvement backlog.

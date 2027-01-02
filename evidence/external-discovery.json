@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.0",
+  "discovered_on": "2026-12-27",
+  "method": "Discovery via GitHub repository search (org/topic/star queries for anthropics, openai, trailofbits, hashicorp, supabase, getsentry, stripe, huggingface, google-gemini, OWASP, topic:agent-skills). For each candidate: default-branch HEAD SHA via commits list; unauthenticated REST GET /repos/<repo> (SPDX licence, stars, archived, pushed_at) and /git/trees/<sha>?recursive=1 (file inventory, none truncated). Skill-like = path matching (SKILL\\.md|\\.instructions\\.md|\\.agent\\.md|\\.prompt\\.md|AGENTS\\.md)$. Nested licences = LICENSE*/LICENCE*/COPYING* below root. Excluded already-audited sources (evidence/third-party-sources.yaml, evidence/external-audit). No file contents were read; descriptions derive from repository descriptions and directory names only.",
+  "note": "Candidate repositories found by discovery. Only the file tree and licence metadata were read; no file content was inspected, so nothing here supports a coverage or integration decision. Promote a candidate by creating an evidence/external-audit/<id>.json inspection record.",
+  "candidates": [
+    {
+      "repository": "trailofbits/skills",
+      "url": "https://github.com/trailofbits/skills",
+      "commit": "c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5",
+      "pushed_at": "2026-12-23T13:44:49Z",
+      "description": "Security research and audit plugins: static analysis (CodeQL/Semgrep), Testing Handbook fuzzing skills, smart-contract security (building-secure-contracts), constant-time analysis, C review, patching and regression hunting, audit context building, agentic GitHub Actions auditing.",
+      "licence_spdx": "CC-BY-SA-4.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": true,
+      "total_files": 1663,
+      "skill_like_files": 102,
+      "relevance": "high",
+      "relevance_reason": "Deepest public security-audit skill set; directly informs secure-code-review, security-testing and agent-security skills. CC-BY-SA-4.0 share-alike means concepts only, no text reuse.",
+      "recommended_next_step": "Per-file inspection record at recorded commit; licence flagged for human review (CC-BY-SA-4.0 share-alike).",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "anthropics/knowledge-work-plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "commit": "cda82fc853026cda5cfac488ea6d931cf5c89859",
+      "pushed_at": "2026-12-18T19:16:27Z",
+      "description": "Official Anthropic knowledge-worker plugins: sales, marketing, finance, legal, HR, operations, product management, data, design, engineering, customer support, small-business, bio-research and partner-built plugins (Zoom, Common Room, etc.).",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [
+        "bio-research/LICENSE",
+        "bio-research/skills/instrument-data-to-allotrope/LICENSE.txt",
+        "bio-research/skills/nextflow-development/LICENSE.txt",
+        "bio-research/skills/scientific-problem-selection/LICENSE.txt",
+        "bio-research/skills/scvi-tools/LICENSE.txt",
+        "bio-research/skills/single-cell-rna-qc/LICENSE.txt",
+        "cowork-plugin-management/LICENSE",
+        "cowork-plugin-management/skills/cowork-plugin-customizer/LICENSE.txt",
+        "customer-support/LICENSE",
+        "data/LICENSE",
+        "enterprise-search/LICENSE",
+        "finance/LICENSE",
+        "legal/LICENSE",
+        "marketing/LICENSE",
+        "partner-built/apollo/LICENSE",
+        "partner-built/brand-voice/LICENSE",
+        "partner-built/common-room/LICENSE",
+        "partner-built/slack/LICENSE",
+        "partner-built/zoom-plugin/LICENSE",
+        "pdf-viewer/LICENSE",
+        "product-management/LICENSE",
+        "productivity/LICENSE",
+        "sales/LICENSE"
+      ],
+      "licence_human_review_required": true,
+      "total_files": 1288,
+      "skill_like_files": 257,
+      "relevance": "high",
+      "relevance_reason": "Broad cross-functional coverage matching E2 business/product/people/finance skill domains; Apache-2.0 root with per-skill licences.",
+      "recommended_next_step": "Per-file inspection of the first-party function folders (exclude partner-built initially); record nested licences.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "anthropics/claude-for-legal",
+      "url": "https://github.com/anthropics/claude-for-legal",
+      "commit": "4a6c651889c97cc9140580363c73e0eb17379c2b",
+      "pushed_at": "2026-12-23T18:22:33Z",
+      "description": "Legal workflow plugins by practice area: commercial, corporate, employment, litigation, IP, privacy, regulatory, product, AI-governance legal, legal clinic, law-student and builder hub; plus managed-agent cookbooks.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": false,
+      "total_files": 315,
+      "skill_like_files": 151,
+      "relevance": "high",
+      "relevance_reason": "Governance/compliance and AI-governance coverage for E2 legal-adjacent skills; must remain non-advice and jurisdiction-aware.",
+      "recommended_next_step": "Inspect ai-governance-legal, privacy-legal and regulatory-legal first; record jurisdiction assumptions.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "anthropics/financial-services",
+      "url": "https://github.com/anthropics/financial-services",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "pushed_at": "2026-11-30T17:11:37Z",
+      "description": "Financial-services agent plugins: vertical plugins (financial analysis, modelling), agent plugins, partner-built S&P Global skills, managed-agent cookbooks and a Microsoft 365 install path.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [
+        "plugins/partner-built/spglobal/LICENSE",
+        "plugins/partner-built/spglobal/skills/earnings-preview-beta/LICENSE",
+        "plugins/partner-built/spglobal/skills/funding-digest/LICENSE",
+        "plugins/partner-built/spglobal/skills/tear-sheet/LICENSE",
+        "plugins/vertical-plugins/financial-analysis/skills/skill-creator/LICENSE.txt"
+      ],
+      "licence_human_review_required": true,
+      "total_files": 363,
+      "skill_like_files": 112,
+      "relevance": "medium",
+      "relevance_reason": "Informs E2 finance skills (analysis, controls); partner-built folders carry separate licences that need care.",
+      "recommended_next_step": "Inspect vertical-plugins/financial-analysis and agent-plugins; exclude partner-built until licences are reviewed.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "anthropics/claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "commit": "c9308d8f85c0dd11919e9c9620743e5246980241",
+      "pushed_at": "2026-12-25T18:39:54Z",
+      "description": "Anthropic-managed Claude Code plugin directory: plugin-dev, mcp-server-dev, claude-security, frontend-design, claude-md-management, manufacturing, math-proof, plus external chat-channel plugins; many plugins carry their own LICENSE.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [
+        "external_plugins/discord/LICENSE",
+        "external_plugins/fakechat/LICENSE",
+        "external_plugins/imessage/LICENSE",
+        "external_plugins/telegram/LICENSE",
+        "plugins/agent-sdk-dev/LICENSE",
+        "plugins/champion-kit/LICENSE",
+        "plugins/clangd-lsp/LICENSE",
+        "plugins/claude-code-setup/LICENSE",
+        "plugins/claude-for-manufacturing/LICENSE",
+        "plugins/claude-md-management/LICENSE",
+        "plugins/claude-security/LICENSE",
+        "plugins/code-modernization/LICENSE",
+        "plugins/code-modernization/assets/vendor/LICENSE-mermaid.txt",
+        "plugins/code-review/LICENSE",
+        "plugins/code-simplifier/LICENSE",
+        "plugins/commit-commands/LICENSE",
+        "plugins/csharp-lsp/LICENSE",
+        "plugins/cwc-makers/LICENSE",
+        "plugins/example-plugin/LICENSE",
+        "plugins/explanatory-output-style/LICENSE",
+        "plugins/feature-dev/LICENSE",
+        "plugins/frontend-design/LICENSE",
+        "plugins/frontend-design/skills/frontend-design/LICENSE.txt",
+        "plugins/gopls-lsp/LICENSE",
+        "plugins/hookify/LICENSE",
+        "plugins/jdtls-lsp/LICENSE",
+        "plugins/kotlin-lsp/LICENSE",
+        "plugins/learning-output-style/LICENSE",
+        "plugins/lua-lsp/LICENSE",
+        "plugins/math-olympiad/LICENSE",
+        "plugins/math-proof/LICENSE",
+        "plugins/mcp-server-dev/LICENSE",
+        "plugins/mcp-tunnels/LICENSE",
+        "plugins/php-lsp/LICENSE",
+        "plugins/playground/LICENSE",
+        "plugins/plugin-dev/LICENSE",
+        "plugins/pr-review-toolkit/LICENSE",
+        "plugins/project-artifact/LICENSE",
+        "plugins/pyright-lsp/LICENSE",
+        "plugins/ralph-loop/LICENSE",
+        "plugins/receipts/LICENSE",
+        "plugins/ruby-lsp/LICENSE",
+        "plugins/rust-analyzer-lsp/LICENSE",
+        "plugins/security-guidance/LICENSE",
+        "plugins/session-report/LICENSE",
+        "plugins/skill-creator/LICENSE",
+        "plugins/skill-creator/skills/skill-creator/LICENSE.txt",
+        "plugins/swift-lsp/LICENSE",
+        "plugins/theme-examples/LICENSE",
+        "plugins/typescript-lsp/LICENSE"
+      ],
+      "licence_human_review_required": true,
+      "total_files": 976,
+      "skill_like_files": 62,
+      "relevance": "high",
+      "relevance_reason": "Canonical plugin/skill packaging conventions and a security plugin relevant to E2 agent-engineering and secure-code-review; 50 nested licences require per-plugin treatment.",
+      "recommended_next_step": "Per-plugin licence inventory, then inspect plugin-dev, claude-security and claude-md-management.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "anthropics/defending-code-reference-harness",
+      "url": "https://github.com/anthropics/defending-code-reference-harness",
+      "commit": "d3bea6b5793b5f3d59a75ebe69a58efa88383145",
+      "pushed_at": "2026-08-06T21:42:09Z",
+      "description": "Reference harness with skills for threat modelling, scanning, triage and patching, plus an autonomous scanning harness and test targets.",
+      "licence_spdx": "NOASSERTION",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": true,
+      "total_files": 161,
+      "skill_like_files": 9,
+      "relevance": "high",
+      "relevance_reason": "Directly maps to E2 security-threat-model, security-testing and agent-engineering; root LICENSE.md is not SPDX-recognised.",
+      "recommended_next_step": "Human licence review of LICENSE.md before any inspection; then inspect .claude/skills.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "openai/codex",
+      "url": "https://github.com/openai/codex",
+      "commit": "b78f3a1653d39a37b975a8a8c1a0b9e7a6ff1b4e",
+      "pushed_at": "2026-12-27T11:48:01Z",
+      "description": "OpenAI Codex CLI source (Rust); includes bundled sample skills (skill-creator, skill-installer, openai-docs, imagegen) and AGENTS.md files describing repository agent conventions.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [
+        "codex-rs/skills/src/assets/samples/imagegen/LICENSE.txt",
+        "codex-rs/skills/src/assets/samples/openai-docs/LICENSE.txt",
+        "codex-rs/skills/src/assets/samples/skill-creator/license.txt",
+        "codex-rs/skills/src/assets/samples/skill-installer/LICENSE.txt",
+        "codex-rs/vendor/bubblewrap/COPYING",
+        "codex-rs/vendor/bubblewrap/LICENSE",
+        "docs/license.md",
+        "third_party/wezterm/LICENSE"
+      ],
+      "licence_human_review_required": true,
+      "total_files": 11570,
+      "skill_like_files": 12,
+      "relevance": "medium",
+      "relevance_reason": "Authoritative for AGENTS.md semantics and Codex skill packaging that E2 targets; most of the repo is CLI code, not knowledge.",
+      "recommended_next_step": "Inspect only AGENTS.md files and codex-rs/skills sample skills (each with own licence file).",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "hashicorp/agent-skills",
+      "url": "https://github.com/hashicorp/agent-skills",
+      "commit": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+      "pushed_at": "2026-11-04T01:26:37Z",
+      "description": "HashiCorp official skills/plugins for Terraform (module authoring, testing, style, provider development) and Packer.",
+      "licence_spdx": "MPL-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": true,
+      "total_files": 128,
+      "skill_like_files": 21,
+      "relevance": "medium",
+      "relevance_reason": "Infrastructure-as-code quality guidance for E2 infrastructure/platform skills; MPL-2.0 file-level copyleft means concepts only.",
+      "recommended_next_step": "Inspect plugins/terraform skills; record MPL-2.0 treatment.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "getsentry/skills",
+      "url": "https://github.com/getsentry/skills",
+      "commit": "6bc9c0e69772c3511c424a063e78f396566927dd",
+      "pushed_at": "2026-12-22T13:24:16Z",
+      "description": "Skills used by the Sentry engineering team: code review, security review, Django access/performance review, commit and branch conventions, AGENTS.md authoring, doc co-authoring, API endpoint documentation, Claude settings audit.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [
+        "skills/django-perf-review/LICENSE",
+        "skills/security-review/LICENSE"
+      ],
+      "licence_human_review_required": true,
+      "total_files": 190,
+      "skill_like_files": 34,
+      "relevance": "high",
+      "relevance_reason": "Practitioner engineering workflows (code/security review, AGENTS.md authoring) overlapping E2 engineering skills; two skills carry own LICENSE.",
+      "recommended_next_step": "Per-file inspection; note nested licences in skills/security-review and skills/django-perf-review.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "huggingface/skills",
+      "url": "https://github.com/huggingface/skills",
+      "commit": "a36995947892afcd42e27f168c9d9962f54ff273",
+      "pushed_at": "2026-12-17T13:46:03Z",
+      "description": "Hugging Face ecosystem skills: hub CLI, datasets, Gradio, model training/evaluation, SageMaker deployment planning and IAM preflight, memory estimation, plus MCP review skills and an AGENTS.md.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": false,
+      "total_files": 167,
+      "skill_like_files": 29,
+      "relevance": "medium",
+      "relevance_reason": "Informs E2 ML/LLM engineering and evaluation skills; largely vendor-tooling specific.",
+      "recommended_next_step": "Inspect evaluation, training and deployment-planning skills only.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "commit": "f4f25e3c8b55af599231b0a00f97dfd56d031cb2",
+      "pushed_at": "2026-12-18T16:38:38Z",
+      "description": "Gemini API skills: API development, CLI, embeddings/RAG, Live API, and model-specific skills.",
+      "licence_spdx": "Apache-2.0",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": false,
+      "total_files": 22,
+      "skill_like_files": 6,
+      "relevance": "low",
+      "relevance_reason": "Small, vendor-API-specific; marginal beyond E2 llm/agent engineering patterns.",
+      "recommended_next_step": "Record only; inspect gemini-embeddings-rag if RAG coverage is needed.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "OWASP/www-project-agentic-skills-top-10",
+      "url": "https://github.com/OWASP/www-project-agentic-skills-top-10",
+      "commit": "c85e0e936ffe3e9cca2b8803850dfd9b9fa14ece",
+      "pushed_at": "2026-12-12T20:14:18Z",
+      "description": "OWASP project site repository for an Agentic Skills Top 10 risk list, with examples, proposals and tooling.",
+      "licence_spdx": "NOASSERTION",
+      "root_licence_files": [
+        "LICENSE.md"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": true,
+      "total_files": 176,
+      "skill_like_files": 0,
+      "relevance": "high",
+      "relevance_reason": "Risk taxonomy specifically for agent skills, directly relevant to E2's own skill-security posture; contains no skill files.",
+      "recommended_next_step": "Add as a candidate authoritative source; confirm licence (LICENSE.md, NOASSERTION) and maturity before citing.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "OWASP/AISVS",
+      "url": "https://github.com/OWASP/AISVS",
+      "commit": "43eb1559050dcf73e9950372d5e4c77ab3a50b63",
+      "pushed_at": "2026-12-26T12:14:30Z",
+      "description": "OWASP AI Security Verification Standard: versioned (1.0, 1.01, 1.02-dev) verification requirements for AI-driven applications.",
+      "licence_spdx": "CC-BY-SA-4.0",
+      "root_licence_files": [
+        "LICENSE.md"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": true,
+      "total_files": 139,
+      "skill_like_files": 1,
+      "relevance": "high",
+      "relevance_reason": "Verification-standard source for E2 AI/agent security skills, complementing the audited OWASP LLM Top 10.",
+      "recommended_next_step": "Propose as an authoritative source pinned to a released version; CC-BY-SA-4.0 so cite identifiers only.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "commit": "702dac3bb2282d8c88c003acb15070e21331cd08",
+      "pushed_at": "2026-12-23T22:32:00Z",
+      "description": "Production engineering skills for coding agents: accessibility, API design, browser testing, CI/CD, code review, simplification, context engineering, debugging, deprecation/migration, documentation/ADRs, with evals and hooks.",
+      "licence_spdx": "MIT",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": false,
+      "total_files": 300,
+      "skill_like_files": 28,
+      "relevance": "high",
+      "relevance_reason": "Closest overlap with E2 engineering skills, with evals that can benchmark E2 coverage; MIT.",
+      "recommended_next_step": "Per-file inspection and gap comparison against E2 engineering skills.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "coreyhaines31/marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "commit": "52e78c716af775e50b80f72025413872aa0b09b5",
+      "pushed_at": "2026-12-25T20:59:32Z",
+      "description": "Marketing skills: CRO, copywriting, SEO and AI-SEO, analytics, ads, A/B testing, attribution, churn prevention, cold email, competitor profiling and more, with tools, tests and evals.",
+      "licence_spdx": "MIT",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": false,
+      "total_files": 957,
+      "skill_like_files": 54,
+      "relevance": "high",
+      "relevance_reason": "Broadest marketing coverage; E2 marketing skills should be checked against it; MIT.",
+      "recommended_next_step": "Per-file inspection and gap comparison against E2 marketing skills.",
+      "state": "discovered-not-inspected"
+    },
+    {
+      "repository": "wshobson/agents",
+      "url": "https://github.com/wshobson/agents",
+      "commit": "6bd882757248cbe78282d8625b61fec169bf3045",
+      "pushed_at": "2026-12-25T16:04:40Z",
+      "description": "Large multi-tool marketplace of plugins, agents, skills and commands (Python, backend, cloud infra, LLM apps, fine-tuning, security scanning, CI/CD, data engineering, startup business analysis), generated for several agent hosts with evals.",
+      "licence_spdx": "MIT",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licence_files": [],
+      "licence_human_review_required": false,
+      "total_files": 1254,
+      "skill_like_files": 187,
+      "relevance": "medium",
+      "relevance_reason": "Wide engineering breadth but generator-produced and duplicated across hosts; useful for gap discovery more than depth.",
+      "recommended_next_step": "Sample-based inspection of security-scanning, llm-application-dev and backend-development.",
+      "state": "discovered-not-inspected"
+    }
+  ],
+  "probed_not_shortlisted": [
+    {
+      "repository": "anthropics/claude-code",
+      "url": "https://github.com/anthropics/claude-code",
+      "default_branch": "main",
+      "commit": "31efb8eb37ffc7b2539f508ff5acb7f89f4ae754",
+      "licence_spdx_api": null,
+      "root_licence_files": [
+        "LICENSE.md"
+      ],
+      "nested_licences": false,
+      "total_files": 3479,
+      "tree_truncated": false,
+      "skill_like_count": 0,
+      "stars": 160628,
+      "archived": false,
+      "pushed_at": "2026-12-27T01:34:58Z",
+      "reason": "No skill-like files at recorded commit (repo holds 'mods' TypeScript and gateway examples, no plugins directory); root LICENSE.md not SPDX-recognised."
+    },
+    {
+      "repository": "supabase/agent-skills",
+      "url": "https://github.com/supabase/agent-skills",
+      "default_branch": "main",
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "licence_spdx_api": "MIT",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licences": false,
+      "total_files": 61,
+      "tree_truncated": false,
+      "skill_like_count": 3,
+      "stars": 3297,
+      "archived": false,
+      "pushed_at": "2026-12-17T16:52:45Z",
+      "reason": "Only 2 skills (Supabase, Postgres best practices) plus AGENTS.md; vendor-specific. Postgres best-practices skill may inform data-modeling."
+    },
+    {
+      "repository": "stripe/ai",
+      "url": "https://github.com/stripe/ai",
+      "default_branch": "main",
+      "commit": "335fe82ee80360ef58431ed621446dcc5ecad105",
+      "licence_spdx_api": "MIT",
+      "root_licence_files": [
+        "LICENSE"
+      ],
+      "nested_licences": true,
+      "total_files": 370,
+      "tree_truncated": false,
+      "skill_like_count": 77,
+      "stars": 2172,
+      "archived": false,
+      "pushed_at": "2026-12-24T20:11:38Z",
+      "reason": "Stripe toolkit/MCP plus ~12 Stripe-specific skills replicated per provider; vendor payments integration, low general relevance."
+    }
+  ]
+}

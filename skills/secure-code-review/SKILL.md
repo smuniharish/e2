@@ -153,7 +153,7 @@ Siblings: same pattern in customers/repo.py:get_by_id and pdfs/repo.py:get_by_id
 Do not run exploit code against systems you are not authorised to test. Keep proof-of-concept payloads minimal and non-destructive, and keep findings confidential until fixed. Redact secrets found during review; report their location and rotate them, never paste them into tickets.
 
 ## Escalation and limitations
-Escalate immediately when you find exposed production credentials, evidence of active exploitation, or a Critical issue in released software; follow `security-incident-response` or `vulnerability-management`. Static review cannot prove absence of vulnerabilities, and cannot confirm runtime configuration, deployed versions or network reachability without additional evidence.
+Escalate immediately when you find exposed production credentials, evidence of active exploitation, or a Critical issue in released software; follow `security-incident-response` or `vulnerability-management`. The reviewer does not accept risk: marking a High or Critical finding not actionable, or accepting risk on a confirmed finding, needs sign-off from the service owner or security lead with the evidence attached. Static review cannot prove absence of vulnerabilities, and cannot confirm runtime configuration, deployed versions or network reachability without additional evidence.
 
 ## Expected output
 - Review scope, assumptions and threat context used.

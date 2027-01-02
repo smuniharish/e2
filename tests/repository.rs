@@ -157,9 +157,11 @@ fn every_skill_has_three_scenario_categories() {
             .insert(row["category"].as_str().unwrap().to_string());
     }
     assert_eq!(by_skill.keys().cloned().collect::<BTreeSet<_>>(), names);
-    let expected: BTreeSet<String> = CATEGORIES.iter().map(|c| c.to_string()).collect();
-    for categories in by_skill.values() {
-        assert_eq!(categories, &expected);
+    // The three core categories are required; adversarial, recovery and multi-step are optional extras.
+    for (skill, categories) in &by_skill {
+        for c in CATEGORIES {
+            assert!(categories.contains(c), "{skill} lacks {c}");
+        }
     }
 }
 
@@ -308,7 +310,8 @@ fn source_registry_metadata_checker() {
 fn scenario_inventory_command() {
     let output = e2(&["validate", "evaluations"]);
     assert_success(&output);
-    assert!(stdout(&output).contains(&(3 * skill_names().len()).to_string()));
+    let n = skill_names().len();
+    assert!(stdout(&output).contains(&format!("Skills covered: {n}/{n}")));
 }
 
 #[test]
@@ -547,6 +550,19 @@ fn build_workflows_reproduces_committed_specs() {
             )
             .unwrap();
         }
+    }
+    fs::create_dir_all(tmp.path().join("playbooks/semantics")).unwrap();
+    for entry in fs::read_dir(root().join("playbooks/semantics"))
+        .unwrap()
+        .filter_map(Result::ok)
+    {
+        fs::copy(
+            entry.path(),
+            tmp.path()
+                .join("playbooks/semantics")
+                .join(entry.file_name()),
+        )
+        .unwrap();
     }
     let output = Command::new(env!("CARGO_BIN_EXE_e2"))
         .args(["--root", tmp.arg(), "build-workflows"])
@@ -882,8 +898,9 @@ fn external_audit_rejects_complete_status_with_unrecorded_files() {
 fn claims_reject_unbacked_must_and_duplicate_ids() {
     let out = validate_mutated("claims", |dir| {
         edit_jsonl(&dir.join("evidence/claims.jsonl"), |c| {
-            if c["class"] == "e2-recommendation" {
-                c["strength"] = json!("Must");
+            if c["class"] == "e2-recommendation" && c["strength"] == "Must" {
+                c["rationale"] = json!("");
+                c["sources"] = json!([]);
             }
             if c["id"] == "CLM-002" {
                 c["id"] = json!("CLM-001");
@@ -891,7 +908,11 @@ fn claims_reject_unbacked_must_and_duplicate_ids() {
         });
     });
     assert!(
-        out.contains("Must claim lacks legal, normative or versioned official backing"),
+        out.contains("an E2 recommendation must state its rationale"),
+        "{out}"
+    );
+    assert!(
+        out.contains("an E2 Must recommendation needs at least one supporting source"),
         "{out}"
     );
     assert!(out.contains("duplicate claim id"), "{out}");
@@ -1065,4 +1086,150 @@ fn repo_check_rejects_oversized_skill_files() {
         out.contains("byte limit; move detail into a linked references/ file"),
         "{out}"
     );
+}
+
+fn mutate_json(path: &Path, f: impl FnOnce(&mut Value)) {
+    let mut doc: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+    f(&mut doc);
+    fs::write(path, serde_json::to_string_pretty(&doc).unwrap()).unwrap();
+}
+
+#[test]
+fn external_audit_rejects_misstated_stages_and_unresolved_sections() {
+    let out = validate_mutated("external", |dir| {
+        let audits = dir.join("evidence/external-audit");
+        let mut anchored = false;
+        for entry in fs::read_dir(&audits).unwrap() {
+            let path = entry.unwrap().path();
+            mutate_json(&path, |doc| {
+                doc["inspection_stages"]["repository_discovered"] = json!("not-started");
+                doc["inspection_stages"]["verification_completed"] = json!("complete");
+                if anchored {
+                    return;
+                }
+                for r in doc["records"].as_array_mut().unwrap() {
+                    if r["decision"] == "covered-by-existing" {
+                        r["e2_sections"] =
+                            json!(["skills/backend-engineering/SKILL.md#no-such-heading"]);
+                        anchored = true;
+                        break;
+                    }
+                }
+            });
+        }
+        assert!(anchored, "fixture needs a covered-by-existing record");
+    });
+    assert!(
+        out.contains(
+            "inspection_stages.repository_discovered is not-started but the records show complete"
+        ),
+        "{out}"
+    );
+    assert!(
+        out.contains("verification_completed requires an independent_review"),
+        "{out}"
+    );
+    assert!(out.contains("E2 section anchor does not resolve"), "{out}");
+}
+
+#[test]
+fn discovery_rejects_unknown_state_and_unflagged_copyleft() {
+    let out = validate_mutated("external", |dir| {
+        mutate_json(&dir.join("evidence/external-discovery.json"), |doc| {
+            let c = &mut doc["candidates"][0];
+            c["state"] = json!("inspected");
+            c["licence_spdx"] = json!("GPL-3.0-only");
+            c["licence_human_review_required"] = json!(false);
+        });
+    });
+    assert!(
+        out.contains("state must be discovered-not-inspected or promoted"),
+        "{out}"
+    );
+    assert!(
+        out.contains("require licence_human_review_required"),
+        "{out}"
+    );
+}
+
+#[test]
+fn claims_require_every_must_practice_to_be_traced() {
+    let out = validate_mutated("claims", |dir| {
+        edit(&dir.join("skills/backend-engineering/SKILL.md"), |t| {
+            t + "\n- **Must:** Untraced fixture practice for the validator test.\n"
+        });
+    });
+    assert!(
+        out.contains(
+            "skills/backend-engineering: Must practice has no traced claim: \"Untraced fixture"
+        ),
+        "{out}"
+    );
+}
+
+#[test]
+fn skill_reviews_go_stale_when_reviewed_content_changes() {
+    let out = validate_mutated("skill-reviews", |dir| {
+        edit(&dir.join("skills/backend-engineering/SKILL.md"), |t| {
+            t + "\nEdited after review.\n"
+        });
+    });
+    assert!(
+        out.contains("skills/backend-engineering/SKILL.md changed after review"),
+        "{out}"
+    );
+}
+
+#[test]
+fn principles_require_the_a_to_n_structure() {
+    let out = validate_mutated("principles", |dir| {
+        edit(&dir.join("principles/accountability-at-handoffs.md"), |t| {
+            t.replacen("## C. Scope and applicability", "## Scope", 1)
+        });
+    });
+    assert!(
+        out.contains("H2 headings must be exactly A-N in order"),
+        "{out}"
+    );
+}
+
+#[test]
+fn freshness_rejects_invalid_classification_and_overlong_interval() {
+    let out = validate_mutated("freshness", |dir| {
+        mutate_json(&dir.join("evidence/source-freshness.json"), |doc| {
+            let records = doc["records"].as_array_mut().unwrap();
+            records[0]["classification"]["risk"] = json!("extreme");
+            records[1]["classification"]["volatility"] = json!("high");
+            records[1]["check_interval_days"] = json!(400);
+        });
+    });
+    assert!(
+        out.contains(
+            "classification.risk and classification.volatility must be high, medium or low"
+        ),
+        "{out}"
+    );
+    assert!(
+        out.contains("exceeds 90 allowed for its risk class"),
+        "{out}"
+    );
+}
+
+#[test]
+fn evaluations_require_adversarial_scenarios_for_security_skills() {
+    let out = validate_mutated("evaluations", |dir| {
+        edit_jsonl(&dir.join("evaluations/scenarios.jsonl"), |row| {
+            if row["skill"] == "llm-agent-security" && row["category"] == "adversarial" {
+                row["category"] = json!("baseline");
+            }
+            if row["id"] == "accessibility-engineering-baseline" {
+                row["category"] = json!("smoke");
+            }
+        });
+    });
+    assert!(
+        out.contains("llm-agent-security: needs at least one adversarial scenario"),
+        "{out}"
+    );
+    assert!(out.contains("unknown category smoke"), "{out}");
 }

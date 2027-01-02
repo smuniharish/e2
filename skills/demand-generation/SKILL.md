@@ -81,6 +81,11 @@ Never inflate lead counts, re-label recycled leads as new, buy contact lists wit
 - **Nurture without exit criteria** -> customers and active opportunities keep receiving acquisition emails.
 - **Cohort mixing** -> conversion rates computed across periods with different definitions.
 
+Recovery and change control:
+- Run a new scoring model or threshold in shadow mode (score without routing) against recent dispositions before switching; keep the previous model version and routing rules so a switch can be reverted in one change. Threshold or routing changes need sign-off from the marketing and sales owners who share the SLA.
+- If routing breaks (leads unassigned or sent to the wrong queue), pause the rule, reassign the backlog by hand within the SLA and notify sales leadership.
+- If messages went to contacts without a valid consent or lawful basis, or after an unsubscribe, stop the send, add the contacts to suppression, record what was sent to whom, and route to privacy or legal.
+
 ## Escalation and limitations
 Escalate definition disputes between marketing and sales to the revenue leadership owner; data-protection questions about contact acquisition, enrichment or profiling to privacy or legal (jurisdiction-specific; confirm locally); budget changes above delegated authority. This skill does not replace sales forecasting or financial planning.
 

@@ -46,7 +46,7 @@ Load only the specialists that materially apply. For a typical new internet-faci
 6. **Protect the build and dependencies.** Pin and verify dependencies, generate SBOMs, sign artifacts, restrict CI credentials, and prevent untrusted code from running with secrets.
 7. **Implement and review.** Validate inputs and encode outputs at trust boundaries; review security-relevant diffs with source-to-sink tracing and authorization checks (`secure-code-review`).
 8. **Verify.** Turn requirements and abuse cases into automated tests, authorization matrices, scans and fuzzing; gate releases on new High/Critical findings (`security-testing`).
-9. **Harden configuration and deployment.** Remove debug features, set security headers, restrict network exposure, apply cloud and container baselines, and verify them as code.
+9. **Harden configuration and deployment.** Remove debug features, set security headers, restrict network exposure, apply cloud and container baselines, and verify them as code. Roll out blocking controls (WAF rules, Content Security Policy, network denies) in report-only or staged mode first with a tested rollback, because blocking legitimate traffic is an outage.
 10. **Instrument detection.** Log authentication, authorization denials, privilege changes, sensitive business events and configuration changes without secrets; alert on the tactics identified in the threat model.
 11. **Prepare response.** Define vulnerability intake and SLAs, incident runbooks, credential rotation procedures and contacts before launch.
 12. **Respond and learn.** Triage findings by exploitability and impact, fix root causes, add regression tests, search for siblings, and update the threat model and requirements.

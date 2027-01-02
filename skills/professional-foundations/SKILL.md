@@ -9,7 +9,7 @@ description: "Apply a universal, evidence-aware method to understand a professio
 Provide a common starting method for work across engineering, product, business strategy, marketing, sales, customer operations, finance, people, procurement, legal/compliance, governance and other professional disciplines. The goal is not to force every task into an engineering workflow; it is to identify the actual work, relevant expertise, constraints and evidence needed for a trustworthy result.
 
 ## When to use
-Use at the start of any substantive task when the user expects analysis, planning, decisions, research, creation, implementation, operational change or external action. For purely conversational or trivial tasks, keep the process lightweight.
+Use at the start of any substantive task when the user expects analysis, planning, decisions, research, creation, implementation, operational change or external action. For purely conversational or trivial tasks, keep the process lightweight. This skill is a routing and verification method, not a substitute for domain expertise: it does not replace the specialist skills it selects, and it does not supply domain rules, calculations or legal, financial or safety judgements.
 
 ## Required inputs and context
 Establish the requested outcome, intended audience, decision owner, organization/industry context, jurisdiction, time horizon, available evidence, constraints, budget/capacity, risk tolerance, authority and acceptance criteria. Distinguish known facts, assumptions, unknowns and preferences. Never infer legal, financial, employment, health, safety or regulatory facts from generic guidance.
@@ -49,6 +49,9 @@ Confirm that the deliverable answers the user's actual request; selected skills 
 - Confusing a skill repository, framework adoption or a passing structural validator with proven real-world effectiveness.
 - Recommending agents without independent work, clear ownership or integration criteria.
 - Claiming an action, review, experiment, benchmark, approval or compliance check that did not happen.
+
+## When work fails part-way
+Stop before further actions compound the problem. Preserve state and evidence, and do not hide partial results. Report what was completed, what was not, and what is now inconsistent. Separate reversible steps from irreversible ones, such as messages sent, payments made or data deleted. Follow the rollback or recovery procedure of the owning specialist skill. Get authorization before any corrective external action.
 
 ## Expected output
 A task-specific plan or deliverable; selected-skill trace; source/evidence record; assumptions and decision log; risk/approval boundaries; verification evidence; owners and next actions; limitations and unresolved questions.

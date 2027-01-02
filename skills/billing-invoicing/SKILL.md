@@ -52,7 +52,7 @@ Signed contract or order with price, terms, billing frequency and start date; cu
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Must:** Keep invoicing separate from revenue recognition - recognise revenue when performance obligations are satisfied, allocating the transaction price on relative stand-alone selling prices where the framework requires it, and reconcile billings to revenue and contract balances.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Design billing controls - pre-bill review, numbering integrity, credit-note authority, segregation of pricing setup from billing and collections - and monitor that they operate.
@@ -79,6 +79,7 @@ Signed contract or order with price, terms, billing frequency and start date; cu
 - Invoices edited after issue -> lock on issue; credit and rebill only.
 - Billing treated as revenue -> revenue schedule separate from invoice; reconciliation each close.
 - Credit notes used to make collection problems disappear -> reason codes, authority limits and trend review.
+- Wrong invoices already issued, cleared or paid -> an issued or tax-authority-cleared invoice cannot be withdrawn, only reversed by a referenced credit note and rebill within the period the regime allows; overpayments become refunds or customer credits via `accounts-receivable`; if tax was over- or under-declared, route the correction to `tax-compliance`; for systemic errors, fix configuration first, quantify every affected customer, agree customer communication with the commercial owner, and get controller approval before mass credits.
 
 ## Escalation and limitations
 Escalate to the controller, revenue accountant, tax or legal: non-standard contract terms, bundles and variable consideration, potential revenue misstatement, systemic mis-billing affecting many customers, e-invoicing mandate uncertainty, tax-treatment questions and credit notes above authority. This skill does not provide tax or accounting opinions.

@@ -61,6 +61,14 @@ Strategic objectives and their weights; financial envelope (capital and operatin
 
 Stop decisions use forward-looking value only: continue if remaining value exceeds remaining cost and the item still beats the next best use of its resources. Money already spent is not a reason to continue.
 
+Executing a stop or pause (failure part-way is normal at portfolio level):
+- Before deciding, list what cannot be reversed: supplier contracts with termination fees, announced customer or regulatory commitments, data migrations already run, staff redeployments. These can change the forward-looking cost and must be in the stop test.
+- Pause only with a restart condition and a date; a pause without one is a slow stop that still holds capacity.
+- On stop: salvage usable outputs (components, research, data), close contracts through `procurement` and legal, hand over live assets to an owner, release people and budget in the same review, and record lessons for estimation calibration.
+- Stops that affect customers, staff or regulators need the authorising body's decision and a communication plan; the agent prepares the analysis and options but does not issue stop, funding or commitment decisions.
+
+Edge cases: an item that is both mandatory and failing (reshape the approach, do not stop the obligation); correlated items that all depend on one platform or assumption (evaluate them as a group); estimates that arrive as single points (ask for ranges or apply an optimism adjustment before ranking); and a new sponsor who wants to restart a stopped item (re-enter through intake with a fresh case).
+
 ## Core practices
 - **Must:** Manage the portfolio through defined governance with consistent identification, evaluation, selection, prioritisation, balancing, authorisation, monitoring and optimisation of components against strategic objectives and capacity.
 - **Must:** Apply the risk cycle at portfolio level: set risk criteria and appetite, analyse aggregate and correlated risks across components, choose treatments, and monitor, review and communicate.

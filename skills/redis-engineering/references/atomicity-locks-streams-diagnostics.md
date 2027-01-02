@@ -15,7 +15,7 @@ Rules for scripts and functions:
 - Pass every key through `KEYS` and every value through `ARGV`; never concatenate untrusted input into script source.
 - Keep them O(small): no unbounded loops over collections.
 - In Cluster, all keys must hash to one slot.
-- Effects replication is the default since 7.0: replicas receive the commands the script executed, so non-deterministic calls (time, random) are safe to use.
+- Effects replication has been the default since 5.0 and the only mode since 7.0, which removed verbatim script replication: replicas receive the commands the script executed, so non-deterministic calls (time, random) are safe to use.
 
 ## 2. Cache implementation details
 - Cache-aside read: `GET`; on miss, single-flight rebuild with `SET rebuild:<key> <token> NX PX 5000`; the winner loads from source and `SET <key> <value> EX <ttl + jitter>`; losers wait briefly and re-read or serve stale.

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "order-to-fulfillment",
   "title": "Order to Fulfillment",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,14 @@
   "outcome": "Fulfill the exact customer commitment with traceability and transparent exception handling.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Customer order or service request with legal entity, ship-to, bill-to and customer reference",
+    "Contracted or price-book pricing, discounts and payment terms applicable to the customer",
+    "Customer credit limit, current exposure and credit-hold rules",
+    "Product or service configuration rules and bill of materials or service catalogue entry",
+    "Available-to-promise and capable-to-promise data: on-hand by status, on-order, allocations, capacity and lead times",
+    "Trade term and named place, destination country and export-control or sanctions classification of the items",
+    "Carrier contracts, cut-off times and claim notification periods",
+    "Delegated authority for credit release, non-standard promises, expedites and replacement shipments"
   ],
   "roles": [
     {
@@ -47,84 +46,363 @@
     {
       "step": 1,
       "activity": "Validate order, customer, pricing, credit, scope and delivery terms.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Order management (sales operations) with credit control",
+      "inputs": [
+        "Customer order or request",
+        "Customer master and contract or price book",
+        "Credit exposure",
+        "Restricted-party and export screening result"
+      ],
+      "outputs": [
+        "Validated order record or documented hold/rejection with reason code"
+      ],
+      "completion_criteria": "Order lines match a valid customer entity, contracted price and configuration; credit exposure including this order is within limit or a credit hold is recorded; restricted-party and export screening is clear or the order is held; missing PO, tax or ship-to data has been obtained from the customer, not assumed.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P2D",
+        "escalate_to": "Credit controller for credit holds; trade compliance officer for screening matches; sales operations lead for pricing disputes"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "order validated or released from hold by the authorised approver"
+        },
+        {
+          "to": "end",
+          "when": "order rejected for confirmed screening match, credit refusal or customer withdrawal, and the customer has been notified through the agreed channel"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Check available-to-promise inventory, capacity, configuration and dependencies.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Supply or fulfilment planner",
+      "inputs": [
+        "Validated order",
+        "Inventory position by status (available only)",
+        "Capacity plan and frozen-fence rules",
+        "Configuration and dependency data"
+      ],
+      "outputs": [
+        "Availability check with feasible date per line, shortfalls and dependencies"
+      ],
+      "completion_criteria": "Each line has a feasible date derived from available-status inventory plus on-order and capacity (quarantined, held or customer-owned stock excluded), configuration validity is confirmed against rules, and every shortfall or frozen-fence conflict is listed with an option (alternate source, partial shipment, later date).",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P1D",
+        "escalate_to": "Production or supply planning lead for capacity or frozen-fence changes"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Confirm dates and constraints before communicating commitments.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Customer service or account owner with planner",
+      "inputs": [
+        "Availability check",
+        "Customer requested date and constraints",
+        "Authority for non-standard promises"
+      ],
+      "outputs": [
+        "Confirmed delivery commitment sent to customer",
+        "Recorded customer agreement or counter-proposal"
+      ],
+      "completion_criteria": "The date and quantities communicated to the customer are identical to the feasibility result or to an approved exception; partial shipment, substitution or expedite terms are explicitly agreed by the customer and recorded on the order before any commitment is sent.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P2D",
+        "escalate_to": "Sales operations lead"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "customer accepts the confirmed date, quantities and any partial or substitution terms"
+        },
+        {
+          "to": 1,
+          "when": "customer requests a change to quantity, configuration or price that requires order re-validation"
+        },
+        {
+          "to": "end",
+          "when": "customer cancels before allocation; cancellation acknowledged and no stock or capacity reserved"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Allocate inventory/capacity and trigger pick, build, schedule or service work.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Fulfilment planner with warehouse or production supervisor",
+      "inputs": [
+        "Confirmed commitment",
+        "Available inventory and capacity"
+      ],
+      "outputs": [
+        "Fulfillment work order (pick, build, schedule or service task) with reserved stock or capacity"
+      ],
+      "completion_criteria": "Stock or capacity is hard-allocated to the order in the system of record, a released work order exists for each line with the committed due date, and no allocation draws on quality-hold, quarantine or another customer's reserved stock.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P1D",
+        "escalate_to": "Fulfilment operations manager",
+        "compensation": "Release any partial reservations, cancel orphaned work orders, and return to step 3 to re-confirm a revised date with the customer before work restarts."
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Verify product identity, configuration, quality status and required documentation.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Quality or release inspector independent of the picker/builder",
+      "inputs": [
+        "Picked, built or prepared items",
+        "Order configuration",
+        "Quality status",
+        "Export and dangerous-goods requirements"
+      ],
+      "outputs": [
+        "Release-to-ship record with lot/serial capture and required documents"
+      ],
+      "completion_criteria": "Scanned item identifiers, lots and serial numbers match the order and configuration; quality status is released (not on hold, expired or recalled); certificates, export documents and dangerous-goods declarations required for the destination are complete and attached to the shipment record.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "PT8H",
+        "escalate_to": "Quality manager; trade compliance officer for documentation gaps"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "release-to-ship passed"
+        },
+        {
+          "to": 4,
+          "when": "item nonconforming, wrong configuration or quality hold found; replacement must be allocated and the nonconformity logged"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Pack, dispatch or provision using secure chain-of-custody controls.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Shipping or provisioning lead",
+      "inputs": [
+        "Release-to-ship record",
+        "Carrier booking or provisioning plan",
+        "Labels and shipment identifiers"
+      ],
+      "outputs": [
+        "Shipment/provisioning record with tracking identifier and handover scan"
+      ],
+      "completion_criteria": "Each package, pallet or provisioned service instance carries a unique identifier scanned at handover; carrier signature or provisioning confirmation is recorded with timestamp, seal or access-credential details where required, and the customer has received the dispatch notice.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "P1D",
+        "escalate_to": "Logistics manager"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Track delivery and proactively manage delays, damage or partial fulfillment.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Logistics coordinator (customer service for customer contact)",
+      "inputs": [
+        "Tracking milestones",
+        "Committed delivery date",
+        "Carrier claim periods"
+      ],
+      "outputs": [
+        "Exception log for delay, damage, loss or partial delivery with customer notifications"
+      ],
+      "completion_criteria": "Every milestone deviation that threatens the committed date has a customer notification before the date is missed, and each damage, loss or shortage has carrier claim evidence filed within the contractual claim period.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 1,
+        "timeout": "P2D",
+        "escalate_to": "Logistics manager with account owner",
+        "compensation": "For lost or unrecoverable damaged goods, file the carrier claim, allocate a replacement through step 4 under approval, and flag the original lines so they are not billed twice."
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "goods delivered or service provisioned, in full or in part"
+        },
+        {
+          "to": 4,
+          "when": "shipment lost or damaged and a replacement shipment is approved"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Capture proof of delivery/acceptance and resolve discrepancies.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Customer service lead",
+      "inputs": [
+        "Proof of delivery or provisioning acceptance",
+        "Shipment record",
+        "Customer discrepancy reports"
+      ],
+      "outputs": [
+        "Proof of delivery",
+        "Customer acceptance or documented discrepancy resolution (credit, replacement, return authorisation)"
+      ],
+      "completion_criteria": "Proof of delivery or acceptance is retrievable for every shipped line and matches shipped quantities; each reported discrepancy has a decision (replacement, return authorisation or credit) approved within authority and a reason code.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P5D",
+        "escalate_to": "Account owner and finance for credits beyond authority"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "delivery accepted, or accepted with an approved credit or return decision"
+        },
+        {
+          "to": 4,
+          "when": "replacement shipment approved for short, wrong or rejected items"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Trigger billing, warranty, onboarding or service obligations.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Billing analyst with onboarding or service owner",
+      "inputs": [
+        "Proof of delivery",
+        "Approved discrepancy decisions",
+        "Contract billing, warranty and service terms"
+      ],
+      "outputs": [
+        "Billing trigger to lead-to-cash",
+        "Warranty start record",
+        "Onboarding or service activation handoff"
+      ],
+      "completion_criteria": "Billing quantities equal delivered and accepted quantities less approved credits; disputed lines are withheld; warranty start dates and serials are registered; the receiving team has acknowledged the onboarding or service handoff with the order and proof-of-delivery reference.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P3D",
+        "escalate_to": "Billing manager",
+        "compensation": "Reverse any invoice issued on unaccepted or duplicated quantities with a referenced credit note and rebill; correct warranty records to the actual delivery date."
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Review fulfillment exceptions and improve promise accuracy.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Order-to-fulfillment process owner",
+      "inputs": [
+        "Exception logs",
+        "Promise vs actual dates",
+        "Perfect order, backorder and damage data"
+      ],
+      "outputs": [
+        "Exception review with root causes, corrective actions and promise-rule changes"
+      ],
+      "completion_criteria": "Promise accuracy and perfect-order failures for the period are attributed to root-cause categories (data, capacity, carrier, quality, configuration) and each recurring cause has an owner and dated corrective action; changes to promise rules are versioned.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Operations leadership"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "always"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Order acceptance gate",
+      "criterion": "Customer entity, contracted price, configuration, credit exposure and restricted-party/export screening are verified, or each hold is released by the authorised credit or trade compliance owner.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Credit controller for credit holds; trade compliance officer for screening matches",
+      "rationale": "Releasing a credit or screening hold transfers financial and legal exposure that sales staff are not independent enough to accept.",
+      "conditions": "Orders that pass every automated check within limits proceed under a documented auto-release rule owned by the credit controller; human release is required only for holds and pricing exceptions.",
+      "on_reject": "abort"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Promise commitment gate",
+      "criterion": "The date and quantities communicated to the customer are backed by an available-to-promise or capable-to-promise result; expedites, partials, substitutions and frozen-fence changes are approved before communication.",
+      "after_step": 3,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Sales operations lead with fulfilment planner",
+      "rationale": "A customer promise is a commercial commitment; non-standard promises consume capacity owned by other orders.",
+      "conditions": "Standard items confirmed from available-status stock within standard lead time may be confirmed automatically; approval applies to any non-standard promise.",
+      "on_reject": 2
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Release-to-ship gate",
+      "criterion": "Item identity, configuration, lot/serial and quality release are verified by someone independent of the picker or builder, and export, certificate and dangerous-goods documents for the destination are complete.",
+      "after_step": 5,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Quality release authority; trade compliance officer for export-controlled or dangerous goods",
+      "rationale": "Shipping nonconforming, recalled or export-controlled goods is hard to reverse and can create safety, regulatory and customer harm.",
+      "conditions": "Always applies; scanned verification can replace manual inspection for standard items, but quality-held or controlled items require named human release.",
+      "on_reject": 4
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Delivery acceptance gate",
+      "criterion": "Proof of delivery or acceptance exists for every shipped line, and each discrepancy has an approved replacement, return or credit decision within authority.",
+      "after_step": 8,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Customer service lead within credit authority; finance for credits above authority",
+      "rationale": "Credits and replacements change revenue and inventory; they need an owner other than the person reporting the discrepancy.",
+      "conditions": "Clean deliveries with matching proof of delivery pass without manual approval; approval applies only to discrepancy decisions.",
+      "on_reject": 7
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Billing handoff gate",
+      "criterion": "Billing quantities reconcile to accepted delivery quantities less approved credits, and the billing, warranty and onboarding handoffs carry the order and proof-of-delivery references.",
+      "after_step": 9,
+      "risk_tier": "low",
+      "approval_required": false,
+      "approver": "Automated reconciliation; mismatches routed to billing manager",
+      "rationale": "The check is a deterministic quantity and reference match; mismatches block the handoff rather than being approved through.",
+      "conditions": "Any mismatch, missing proof of delivery or disputed line blocks the billing event and creates an exception for the billing manager.",
+      "on_reject": 8
+    },
+    {
+      "gate": "Promise accuracy review gate",
+      "criterion": "The process owner accepts the root-cause analysis of missed promises and fulfilment exceptions and approves the corrective actions and any change to promise rules.",
+      "after_step": 10,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Order-to-fulfillment process owner",
+      "rationale": "Changing promise rules alters every future customer commitment and must be owned by the accountable process owner.",
+      "conditions": "Runs at the agreed review cadence and after any major fulfilment failure.",
+      "on_reject": 10
     }
   ],
   "specialist_skills": [
@@ -164,35 +442,39 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Restricted-party or export-classification match at order or dispatch -> hold the order, do not ship or notify the customer of the reason, route to trade compliance -> trade compliance officer",
+    "Credit limit exceeded after order acceptance (new overdue balance) -> stop allocation of further lines, keep committed stock reserved for an agreed period, request credit decision -> credit controller",
+    "Available-to-promise found wrong after commitment (phantom stock, count variance) -> notify customer before the promised date, re-plan from step 2, trigger cycle-count root cause -> fulfilment planner with inventory controller",
+    "Product recall or quality hold affecting allocated or shipped lots -> quarantine unshipped stock, identify shipped customers by lot/serial, coordinate recall notice -> quality manager",
+    "Carrier loss, damage or refused delivery -> file claim inside contractual period, decide replacement under authority, prevent double billing -> logistics manager",
+    "Partial fulfilment where customer rejected partials -> hold dispatch until complete or obtain recorded customer agreement -> account owner"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "validate order fields against customer master, price book and configuration rules and flag mismatches",
+      "run availability checks and propose feasible dates and partial-shipment options",
+      "draft customer delay and dispatch notifications for human release",
+      "reconcile proof of delivery to shipped and billed quantities",
+      "prepare exception and promise-accuracy analyses"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "release credit, sanctions or export holds",
+      "communicate a delivery commitment that is not backed by an availability check or approved exception",
+      "allocate quality-held, quarantined or another customer's reserved stock",
+      "approve credits, replacements or returns",
+      "issue invoices or modify issued invoices"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "order identifier and customer entity",
+    "credit and screening results with any hold release approver",
+    "availability check and confirmed commitment as communicated",
+    "work order and allocation references",
+    "release-to-ship record with lot/serial identifiers",
+    "shipment identifiers and carrier handover evidence",
+    "proof of delivery and acceptance",
+    "discrepancy decisions, credits and claims with approvers",
+    "billing, warranty and onboarding handoff acknowledgements",
+    "promise vs actual variance and root-cause category"
   ]
 }

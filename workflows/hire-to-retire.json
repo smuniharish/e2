@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "hire-to-retire",
   "title": "Hire to Retire",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,13 @@
   "outcome": "Manage workforce lifecycle fairly, lawfully, securely and with clear accountability.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Workforce demand driver or lifecycle event from an authorized HR system record (not email or chat)",
+    "Approved headcount budget and cost-centre owner",
+    "Delegation matrix for hire, pay change, promotion, discipline, dismissal and data access",
+    "Job architecture with level descriptors and pay ranges",
+    "Jurisdiction-specific employment, right-to-work, privacy and payroll obligations with named local owner",
+    "Applicable collective agreements and HR policies with version and effective date",
+    "Role-based access profiles and segregation-of-duties rules for provisioning"
   ],
   "roles": [
     {
@@ -47,84 +45,409 @@
     {
       "step": 1,
       "activity": "Translate strategy and workload into role/capability demand and workforce assumptions.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Workforce planner with business leader and finance partner",
+      "inputs": [
+        "Strategy and workload drivers",
+        "Current headcount roll-forward",
+        "Attrition by segment",
+        "Lifecycle event record"
+      ],
+      "outputs": [
+        "Workforce plan",
+        "Gap statement by segment and period"
+      ],
+      "completion_criteria": "Demand for each role segment is derived from named workload or ratio drivers with sources; supply roll-forward reconciles opening headcount to the HR system; the gap is expressed in FTE and skills by period, allowing for hiring lead time and time to productivity; build, buy, borrow, redeploy and automate options were compared before choosing an action.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P20D",
+        "escalate_to": "HR business partner and finance lead"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "gap requires a new or backfill external hire"
+        },
+        {
+          "to": 9,
+          "when": "gap is filled by internal mobility, redeployment or succession"
+        },
+        {
+          "to": 7,
+          "when": "gap is addressed by developing or reskilling existing employees"
+        },
+        {
+          "to": 10,
+          "when": "lifecycle event is a confirmed exit (resignation, retirement, contract end or approved dismissal)"
+        },
+        {
+          "to": "end",
+          "when": "no workforce action is required"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Approve role, budget, job criteria and fair selection process.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Hiring manager with HR business partner",
+      "inputs": [
+        "Gap statement",
+        "Job architecture",
+        "Job analysis interviews"
+      ],
+      "outputs": [
+        "Role profile",
+        "Approved requisition",
+        "Selection matrix"
+      ],
+      "completion_criteria": "Role profile maps to one family and level with its pay range; four to eight competencies come from a documented job analysis; each requirement is marked essential, trainable or preferred with a reason for every knock-out; the selection matrix assigns each competency to at least one assessment stage; budget holder approval is recorded.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "HR business partner"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "position approved"
+        },
+        {
+          "to": 1,
+          "when": "budget refused or role must be redesigned"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Source candidates using job-related, accessible and privacy-respecting methods.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Recruiter",
+      "inputs": [
+        "Approved requisition",
+        "Role profile",
+        "Channel performance data"
+      ],
+      "outputs": [
+        "Published advert",
+        "Candidate pool with source recorded"
+      ],
+      "completion_criteria": "Advert lists essential criteria only, pay range and location rules where required, the adjustment-request route and stage timeline; candidate data is collected only for fields needed at this stage with a privacy notice; the source of each applicant is recorded and channel mix was checked for narrowing the pool.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Talent acquisition lead"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "pool contains candidates meeting the essential criteria"
+        },
+        {
+          "to": 2,
+          "when": "no qualified pool after agreed sourcing period; revisit criteria, level or pay"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Assess consistently against documented criteria; manage conflicts and accommodations.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Interview panel chaired by hiring manager, facilitated by recruiter",
+      "inputs": [
+        "Candidate pool",
+        "Structured interview kit with anchored scales",
+        "Accommodation requests"
+      ],
+      "outputs": [
+        "Structured interview rubric scores",
+        "Debrief decision record"
+      ],
+      "completion_criteria": "Every candidate at a stage received the same questions, tasks and time, with requested adjustments logged; panel conflicts were declared and managed; scores with evidence notes were timestamped before the debrief; the decision record states weights or rule, rationale, dissent and approver; rejected candidates were notified within the service target.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P20D",
+        "escalate_to": "Talent acquisition lead"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "preferred candidate selected at the Hiring decision gate"
+        },
+        {
+          "to": 3,
+          "when": "no candidate meets the essential criteria"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Verify permitted pre-employment checks and issue authorized offer/contract.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "HR operations with authorized offer signatory",
+      "inputs": [
+        "Hiring decision",
+        "Approved pay range",
+        "Pre-employment check policy for the jurisdiction"
+      ],
+      "outputs": [
+        "Offer approval",
+        "Signed offer or contract",
+        "Right-to-work and permitted check results"
+      ],
+      "completion_criteria": "Offer terms are within the approved range or carry a recorded exception approval; only checks permitted for the role and jurisdiction were run, with candidate consent and results restricted to need-to-know staff; right-to-work evidence is verified and retained per schedule; the offer was issued by an authorized signatory and accepted in writing.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Employment counsel",
+        "compensation": "If an accepted offer must be withdrawn (failed lawful check, right-to-work failure), obtain counsel review, notify the candidate in writing with reasons as permitted, cancel pre-boarding orders and provisioning requests, and purge check data per retention rules."
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "offer accepted and all permitted checks clear"
+        },
+        {
+          "to": 4,
+          "when": "offer declined or a lawful check disqualifies; return to the next ranked candidate"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Onboard with access controls, equipment, training, goals and manager accountability.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Hiring manager with HR operations and identity administrator",
+      "inputs": [
+        "Accepted offer",
+        "HR record with start date",
+        "Role access profile",
+        "Onboarding checklist"
+      ],
+      "outputs": [
+        "Onboarding plan",
+        "Provisioned access and equipment",
+        "Payroll and benefits enrolment"
+      ],
+      "completion_criteria": "Identity is created from the approved HR record and activated on the start date, not before; entitlements match the role profile with extra rights owner-approved and time-limited; payroll, tax and benefits setup is complete before first cut-off; induction, safety briefing and 30/60/90-day expectations are documented with manager check-in dates.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "Information security owner",
+        "compensation": "Remove any entitlement granted outside the role profile or before the start date, record the exposure window and review access logs for that window."
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Manage performance, development, compensation and employee relations fairly.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Line manager with HR business partner and reward specialist",
+      "inputs": [
+        "Objectives and level descriptors",
+        "Check-in notes",
+        "Calibration panel",
+        "Employee-relations case records"
+      ],
+      "outputs": [
+        "Performance/development record",
+        "Calibrated rating",
+        "Pay or promotion decision",
+        "Case outcome record"
+      ],
+      "completion_criteria": "Objectives and check-ins are documented for the cycle; each rating cites evidence against anchors and calibration changes have reasons; outcomes were reviewed by manager and, where lawful, by group within comparable roles; pay decisions trace to published rules; any grievance or conduct case has terms of reference, findings per allegation, and a written outcome with appeal right.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P30D",
+        "escalate_to": "HR director"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "cycle outcomes approved at the Employment decision gate"
+        },
+        {
+          "to": 10,
+          "when": "approved capability or conduct dismissal"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Administer leave, attendance, payroll and benefits with privacy and legal controls.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Payroll and benefits administrator (maker) with independent payroll checker",
+      "inputs": [
+        "Approved HR changes",
+        "Time and leave records",
+        "Benefits elections",
+        "Payroll calendar"
+      ],
+      "outputs": [
+        "Approved payroll register",
+        "Payslips",
+        "Statutory filings and remittances",
+        "Payroll journal"
+      ],
+      "completion_criteria": "Inputs were locked at cut-off and every rate, allowance and deduction traces to an approved source and lawful authority; leave and absence entries respect privacy rules for health data; prior-period variance exceptions are explained; register reconciles to the ledger and liability accounts to remittances; filings were submitted by their deadlines with second-person check.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 1,
+        "timeout": "P2D",
+        "escalate_to": "Payroll manager and finance controller",
+        "compensation": "Correct underpayments by off-cycle run; recover overpayments only on a lawful, agreed and affordable basis; communicate to the affected employee and log root cause."
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "employment continues into the next performance and pay cycle"
+        },
+        {
+          "to": 9,
+          "when": "role change, transfer, promotion or succession move is approved"
+        },
+        {
+          "to": 10,
+          "when": "exit event recorded in the HR system"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Manage role changes, mobility and succession with documented approvals.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Receiving manager with HR business partner",
+      "inputs": [
+        "Approved move record",
+        "Succession plan",
+        "New role access profile"
+      ],
+      "outputs": [
+        "Updated role, pay and cost-centre records",
+        "Re-certified access",
+        "Succession coverage status"
+      ],
+      "completion_criteria": "The move is approved per the delegation matrix with effective date; payroll, cost centre and approval limits are updated; entitlements not in the new profile are removed after the agreed handover overlap with manager re-certification; succession coverage for the vacated critical role is recorded.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "HR business partner"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "the move needs new equipment, training or onboarding to a different entity"
+        },
+        {
+          "to": 7,
+          "when": "move completed without re-onboarding"
+        },
+        {
+          "to": 2,
+          "when": "vacated role must be backfilled externally"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Offboard securely; revoke access, recover assets, settle obligations and preserve records.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "HR operations with information security and payroll",
+      "inputs": [
+        "Authorized exit record with effective date and time",
+        "Asset register",
+        "Legal-hold register"
+      ],
+      "outputs": [
+        "Offboarding checklist",
+        "Access revocation evidence",
+        "Final pay calculation",
+        "Retained records"
+      ],
+      "completion_criteria": "All identities, sessions, tokens, privileged and shared credentials known to the leaver, bank mandates and physical access are disabled at the effective moment; assets are recovered or written off; final pay inputs reached payroll before cut-off; mailbox and file ownership transferred; monthly reconciliation shows no enabled account for this leaver.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "PT4H",
+        "escalate_to": "Information security incident lead"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "Exit clearance gate passed"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Position approval gate",
+      "criterion": "role purpose, level, location, budget line and job-related essential criteria are approved by the budget holder and HR before any sourcing starts; knock-out criteria each have a written job-related reason.",
+      "after_step": 2,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Budget holder with HR business partner",
+      "rationale": "Commits headcount budget and fixes the criteria that later selection decisions must be defended against.",
+      "conditions": "Applies to every external requisition and to internal roles opened for competition; like-for-like backfills may use a pre-approved standing requisition.",
+      "on_reject": "2"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Hiring decision gate",
+      "criterion": "every panel member submitted evidence-based scores before the debrief; the decision rationale, dissent and approver are recorded; stage-level selection rates were reviewed for adverse impact where lawful.",
+      "after_step": 4,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Hiring manager's manager or delegated hiring approver (not the sole interviewer)",
+      "rationale": "Selection decisions carry discrimination and fairness exposure; an approver outside the panel checks that the decision follows the recorded evidence.",
+      "conditions": "Applies to every hire; volume hiring may approve a cohort decision against the same rubric.",
+      "on_reject": "4"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Offer approval gate",
+      "criterion": "pay and terms sit within the approved range or carry a recorded exception approval; only permitted, consented pre-employment and right-to-work checks were run; the offer is issued by an authorized signatory and contains no unapproved promises.",
+      "after_step": 5,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "HR operations lead with reward approver for any out-of-range exception",
+      "rationale": "An accepted offer is a binding employment commitment; unauthorized promises and unlawful checks create legal liability.",
+      "conditions": "Always applies; exceptions above range need the next level of reward authority.",
+      "on_reject": "5"
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Employment decision gate",
+      "criterion": "pay changes, promotions, performance-improvement outcomes, disciplinary sanctions and dismissals rest on documented evidence and calibrated criteria, followed the required notice and appeal steps, and were reviewed by employment counsel before any dismissal.",
+      "after_step": 7,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Authorized impartial manager per delegation matrix, with employment counsel for dismissals",
+      "rationale": "These decisions affect livelihoods and carry discrimination, retaliation and unfair-dismissal risk; investigator and decision-maker must be separated where practicable.",
+      "conditions": "Applies to every discretionary pay or status decision; routine contractual increments applied by formula may be approved in bulk by reward.",
+      "on_reject": "7"
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Payroll release gate",
+      "criterion": "every master-data change traces to an approved HR record; bank-detail changes were verified independently; variance review is complete; maker and checker are different people and bank-file totals equal the payroll register.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Payroll approver independent of master-data maintenance",
+      "rationale": "Payroll is a recurring cash disbursement exposed to diversion and ghost-employee fraud; errors directly harm employees.",
+      "conditions": "Every regular and off-cycle payroll run.",
+      "on_reject": "8"
+    },
+    {
+      "gate": "Exit clearance gate",
+      "criterion": "all identities, privileged credentials and physical access are revoked within the target time, assets are recovered or written off, final pay inputs met the payroll cut-off, and legal holds were checked before any data deletion.",
+      "after_step": 10,
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "HR operations lead with information security sign-off",
+      "rationale": "Residual access after exit is a direct security exposure; premature deletion can breach legal holds.",
+      "conditions": "Every leaver including contractors; high-risk or involuntary exits follow the security runbook with revocation timed to notification.",
+      "on_reject": "10"
     }
   ],
   "specialist_skills": [
@@ -167,35 +490,41 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Unexplained adverse impact at a selection stage -> pause the stage, investigate job-relatedness and alternatives -> Talent acquisition lead with employment counsel",
+    "Candidate requests an adjustment or discloses a disability -> provide the adjustment and log it; never use the disclosure in scoring -> Recruiter with HR",
+    "Bank-detail change request for an employee -> verify through a known contact channel and hold the change until verified -> Payroll manager",
+    "Harassment, safety threat, potential crime or allegation against an executive or HR -> immediate escalation, interim protective measures, independent investigator -> HR director and counsel",
+    "High-risk or hostile exit -> coordinate revocation with the notification meeting; preserve evidence under legal hold -> Information security incident lead",
+    "Payroll error affecting net pay -> off-cycle correction and employee communication within the policy period -> Payroll manager",
+    "Restructuring or redundancy option emerges in planning -> stop communication, route selection criteria and consultation duties to counsel -> HR director"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "Model workforce demand, supply and scenarios from aggregated data",
+      "Draft role profiles, adverts, interview kits and onboarding plans for human review",
+      "Check adverts and criteria for non-job-related requirements",
+      "Compute stage-level selection rates where lawful, with small-cell suppression",
+      "Reconcile HR leavers against active accounts, badges and payroll",
+      "Prepare payroll variance reports and exception lists"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "Make or communicate hiring, rejection, rating, pay, disciplinary or dismissal decisions",
+      "Screen out candidates automatically without human review and an alternative route",
+      "Collect or infer health, criminal-record or other special-category data",
+      "Change employee bank details, pay rates or release payroll",
+      "Contact candidates or employees on behalf of the organization without authorization",
+      "Provide legal conclusions on employment law"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "Workforce plan version and gap decision",
+    "Approved requisition and role profile with criteria justification",
+    "Interview rubric scores and hiring decision record",
+    "Offer approval, check results reference and signed contract",
+    "Onboarding plan and access provisioning evidence",
+    "Performance, pay and case decisions with approvers",
+    "Payroll approvals, reconciliations and filings evidence",
+    "Offboarding checklist, revocation timestamps and asset recovery",
+    "Open exceptions, legal holds and checks not performed"
   ]
 }

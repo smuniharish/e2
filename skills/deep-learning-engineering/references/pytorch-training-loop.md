@@ -2,7 +2,7 @@
 
 A complete, minimal single-GPU classification loop that is correct under fp32, bf16 and fp16, supports gradient accumulation and clipping, evaluates without gradients, and checkpoints everything needed for an exact-step resume. Adapt the model, loss and metric; keep the ordering.
 
-Freshness: verify against current PyTorch documentation for the installed version; last reviewed 2026-12. Names such as `torch.amp.GradScaler("cuda")` replaced older `torch.cuda.amp.*` spellings, and `torch.load` defaults to `weights_only=True` in recent releases.
+Freshness: verify against current PyTorch documentation for the installed version; last reviewed 2026-12. Names such as `torch.amp.GradScaler("cuda")` replaced older `torch.cuda.amp.*` spellings, and `torch.load` defaults to `weights_only=True` since PyTorch 2.6.
 
 ## Ordering rules that must hold
 1. `model.train()` at the start of every training epoch; `model.eval()` at the start of every evaluation.

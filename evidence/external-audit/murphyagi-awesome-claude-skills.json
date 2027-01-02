@@ -12,7 +12,8 @@
     ],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": false,
-    "notes": "Community index used to see which capabilities exist; not a quality signal."
+    "notes": "Community index used to see which capabilities exist; not a quality signal.",
+    "nested": []
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -34,12 +35,35 @@
         "agent-engineering",
         "llm-agent-security"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Full for the non-list content. E2 treats third-party skills and tools as untrusted supply-chain inputs, scopes tool permissions, and requires concise trigger-oriented skill descriptions enforced by the validator.",
+      "missing_coverage": "The link index itself is not capability; linked skills were not followed. Third-person wording and a body line limit are not stated as E2 rules.",
       "decision": "covered-by-existing",
-      "rationale": "The repository contains only a README, CONTRIBUTING and LICENSE; linked skills live in other repositories and were not followed. The quality criteria are enforced by the E2 validator (description length, linked references) and the curated-not-audited warning matches llm-agent-security supply-chain guidance.",
-      "e2_references": [],
-      "evidence": "Read README sections 'Security Notice' and 'Skill Quality Standards', and all headings; link list skimmed, links not followed. E2 check: src/checks.rs skill metadata checks; skills/llm-agent-security/SKILL.md"
+      "rationale": "Only the security notice and quality criteria carry capability; both map to the cited sections.",
+      "e2_references": [
+        "skills/llm-agent-security/references/control-checklist.md",
+        "skills/agent-engineering/references/mcp-tool-servers.md",
+        "skills/agent-engineering/references/permissions-approvals-budgets.md",
+        "CONTRIBUTING.md"
+      ],
+      "evidence": "Content inspection: read README.md at 600e6de96d79; compared with llm-agent-security/references/control-checklist.md#7. Model and dataset supply chain; agent-engineering/references/mcp-tool-servers.md#Trust boundaries; agent-engineering/references/permissions-approvals-budgets.md#1. Tool permission tiers; CONTRIBUTING.md#Adding or changing a skill",
+      "e2_sections": [
+        "skills/llm-agent-security/references/control-checklist.md#7. Model and dataset supply chain",
+        "skills/agent-engineering/references/mcp-tool-servers.md#Trust boundaries",
+        "skills/agent-engineering/references/permissions-approvals-budgets.md#1. Tool permission tiers",
+        "CONTRIBUTING.md#Adding or changing a skill"
+      ]
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "not-started",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "complete",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

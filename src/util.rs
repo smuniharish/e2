@@ -114,8 +114,8 @@ pub fn expand_home(path: &Path) -> PathBuf {
 pub fn rel(root: &Path, path: &Path) -> String {
     path.strip_prefix(root)
         .unwrap_or(path)
-        .display()
-        .to_string()
+        .to_string_lossy()
+        .replace('\\', "/")
 }
 
 /// Sorted `skills/*/SKILL.md` paths.

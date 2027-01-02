@@ -89,6 +89,11 @@ Company stage, legal entity and jurisdiction; product, market and traction evide
 - Cap table kept in an unreconciled spreadsheet with missing grants.
 - Going silent to investors after the close.
 
+## Failure recovery
+- Round fails to close or the lead withdraws: reforecast runway immediately, inform the board, and choose between bridge financing from existing investors, spending cuts or a revised raise; do not announce or spend against an unclosed round.
+- Documents signed but funds not received: do not issue shares or update the cap table until closing conditions are met and funds clear.
+- Cap-table or share-issue error found after closing: correct through board approval, counsel and rectification of the statutory register and filings; never make a silent spreadsheet edit. Securities-law problems (for example an unqualified investor or a missed filing) go to counsel promptly.
+
 ## Escalation and limitations
 Escalate to founders, the board and qualified counsel or accountants for: term-sheet interpretation, securities-law compliance, tax effects (including employee equity), down rounds, bridge financings from insiders (conflicts), disputes about cap-table records, any pressure to inflate metrics, and investor requests for preferential information. This skill provides modelling and process support, not legal, tax, investment or valuation advice.
 

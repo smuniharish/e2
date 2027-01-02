@@ -60,7 +60,7 @@ Observability-specific inputs: critical user journeys and their SLOs, existing t
 
 ## Core practices
 - **Must:** Use standard attribute names and units for traces, metrics and logs so telemetry can be correlated across services and tools.
-- **Must:** Propagate trace context across every process and message boundary in the standard `traceparent`/`tracestate` format, keeping the trace ID and forwarding vendor state you do not own unchanged.
+- **Must:** Propagate traceparent/tracestate across HTTP boundaries and, for messaging, use the applicable Trace Context protocol extension; keep the trace ID unless deliberately restarting at a documented trust boundary, and forward tracestate entries you do not own.
 - **Should:** Define service-level indicators and objectives from the user's view, spend an error budget deliberately, automate toil away and run blameless postmortems.
 - **Should:** Turn reliability principles into practice: alert on burn rate of the error budget, keep runbooks current and rehearse incident response.
 - **Should:** Track the delivery metrics together (change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate); improve throughput and stability together rather than trading one against the other.
@@ -88,6 +88,11 @@ Burn-rate alert thresholds, PromQL, collector and sampling patterns, cardinality
 - Trace context dropped at a message queue, producing disconnected traces.
 - Raw URLs used as span names or metric labels, exploding cardinality.
 - Collector without memory limits crashing under bursts and dropping all telemetry.
+
+## Change safety and recovery
+- Roll out collector, sampling and exporter configuration changes gradually with the previous configuration kept for rollback; watch pipeline drop and exporter error metrics during rollout.
+- Deleting or downgrading a paging alert, or shortening retention, needs the owning team's agreement; record why, because the gap only shows in the next incident.
+- If secrets or personal data are found in telemetry, stop the source, restrict access, purge or expire affected data where the backend allows, rotate exposed secrets and notify the privacy or security owner.
 
 ## Expected output
 Telemetry design, semantic conventions, SLO dashboards, alert catalog, data retention/privacy policy and runbooks. Include signal-to-question mapping, cardinality and cost budget, sampling policy and evidence from synthetic failure tests.

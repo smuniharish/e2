@@ -90,6 +90,10 @@ Never fabricate expertise, testimonials, statistics, quotes or customer results.
 ## Escalation and limitations
 Escalate to legal or compliance for comparative claims, regulated topics (health, finance, legal, children), endorsements and influencer arrangements, use of personal data or customer names, and any copyright doubt. Escalate to the brand owner for positioning changes. This skill does not provide legal clearance or guarantee audience or search outcomes.
 
+Corrections and takedowns: when a published asset is found wrong, missing a disclosure, or a customer withdraws permission, fix or unpublish the page first, add a dated correction note that says what changed (do not silently edit material errors), then trace every derivative (syndicated copies, social posts, sales decks, partner newsletters) and correct or withdraw those. Sent emails, printed material and third-party copies cannot be recalled; a follow-up correction is the only remedy, so route those cases to the content lead and, where the error is legal, financial or safety-related, to legal before any public statement. Record the cause and add the missed check to the review gate.
+
+Human approval: the content lead approves publication; the named subject-matter expert signs off accuracy; legal or compliance signs off the triggers listed in the reference RACI. An agent may draft, fact-check and prepare assets but does not publish, send campaigns or contact customers for permissions without that approval.
+
 ## Expected output
 Editorial mission and plan, audience-task research summary, content audit with decisions, briefs, claim-source matrix, reviewed and accessible content, distribution plan, metadata with owner and review date, performance report and refresh schedule.
 

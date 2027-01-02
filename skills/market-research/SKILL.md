@@ -108,6 +108,9 @@ Reduce decision-relevant uncertainty about customers, demand, market structure, 
 - **Survey fraud and bots** in online panels. Fix: pre-registered quality rules, open-end review, device and speed checks, report removals.
 - **Percentages without bases** or stale undated sources. Fix: always show n, flag bases below about 30 and date every source.
 
+## Recovery when research goes wrong
+Pause and check the frame before buying more sample, remove fraud by pre-written rules, issue dated corrections to delivered findings, and escalate data-handling breaches to the privacy owner. Details: [recovery](references/survey-and-sampling.md#recovery-when-research-goes-wrong).
+
 ## Escalation and limitations
 - Escalate to a qualified survey statistician when estimates will be published, used in regulatory, legal or financial filings, or when complex weighting, small-area estimation or non-probability inference is central.
 - Escalate to privacy counsel or the data protection officer for research involving children, sensitive personal data, cross-border transfers or recording.

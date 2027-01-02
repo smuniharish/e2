@@ -102,6 +102,15 @@ Make sure the right buyers understand why this product is the best choice for th
 - **Ignoring doing nothing as a competitor**. Fix: include status quo in alternatives and messaging.
 - **Grey-zone competitive intelligence** (posing as a customer, using leaked decks). Fix: ethics rules and legal escalation.
 
+## Recovery when a claim or asset goes wrong
+- **Published claim found unsupported, outdated or misleading** (evidence expired, competitor released an update, test conditions not met): withdraw or correct it across every channel listed in the claim register, including sales decks and partner copies; record the date and channels; legal decides whether customers or regulators need a correction notice.
+- **Competitor complaint, regulator inquiry or self-regulatory challenge**: do not respond or edit evidence informally; preserve the claim register entry, evidence and approvals and route to legal.
+- **Testimonial permission withdrawn or customer relationship ends**: remove the testimonial and case study promptly and update enablement assets.
+- **Confidential competitor information already used in an asset**: pull the asset, stop distribution, and escalate to legal; do not try to sanitise it yourself.
+- **Repositioning fails in market** (win rate or comprehension falls after launch): compare against the pre-launch baseline, revert sales to the previous approved narrative if needed, and review with product and sales before a further change.
+
+Human approval points: positioning and core message (product marketing owner with product and sales leadership), every new or changed claim (per the review column of the claim matrix, legal mandatory for comparative, superlative, environmental, health and security claims), and publication or external distribution. The agent drafts and checks; it does not publish.
+
 ## Escalation and limitations
 - Escalate comparative, environmental, health, financial, safety, security-certification and performance claims to legal and relevant specialists before publication.
 - Escalate unsolicited confidential competitor information to legal immediately; do not use or forward it.

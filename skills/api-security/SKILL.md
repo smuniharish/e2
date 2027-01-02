@@ -156,6 +156,11 @@ Resource limits protect availability and cost as much as security. Authorization
 ## Escalation and limitations
 Escalate when scraping or enumeration may already have exposed data, when partner contracts constrain fixes, or when business-flow controls conflict with product goals (involve product and fraud owners). This skill does not replace a dedicated API penetration test or fraud-detection system for high-value flows.
 
+Recovery and approval points:
+- New enforcement (deny-by-default, strict schemas, tighter limits) can break legitimate clients. Roll it out in report-only or log-only mode first where the framework allows, review denials, then enforce per route or client cohort; reverting the configuration is recoverable. Keep the fix for a confirmed authorization flaw enforced even if some clients break, and handle those clients as exceptions.
+- Data already exposed through a flaw cannot be recalled. Preserve logs, scope which objects and tenants were read, and hand over to `security-incident-response`; notification decisions belong to privacy and legal owners, not to this skill.
+- Human approval is required to accept the risk of leaving a known authorization flaw unfixed (security owner and data owner), to retire or break a version used by partners (API product owner, with the partner notice the contract requires), and to relax limits on paid downstream calls (service owner with budget authority).
+
 ## Expected output
 - API inventory with ownership and lifecycle state.
 - Authorization model per operation (function, object, property).

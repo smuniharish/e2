@@ -153,7 +153,7 @@ Use the triage tree in [Kubernetes troubleshooting](references/troubleshooting.m
 - `production-readiness` - launch review that consumes this skill's evidence.
 
 ## Reference files
-- [Kubernetes troubleshooting](references/troubleshooting.md) - triage tree and commands for Pending, Waiting, CrashLoopBackOff, OOMKilled, not-Ready, Terminating and Service routing failures.
+- [Kubernetes troubleshooting](references/troubleshooting.md) - triage tree and commands for Pending, Waiting, CrashLoopBackOff, OOMKilled, not-Ready, Terminating and Service routing failures, plus rollback limits.
 - [Workload manifest patterns](references/workload-manifests.md) - Deployment, PDB, HPA, ResourceQuota, LimitRange, StorageClass and CronJob starting points with the reasoning behind each value.
 - [Service mesh and traffic management](references/service-mesh-and-traffic.md) - Ingress vs Gateway API, weighted canaries, connection draining, mesh trade-offs and adoption criteria.
 

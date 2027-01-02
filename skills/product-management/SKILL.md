@@ -100,6 +100,13 @@ Decide which problems the product will solve, for whom, in what order and how su
 - **Never retiring features**. Fix: adoption and maintenance-cost reviews with deprecation paths.
 - **Proxy metrics gamed**: optimising clicks instead of task success. Fix: guardrails and qualitative checks.
 
+## Recovery when a launch or commitment goes wrong
+- **Guardrail breach after release** (errors, complaints, accessibility defects, support spike): pause the rollout at the current stage or roll back per the release plan first, then diagnose; do not widen access while a guardrail is red.
+- **Outcome metric does not move**: check instrumentation and metric definitions before concluding the feature failed; then persevere, iterate or remove it using the pre-agreed review, not by adding scope.
+- **Committed date or scope will be missed**: tell the business owner and customer-facing owners as soon as it is known, with the written minimum scope and options; customer-facing communication is approved by the account or business owner, not sent by the agent.
+- **Deprecation harms a customer who was missed**: use the reversal window, restore access or data export, and review how the affected-customer list was built.
+- Irreversible or externally visible decisions - public roadmap commitments, contractual dates, price or packaging changes, deprecation notices and data removal - need the decision owner's approval (and legal where contracts or regulated customers are affected).
+
 ## Escalation and limitations
 - Escalate conflicts between strategy and major customer commitments to the business owner; escalate safety, security, privacy, accessibility and regulatory trade-offs to the accountable specialists and do not decide them alone.
 - Deprecations affecting contracts or regulated customers need legal and account-management review.

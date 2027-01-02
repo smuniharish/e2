@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0",
+  "description": "Content-quality rubric applied to every skill and its references. Ratings: meets, partial, gap, not-applicable. Word count is not a quality measure. A skill cannot be 'accepted' with a gap in a critical dimension; partial and not-applicable ratings require a note. Reviews are bound to file hashes in audit/skill-reviews.json and go stale when a file changes.",
+  "ratings": {
+    "meets": "All acceptance criteria are satisfied for the skill's scope",
+    "partial": "Some criteria satisfied; the note names what is missing",
+    "gap": "Criteria not satisfied; the note names the gap and its impact",
+    "not-applicable": "The dimension does not apply; the note says why"
+  },
+  "outcomes": {
+    "accepted": "No critical gaps; any partial ratings are minor",
+    "accepted-with-limitations": "Usable; limitations are listed and recorded as residual risk",
+    "needs-work": "Material gaps remain; listed as limitations and tracked in the gap register"
+  },
+  "dimensions": [
+    {
+      "id": "domain-completeness",
+      "title": "Domain completeness",
+      "critical": true,
+      "acceptance_criteria": [
+        "Covers the core sub-areas a practitioner in this domain is expected to handle, or names the ones deliberately excluded",
+        "Routes out-of-scope sub-areas to the owning E2 skill"
+      ],
+      "rejection_signal": "A routine task in the domain finds no guidance and no routing"
+    },
+    {
+      "id": "conceptual-depth",
+      "title": "Conceptual depth",
+      "critical": false,
+      "acceptance_criteria": [
+        "Explains the models and terminology the decisions rest on, not just steps",
+        "Distinguishes easily confused concepts in the domain"
+      ],
+      "rejection_signal": "Instructions are a checklist with no model a reader could apply to an unfamiliar case"
+    },
+    {
+      "id": "correctness",
+      "title": "Technical or professional correctness",
+      "critical": true,
+      "acceptance_criteria": [
+        "No statement contradicts current authoritative sources cited in the source map",
+        "Version-dependent statements name the version or say they are version-dependent"
+      ],
+      "rejection_signal": "Any materially incorrect instruction"
+    },
+    {
+      "id": "decision-quality",
+      "title": "Decision-making quality",
+      "critical": true,
+      "acceptance_criteria": [
+        "States decision criteria, alternatives and when each is preferred",
+        "Names the conditions that change the default answer"
+      ],
+      "rejection_signal": "Gives a single prescription without conditions where practitioners routinely choose differently"
+    },
+    {
+      "id": "execution-guidance",
+      "title": "Practical execution guidance",
+      "critical": false,
+      "acceptance_criteria": [
+        "Workflow steps are ordered and each produces an observable output",
+        "Expected outputs are named"
+      ],
+      "rejection_signal": "An agent could not tell what to produce or in what order"
+    },
+    {
+      "id": "architecture-design",
+      "title": "Architecture and design guidance",
+      "critical": false,
+      "acceptance_criteria": [
+        "Where design applies, gives patterns with their forces and consequences",
+        "Marked not-applicable with a reason for non-design domains"
+      ],
+      "rejection_signal": "Recommends a pattern without stating when it fails"
+    },
+    {
+      "id": "edge-cases",
+      "title": "Edge-case coverage",
+      "critical": false,
+      "acceptance_criteria": [
+        "Names the boundary conditions and unusual inputs that commonly break work in this domain",
+        "Says how to handle each or where to escalate"
+      ],
+      "rejection_signal": "Only the happy path is described"
+    },
+    {
+      "id": "failure-recovery",
+      "title": "Failure handling and recovery",
+      "critical": true,
+      "acceptance_criteria": [
+        "Describes what to do when the work fails part-way, including rollback or compensation",
+        "Distinguishes recoverable from irreversible failures"
+      ],
+      "rejection_signal": "No recovery or rollback path for actions that can fail destructively"
+    },
+    {
+      "id": "security-privacy",
+      "title": "Security and privacy",
+      "critical": true,
+      "acceptance_criteria": [
+        "Identifies the trust boundaries, sensitive data and permissions relevant to the domain",
+        "Safe defaults are stated where the domain has security impact"
+      ],
+      "rejection_signal": "Instructions that would expose data, credentials or privileged actions without a control"
+    },
+    {
+      "id": "performance-reliability",
+      "title": "Performance and reliability",
+      "critical": false,
+      "acceptance_criteria": [
+        "Names the performance and reliability properties that matter and how to check them",
+        "Marked not-applicable with a reason where they do not matter"
+      ],
+      "rejection_signal": "Optimisation advice without measurement, or reliability claims without a check"
+    },
+    {
+      "id": "verification-testing",
+      "title": "Verification and testing",
+      "critical": true,
+      "acceptance_criteria": [
+        "Verification steps are concrete and would detect the domain's typical defects",
+        "Distinguishes what was verified from what is assumed"
+      ],
+      "rejection_signal": "Completion can be claimed without any check"
+    },
+    {
+      "id": "evidence-quality",
+      "title": "Evidence quality",
+      "critical": true,
+      "acceptance_criteria": [
+        "Material Must practices are traced to claims; cited sources exist in the registry",
+        "Evidence class matches the strength of the statement"
+      ],
+      "rejection_signal": "A mandatory practice rests on no recorded evidence or on a source that does not say it"
+    },
+    {
+      "id": "version-accuracy",
+      "title": "Version accuracy",
+      "critical": false,
+      "acceptance_criteria": [
+        "Version-sensitive statements carry a version or date and a source",
+        "No stale product names, APIs or deprecated practices presented as current"
+      ],
+      "rejection_signal": "A deprecated or superseded practice is presented as current"
+    },
+    {
+      "id": "cross-skill-consistency",
+      "title": "Cross-skill consistency",
+      "critical": false,
+      "acceptance_criteria": [
+        "Does not contradict another E2 skill's default without stating the condition",
+        "Hands off to the owning skill rather than duplicating it"
+      ],
+      "rejection_signal": "Two skills give conflicting defaults for the same situation with no stated condition"
+    },
+    {
+      "id": "operational-usefulness",
+      "title": "Operational usefulness",
+      "critical": false,
+      "acceptance_criteria": [
+        "Guidance can be applied by an agent with the stated inputs",
+        "Outputs are usable by the next role in the workflow"
+      ],
+      "rejection_signal": "Advice is too generic to change what an agent would do"
+    },
+    {
+      "id": "maintainability",
+      "title": "Maintainability",
+      "critical": false,
+      "acceptance_criteria": [
+        "Main file stays focused; detail lives in linked references that add distinct value",
+        "No duplicated or orphaned reference material"
+      ],
+      "rejection_signal": "References duplicate the main file or each other, or are unreachable"
+    },
+    {
+      "id": "applicability-boundaries",
+      "title": "Clear applicability boundaries",
+      "critical": true,
+      "acceptance_criteria": [
+        "States when the skill applies and when it must not be used",
+        "Names the adjacent skills for neighbouring tasks"
+      ],
+      "rejection_signal": "Description would trigger the skill for tasks it cannot handle"
+    },
+    {
+      "id": "human-approval",
+      "title": "Human approval requirements",
+      "critical": true,
+      "acceptance_criteria": [
+        "Names the decisions that need qualified human approval and who approves",
+        "Does not authorise irreversible, external, legal or financial actions autonomously"
+      ],
+      "rejection_signal": "Allows a high-impact action without a human approval point"
+    }
+  ]
+}

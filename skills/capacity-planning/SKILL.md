@@ -185,7 +185,7 @@ See [Capacity planning worksheets](references/capacity-planning-worksheets.md) f
 Denial-of-service and abusive clients consume capacity; rate limits and admission control protect planned capacity for legitimate users. Graceful degradation and load shedding define what happens beyond plan. Overprovisioning has cost and sustainability impact; record why each margin exists.
 
 ## Escalation and limitations
-Escalate when forecast peaks exceed quotas, budgets or vendor limits, when lead times exceed the time to need, and when SLO compliance at peak cannot be demonstrated. Forecasts are estimates with uncertainty; this skill cannot guarantee demand will stay within the planned range.
+Escalate when forecast peaks exceed quotas, budgets or vendor limits, when lead times exceed the time to need, and when SLO compliance at peak cannot be demonstrated. Obtain approval from the service owner (and the budget owner where cost changes) before load testing shared or production environments, changing production autoscaling bounds or quotas, or buying reserved capacity; define abort criteria and the rollback to the previous configuration first, and stop the test or revert the change when SLIs breach them. Forecasts are estimates with uncertainty; this skill cannot guarantee demand will stay within the planned range.
 
 ## Expected output
 Demand forecast with ranges and events, bottleneck analysis, load test results, capacity model and calculation, redundancy policy applied, quota and procurement actions, autoscaling configuration, cost estimate and review cadence.

@@ -209,6 +209,8 @@ For jank, startup and memory investigations follow the capture-and-compare proce
 ## Escalation and limitations
 Escalate to security specialists for payment, health or authentication-critical features; to legal/privacy owners for data collection disclosures and children's apps; and to platform specialists for store policy disputes. Store policies and OS background limits change annually; verify against current platform documentation. This skill cannot guarantee store approval.
 
+Human approval: store submission, expanding a phased rollout beyond its first stage, and switching on a hard-blocking forced update need the release owner's sign-off; releases changing data collection, permissions or authentication need privacy and security sign-off. Shipped binaries cannot be recalled from devices, so recover by halting the rollout, disabling the feature remotely, and shipping a fixed build.
+
 ## Expected output
 - Technology decision record with trade-offs.
 - Architecture sketch: layers, persistence, sync and conflict policy.

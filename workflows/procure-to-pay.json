@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "procure-to-pay",
   "title": "Procure to Pay",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,14 @@
   "outcome": "Acquire fit-for-purpose supply ethically and cost-effectively, control obligations and pay accurately.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Business need stated as an outcome, with quantity, timing and named budget owner",
+    "Available budget or cost-centre funding confirmation",
+    "Delegated authority matrix for spend, contract signature and payment release",
+    "Procurement policy, thresholds and any jurisdiction-specific public-procurement rules",
+    "Approved supplier list, incumbent contracts and expiry dates for the category",
+    "Twelve to thirty-six months of category spend history where it exists",
+    "Risk classification inputs: data access, safety, regulatory and operational criticality",
+    "Conflict-of-interest declarations for requester, evaluators and approvers"
   ],
   "roles": [
     {
@@ -47,84 +46,388 @@
     {
       "step": 1,
       "activity": "Validate business need, specifications, budget and make/buy alternatives.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Requisitioner with budget holder",
+      "inputs": [
+        "Business need",
+        "Budget confirmation",
+        "Inventory position and existing contract register"
+      ],
+      "outputs": [
+        "Approved requisition",
+        "Make/buy/reuse note"
+      ],
+      "completion_criteria": "Requisition states outcome, specification or performance requirement, quantity, need-by date and cost centre; budget holder has approved it; the record shows that stock on hand, existing call-off contracts and internal make options were checked and why they do not meet the need.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "Budget holder"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "need confirmed and not met from stock or an existing contract"
+        },
+        {
+          "to": 6,
+          "when": "need can be met by a call-off against an existing awarded framework or catalogue within its scope and value"
+        },
+        {
+          "to": "end",
+          "when": "need rejected, deferred or met from existing stock without purchase"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Classify spend, criticality, data access, safety and regulatory exposure.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Category buyer with risk and information-security specialists",
+      "inputs": [
+        "Approved requisition",
+        "Category spend profile",
+        "Data and system access description"
+      ],
+      "outputs": [
+        "Spend and risk classification",
+        "List of mandatory specialist reviews"
+      ],
+      "completion_criteria": "Spend is assigned to a category and portfolio quadrant (strategic, leverage, bottleneck, non-critical); criticality, personal-data or system access, safety relevance and regulatory exposure are each rated with the scale used; required security, privacy, legal and quality reviews are named with owners.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P3D",
+        "escalate_to": "Procurement lead"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Select sourcing strategy and competition method proportionate to risk and value.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Category buyer",
+      "inputs": [
+        "Spend and risk classification",
+        "Market profile",
+        "Procurement thresholds"
+      ],
+      "outputs": [
+        "Sourcing plan",
+        "Neutral specification",
+        "Locked evaluation design"
+      ],
+      "completion_criteria": "Sourcing plan records the chosen route (catalogue, quotations, RFP, tender, negotiation or justified direct award) with reasons tied to value, risk and competition; specification is output-based or brand-neutral with an equivalence clause; gates, weights, scoring scales and price-normalisation formula are stored with a timestamp before any request is released.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Procurement lead"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Prequalify suppliers for capability, financial resilience, security, quality and ethics.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Supplier risk analyst with compliance",
+      "inputs": [
+        "Sourcing plan",
+        "Supplier responses to prequalification",
+        "Screening tools and registries"
+      ],
+      "outputs": [
+        "Supplier due diligence record",
+        "Prequalified supplier shortlist"
+      ],
+      "completion_criteria": "For each supplier, legal existence, ownership, sanctions and restricted-party screening, financial health, quality and security certifications, insurance and labor or human-rights risk are evidenced to the depth set by the risk classification; every exclusion has a recorded reason; screening results are dated within the policy validity window.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Compliance officer"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "at least one supplier passes all mandatory due-diligence gates"
+        },
+        {
+          "to": 3,
+          "when": "no supplier qualifies, so the route or specification must be revisited"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Evaluate total cost, lifecycle cost, service, risk and contractual terms.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Evaluation panel chaired by category buyer",
+      "inputs": [
+        "Prequalified bids",
+        "Locked evaluation design",
+        "Lifecycle cost model"
+      ],
+      "outputs": [
+        "Bid evaluation",
+        "TCO comparison",
+        "Negotiation log",
+        "Award recommendation"
+      ],
+      "completion_criteria": "Only bids passing every gate are scored; panel members scored independently and moderation notes explain differences above one scale point; total cost of ownership uses the same horizon and discount rate for every option; a weight-sensitivity check is recorded; negotiated positions stayed within pre-agreed authority limits.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Procurement lead"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "award recommendation approved at the Award approval gate"
+        },
+        {
+          "to": 3,
+          "when": "no compliant bid, or ranking is unstable and the approver requires re-tender"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Obtain delegated approvals and execute contract or purchase order.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Contract manager with authorized signatory",
+      "inputs": [
+        "Approved award",
+        "Approved contract playbook positions",
+        "Delegated authority matrix"
+      ],
+      "outputs": [
+        "Executed contract or purchase order",
+        "Contract register entry",
+        "Match tolerances"
+      ],
+      "completion_criteria": "Executed contract or PO matches the approved award on price, quantity, service levels, liability and data terms (redline or hash comparison against the approved draft); signatory authority is confirmed; obligations, renewal and notice dates are loaded into the contract register with owners; three-way match tolerances are configured before first invoice.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Legal counsel and spend-authority holder"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "contract or PO executed"
+        },
+        {
+          "to": 5,
+          "when": "supplier rejects approved terms and renegotiation is needed"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Receive goods/services; inspect quantity, quality and acceptance evidence.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Receiver independent of requester-approver, with quality inspector where required",
+      "inputs": [
+        "Purchase order",
+        "Delivery note or service completion evidence",
+        "Acceptance tests from the specification"
+      ],
+      "outputs": [
+        "Receipt and acceptance record",
+        "Nonconformance report where applicable"
+      ],
+      "completion_criteria": "Goods receipt or service acceptance is posted against the PO line by someone other than the requester-approver, citing quantity counted, inspection or acceptance-test result and date; nonconforming items are quarantined in inventory status and recorded as a nonconformance with supplier notification.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P10D",
+        "escalate_to": "Supplier relationship owner"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "delivery fully or partially accepted"
+        },
+        {
+          "to": 7,
+          "when": "nonconforming delivery returned and a replacement delivery is expected"
+        },
+        {
+          "to": 10,
+          "when": "supplier cannot remedy the nonconformance and contract remedies or exit must be decided"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Resolve three-way match exceptions and validate tax/invoice requirements.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Accounts payable processor",
+      "inputs": [
+        "Supplier invoice received through a controlled channel",
+        "PO",
+        "Receipt record",
+        "Contract price schedule"
+      ],
+      "outputs": [
+        "Matched invoice",
+        "Variance dispositions",
+        "Payment proposal line"
+      ],
+      "completion_criteria": "Invoice billed entity, tax registration, tax amounts, statutory fields and arithmetic are validated; duplicate checks across channels are clear; line-level match to PO and receipt is within tolerance or each price variance is approved by the buyer and each quantity variance by the receiver; non-PO invoices carry budget-owner approval.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 3,
+        "timeout": "P7D",
+        "escalate_to": "Accounts payable lead"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "invoice matched or all variances dispositioned and approved"
+        },
+        {
+          "to": 7,
+          "when": "quantity variance shows receipt is missing or wrong"
+        },
+        {
+          "to": 6,
+          "when": "price variance requires a PO or contract amendment"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Pay according to approved terms and segregation of duties.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Treasury payment releaser (not the invoice processor or approver)",
+      "inputs": [
+        "Approved payment proposal",
+        "Verified supplier master data",
+        "Payment terms"
+      ],
+      "outputs": [
+        "Executed payment",
+        "Bank acknowledgement reconciliation"
+      ],
+      "completion_criteria": "Payment is made on the approved terms date; proposal total equals bank file total equals bank acknowledgement total; blocked, disputed and recently changed-bank-detail suppliers were excluded pending verification; two authorized releasers approved the file and no edit occurred between approval and transmission.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 1,
+        "timeout": "PT4H",
+        "escalate_to": "Treasurer and fraud response owner",
+        "compensation": "For a misdirected, duplicate or fraudulent payment, request bank recall immediately, block the supplier record, reverse the payment posting and reopen the invoice; for a failed transmission, reconcile partial acknowledgements before re-sending only the unpaid lines."
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Review supplier performance, risks, renewal and exit/transition readiness.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Supplier relationship owner",
+      "inputs": [
+        "Receipt, quality and invoice-exception data",
+        "Risk triggers",
+        "Contract register dates"
+      ],
+      "outputs": [
+        "Supplier scorecard",
+        "Corrective-action requests",
+        "Renewal or exit decision"
+      ],
+      "completion_criteria": "Scorecard is computed from system records (receipts, inspections, invoice exceptions) rather than supplier self-reports; open corrective actions have root cause and due date; realized price is compared with the contract and savings baseline; renewal, re-tender or exit is decided and recorded before the notice deadline.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P30D",
+        "escalate_to": "Process owner"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "renewal or continued performance confirmed, or contract closed with obligations settled"
+        },
+        {
+          "to": 3,
+          "when": "decision is to re-tender or source a replacement supplier"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Requisition gate",
+      "criterion": "need, specification, quantity and budget owner are confirmed; existing stock, contracts and internal options were checked first; the requirement has not been split to stay below an approval threshold.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Budget holder for the charged cost centre",
+      "rationale": "Committing budget is a financial decision reserved to the budget holder; split-purchase screening prevents threshold bypass.",
+      "conditions": "Applies to every requisition; low-value catalogue or purchasing-card buys may rely on pre-approved budget limits configured in the buying tool.",
+      "on_reject": "1"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Sourcing route gate",
+      "criterion": "category position and competition method are recorded with reasons; any single- or sole-source route has written justification and a named approver; evaluation gates, weights and price formula are locked and timestamped before requests are released.",
+      "after_step": 3,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Procurement lead (sole-source above threshold also needs the spend-authority holder)",
+      "rationale": "Route choice and evaluation design determine fairness and challengeability of the award; locking them before bids are seen prevents post-hoc weighting.",
+      "conditions": "Skipped for call-offs under an existing competitively awarded framework or catalogue; emergency purchases use the documented emergency procedure with retrospective review.",
+      "on_reject": "3"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Supplier due diligence gate",
+      "criterion": "every shortlisted supplier has clear sanctions and restricted-party screening, current certifications and insurance, risk-proportionate security, privacy, financial and labor checks, and every evaluator has a conflict-of-interest declaration on file.",
+      "after_step": 4,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Compliance officer; information-security owner where the supplier will access data or systems",
+      "rationale": "Sanctions matches, forced-labor indicators or unmanaged data access create legal and reputational exposure that cannot be undone after award.",
+      "conditions": "Depth scales with the step 2 classification; non-critical, low-value suppliers with no data access may use a standard screening checklist signed by the buyer.",
+      "on_reject": "3"
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Award approval gate",
+      "criterion": "the award recommendation, lifecycle cost comparison and negotiated terms are approved by the holder of delegated spend authority, who is neither the requester nor an evaluator, before any contract or purchase order is issued.",
+      "after_step": 5,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Holder of delegated spend authority for the total contract value",
+      "rationale": "This is the binding financial commitment; segregation between requester, evaluator and approver is the primary control against favoritism and fraud.",
+      "conditions": "Applies to all awards; framework call-offs need only PO approval within the framework's authorized value.",
+      "on_reject": "5"
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Payment release gate",
+      "criterion": "purchase order, receipt and invoice agree within tolerance or each variance is approved by the buyer or receiver; tax and entity details are valid; bank details were verified through an independent channel; the payment proposal is released under dual authorization by people who neither processed nor approved the invoice.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Two authorized payment releasers in treasury",
+      "rationale": "Payments are hard to recover once sent; dual release and bank-detail verification are the last controls against diversion and duplicate payment.",
+      "conditions": "Applies to every payment run; matching within tolerance may be automated, but release always requires the dual authorization.",
+      "on_reject": "8"
+    },
+    {
+      "gate": "Renewal decision gate",
+      "criterion": "renew, renegotiate, re-tender or exit is decided before the notice window using scorecard trend, risk changes and a market check; critical suppliers have a tested exit plan.",
+      "after_step": 10,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Budget holder with procurement lead",
+      "rationale": "Silent auto-renewal locks in uncompetitive terms; the decision commits future spend.",
+      "conditions": "Applies to contracts with renewal or expiry dates; one-off purchases close after the final payment and scorecard entry.",
+      "on_reject": "10"
     }
   ],
   "specialist_skills": [
@@ -166,35 +469,42 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Sanctions or restricted-party match on a supplier or payee -> suspend onboarding and payments, do not tip off -> Compliance officer",
+    "Suspected bid rigging, bribery or undisclosed conflict -> freeze the evaluation, preserve records, remove conflicted evaluators -> Procurement lead with ethics/legal",
+    "Bank-detail change request received by email or phone -> hold payments to the supplier until verified through a pre-registered independent channel and approved by a second person -> Accounts payable lead",
+    "Duplicate or misdirected payment detected -> request bank recall within hours, block supplier, reverse posting -> Treasurer",
+    "Urgent need with no time to compete -> use framework or documented emergency procedure; retrospective review within the policy period -> Spend-authority holder",
+    "Safety-critical or regulated item fails acceptance -> quarantine stock, notify supplier, block invoice payment pending disposition -> Quality owner"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "Check requisitions against stock, contract register and split-purchase patterns",
+      "Draft sourcing plans, neutral specifications and evaluation templates",
+      "Run screening queries and assemble due-diligence evidence for human review",
+      "Recompute bid scores, price normalization and TCO with sensitivity checks",
+      "Perform three-way matching within configured tolerances and propose variance dispositions",
+      "Run duplicate-invoice and bank-detail anomaly analytics",
+      "Compute supplier scorecards from system records"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "Approve requisitions, awards, variances or payments",
+      "Change supplier bank details or master data",
+      "Release payment files or sign contracts and purchase orders",
+      "Alter evaluation weights after bids are opened",
+      "Communicate award decisions or negotiation positions to suppliers without authorization",
+      "Clear a sanctions or conflict flag"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "Requisition id, budget holder and approval timestamp",
+    "Spend classification and sourcing route with justification",
+    "Locked evaluation design timestamp and evaluation results",
+    "Due-diligence evidence references and screening dates",
+    "Award approval by delegated authority with segregation evidence",
+    "Executed contract/PO reference and contract register entry",
+    "Receipt and acceptance records and nonconformances",
+    "Invoice match result, variance approvals and payment reference",
+    "Supplier scorecard and renewal/exit decision",
+    "Open exceptions, residual risks and checks not performed"
   ]
 }

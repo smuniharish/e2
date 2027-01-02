@@ -122,6 +122,9 @@ Continuous operation (24 hours a day) is assumed in the helper; adjust to the re
 - Public environmental claims and product declarations need independent verification and approval by accountable owners.
 - Escalate data gaps that could change a decision, and any safety or reliability compromise proposed for environmental gain.
 - This skill does not certify footprints, declarations or compliance.
+- If a shared or published figure is later found wrong (unit error, superseded factor, boundary change), stop further use, recompute with the corrected inputs, record the change and its cause, and notify the owner of every document or claim that used it so they can decide on correction or withdrawal; do not silently overwrite the old figure.
+- Supplier primary data is often commercially confidential; keep it in access-controlled workbooks and publish only aggregated results agreed with the supplier.
+- Software carbon intensity follows the Green Software Foundation specification (also published as ISO/IEC 21031:2024); term definitions can change between versions, so record the version applied.
 
 ## Expected output
 Goal and scope statement; functional unit and boundary diagram; inventory with data sources; impact results by stage and component; hotspot, sensitivity and uncertainty analysis; eco-design options with trade-offs; budgets and monitoring plan; claim wording reviewed against evidence.

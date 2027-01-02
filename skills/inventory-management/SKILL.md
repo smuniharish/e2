@@ -67,7 +67,7 @@ Item master (unit of measure, pack sizes, shelf life, lot and serial flags); loc
 
 ## Core practices
 - **Must:** Identify items, lots, serial numbers and locations with unique standard identifiers and record each movement as an event so stock can be traced and recalled across partners.
-- **Must:** Measure inventories at the lower of cost and net realisable value, include all costs of purchase, conversion and bringing goods to their location and condition, use specific identification for non-interchangeable items and a consistent first-in-first-out or weighted average formula otherwise, and expense write-downs and losses in the period they occur.
+- **Must:** Where IFRS applies, measure inventories at the lower of cost and net realisable value, include all costs of purchase, conversion and bringing goods to their location and condition, use specific identification for non-interchangeable items and a consistent first-in-first-out or weighted average formula otherwise, and expense write-downs and losses in the period they occur; under another framework apply its equivalent rules and confirm them with a qualified accountant.
 - **Should:** Treat inventory management as part of the end-to-end process, with explicit inputs from planning, procurement and receiving and outputs to production, fulfilment and finance, each with an owner.
 - **Should:** Set inventory policy within a standard plan-source-deliver process frame and measure it with consistent reliability, responsiveness, cost and asset metrics such as fill rate, inventory days and record accuracy.
 - **Consider:** Write inventory procedures as concrete, repeatable steps with named inputs, approvals, controls and outputs that a person or agent can execute and audit.

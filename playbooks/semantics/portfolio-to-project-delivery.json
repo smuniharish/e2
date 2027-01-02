@@ -1,0 +1,405 @@
+{
+  "process_id": "portfolio-to-project-delivery",
+  "required_inputs": [
+    "Portfolio authorisation record naming the funded stage, the sponsor and the tolerances granted",
+    "Business case with risk-adjusted value range, costs by year and named benefits owner",
+    "Strategic objective or mandatory obligation the initiative serves, with evidence of the obligation where mandatory",
+    "Plannable capacity by constrained skill for the planning horizon",
+    "Delegated authority matrix for spend, scope change, supplier commitment and stop decisions",
+    "Known external dependencies, suppliers and regulatory deadlines"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Sponsor with portfolio office",
+      "inputs": [
+        "Portfolio authorisation record",
+        "Business case",
+        "Strategic objective or obligation"
+      ],
+      "outputs": [
+        "Signed project charter",
+        "Selected delivery approach (predictive, iterative or hybrid) with rationale"
+      ],
+      "completion_criteria": "Charter is signed by the sponsor and names the benefits owner, measurable outcomes with baselines, constraints and the chosen delivery approach; the funded scope does not exceed the stage the portfolio authorised.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Portfolio board"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "charter signed and authorised stage confirmed"
+        },
+        {
+          "to": "end",
+          "when": "sponsor or portfolio board withdraws the mandate; return the record to strategy-to-execution with the reason"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "owner_role": "Delivery lead with business analyst",
+      "inputs": [
+        "Signed project charter",
+        "Stakeholder analysis"
+      ],
+      "outputs": [
+        "Work breakdown structure or ordered backlog",
+        "Dependency register",
+        "Milestone plan"
+      ],
+      "completion_criteria": "The WBS or backlog covers all chartered scope with stated exclusions, every deliverable has testable acceptance criteria, and every cross-team dependency has a named owner on both the giving and receiving side with a need date.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P10D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "owner_role": "Delivery lead with resource manager",
+      "inputs": [
+        "Work breakdown structure or backlog",
+        "Plannable capacity by constrained skill",
+        "Supplier lead times"
+      ],
+      "outputs": [
+        "Estimates with basis of estimate and ranges",
+        "Skill-level demand versus capacity heatmap"
+      ],
+      "completion_criteria": "Each work package has a range estimate with a recorded basis, constrained-skill demand is compared with plannable (not contracted) hours per period, and no plan relies on overtime beyond working-time and rest limits.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Portfolio capacity forum"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "constrained-skill demand fits plannable capacity or an approved option closes the gap"
+        },
+        {
+          "to": 2,
+          "when": "capacity gap persists; descope, resequence or split deliverables before re-estimating"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "owner_role": "Sponsor with delivery lead",
+      "inputs": [
+        "Delegated authority matrix",
+        "Estimates and capacity heatmap"
+      ],
+      "outputs": [
+        "Governance terms of reference",
+        "Change thresholds by authority level",
+        "Decision log"
+      ],
+      "completion_criteria": "Time, cost and scope tolerances are set per authority level, the change threshold that triggers sponsor or board decision is written, escalation routes name roles and response times, and a decision log is open.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P5D",
+        "escalate_to": "Portfolio board"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "always"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "owner_role": "Delivery lead; baseline approved by sponsor",
+      "inputs": [
+        "Estimates",
+        "Risk register",
+        "Governance terms of reference"
+      ],
+      "outputs": [
+        "Approved scope, schedule and cost baselines",
+        "Contingency and management reserve",
+        "Benefits realization plan draft"
+      ],
+      "completion_criteria": "The schedule passes a health check (complete logic, valid critical path, few constraints), contingency is derived from quantified risks and held apart from management reserve, and the committed finish date states its confidence level.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "always"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "owner_role": "Delivery lead with workstream leads",
+      "inputs": [
+        "Approved baselines",
+        "Integrated plan"
+      ],
+      "outputs": [
+        "Completed increments or work packages",
+        "Status and forecast report"
+      ],
+      "completion_criteria": "Status for the period is derived from objective progress (accepted deliverables, earned value or burn-up) with forecast finish date and cost compared against tolerance; percentage-complete opinions are not used as evidence.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "P14D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "always"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "owner_role": "Delivery lead; changes decided at the authority level set in step 4",
+      "inputs": [
+        "RAID log",
+        "Change requests",
+        "Supplier performance data",
+        "Dependency register"
+      ],
+      "outputs": [
+        "Updated RAID log",
+        "Change decisions",
+        "Dependency ageing report"
+      ],
+      "completion_criteria": "Every change request carries an impact assessment on scope, time, cost, risk and benefits and a recorded decision by the right authority; baselines change only through approved change; overdue dependencies are escalated to their owners.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P5D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "work remains and forecast is within tolerance"
+        },
+        {
+          "to": 5,
+          "when": "sponsor approves re-baselining after a tolerance breach or major change"
+        },
+        {
+          "to": 8,
+          "when": "all in-scope deliverables are complete and ready for acceptance"
+        },
+        {
+          "to": 9,
+          "when": "stop decision: remaining value no longer exceeds remaining cost"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "owner_role": "Business owner and receiving operations owner, supported by delivery lead",
+      "inputs": [
+        "Completed deliverables",
+        "Acceptance criteria",
+        "Transition plan"
+      ],
+      "outputs": [
+        "Acceptance record",
+        "Operational handover pack"
+      ],
+      "completion_criteria": "Acceptance evidence exists for each deliverable against its criteria, open defects are listed with severity and an accepting authority, and the receiving operations owner has signed that support model, documentation and trained staff are in place.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P20D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "deliverables accepted and handover signed"
+        },
+        {
+          "to": 6,
+          "when": "acceptance criteria not met; defects returned for rework"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "owner_role": "Delivery lead with finance and procurement",
+      "inputs": [
+        "Acceptance record or stop decision",
+        "Open contracts and purchase orders",
+        "Project ledger"
+      ],
+      "outputs": [
+        "Contract closure records",
+        "Final cost report",
+        "Benefits owner acceptance",
+        "Lessons learned"
+      ],
+      "completion_criteria": "Supplier contracts and purchase orders are closed or formally transferred, project WIP reconciles to zero with capitalisation reviewed by finance, resources are released, and the benefits owner has signed the measures, baseline and review dates.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Sponsor and financial controller",
+        "compensation": "For stopped or partially closed projects: terminate or novate open commitments under their contract terms, release reserved capacity immediately, reverse unearned accruals, and transfer any delivered but unaccepted assets to a named owner with a risk record."
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "owner_role": "Benefits owner with portfolio office",
+      "inputs": [
+        "Benefits realization plan",
+        "Post-delivery outcome data"
+      ],
+      "outputs": [
+        "Benefits realization report",
+        "Portfolio rebalancing input",
+        "Estimation calibration data"
+      ],
+      "completion_criteria": "Realised benefits are measured against the baseline with the same definitions at each agreed review date, variances are explained, and actual cost and duration have been fed back to the portfolio for estimation calibration and reallocation.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P90D",
+        "escalate_to": "Portfolio board"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "always"
+        }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Mandate and business case gate",
+      "after_step": 1,
+      "criterion": "Sponsor, benefits owner, measurable outcomes and funded stage are confirmed and the business case still shows positive risk-adjusted forward value.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Portfolio board or investment committee",
+      "rationale": "Funding a stage commits scarce capacity that other initiatives lose; an independent body must confirm fit before work starts.",
+      "conditions": "Applies to every initiative; mandatory items still pass but the gate challenges scope and least-cost approach instead of value.",
+      "on_reject": "abort"
+    },
+    {
+      "gate": "Capacity feasibility gate",
+      "after_step": 3,
+      "criterion": "Constrained-skill demand fits plannable capacity within working-time limits and every critical external dependency has a committed owner.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Resource manager for the constrained skills with portfolio office",
+      "rationale": "Funded work that cannot be staffed stalls other portfolio items; allocation of shared specialists is a portfolio decision, not a project decision.",
+      "conditions": "May be confirmed by the delivery lead alone when the project uses only dedicated team capacity and has no cross-team dependencies.",
+      "on_reject": 2
+    },
+    {
+      "gate": "Baseline authorisation gate",
+      "after_step": 5,
+      "criterion": "Scope, schedule and cost baselines with contingency, management reserve and confidence-stated dates are approved within delegated spend authority.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Sponsor within delegated spend authority; portfolio board above it",
+      "rationale": "The baseline is the commitment against which spend, supplier orders and customer promises are made; approving it releases funds.",
+      "conditions": "Required before the first purchase order or external commitment; iterative projects baseline the product goal, release budget and cadence rather than a detailed schedule.",
+      "on_reject": 3
+    },
+    {
+      "gate": "Tolerance exception gate",
+      "after_step": 7,
+      "criterion": "A forecast or change that breaches tolerance is decided as continue, re-baseline, descope or stop using forward-looking value only.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Sponsor; portfolio board when the breach exceeds the sponsor's authority",
+      "rationale": "Delivery teams have an incentive to absorb overruns silently; sunk cost must not drive continuation.",
+      "conditions": "Triggered only when a tolerance is breached or a change exceeds the threshold set in step 4; otherwise work continues under delivery-lead authority.",
+      "on_reject": 9
+    },
+    {
+      "gate": "Operational acceptance and handover gate",
+      "after_step": 8,
+      "criterion": "Deliverables meet acceptance criteria, residual defects are accepted by the business owner and the receiving operations owner signs the handover.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Business owner and receiving operations owner (not the delivery lead)",
+      "rationale": "The team that built the deliverable cannot accept its own work; operations inherit the run cost and risk.",
+      "conditions": "Applies to each release that changes production, customer commitments or operating procedures; internal-only documentation deliverables may use the business owner alone.",
+      "on_reject": 6
+    },
+    {
+      "gate": "Closure and benefits ownership gate",
+      "after_step": 9,
+      "criterion": "Contracts and purchase orders are closed, project costs reconcile to the ledger and the benefits owner has accepted measures and review dates.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Sponsor with financial controller",
+      "rationale": "Closing a project without a benefits owner ends accountability for the outcome the investment was approved for.",
+      "conditions": "Applies to completed and stopped projects; for stopped projects the benefits owner records which benefits are abandoned.",
+      "on_reject": 9
+    }
+  ],
+  "exception_handling": [
+    "Critical-path dependency on another team slips beyond its need date -> delivery lead escalates to both team owners with options (resequence, interim workaround, descope) and records the decision in the decision log -> sponsor",
+    "Supplier misses a milestone or shows a risk signal -> raise to supplier-to-performance for corrective action and assess schedule and cost impact through change control -> delivery lead",
+    "Key constrained specialist becomes unavailable -> re-run the capacity comparison and request reallocation through the portfolio capacity forum rather than negotiating person by person -> resource manager",
+    "Regulatory or contractual deadline is at risk -> notify sponsor and legal immediately, protect the mandatory scope and descope discretionary work -> sponsor",
+    "Pressure to continue a failing project because of money already spent -> apply the forward-looking stop test and take it to the tolerance exception gate -> portfolio office",
+    "Benefits owner leaves or declines ownership -> project closure is held until the sponsor names a replacement -> sponsor"
+  ],
+  "agent_permissions": {
+    "may": [
+      "compute earned value, burn-up and forecast-at-completion from recorded actuals",
+      "run schedule health checks and flag missing logic, constraints or negative float",
+      "draft charters, status reports, change impact assessments and closure reports for human review",
+      "age dependencies and raise reminders to named owners",
+      "reconcile project cost reports to ledger extracts and list differences"
+    ],
+    "must_not": [
+      "approve baselines, change requests, re-baselining or stop decisions",
+      "report status as on track when objective measures show a tolerance breach",
+      "raise purchase orders, sign supplier changes or commit resources",
+      "count overtime or contracted hours as plannable capacity",
+      "close a project or mark benefits realised without the benefits owner's recorded acceptance"
+    ]
+  },
+  "completion_record": [
+    "charter and portfolio authorisation references",
+    "approved baselines and every re-baseline decision with approver",
+    "change log with impact assessments and decisions",
+    "final cost, schedule and scope variance against original and current baseline",
+    "acceptance and operational handover signatures",
+    "contract and purchase order closure evidence",
+    "benefits owner, measures, baseline and realised values at each review",
+    "lessons learned and estimation calibration data returned to the portfolio",
+    "open risks transferred to operations with named owners"
+  ]
+}

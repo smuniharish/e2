@@ -89,6 +89,8 @@ spec:
 ```
 Signature verification requires a webhook-based engine (see the supply chain skill reference); CEL policies cannot verify signatures.
 
+Limits of this example: an image reference with no tag (`registry.example.com/app`) resolves to `latest` and passes the second rule, and the tag rule does not check `initContainers` or `ephemeralContainers`. Where reproducibility matters, require a digest (`c.image.contains('@sha256:')`) across all container lists instead of banning one tag. Roll the binding out with `validationActions: [Warn, Audit]` before `Deny`.
+
 ## 4. Node, kubelet and control plane
 - Kubelet: `authentication.anonymous.enabled: false`, `authentication.webhook.enabled: true`, `authorization.mode: Webhook`, read-only port disabled (`readOnlyPort: 0`), `protectKernelDefaults: true` where the node is tuned accordingly, certificate rotation enabled.
 - API server: anonymous auth limited, audit policy configured with request-level logging for secrets access metadata (not bodies) and RequestResponse for RBAC changes, admission plugins including NodeRestriction.

@@ -109,6 +109,10 @@ Consistency check: compare sanctions for comparable findings over the last 2-3 y
 - **Ignoring patterns** -> repeated harm by one person or team -> trend analysis across cases.
 - **Treating health-related behaviour purely as misconduct** -> missed adjustments -> check health and disability factors with occupational health.
 
+## Failure recovery
+- Procedural defect found mid-process (conflicted or biased investigator, confidentiality leak, evidence not disclosed to the respondent, missed right to be accompanied): pause the affected stage, record the defect, appoint an impartial person where needed, tell the parties what will be redone and why, and repeat the stage before any decision.
+- An appeal is the normal route to correct a flawed outcome; reopen with fresh, impartial review rather than defending a defective decision. Dismissal and public disclosure are effectively irreversible, so obtain HR and employment counsel review before either.
+
 ## Escalation and limitations
 Escalate immediately for threats to safety, sexual assault allegations, potential crimes, allegations against executives or HR, regulatory reporting duties, whistleblower protection questions, and any proposed dismissal. Involve qualified employment counsel for procedure and decisions with legal effect; this skill cannot conclude whether conduct is unlawful or whether a dismissal is fair.
 

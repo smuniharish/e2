@@ -124,6 +124,8 @@ Lifecycle data combines personal data, product usage and financial records; enfo
 ## Escalation and limitations
 Escalate to accounting for any revenue-recognition, deferred revenue or contract-cost question; to legal and privacy owners for new uses of personal or product data; to leadership when a definition change alters externally reported metrics. This skill cannot determine revenue recognition, audit financial statements or guarantee forecast outcomes.
 
+If a definition, field mapping or integration change produces wrong figures after release, revert to the last approved version, re-run the reconciliation to the ledger for the affected periods, mark any reports already distributed as superseded with the corrected figures, and re-introduce the change only after the failing check is understood and added to the test set.
+
 ## Expected output
 Lifecycle map, definition register, identifier and lineage diagram, handoff contracts with SLAs, metric tree with owners, monthly reconciliation pack, revenue-recognition touchpoint list, governance calendar and prioritised improvement backlog.
 

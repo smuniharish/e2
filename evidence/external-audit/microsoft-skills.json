@@ -11,8 +11,20 @@
       "LICENSE"
     ],
     "redistribution": "none; concepts only, E2 text independently authored",
-    "human_review_required": false,
-    "notes": "Permissive; mostly vendor SDK skills, concepts only."
+    "human_review_required": true,
+    "notes": "Permissive; mostly vendor SDK skills, concepts only.",
+    "nested": [
+      ".github/plugins/aks-skills/LICENSE",
+      ".github/plugins/azure-advisor/LICENSE",
+      ".github/plugins/azure-cost/LICENSE",
+      ".github/plugins/azure-kusto-graph-skills/LICENSE",
+      ".github/plugins/azure-local-skills/LICENSE",
+      ".github/plugins/azure-observability/LICENSE",
+      ".github/plugins/azure-skills/LICENSE",
+      ".github/plugins/azure-skills/skills/appinsights-instrumentation/LICENSE.txt",
+      ".github/plugins/azure-support/LICENSE",
+      ".github/plugins/foundry-iq-skills/LICENSE"
+    ]
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -20,7 +32,7 @@
     "skill_like_files": 228,
     "skill_like_files_recorded": 228,
     "records": 228,
-    "content_depth_records": 2
+    "content_depth_records": 16
   },
   "status": "complete",
   "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
@@ -77,17 +89,24 @@
       "path": ".github/agents/planner.agent.md",
       "name": "planner.agent.md",
       "capability": "Produces a read-only implementation plan covering files, steps, dependencies, tests, and risks.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "engineering-foundations",
         "specification-driven-development"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Read-only planning that turns requirements into a specification and ordered implementation plan with verification steps before handing off to implementation.",
+      "missing_coverage": "Project-specific handoff labels only.",
       "decision": "covered-by-existing",
-      "rationale": "Produces a read-only implementation plan covering files, steps, dependencies, tests, and risks.",
-      "e2_references": [],
-      "evidence": "metadata only (frontmatter and listing)"
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: read-only planning that turns requirements into a specification and ordered implementation plan with verification steps before handing off to implementation. Remaining difference: Project-specific handoff labels only.",
+      "e2_references": [
+        "skills/specification-driven-development/SKILL.md"
+      ],
+      "evidence": "Content inspection: read .github/agents/planner.agent.md at a50fc3f32c92; compared with skills/specification-driven-development/SKILL.md#Workflow; skills/specification-driven-development/SKILL.md#Decision guidance; skills/specification-driven-development/SKILL.md#Expected output",
+      "e2_sections": [
+        "skills/specification-driven-development/SKILL.md#Workflow",
+        "skills/specification-driven-development/SKILL.md#Decision guidance",
+        "skills/specification-driven-development/SKILL.md#Expected output"
+      ]
     },
     {
       "path": ".github/agents/presenter.agent.md",
@@ -458,7 +477,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Known gap, not yet integrated. Missing in E2: E2 says to verify recovery with user-facing SLIs over a monitoring window but lacks comparability rules: thresholds and minimum samples agreed beforehand, windows split at deployment excluding mixed-version traffic, three-valued verdicts and no causal claims from a pass. The Azure/Foundry wrapper is vendor-bound, yet the verification method is generic and stricter than E2's single recovery step. Percentile handling already exists in performance-engineering; harness labels and approval prompts should not be carried over.",
       "e2_references": [],
-      "evidence": "Read full body: Standalone availability gate; Current-request intent gate; Entry from an investigation or change; 1 Retain scope and agree the gate; 2 Accept evidence, do not produce it; 3 Compare; 4 Report narrowly; 5 Offer optional monitoring. E2 check: grep recovery verif|post-change|inconclusive|mixed-version|percentile averaging; incident-management/SKILL.md:49, performance-engineering/SKILL.md:42, statistical-analysis/SKILL.md:137. Blob 9e7aa297767a at the recorded commit."
+      "evidence": "Read full body: Standalone availability gate; Current-request intent gate; Entry from an investigation or change; 1 Retain scope and agree the gate; 2 Accept evidence, do not produce it; 3 Compare; 4 Report narrowly; 5 Offer optional monitoring. E2 check: grep recovery verif|post-change|inconclusive|mixed-version|percentile averaging; incident-management/SKILL.md:49, performance-engineering/SKILL.md:42, statistical-analysis/SKILL.md:137. Blob 9e7aa297767a at the recorded commit.",
+      "priority": "P2",
+      "why_it_matters": "Fix verification without comparability rules can declare false recovery.",
+      "acceptance_criteria": [
+        "reliability-engineering adds pre-agreed thresholds and minimum samples for fix verification",
+        "Before and after windows are comparable",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "incident-management",
+        "reliability-engineering"
+      ],
+      "owner_role": "Reliability engineering lead"
     },
     {
       "path": ".github/plugins/azure-sdk-dotnet/skills/azure-ai-agents-persistent-dotnet/SKILL.md",
@@ -3092,49 +3123,77 @@
       "path": ".github/plugins/deep-wiki/skills/wiki-agents-md/SKILL.md",
       "name": "wiki-agents-md",
       "capability": "Generating per-folder AGENTS.md files describing build and test commands, code style, structure and boundaries for coding agents.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "codebase-knowledge-acquisition",
         "agent-engineering"
       ],
       "existing_coverage": "partial",
-      "missing_coverage": "No explicit guidance on writing agent context files or on not overwriting existing ones.",
-      "decision": "covered-by-existing",
-      "rationale": "codebase-knowledge-acquisition already produces verified commands, conventions and risks recorded for the next contributor; AGENTS.md is a delivery format. Borderline harness meta-tooling, so no new skill is warranted.",
+      "missing_coverage": "Generating AGENTS.md agent instruction files from repository evidence: only creating them when missing, section content (commands, conventions, boundaries), and nested-file precedence.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Generating AGENTS.md agent instruction files from repository evidence: only creating them when missing, section content (commands, conventions, boundaries), and nested-file precedence. agent-engineering only says durable rules belong in short checked-in instruction files and codebase-knowledge-acquisition reads them; neither describes how to author them.",
       "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: codebase-knowledge-acquisition (record understanding for the next contributor), agent-engineering. Blob 45e93b32d3d7 at the recorded commit."
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-agents-md/SKILL.md at a50fc3f32c92; compared with E2 skills codebase-knowledge-acquisition, agent-engineering",
+      "priority": "P2",
+      "why_it_matters": "Accurate agent instruction files shape every agent session in a repository.",
+      "acceptance_criteria": [
+        "agent-engineering adds guidance for authoring AGENTS.md from repository evidence",
+        "Existing files are never overwritten and nested-file precedence is documented",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "codebase-knowledge-acquisition",
+        "agent-engineering"
+      ],
+      "owner_role": "Agent platform lead"
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-architect/SKILL.md",
       "name": "wiki-architect",
       "capability": "Analysing a repository to produce a hierarchical documentation structure with onboarding guides.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "codebase-knowledge-acquisition",
         "knowledge-management"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Mapping structure, entry points and flows into a concise map, documentation separated by need (tutorial, how-to, reference, explanation) and knowledge article structure.",
+      "missing_coverage": "A hierarchical wiki catalogue format and audience-segmented onboarding guides.",
       "decision": "covered-by-existing",
-      "rationale": "Codebase mapping and documentation structure with ownership are covered by codebase-knowledge-acquisition and knowledge-management.",
-      "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: codebase-knowledge-acquisition, knowledge-management. Blob 53bcf7016efb at the recorded commit."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: mapping structure, entry points and flows into a concise map, documentation separated by need (tutorial, how-to, reference, explanation) and knowledge article structure. Remaining difference: A hierarchical wiki catalogue format and audience-segmented onboarding guides.",
+      "e2_references": [
+        "skills/codebase-knowledge-acquisition/SKILL.md",
+        "skills/knowledge-management/SKILL.md"
+      ],
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-architect/SKILL.md at a50fc3f32c92; compared with skills/codebase-knowledge-acquisition/SKILL.md#Workflow; skills/codebase-knowledge-acquisition/SKILL.md#Core practices; skills/knowledge-management/SKILL.md#Key concepts",
+      "e2_sections": [
+        "skills/codebase-knowledge-acquisition/SKILL.md#Workflow",
+        "skills/codebase-knowledge-acquisition/SKILL.md#Core practices",
+        "skills/knowledge-management/SKILL.md#Key concepts"
+      ]
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-changelog/SKILL.md",
       "name": "wiki-changelog",
       "capability": "Analysing git commit history to generate changelogs categorised by change type.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "release-engineering",
         "humanized-writing"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Changelog generation from commit history grouped by change type with user-facing wording, tied to versions and tags.",
+      "missing_coverage": "Wiki-page formatting of the changelog only.",
       "decision": "covered-by-existing",
-      "rationale": "Release notes and changelog practice are covered by release-engineering, and humanized-writing already addresses changelog prose.",
-      "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; skills/humanized-writing/SKILL.md line 12 (changelogs); catalogue: release-engineering. Blob cd5c1cd2825d at the recorded commit."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: changelog generation from commit history grouped by change type with user-facing wording, tied to versions and tags. Remaining difference: Wiki-page formatting of the changelog only.",
+      "e2_references": [
+        "skills/release-engineering/SKILL.md",
+        "skills/release-engineering/references/versioning-and-branching.md"
+      ],
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-changelog/SKILL.md at a50fc3f32c92; compared with skills/release-engineering/references/versioning-and-branching.md#4. Tags, changelogs and release notes; skills/release-engineering/SKILL.md#Workflow; skills/release-engineering/SKILL.md#Common failure modes",
+      "e2_sections": [
+        "skills/release-engineering/references/versioning-and-branching.md#4. Tags, changelogs and release notes",
+        "skills/release-engineering/SKILL.md#Workflow",
+        "skills/release-engineering/SKILL.md#Common failure modes"
+      ]
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-llms-txt/SKILL.md",
@@ -3150,71 +3209,118 @@
       "decision": "deferred-roadmap",
       "rationale": "Known gap, not yet integrated. Missing in E2: Guidance on machine-readable documentation indexes for LLMs: a summary plus a link list, an optional full-content file, and link and size validation. A small but real gap in documentation discoverability for AI consumers. llms.txt is a community proposal with uncertain adoption, so treat it as optional guidance; the tool-specific paths do not carry over.",
       "e2_references": [],
-      "evidence": "Read full body: When This Skill Activates; Source Repository Resolution; llms.txt Format; llms-full.txt Format; Prerequisites; Output Files; Validation Checklist. E2 check: grep llms.txt|AI crawler|GPTBot|generative engine (no hits). Blob f9eaf717a42a at the recorded commit."
+      "evidence": "Read full body: When This Skill Activates; Source Repository Resolution; llms.txt Format; llms-full.txt Format; Prerequisites; Output Files; Validation Checklist. E2 check: grep llms.txt|AI crawler|GPTBot|generative engine (no hits). Blob f9eaf717a42a at the recorded commit.",
+      "priority": "P3",
+      "why_it_matters": "Machine-readable doc indexes help agents find documentation.",
+      "acceptance_criteria": [
+        "knowledge-management adds llms.txt-style index guidance",
+        "Links and file size are validated",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "knowledge-management",
+        "search-engine-optimization"
+      ],
+      "owner_role": "Documentation lead"
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-onboarding/SKILL.md",
       "name": "wiki-onboarding",
       "capability": "Generating audience-tailored onboarding guides for contributors, staff engineers, executives and product managers.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "codebase-knowledge-acquisition",
         "knowledge-management",
         "humanized-writing"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
-      "decision": "covered-by-existing",
-      "rationale": "Audience-specific onboarding documentation is covered by codebase-knowledge-acquisition, knowledge-management and humanized-writing's audience adaptation.",
+      "existing_coverage": "partial",
+      "missing_coverage": "Audience-tailored onboarding guides (contributor, staff engineer, executive, product manager) generated from a codebase with cited evidence.",
+      "decision": "deferred-roadmap",
+      "rationale": "Not yet integrated. Missing in E2: Audience-tailored onboarding guides (contributor, staff engineer, executive, product manager) generated from a codebase with cited evidence. codebase-knowledge-acquisition produces a single evidence-backed map for the agent; it does not produce audience-segmented onboarding guides.",
       "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: codebase-knowledge-acquisition, knowledge-management, humanized-writing. Blob c708309fd631 at the recorded commit."
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-onboarding/SKILL.md at a50fc3f32c92; compared with E2 skills codebase-knowledge-acquisition, knowledge-management, humanized-writing",
+      "priority": "P3",
+      "why_it_matters": "Audience-specific onboarding shortens time to productivity.",
+      "acceptance_criteria": [
+        "codebase-knowledge-acquisition adds audience-segmented onboarding guide outlines",
+        "Every statement in a guide cites repository evidence",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "codebase-knowledge-acquisition",
+        "knowledge-management",
+        "humanized-writing"
+      ],
+      "owner_role": "Developer experience lead"
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-page-writer/SKILL.md",
       "name": "wiki-page-writer",
       "capability": "Writing technical documentation pages with diagrams, source citations and progressive disclosure.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "humanized-writing",
         "knowledge-management"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Documentation pages where every architectural statement cites a file, zoom-level views and need-based documentation types, written in plain reader-first prose.",
+      "missing_coverage": "Minimum diagram counts per page, VitePress formatting and cross-page link conventions.",
       "decision": "covered-by-existing",
-      "rationale": "Technical documentation with traceable sources and diagrams falls under humanized-writing and knowledge-management; the dark-mode diagram styling is cosmetic.",
-      "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: humanized-writing, knowledge-management. Blob bb203da412a5 at the recorded commit."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: documentation pages where every architectural statement cites a file, zoom-level views and need-based documentation types, written in plain reader-first prose. Remaining difference: Minimum diagram counts per page, VitePress formatting and cross-page link conventions.",
+      "e2_references": [
+        "skills/codebase-knowledge-acquisition/SKILL.md",
+        "skills/humanized-writing/SKILL.md"
+      ],
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-page-writer/SKILL.md at a50fc3f32c92; compared with skills/codebase-knowledge-acquisition/SKILL.md#Verification and acceptance; skills/codebase-knowledge-acquisition/SKILL.md#Core practices; skills/humanized-writing/SKILL.md#Workflow",
+      "e2_sections": [
+        "skills/codebase-knowledge-acquisition/SKILL.md#Verification and acceptance",
+        "skills/codebase-knowledge-acquisition/SKILL.md#Core practices",
+        "skills/humanized-writing/SKILL.md#Workflow"
+      ]
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-qa/SKILL.md",
       "name": "wiki-qa",
       "capability": "Answering questions about a code repository by analysing source files and citing evidence.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "codebase-knowledge-acquisition"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Answering codebase questions by reading entry points and tracing real code, with every statement citing a file and unknowns listed separately.",
+      "missing_coverage": "Linked file:line citations, answering in the user's language and diagram conventions.",
       "decision": "covered-by-existing",
-      "rationale": "Evidence-backed code exploration and question answering are the core of codebase-knowledge-acquisition.",
-      "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: codebase-knowledge-acquisition. Blob 2568639d0204 at the recorded commit."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: answering codebase questions by reading entry points and tracing real code, with every statement citing a file and unknowns listed separately. Remaining difference: Linked file:line citations, answering in the user's language and diagram conventions.",
+      "e2_references": [
+        "skills/codebase-knowledge-acquisition/SKILL.md"
+      ],
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-qa/SKILL.md at a50fc3f32c92; compared with skills/codebase-knowledge-acquisition/SKILL.md#Workflow; skills/codebase-knowledge-acquisition/SKILL.md#Decision guidance; skills/codebase-knowledge-acquisition/SKILL.md#Verification and acceptance",
+      "e2_sections": [
+        "skills/codebase-knowledge-acquisition/SKILL.md#Workflow",
+        "skills/codebase-knowledge-acquisition/SKILL.md#Decision guidance",
+        "skills/codebase-knowledge-acquisition/SKILL.md#Verification and acceptance"
+      ]
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md",
       "name": "wiki-researcher",
       "capability": "Iterative multi-turn deep research on a codebase topic grounded in source evidence.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "codebase-knowledge-acquisition",
         "research-methodology"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Evidence-backed investigation tracing real flows, conventions backed by multiple file locations, and facts separated from unknowns.",
+      "missing_coverage": "A multi-lens iteration structure and per-finding confidence labels.",
       "decision": "covered-by-existing",
-      "rationale": "Covered by codebase-knowledge-acquisition for code tracing and by research-methodology for iterative, evidence-graded investigation.",
-      "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: codebase-knowledge-acquisition, research-methodology. Blob b4ccf2ca851d at the recorded commit."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: evidence-backed investigation tracing real flows, conventions backed by multiple file locations, and facts separated from unknowns. Remaining difference: A multi-lens iteration structure and per-finding confidence labels.",
+      "e2_references": [
+        "skills/codebase-knowledge-acquisition/SKILL.md"
+      ],
+      "evidence": "Content inspection: read .github/plugins/deep-wiki/skills/wiki-researcher/SKILL.md at a50fc3f32c92; compared with skills/codebase-knowledge-acquisition/SKILL.md#Workflow; skills/codebase-knowledge-acquisition/SKILL.md#Decision guidance; skills/codebase-knowledge-acquisition/SKILL.md#Verification and acceptance",
+      "e2_sections": [
+        "skills/codebase-knowledge-acquisition/SKILL.md#Workflow",
+        "skills/codebase-knowledge-acquisition/SKILL.md#Decision guidance",
+        "skills/codebase-knowledge-acquisition/SKILL.md#Verification and acceptance"
+      ]
     },
     {
       "path": ".github/plugins/deep-wiki/skills/wiki-vitepress/SKILL.md",
@@ -3356,17 +3462,26 @@
       "path": ".github/prompts/code-review.prompt.md",
       "name": "code-review.prompt.md",
       "capability": "Template prompt for reviewing code changes against project-specific expectations.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "code-review",
         "secure-code-review"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Review of functionality, tests, naming, comments and documentation with prioritised, actionable findings.",
+      "missing_coverage": "Project-specific React, Zustand and Pydantic conventions, which are out of E2 scope.",
       "decision": "covered-by-existing",
-      "rationale": "A project prompt is not a substitute for evidence-backed review criteria.",
-      "e2_references": [],
-      "evidence": "metadata only (frontmatter and listing)"
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: review of functionality, tests, naming, comments and documentation with prioritised, actionable findings. Remaining difference: Project-specific React, Zustand and Pydantic conventions, which are out of E2 scope.",
+      "e2_references": [
+        "skills/code-review/SKILL.md",
+        "skills/code-review/references/reviewer-checklist.md"
+      ],
+      "evidence": "Content inspection: read .github/prompts/code-review.prompt.md at a50fc3f32c92; compared with skills/code-review/references/reviewer-checklist.md#3. Functionality; skills/code-review/references/reviewer-checklist.md#5. Tests; skills/code-review/references/reviewer-checklist.md#6. Naming, comments and docs; skills/code-review/SKILL.md#Workflow",
+      "e2_sections": [
+        "skills/code-review/references/reviewer-checklist.md#3. Functionality",
+        "skills/code-review/references/reviewer-checklist.md#5. Tests",
+        "skills/code-review/references/reviewer-checklist.md#6. Naming, comments and docs",
+        "skills/code-review/SKILL.md#Workflow"
+      ]
     },
     {
       "path": ".github/prompts/create-node.prompt.md",
@@ -3438,18 +3553,27 @@
       "path": ".github/skills/cloud-solution-architect/SKILL.md",
       "name": "cloud-solution-architect",
       "capability": "Acting as a cloud solution architect: architecture styles, design principles, technology choices and well-architected reviews.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "azure-engineering",
         "architecture-engineering",
         "cloud-platform-engineering"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Architecture style selection with choose-when and avoid-when criteria, and a well-architected pillar review across reliability, security, cost, operations and performance.",
+      "missing_coverage": "Azure-specific service mapping tables, which E2 treats as provider detail.",
       "decision": "covered-by-existing",
-      "rationale": "Architecture styles, trade-off review and well-architected pillars are covered by architecture-engineering, cloud-platform-engineering and azure-engineering. The source presents Azure Architecture Center guidance as universal, so do not adopt it as vendor-neutral principle.",
-      "e2_references": [],
-      "evidence": "Metadata triage: name, description and headings; catalogue: architecture-engineering, cloud-platform-engineering, azure-engineering. Blob 7db4c335fff4 at the recorded commit."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: architecture style selection with choose-when and avoid-when criteria, and a well-architected pillar review across reliability, security, cost, operations and performance. Remaining difference: Azure-specific service mapping tables, which E2 treats as provider detail.",
+      "e2_references": [
+        "skills/architecture-engineering/SKILL.md",
+        "skills/architecture-engineering/references/views-styles-and-fitness-functions.md",
+        "skills/cloud-platform-engineering/references/cloud-architecture-reference.md"
+      ],
+      "evidence": "Content inspection: read .github/skills/cloud-solution-architect/SKILL.md at a50fc3f32c92; compared with skills/architecture-engineering/SKILL.md#Decision guidance; skills/architecture-engineering/references/views-styles-and-fitness-functions.md#3. Style selection detail; skills/cloud-platform-engineering/references/cloud-architecture-reference.md#6. Cross-provider pillar review checklist",
+      "e2_sections": [
+        "skills/architecture-engineering/SKILL.md#Decision guidance",
+        "skills/architecture-engineering/references/views-styles-and-fitness-functions.md#3. Style selection detail",
+        "skills/cloud-platform-engineering/references/cloud-architecture-reference.md#6. Cross-provider pillar review checklist"
+      ]
     },
     {
       "path": ".github/skills/continual-learning/SKILL.md",
@@ -3519,7 +3643,7 @@
       "path": ".github/skills/frontend-design-review/SKILL.md",
       "name": "frontend-design-review",
       "capability": "Reviews interface design for usability, visual quality, design-system consistency, and actionable feedback.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "frontend-engineering",
         "accessibility-engineering",
@@ -3530,13 +3654,26 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: No dedicated visual design-review rubric and structured design critique workflow.",
       "e2_references": [],
-      "evidence": "metadata only (frontmatter and listing)"
+      "evidence": "Content inspection: read .github/skills/frontend-design-review/SKILL.md at a50fc3f32c92; compared with E2 skills frontend-engineering, accessibility-engineering, human-factors-engineering",
+      "priority": "P3",
+      "why_it_matters": "A design-review rubric makes visual critique consistent and actionable.",
+      "acceptance_criteria": [
+        "human-factors-engineering adds a visual design-review rubric",
+        "Findings are structured with location and recommended change",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "frontend-engineering",
+        "accessibility-engineering",
+        "human-factors-engineering"
+      ],
+      "owner_role": "Design lead"
     },
     {
       "path": ".github/skills/github-issue-creator/SKILL.md",
       "name": "github-issue-creator",
       "capability": "Turns informal bug reports and evidence into structured GitHub issues.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "requirements-engineering",
         "quality-engineering"
@@ -3546,13 +3683,25 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: No reusable issue template guidance for reproduction, expected versus actual behavior, and impact.",
       "e2_references": [],
-      "evidence": "metadata only (frontmatter and listing)"
+      "evidence": "Content inspection: read .github/skills/github-issue-creator/SKILL.md at a50fc3f32c92; compared with E2 skills requirements-engineering, quality-engineering",
+      "priority": "P3",
+      "why_it_matters": "Well-structured issues speed reproduction and triage.",
+      "acceptance_criteria": [
+        "requirements-engineering or quality-engineering adds an issue template with reproduction, expected and actual behaviour",
+        "Impact is stated in every issue",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "requirements-engineering",
+        "quality-engineering"
+      ],
+      "owner_role": "Quality engineering lead"
     },
     {
       "path": ".github/skills/kql/SKILL.md",
       "name": "kql",
       "capability": "Writes and troubleshoots Kusto queries, emphasizing type handling, joins, time logic, and result limits.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "data-analytics",
         "observability-engineering"
@@ -3562,13 +3711,25 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: KQL-specific dynamic typing, join cardinality checks, datetime pitfalls, and query result-size discipline.",
       "e2_references": [],
-      "evidence": "metadata only (frontmatter and listing)"
+      "evidence": "Content inspection: read .github/skills/kql/SKILL.md at a50fc3f32c92; compared with E2 skills data-analytics, observability-engineering",
+      "priority": "P3",
+      "why_it_matters": "KQL pitfalls produce wrong operational answers.",
+      "acceptance_criteria": [
+        "observability-engineering adds KQL dynamic typing, join cardinality and datetime guidance",
+        "Queries bound result size",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "data-analytics",
+        "observability-engineering"
+      ],
+      "owner_role": "Observability lead"
     },
     {
       "path": ".github/skills/mcp-builder/SKILL.md",
       "name": "mcp-builder",
       "capability": "Plans, implements, tests, and evaluates MCP servers in several languages and frameworks.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "agent-engineering",
         "api-engineering",
@@ -3579,7 +3740,21 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: MCP server workflow and task-specific evaluation set construction; verify current protocol and framework guidance.",
       "e2_references": [],
-      "evidence": "metadata only (frontmatter and listing)"
+      "evidence": "Content inspection: read .github/skills/mcp-builder/SKILL.md at a50fc3f32c92; compared with E2 skills agent-engineering, api-engineering, llm-agent-security",
+      "priority": "P1",
+      "why_it_matters": "MCP servers are an agent security boundary and need evaluated quality.",
+      "acceptance_criteria": [
+        "agent-engineering adds an MCP server build workflow",
+        "A task-specific evaluation set is built and run",
+        "Protocol guidance is verified against the current specification",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "agent-engineering",
+        "api-engineering",
+        "llm-agent-security"
+      ],
+      "owner_role": "Agent platform lead"
     },
     {
       "path": ".github/skills/microsoft-docs/SKILL.md",
@@ -3641,5 +3816,17 @@
       "e2_references": [],
       "evidence": "Metadata triage: name, description and headings Blob 7dcf386b7bc9 at the recorded commit."
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "partial",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "needs-human-review",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

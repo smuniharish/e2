@@ -175,6 +175,7 @@ See [NLP evaluation metrics](references/nlp-evaluation-metrics.md) for metric de
 - Content moderation, clinical, legal, hiring and credit text applications need domain, fairness and legal review; this skill does not certify those uses.
 - Automatic generation metrics cannot establish factual accuracy or safety.
 - Performance in languages or dialects absent from evaluation data is unknown and must be reported as such.
+- Before a model's predictions drive automated actions on people or content (blocking, routing to refusal, triage), obtain the decision owner's approval and keep a human review path for contested outputs. A deployed model that regresses on a monitored slice is rolled back to the previous registered version through `mlops` while the cause is investigated.
 
 ## Expected output
 - Label guide and dataset card (sources, languages, splits, deduplication, known gaps).

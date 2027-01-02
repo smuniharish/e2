@@ -152,6 +152,8 @@ See the reference files for leak hunting procedures and per-runtime profiling to
 ## Escalation and limitations
 Native memory corruption, kernel memory accounting anomalies, allocator internals and production heap dumps containing regulated data need specialist and data-owner involvement. This skill cannot certify absence of leaks; soak tests only cover exercised paths.
 
+During a production OOM or exhaustion incident, restore service first: roll back the deploy that introduced the growth if one correlates, or apply a time-boxed mitigation (scheduled restart, reduced concurrency, raised limit) with a named owner and expiry, then capture evidence before the next restart. Changing production memory limits, restarting fleets or taking heap dumps from production requires the service owner's approval.
+
 ## Expected output
 Resource inventory with owners, bounds for every cache, queue and pool, container and runtime memory settings with rationale, profiling evidence for any leak (snapshot diffs, retention paths), code fixes, soak and burst test results, and alerts on resource saturation.
 

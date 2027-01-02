@@ -51,6 +51,7 @@ CREATE INDEX ON measurements (device_id, recorded_at DESC);  -- propagates to pa
 - A standby is configured with `primary_conninfo`, an optional `primary_slot_name`, and a `standby.signal` file (version 12+).
 - Durability spectrum via `synchronous_commit`: `off` (may lose recent commits on crash, never corrupts), `local`, `remote_write`, `on` (flushed on synchronous standby), `remote_apply` (visible on standby, enables read-your-writes on that standby).
 - Quorum synchronous replication: `synchronous_standby_names = 'ANY 1 (standby_a, standby_b)'`. With synchronous replication and no available standby, commits wait; plan for that availability trade-off.
+- Version 19 adds a `WAIT` command that lets a session on a standby wait until a given LSN is replayed, giving per-request read-your-writes without making every commit use `remote_apply`.
 
 Lag monitoring on the primary:
 ```sql
@@ -65,7 +66,7 @@ Failover: use a proven high-availability manager or managed service rather than 
 ### Logical replication
 - Row-level change streams per table via publications and subscriptions; works across major versions, enabling low-downtime upgrades and selective replication.
 ```sql
--- publisher (wal_level = logical)
+-- publisher (wal_level = logical; from version 19 logical replication can also be enabled on a wal_level = replica server without a restart)
 CREATE PUBLICATION orders_pub FOR TABLE orders, order_items;
 -- subscriber (tables must already exist with compatible definitions)
 CREATE SUBSCRIPTION orders_sub

@@ -23,7 +23,7 @@ Each reported finding states:
 | Severity | Only for confirmed findings, using the organisation's scale with exploitability and impact stated. |
 | Fix | The smallest correct fix and how to verify it, plus regression coverage. |
 
-A `needs-validation` finding carries no severity. It names the specific missing fact (for example, "whether the gateway strips this header") and who can supply it. This keeps unconfirmed suspicion from being triaged as a confirmed critical issue, and keeps it from being silently dropped.
+A `needs-validation` finding carries no severity. It is the same status the SKILL.md verdict lists call "needs review". It names the specific missing fact (for example, "whether the gateway strips this header") and who can supply it. This keeps unconfirmed suspicion from being triaged as a confirmed critical issue, and keeps it from being silently dropped.
 
 ## Variant analysis
 

@@ -11,18 +11,18 @@ Generated from repository contents by `e2 counts --write` and checked by `e2 val
 |---|---:|
 | Skills | 200 |
 | Specialist technology skills | 18 |
-| Skill reference files | 319 |
-| Evaluation scenarios | 600 |
-| Registered sources | 338 |
+| Skill reference files | 334 |
+| Evaluation scenarios | 659 |
+| Registered sources | 404 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
 | External per-file audit records | 3107 |
-| Evidence claims | 64 |
+| Evidence claims | 259 |
 | Process playbooks | 20 |
 | Workflow specifications | 20 |
 | Sector packs | 15 |
 | Jurisdiction starter packs | 4 |
-| Expert review records | 10 |
+| Expert review records | 13 |
 <!-- e2:counts:end -->
 
 ## Implemented locally
@@ -61,11 +61,16 @@ Status vocabulary: **implemented** (in the repository), **structurally validated
 | Routing graph (`skills/routing.json`, nine layers) with `professional-foundations` first in every entry point and adapter | Implemented, structurally validated, tested |
 | Eleven specialist skills: Java/Kotlin, Go, C/C++, C#/.NET, GCP, MongoDB, MySQL, Redis, Cassandra/DynamoDB, Kafka, Spark; Flink as a stream-processing reference | Implemented and structurally validated. Written by AI agents against official documentation; not independently reviewed. The version-sensitive facts flagged during authoring were verified against official documentation or upstream source tags and recorded as claims CLM-056 to CLM-064 (GAP-028); CLM-007 still awaits verification because iso.org blocks automated access |
 | Four references from the external audit: MCP tool servers, agent change hygiene, browser QA evidence, security finding contract | Implemented, structurally validated; not independently reviewed |
-| Per-file external audit of 14 skill repositories at recorded commits, with decisions, licence observations and a generated coverage matrix | Implemented, structurally validated. All 14 sources record every skill-like file (3,107 records, none pending). Depth varies: 387 records compared the full body with E2, 2,719 were triaged from frontmatter, description and headings, and 1 from a listing. 259 capabilities are recorded as deferred-roadmap (GAP-031) |
-| Claim-level evidence (`evidence/claims.jsonl`) and evidence classes (`evidence/source-types.json`) | Implemented, structurally validated, tested. Covers significant claims only |
-| Source lifecycle and freshness (`evidence/source-freshness.json`, `e2 check-freshness`) | Implemented, structurally validated; network check run locally once (all git sources unchanged, editions reported as unknown) |
+| Per-file external audit of 14 skill repositories at recorded commits, with decisions, licence observations and a generated coverage matrix | Implemented, structurally validated. All 14 sources record every skill-like file (3,107 records, none pending). Depth varies: 887 records compared the full body with E2, 2,219 were triaged from frontmatter, description and headings, and 1 from a listing. Every covered-by-existing decision (501) is content-depth and cites resolving E2 section anchors. Each audit records ten inspection stages derived from its records; scripts and assets were not inspected and no audit has independent verification. Nested licence files were found in 9 repositories and flagged for human review. 288 capabilities are deferred-roadmap (GAP-031). 16 further repositories are recorded in `evidence/external-discovery.json` as discovered, not inspected |
+| Claim-level evidence (`evidence/claims.jsonl`) and evidence classes (`evidence/source-types.json`) | Implemented, structurally validated, tested. 259 claims; every `**Must:**` practice in every skill is traced to a claim (195 practice claims) and the validator fails on an untraced Must. 215 claims are verified with a recorded basis (AI-assisted reading of the cited source, not independent review); 42 await verification, mostly ISO/IEC texts that could not be read (GAP-043). 30 overstated Musts were reworded to match what their sources support |
+| Source lifecycle and freshness (`evidence/source-freshness.json`, `e2 check-freshness`, `e2 impact`) | Implemented, structurally validated, tested. 404 records, each classified by risk, volatility, version sensitivity and legal significance with a capped review interval. The local network check probed 338 sources: 2 changed (github-awesome-copilot, pcaob-as-2315), 19 unchanged, 198 reached without comparable version metadata, and 119 were unreachable because of TLS interception in the maintainer environment (GAP-044) |
 | Evaluation maturity, run metadata and hard-gate verdicts in `e2 score` | Implemented, tested. No controlled evaluation has been run |
-| Expert review governance (`evidence/expert-reviews.json`) | Implemented, structurally validated. **No independent expert review has been performed** |
+| Expert review governance (`evidence/expert-reviews.json`) | Implemented, structurally validated, tested. 13 domains including cybersecurity, banking and insurance. **No independent expert review has been performed** (GAP-045) |
+| Principles (`principles/`, `principles/index.json`) | 26 principles rewritten to a common A?N structure with governance metadata and 78 principle scenarios. Implemented, structurally validated, tested; not independently reviewed |
+| Skill content reviews (`audit/skill-reviews.json`, rubric `audit/skill-quality-rubric.json`) | 200 reviews against 18 dimensions, bound to SHA-256 hashes of every reviewed file so any later edit makes a review stale. 29 accepted, 171 accepted with limitations. All are internal AI-assisted reviews, not expert sign-off. `e2 quality-report` summarises the evidence per skill |
+| Workflow semantics (`playbooks/semantics/`, schema v2) | Process-specific owners, completion criteria, failure actions, transitions and risk-tiered gates for all 20 processes; instance validation covers skipped branches and high-risk not-applicable gates. Implemented, structurally validated, tested |
+| Evaluation categories | 659 scenarios; adversarial, recovery and multi-step categories added, with adversarial scenarios required for six security skills. Scenarios are not executed |
+| CI hardening | Validation on Ubuntu and Windows, `cargo deny` (advisories, licences, bans, sources) and checksum-verified gitleaks secret scanning |
 | Sector and jurisdiction mappings to skills, playbooks and registry sources | Implemented, structurally validated |
 | Playbook-to-workflow drift detection, completion-record and handoff validation | Implemented, structurally validated, tested |
 | Exporter symlink refusal inside source skills | Implemented; the test skips on accounts that cannot create symlinks and runs in Linux CI |
@@ -76,7 +81,7 @@ Status vocabulary: **implemented** (in the repository), **structurally validated
 
 ## Verified locally
 
-`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo run -- validate` (16 checks) and `cargo test` were run locally, and the full catalogue was exported to all four adapter targets in temporary directories. CI runs the same checks plus an export smoke test on every push; the scheduled workflow records source reachability and freshness reports as artifacts. The inventory counts above are generated from repository contents.
+`cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo run -- validate` (18 checks), `cargo test` (55 tests), `cargo deny check` and gitleaks were run locally, and the full catalogue was exported to all four adapter targets in temporary directories. CI runs the same checks plus an export smoke test on every push; the scheduled workflow records source reachability and freshness reports as artifacts. The inventory counts above are generated from repository contents.
 
 Structural validation does not establish that a specialist skill is technically complete or correct. The specialist and deepened skills and their references were written by AI agents and have not had independent expert review. Version-sensitive facts were checked against current primary documentation, and runnable code examples were executed where a toolchain was available, but some sources (mainly paid standards and some regulator pages) could only be read through public overview pages. Facts that change over time (cloud service limits, library APIs, cryptographic parameters, TLS settings, legal thresholds) carry a review date and must be checked against current documentation before use.
 
@@ -114,7 +119,8 @@ Structural validation does not establish that a specialist skill is technically 
 - The APQC crosswalk shows broad horizontal coverage; it does not prove that every Level 2–5 process, activity or task has a dedicated skill.
 - The 15 sector packs are structured operating overlays, not exhaustive industry standards libraries or deep specialist certification. Further sector-specific control libraries, current standards mappings and qualified reviews remain necessary for high-assurance production use.
 - External audit records describe what was inspected at a recorded commit. Every skill-like file in the fourteen audited repositories has a record, but most records (2,719 of 3,107) are metadata-depth triage, and AI agents or rule-based classification of uniform templates made the decisions. They are not expert reviews, and a metadata-depth "covered-by-existing" decision is a judgement rather than a line-by-line comparison.
-- Claims cover significant recommendations, not every statement in every skill.
+- Claims trace every Must practice and other significant recommendations, not every statement in every skill. A verified claim means the maintainer agent read the cited section; it has not been independently checked.
+- Content reviews of skills were performed by AI agents against a rubric. They find and fix defects but are not domain-expert review.
 - No external GitHub repository has been created or modified.
 
 ## Maturity gates for a public 1.0 release

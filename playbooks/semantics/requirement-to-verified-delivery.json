@@ -1,0 +1,216 @@
+{
+  "process_id": "requirement-to-verified-delivery",
+  "required_inputs": [
+    "Accepted requirement or approved product scope handed off from idea-to-product-launch, with source record and owner",
+    "Named decision owner and accountable acceptor independent of the implementers",
+    "Applicable legal, regulatory, contractual and policy obligations from the obligation register",
+    "Existing system context: architecture views, interfaces, operating constraints and known defects",
+    "Risk tier and required rigour (formality, independence, traceability depth)",
+    "Change authority and release policy for the target environment",
+    "Reusable lessons from knowledge-to-capability, where available"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Requirements engineer with the decision owner",
+      "inputs": ["Requirement or scope handoff", "System context"],
+      "outputs": ["Stakeholder map with engagement plan", "Context diagram and system boundary", "Decision authority record"],
+      "completion_criteria": "The stakeholder map includes operators, support, security, privacy, accessibility, compliance and affected-but-unconsulted groups with an engagement method each, the context diagram shows every external system crossing the boundary, and the decision owner for conflicts is recorded.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P5D", "escalate_to": "Process owner when no decision owner can be named"},
+      "next": [{"to": 2, "when": "always"}]
+    },
+    {
+      "step": 2,
+      "owner_role": "Requirements engineer with stakeholder representatives and specialists",
+      "inputs": ["Stakeholder map", "Obligation register extracts", "Interface and operational documentation"],
+      "outputs": ["Elicited needs in stakeholder language covering functional, quality, data, interface, operational and compliance requirements"],
+      "completion_criteria": "Each stakeholder group was engaged with the planned technique, every captured need cites its source and was confirmed with that source, and each applicable obligation from the register maps to at least one need.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P15D", "escalate_to": "Delivery lead"},
+      "next": [{"to": 3, "when": "always"}]
+    },
+    {
+      "step": 3,
+      "owner_role": "Requirements engineer with the decision owner",
+      "inputs": ["Elicited needs", "Conflict and assumption log"],
+      "outputs": ["Requirements baseline with identifiers, priorities and acceptance criteria"],
+      "completion_criteria": "Every requirement is a single shall-statement with a unique identifier, source, priority and rationale, each quality requirement states scale, meter, baseline and target, acceptance criteria cover negative and boundary cases, and every conflict has a decision-owner resolution on record.",
+      "on_failure": {"action": "rework", "max_attempts": 3, "timeout": "P10D", "escalate_to": "Decision owner"},
+      "next": [
+        {"to": 4, "when": "the baseline is approved"},
+        {"to": 2, "when": "gaps or unresolved conflicts need further elicitation"}
+      ]
+    },
+    {
+      "step": 4,
+      "owner_role": "Systems or software architect with the delivery lead",
+      "inputs": ["Requirements baseline", "Quality-attribute scenarios"],
+      "outputs": ["Architecture decision records", "Work packages", "Bidirectional traceability matrix with verification method per requirement"],
+      "completion_criteria": "Each baselined requirement traces forward to at least one design element and work package and backward to its source, each has an assigned verification method (test, analysis, inspection or demonstration) with success criteria, and every interface has owners on both sides.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Architecture authority"},
+      "next": [{"to": 5, "when": "always"}]
+    },
+    {
+      "step": 5,
+      "owner_role": "Delivery lead with security, privacy, safety and quality specialists",
+      "inputs": ["Architecture and work packages", "Data classification", "Dependency list"],
+      "outputs": ["Threat model", "Privacy assessment where personal data is processed", "Hazard analysis where safety is relevant", "Change-impact and dependency risk register"],
+      "completion_criteria": "Every trust boundary carrying sensitive data has threats and controls recorded, safety hazards have analysed causes and mitigations where applicable, each risk has a treatment owner, and derived security or safety requirements are added to the baseline with traces.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Security and privacy owners"},
+      "next": [
+        {"to": 6, "when": "risks are treated or accepted"},
+        {"to": 4, "when": "a risk can only be treated by a design change"}
+      ]
+    },
+    {
+      "step": 6,
+      "owner_role": "Engineering team with specialist reviewers",
+      "inputs": ["Approved design", "Work packages", "Coding and review standards"],
+      "outputs": ["Reviewed changes linked to requirement identifiers", "Passing continuous-integration results"],
+      "completion_criteria": "Every merged change references the requirement or defect it serves, was approved by a reviewer other than its author, passes the fast automated test tier and static checks, and security-relevant changes received specialist review.",
+      "on_failure": {"action": "rework", "max_attempts": 3, "timeout": "P20D", "escalate_to": "Delivery lead"},
+      "next": [{"to": 7, "when": "always"}]
+    },
+    {
+      "step": 7,
+      "owner_role": "Test and quality lead",
+      "inputs": ["Integrated build", "Verification matrix", "Test environments with realistic dependencies"],
+      "outputs": ["Verification evidence per requirement", "Defect log with severity and origin"],
+      "completion_criteria": "Each requirement row in the verification matrix links to a named, dated result from its assigned method, every interface was exercised from both sides, failing and not-yet-verified requirements are listed by identifier, and no result was recorded without its run output.",
+      "on_failure": {"action": "rework", "max_attempts": 3, "timeout": "P15D", "escalate_to": "Delivery lead"},
+      "next": [
+        {"to": 8, "when": "all must requirements pass"},
+        {"to": 6, "when": "defects in must requirements need correction"}
+      ]
+    },
+    {
+      "step": 8,
+      "owner_role": "Accountable acceptor with representative users and operators",
+      "inputs": ["Verified integrated solution", "Validation plan tied to operational scenarios"],
+      "outputs": ["Validation results from representative contexts", "Known limitations list"],
+      "completion_criteria": "Representative users and operators completed the planned operational scenarios in a production-like environment, task success and quality-attribute measurements are recorded against targets, and every observed mismatch with the user need is logged as a limitation, defect or requirement change.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P15D", "escalate_to": "Decision owner"},
+      "next": [
+        {"to": 9, "when": "validation confirms the solution meets user and operational needs"},
+        {"to": 6, "when": "validation found defects against correct requirements"},
+        {"to": 3, "when": "validation shows the requirement itself was wrong or incomplete"}
+      ]
+    },
+    {
+      "step": 9,
+      "owner_role": "Delivery lead with the accountable acceptor, change authority and receiving service owner",
+      "inputs": ["Acceptance record", "Release package", "Runbooks, monitoring and support model"],
+      "outputs": ["Signed acceptance record with deviations", "Authorised production change", "Acknowledged operations handover"],
+      "completion_criteria": "The acceptance record lists each requirement's status and every approved deviation with its approver, the production change was deployed under authorisation with backout tested, and the service owner signed the handover including open defects and support contacts.",
+      "on_failure": {"action": "compensate", "max_attempts": 2, "timeout": "P5D", "escalate_to": "Change authority", "compensation": "Execute the tested backout or disable the feature, restore the previous configuration and data state where migrations are reversible, inform the service owner and affected users, and reopen the acceptance record."},
+      "next": [
+        {"to": 10, "when": "deployment is healthy and handover is acknowledged"},
+        {"to": 7, "when": "the deployment was backed out and needs re-verification"}
+      ]
+    },
+    {
+      "step": 10,
+      "owner_role": "Service owner with the requirements engineer for baseline control",
+      "inputs": ["Operational telemetry", "Incidents and support themes", "Change requests"],
+      "outputs": ["Outcome monitoring report", "Versioned baseline with impact-assessed changes"],
+      "completion_criteria": "Outcome and quality-attribute measures are reported against the baseline targets for the agreed period, and every change request has an impact analysis covering scope, schedule, cost, risk, tests and compliance plus a change-authority decision before the baseline version is incremented.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P30D", "escalate_to": "Process owner"},
+      "next": [
+        {"to": "end", "when": "the outcome review period closes with no open approved change"},
+        {"to": 3, "when": "an approved change request requires a new baseline version"}
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Requirements baseline gate",
+      "after_step": 3,
+      "criterion": "Every in-scope requirement has a unique identifier, a single verifiable statement, a source, a priority and acceptance criteria including negative and boundary cases; quality requirements are quantified; and conflicts are resolved by the decision owner.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Decision owner with stakeholder representatives",
+      "rationale": "The baseline fixes what will be built and how it will be accepted; stakeholders must confirm it represents their needs before design effort is committed.",
+      "conditions": "Always applies; agile delivery may baseline per release slice while keeping cross-cutting quality requirements in the baseline.",
+      "on_reject": "2"
+    },
+    {
+      "gate": "Design and risk gate",
+      "after_step": 5,
+      "criterion": "Architecture decisions and work packages trace to the baseline, each requirement has an assigned verification method, and security, privacy, safety and change-impact risks have treatments or named acceptors.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Architecture authority with security, privacy and, where relevant, safety owners",
+      "rationale": "Irreversible design choices and residual risk acceptances need specialists independent of the delivery team; safety and security constraints are gates, not weights.",
+      "conditions": "Applies to every new baseline; small changes inside an assessed design may use a recorded delta review by the same owners.",
+      "on_reject": "4"
+    },
+    {
+      "gate": "Verification evidence gate",
+      "after_step": 7,
+      "criterion": "The traceability matrix shows passing evidence by the assigned method for every must requirement, with failures and untested requirements listed by identifier.",
+      "risk_tier": "low",
+      "approval_required": false,
+      "approver": "Automated traceability check owned by the test and quality lead",
+      "rationale": "This is a mechanical completeness check that only blocks progression; it confers no acceptance, and the human stakeholder acceptance gate follows. Waivers are not possible here and must be raised as deviations at acceptance.",
+      "conditions": "Always applies; in regulated or safety-related contexts an independent verifier also reviews the evidence before acceptance.",
+      "on_reject": "6"
+    },
+    {
+      "gate": "Stakeholder acceptance gate",
+      "after_step": 8,
+      "criterion": "Validation in representative user and operational contexts is complete, and the accountable acceptor, independent of the implementers, accepts the solution with known limitations and approved deviations recorded.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Accountable acceptor (customer or product owner), independent of the implementing team",
+      "rationale": "Acceptance transfers risk and may trigger contractual or regulatory consequences; segregation of duties prevents the builders from accepting their own work.",
+      "conditions": "Always applies; deviations against must requirements need approval from the decision owner in addition to the acceptor.",
+      "on_reject": "8"
+    },
+    {
+      "gate": "Operational transition gate",
+      "after_step": 9,
+      "criterion": "The production change is authorised by the change authority with a tested backout, and the receiving service owner acknowledges the handover of runbooks, monitoring, support model and open defects.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Change authority sized to risk and the receiving service owner",
+      "rationale": "Production changes are a leading cause of incidents and transfer operational accountability; the service owner must accept it explicitly.",
+      "conditions": "Pre-authorised standard changes with a proven record skip change-board approval but still require service-owner handover acknowledgement.",
+      "on_reject": "9"
+    }
+  ],
+  "exception_handling": [
+    "Requirement has legal, safety, privacy or security implications that need interpretation -> pause the affected requirement and route to qualified counsel or specialist -> Requirements engineer",
+    "Stakeholders with authority cannot agree -> present both rationales to the decision owner; escalate to sponsor if unresolved by the due date -> Decision owner",
+    "Target infeasible within budget, margin or schedule -> raise a negative-margin risk and request scope, date or target change through change control -> Delivery lead",
+    "Scope request arrives outside the baseline -> log as change request, run impact analysis, do no work until the change authority decides -> Requirements engineer",
+    "Flaky or quarantined test covers a must requirement -> treat the requirement as not verified until the test is fixed -> Test and quality lead",
+    "Irreversible data migration fails during deployment -> roll forward only with a pre-approved fix, otherwise restore from verified backup and invoke incident-to-restoration -> Change authority",
+    "Accepted solution later shows escaped defects -> run escape analysis and add the defect class to verification strategy -> Test and quality lead"
+  ],
+  "agent_permissions": {
+    "may": [
+      "draft requirement statements, acceptance criteria and quality-attribute scenarios for stakeholder review",
+      "detect ambiguous, compound or unverifiable requirements and propose rewrites",
+      "generate and check the traceability matrix against the baseline and test results",
+      "implement changes and run tests within granted repository and environment permissions",
+      "prepare impact analyses for change requests"
+    ],
+    "must_not": [
+      "baseline, accept or waive requirements",
+      "approve its own changes or merge without an independent reviewer",
+      "record a requirement as verified without the run output or evidence",
+      "deploy to production or execute data migrations without change authorisation",
+      "interpret legal, regulatory or contractual obligations"
+    ]
+  },
+  "completion_record": [
+    "Stakeholder map and decision authority",
+    "Versioned requirements baseline with conflict resolutions",
+    "Traceability matrix from source to design, verification and acceptance",
+    "Architecture decision records and risk register with acceptances",
+    "Verification evidence per requirement with failures and untested items",
+    "Validation results and known limitations",
+    "Signed acceptance record with approved deviations",
+    "Change authorisation and acknowledged operations handover",
+    "Baseline change history, residual risks, assumptions and work not performed"
+  ]
+}

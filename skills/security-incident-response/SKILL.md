@@ -106,7 +106,7 @@ storage: forensic-evidence bucket (object lock, compliance mode), access: IR tea
 transfers: none
 ```
 
-Cloud quarantine examples (AWS, example): attach a security group with no inbound or outbound rules to the instance (tracked connections survive a security group change until they time out, so also apply a deny network ACL or isolate the subnet when existing sessions must be cut immediately), snapshot volumes, revoke the instance role's active sessions by adding a deny policy conditioned on `aws:TokenIssueTime` earlier than the revocation time. Kubernetes (example): label the pod and apply a NetworkPolicy denying all traffic to that label; cordon the node; capture logs before deletion. the instance role's active sessions by adding a deny policy conditioned on `aws:TokenIssueTime` earlier than the revocation time. Kubernetes (example): label the pod and apply a NetworkPolicy denying all traffic to that label; cordon the node; capture logs before deletion.
+Cloud quarantine examples (AWS, example): attach a security group with no inbound or outbound rules to the instance (tracked connections survive a security group change until they time out, so also apply a deny network ACL or isolate the subnet when existing sessions must be cut immediately), snapshot volumes, revoke the instance role's active sessions by adding a deny policy conditioned on `aws:TokenIssueTime` earlier than the revocation time. Kubernetes (example): label the pod and apply a NetworkPolicy denying all traffic to that label; cordon the node; capture logs before deletion.
 
 Detailed playbooks and communication templates are in [Incident runbook](references/incident-runbook.md).
 

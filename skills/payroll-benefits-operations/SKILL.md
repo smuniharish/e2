@@ -65,6 +65,16 @@ Covers the payroll process, controls, calculations, payslips, benefits administr
 | Backdated pay rise | Retro calculation with transparent payslip lines | Check pension and overtime impacts |
 | Provider vs in-house payroll | Provider for scale and compliance updates; in-house for control and complex rules | Provider oversight remains the employer's accountability |
 | Benefit invoice differs from enrolment | Pay the reconciled amount; dispute the rest | Avoid paying for leavers |
+| Employee working from another country or state | Confirm tax residence, social insurance coverage and host-country registration before the next run | Remote work can create employer obligations abroad; specialist advice required |
+| Death of an employee | Stop future runs; pay final amounts to the estate or lawful beneficiary as local law directs | Confirm local rules and the estate's authority before paying into the deceased's own account |
+
+## Recovery when a run fails part-way
+- **Bank file rejected or partially processed:** obtain the bank's accepted and rejected item list, reconcile it to the register, and pay only rejected items through an approved off-cycle to accounts already on file; never resubmit the whole file, which risks duplicate payment.
+- **Duplicate or wrong payment sent:** ask the bank to recall immediately (success is not guaranteed once funds are credited); then treat the remainder as an overpayment under the decision table. Payments to a fraudster's account are usually irreversible, so report to the bank, finance leadership and police or fraud authority as applicable and pay the employee correctly without waiting for recovery.
+- **Pay date will be missed:** tell affected employees before the pay date with the expected date and any hardship support; check whether late payment triggers statutory penalties or interest (jurisdiction-specific).
+- **Filing submitted with errors:** correct through the authority's amendment process rather than offsetting in a later period unless local rules permit it.
+- **Configuration change caused errors:** roll back to the last tested configuration, re-run affected employees in a test environment, and recalculate before the next live run.
+Record each incident in the error log with root cause and the control that failed.
 
 ## Core practices
 - **Must:** Pay wages regularly in legal tender or lawful means, inform workers of the particulars of their wages for each pay period, and permit deductions only under conditions prescribed by law, collective agreement or award - never to obtain or retain employment.

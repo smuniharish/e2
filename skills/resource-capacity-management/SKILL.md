@@ -93,6 +93,8 @@ A full-time analyst on 37.5 hours per week has 1,950 gross hours a year; netting
 ## Escalation and limitations
 Escalate persistent over-commitment, plans that require exceeding working-time or rest limits, wellbeing or safety concerns, discrimination risks in allocation, and hiring, contractor or outsourcing decisions to the designated authority with HR and legal input. Working-time rules vary by jurisdiction, sector, contract and collective agreement; confirm local rules with qualified advisers. Absence and health data are sensitive personal data.
 
+When an allocation decision fails part-way (a hire or contractor falls through, a key person leaves, a dependency slips), do not silently stretch the remaining people: re-run the demand versus capacity check for the affected skills and periods, re-apply the agreed priority order to decide what is deferred or descoped, tell the affected demand owners, and take any resulting change to commitments or working hours back to the designated authority.
+
 ## Expected output
 Supply model with assumptions; skills matrix; demand register; demand versus capacity heatmap by skill and period; utilisation and sustainability check including working-time compliance; gap options with cost, lead time and risk; allocation decisions; communicated assignments; monitoring dashboard; assumption review.
 

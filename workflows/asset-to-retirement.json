@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "asset-to-retirement",
   "title": "Asset to Retirement",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,12 @@
   "outcome": "Control asset lifecycle, utilization, condition, security, cost and safe retirement.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Asset management policy with asset classes in scope (physical, digital, financial, information)",
+    "Criticality scales for consequence and likelihood agreed with operations, safety and finance",
+    "Capitalisation threshold and depreciation policy under the applicable accounting framework",
+    "Acquisition record (purchase order, invoice, build record or licence) for the asset",
+    "Statutory inspection, calibration and environmental disposal obligations for the jurisdiction",
+    "Data classification of information the asset stores or processes"
   ],
   "roles": [
     {
@@ -47,79 +44,343 @@
     {
       "step": 1,
       "activity": "Define asset classes, owners, criticality and required inventory attributes.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Asset management lead with finance and operations",
+      "inputs": [
+        "Asset management policy",
+        "Criticality scales",
+        "Capitalisation policy"
+      ],
+      "outputs": [
+        "Asset class definitions",
+        "Criticality matrix",
+        "Required inventory attributes per class"
+      ],
+      "completion_criteria": "Each asset class has an owning role, a criticality rating method that a second assessor reproduces on a sample, and a mandatory attribute list covering tag, location, custodian, value, configuration, data classification and support end date where relevant.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P20D",
+        "escalate_to": "Process owner"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Acquire/register asset with provenance, value, configuration and warranty data.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Receiving function registers; finance confirms value and capitalisation",
+      "inputs": [
+        "Acquisition record",
+        "Delivery or build evidence",
+        "Warranty and licence terms"
+      ],
+      "outputs": [
+        "Asset register entry",
+        "Capitalisation decision"
+      ],
+      "completion_criteria": "The asset carries a unique tag, a register entry with every mandatory attribute for its class, provenance traced to the purchase order or build record, and a capitalise-or-expense decision recorded against the policy threshold.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 3,
+        "timeout": "P5D",
+        "escalate_to": "Asset management lead"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Assign custody, location, access, configuration and maintenance responsibility.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Asset owner assigns; custodian acknowledges",
+      "inputs": [
+        "Register entry",
+        "Criticality rating",
+        "Failure modes for critical assets"
+      ],
+      "outputs": [
+        "Custody record",
+        "Access assignment",
+        "Maintenance strategy and plan"
+      ],
+      "completion_criteria": "A named custodian has acknowledged custody and location, access is limited to the roles that need it, and critical assets have a maintenance strategy chosen per failure mode with intervals justified by P-F interval, failure data or statutory minimums.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Asset owner"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Monitor utilization, condition, vulnerabilities, depreciation and lifecycle cost.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Asset owner with maintenance planner, security operations and finance",
+      "inputs": [
+        "Work-order history",
+        "Condition and utilisation telemetry",
+        "Vulnerability scan results",
+        "Depreciation schedule",
+        "Discovery scans"
+      ],
+      "outputs": [
+        "Asset health and lifecycle cost report",
+        "Unknown or unowned asset list"
+      ],
+      "completion_criteria": "Utilisation, condition trend, open vulnerabilities, depreciation and cumulative lifecycle cost are reported per critical asset from work-order, telemetry and scan data, and discovery results are reconciled to the register with every unregistered or unowned asset assigned for resolution.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 2,
+        "timeout": "P7D",
+        "escalate_to": "Asset management lead"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "maintenance, patching, inspection or calibration is due"
+        },
+        {
+          "to": 6,
+          "when": "condition, risk, end-of-support or lifecycle cost crosses a review trigger"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Perform preventive maintenance, patching, inspection and calibration as applicable.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Maintenance technicians or contractors under permit; patching by platform team",
+      "inputs": [
+        "Maintenance plan",
+        "Permits to work and isolations",
+        "Patch releases",
+        "Calibration standards"
+      ],
+      "outputs": [
+        "Closed work orders with failure codes",
+        "Patch and calibration records",
+        "Statutory inspection certificates"
+      ],
+      "completion_criteria": "Due tasks are completed within their window under permits and isolation where required, work orders close with failure codes and findings, calibration is traceable to a reference standard, and statutory inspections are in date.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 2,
+        "timeout": "P3D",
+        "escalate_to": "Maintenance manager"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "asset returned to service and remains serviceable"
+        },
+        {
+          "to": 6,
+          "when": "failure, unrepairable condition, failed calibration or no further vendor support"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Assess repair, replace, upgrade, redeploy or retain using risk and total cost.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Asset owner prepares; budget holder decides",
+      "inputs": [
+        "Health and lifecycle cost report",
+        "Replacement options and quotes",
+        "Risk assessment"
+      ],
+      "outputs": [
+        "Lifecycle decision record"
+      ],
+      "completion_criteria": "Repair, replace, upgrade, redeploy and retain are compared on equivalent annual cost including downtime, risk and service effects, age alone is not the reason, and any deferral states the risk accepted and who accepted it.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P20D",
+        "escalate_to": "Budget holder"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "retain or repair decided"
+        },
+        {
+          "to": 3,
+          "when": "redeploy to a new owner, location or purpose"
+        },
+        {
+          "to": 7,
+          "when": "replace, upgrade with migration or dispose decided"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Plan continuity and migration before asset change or disposal.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Asset owner with continuity lead, records manager and dependent service owners",
+      "inputs": [
+        "Lifecycle decision",
+        "Dependency map",
+        "Legal hold register",
+        "Replacement asset"
+      ],
+      "outputs": [
+        "Decommission and migration plan",
+        "Data migration validation",
+        "Hold check result"
+      ],
+      "completion_criteria": "Dependent services and users are identified, the replacement is live and validated before shutdown, migrated data reconciles by counts and checksums, and the records manager confirms no legal hold or retention duty prevents disposal.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Business continuity lead"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "replacement validated and no hold applies"
+        },
+        {
+          "to": 6,
+          "when": "migration cannot be completed or a hold prevents disposal; revisit the lifecycle decision"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Sanitize data, revoke credentials, remove hazardous materials and dispose lawfully.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Disposal coordinator performs; information security verifies; licensed carrier for hazardous waste",
+      "inputs": [
+        "Decommission plan",
+        "Media inventory and data classification",
+        "Approved disposal vendors"
+      ],
+      "outputs": [
+        "Sanitization certificate",
+        "Access and credential revocation record",
+        "Waste transfer or disposal documentation"
+      ],
+      "completion_criteria": "Each storage medium is cleared, purged or destroyed by a method matched to its type and data sensitivity and verified by a second person, accounts, keys, certificates and licences tied to the asset are revoked, and hazardous items leave with a licensed carrier and transfer documentation.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Information security officer",
+        "compensation": "If an asset left custody unsanitized or with live credentials, recover or quarantine it, rotate the affected credentials and keys, assess it as a potential data incident, and keep the register entry in disposal-pending status until verified."
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Reconcile financial records and inventory; retain disposal evidence.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Fixed-asset accountant prepares; financial controller approves",
+      "inputs": [
+        "Disposal evidence",
+        "Register entry",
+        "Sale or scrap proceeds"
+      ],
+      "outputs": [
+        "Derecognition journal",
+        "Updated register status",
+        "Retained disposal evidence"
+      ],
+      "completion_criteria": "The derecognition journal and gain or loss on disposal are prepared and approved by different people, the register shows the asset as retired with the disposal certificate linked, and the fixed-asset subledger reconciles to the ledger for the period.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Financial controller"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "always"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Asset classification gate",
+      "criterion": "operations, safety and finance owners approve asset classes, owning roles, criticality scales and mandatory inventory attributes.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Asset management lead with financial controller",
+      "rationale": "Criticality drives maintenance spend and disposal controls; finance must agree classes that drive capitalisation.",
+      "conditions": "Required when the scheme is created or materially changed; registering assets in existing classes does not re-open this gate.",
+      "on_reject": 1
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
-      "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "gate": "Register completeness gate",
+      "criterion": "an automated check confirms each new entry has a unique tag, all mandatory attributes and a value that ties to the purchase order or build record.",
+      "after_step": 2,
+      "risk_tier": "low",
+      "approval_required": false,
+      "approver": "None; exceptions route to the asset management lead",
+      "rationale": "A deterministic data check; failing entries are held in draft and routed to a person, so no approval adds assurance.",
+      "conditions": "Applies to every new register entry; judgemental capitalisation exceptions go to finance outside this check.",
+      "on_reject": 2
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Lifecycle decision gate",
+      "criterion": "the budget holder approves repair, replace, upgrade, redeploy or retain on equivalent annual cost and risk, and any renewal deferral names the risk accepted.",
+      "after_step": 6,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Budget holder with asset owner; capital committee above delegated limits",
+      "rationale": "The decision commits capital or accepts operational and safety risk from an ageing asset.",
+      "conditions": "Like-for-like repairs within the maintenance budget for non-critical assets may be decided by the maintenance manager.",
+      "on_reject": 6
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Decommission readiness gate",
+      "criterion": "dependent service owners and the records manager confirm the replacement is validated, data has migrated and no legal hold blocks disposal.",
+      "after_step": 7,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Dependent service owner and records manager",
+      "rationale": "Decommissioning is hard to reverse; premature shutdown causes outages and destroying held information risks legal sanction.",
+      "conditions": "Applies to any asset that hosts data or supports a service; unused consumables with no data may skip it.",
+      "on_reject": 7
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Sanitization and disposal gate",
+      "criterion": "information security verifies sanitization independently of the performer, credentials are revoked and hazardous items have lawful transfer documentation.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Information security officer; environmental compliance lead for hazardous items",
+      "rationale": "Recoverable data on disposed media and unlawful waste transfer are irreversible once the asset leaves custody.",
+      "conditions": "Every asset with storage media or hazardous components; items without either need only the custody transfer record.",
+      "on_reject": 8
+    },
+    {
+      "gate": "Derecognition approval gate",
+      "criterion": "the financial controller approves the disposal journal and register retirement, prepared by someone else, and the subledger reconciles.",
+      "after_step": 9,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Financial controller",
+      "rationale": "Segregation between preparer and approver prevents misstatement or concealment of asset loss.",
+      "conditions": "Expensed items below the capitalisation threshold need only the register status change.",
+      "on_reject": 9
     }
   ],
   "specialist_skills": [
@@ -157,35 +418,38 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Discovery finds an asset not in the register -> quarantine network access for unknown digital assets, identify owner within the agreed time, register or remove -> asset management lead",
+    "Statutory inspection or calibration is overdue on a safety-relevant asset -> remove from service or apply documented interim controls until inspected -> maintenance manager",
+    "Critical vulnerability on an asset with no vendor patch -> isolate or apply compensating controls and open a lifecycle review at step 6 -> security operations lead",
+    "Asset lost or stolen -> report as security and finance incident, revoke credentials, write off through the derecognition gate with incident reference -> asset owner",
+    "Legal hold applies to an asset scheduled for disposal -> suspend disposal, preserve the media under chain of custody until counsel releases it -> records manager",
+    "Disposal vendor cannot provide a certificate -> treat media as unsanitized, recover or audit the vendor, and stop further shipments -> information security officer"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "reconcile discovery scans, work orders and the register and list discrepancies",
+      "compute utilisation, maintenance compliance, backlog and lifecycle cost from system data",
+      "draft repair-or-replace analyses with stated assumptions for owner review",
+      "flag assets nearing end of support, warranty or statutory inspection dates",
+      "prepare disposal checklists and register updates for approval"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "approve capital spend, renewal deferral or disposal",
+      "wipe, decommission or release an asset to a disposal vendor",
+      "revoke or reissue credentials outside a ticket approved by the system owner",
+      "post derecognition journals or change asset values",
+      "mark sanitization verified without the verifier's record"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "register entry history from acquisition to retirement",
+    "custody acknowledgements and transfers",
+    "maintenance, patching, calibration and statutory inspection records",
+    "lifecycle decisions with equivalent annual cost analysis and approver",
+    "decommission plan, migration validation and legal hold check",
+    "sanitization certificate with method, verifier and media identifiers",
+    "credential and licence revocation evidence",
+    "waste transfer documentation for hazardous items",
+    "approved derecognition journal and ledger reconciliation"
   ]
 }

@@ -123,6 +123,8 @@ Alarm rationalisation record: tag, description, cause, consequence of no action,
 - Operators ignore an alarm: check its false or nuisance rate, whether an action exists, and whether it floods with others.
 - Users build workarounds: treat them as requirements signals, not violations to punish.
 - Large spread in workload scores: look for subgroups (experience, shift, environment) before averaging.
+- Critical task fails in validation testing: do not argue the result away or retest the same design with coached users; analyse root cause, change the design (or the labelling and training only if design change is not practicable and the residual risk is accepted by the risk owner), update the risk file and repeat validation for the affected tasks.
+- An alarm rationalisation change increases missed events: revert through the management-of-change record, which should keep the previous setpoint and priority, then reassess.
 
 ## Security, reliability and performance
 Security controls (authentication, timeouts, lockouts) are interaction designs too: make them usable in the real environment, including emergencies, or people will bypass them. Response-time and reliability problems become human-factors problems when they create uncertainty about system state. Usability-test recordings contain personal data: obtain consent, minimise and protect them.

@@ -3,6 +3,7 @@ mod checks;
 mod export;
 mod governance;
 mod links;
+mod principles;
 mod score;
 mod sources;
 mod util;
@@ -73,6 +74,17 @@ enum Command {
         #[arg(long)]
         write: bool,
     },
+    /// List the claims, skills, references, workflows, evaluations, sectors, jurisdictions and principles that depend on a source
+    Impact {
+        #[arg(long)]
+        source: String,
+    },
+    /// Print a per-skill quality report (review status, Must claims, scenarios, references)
+    QualityReport {
+        /// Optional path for the JSON report
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
     /// Compare recorded source versions with live sources (read-only; never edits records)
     CheckFreshness {
         /// Contact remote sources (git ls-remote, HTTP HEAD)
@@ -104,6 +116,8 @@ enum Check {
     Freshness,
     Reviews,
     Audit,
+    Principles,
+    SkillReviews,
     Docs,
 }
 
@@ -171,6 +185,8 @@ fn run_check(root: &Path, check: Check) -> bool {
         Check::Freshness => governance::freshness(root),
         Check::Reviews => governance::reviews(root),
         Check::Audit => governance::audit(root),
+        Check::Principles => principles::run(root),
+        Check::SkillReviews => governance::skill_reviews(root),
         Check::Docs => governance::docs(root),
     }
 }
@@ -306,6 +322,14 @@ fn main() -> ExitCode {
                     ExitCode::FAILURE
                 }
             }
+        }
+        Command::Impact { source } => exit(governance::impact_report(
+            &root_or_exit(root, "impact"),
+            &source,
+        )),
+        Command::QualityReport { output } => {
+            let root = root_or_exit(root, "quality-report");
+            exit(governance::quality_report(&root, output.as_deref()))
         }
         Command::CheckFreshness {
             network,

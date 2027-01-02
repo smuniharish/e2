@@ -13,7 +13,7 @@ Freshness: verify primitive names and signatures against current language and ru
 | Bounded queue | `ArrayBlockingQueue` | buffered channel `make(chan T, n)` | `std::sync::mpsc::sync_channel(n)`, async runtime channels | `queue.Queue(maxsize=n)`, `asyncio.Queue(maxsize=n)` | custom or library | library or stream with highWaterMark |
 | Permits | `Semaphore` | buffered channel or `golang.org/x/sync/semaphore` | runtime semaphore (e.g. `tokio::sync::Semaphore`) | `threading.Semaphore`, `asyncio.Semaphore` | `std::counting_semaphore` (C++20) | library (p-limit style) |
 | Wait for condition | `Condition`, `CountDownLatch` | `sync.Cond` (rarely), channels, `sync.WaitGroup` | `Condvar`, `Barrier` | `threading.Condition`, `Event` | `std::condition_variable` | Promises |
-| Cancellation | `Future.cancel`, interrupts, structured task scopes (`StructuredTaskScope`, still a preview API as of JDK 27) | `context.Context` | dropping futures, `CancellationToken` in runtimes | `Task.cancel()`, `asyncio.TaskGroup` | `std::stop_token` (C++20) | `AbortController` / `AbortSignal` |
+| Cancellation | `Future.cancel`, interrupts, structured task scopes (`StructuredTaskScope`, a preview API across recent JDK releases; check your JDK's release notes before relying on it) | `context.Context` | dropping futures, `CancellationToken` in runtimes | `Task.cancel()`, `asyncio.TaskGroup` | `std::stop_token` (C++20) | `AbortController` / `AbortSignal` |
 
 Rules that apply everywhere:
 - Re-entrancy: Java intrinsic locks and `ReentrantLock` are re-entrant; Go, Rust and `threading.Lock` are not. Re-locking a non-re-entrant lock on the same thread deadlocks.

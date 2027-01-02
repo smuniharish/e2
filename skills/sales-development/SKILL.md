@@ -91,6 +91,8 @@ Compliance examples (jurisdiction-specific; confirm locally):
 ## Escalation and limitations
 Escalate to privacy or legal counsel before new jurisdictions, new data vendors, scraped sources, purchased lists or new channels; to compliance for sanctioned or restricted parties; to the sales leader when account ownership conflicts. This skill does not confirm that any campaign is lawful.
 
+If messages went to opted-out, objecting or non-consenting contacts (for example a suppression list failed to sync): pause the affected sequences in every sending tool, reconcile the authoritative suppression list to all tools, identify who was contacted and when, make no further contact with them, and report to privacy or legal counsel, who decide on any notification or reply. Record the cause and the control added before sequences resume.
+
 ## Expected output
 ICP and exclusion criteria, scored account list with provenance, research notes and problem hypotheses, outreach sequence with compliance checks, qualification records, handoff summaries and a weekly quality report.
 

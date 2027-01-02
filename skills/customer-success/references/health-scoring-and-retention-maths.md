@@ -12,7 +12,7 @@ Write one row per signal before building any score.
 | Adoption breadth | Leading | Share of purchased modules with meaningful use | Product events, contract | Weekly | Low = risk |
 | Onboarding milestones | Leading | Milestones met on time / planned | Onboarding plan | On milestone | Late = risk |
 | Unresolved high-priority issues | Leading | Open P1/P2 tickets older than target | Ticketing | Daily | Any = risk |
-| Escalations in last 90 days | Leading | Count at E2 or above | Ticketing | Daily | Higher = risk |
+| Escalations in last 90 days | Leading | Count at E2 or above (escalation levels as defined in `support-escalation-management`) | Ticketing | Daily | Higher = risk |
 | Sponsor engagement | Leading | Executive sponsor attended last business review; sponsor still employed | CRM notes | Per meeting | Lost sponsor = risk |
 | Payment behaviour | Leading | Invoices overdue beyond terms | Billing | Daily | Overdue = risk |
 | Survey response | Leading (weak) | Latest relationship survey score; note low response rates | Survey | Per survey | Low = risk |

@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Review win/loss, margin, payment behavior, adoption and expansion/renewal signals.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Opportunity qualification gate:** buyer-verifiable evidence supports problem, impact, authority path and timing, the contact's lawful basis and suppression status are recorded, restricted-party screening is clear, and disqualified leads carry a coded reason.
+- **Solution scope gate:** the fit-gap matrix classifies every customer requirement with evidence, must-have gaps are disclosed, delivery has confirmed effort and capacity, and any roadmap statement is approved by product management.
+- **Price and discount approval gate:** the quote's pocket price and margin are approved under the delegated approval matrix by someone other than the deal owner, payment terms are within credit policy, and revenue-recognition flags have been reviewed by accounting.
+- **Contract terms gate:** every clause outside the approved playbook fallback, uncapped exposure, data-processing term or non-standard security commitment is approved by counsel or the named risk owner, and the liability cap is compared with realistic worst-case loss.
+- **Signature and booking gate:** the version to be signed equals the approved version, the counterparty entity and both signatories hold authority, the credit limit covers the exposure, and the order is created from the accepted quote without re-keying.
+- **Credit note and write-off gate:** credit notes, payment plans, refunds and write-offs are approved within authority limits by someone who does not post cash receipts, with root cause recorded and refund bank details verified through a known contact.
 
 ## Specialist skills to load
 - `sales-development`
@@ -73,7 +74,14 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Unqualified pipeline; unauthorized discounts; scope ambiguity; contract leakage; handoff loss; revenue recognition assumptions.
+- **Unqualified pipeline:** stages record seller activity rather than buyer evidence; require quoted evidence per qualification criterion.
+- **Outreach without lawful basis:** purchased or scraped contacts are sequenced and opt-outs are not propagated; keep one authoritative suppression list synced to every tool.
+- **Unauthorized discounts:** sellers approve their own concessions or split deals to stay under thresholds; route on pocket price and aggregate concessions per customer and period.
+- **Scope ambiguity:** proposals promise capabilities the fit-gap did not evidence; only approved, labelled roadmap statements and documented assumptions reach the customer.
+- **Contract leakage:** signed terms differ from approved terms or obligations have no owner; compare final against approved draft and register obligations before signature.
+- **Handoff loss:** commitments made during the sale never reach delivery or billing; create orders from the accepted quote and review the handoff package with delivery.
+- **Revenue recognition assumptions:** free periods, options or bundles are booked without accounting review; flag them at quoting and resolve before booking.
+- **Collecting disputed amounts:** dunning continues on items under valid dispute; pause collection per item and fix the billing, delivery or pricing root cause.
 
 
 ## Agent and automation boundaries

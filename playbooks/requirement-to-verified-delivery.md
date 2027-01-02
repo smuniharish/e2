@@ -34,11 +34,11 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Monitor outcomes and manage changes through controlled baselines.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Requirements baseline gate:** every in-scope requirement has a unique identifier, a single verifiable statement, a source, a priority and acceptance criteria including negative and boundary cases; quality requirements are quantified; and conflicts are resolved by the decision owner.
+- **Design and risk gate:** architecture decisions and work packages trace to the baseline, each requirement has an assigned verification method, and security, privacy, safety and change-impact risks have treatments or named acceptors.
+- **Verification evidence gate:** the traceability matrix shows passing evidence by the assigned method for every must requirement, with failures and untested requirements listed by identifier.
+- **Stakeholder acceptance gate:** validation in representative user and operational contexts is complete, and the accountable acceptor, independent of the implementers, accepts the solution with known limitations and approved deviations recorded.
+- **Operational transition gate:** the production change is authorised by the change authority with a tested backout, and the receiving service owner acknowledges the handover of runbooks, monitoring, support model and open defects.
 
 ## Specialist skills to load
 - `requirements-engineering`
@@ -69,7 +69,14 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Unverifiable requirements; traceability theater; testing components but not integration; unapproved scope changes.
+- **Unverifiable requirements:** quality words such as fast or secure reach acceptance unquantified; give each a scale, meter and target before the baseline.
+- **Solution masquerading as requirement:** a stakeholder's proposed design is baselined as a need; record the goal and keep the design as an option.
+- **Missing stakeholders:** operators, support, security, accessibility or affected users are consulted late; map them at step 1.
+- **Traceability theater:** a matrix exists but links are stale or one-directional; regenerate it from the baseline and test results at each gate.
+- **Testing components but not integration:** units pass while interfaces fail; verify each interface on both sides and validate the integrated solution.
+- **Verification mistaken for validation:** the system meets the specification but not the user need; validate with real users and operators in representative conditions.
+- **Unapproved scope changes:** work proceeds on requests outside the baseline; route every change through impact analysis and the change authority.
+- **Self-acceptance:** the team that built the solution signs its acceptance; keep the acceptor independent of the implementers.
 
 
 ## Agent and automation boundaries

@@ -67,9 +67,11 @@ Facility layout and dimensions; storage media (pallet racking, shelving, flow ra
 - **Re-slotting**: re-slot when the share of picks from the best locations drops materially; move a limited number of SKUs per week to avoid disruption.
 - **Automation**: justify on measured volumes and labour cost, and plan for peaks, failure modes and maintenance; validate any automated equipment or slotting change in the physical environment.
 - Do not optimise throughput at the expense of worker safety, product integrity or traceability.
+- Picker-level data from scanners, voice, wearables or vehicle telematics is personal data: use it in aggregate for process design, and route individual performance monitoring or disciplinary use to HR and privacy review (rules are jurisdiction-specific and may require worker consultation).
+- Separate duties for stock adjustments: the person who counts does not approve their own adjustment, and write-offs above a set value need finance approval.
 
 ## Core practices
-- **Must:** Identify items, pallets, locations and shipments with standard unique identifiers and record each receipt, move, pick and dispatch as a scanned event so stock and shipments can be traced across partners.
+- **Must:** Identify items, pallets, locations and shipments with standard unique identifiers and record receipt and dispatch (and internal moves where traceability or stock accuracy needs them) as scanned events.
 - **Must:** Define warehouse processes, responsibilities and quality objectives, keep evidence of their operation, treat errors and damage as nonconformities with root-cause corrective action, and improve continually.
 - **Should:** Treat the warehouse as part of the end-to-end fulfilment process with explicit inputs from purchasing and transport and outputs to customers, carriers and finance.
 - **Should:** Design layout, slotting, picking and replenishment with quantitative models of travel, space and labour, using order history rather than rules of thumb alone.

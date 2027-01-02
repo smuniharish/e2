@@ -2,7 +2,7 @@
 
 This reference explains, at a conceptual level, how the major functional-safety frameworks scale rigour to risk, how a safety case is argued, and what independence and tool qualification mean. It is orientation for engineers and agents, **not** a substitute for the standards themselves, which are paywalled and must be read in the edition required by the project, nor for qualified safety assessors. Numeric bands below are reproduced from general professional knowledge and must be checked against the governing edition.
 
-Freshness: the generic functional-safety standard's third edition is being published in parts (late 2026) and replaces the 2010 edition; the automotive standard's 2018 edition is current with a third edition at draft international standard ballot; the airborne software guidance is the 2011 edition with its supplements; last reviewed 2026-12. Always confirm which edition the contract, regulator or certification basis names.
+Freshness: the generic functional-safety standard's third edition was at final draft (FDIS) stage in late 2026, with publication forecast for early 2027, and will replace the 2010 edition; the automotive standard's 2018 edition is current with a third edition at draft international standard ballot; the airborne software guidance is the 2011 edition with its supplements; last reviewed 2026-12. Always confirm which edition the contract, regulator or certification basis names.
 
 ## 1. How the frameworks scale rigour
 

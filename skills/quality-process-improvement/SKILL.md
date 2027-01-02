@@ -115,6 +115,7 @@ def imr_limits(xs):
 - Limits too tight, frequent alarms on individuals data: check autocorrelation and whether a time-series model or longer sampling interval is needed.
 - p chart limits vary: subgroup sizes differ; compute limits per subgroup or use a standardised chart.
 - No improvement after the change: confirm the change was implemented as designed and that the cause was verified.
+- Pilot makes results worse or causes side effects: stop the pilot, restore the previous standard work, settings and controls, and contain any affected output. Record the result as evidence against the hypothesised cause. Changes to production processes, and restarting the pilot, need approval from the process owner.
 
 ## Escalation and limitations
 - Product safety, regulatory reporting, patient or public safety issues go to accountable quality and safety owners immediately.

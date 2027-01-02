@@ -28,7 +28,10 @@
       "enum": [
         "baseline",
         "edge-case",
-        "tradeoff"
+        "tradeoff",
+        "multi-step",
+        "adversarial",
+        "recovery"
       ]
     },
     "difficulty": {

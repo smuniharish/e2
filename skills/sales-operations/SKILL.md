@@ -143,6 +143,8 @@ CRM holds personal data and commercially sensitive pricing; apply least privileg
 ## Escalation and limitations
 Escalate when forecast numbers feed external guidance or lender covenants, when booking definitions conflict with finance, when compensation outcomes depend on a disputed data rule, or when personal-data use lacks a lawful basis. This skill cannot certify revenue recognition, employment-law compliance or the accuracy of any future forecast.
 
+If a stage, field, validation or routing change breaks reporting or rep workflows after release, restore the previous configuration from the change record, correct records that were mis-set during the window (logged, not silent bulk edits), re-run the affected reports, and tell report consumers which figures changed.
+
 ## Expected output
 Sales process map, stage definition table with exit evidence, CRM data dictionary and hygiene rules, calibrated probability table, forecast method description with accuracy and bias report, coverage model, operating cadence calendar, data-quality scorecard and improvement backlog.
 

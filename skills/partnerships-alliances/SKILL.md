@@ -93,6 +93,15 @@ Competition-law examples (jurisdiction-specific; confirm locally):
 - No exit path -> optimism at signing -> transition and data clauses from the start.
 - Channel conflict -> direct sellers penalised on partner deals -> rules of engagement and neutral compensation.
 
+## Edge cases and recovery
+- Partner is also a competitor in another segment (coopetition): treat the relationship as horizontal for information exchange even if the resale agreement is vertical; use clean teams for pricing and roadmap data.
+- Red flag found after signature (unexplained commission request, payment to a third country account, undisclosed public-official link, sanctions hit): suspend new registrations, funds and payments to the partner, preserve records, and escalate to compliance and legal before any customer or partner communication. Payments already made and data already shared cannot be undone; recovery is through contract remedies, audit rights and notification duties.
+- Partner insolvency, acquisition by a competitor or loss of a key certification: invoke the transition plan, confirm who supports affected customers, and re-check data-processing roles before continuing data flows.
+- Pilot misses its exit criteria: end or reshape it as agreed rather than extending it indefinitely; record what was learned against the thesis.
+
+## Human approval points
+Signing or materially amending an agreement, granting exclusivity, approving market development funds or rebates above delegated limits, onboarding an intermediary that deals with public bodies, and terminating a partner all require the named human authority (executive sponsor with legal; finance for economics; compliance for intermediaries). The agent prepares the analysis and issue list; it does not commit the organisation.
+
 ## Escalation and limitations
 Escalate to legal for any exclusivity, pricing restriction, competitor cooperation, IP or data-sharing term; to compliance for intermediaries, public-sector involvement and sanctions; to finance for margin, funding and revenue-recognition questions; to executive sponsors for strategic alliances and exits. This skill does not provide legal opinions on competition or anti-bribery law.
 

@@ -55,11 +55,12 @@ Signed contract or statement of work and amendments; billing model, rate card, c
 | Fixed fee with costs overrunning | Update estimate to complete; recompute progress and margin; finance assesses loss provision |
 | Customer pays in advance | Contract liability until performance; release as performed |
 | Expenses: pass-through vs marked up | Follow contract; disclose mark-ups where required; keep receipts per contract and policy |
+| Invoice issued in error (wrong amount, customer, period or tax) | Never edit or delete an issued invoice; issue an approved credit note referencing it and re-issue a corrected invoice; tax specialists confirm the tax correction; record the root cause |
 | Choosing billing model at proposal | T&M for uncertain scope; fixed fee when scope is clear and the supplier controls delivery risk; milestones tied to verifiable outputs; caps protect customers but shift risk |
 
 ## Core practices
-- **Must:** Report project financial information (billing, WIP, margin) that is relevant and faithfully represented - complete, neutral, accurate and verifiable from contract and source records.
-- **Must:** Align billing with the contract revenue model: identify performance obligations, determine and allocate the transaction price including variable consideration, recognise revenue as obligations are satisfied using a progress measure that depicts performance, and present contract assets and liabilities.
+- **Must:** Report project financial information (billing, WIP, margin) that is relevant and faithfully represented - complete, neutral and free from error - and verifiable from contract and source records.
+- **Must:** Keep billing reconcilable to the contract revenue model: identify performance obligations, determine and allocate the transaction price including variable consideration, recognise revenue as obligations are satisfied using a progress measure that depicts performance, and present differences between billing and revenue as contract assets or liabilities.
 - **Should:** Manage project cost, schedule and scope with baselines, earned-value or equivalent performance measures, and formal change control.
 - **Should:** Run billing as a defined order-to-cash process with documented controls, roles, cut-off and performance measures.
 

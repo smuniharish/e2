@@ -32,7 +32,7 @@ Freshness: written against the Redis Open Source documentation (8.x) and Valkey 
 - Eviction is approximate: the server samples `maxmemory-samples` keys (default 5) per eviction; larger samples improve accuracy at CPU cost.
 - `volatile-*` policies only evict keys with TTLs; if none qualify, writes fail as with `noeviction`.
 - Watch `evicted_keys` rate and `keyspace_misses`; rising evictions with a falling hit ratio means the cache is undersized or the TTL set is wrong.
-- Large frees block unless asynchronous: `UNLINK`, `FLUSHALL ASYNC`, and `lazyfree-lazy-eviction`, `lazyfree-lazy-expire`, `lazyfree-lazy-server-del`, `lazyfree-lazy-user-del`, `lazyfree-lazy-user-flush` and `replica-lazy-flush` (all default `no` in Redis Open Source 8.x, so enable them deliberately).
+- Large frees block unless asynchronous: `UNLINK`, `FLUSHALL ASYNC`, and `lazyfree-lazy-eviction`, `lazyfree-lazy-expire`, `lazyfree-lazy-server-del`, `lazyfree-lazy-user-del`, `lazyfree-lazy-user-flush` and `replica-lazy-flush` (all default `no` in Redis Open Source 8.x, so enable them deliberately). Valkey 8.0 changed the lazyfree defaults to `yes`, so check the effective values with `CONFIG GET lazyfree*` when moving between the two.
 
 ### Fragmentation
 - Causes: deleting or shrinking many values of mixed sizes; allocator cannot return pages.

@@ -65,7 +65,7 @@ Rating findings: tie each rating level to explicit impact and likelihood descrip
 ## Core practices
 - **Must:** Operate the audit function under a board-approved mandate with organisational independence and individual objectivity, plan engagements against risk, gather sufficient and reliable evidence, communicate results and monitor management's action plans to closure.
 - **Must:** Treat assessment of risk as an explicit cycle so that audit planning, scoping and finding ratings reflect context, likelihood, consequence and the effectiveness of existing treatments.
-- **Must:** When sampling, define the population and objective first, set tolerable and expected deviation rates and acceptable sampling risk, give every item a chance of selection, treat untestable items as deviations and evaluate both the rate and the nature of deviations.
+- **Must:** When sampling, define the population and objective first, set tolerable and expected deviation rates and acceptable sampling risk, give every item a chance of selection, treat items that cannot be tested by planned or alternative procedures as deviations unless a documented reason justifies otherwise, and evaluate both the rate and the nature of deviations.
 - **Should:** Evaluate internal control across all components - environment, risk assessment, control activities, information and communication, and monitoring - rather than testing isolated transactions only.
 - **Should:** Keep first-line ownership, second-line oversight and third-line assurance distinct so that auditors never design, operate or own the controls they assess, and report directly to the governing body.
 

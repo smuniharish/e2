@@ -56,7 +56,7 @@ Use the simplest process that meets control and service outcomes. Human approval
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Assess fraud risk explicitly in procure-to-pay and deploy preventive controls (master-data verification, matching, segregation, dual payment release) supported by detective monitoring, with deficiencies reported promptly.
 - **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.
@@ -83,6 +83,7 @@ Use the simplest process that meets control and service outcomes. Human approval
 - Unreconciled GR/IR growing -> receipts not recorded or invoices not matched -> monthly GR/IR review with buyers.
 - Payment file edited after approval -> protected file generation and hash comparison.
 - Wrong tax or entity -> invoice addressed to a different group entity -> entity validation at capture.
+- Payment sent in error (wrong payee, amount or a duplicated run) -> treat a settled payment as irreversible by the payer: request a bank recall immediately, ask the supplier for a refund or credit, hold further payments to that payee until resolved, and post correcting entries with an audit trail rather than deleting or editing the original records. Errors caught before bank release are recoverable by cancelling the proposal and regenerating the file.
 
 ## Escalation and limitations
 Escalate suspected payment fraud immediately to treasury and the bank (recall requests are time-critical), to the fraud/ethics channel and security; escalate sanctions hits to compliance; escalate tax-code uncertainty and supplier-finance classification to qualified reviewers. This skill cannot confirm a supplier's legitimacy beyond the evidence available, nor give tax or legal conclusions.

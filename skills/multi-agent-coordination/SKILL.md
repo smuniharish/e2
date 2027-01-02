@@ -84,6 +84,7 @@ A concise coordination decision; rationale for one-agent or multi-agent executio
 ## Reference files
 
 - [Decomposition, ownership and handoffs](references/decomposition-and-handoffs.md) - parallelisation decision table, decomposition methods, file ownership tables, task contract and handoff report templates, verification of subagent output and when not to parallelise.
+- [A2A agent interoperability](references/a2a-agent-interoperability.md) - when to use the Agent2Agent protocol, core concepts, relationship to MCP, trust boundaries, failure modes and verification.
 
 ## Interaction with other skills
 

@@ -148,6 +148,7 @@ Detailed procedures are in the reference files.
 - Lost updates -> value read in one statement and written in another under read committed -> atomic update or `FOR UPDATE`.
 - PITR impossible -> only `pg_dump` taken, or WAL archive gaps -> base backup plus monitored archiving.
 - Cannot add unique constraint on partitioned table -> unique keys must include the partition key -> redesign key or enforce uniqueness differently.
+- Migration fails part-way -> some steps committed, others not -> each expand step must be safe to leave in place and re-run idempotently (`IF NOT EXISTS`, check `indisvalid`); `DROP COLUMN`, `DROP TABLE`, `TRUNCATE` and in-place backfills that overwrite values are irreversible without a restore, so run them only in the contract phase after the new path is proven and a restorable backup exists.
 
 ## Troubleshooting
 - High `shared_blks_read` relative to `shared_blks_hit`: working set exceeds cache or the plan scans too much; look for sequential scans on large tables and missing selective indexes.

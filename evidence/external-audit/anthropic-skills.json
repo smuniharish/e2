@@ -10,7 +10,27 @@
     "root_licence_files": [],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": true,
-    "notes": "Per-folder licences vary; no files, scripts or assets imported."
+    "notes": "Per-folder licences vary; no files, scripts or assets imported.",
+    "nested": [
+      "skills/academy-guide/LICENSE.txt",
+      "skills/algorithmic-art/LICENSE.txt",
+      "skills/brand-guidelines/LICENSE.txt",
+      "skills/canvas-design/LICENSE.txt",
+      "skills/claude-api/LICENSE.txt",
+      "skills/discernment-nudge/LICENSE.txt",
+      "skills/docx/LICENSE.txt",
+      "skills/frontend-design/LICENSE.txt",
+      "skills/internal-comms/LICENSE.txt",
+      "skills/mcp-builder/LICENSE.txt",
+      "skills/pdf/LICENSE.txt",
+      "skills/pptx/LICENSE.txt",
+      "skills/skill-creator/LICENSE.txt",
+      "skills/slack-gif-creator/LICENSE.txt",
+      "skills/theme-factory/LICENSE.txt",
+      "skills/web-artifacts-builder/LICENSE.txt",
+      "skills/webapp-testing/LICENSE.txt",
+      "skills/xlsx/LICENSE.txt"
+    ]
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -77,7 +97,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: A general visual-composition method for balancing hierarchy, spacing, palette, and final-artifact inspection.",
       "e2_references": [],
-      "evidence": "Read full body: Design Philosophy, Subtle Reference, Canvas Creation, Final Step, Multi-Page Option; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: Design Philosophy, Subtle Reference, Canvas Creation, Final Step, Multi-Page Option; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Visual artefacts produced by agents need a repeatable composition and self-inspection method.",
+      "acceptance_criteria": [
+        "human-factors-engineering gains a visual composition checklist covering hierarchy, spacing and palette",
+        "The checklist requires rendering and inspecting the final artefact before delivery",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "human-factors-engineering"
+      ],
+      "owner_role": "Design lead"
     },
     {
       "path": "skills/claude-api/SKILL.md",
@@ -110,7 +141,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: A calibrated post-answer prompt to scrutinize concrete assumptions, evidence, and unknown user context.",
       "e2_references": [],
-      "evidence": "Read full body: Why, When to offer, When not to, Writing the prompts, Output format; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: Why, When to offer, When not to, Writing the prompts, Output format; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Prompting users to scrutinise assumptions reduces over-reliance on agent answers.",
+      "acceptance_criteria": [
+        "ai-solution-selection describes a calibrated post-answer prompt naming concrete assumptions and unknowns",
+        "Guidance states when the nudge is omitted to avoid noise",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "ai-solution-selection"
+      ],
+      "owner_role": "AI product lead"
     },
     {
       "path": "skills/doc-coauthoring/SKILL.md",
@@ -126,7 +168,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: A staged co-authoring flow, context gathering, section-by-section iteration, and reader testing with an unfamiliar reader.",
       "e2_references": [],
-      "evidence": "Read full body: When to Offer, Stages 1–3, Final Review, Tips for Effective Guidance; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: When to Offer, Stages 1–3, Final Review, Tips for Effective Guidance; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Staged co-authoring with reader testing produces documents that work for their real audience.",
+      "acceptance_criteria": [
+        "humanized-writing documents a staged flow: context gathering, section iteration and reader testing",
+        "Reader testing uses a reader without prior context and records gaps found",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "humanized-writing",
+        "business-analysis"
+      ],
+      "owner_role": "Documentation lead"
     },
     {
       "path": "skills/docx/SKILL.md",
@@ -141,7 +195,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: DOCX-specific operations, tracked-change integrity, package validation, and visual rendering checks.",
       "e2_references": [],
-      "evidence": "Read full body: creation, editing, verification, tracked changes, comments, dependencies; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: creation, editing, verification, tracked changes, comments, dependencies; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Editing Word files without breaking tracked changes or package validity is a common agent task.",
+      "acceptance_criteria": [
+        "document-record-management covers tracked-change integrity and package validation for DOCX",
+        "A render-and-inspect check is required before delivery",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "document-record-management"
+      ],
+      "owner_role": "Document management lead"
     },
     {
       "path": "skills/frontend-design/SKILL.md",
@@ -157,7 +222,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: A distinctiveness-focused design-planning pass, anti-template critique, and practical interface-copy guidance.",
       "e2_references": [],
-      "evidence": "Read full body: Ground designs, Design principles, Process, Restraint and self-critique, More on writing; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: Ground designs, Design principles, Process, Restraint and self-critique, More on writing; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Generic template output weakens product quality; a design-planning pass counters it.",
+      "acceptance_criteria": [
+        "frontend-engineering adds a design-planning step with an anti-template critique",
+        "Interface copy guidance is included and checked against accessibility-engineering",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "frontend-engineering",
+        "accessibility-engineering"
+      ],
+      "owner_role": "Frontend lead"
     },
     {
       "path": "skills/internal-comms/SKILL.md",
@@ -173,7 +250,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Selecting a communication format and consulting audience-specific examples before drafting.",
       "e2_references": [],
-      "evidence": "Read full body: When to use, How to use, Keywords; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: When to use, How to use, Keywords; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Routine internal updates are frequent and benefit from fixed, audience-matched formats.",
+      "acceptance_criteria": [
+        "corporate-communications provides formats for progress updates, newsletters and FAQ answers",
+        "Format selection by audience is documented with examples",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "corporate-communications",
+        "humanized-writing"
+      ],
+      "owner_role": "Internal communications lead"
     },
     {
       "path": "skills/mcp-builder/SKILL.md",
@@ -205,7 +294,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: PDF-specific extraction, OCR, form, merge/split, metadata, protection, and rendering workflows.",
       "e2_references": [],
-      "evidence": "Read full body: Overview, Quick Start, Python Libraries, Command-Line Tools, Common Tasks, Quick Reference; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: Overview, Quick Start, Python Libraries, Command-Line Tools, Common Tasks, Quick Reference; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "PDF extraction and generation errors silently corrupt records and outputs.",
+      "acceptance_criteria": [
+        "document-record-management covers extraction, OCR, forms, merge and split, and metadata",
+        "Rendered pages are inspected before delivery",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "document-record-management"
+      ],
+      "owner_role": "Document management lead"
     },
     {
       "path": "skills/pptx/SKILL.md",
@@ -221,7 +321,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: PowerPoint-specific structured decks, OOXML-safe edits, slide narrative, template handling, and schema plus visual QA.",
       "e2_references": [],
-      "evidence": "Read full body: PPTX workflow, scripts, pptxgenjs gotchas, structured decks, editing/templates, deck flow, design ideas; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: PPTX workflow, scripts, pptxgenjs gotchas, structured decks, editing/templates, deck flow, design ideas; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Slide decks are a common deliverable and break easily when OOXML is edited unsafely.",
+      "acceptance_criteria": [
+        "A reference covers slide narrative, template handling and OOXML-safe edits",
+        "Schema validation and visual QA are required before delivery",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "human-factors-engineering",
+        "humanized-writing"
+      ],
+      "owner_role": "Communications lead"
     },
     {
       "path": "skills/skill-creator/SKILL.md",
@@ -264,7 +376,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: A consent-based process for previewing and applying a consistent visual theme.",
       "e2_references": [],
-      "evidence": "Read full body: Purpose, Usage Instructions, Themes Available, Theme Details, Application Process, Create your Own Theme; E2 check: skills/README.md catalogue only"
+      "evidence": "Read full body: Purpose, Usage Instructions, Themes Available, Theme Details, Application Process, Create your Own Theme; E2 check: skills/README.md catalogue only",
+      "priority": "P3",
+      "why_it_matters": "Consistent, user-approved theming avoids rework on visual artefacts.",
+      "acceptance_criteria": [
+        "human-factors-engineering describes previewing a theme and obtaining consent before applying it",
+        "Theme tokens are applied consistently across the artefact",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "human-factors-engineering"
+      ],
+      "owner_role": "Design lead"
     },
     {
       "path": "skills/web-artifacts-builder/SKILL.md",
@@ -326,5 +449,17 @@
       "e2_references": [],
       "evidence": "Read full body: frontmatter and placeholder instruction heading; E2 check: skills/README.md catalogue only"
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "complete",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "needs-human-review",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

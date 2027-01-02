@@ -12,7 +12,8 @@
     ],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": false,
-    "notes": "Permissive; concepts only, nothing reproduced."
+    "notes": "Permissive; concepts only, nothing reproduced.",
+    "nested": []
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -37,11 +38,12 @@
         "multi-agent-coordination"
       ],
       "existing_coverage": "partial",
-      "missing_coverage": "Same gaps as the main security-audit skill (finding contract with crossed boundary, needs-validation without severity, sandbox controls for target execution, threat-model file as data, coverage ledger honesty, budget reservation for verification); additionally: write each verified record as soon as accepted so an interrupted run keeps decided results, and pass agent prompts by file reference rather than copying shared text.",
-      "decision": "covered-by-existing",
-      "rationale": "Near-duplicate of skills/security-audit/SKILL.md kept as a benchmark variant; integrate once via the main file rather than separately. No new safety concerns.",
+      "missing_coverage": "No capability beyond the main security-audit record. The only variant-specific idea is writing each verified finding record as soon as it is accepted so an interrupted run keeps decided results; this belongs with the main record's coverage-ledger follow-up.",
+      "decision": "duplicate-or-superseded",
+      "rationale": "Content inspection shows this is a reduced benchmark variant of skills/security-audit/SKILL.md in the same repository: it restates, in condensed wording, the operating modes, universal execution safety, write isolation, coverage and prior runs, core principles (boundary and result, bounded local evidence, priority versus certainty, repository threat model, smallest source fix) and workflow with fewer phases. The main file is recorded as integrated via skills/secure-code-review/references/finding-contract-and-coverage.md; tracking the variant separately would double-count the same method.",
       "e2_references": [],
-      "evidence": "Read full body: Operating modes, Platform terminology, Universal execution safety, Full audit setup, Write isolation (inline promotion steps), Full audit planning, Coverage and prior runs, Run profiles and scope, Cost budget, Core principles, Full audit workflow, Anti-patterns (11 items). E2 check: same greps as main security-audit record (skills/secure-code-review SKILL.md for severity/false positive; cross-skill grep for coverage ledger, needs-validation, sandbox controls)."
+      "evidence": "Content inspection: read bench/audit-variants/lean/SKILL.md at ff8913ca9000; compared with skills/security-audit/SKILL.md at the same commit in the same repository",
+      "superseded_by": "skills/security-audit/SKILL.md"
     },
     {
       "path": "skills/security-audit/SKILL.md",
@@ -60,5 +62,17 @@
       ],
       "evidence": "Read full body: Choose a workflow (workflow cost table, decision order), Operating modes, Platform terminology, Universal execution safety, Six-phase audit setup, Write isolation, Promotion procedure, Target text in agent prompts, Six-phase audit planning, Coverage and prior runs, Run profiles and scope, Cost budget, Core principles (boundary and result, bounded local evidence, source visibility, priority vs certainty, threat model, org context file, smallest fix), Six-phase audit workflow, Anti-patterns. E2 check: grep 'variant analysis|coverage ledger|needs.validation' (no security hits); grep sandbox/trust boundary/severity/false positive in skills/secure-code-review; grep 'no external network|disposable container|dummy principal|independent verif|second check' across skills."
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "complete",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "complete",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

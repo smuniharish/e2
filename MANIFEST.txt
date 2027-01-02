@@ -3,6 +3,8 @@
 .github/workflows/source-review.yml
 .github/workflows/validate.yml
 .gitignore
+.gitleaks.toml
+.gitleaksignore
 adapters/claude-code/README.md
 adapters/codex/README.md
 adapters/generic/README.md
@@ -17,6 +19,8 @@ AGENTS.md
 assets/e2-logo-1024.png
 assets/e2-logo-512.png
 audit/gap-register.json
+audit/skill-quality-rubric.json
+audit/skill-reviews.json
 audit/technology-coverage.json
 Cargo.lock
 Cargo.toml
@@ -26,7 +30,9 @@ compatibility/README.md
 compatibility/results-template.json
 compatibility/scenarios.jsonl
 CONTRIBUTING.md
+deny.toml
 evaluations/pilot-2026-12.md
+evaluations/principle-scenarios.jsonl
 evaluations/process-scenarios.jsonl
 evaluations/README.md
 evaluations/rubric.yaml
@@ -73,6 +79,7 @@ evidence/external-audit/openai-plugins.json
 evidence/external-audit/openai-skills.json
 evidence/external-audit/vercel-agent-skills.json
 evidence/external-coverage-matrix.json
+evidence/external-discovery.json
 evidence/hardware-robotics-manufacturing.md
 evidence/human-factors-method.md
 evidence/network-and-cryptography.md
@@ -118,6 +125,26 @@ playbooks/requirement-to-verified-delivery.md
 playbooks/risk-to-control-assurance.md
 playbooks/ROLE_CARDS.md
 playbooks/SELECTION.md
+playbooks/semantics/asset-to-retirement.json
+playbooks/semantics/change-to-adoption.json
+playbooks/semantics/contract-to-obligation.json
+playbooks/semantics/customer-issue-to-resolution.json
+playbooks/semantics/data-to-decision.json
+playbooks/semantics/hire-to-retire.json
+playbooks/semantics/idea-to-product-launch.json
+playbooks/semantics/incident-to-restoration.json
+playbooks/semantics/knowledge-to-capability.json
+playbooks/semantics/lead-to-cash.json
+playbooks/semantics/order-to-fulfillment.json
+playbooks/semantics/plan-to-produce.json
+playbooks/semantics/portfolio-to-project-delivery.json
+playbooks/semantics/procure-to-pay.json
+playbooks/semantics/record-to-report.json
+playbooks/semantics/requirement-to-verified-delivery.json
+playbooks/semantics/risk-to-control-assurance.json
+playbooks/semantics/service-design-to-operation.json
+playbooks/semantics/strategy-to-execution.json
+playbooks/semantics/supplier-to-performance.json
 playbooks/service-design-to-operation.md
 playbooks/strategy-to-execution.md
 playbooks/supplier-to-performance.md
@@ -131,6 +158,7 @@ principles/explicit-contracts.md
 principles/failures-are-normal.md
 principles/human-oversight-for-high-impact.md
 principles/incentives-shape-behavior.md
+principles/index.json
 principles/least-privilege.md
 principles/measure-before-optimizing.md
 principles/metrics-need-definitions.md
@@ -182,6 +210,7 @@ skills/accounts-payable/references/duplicate-and-fraud-analytics.md
 skills/accounts-payable/SKILL.md
 skills/accounts-receivable/references/collections-and-credit-loss.md
 skills/accounts-receivable/SKILL.md
+skills/agent-engineering/references/agent-observability-and-feedback.md
 skills/agent-engineering/references/architecture-patterns.md
 skills/agent-engineering/references/change-hygiene.md
 skills/agent-engineering/references/mcp-tool-servers.md
@@ -194,6 +223,7 @@ skills/ai-solution-selection/SKILL.md
 skills/algorithm-engineering/references/algorithm-families-and-benchmarking.md
 skills/algorithm-engineering/references/data-structure-selection.md
 skills/algorithm-engineering/SKILL.md
+skills/api-engineering/references/api-gateways.md
 skills/api-engineering/references/http-api-conventions.md
 skills/api-engineering/references/versioning-and-compatibility.md
 skills/api-engineering/SKILL.md
@@ -320,12 +350,14 @@ skills/disaster-recovery-engineering/references/dr-runbook-reference.md
 skills/disaster-recovery-engineering/SKILL.md
 skills/distributed-systems/references/consistency-and-delivery.md
 skills/distributed-systems/references/coordination-and-failure.md
+skills/distributed-systems/references/message-brokers-and-queues.md
 skills/distributed-systems/SKILL.md
 skills/document-record-management/references/legal-hold-and-migration.md
 skills/document-record-management/references/retention-schedule-and-disposition.md
 skills/document-record-management/SKILL.md
 skills/domain-driven-design/references/strategic-and-tactical-patterns.md
 skills/domain-driven-design/SKILL.md
+skills/dotnet-engineering/references/aspnet-core.md
 skills/dotnet-engineering/references/patterns-and-troubleshooting.md
 skills/dotnet-engineering/references/runtime-async-diagnostics.md
 skills/dotnet-engineering/SKILL.md
@@ -356,9 +388,13 @@ skills/financial-planning-analysis/SKILL.md
 skills/formal-methods/references/specification-languages-and-tools.md
 skills/formal-methods/references/worked-specification.md
 skills/formal-methods/SKILL.md
+skills/frontend-engineering/references/angular-patterns.md
 skills/frontend-engineering/references/browser-patterns-and-failures.md
+skills/frontend-engineering/references/desktop-tauri-electron.md
+skills/frontend-engineering/references/nextjs-server-rendering.md
 skills/frontend-engineering/references/performance-diagnosis.md
 skills/frontend-engineering/references/react-patterns.md
+skills/frontend-engineering/references/vue-patterns.md
 skills/frontend-engineering/SKILL.md
 skills/gcp-engineering/references/concepts-patterns-troubleshooting.md
 skills/gcp-engineering/references/data-services-selection.md
@@ -405,6 +441,7 @@ skills/investor-relations/SKILL.md
 skills/java-engineering/references/concepts-patterns-troubleshooting.md
 skills/java-engineering/references/jvm-runtime-gc-profiling.md
 skills/java-engineering/references/kotlin-jvm.md
+skills/java-engineering/references/spring-boot.md
 skills/java-engineering/SKILL.md
 skills/kafka-engineering/references/operations-schemas-connect-dr.md
 skills/kafka-engineering/references/patterns-and-troubleshooting.md
@@ -461,6 +498,7 @@ skills/mlops/references/model-promotion-rollback.md
 skills/mlops/SKILL.md
 skills/mobile-engineering/references/mobile-performance-and-release.md
 skills/mobile-engineering/SKILL.md
+skills/model-serving-inference/references/inference-optimization.md
 skills/model-serving-inference/references/llm-inference-capacity.md
 skills/model-serving-inference/references/model-export-compression.md
 skills/model-serving-inference/SKILL.md
@@ -468,6 +506,7 @@ skills/mongodb-engineering/references/concepts-patterns-troubleshooting.md
 skills/mongodb-engineering/references/modelling-indexes-queries.md
 skills/mongodb-engineering/references/replication-sharding-operations.md
 skills/mongodb-engineering/SKILL.md
+skills/multi-agent-coordination/references/a2a-agent-interoperability.md
 skills/multi-agent-coordination/references/decomposition-and-handoffs.md
 skills/multi-agent-coordination/SKILL.md
 skills/mysql-engineering/references/implementation-patterns.md
@@ -506,6 +545,7 @@ skills/performance-management/references/calibration-and-bias-controls.md
 skills/performance-management/references/goals-feedback-and-improvement-plans.md
 skills/performance-management/SKILL.md
 skills/platform-engineering/references/golden-paths-and-devex.md
+skills/platform-engineering/references/operating-systems-and-virtualization.md
 skills/platform-engineering/SKILL.md
 skills/portfolio-management/references/portfolio-selection-and-balancing.md
 skills/portfolio-management/SKILL.md
@@ -540,6 +580,7 @@ skills/project-program-management/references/delivery-governance-toolkit.md
 skills/project-program-management/references/schedule-and-earned-value-worked-example.md
 skills/project-program-management/SKILL.md
 skills/python-engineering/references/concurrency-performance-security.md
+skills/python-engineering/references/fastapi-django.md
 skills/python-engineering/references/packaging-typing-testing.md
 skills/python-engineering/SKILL.md
 skills/quality-engineering/references/defect-taxonomy-and-escape-analysis.md
@@ -552,6 +593,7 @@ skills/quoting-and-cpq/references/quote-to-cash-and-revenue-touchpoints.md
 skills/quoting-and-cpq/SKILL.md
 skills/rag-engineering/references/chunking-and-context-assembly.md
 skills/rag-engineering/references/component-checklist-and-triage.md
+skills/rag-engineering/references/embeddings-and-reranking.md
 skills/rag-engineering/references/grounding-and-citation-checks.md
 skills/rag-engineering/SKILL.md
 skills/README.md
@@ -682,6 +724,7 @@ skills/treasury-cash-management/references/bank-and-payment-controls.md
 skills/treasury-cash-management/references/cash-forecasting-and-liquidity.md
 skills/treasury-cash-management/SKILL.md
 skills/typescript-engineering/references/compiler-modules-and-type-patterns.md
+skills/typescript-engineering/references/nodejs-runtime.md
 skills/typescript-engineering/SKILL.md
 skills/vendor-management/references/supplier-scorecard-and-risk.md
 skills/vendor-management/SKILL.md
@@ -699,6 +742,7 @@ src/export.rs
 src/governance.rs
 src/links.rs
 src/main.rs
+src/principles.rs
 src/score.rs
 src/sources.rs
 src/util.rs

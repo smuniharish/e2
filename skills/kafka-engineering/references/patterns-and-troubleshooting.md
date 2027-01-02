@@ -27,7 +27,7 @@ compression.type=zstd
 
 Transactional consume-transform-produce (Java): call `initTransactions()` once; per poll `beginTransaction()`, send outputs, `sendOffsetsToTransaction(nextOffsets, consumer.groupMetadata())`, `commitTransaction()`; on `ProducerFencedException` close the producer (a newer instance owns the `transactional.id`); on other `KafkaException` abort and rewind to committed offsets. The consumer uses `enable.auto.commit=false` and `isolation.level=read_committed`, as must downstream consumers.
 
-Consumer group protocol configuration, lag inspection and offset reset procedures are in the reference files.
+Consumer group protocol configuration, lag inspection and offset reset with rollback are in [producers, consumers and delivery](producers-consumers-delivery.md) sections 3, 6 and 8.
 
 ## Troubleshooting
 

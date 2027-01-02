@@ -124,6 +124,7 @@ The analytic normal result is about 2.9e-6; 200 000 samples observe only zero to
 ## Escalation and limitations
 - Code-governed equipment (pressure, lifting, structural, medical, aerospace, vehicles) requires a qualified, often licensed, engineer and the applicable code.
 - Stop and escalate when a FoS is below the required value, when load cases are uncertain, when failure could injure people, or when test results contradict analysis.
+- If a released or fielded part is found below the required FoS, or a qualification test fails: stop further release, quarantine affected stock, raise a non-conformance with the evidence, and let the responsible qualified engineer decide on use-as-is, rework, field action or recall. Physical parts cannot be rolled back like software, so treat shipped hardware decisions as irreversible.
 - This skill cannot certify, sign or stamp designs, or approve release.
 
 ## Expected output

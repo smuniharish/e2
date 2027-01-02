@@ -122,7 +122,7 @@ Load [troubleshooting](references/concepts-patterns-troubleshooting.md#troublesh
 - Measure before tuning; prefer allocation reduction and algorithmic fixes over GC flags; warm up before measuring and use JMH for microbenchmarks.
 
 ## Escalation and limitations
-Escalate GC or JIT crashes (`hs_err_pid*.log`), suspected JDK bugs, JNI or FFM memory corruption, cryptographic provider changes and production heap-dump capture involving personal data. Vendor builds differ (for example which collectors are included, default flags and support periods); confirm against the vendor's documentation. Preview APIs can change incompatibly between releases. This skill cannot certify framework-specific behaviour; confirm with the framework's documentation.
+Escalate GC or JIT crashes (`hs_err_pid*.log`), suspected JDK bugs, JNI or FFM memory corruption, cryptographic provider changes and production heap-dump capture involving personal data. Production JVM flag or collector changes, JDK major upgrades and framework generation moves need the service owner's approval, a canary and the previous image kept for rollback; heap dumps and JFR files taken in production need data-owner approval because they cannot be unshared once copied. Vendor builds differ (for example which collectors are included, default flags and support periods); confirm against the vendor's documentation. Preview APIs can change incompatibly between releases. This skill cannot certify framework-specific behaviour; confirm with the framework's documentation.
 
 ## Expected output
 - Code with explicit types, resource handling and concurrency strategy; tests and the commands run with results.
@@ -143,6 +143,7 @@ Escalate GC or JIT crashes (`hs_err_pid*.log`), suspected JDK bugs, JNI or FFM m
 ## Reference files
 - [JVM runtime, GC and profiling](references/jvm-runtime-gc-profiling.md) - reading G1 and ZGC logs with worked examples, heap and native memory sizing in containers, JIT and class-loading diagnostics, JFR, async-profiler, thread and heap dump procedures, CDS and AOT cache steps.
 - [Kotlin on the JVM](references/kotlin-jvm.md) - null safety and platform types, coroutines and structured concurrency, Java interop annotations, Gradle Kotlin DSL and toolchains, kotlinx.serialization versus reflection, Kotlin-specific pitfalls.
+- [Spring Boot](references/spring-boot.md) - support generations and baselines, auto-configuration, validated configuration properties, transaction proxy pitfalls, virtual threads, Actuator exposure, observability, test slices and the 3.x to 4.x upgrade path.
 - [Key concepts, implementation patterns, troubleshooting](references/concepts-patterns-troubleshooting.md) - detail moved out of this file for progressive loading.
 
 ## Agent conduct and safety

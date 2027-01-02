@@ -201,6 +201,8 @@ Detailed diagnosis procedures, language-specific runtime notes and reproducibili
 - Escalate when a base image or runtime must change in a regulated or certified product, or when a vulnerability cannot be patched by rebuilding.
 - This skill does not certify image security or licence compliance of installed packages; use scanning and legal review as required.
 - Registry and builder features vary by product and version; verify BuildKit features against the installed version.
+- Rollback: because images are immutable and promoted by digest, recover from a bad image by redeploying the previous known-good digest, not by rebuilding an old commit (which may pull different packages). Never delete or overwrite a tag that running workloads reference. A secret that reached a pushed layer is irreversibly exposed: deleting the image does not help; rotate the secret and treat it as a security incident (`security-incident-response`).
+- Human approval: pushing to shared or production registries, changing the base image family, accepting an unpatched critical or high vulnerability, and promoting a digest to production need the owner named in the release process; the agent may build and test locally, and should drop `--push` from example commands unless publishing is authorised.
 
 ## Expected output
 - Dockerfile/Containerfile and `.dockerignore` with justified base choice and digest pinning.

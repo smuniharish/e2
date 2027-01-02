@@ -78,6 +78,12 @@ A node `NotReady` for longer than the eviction toleration causes its pods to be 
 4. Fix: restore the key (or update the app), commit, let the delivery pipeline roll forward. Because `maxUnavailable: 0`, the old ReplicaSet kept serving throughout; confirm with `kubectl rollout status`.
 5. Follow-up: add config schema validation in CI so the change fails before deployment.
 
-## 7. Evidence to capture
+## 7. Rollback limits
+- `kubectl rollout undo` restores only the pod template of a Deployment, StatefulSet or DaemonSet. ConfigMaps, Secrets, Services, CRDs and database migrations applied with the release stay changed; revert them through the delivery path, and keep schema changes backward compatible so the old version can run against them.
+- A GitOps controller re-applies the Git state after an imperative undo; revert the commit as well or the bad version returns.
+- StatefulSets with the default `OrderedReady` policy can stall on a broken pod after the template is reverted; once the revert is applied, delete the stuck pod so it is recreated from the reverted template (documented as forced rollback).
+- Deleted PVCs under `reclaimPolicy: Delete`, deleted namespaces and removed CRDs (which delete their custom resources) are irreversible without a backup; treat them as escalation points, not rollback steps.
+
+## 8. Evidence to capture
 - Command outputs with timestamps, object revisions (`kubectl rollout history`), and the Git commit deployed.
 - Redact Secret values, tokens and personal data before sharing outputs.

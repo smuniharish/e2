@@ -128,6 +128,10 @@ print(f"drop {v:.3f} V, loss {p:.2f} W")  # drop 0.617 V, loss 6.17 W
 - Reliability follows temperature: every 10 K of avoidable rise matters for capacitors and insulation; design thermal margin first.
 - Efficiency is a design requirement: losses become heat, cost and emissions; route energy questions to `sustainability-engineering`.
 
+## Failure recovery
+- Failed test, trip or commissioning fault: de-energise, isolate and lock off; do not repeatedly reset a protective device or raise its setting to clear the symptom. Find and correct the cause, then re-test before re-energising.
+- Recoverable versus irreversible: wrong settings, loose terminations and nuisance trips are recoverable after correction and re-test; evidence of arcing, overheating or insulation damage means the equipment stays out of service until a qualified person has inspected, repaired or replaced it and insulation and protection tests have passed.
+
 ## Escalation and limitations
 - Installation design, protection settings, arc-flash studies and compliance declarations require a qualified, and where required licensed, electrical engineer and the authority having jurisdiction.
 - Stop and escalate on: work on or near energised equipment, unknown fault levels, missing earthing information, conflicts with code, or any proposal to bypass protection or interlocks.

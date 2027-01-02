@@ -5,7 +5,7 @@
 Rules:
 - Retry only failures that are plausibly transient: timeouts, connection resets, 429, 503, 502, 504, and explicitly retryable error codes.
 - Retry only idempotent or deduplicated operations.
-- Retry at one layer. If service A calls B calls C and each retries 3 times, C can see 27 attempts per user request.
+- Retry at one layer. If the client, service A and service B each make up to 3 attempts on the next hop, service C can see 27 attempts per user request.
 - Use exponential backoff with jitter. Full jitter: `sleep = uniform(0, min(cap, base * 2^attempt))`. Decorrelated jitter: `sleep = min(cap, uniform(base, previous_sleep * 3))`. Both avoid synchronized retry waves.
 - Respect server hints (`Retry-After`).
 - Stop when the deadline is exhausted, not after a fixed count alone.

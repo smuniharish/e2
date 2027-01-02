@@ -19,7 +19,7 @@ Treasury policy (risk appetite, buffer, counterparty limits, approved instrument
 
 ## Key concepts
 - **Cash and cash equivalents**: cash on hand and demand deposits plus short-term, highly liquid investments readily convertible to known amounts and subject to insignificant risk of value change - typically with a short original maturity. Restricted or trapped cash needs separate tracking.
-- **Cash-flow classification**: operating, investing and financing activities, as used in the statement of cash flows; supplier-finance arrangements carry specific disclosure requirements under IFRS-based reporting.
+- **Cash-flow classification**: operating, investing and financing activities, as used in the statement of cash flows; supplier-finance arrangements carry specific disclosure requirements under IFRS-based reporting (IAS 7 and IFRS 7 amendments effective for annual periods beginning on or after 1 January 2024; other frameworks differ).
 - **Liquidity buffer and headroom**: available cash plus undrawn committed facilities, minus the minimum operating balance, over the forecast horizon.
 - **Direct vs indirect forecasting**: direct = receipts and payments by category (best for 13 weeks); indirect = profit adjusted for non-cash items and working capital (best for months to years).
 - **Covenants**: lender tests such as net debt to EBITDA (leverage) and EBITDA to interest (cover), defined precisely in each agreement.
@@ -53,7 +53,7 @@ Treasury policy (risk appetite, buffer, counterparty limits, approved instrument
 
 ## Core practices
 - **Must:** Distinguish cash and cash equivalents - short-term, highly liquid, readily convertible to known amounts and subject to insignificant risk of value change - from other investments, and classify cash flows as operating, investing or financing consistently.
-- **Must:** Use structured, standards-based payment initiation, status and bank statement messages so payments and receipts carry complete, machine-readable data from initiation to reconciliation.
+- **Must:** Where banks and payment schemes support it, use structured, standards-based (for example ISO 20022) payment initiation, status and bank statement messages so payments and receipts carry complete, machine-readable data from initiation to reconciliation.
 - **Should:** Manage liquidity, funding, financial risk and banking relationships with clear policies, forecasts and controls.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Align risk appetite with strategy and performance, and govern, assess, respond to and review risk as part of decision-making.
@@ -81,9 +81,10 @@ Treasury policy (risk appetite, buffer, counterparty limits, approved instrument
 - Covenant definitions approximated -> calculation workbook mapped clause by clause.
 - Hedging without exposure linkage -> exposure register first, hedge to it, report effectiveness.
 - Concentration in one bank -> counterparty limits by rating and exposure.
+- Payment file partly rejected or transmission outcome unknown -> read the status report per transaction, re-send only confirmed rejections under a new file id, and never re-send a whole file to be safe; released payments (especially instant payments) are generally irreversible and recall depends on the beneficiary bank.
 
 ## Escalation and limitations
-Escalate to the treasurer, CFO or board as policy requires: projected buffer or covenant breach, suspected payment fraud or sanctions hit, bank failure or downgrade of a key counterparty, policy limit breaches, new instruments or hedging programmes, and capital-control or tax questions about moving cash. Accounting for hedges and cash-flow presentation requires qualified accounting review; investment and funding decisions require authorised approval.
+Escalate to the treasurer, CFO or board as policy requires: projected buffer or covenant breach, suspected payment fraud or sanctions hit, bank failure or downgrade of a key counterparty, policy limit breaches, new instruments or hedging programmes, and capital-control or tax questions about moving cash. Accounting for hedges and cash-flow presentation requires qualified accounting review; investment and funding decisions require authorised approval. Facility drawings, hedge trades, investments, payment releases, bank account openings or closures and mandate changes each need approval by the holder named in the authority matrix (treasurer, CFO or board); the agent prepares and evidences, it never approves or executes them.
 
 ## Expected output
 Daily cash position, 13-week forecast with assumptions and variance analysis, liquidity and covenant headroom report with scenarios, exposure register and hedging proposal, bank account and mandate inventory, payment-control evidence, treasury report with decisions needed.

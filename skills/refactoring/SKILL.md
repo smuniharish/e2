@@ -11,6 +11,8 @@ Improve internal structure while preserving externally observable behavior and c
 ## When to use
 Use when code is difficult to change, duplicated, tightly coupled, poorly named or structurally obstructing a required feature. Typical triggers: preparing to add a feature ("make the change easy, then make the easy change"), after getting a feature working (clean up before merging), during review feedback, while understanding unfamiliar code, and when replacing legacy components or interfaces incrementally.
 
+Do not use it for intended behaviour changes, bug fixes or new features. Those are separate changes with their own tests and review; refactoring may prepare the way for them.
+
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.
 
@@ -59,6 +61,8 @@ Specifically: callers of the code (including dynamic, reflective and cross-repos
 | Schema change on a live database | Expand (add nullable/new), dual-write or backfill, switch reads, contract (drop old) across separate deploys |
 
 Stop refactoring when the goal is met. Further polishing belongs to another change with its own justification.
+
+The contract step is the irreversible part of a parallel change: dropping columns or tables, deleting old API versions, or removing published symbols. Before contracting, confirm from usage telemetry that no consumers remain. Get approval from the API or data owner, and take a verified backup for data changes.
 
 ## Core practices
 - **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.

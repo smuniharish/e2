@@ -11,6 +11,8 @@ Minimize personal-data exposure and engineer lawful, transparent, secure and pur
 ## When to use
 Use whenever systems collect, infer, store, process, share, export or delete information relating to identifiable people, including telemetry, logs, analytics events, support tooling, data warehouses, ML training sets, prompts sent to AI services and third-party integrations.
 
+Do not use this skill to reach legal conclusions (lawful basis, transfer mechanisms, breach notifiability, regulator engagement): it frames the questions and records counsel's decisions. Live breach handling goes to `security-incident-response`; people-process policies on employee data go to `people-operations`; general access design to `identity-access-management`.
+
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.
 
@@ -107,6 +109,13 @@ Detailed procedures for inventory, minimisation, pseudonymisation, deletion prop
 - Analytics SDKs collecting device identifiers by default -> undisclosed sharing -> configure, server-side collection, vendor review.
 - Production database copied to staging -> broader access than intended -> synthetic or masked data.
 - Small-group statistics published -> individuals identifiable -> minimum cell sizes and suppression.
+
+## Failure handling and approvals
+- **Deletion fails part-way** (some stores confirm, a processor or index does not): keep the request open, retry from the per-store completion record rather than restarting, and escalate stores that miss the deadline; never report the request complete until every store confirms or has documented expiry.
+- **Data deleted in error or despite a legal hold**: deletion is irreversible outside backup windows; stop the propagation job, check whether a restore is lawful and proportionate, and record the incident with the privacy owner and counsel.
+- **Personal data found where it should not be** (logs, staging, analytics vendor, prompts to an AI provider): stop the flow at source first, then purge copies within retention controls and hand to `security-incident-response` to assess notifiability; notification deadlines can be short.
+- **Rights request identity cannot be verified**: do not disclose or delete; ask for proportionate additional verification and record the reason for any delay.
+- **Human approval required** for: lawful basis and transfer decisions (counsel), impact assessment sign-off and residual-risk acceptance (accountable owner), production data access for debugging, copying production data to lower environments, new processors or data sharing, and legal holds. The agent may prepare inventories, tests and drafts but must not approve these.
 
 ## Expected output
 Data map, purpose and retention schedule, privacy impact assessment where applicable, control matrix and verification evidence, deletion and export test results, and a list of open risks with owners.

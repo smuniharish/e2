@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Offboard securely; revoke access, recover assets, settle obligations and preserve records.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Position approval gate:** role purpose, level, location, budget line and job-related essential criteria are approved by the budget holder and HR before any sourcing starts; knock-out criteria each have a written job-related reason.
+- **Hiring decision gate:** every panel member submitted evidence-based scores before the debrief; the decision rationale, dissent and approver are recorded; stage-level selection rates were reviewed for adverse impact where lawful.
+- **Offer approval gate:** pay and terms sit within the approved range or carry a recorded exception approval; only permitted, consented pre-employment and right-to-work checks were run; the offer is issued by an authorized signatory and contains no unapproved promises.
+- **Employment decision gate:** pay changes, promotions, performance-improvement outcomes, disciplinary sanctions and dismissals rest on documented evidence and calibrated criteria, followed the required notice and appeal steps, and were reviewed by employment counsel before any dismissal.
+- **Payroll release gate:** every master-data change traces to an approved HR record; bank-detail changes were verified independently; variance review is complete; maker and checker are different people and bank-file totals equal the payroll register.
+- **Exit clearance gate:** all identities, privileged credentials and physical access are revoked within the target time, assets are recovered or written off, final pay inputs met the payroll cut-off, and legal holds were checked before any data deletion.
 
 ## Specialist skills to load
 - `workforce-planning`
@@ -73,7 +74,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Biased criteria; inappropriate data collection; unapproved promises; access not revoked; retaliation; jurisdictional noncompliance.
+- Selection criteria that are not job-related (credential inflation, proxies such as postcode or career gaps) or that change after a favored candidate appears.
+- Collecting health, criminal-record or other sensitive data without a lawful basis, consent or need.
+- Offers or recruiters promising pay, titles or flexibility that nobody approved.
+- Accounts, privileged credentials or badges still active after exit, or movers keeping access from previous roles.
+- Payroll paid to diverted bank accounts or ghost employees because master data and release were not segregated.
+- Retaliation against people who raised grievances, and ratings depressed by parental, sick or disability leave.
+- Applying one country's employment rule to another jurisdiction without local confirmation.
 
 
 ## Agent and automation boundaries

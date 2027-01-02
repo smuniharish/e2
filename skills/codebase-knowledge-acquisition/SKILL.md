@@ -11,6 +11,8 @@ Understand a codebase well enough to change it safely. Most defects introduced b
 ## When to use
 Use when starting work in an unfamiliar repository, when a task touches an unknown subsystem, when documentation is missing or stale, or when asked to map, document or onboard into a codebase. Scale the depth to the task: a one-line fix needs the local call path, an architectural change needs the whole map.
 
+Do not use it to judge whether a change should merge (use `code-review`), to redesign the system (use `architecture-engineering`), to restructure code (use `refactoring`) or to assess security posture (use `secure-code-review` or `threat-modeling`); this skill produces the understanding those tasks start from.
+
 ## Required inputs and context
 Collect the repository root, the task or question driving the exploration, available build and test commands, and any existing documentation, architecture records or agent instruction files. Identify the supported runtime and platforms. Note what cannot be inspected (private dependencies, deployed configuration, external services) so it is recorded as unknown rather than guessed.
 
@@ -29,6 +31,15 @@ Collect the repository root, the task or question driving the exploration, avail
 - Explore breadth first, then go deep only on the parts the task touches.
 - Use a recognised structure (for example context, containers, components) so the map is comparable across projects; do not invent notation.
 - Stop exploring when further reading would not change the next decision; record remaining unknowns instead.
+- Monorepos and polyglot repositories: map the workspace or build graph first (workspace manifests, build targets) and scope the detailed map to the packages the task touches.
+- Repositories that do not build or whose tests fail at baseline: record the failure and its cause before changing anything, so later failures are not blamed on the change.
+- Behaviour driven by runtime configuration, feature flags, code generation, reflection, dependency injection or plugins is invisible to static reading; find the loader or registry and name it, or list the behaviour as unverified.
+- Large repositories: use code search, symbol indexes and commit history (recently and frequently changed files) to prioritise rather than reading linearly.
+
+## Failure handling
+- If a build or test command modifies tracked files, creates large artefacts or starts services, stop, restore the working tree (for example `git status` then discard only the artefacts that command produced) and record the side effect next to the command.
+- If a command needs credentials, network access to private systems, package installation or elevated rights, do not run it; ask the user and record it as not run.
+- If the exploration contradicts existing documentation, do not silently rewrite it; list the discrepancy with file evidence and let the document owner decide.
 
 ## Core practices
 - **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.

@@ -122,6 +122,10 @@ The scoring, sensitivity and expected-value calculations behind such a record ar
 - **Overruling a hard constraint** -> compliance or safety breach -> gates are not tradeable.
 - **Analysis paralysis** -> missing the window -> set a decision date and decide the reversible part.
 
+## Failure recovery
+- When a chosen option fails in implementation or a revisit trigger fires, re-decide on forward-looking costs, risks and evidence only; sunk effort is not a reason to continue.
+- Two-way doors: execute the recorded rollback plan and capture what was learned. One-way doors: mark the record superseded, write a new decision covering migration, data conversion or compensation, and obtain the same approval level as the original.
+
 ## Escalation and limitations
 Escalate to the accountable owner or a governance body when a decision accepts material security, safety, legal, financial or reputational risk; when stakeholders with authority disagree; or when evidence is too weak to support a one-way-door decision. These tools improve reasoning; they do not remove uncertainty or the need for accountable human judgement.
 

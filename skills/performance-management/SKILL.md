@@ -105,6 +105,13 @@ A manager's deviation is a question for calibration, not proof of bias: their te
 - **PIP as exit paperwork** -> unfairness and legal risk -> genuine support, realistic timeline, honest review.
 - **Monitoring overreach** -> privacy breach and distrust -> proportionate, disclosed metrics.
 
+## Recovery and approval points
+- **Rating or pay error found after communication** (wrong employee, data join error, missed leave pro-rating): correct the rating and any pay or promotion consequence, tell the employee personally with the reason, and re-run distribution and group checks for the affected population. Underpayments are corrected promptly; recovery of any overpayment goes through `payroll-benefits-operations` and its lawful-deduction rules.
+- **Appeal upheld or bias finding after finalisation**: revisit the decisions that relied on the rating (pay, promotion, PIP, redundancy selection), not only the rating itself, and record the outcome.
+- **Calibration pack or rating data disclosed beyond its audience**: treat as a privacy incident via the privacy owner; disclosure cannot be undone, so containment and notification come first.
+- **Cycle cannot complete on time** (system outage, manager absence): extend the deadline for the affected population rather than defaulting people to a middle rating.
+- **Approvals**: final ratings need the manager plus calibration panel sign-off; pay outcomes need the reward approver; PIP initiation needs HR review; formal capability action needs counsel where required. The agent drafts analysis and documents; it does not finalise ratings or change employee status.
+
 ## Escalation and limitations
 Escalate to employment counsel before capability dismissals, rating-based redundancy selection, or when bias concerns are raised; to the privacy owner for productivity monitoring tools; to reward specialists for pay formula changes. This skill does not validate that a rating is legally defensible.
 

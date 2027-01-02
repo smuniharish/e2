@@ -1,0 +1,6 @@
+# Reviewed false positives (2027-01-02): illustrative idempotency key, example pagination cursor,
+# and cryptographic algorithm identifiers in documentation. None is a credential.
+6f3399095a43bba919545292ed6805eeabcd1ed9:evaluations/scenarios.jsonl:generic-api-key:113
+6f3399095a43bba919545292ed6805eeabcd1ed9:skills/api-engineering/SKILL.md:generic-api-key:110
+6f3399095a43bba919545292ed6805eeabcd1ed9:skills/api-engineering/SKILL.md:generic-api-key:128
+6f3399095a43bba919545292ed6805eeabcd1ed9:skills/cryptography-engineering/references/crypto-selection.md:generic-api-key:59

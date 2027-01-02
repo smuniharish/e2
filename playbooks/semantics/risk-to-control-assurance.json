@@ -1,0 +1,219 @@
+{
+  "process_id": "risk-to-control-assurance",
+  "required_inputs": [
+    "Trigger: identified uncertainty, obligation, control weakness, incident, audit finding or assurance request",
+    "Objectives of the activity, entity or process in scope",
+    "Approved risk criteria: consequence and likelihood scales, appetite, tolerance and escalation thresholds",
+    "Risk acceptance matrix naming who may accept which residual ratings and for how long",
+    "Obligation register entries and existing control matrix for the scope",
+    "Assurance mandate or audit charter and the governance body that receives the report",
+    "Access to systems, populations and evidence needed for control testing"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Risk owner with second-line risk function; assurance lead for the mandate",
+      "inputs": ["Trigger", "Objectives", "Risk criteria", "Assurance mandate"],
+      "outputs": ["Scope and mandate record with risk owner, criteria version and independence declarations"],
+      "completion_criteria": "Scope states in-scope and excluded entities, processes and period with reasons; the risk owner is a named individual with authority over the activity; the criteria version used is approved; assurers have declared prior roles or other independence threats with safeguards.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Chief risk officer or chief audit executive"},
+      "next": [{"to": 2, "when": "always"}]
+    },
+    {
+      "step": 2,
+      "owner_role": "Risk owner facilitated by second-line risk analyst",
+      "inputs": ["Process walkthroughs", "Obligations", "Incidents and near misses", "Prior findings", "Horizon scanning"],
+      "outputs": ["Risk register entries in cause-event-consequence form"],
+      "completion_criteria": "Each risk is written as cause, event and consequence against a stated objective (not as a restated control failure), has one accountable owner, and cites the source that identified it (workshop, incident, obligation, finding).",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Second-line risk lead"},
+      "next": [{"to": 3, "when": "always"}]
+    },
+    {
+      "step": 3,
+      "owner_role": "Risk owner (rating) with second-line challenge",
+      "inputs": ["Risk register entries", "Approved criteria", "Loss and incident data"],
+      "outputs": ["Inherent risk ratings with rationale, uncertainty and velocity"],
+      "completion_criteria": "Each inherent rating cites the scale anchor used and the evidence for likelihood and impact, records confidence and velocity, and has been challenged by the second line with any disagreement documented.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Risk committee secretary"},
+      "next": [{"to": 4, "when": "always"}]
+    },
+    {
+      "step": 4,
+      "owner_role": "Control owner with risk analyst",
+      "inputs": ["Rated risks", "Existing control matrix", "Walkthrough of one transaction per key control path"],
+      "outputs": ["Control matrix mapped to risk causes and consequences with design assessment"],
+      "completion_criteria": "Each material risk maps to preventive and detective controls with objective, owner, frequency and the evidence each execution leaves; a walkthrough confirms each key control exists as described; design gaps (missing coverage, self-review, unreliable reports) are recorded as findings.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P15D", "escalate_to": "Process owner"},
+      "next": [{"to": 5, "when": "always"}]
+    },
+    {
+      "step": 5,
+      "owner_role": "Risk owner (decision) within the acceptance matrix",
+      "inputs": ["Inherent and residual estimates", "Design assessment", "Appetite and tolerance", "Treatment cost estimates"],
+      "outputs": ["Treatment plan or recorded risk acceptance with authority and expiry"],
+      "completion_criteria": "Each risk above tolerance has a costed treatment (avoid, reduce, transfer/share) with owner, date and target rating, or an acceptance signed by the authority named in the acceptance matrix with an expiry date; insurance or contractual transfer is evidenced by the actual policy or clause.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P15D", "escalate_to": "Risk committee"},
+      "next": [
+        {"to": 6, "when": "treatment relies on new or existing controls (reduce or share)"},
+        {"to": 8, "when": "risk avoided by stopping the activity, or accepted within authority with no reliance on controls"}
+      ]
+    },
+    {
+      "step": 6,
+      "owner_role": "Control owner with assurance lead",
+      "inputs": ["Treatment plan", "Control design", "Key risk indicators"],
+      "outputs": ["Control specification: owner, evidence, frequency, thresholds, escalation path", "Test plan with population and sampling method"],
+      "completion_criteria": "Every relied-on control has a named operator distinct from its reviewer, defined evidence and frequency, and an escalation threshold; the test plan defines the population, period, completeness check, sample size basis and testers who neither designed nor operate the control.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Assurance lead"},
+      "next": [{"to": 7, "when": "always"}]
+    },
+    {
+      "step": 7,
+      "owner_role": "Independent tester (internal audit or second-line assurance)",
+      "inputs": ["Test plan", "Population extract", "Control evidence"],
+      "outputs": ["Test workpapers with sample selection seed, extract reconciliation and results"],
+      "completion_criteria": "Population extract is reconciled to the system or ledger total before sampling; samples are selected reproducibly (seed and row counts recorded); each sample is tested by inspection, re-performance or observation rather than inquiry alone; deviations are recorded, not replaced.",
+      "on_failure": {"action": "retry", "max_attempts": 2, "timeout": "P10D", "escalate_to": "Chief audit executive when access or evidence is restricted"},
+      "next": [{"to": 8, "when": "always"}]
+    },
+    {
+      "step": 8,
+      "owner_role": "Assurance lead with management (risk and control owners)",
+      "inputs": ["Test results", "Design findings", "Treatment status", "Compensating control evidence"],
+      "outputs": ["Rated findings", "Residual risk ratings", "Remediation tracker entries with owners and dates"],
+      "completion_criteria": "Each exception is rated on the published scale with root cause; a compensating control is credited only if it has itself been tested; residual risk is re-rated with the same criteria; each finding has a management action, owner and due date, and rating disagreements are escalated rather than negotiated down.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Audit committee chair for unresolved rating disputes"},
+      "next": [
+        {"to": 9, "when": "findings, residual ratings and management actions recorded"},
+        {"to": 7, "when": "management reports remediation complete and evidence is submitted for independent retest before closure"}
+      ]
+    },
+    {
+      "step": 9,
+      "owner_role": "Chief risk officer or chief audit executive (report owner)",
+      "inputs": ["Residual risk profile", "Findings", "Remediation tracker", "Scope limitations"],
+      "outputs": ["Assurance report to the accountable governance body with recorded decisions"],
+      "completion_criteria": "The report states scope limitations, residual risks against appetite, accepted risks with expiry, overdue remediation by owner and repeat findings; it is delivered to the accountable body and its decisions or requests are minuted.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P15D", "escalate_to": "Board or audit committee chair"},
+      "next": [
+        {"to": 10, "when": "governance body accepts the report and records decisions"},
+        {"to": 7, "when": "governance body requires further testing or evidence before accepting conclusions"}
+      ]
+    },
+    {
+      "step": 10,
+      "owner_role": "Risk owner with second-line monitoring",
+      "inputs": ["Key risk indicators", "Incident feed", "Change and obligation updates", "Acceptance expiry dates"],
+      "outputs": ["Monitoring log with trigger events and reassessment decisions"],
+      "completion_criteria": "Key risk indicators and acceptance expiries are monitored against thresholds; each breach, incident, system change or new obligation is logged with a reassess/no-reassess decision and reason; expired acceptances are renewed or treated, never left running.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P5D", "escalate_to": "Chief risk officer"},
+      "next": [
+        {"to": 3, "when": "trigger fires: KRI breach, incident, material system or context change, new obligation, or acceptance expiry"},
+        {"to": "end", "when": "assurance cycle closed with no open trigger; next scheduled review date recorded"}
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Risk criteria gate",
+      "after_step": 1,
+      "criterion": "Anchored likelihood and consequence scales, appetite, tolerance and the acceptance matrix are approved by the accountable body before any risk is scored, and assurer independence threats are declared with safeguards.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Risk committee or board-delegated body",
+      "rationale": "Scoring before criteria are approved makes ratings incomparable and lets the scale be bent to the desired answer.",
+      "conditions": "Skipped when an approved criteria version already exists and is cited; scope and independence declarations still apply.",
+      "on_reject": 1
+    },
+    {
+      "gate": "Assessment challenge gate",
+      "after_step": 3,
+      "criterion": "Each material risk has a cause-event-consequence statement, single owner and an inherent rating with evidence and confidence that the second line has challenged.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Second-line risk lead (independent of the risk owner)",
+      "rationale": "First-line self-assessment tends to understate risk; independent challenge is the control on the rating itself.",
+      "conditions": "Low-rated risks outside appetite thresholds may be sample-challenged rather than individually reviewed.",
+      "on_reject": 2
+    },
+    {
+      "gate": "Treatment and acceptance gate",
+      "after_step": 5,
+      "criterion": "Every risk above tolerance has a costed treatment with owner and date or an acceptance signed by the authority named in the acceptance matrix with an expiry date.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Authority named in the risk acceptance matrix for the residual rating (escalating to executive or board for ratings above appetite)",
+      "rationale": "Unauthorised acceptance by junior staff is a primary route by which material exposure becomes invisible.",
+      "conditions": "Risks within appetite may be accepted by the risk owner and recorded without escalation.",
+      "on_reject": 5
+    },
+    {
+      "gate": "Test independence gate",
+      "after_step": 6,
+      "criterion": "Testers are independent of control design and operation, the population is proven complete, and sample size and selection method are fixed before testing starts.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Chief audit executive or second-line assurance lead",
+      "rationale": "Self-review and post-hoc sample choices invalidate operating-effectiveness conclusions.",
+      "conditions": "Full-population automated analytics may replace sampling; independence still applies to whoever designs the analytic.",
+      "on_reject": 6
+    },
+    {
+      "gate": "Findings rating gate",
+      "after_step": 8,
+      "criterion": "Findings are rated on the published scale with root cause, compensating controls are credited only when tested, and management actions have owners and dates; rating disputes are escalated, not negotiated.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Assurance lead; audit committee chair for disputed ratings",
+      "rationale": "Ratings softened under management pressure mislead the governance body about residual exposure.",
+      "conditions": "Always applies when exceptions or design gaps exist; nil-finding results are recorded with the evidence that supports them.",
+      "on_reject": 7
+    },
+    {
+      "gate": "Governance reporting gate",
+      "after_step": 9,
+      "criterion": "The accountable governance body receives residual risk against appetite, scope limitations, accepted risks with expiry and overdue remediation, and minutes its decisions.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Audit or risk committee (chair signs the minute)",
+      "rationale": "Residual exposure above appetite is the governance body's decision, not management's or the assurer's.",
+      "conditions": "Routine low-risk results may be reported by exception in a consolidated report.",
+      "on_reject": 7
+    }
+  ],
+  "exception_handling": [
+    "Suspected fraud, corruption or illegal act found during testing -> stop testing that area, preserve evidence, do not alert subjects, escalate to chief audit executive and counsel -> chief audit executive",
+    "Scope or evidence access restricted by management -> record limitation, escalate; do not issue a clean conclusion -> chief audit executive",
+    "Population extract does not reconcile to system total -> do not sample; obtain corrected extract or report limitation -> independent tester",
+    "Risk acceptance expired without renewal -> treat as above-tolerance risk and escalate to the acceptance authority -> risk owner",
+    "Potential reportable regulatory breach identified -> route to compliance officer and counsel for notification decision within regulatory timelines -> compliance officer",
+    "Remediation overdue beyond agreed tolerance -> report by owner to governance body; no silent date extensions -> chief risk officer"
+  ],
+  "agent_permissions": {
+    "may": [
+      "draft risk statements, control matrices and test plans for human review",
+      "reconcile population extracts and select samples with a recorded seed",
+      "re-perform deterministic control calculations and record deviations",
+      "track remediation and acceptance expiry dates and flag overdue items",
+      "assemble assurance report drafts with explicit limitations"
+    ],
+    "must_not": [
+      "accept risk, approve treatments or set appetite",
+      "rate or close findings, or soften ratings at management request",
+      "state that controls are effective or provide an audit opinion",
+      "replace or drop exception samples",
+      "make legal applicability or regulatory notification determinations"
+    ]
+  },
+  "completion_record": [
+    "scope, mandate, criteria version and independence declarations",
+    "risk register entries with inherent and residual ratings and rationale",
+    "control matrix and design assessment",
+    "treatment plans and acceptances with authority and expiry",
+    "test plans, population reconciliation, sample seeds and workpapers",
+    "rated findings with root cause and management actions",
+    "assurance report and governance body minutes",
+    "remediation tracker status and retest evidence",
+    "monitoring triggers and next review date"
+  ]
+}

@@ -18,11 +18,13 @@ pub fn build(root: &Path) -> Result<(), String> {
 }
 
 /// Builds every workflow spec in memory as `(process_id, pretty JSON text)` without writing.
+///
+/// Step activities, gate names/criteria and roles come from the playbook; process-specific
+/// semantics (owners, completion criteria, failure handling, transitions, risk-based gates)
+/// come from `playbooks/semantics/<process>.json`. Consistency is checked by [`semantics_errors`].
 pub fn generate(root: &Path) -> Result<Vec<(String, String)>, String> {
     let mut out = Vec::new();
     let catalog = read_json(&root.join("playbooks/catalog.json"))?;
-    let bullet = Regex::new(r"^\s*-\s*\*\*(.+?):\*\*\s*(.+)").unwrap();
-    let step = Regex::new(r"^\s*(\d+)\.\s+(.+)").unwrap();
     let processes = catalog["processes"].as_array().cloned().unwrap_or_default();
     for p in &processes {
         let pid = disp(p.get("id"));
@@ -30,44 +32,68 @@ pub fn generate(root: &Path) -> Result<Vec<(String, String)>, String> {
             return Err(format!("invalid process id: {pid}"));
         }
         let body = read(&root.join("playbooks").join(format!("{pid}.md")))?;
-        let part = |heading: &str| section(&body, heading, true).unwrap_or("").to_string();
-        let steps: Vec<Value> = part("## End-to-end workflow")
-            .lines()
-            .filter_map(|l| step.captures(l))
-            .map(|c| {
+        let parsed = parse_playbook(&body);
+        let sem = read_json(&root.join("playbooks/semantics").join(format!("{pid}.json")))
+            .map_err(|e| format!("{pid}: process semantics required: {e}"))?;
+        let sem_steps = sem["steps"].as_array().cloned().unwrap_or_default();
+        let steps: Vec<Value> = parsed
+            .steps
+            .iter()
+            .map(|(n, activity)| {
+                let s = sem_steps
+                    .iter()
+                    .find(|s| s["step"].as_u64() == Some(*n))
+                    .cloned()
+                    .unwrap_or(Value::Null);
                 json!({
-                    "step": c[1].parse::<u64>().unwrap_or(0),
-                    "activity": c[2].trim(),
-                    "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+                    "step": n,
+                    "activity": activity,
+                    "owner_role": s["owner_role"],
+                    "inputs": s["inputs"],
+                    "outputs": s["outputs"],
+                    "completion_criteria": s["completion_criteria"],
+                    "on_failure": s["on_failure"],
+                    "next": s["next"],
                 })
             })
             .collect();
-        let gates: Vec<Value> = part("## Decision gates and human approvals")
-            .lines()
-            .filter_map(|l| bullet.captures(l))
-            .map(|c| {
+        let sem_gates = sem["gates"].as_array().cloned().unwrap_or_default();
+        let gates: Vec<Value> = parsed
+            .gates
+            .iter()
+            .map(|(name, criterion)| {
+                let g = sem_gates
+                    .iter()
+                    .find(|g| disp(g.get("gate")) == *name)
+                    .cloned()
+                    .unwrap_or(Value::Null);
                 json!({
-                    "gate": c[1].trim(),
-                    "criterion": c[2].trim(),
-                    "approval_required": true,
-                    "approver": "Named accountable human with delegated authority"
+                    "gate": name,
+                    "criterion": criterion,
+                    "after_step": g["after_step"],
+                    "risk_tier": g["risk_tier"],
+                    "approval_required": g["approval_required"],
+                    "approver": g["approver"],
+                    "rationale": g["rationale"],
+                    "conditions": g["conditions"],
+                    "on_reject": g["on_reject"],
                 })
             })
             .collect();
-        let roles: Vec<Value> = part("## Accountable roles")
-            .lines()
-            .filter_map(|l| bullet.captures(l))
-            .map(|c| json!({"role": c[1].trim(), "accountability": c[2].trim()}))
+        let roles: Vec<Value> = parsed
+            .roles
+            .iter()
+            .map(|(r, a)| json!({"role": r, "accountability": a}))
             .collect();
         let spec = json!({
-            "schema_version": "1.0",
+            "schema_version": "2.0",
             "process_id": pid,
             "title": p["title"],
             "lifecycle_status": "reference_workflow",
             "trigger": p["trigger"],
             "outcome": p["outcome"],
             "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
-            "required_inputs": ["request_or_trigger", "process_owner", "decision_authority", "scope_and_boundary", "jurisdiction_and_sector", "risk_tier", "applicable_policy_and_contracts", "known_constraints", "evidence_access"],
+            "required_inputs": sem["required_inputs"],
             "roles": roles,
             "steps": steps,
             "decision_gates": gates,
@@ -78,21 +104,198 @@ pub fn generate(root: &Path) -> Result<Vec<(String, String)>, String> {
                 "required_fields": ["source_record_id", "decision_or_status", "owner", "effective_at", "evidence_location", "exceptions", "receiving_acknowledgement"],
                 "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
             },
-            "exception_handling": [
-                "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-                "Record the exception, impact, owner, containment, due date and escalation route.",
-                "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
-            ],
-            "agent_permissions": {
-                "may": ["classify and summarize evidence", "draft artifacts", "identify gaps and options", "run reversible checks within granted permissions", "prepare bounded work packages"],
-                "must_not": ["self-approve high-impact gates", "make reserved professional determinations", "fabricate evidence or approvals", "execute external, destructive, costly or production-impacting actions without authorization"]
-            },
-            "completion_record": ["outcome", "decisions", "artifacts_and_locations", "accountable_owners", "evidence_reviewed", "controls_checked", "metrics_and_baseline", "exceptions_and_residual_risks", "assumptions", "not_performed"]
+            "exception_handling": sem["exception_handling"],
+            "agent_permissions": sem["agent_permissions"],
+            "completion_record": sem["completion_record"]
         });
         let text = serde_json::to_string_pretty(&spec).map_err(|e| e.to_string())? + "\n";
         out.push((pid, text));
     }
     Ok(out)
+}
+
+/// Steps, gates and roles parsed from a playbook's Markdown sections.
+pub struct Playbook {
+    pub steps: Vec<(u64, String)>,
+    pub gates: Vec<(String, String)>,
+    pub roles: Vec<(String, String)>,
+}
+
+pub fn parse_playbook(body: &str) -> Playbook {
+    let bullet = Regex::new(r"^\s*-\s*\*\*(.+?):\*\*\s*(.+)").unwrap();
+    let step = Regex::new(r"^\s*(\d+)\.\s+(.+)").unwrap();
+    let part = |heading: &str| section(body, heading, true).unwrap_or("").to_string();
+    let pairs = |heading: &str| -> Vec<(String, String)> {
+        part(heading)
+            .lines()
+            .filter_map(|l| bullet.captures(l))
+            .map(|c| (c[1].trim().to_string(), c[2].trim().to_string()))
+            .collect()
+    };
+    Playbook {
+        steps: part("## End-to-end workflow")
+            .lines()
+            .filter_map(|l| step.captures(l))
+            .map(|c| (c[1].parse().unwrap_or(0), c[2].trim().to_string()))
+            .collect(),
+        gates: pairs("## Decision gates and human approvals"),
+        roles: pairs("## Accountable roles"),
+    }
+}
+
+const FAILURE_ACTIONS: &[&str] = &[
+    "rework",
+    "retry",
+    "escalate",
+    "compensate",
+    "block",
+    "abort",
+];
+const RISK_TIERS: &[&str] = &["low", "medium", "high"];
+
+/// Checks a process semantics file against its playbook: every step and gate is covered,
+/// transitions resolve, failure handling is explicit and high-risk gates need approval.
+pub fn semantics_errors(pid: &str, playbook: &Playbook, sem: &Value) -> Vec<String> {
+    let mut errors = Vec::new();
+    let at = |m: String| format!("{pid} semantics: {m}");
+    let steps = sem["steps"].as_array().cloned().unwrap_or_default();
+    let numbers: Vec<u64> = steps.iter().filter_map(|s| s["step"].as_u64()).collect();
+    let expected: Vec<u64> = playbook.steps.iter().map(|(n, _)| *n).collect();
+    if numbers != expected {
+        errors.push(at(format!(
+            "steps {numbers:?} must match the playbook's numbered steps {expected:?}"
+        )));
+    }
+    if sem["process_id"].as_str() != Some(pid) {
+        errors.push(at("process_id mismatch".into()));
+    }
+    if crate::util::len_of(sem.get("required_inputs")) < 2 {
+        errors.push(at(
+            "needs at least two process-specific required_inputs".into()
+        ));
+    }
+    let valid: BTreeSet<u64> = expected.iter().copied().collect();
+    let mut criteria = BTreeSet::new();
+    let mut conditional = 0;
+    let duration = Regex::new(r"^P(\d+[YMWD])*(T(\d+[HMS])+)?$").unwrap();
+    for s in &steps {
+        let n = s["step"].as_u64().unwrap_or(0);
+        // Role names can be short acronyms (CFO); criteria must be observable statements.
+        for (key, min) in [("owner_role", 2), ("completion_criteria", 20)] {
+            if s[key].as_str().is_none_or(|v| v.trim().len() < min) {
+                errors.push(at(format!("step {n}: missing {key}")));
+            }
+        }
+        if !criteria.insert(disp(s.get("completion_criteria"))) {
+            errors.push(at(format!(
+                "step {n}: completion_criteria duplicates another step"
+            )));
+        }
+        if !truthy(s.get("outputs")) {
+            errors.push(at(format!("step {n}: missing outputs")));
+        }
+        let f = &s["on_failure"];
+        let action = f["action"].as_str().unwrap_or("");
+        if !FAILURE_ACTIONS.contains(&action) {
+            errors.push(at(format!(
+                "step {n}: on_failure.action must be one of {FAILURE_ACTIONS:?}"
+            )));
+        }
+        if action == "compensate" && !truthy(f.get("compensation")) {
+            errors.push(at(format!(
+                "step {n}: compensate requires a compensation action"
+            )));
+        }
+        if matches!(action, "escalate" | "block") && !truthy(f.get("escalate_to")) {
+            errors.push(at(format!("step {n}: {action} requires escalate_to")));
+        }
+        if let Some(t) = f["timeout"].as_str()
+            && !duration.is_match(t)
+        {
+            errors.push(at(format!(
+                "step {n}: timeout must be an ISO 8601 duration"
+            )));
+        }
+        let next = s["next"].as_array().cloned().unwrap_or_default();
+        if next.is_empty() {
+            errors.push(at(format!("step {n}: missing next transition")));
+        }
+        for t in &next {
+            let ok = match &t["to"] {
+                Value::String(v) => v == "end",
+                Value::Number(v) => v.as_u64().is_some_and(|v| valid.contains(&v)),
+                _ => false,
+            };
+            if !ok {
+                errors.push(at(format!(
+                    "step {n}: transition to unknown step {}",
+                    t["to"]
+                )));
+            }
+            if t["when"].as_str().is_some_and(|w| w != "always") {
+                conditional += 1;
+            }
+        }
+    }
+    if conditional == 0 {
+        errors.push(at(
+            "no conditional transition; model rework, rejection or exit paths".into(),
+        ));
+    }
+    let gates = sem["gates"].as_array().cloned().unwrap_or_default();
+    let sem_names: BTreeSet<String> = gates.iter().map(|g| disp(g.get("gate"))).collect();
+    let playbook_names: BTreeSet<String> = playbook.gates.iter().map(|(g, _)| g.clone()).collect();
+    if sem_names != playbook_names {
+        errors.push(at(format!(
+            "gates {} must match the playbook gates {}",
+            list(&sem_names),
+            list(&playbook_names)
+        )));
+    }
+    for g in &gates {
+        let name = disp(g.get("gate"));
+        let tier = g["risk_tier"].as_str().unwrap_or("");
+        if !RISK_TIERS.contains(&tier) {
+            errors.push(at(format!(
+                "gate {name}: risk_tier must be low, medium or high"
+            )));
+        }
+        if !g["after_step"].as_u64().is_some_and(|s| valid.contains(&s)) {
+            errors.push(at(format!("gate {name}: after_step must name a step")));
+        }
+        let approval = g["approval_required"].as_bool();
+        if approval.is_none() {
+            errors.push(at(format!(
+                "gate {name}: approval_required must be true or false"
+            )));
+        }
+        if tier == "high" && approval != Some(true) {
+            errors.push(at(format!(
+                "gate {name}: a high-risk gate requires human approval"
+            )));
+        }
+        if approval == Some(true) && !truthy(g.get("approver")) {
+            errors.push(at(format!(
+                "gate {name}: approval requires an approver role"
+            )));
+        }
+        for key in ["criterion", "rationale"] {
+            if !truthy(g.get(key)) {
+                errors.push(at(format!("gate {name}: missing {key}")));
+            }
+        }
+    }
+    for key in ["exception_handling", "completion_record"] {
+        if crate::util::len_of(sem.get(key)) < 2 {
+            errors.push(at(format!("{key} needs process-specific entries")));
+        }
+    }
+    if crate::util::len_of(sem["agent_permissions"].get("must_not")) < 2 {
+        errors.push(at(
+            "agent_permissions.must_not needs process-specific prohibitions".into(),
+        ));
+    }
+    errors
 }
 
 /// Checks a recorded execution against its workflow. `Err` is a usage problem; `Ok(false)` is a failed check.
@@ -169,9 +372,25 @@ pub fn validate_instance(
     if !seen.is_sorted() {
         errors.push("step records must be ordered".into());
     }
+    // A skipped step (a branch not taken) closes its position in the sequence but must say why.
+    for row in step_records {
+        if row.get("status").and_then(Value::as_str) == Some("skipped")
+            && !truthy(row.get("evidence"))
+        {
+            errors.push(format!(
+                "step {}: skipped step requires evidence of the branch decision",
+                disp(row.get("step"))
+            ));
+        }
+    }
     let completed: Vec<Option<i64>> = step_records
         .iter()
-        .filter(|r| r.get("status").and_then(Value::as_str) == Some("completed"))
+        .filter(|r| {
+            matches!(
+                r.get("status").and_then(Value::as_str),
+                Some("completed" | "skipped")
+            )
+        })
         .map(|r| r.get("step").and_then(Value::as_i64))
         .collect();
     if !completed.is_empty() {
@@ -208,6 +427,16 @@ pub fn validate_instance(
         ) {
             errors.push(format!("{name}: invalid decision"));
         }
+        let high_risk = workflow["decision_gates"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .any(|g| disp(g.get("gate")) == name && g["risk_tier"] == "high");
+        if decision == Some("not_applicable") && high_risk && !truthy(row.get("rationale")) {
+            errors.push(format!(
+                "{name}: a high-risk gate marked not_applicable requires a rationale"
+            ));
+        }
         if decision == Some("approved")
             && !["approver", "evidence", "decided_at"]
                 .iter()
@@ -221,7 +450,9 @@ pub fn validate_instance(
     if status == Some("completed") {
         let done: BTreeSet<i64> = completed.iter().flatten().copied().collect();
         if done != step_ids {
-            errors.push("completed instance must have every workflow step completed".into());
+            errors.push(
+                "completed instance must have every workflow step completed or skipped".into(),
+            );
         }
         let missing: Vec<&String> = gates
             .iter()

@@ -146,7 +146,7 @@ The single-GPU to DDP changes (process group, sampler, `no_sync`, rank-0 saving,
 See [the training troubleshooting reference](references/training-troubleshooting.md) for symptom-by-symptom diagnosis of NaN loss, divergence, plateaus, exploding/vanishing gradients, OOM, slow input pipelines and distributed hangs.
 
 ## Security, reliability and performance
-- Load checkpoints with `torch.load(..., weights_only=True)` (the default in recent releases) or use safetensors; arbitrary pickles from untrusted sources can execute code.
+- Load checkpoints with `torch.load(..., weights_only=True)` (the default since PyTorch 2.6) or use safetensors; arbitrary pickles from untrusted sources can execute code.
 - Treat datasets and pretrained weights as supply-chain inputs: pin revisions or hashes and record licences.
 - Write checkpoints atomically (temporary file then rename) and keep at least the last two, so preemption cannot leave only a corrupt file.
 - Use the USE method on GPUs, CPUs, disk and network during training: utilisation, saturation (queueing, stalled dataloader) and errors (ECC, NCCL timeouts).
@@ -154,6 +154,7 @@ See [the training troubleshooting reference](references/training-troubleshooting
 
 ## Escalation and limitations
 - Escalate when a model will drive high-impact decisions (medical, credit, safety) for domain, fairness and regulatory review; good loss curves do not establish fitness for purpose.
+- Get approval from the budget or platform owner before launching multi-GPU, multi-node or paid runs whose estimated cost (GPU-hours times rate, plus storage) exceeds delegated authority, and before training on data whose licence or consent status is unconfirmed; set a spend cap or stop condition for each run.
 - This skill cannot guarantee bitwise reproducibility, convergence or a given accuracy; it provides practices that make failures diagnosable.
 - Large-scale multi-node training with custom parallelism (tensor, pipeline, expert parallel) requires specialist review and vendor documentation for the specific hardware and interconnect.
 

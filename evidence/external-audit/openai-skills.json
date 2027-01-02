@@ -10,7 +10,55 @@
     "root_licence_files": [],
     "redistribution": "none; concepts only, E2 text independently authored",
     "human_review_required": true,
-    "notes": "Deprecated; superseded by openai-plugins. Concepts only."
+    "notes": "Deprecated; superseded by openai-plugins. Concepts only.",
+    "nested": [
+      "skills/.curated/aspnet-core/LICENSE.txt",
+      "skills/.curated/chatgpt-apps/LICENSE.txt",
+      "skills/.curated/cli-creator/LICENSE.txt",
+      "skills/.curated/cloudflare-deploy/LICENSE.txt",
+      "skills/.curated/define-goal/LICENSE.txt",
+      "skills/.curated/figma-code-connect-components/LICENSE.TXT",
+      "skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
+      "skills/.curated/figma-create-new-file/LICENSE.TXT",
+      "skills/.curated/figma-generate-design/LICENSE.TXT",
+      "skills/.curated/figma-generate-library/LICENSE.TXT",
+      "skills/.curated/figma-implement-design/LICENSE.txt",
+      "skills/.curated/figma-use/LICENSE.TXT",
+      "skills/.curated/figma/LICENSE.txt",
+      "skills/.curated/gh-address-comments/LICENSE.txt",
+      "skills/.curated/gh-fix-ci/LICENSE.txt",
+      "skills/.curated/hatch-pet/LICENSE.txt",
+      "skills/.curated/jupyter-notebook/LICENSE.txt",
+      "skills/.curated/linear/LICENSE.txt",
+      "skills/.curated/migrate-to-codex/LICENSE.txt",
+      "skills/.curated/netlify-deploy/LICENSE.txt",
+      "skills/.curated/notion-knowledge-capture/LICENSE.txt",
+      "skills/.curated/notion-meeting-intelligence/LICENSE.txt",
+      "skills/.curated/notion-research-documentation/LICENSE.txt",
+      "skills/.curated/notion-spec-to-implementation/LICENSE.txt",
+      "skills/.curated/openai-docs/LICENSE.txt",
+      "skills/.curated/pdf/LICENSE.txt",
+      "skills/.curated/playwright-interactive/LICENSE.txt",
+      "skills/.curated/playwright-interactive/NOTICE.txt",
+      "skills/.curated/playwright/LICENSE.txt",
+      "skills/.curated/playwright/NOTICE.txt",
+      "skills/.curated/render-deploy/LICENSE.txt",
+      "skills/.curated/screenshot/LICENSE.txt",
+      "skills/.curated/security-best-practices/LICENSE.txt",
+      "skills/.curated/security-ownership-map/LICENSE.txt",
+      "skills/.curated/security-threat-model/LICENSE.txt",
+      "skills/.curated/sentry/LICENSE.txt",
+      "skills/.curated/speech/LICENSE.txt",
+      "skills/.curated/transcribe/LICENSE.txt",
+      "skills/.curated/vercel-deploy/LICENSE.txt",
+      "skills/.curated/winui-app/LICENSE.txt",
+      "skills/.curated/yeet/LICENSE.txt",
+      "skills/.system/imagegen/LICENSE.txt",
+      "skills/.system/openai-docs/LICENSE.txt",
+      "skills/.system/plugin-creator/LICENSE.txt",
+      "skills/.system/skill-creator/LICENSE.txt",
+      "skills/.system/skill-installer/LICENSE.txt"
+    ]
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -18,7 +66,7 @@
     "skill_like_files": 44,
     "skill_like_files_recorded": 44,
     "records": 44,
-    "content_depth_records": 12
+    "content_depth_records": 20
   },
   "status": "complete",
   "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review.",
@@ -27,7 +75,7 @@
       "path": "skills/.curated/aspnet-core/SKILL.md",
       "name": "aspnet-core",
       "capability": "Guides ASP.NET Core app-model selection, implementation, testing, security, and version upgrades.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "dotnet-engineering",
         "backend-engineering",
@@ -38,7 +86,20 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Framework-specific decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR, and gRPC, plus framework upgrade guidance.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: Overview, Workflow, Default Operating Assumptions, Reference Guide, Execution Notes. E2 check: skills/README.md; skills/backend-engineering/SKILL.md; planned dotnet-engineering target."
+      "evidence": "Content inspection: read skills/.curated/aspnet-core/SKILL.md at 49f948faa925; compared with E2 skills dotnet-engineering, backend-engineering, api-engineering",
+      "priority": "P3",
+      "why_it_matters": "Framework choice errors in ASP.NET Core are costly to reverse.",
+      "acceptance_criteria": [
+        "dotnet-engineering adds decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR and gRPC",
+        "Upgrade guidance is version-checked",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "dotnet-engineering",
+        "backend-engineering",
+        "api-engineering"
+      ],
+      "owner_role": ".NET platform lead"
     },
     {
       "path": "skills/.curated/chatgpt-apps/SKILL.md",
@@ -61,7 +122,7 @@
       "path": "skills/.curated/cli-creator/SKILL.md",
       "name": "cli-creator",
       "capability": "Designs and packages durable, composable command-line tools from APIs, SDKs, specifications, or existing workflows.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "software-design",
         "api-engineering",
@@ -74,7 +135,22 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Reusable CLI contracts for stable JSON, discovery and ID resolution, dry-run writes, safe authentication, installation outside a repo, and cross-directory smoke tests.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: Start, Choose the Runtime, Command Contract, Auth and Config, Build Workflow, language defaults, Companion Skill. E2 check: skills/api-engineering/SKILL.md; skills/rust-engineering/SKILL.md; skills/typescript-engineering/SKILL.md; skills/python-engineering/SKILL.md."
+      "evidence": "Content inspection: read skills/.curated/cli-creator/SKILL.md at 49f948faa925; compared with E2 skills software-design, api-engineering, rust-engineering, typescript-engineering, python-engineering",
+      "priority": "P3",
+      "why_it_matters": "Composable CLIs need stable contracts for scripting and agents.",
+      "acceptance_criteria": [
+        "software-design adds a CLI contract: stable JSON, dry-run writes and safe authentication",
+        "Cross-directory smoke tests are required",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "software-design",
+        "api-engineering",
+        "rust-engineering",
+        "typescript-engineering",
+        "python-engineering"
+      ],
+      "owner_role": "Developer experience lead"
     },
     {
       "path": "skills/.curated/cloudflare-deploy/SKILL.md",
@@ -285,7 +361,7 @@
       "path": "skills/.curated/jupyter-notebook/SKILL.md",
       "name": "jupyter-notebook",
       "capability": "Creates reproducible experiment or tutorial notebooks and validates their structure and execution.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "python-engineering",
         "data-analytics"
@@ -295,7 +371,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Notebook-specific scaffolding, safe targeted edits, focused runnable cells, top-to-bottom execution, and clear reporting when execution is unavailable.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: When to use, Decision tree, Workflow, Templates and helper script, Temp and output conventions, Dependencies, Environment, Reference map. E2 check: skills/python-engineering/SKILL.md; skills/data-analytics/SKILL.md."
+      "evidence": "Content inspection: read skills/.curated/jupyter-notebook/SKILL.md at 49f948faa925; compared with E2 skills python-engineering, data-analytics",
+      "priority": "P3",
+      "why_it_matters": "Notebooks are often not reproducible top to bottom.",
+      "acceptance_criteria": [
+        "python-engineering or data-analytics adds notebook scaffolding and targeted-edit guidance",
+        "Notebooks run top to bottom or report why not",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "python-engineering",
+        "data-analytics"
+      ],
+      "owner_role": "Data science lead"
     },
     {
       "path": "skills/.curated/linear/SKILL.md",
@@ -426,7 +514,7 @@
       "path": "skills/.curated/pdf/SKILL.md",
       "name": "pdf",
       "capability": "Extracts or creates PDFs and checks rendered pages for layout and legibility defects.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "document-record-management"
       ],
@@ -435,7 +523,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: PDF-specific extraction and generation tool selection plus render-and-inspect checks for clipping, spacing, tables, and glyphs.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: When to use, Workflow, Temp and output conventions, Dependencies, Environment, Rendering command, Quality expectations, Final checks. E2 check: skills/document-record-management/SKILL.md."
+      "evidence": "Content inspection: read skills/.curated/pdf/SKILL.md at 49f948faa925; compared with E2 skills document-record-management",
+      "priority": "P3",
+      "why_it_matters": "PDF output defects are only visible when rendered.",
+      "acceptance_criteria": [
+        "document-record-management adds PDF tool selection guidance",
+        "Render-and-inspect checks cover clipping, tables and glyphs",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "document-record-management"
+      ],
+      "owner_role": "Document management lead"
     },
     {
       "path": "skills/.curated/playwright-interactive/SKILL.md",
@@ -458,7 +557,7 @@
       "path": "skills/.curated/playwright/SKILL.md",
       "name": "playwright",
       "capability": "Drives browser interactions from a terminal using snapshots, stable element references, and captured artifacts.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "testing-engineering",
         "frontend-engineering"
@@ -468,7 +567,19 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: CLI-oriented Playwright automation with refreshed DOM references, interaction troubleshooting, artifact handling, and an explicit preference not to substitute test specs.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: Prerequisite check, Quick start, Core workflow, snapshot guidance, Recommended patterns, Wrapper script, References, Guardrails. E2 check: skills/testing-engineering/SKILL.md; skills/frontend-engineering/SKILL.md."
+      "evidence": "Content inspection: read skills/.curated/playwright/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering",
+      "priority": "P3",
+      "why_it_matters": "Interactive browser automation needs fresh element references to be reliable.",
+      "acceptance_criteria": [
+        "testing-engineering adds CLI-driven browser automation guidance with refreshed references",
+        "Artifacts are captured and reported",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "testing-engineering",
+        "frontend-engineering"
+      ],
+      "owner_role": "Quality engineering lead"
     },
     {
       "path": "skills/.curated/render-deploy/SKILL.md",
@@ -490,7 +601,7 @@
       "path": "skills/.curated/screenshot/SKILL.md",
       "name": "screenshot",
       "capability": "Captures desktop, application, or region screenshots using OS-appropriate helpers and destinations.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "testing-engineering",
         "frontend-engineering"
@@ -500,13 +611,25 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Cross-platform desktop capture selection, permission preflight, app/window/region targeting, and explicit output-path reporting.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: Save-location rules, Tool priority, macOS permission preflight, macOS/Linux helper, multi-display behavior, Linux prerequisites, Windows helper, Direct OS commands, Error handling. E2 check: skills/testing-engineering/SKILL.md; skills/frontend-engineering/SKILL.md."
+      "evidence": "Content inspection: read skills/.curated/screenshot/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering",
+      "priority": "P3",
+      "why_it_matters": "Screenshot capture needs permission checks and explicit output paths.",
+      "acceptance_criteria": [
+        "testing-engineering adds a desktop capture procedure with permission preflight",
+        "Output paths are reported explicitly",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "testing-engineering",
+        "frontend-engineering"
+      ],
+      "owner_role": "Developer experience lead"
     },
     {
       "path": "skills/.curated/security-best-practices/SKILL.md",
       "name": "security-best-practices",
       "capability": "Selects language- and framework-specific security references and applies them to secure coding or requested reviews.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "secure-code-review",
         "security-engineering",
@@ -517,7 +640,20 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Explicit supported-language scope, reference selection by stack, and prioritization of critical issues during passive code changes.",
       "e2_references": [],
-      "evidence": "Read frontmatter and full body: Overview, Workflow, Workflow Decision Tree, Overrides, Report Format, Fixes, General Security Advice. E2 check: skills/secure-code-review/SKILL.md; skills/security-engineering/SKILL.md; skills/web-application-security/SKILL.md."
+      "evidence": "Content inspection: read skills/.curated/security-best-practices/SKILL.md at 49f948faa925; compared with E2 skills secure-code-review, security-engineering, web-application-security",
+      "priority": "P2",
+      "why_it_matters": "Stack-specific security guidance catches issues generic rules miss.",
+      "acceptance_criteria": [
+        "secure-code-review adds reference selection by language and framework",
+        "Critical issues are prioritised during passive code changes",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "secure-code-review",
+        "security-engineering",
+        "web-application-security"
+      ],
+      "owner_role": "Application security lead"
     },
     {
       "path": "skills/.curated/security-ownership-map/SKILL.md",
@@ -533,22 +669,43 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: Git-history-derived ownership topology, sensitive-path weighting, co-change clustering, bounded graph queries, and orphaned-code reporting.",
       "e2_references": [],
-      "evidence": "Read full body: Overview, Requirements, Workflow, Quick start, Sensitivity rules, Output artifacts, LLM query helper, Basic security queries, Summary format, Graph persistence, Notes. E2 check: skills/vulnerability-management/SKILL.md; skills/software-supply-chain-security/SKILL.md."
+      "evidence": "Read full body: Overview, Requirements, Workflow, Quick start, Sensitivity rules, Output artifacts, LLM query helper, Basic security queries, Summary format, Graph persistence, Notes. E2 check: skills/vulnerability-management/SKILL.md; skills/software-supply-chain-security/SKILL.md.",
+      "priority": "P3",
+      "why_it_matters": "Orphaned sensitive code is a security risk.",
+      "acceptance_criteria": [
+        "vulnerability-management adds a git-history ownership map with sensitive-path weighting",
+        "Orphaned code is reported with owners to assign",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "vulnerability-management",
+        "software-supply-chain-security"
+      ],
+      "owner_role": "Security lead"
     },
     {
       "path": "skills/.curated/security-threat-model/SKILL.md",
       "name": "security-threat-model",
       "capability": "Produces a repository-grounded threat model covering boundaries, assets, attacker paths, risk, assumptions, and mitigations.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "threat-modeling"
       ],
-      "existing_coverage": "full",
-      "missing_coverage": "",
+      "existing_coverage": "Scoping, data-flow and trust-boundary modelling, threat enumeration with rated likelihood and impact, mitigations and explicit assumptions.",
+      "missing_coverage": "Pausing to confirm assumptions with the user before the final report is only partly covered.",
       "decision": "covered-by-existing",
-      "rationale": "The workflow appropriately pauses for context confirmation; a report written to disk should remain subject to the userâ€™s requested output and repository policy.",
-      "e2_references": [],
-      "evidence": "Read frontmatter and full body: Quick start, Workflow, scope/system model, boundaries/assets/entry points, attacker capabilities, abuse paths, prioritization, user validation, mitigations, quality check, risk guidance, References. E2 check: skills/threat-modeling/SKILL.md."
+      "rationale": "Content inspection confirms the external guidance is covered by the cited E2 sections: scoping, data-flow and trust-boundary modelling, threat enumeration with rated likelihood and impact, mitigations and explicit assumptions. Remaining difference: Pausing to confirm assumptions with the user before the final report is only partly covered.",
+      "e2_references": [
+        "skills/threat-modeling/SKILL.md",
+        "skills/threat-modeling/references/threat-prompts.md",
+        "skills/threat-modeling/references/worked-example.md"
+      ],
+      "evidence": "Content inspection: read skills/.curated/security-threat-model/SKILL.md at 49f948faa925; compared with skills/threat-modeling/SKILL.md#Workflow; skills/threat-modeling/references/threat-prompts.md#Rating scale anchors; skills/threat-modeling/references/worked-example.md#7. Assumptions",
+      "e2_sections": [
+        "skills/threat-modeling/SKILL.md#Workflow",
+        "skills/threat-modeling/references/threat-prompts.md#Rating scale anchors",
+        "skills/threat-modeling/references/worked-example.md#7. Assumptions"
+      ]
     },
     {
       "path": "skills/.curated/sentry/SKILL.md",
@@ -625,7 +782,18 @@
       "decision": "deferred-roadmap",
       "rationale": "Not yet integrated. Missing in E2: WinUI-specific packaging choices, stock-control-first design, adaptive layouts, setup readiness checks, and objective app-launch verification.",
       "e2_references": [],
-      "evidence": "Read full body: Required Flow, Common Routes, Environment Rules, Reference Rules. E2 check: planned dotnet-engineering target; skills/frontend-engineering/SKILL.md; skills/accessibility-engineering/SKILL.md."
+      "evidence": "Read full body: Required Flow, Common Routes, Environment Rules, Reference Rules. E2 check: planned dotnet-engineering target; skills/frontend-engineering/SKILL.md; skills/accessibility-engineering/SKILL.md.",
+      "priority": "P3",
+      "why_it_matters": "WinUI apps need packaging and launch verification guidance.",
+      "acceptance_criteria": [
+        "dotnet-engineering adds WinUI packaging and adaptive layout guidance",
+        "App launch is verified objectively",
+        "Skill validation, routing and link checks pass after the addition."
+      ],
+      "dependencies": [
+        "dotnet-engineering"
+      ],
+      "owner_role": ".NET platform lead"
     },
     {
       "path": "skills/.curated/yeet/SKILL.md",
@@ -720,5 +888,17 @@
       "e2_references": [],
       "evidence": "Read full body: Communication, Scripts, Behavior and Options, Notes. E2 check: skills/agent-engineering/SKILL.md."
     }
-  ]
+  ],
+  "inspection_stages": {
+    "repository_discovered": "complete",
+    "inventory_collected": "complete",
+    "file_metadata_inspected": "complete",
+    "skill_content_inspected": "partial",
+    "supporting_references_inspected": "partial",
+    "scripts_and_assets_inspected": "not-started",
+    "capabilities_identified": "complete",
+    "licence_assessed": "needs-human-review",
+    "mapping_decided": "complete",
+    "verification_completed": "not-started"
+  }
 }

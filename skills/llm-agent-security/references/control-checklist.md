@@ -79,3 +79,10 @@ Mark each control Implemented, Partial, Not applicable (with reason) or Missing,
 | Alerts on approval bypass attempts, blocked egress and unusual tool sequences | Alert rules |
 | Incident playbook for AI-specific incidents (injection-driven action, data leak, model compromise) | Runbook link |
 | Kill switch to disable tools or the agent quickly | Runbook test |
+
+Response when an injection-driven action, leak or model compromise is suspected:
+1. Contain: trigger the kill switch for the affected tools or agent, revoke the delegated tokens and any agent credentials in use, and block the egress destinations seen.
+2. Preserve: snapshot prompts, retrieved sources, tool-call and approval logs for the affected sessions before retention jobs run; keep redaction in place.
+3. Scope: reconstruct every tool call from the correlation ids, list affected users, tenants and records, and find the injected content source (document, page, email, tool server).
+4. Reverse what can be reversed: roll back writes, restore deleted records from backup, remove poisoned documents or memory entries and re-index. Sent messages, external calls, payments and data already exfiltrated cannot be recalled; hand them to the security incident and privacy owners, who decide on notification.
+5. Re-enable only after the capability that made the injection harmful is removed or gated, and the attack is added to the adversarial suite as a regression case.

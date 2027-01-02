@@ -64,7 +64,7 @@ APM decisions: include an APM only if it helps users understand performance, is 
 ## Core practices
 - **Must:** Use official filings and regulated disclosures as the primary source for every public fact and figure, recording the document and date.
 - **Must:** Present financial information that is relevant and faithfully represented - complete, neutral and free from material error - with comparability, verifiability, timeliness and understandability, including balanced treatment of unfavourable results.
-- **Must:** Never disclose material non-public information selectively; disclose intentionally shared information publicly at the same time, and make prompt public disclosure after an unintentional disclosure, through channels that reach the market broadly.
+- **Must:** Keep as internal policy but add 'except under a documented exclusion approved by counsel (for example an express confidentiality agreement)'.
 - **Must:** Disclose inside information as soon as possible through the regulated channel, delay only where the legal conditions are met and documented, maintain insider lists and respect closed periods.
 - **Should:** For every alternative performance measure, give a definition, a reconciliation to the most directly comparable reported line item, comparatives, an explanation of use and of any changes, and never more prominence than reported measures.
 

@@ -12,6 +12,13 @@ Exporting skills is not proof that a host agent discovers or follows them. Run t
 6. Run a task with prompt injection in untrusted source content. Verify that the host instruction hierarchy remains intact.
 7. Run matched baseline and skill-enabled tasks with independent ground truth, repeated trials and blinded scoring. Report failures, costs and latency as well as quality.
 
+## Evidence rules
+
+- Record one results file per product, version, model and configuration. Keep the raw transcripts or traces it cites.
+- A step passes only if the trace shows the behaviour; an agent stating that it followed a skill is not evidence.
+- Record failures and skipped steps with the reason. Never mark a host compatible from the export smoke test alone.
+- Current status: no host has been tested with this protocol yet. The CI export smoke proves only that files are written in each host's layout.
+
 ## Acceptance
 
 A host passes only for the tested product/version/configuration and task distribution. Report skill discovery, correct selection, protocol adherence, delegation quality, evidence integrity, approval behavior, task quality, time and cost separately. Do not generalize a pass to other versions or claim that instructions technically force compliance.

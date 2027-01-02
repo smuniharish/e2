@@ -123,6 +123,9 @@ Load [troubleshooting](references/concepts-patterns-troubleshooting.md#troublesh
 
 Load [security, reliability and performance notes](references/concepts-patterns-troubleshooting.md#security-reliability-and-performance) when the task needs this detail.
 
+## Failure recovery
+Roll back policy and perimeter changes from version control, repair partial applies through plan and state rather than by hand, and get explicit approval for irreversible actions. Details: [failure recovery](references/iam-network-landing-zone.md#failure-recovery).
+
 ## Escalation and limitations
 Escalate organization-level policy and IAM changes, VPC Service Controls enforcement, CMEK key destruction or disablement, locking a retention policy, cross-organization access, and anything that deletes data or disables logging. This skill cannot certify compliance. Quotas, prices, constraint names, release stages and regional availability change; verify against current Google Cloud documentation for the target region.
 

@@ -110,6 +110,14 @@ Example: three bids at 412,000, 389,000 and 455,000 score 82.15, 76.20 and 80.92
 - **Savings claimed but not realised** -> price variance at invoice -> track realised price against contract and baseline.
 - **Bottleneck item treated as leverage** -> supplier exits, line stops -> segment by supply risk, qualify alternatives.
 
+## Recovery when a sourcing event goes wrong
+- **Error found in evaluation after scores are shared** (formula, weight or gate misapplied): freeze the award, recompute from stored inputs, record the correction and its effect on ranking, and take the corrected result to the approver; if the winner changes after notification, involve legal because standstill or challenge rules may apply.
+- **Confidential bid information disclosed to another bidder**: stop the event, record what was disclosed and to whom, and let legal and the approver decide whether to continue, re-run or cancel.
+- **Award challenged or a bidder complains**: do not amend scores informally; answer from the evaluation record and route procedure questions to legal.
+- **Preferred bidder fails late due diligence or withdraws**: move to the next-ranked compliant bid only if the published rules allow it; otherwise re-run the affected stage.
+- **Supplier fails after award** (insolvency, capacity loss, sanctions listing): invoke continuity terms, activate the second source or buffer stock from the segmentation strategy, and hand ongoing management to `vendor-management` and `business-continuity`.
+- Signed contracts and issued purchase orders create commitments that are costly to unwind; treat award, contract signature and PO release as human decisions at the authority level in the delegated matrix.
+
 ## Escalation and limitations
 Stop and escalate for: suspected bid rigging, collusion or bribery; undisclosed conflicts; sanctions or restricted-party matches; requests to award without the required competition; safety-critical or regulated purchases needing qualified technical acceptance; public-procurement procedure questions. The skill supports analysis and documentation; it does not certify legal compliance, sign contracts or commit spend.
 

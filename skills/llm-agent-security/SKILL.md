@@ -108,7 +108,7 @@ def execute(tool_call, user):
 
 Safe Markdown rendering: disable raw HTML; rewrite image sources to a proxy that only serves allow-listed hosts; render links with visible full URL and `rel="noopener noreferrer nofollow"`; strip data and javascript URLs.
 
-Model loading: prefer tensor-only formats over pickle-based checkpoints; pin repository revision by commit hash; verify file hashes; keep remote-code execution disabled unless the code has been reviewed and pinned. Recent PyTorch releases default `torch.load` to `weights_only=True` (a restricted unpickler), which narrows but does not remove the risk; never pass `weights_only=False` for untrusted files.
+Model loading: prefer tensor-only formats over pickle-based checkpoints; pin repository revision by commit hash; verify file hashes; keep remote-code execution disabled unless the code has been reviewed and pinned. PyTorch 2.6 and later default `torch.load` to `weights_only=True` (a restricted unpickler), which narrows but does not remove the risk; never pass `weights_only=False` for untrusted files.
 
 Full control list in [Control checklist](references/control-checklist.md); attack cases in [Adversarial test suite](references/adversarial-test-suite.md).
 
@@ -160,7 +160,7 @@ Data-flow and trust map; lethal-combination analysis; tool inventory with permis
 - `security-testing` for integrating adversarial suites into CI.
 
 ## Reference files
-- [Control checklist](references/control-checklist.md) - controls grouped by risk area with verification evidence.
+- [Control checklist](references/control-checklist.md) - controls grouped by risk area with verification evidence, and the response procedure for a suspected injection-driven action or leak.
 - [Adversarial test suite](references/adversarial-test-suite.md) - red-team cases with expected safe behaviour and pass criteria.
 
 ## Agent conduct and safety

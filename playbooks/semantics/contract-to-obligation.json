@@ -1,0 +1,224 @@
+{
+  "process_id": "contract-to-obligation",
+  "required_inputs": [
+    "Contract request with business owner, purpose, counterparty and requested deadline",
+    "Full document set: main terms, schedules, order forms, incorporated online terms (with retrieval date) and prior amendments",
+    "Contracting entity and delegation-of-authority matrix for approvals and signature",
+    "Approved templates and clause playbook with preferred, fallback and walk-away positions and approvers",
+    "Governing law, forum and jurisdiction context, marked for counsel confirmation",
+    "Data, security, IP, export, sanctions and regulatory context of the engagement",
+    "Records retention schedule and legal hold register"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Contract manager (contract operations)",
+      "inputs": ["Contract request", "Document set", "Risk tiering rules"],
+      "outputs": ["Contract intake record with risk tier and review path"],
+      "completion_criteria": "Intake records parties, contracting entity, contract type, value, term, governing law, personal data, IP and safety factors, and assigns a risk tier that determines whether review is contract-operations, contract-manager or counsel-led.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P3D", "escalate_to": "Legal operations lead"},
+      "next": [{"to": 2, "when": "always"}]
+    },
+    {
+      "step": 2,
+      "owner_role": "Business owner with budget holder",
+      "inputs": ["Intake record", "Delegation-of-authority matrix", "Commercial objectives"],
+      "outputs": ["Confirmed business purpose, scope, deliverables, non-negotiables and approval chain"],
+      "completion_criteria": "The business owner confirms purpose, scope, deliverables and non-negotiables in writing; budget is available; the approval chain and authorised signatory are identified from the delegation matrix for the contract's value and risk tier.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P5D", "escalate_to": "Business unit head"},
+      "next": [
+        {"to": 3, "when": "purpose, budget and approval chain confirmed"},
+        {"to": "end", "when": "no authorised business owner or budget; request closed and requester notified"}
+      ]
+    },
+    {
+      "step": 3,
+      "owner_role": "Contract manager",
+      "inputs": ["Approved templates", "Clause playbook", "Counterparty paper if applicable"],
+      "outputs": ["Draft on approved template or marked-up counterparty paper", "Clause deviation log"],
+      "completion_criteria": "Each clause is classified as preferred, within fallback, outside fallback, missing or ambiguous against the playbook, with exact text, clause number and playbook position recorded in the deviation log; the complete document set and order of precedence are confirmed.",
+      "on_failure": {"action": "rework", "max_attempts": 3, "timeout": "P5D", "escalate_to": "Counsel"},
+      "next": [{"to": 4, "when": "always"}]
+    },
+    {
+      "step": 4,
+      "owner_role": "Counsel for high tier; contract manager for low and medium tier; privacy and security specialists for data terms",
+      "inputs": ["Deviation log", "Draft", "Worst-case loss scenarios", "Insurance cover"],
+      "outputs": ["Rated issue list with business impact and required approver per issue"],
+      "completion_criteria": "Liability caps are compared with realistic worst-case loss and insurance for each scenario; indemnity, warranty, confidentiality, privacy, security, IP, termination and dispute clauses are rated; each material issue names its approver and any clause the business cannot operationally perform is flagged.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "General counsel"},
+      "next": [{"to": 5, "when": "always"}]
+    },
+    {
+      "step": 5,
+      "owner_role": "Counsel and business owner per delegation matrix",
+      "inputs": ["Rated issue list", "Playbook fallbacks", "Negotiation history"],
+      "outputs": ["Approval record for each deviation and risk acceptance"],
+      "completion_criteria": "Every outside-fallback or ambiguous item has a recorded decision by counsel, every commercial trade-off by the authorised business owner, and no fallback outside the approved playbook was offered without that approval.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "General counsel and executive sponsor"},
+      "next": [
+        {"to": 6, "when": "all deviations approved or resolved"},
+        {"to": 3, "when": "a deviation is rejected and renegotiation with the counterparty is needed"},
+        {"to": "end", "when": "walk-away position reached; decision recorded and counterparty informed"}
+      ]
+    },
+    {
+      "step": 6,
+      "owner_role": "Authorised signatory with contract manager (execution check)",
+      "inputs": ["Approved version", "Execution version", "Counterparty identity and signatory evidence"],
+      "outputs": ["Executed agreement stored as record of truth"],
+      "completion_criteria": "The execution version is shown identical to the approved version by hash or redline comparison; counterparty legal name and registration match the source; both signatories held authority; the fully executed copy is stored in the contract repository.",
+      "on_failure": {"action": "block", "max_attempts": 1, "timeout": "P3D", "escalate_to": "Counsel"},
+      "next": [
+        {"to": 7, "when": "executed version verified and archived"},
+        {"to": 5, "when": "execution copy differs from the approved version or signatory authority is unconfirmed"}
+      ]
+    },
+    {
+      "step": 7,
+      "owner_role": "Contract manager with operational obligation owners",
+      "inputs": ["Executed agreement", "Key-term extraction"],
+      "outputs": ["Obligation register entries", "Renewal and notice calendar", "Handoffs to procure-to-pay or lead-to-cash"],
+      "completion_criteria": "Each obligation (deliverables, service levels, price changes, reporting, audit, data return, insurance) has owner, trigger, due date, evidence and reminder; renewal and notice dates are independently recalculated by a second person; receiving procure-to-pay or lead-to-cash owners acknowledge the contract terms that constrain them.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P5D", "escalate_to": "Legal operations lead"},
+      "next": [{"to": 8, "when": "always"}]
+    },
+    {
+      "step": 8,
+      "owner_role": "Business owner with obligation owners",
+      "inputs": ["Obligation register", "Performance and service-level data", "Invoices", "Change requests"],
+      "outputs": ["Performance log, change log and compliance evidence per obligation"],
+      "completion_criteria": "Each due obligation has evidence of fulfilment or a recorded breach or risk of breach; invoices are checked against contracted prices and credits; scope changes go through change control rather than informal agreement.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P5D", "escalate_to": "Contract manager and counsel for breach or risk of breach"},
+      "next": [
+        {"to": 9, "when": "breach, dispute, amendment request, renewal or notice window, or termination trigger arises"},
+        {"to": 10, "when": "term ends with all obligations fulfilled and no renewal"}
+      ]
+    },
+    {
+      "step": 9,
+      "owner_role": "Counsel with business owner",
+      "inputs": ["Trigger event", "Contract notice, cure and dispute mechanics", "Preserved records"],
+      "outputs": ["Amendment, renewal, notice, settlement or termination record"],
+      "completion_criteria": "Notices are served in the form, address and timing the contract requires with proof of delivery; cure periods are tracked; amendments follow the same review and approval path as the original; records relevant to a dispute are preserved under legal hold.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P2D", "escalate_to": "General counsel"},
+      "next": [
+        {"to": 8, "when": "renewed, amended or dispute resolved and the contract continues"},
+        {"to": 3, "when": "amendment or renewal introduces new terms that need playbook review"},
+        {"to": 10, "when": "terminated, expired without renewal or settled to closure"}
+      ]
+    },
+    {
+      "step": 10,
+      "owner_role": "Records manager with contract manager",
+      "inputs": ["Exit obligations", "Retention schedule", "Legal hold register"],
+      "outputs": ["Closure record", "Retention and disposition schedule entry"],
+      "completion_criteria": "Exit obligations (data return or deletion certificates, asset return, final invoices, transition assistance) are evidenced; surviving obligations such as confidentiality remain in the register with end dates; the record has a retention trigger and no disposition occurs while a legal hold applies.",
+      "on_failure": {"action": "compensate", "max_attempts": 1, "timeout": "P30D", "escalate_to": "Counsel", "compensation": "If data return or deletion is not evidenced, reopen the exit obligation, issue a formal request under the contract, and keep the contract open in the register until certification is received or counsel decides on enforcement."},
+      "next": [{"to": "end", "when": "always"}]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Intake and authority gate",
+      "after_step": 2,
+      "criterion": "Risk tier and review path are assigned, and the business owner, budget, approval chain and authorised signatory are confirmed from the delegation matrix.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Contract manager (tier and review path) with business owner (purpose and budget)",
+      "rationale": "Mis-tiering routes high-risk paper away from counsel; unconfirmed authority leads to contracts signed by people who cannot bind the entity.",
+      "conditions": "Unchanged standard templates below the low-tier value threshold may be tiered by rule, but authority confirmation always applies.",
+      "on_reject": 1
+    },
+    {
+      "gate": "Deviation approval gate",
+      "after_step": 5,
+      "criterion": "Every outside-fallback or ambiguous clause is approved by counsel and every commercial trade-off by the authorised business owner; no fallback outside the playbook is offered without approval.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Counsel for legal positions; business approver per delegation matrix for commercial terms",
+      "rationale": "Accepting liability, IP or data terms outside the playbook creates exposure that only authorised legal and business owners may accept.",
+      "conditions": "Contracts with no deviations from an approved template pass with a contract-manager confirmation.",
+      "on_reject": 3
+    },
+    {
+      "gate": "Execution integrity gate",
+      "after_step": 6,
+      "criterion": "The executed version is verified identical to the approved version, counterparty identity matches registration records, and both signatories held authority.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Authorised signatory under the delegation matrix, after contract manager's version check (negotiator does not sign alone)",
+      "rationale": "Version drift or unauthorised signature binds the organisation to unapproved terms and is difficult to unwind.",
+      "conditions": "Always applies, including e-signature flows.",
+      "on_reject": 5
+    },
+    {
+      "gate": "Obligation register gate",
+      "after_step": 7,
+      "criterion": "Every obligation has owner, trigger, due date, evidence and reminder; notice dates are independently recalculated; downstream procure-to-pay or lead-to-cash owners have acknowledged constraining terms.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Contract manager acting as second reviewer independent of the person who entered the register data",
+      "rationale": "Missed notice windows and unowned obligations are the most common post-signature failures and are prevented by independent checking.",
+      "conditions": "Always applies; low-tier contracts may limit the register to renewal, notice, price and data obligations.",
+      "on_reject": 7
+    },
+    {
+      "gate": "Change and termination gate",
+      "after_step": 9,
+      "criterion": "Amendments, renewals, notices, settlements and terminations are approved by the authorised owner with counsel, and notices follow the contract's form and timing.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Counsel with business approver per delegation matrix",
+      "rationale": "Defective notice or unauthorised amendment can waive rights, trigger auto-renewal or create breach.",
+      "conditions": "Routine price indexation already defined in the contract may be applied by the contract manager with a record.",
+      "on_reject": 8
+    },
+    {
+      "gate": "Closure and retention gate",
+      "after_step": 10,
+      "criterion": "Exit obligations are evidenced, surviving obligations remain registered, and the record has an approved retention trigger with no disposition under legal hold.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Records manager; counsel confirms absence of legal hold before disposition",
+      "rationale": "Premature disposition destroys evidence needed for surviving obligations or disputes; over-retention adds privacy and discovery exposure.",
+      "conditions": "Disposition itself occurs later under the retention schedule and requires its own authorisation.",
+      "on_reject": 9
+    }
+  ],
+  "exception_handling": [
+    "Request to sign or accept terms without authority or under deadline pressure -> refuse execution, escalate to the authorised approver -> contract manager",
+    "Sanctions, anti-bribery or conflict-of-interest signal about the counterparty -> pause negotiation, route to compliance -> compliance officer",
+    "Incorporated online terms change after signature -> compare with frozen copy, assess impact with counsel, record position -> counsel",
+    "Notice window will be missed before a decision is available -> serve protective notice if contract allows, under counsel approval -> business owner with counsel",
+    "Breach or dispute arises -> preserve records under legal hold, follow notice and cure mechanics exactly, involve counsel before communication -> counsel",
+    "Executed copy missing or unsigned by counterparty -> treat contract as not in force for obligations needing signature, obtain signed copy -> contract manager"
+  ],
+  "agent_permissions": {
+    "may": [
+      "extract key terms with clause citations and compare them against the approved playbook",
+      "draft deviation logs, issue lists and counsel question lists",
+      "compare execution and approved versions and report differences",
+      "calculate notice and renewal dates for independent human verification",
+      "maintain obligation reminders and flag upcoming windows"
+    ],
+    "must_not": [
+      "give legal advice or state that a contract is safe or enforceable",
+      "propose fallbacks not in the approved playbook",
+      "approve deviations, accept risk or sign contracts",
+      "send notices, amendments or negotiation positions to counterparties",
+      "dispose of contract records or release legal holds"
+    ]
+  },
+  "completion_record": [
+    "intake record with risk tier and review path",
+    "document set and order of precedence",
+    "clause deviation log and rated issue list",
+    "approval record with approvers per deviation",
+    "execution verification (version comparison, signatory authority, counterparty identity)",
+    "obligation register and notice calendar with second-review evidence",
+    "downstream handoff acknowledgements",
+    "amendment, renewal, dispute and termination records",
+    "exit evidence and retention entry"
+  ]
+}

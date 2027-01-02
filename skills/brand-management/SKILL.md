@@ -97,6 +97,7 @@ Create and protect the distinctive meaning a brand holds in people's minds, so t
 - **Tracking with changing methods**, creating false trends. Fix: constant method and sample.
 - **Brand value figures** used without stated purpose or method. Fix: separate evaluation from valuation; qualified valuer.
 - **Ignoring accessibility** in identity. Fix: contrast and legibility requirements in guidelines.
+- **Conflict or backlash after launch** (opposition or infringement claim against a name in use, or a rebrand rejected by customers). Recovery: stop further spend and new asset production, preserve evidence of use and clearance, and let counsel choose between coexistence agreement, defence or a planned change; a rebrand can often be paused or reverted to retained legacy assets while the old name's registrations and domains are still held, but printed, shipped and earned-media assets cannot be recalled, so plan a transition rather than an overnight switch. The brand decision owner, with legal and communications, approves any withdrawal or reversal.
 
 ## Escalation and limitations
 - Escalate trademark conflicts, oppositions, infringement and domain disputes to trademark counsel.

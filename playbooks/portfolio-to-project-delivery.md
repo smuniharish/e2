@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Track benefits after delivery and adjust portfolio allocation based on evidence.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Mandate and business case gate:** the portfolio board confirms sponsor, benefits owner, measurable outcomes and the funded stage, and the business case still shows positive risk-adjusted forward value.
+- **Capacity feasibility gate:** constrained-skill demand fits plannable capacity within working-time limits and every critical external dependency has a committed owner.
+- **Baseline authorisation gate:** the sponsor approves scope, schedule and cost baselines, contingency and confidence-stated dates within delegated spend authority before any external commitment.
+- **Tolerance exception gate:** a forecast or change that breaches tolerance is decided as continue, re-baseline, descope or stop on forward-looking value, never on sunk cost.
+- **Operational acceptance and handover gate:** the business owner and receiving operations owner, not the delivery team, accept deliverables, residual defects and the support handover.
+- **Closure and benefits ownership gate:** contracts and orders are closed, project costs reconcile to the ledger and a named benefits owner accepts the measures and review dates.
 
 ## Specialist skills to load
 - `portfolio-management`
@@ -70,7 +71,12 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Percent complete by activity; unowned dependencies; optimistic estimates; project closed before benefits realized.
+- **Watermelon status:** percent complete by activity reports green while accepted deliverables and the critical path show slippage; require objective progress measures.
+- **Unowned dependencies:** a cross-team need date has no receiving owner, so slippage surfaces only at integration; name owners on both sides and age the register.
+- **Capacity fiction:** contracted hours or overtime are treated as plannable capacity, so funded work cannot start; plan constrained skills separately.
+- **Single-point optimism:** commitments use the most likely date with no contingency; state confidence levels and hold management reserve apart.
+- **Sunk-cost continuation:** failing projects survive tolerance breaches because money is already spent; decide on remaining value only.
+- **Closure without benefits owner:** the project closes on output delivery and nobody measures outcomes; block closure until a benefits owner accepts.
 
 
 ## Agent and automation boundaries

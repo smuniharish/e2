@@ -122,6 +122,8 @@ Derivation and the over-assignment variant are in the worked-examples reference.
 ## Security, reliability and performance
 Territory and quota data affects pay and is personal data of employees; limit access, log changes and avoid exposing individual attainment beyond those entitled. Assignment rules running in CRM must be tested so bulk reassignment cannot fire accidentally.
 
+Before any bulk ownership change, export the current owner-of-record list with a timestamp, run the change in a sandbox or on a sample, and have sales operations approve the production run. If a reassignment fires wrongly or a transfer is disputed, freeze further changes, restore owners from the export or change log, and tell affected sellers and finance before the period closes. Internal ownership can be restored; customer introductions already made and quota letters already issued cannot be silently withdrawn, so those need a sales leader's and HR's approval before they go out and a written correction if wrong.
+
 ## Escalation and limitations
 Escalate to HR and legal when changes reduce a seller's pay opportunity mid-period, when consultation or contractual obligations may apply, or when a fairness review shows unexplained differences between seller groups. Escalate to finance when summed quotas do not reconcile to plan. This skill cannot certify employment-law compliance or guarantee attainment.
 

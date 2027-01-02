@@ -11,6 +11,8 @@ Design, secure and operate networked systems with explicit addressing, routing, 
 ## When to use
 Use for enterprise networks, data centers, cloud networking, service connectivity, protocols, gateways and network troubleshooting. Also use for DNS migrations, load balancer and CDN configuration, certificate and TLS termination design, regional failover and zero-downtime deployment traffic behavior.
 
+Do not use it for application-level API design, in-cluster Kubernetes networking objects, or security control review on their own; route those through the table below.
+
 ## Specialist routing
 | Task signal | Specialist skill |
 |---|---|
@@ -25,6 +27,8 @@ Use for enterprise networks, data centers, cloud networking, service connectivit
 
 ## Required inputs and context
 Inspect the system boundary, intended use, operating environment, existing design records, applicable codes and standards, stakeholders, interfaces, hazards, lifecycle constraints and available evidence. Identify what is known, assumed and unknown. Do not substitute generic software guidance for qualified domain engineering or local regulatory review.
+
+Networking-specific inputs: current topology and addressing plan, DNS zones with current record TTLs and authoritative providers, load balancer, CDN and TLS configuration (certificate issuers and expiry), traffic volumes and latency targets per flow, availability and failover objectives, trust zones and firewall policy, change windows and who approves production network changes.
 
 ## Workflow
 1. Map endpoints, traffic flows, trust zones, availability domains, latency and throughput needs.
@@ -71,6 +75,12 @@ Inspect the system boundary, intended use, operating environment, existing desig
 - HTTP/2 or gRPC connections pinned to old backends after scale-out.
 - Certificate expiry from failed automated renewal with no alert.
 - CDN caching personalized or authenticated responses due to a wrong cache key.
+
+## Change safety and recovery
+- Production DNS, routing, firewall, load balancer, CDN and certificate changes need an approved change with a named owner, a window, pre-checks and a written rollback step; a mistaken change can cut off every user, including the operators' own access path.
+- Keep the previous configuration exported and the old records or backends available until the change is verified; with lowered TTLs, rolling back a DNS change takes effect within the short TTL, otherwise within the old TTL.
+- Keep an out-of-band management path before changing firewall rules or routes that carry management traffic.
+- If a CDN serves personal data from a shared cache, purge affected paths, fix the cache key, and treat it as a potential privacy incident for `security-incident-response`.
 
 ## Expected output
 Network architecture, traffic-flow and trust-zone diagrams, addressing plan, policy set, capacity/failover tests and operational runbooks. Include DNS change plans with TTL timeline, balancing and TLS mode decisions, cache policy per route and draining parameters.

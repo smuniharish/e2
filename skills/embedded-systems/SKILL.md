@@ -1,6 +1,6 @@
 ---
 name: embedded-systems
-description: Engineer software constrained by hardware, timing, memory, power, safety, physical interfaces and long product lifecycles. Use when this discipline materially affects the task.
+description: Engineer software constrained by hardware, timing, memory, power, safety, physical interfaces and long product lifecycles. Use when writing or reviewing firmware, drivers, RTOS tasks or interrupt handlers, working to memory, timing or power budgets, or planning device boot, update and field-recovery paths.
 ---
 
 # Embedded Systems
@@ -66,7 +66,7 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 
 ## Core practices
 - **Must:** Build security into every lifecycle stage: prepare the organisation, protect the software and its build, produce well-secured releases, and respond to vulnerabilities with root-cause fixes.
-- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Must:** Name the ISO/IEC 25010:2023 quality characteristics that matter for this product and make each one measurable; do not rely on the withdrawn 2011 list.
 - **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
 - **Should:** Use a restricted, analysable language subset for critical code and record each justified deviation.
 - **Should:** Make field updates recoverable and authenticated: verify a signed manifest and image before installing, keep a known-good or recovery image until the new one confirms itself, and keep the immutable boot stage minimal.
@@ -174,6 +174,10 @@ See [Real-time firmware engineering](references/realtime-firmware-engineering.md
 - Missed deadlines only in the field: measure interrupt load under real traffic; check flash wait states, cache behaviour, clock configuration and low-power wake-up latency.
 - Random resets: check brown-out events, watchdog reasons (read reset-cause register at boot and log it), and power supply noise.
 - Corrupted shared data: look for ISR/task races, missing `volatile` on hardware-shared memory, DMA and cache coherency.
+
+## Failure recovery and approval points
+- Failed field update or boot loop: the device must fall back to the last known-good image automatically (A/B slots or recovery loader); halt the rollout, collect crash and boot telemetry, and fix forward with a new signed image rather than lowering version checks.
+- Irreversible actions need a named release owner and security sign-off before execution: fleet-wide firmware release (start with a staged canary cohort and explicit halt criteria), root-of-trust or signing-key changes, OTP fuse programming, debug-port lockout and anti-rollback counter increments. Test the recovery path on representative hardware first, because a mistake can brick devices permanently.
 
 ## Escalation and limitations
 - Safety-integrity claims, certification evidence and static WCET analysis for certified systems require qualified specialists and tool qualification where applicable.

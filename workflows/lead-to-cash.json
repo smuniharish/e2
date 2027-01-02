@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "lead-to-cash",
   "title": "Lead to Cash",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,13 @@
   "outcome": "Convert qualified demand into a correctly priced, contracted, delivered and collected customer outcome.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Ideal customer profile, qualification definitions and exclusion criteria agreed by sales and marketing leaders",
+    "Contact-data rules: lawful basis, consent and opt-out requirements for the recipient jurisdictions and the authoritative suppression list",
+    "Effective-dated price book, discount approval matrix and margin floors",
+    "Contract playbook with approved fallbacks, delegation matrix and signatory authority",
+    "Credit policy with limit approval authority and payment terms",
+    "Customer contract terms from contract-to-obligation and delivery evidence from order-to-fulfillment for existing customers",
+    "Billing, revenue-recognition and collection policies applicable to the selling entity"
   ],
   "roles": [
     {
@@ -47,84 +45,380 @@
     {
       "step": 1,
       "activity": "Define target customer, qualification criteria, consent and data handling rules.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Sales operations lead with marketing, privacy counsel and sales leadership",
+      "inputs": [
+        "Strategy and target segments",
+        "Contact-data rules by jurisdiction"
+      ],
+      "outputs": [
+        "Ideal customer profile and exclusion list",
+        "Qualification definitions with stage exit evidence",
+        "Consent and data-handling rules per channel"
+      ],
+      "completion_criteria": "The ideal customer profile names segments and exclusions (restricted parties, accounts owned by others, sensitive sectors), each pipeline stage has buyer-verifiable exit evidence, and each outreach channel has a documented lawful basis and opt-out handling rule reviewed by privacy counsel.",
+      "on_failure": {
+        "action": "block",
+        "max_attempts": 1,
+        "timeout": "P15D",
+        "escalate_to": "Privacy counsel for new jurisdictions, data vendors or channels"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Capture lead source and context; deduplicate and route to an accountable owner.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Sales development representative with sales operations",
+      "inputs": [
+        "Inbound request or permitted prospect source",
+        "CRM and suppression list"
+      ],
+      "outputs": [
+        "CRM lead or opportunity with source, collection date, lawful basis and accountable owner"
+      ],
+      "completion_criteria": "Each lead record carries source, collection date and lawful basis, was matched against existing CRM accounts and the suppression list before any outreach, and is assigned to one owner under the account ownership rules within the agreed response time.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P1D",
+        "escalate_to": "Sales leader for account ownership conflicts"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "the lead is contactable and routed"
+        },
+        {
+          "to": "end",
+          "when": "the contact is suppressed, a duplicate of an owned opportunity, or excluded by the profile"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Discover needs, stakeholders, urgency, budget, alternatives and decision process.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Account executive with sales engineer",
+      "inputs": [
+        "Routed lead",
+        "Account research",
+        "Discovery question bank"
+      ],
+      "outputs": [
+        "Discovery record: needs, outcomes, stakeholders, urgency, budget, alternatives, decision process"
+      ],
+      "completion_criteria": "The discovery record quotes the buyer on the problem and its impact, names the economic buyer and decision process, records the current alternative including doing nothing, and states budget status and the timing driver, each with the date and source of the statement.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P20D",
+        "escalate_to": "Sales manager"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Qualify fit and delivery feasibility; disqualify transparently when value is absent.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Account executive with sales manager",
+      "inputs": [
+        "Discovery record",
+        "Restricted-party screening result",
+        "Delivery feasibility signal"
+      ],
+      "outputs": [
+        "Qualified opportunity in CRM or coded disqualification with nurture date"
+      ],
+      "completion_criteria": "Each qualification criterion is supported by quoted buyer evidence, restricted-party screening for the customer entity returned no unresolved hit, and disqualified or recycled opportunities carry a reason from the controlled list and, if recycled, a dated nurture task.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Sales manager"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "the opportunity is qualified"
+        },
+        {
+          "to": 3,
+          "when": "qualification evidence is incomplete but the buyer remains engaged"
+        },
+        {
+          "to": "end",
+          "when": "the opportunity is disqualified or recycled to nurture"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Design solution, scope, assumptions, dependencies and acceptance criteria.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Sales engineer with delivery owner and product management for roadmap questions",
+      "inputs": [
+        "Qualified opportunity",
+        "Customer requirements",
+        "Evaluation charter where a proof of concept is run"
+      ],
+      "outputs": [
+        "Fit-gap matrix",
+        "Solution proposal with scope, assumptions, dependencies, exclusions and acceptance criteria",
+        "Risk register for gaps and custom commitments"
+      ],
+      "completion_criteria": "Every customer requirement is classified in the fit-gap matrix with cited evidence, must-have gaps are disclosed to the customer, implementation effort and dates are confirmed by the delivery owner, and the proposal states acceptance criteria and exclusions.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Delivery leadership for capacity; product management for roadmap requests"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "a feasible solution is agreed with the customer"
+        },
+        {
+          "to": "end",
+          "when": "a must-have gap has no approved workaround and the decision is no-bid"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Develop price, margin, discount and commercial risk approvals.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Account executive preparing the quote; deal desk and finance approving",
+      "inputs": [
+        "Solution proposal",
+        "Price book",
+        "Approval matrix",
+        "Credit policy"
+      ],
+      "outputs": [
+        "Approved quote with price waterfall, margin, approval trail and revenue-recognition flags"
+      ],
+      "completion_criteria": "The quote is priced from the effective price book through configuration rules, its waterfall shows pocket price against the margin floor, every required approval is recorded with approver, time and rationale by someone other than the deal owner, and revenue-recognition flags carry an accounting review outcome.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P10D",
+        "escalate_to": "Finance leader for concessions above delegated limits"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "the quote is approved"
+        },
+        {
+          "to": 5,
+          "when": "margin or terms cannot be approved without rescoping the solution"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Review contract, privacy, security, legal and procurement terms with authorized owners.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Contract manager with counsel, privacy and security owners and procurement contacts",
+      "inputs": [
+        "Approved quote",
+        "Customer or own contract paper",
+        "Contract playbook",
+        "Security questionnaire"
+      ],
+      "outputs": [
+        "Issue list by clause with playbook position and required approver",
+        "Agreed contract draft",
+        "Approved data-processing and security terms"
+      ],
+      "completion_criteria": "Every clause is classified against the playbook with its clause number, outside-fallback and ambiguous items have counsel decisions, security questionnaire answers rely only on approved current evidence, and obligations the business cannot operationally meet are removed or approved by the accountable owner.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P20D",
+        "escalate_to": "Counsel for outside-fallback terms; business owner for commercial trade-offs"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "all terms are agreed and approved"
+        },
+        {
+          "to": 6,
+          "when": "negotiated terms change price, payment terms or concessions and approvals must re-run on a new quote version"
+        },
+        {
+          "to": "end",
+          "when": "the customer declines or terms remain unacceptable; record closed-lost with reason"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Obtain approval and execute contract; create clean order and delivery handoff.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Authorised signatory with contract operations and order management",
+      "inputs": [
+        "Agreed contract draft",
+        "Approved quote",
+        "Credit limit decision"
+      ],
+      "outputs": [
+        "Executed agreement archived as record of truth",
+        "Order created from the accepted quote",
+        "Obligation register entries",
+        "Delivery and billing handoff package"
+      ],
+      "completion_criteria": "A redline or hash comparison shows the executed version equals the approved version, the executed copy is archived, the order is generated from the accepted quote by integration with matching line identifiers and prices, obligations and renewal dates are registered with owners, and delivery has acknowledged the handoff package.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P5D",
+        "escalate_to": "Contract operations manager",
+        "compensation": "If the executed version, entity or order is wrong: suspend provisioning and billing on the order, cancel and recreate it from the accepted quote, agree a correcting amendment with the customer through counsel, and record the cause."
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Deliver, invoice, collect and resolve disputes with clear ownership.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Delivery lead for delivery; billing specialist for invoicing; accounts receivable analyst for cash application and collections",
+      "inputs": [
+        "Order and delivery handoff",
+        "Delivery and acceptance evidence from order-to-fulfillment",
+        "Billing plan from contract"
+      ],
+      "outputs": [
+        "Delivery acceptance evidence",
+        "Invoices with support",
+        "Cash application and collection record",
+        "Dispute log with root causes"
+      ],
+      "completion_criteria": "Each invoice traces to contract terms and delivery or acceptance evidence, receipts are applied to specific invoices with unapplied cash researched within the target time, disputed amounts have dunning paused per item with an owner, and the receivables subledger reconciles to the general ledger at month end.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Credit manager or controller",
+        "compensation": "For an incorrect invoice issue an approved credit note and a corrected invoice rather than editing the issued document; for misapplied cash reverse and reapply with an audit trail; refund only to bank details verified through a known contact."
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Review win/loss, margin, payment behavior, adoption and expansion/renewal signals.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Sales operations lead with finance, customer success and account owner",
+      "inputs": [
+        "Closed-won and closed-lost records",
+        "Margin actuals",
+        "Payment history",
+        "Adoption and health signals"
+      ],
+      "outputs": [
+        "Win/loss analysis",
+        "Realised margin versus quoted margin",
+        "Payment behaviour review",
+        "Renewal and expansion signals"
+      ],
+      "completion_criteria": "Win/loss reasons come from neutral buyer interviews or the controlled reason list, realised margin is reconciled against the approved quote margin with leakage explained, days sales outstanding and dispute causes are reported, and renewal or expansion signals are assigned to an account owner with dates.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P30D",
+        "escalate_to": "Process owner"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "the cycle is reviewed and commercial and cash events are handed to record-to-report"
+        },
+        {
+          "to": 3,
+          "when": "a qualified expansion or renewal opportunity is identified"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Opportunity qualification gate",
+      "criterion": "buyer-verifiable evidence supports problem, impact, authority path and timing, the contact's lawful basis and suppression status are recorded, restricted-party screening is clear, and disqualified leads carry a coded reason.",
+      "after_step": 4,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Sales manager accepting the opportunity into the forecast",
+      "rationale": "Qualification determines where scarce selling and engineering capacity goes and what enters the forecast; screening hits and lawful-basis gaps carry legal exposure.",
+      "conditions": "Always applies; high-volume self-serve motions may use automated rules for fit scoring but restricted-party hits always require human review.",
+      "on_reject": "3"
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Solution scope gate",
+      "criterion": "the fit-gap matrix classifies every customer requirement with evidence, must-have gaps are disclosed, delivery has confirmed effort and capacity, and any roadmap statement is approved by product management.",
+      "after_step": 5,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Delivery owner, with product management for roadmap statements",
+      "rationale": "Scope promised without delivery confirmation becomes margin erosion, disputes and handoff loss; only product management may make forward-looking product statements.",
+      "conditions": "Standard catalogue offerings with no customisation and documented fit may record the gate as satisfied by the sales engineer.",
+      "on_reject": "5"
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Price and discount approval gate",
+      "criterion": "the quote's pocket price and margin are approved under the delegated approval matrix by someone other than the deal owner, payment terms are within credit policy, and revenue-recognition flags have been reviewed by accounting.",
+      "after_step": 6,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Deal desk and finance approvers per the delegated approval matrix, independent of the seller",
+      "rationale": "Discounts, free periods and non-standard terms are financial control activities; segregation of duties prevents sellers approving their own concessions and catches revenue-recognition consequences before booking.",
+      "conditions": "Quotes at list price within standard terms are auto-approved by the configuration rules; any change after approval creates a new version and re-runs approvals on the changed dimensions.",
+      "on_reject": "6"
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Contract terms gate",
+      "criterion": "every clause outside the approved playbook fallback, uncapped exposure, data-processing term or non-standard security commitment is approved by counsel or the named risk owner, and the liability cap is compared with realistic worst-case loss.",
+      "after_step": 7,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Legal counsel for outside-fallback terms; privacy and security owners for data and security commitments",
+      "rationale": "Contract terms allocate legal and financial risk and create obligations; legal interpretation and risk acceptance are reserved to qualified, authorised people.",
+      "conditions": "Unchanged standard templates in the low-risk tier need only contract operations check and business approval.",
+      "on_reject": "7"
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Signature and booking gate",
+      "criterion": "the version to be signed equals the approved version, the counterparty entity and both signatories hold authority, the credit limit covers the exposure, and the order is created from the accepted quote without re-keying.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Authorised signatory under the delegation matrix, with the credit manager for limit decisions",
+      "rationale": "Signature is the binding, hard-to-reverse commitment; version drift, wrong entities and unapproved credit exposure are common sources of leakage and loss.",
+      "conditions": "Always applies; click-through or order-form contracts on unchanged standard terms may be signed by contract operations within its delegated value limit.",
+      "on_reject": "8"
+    },
+    {
+      "gate": "Credit note and write-off gate",
+      "criterion": "credit notes, payment plans, refunds and write-offs are approved within authority limits by someone who does not post cash receipts, with root cause recorded and refund bank details verified through a known contact.",
+      "after_step": 9,
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Credit manager or controller within delegated authority limits",
+      "rationale": "Credits, refunds and write-offs move money or reduce receivables and are classic fraud paths (lapping, refund diversion); segregation of cash posting from adjustments is a core control.",
+      "conditions": "Applies whenever a credit note, refund, payment plan or write-off is proposed; invoices settled in full without adjustment pass without this gate.",
+      "on_reject": "9"
     }
   ],
   "specialist_skills": [
@@ -167,35 +461,44 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "Person objects to direct marketing or opts out -> stop processing for marketing immediately, add to the suppression list and propagate to every tool -> Sales operations lead",
+    "Restricted-party or sanctions screening hit on customer or payer -> halt the opportunity or payment, preserve records, escalate to compliance -> Account executive",
+    "Request to backdate, add a side letter or conceal terms -> refuse and escalate to finance leadership and compliance -> Deal desk",
+    "Customer insists on an unscoped free proof of concept -> decline or reshape into a chartered evaluation with success criteria -> Sales engineer",
+    "Work continues past a contractual cap without a change order -> stop billing above cap, obtain written change order, finance assesses revenue effect -> Billing specialist",
+    "Customer insolvency signal -> stop new credit exposure, notify legal, assess specific allowance -> Credit manager",
+    "Customer requests a change to remittance or refund bank details -> verify through a known contact with second approval before any payment -> Accounts receivable analyst",
+    "Competition-law sensitive request (competitor price exchange, resale price conditions) -> stop and route to legal before responding -> Account executive"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "deduplicate leads against CRM and the suppression list and propose routing under ownership rules",
+      "draft discovery summaries, fit-gap entries and proposals from recorded evidence",
+      "configure quotes through enforced rules and compute price waterfalls and margins",
+      "extract contract clauses with clause numbers and compare them with the playbook",
+      "reconcile quote, contract, order and invoice and flag mismatches",
+      "auto-match receipts by the rule hierarchy and queue residuals for an analyst",
+      "prepare win/loss, margin and receivables reports"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "send outreach to contacts without a recorded lawful basis or to suppressed contacts",
+      "approve discounts, credit limits, credit notes, refunds or write-offs",
+      "make roadmap, security or performance commitments not backed by approved evidence",
+      "propose contract fallbacks outside the approved playbook or give legal conclusions",
+      "sign or send contracts, issue invoices or change customer bank details without authorisation",
+      "apply unmatched cash to the oldest invoice by guess or use write-offs to clear reconciliation differences",
+      "use coercive or misleading collection language"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "CRM opportunity with lead source, lawful basis and owner history",
+    "Discovery record and qualification evidence or coded disqualification",
+    "Fit-gap matrix, solution proposal and risk register",
+    "Approved quote with price waterfall, approval trail and accounting review outcome",
+    "Contract issue list with counsel decisions and executed agreement with version comparison evidence",
+    "Order, obligation register entries and acknowledged delivery handoff",
+    "Invoices, cash application, disputes, credit notes and write-offs with approvals",
+    "Quote-to-contract-to-order-to-invoice reconciliation and receivables-to-ledger reconciliation",
+    "Win/loss, realised margin, payment behaviour and renewal signals; residual risks and work not performed"
   ]
 }

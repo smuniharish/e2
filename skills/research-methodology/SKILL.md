@@ -154,6 +154,7 @@ Further detail: [Study design and validity](references/study-design-and-validity
 - Groups unbalanced after randomisation: check the assignment mechanism; with small samples use stratified or blocked randomisation next time and adjust for the covariate.
 - Rater agreement low: refine the rubric with anchored examples, train raters, and re-measure agreement before main data collection.
 - Recruitment fails to reach target: report achieved power or detectable effect honestly rather than extending the study until significance.
+- Harm, consent breach or data exposure during a study: stop collection as the stopping rule requires, secure the data, and notify the approving ethics body and the privacy or data owner. Do not resume without their approval. Report the event and any excluded data in the deviations.
 
 ## Security, reliability and performance
 - Collect the minimum personal data needed; separate identifiers from responses; encrypt and restrict access.

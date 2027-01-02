@@ -166,6 +166,8 @@ See [Test techniques with examples](references/test-techniques.md) for test doub
 - Flaky tests are tracked with owners; the suite's flaky-failure rate is measured and trending down.
 - Fast tier runs on every change within the agreed time budget.
 - Release evidence lists what ran, results, known gaps and accepted risks.
+- Releasing with a failing, skipped or quarantined test that covers a critical requirement needs written acceptance from the named risk owner (product or service owner), not the person who wrote the change; record the test, the risk and the follow-up date.
+- Tests that write to shared or staging environments use dedicated test accounts and data and a cleanup or restore step; if a run corrupts shared data or leaves load running, stop it, restore from the pre-run snapshot or cleanup script, and tell the environment owner before rerunning.
 
 ## Common failure modes
 - Testing only happy paths; brittle snapshots; sleep-based async tests; excessive mocks; flaky tests ignored; tests that assert private implementation; unrepresentative fixtures.

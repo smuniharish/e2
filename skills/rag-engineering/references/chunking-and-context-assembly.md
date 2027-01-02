@@ -87,13 +87,21 @@ If `available` is small, reduce history first (summarise older turns), then redu
 Sketch (chunks already reranked, best first; `count_tokens` uses the generator's tokenizer):
 
 ```python
+import re
+
+_TAG = re.compile(r"</?\s*source\b", re.IGNORECASE)
+
+def neutralise(s):                                     # stop content from opening or closing a source block
+    return _TAG.sub(lambda m: m.group(0).replace("<", "&lt;"), str(s))
+
 def assemble(chunks, budget, count_tokens):
     used, parts, seen = 0, [], set()
     for c in chunks:                                   # already reranked, best first
         if c.text_hash in seen:
             continue
-        block = (f'<source id="{c.cite_id}" title="{c.title}" date="{c.effective_date}">\n'
-                 f"{c.text}\n</source>")
+        title = neutralise(c.title).replace('"', "'")
+        block = (f'<source id="{c.cite_id}" title="{title}" date="{c.effective_date}">\n'
+                 f"{neutralise(c.text)}\n</source>")
         cost = count_tokens(block)
         if used + cost > budget:
             break

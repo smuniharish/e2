@@ -50,6 +50,9 @@ Verified facts and their sources and confidence; what is not yet known; affected
 | Claim is false | Evidence-based denial with facts; correct misinformation calmly | Deny only when demonstrably untrue |
 | Rumour on social media with low reach | Monitor and prepare; respond directly where it spreads or harms | Amplification risk versus vacuum risk |
 | Employee-impacting news | Tell employees first or simultaneously, with managers briefed | Trust and accuracy |
+| Planned announcement leaks or an embargo breaks | Confirm only what is approved; bring forward the sequenced notifications to affected groups; check with legal whether the leak is market-sensitive before commenting | A leak does not remove disclosure duties or the need to tell affected people directly |
+| Fabricated or manipulated media (fake statement, synthetic audio or video of an executive) | Verify internally, publish a factual rebuttal on owned channels, request platform takedown, brief employees and front line | Speed matters; repeating the fake widely amplifies it |
+| Approver or spokesperson unavailable during an event | Use the pre-named fast-track approver and deputy; never self-approve | Delay and unapproved statements are both failures |
 
 Never mislead, fabricate quotes, attribute statements to people who did not approve them, disclose confidential or personal information without authority, or use bolstering as a substitute for addressing harm.
 

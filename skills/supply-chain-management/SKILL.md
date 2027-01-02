@@ -116,6 +116,8 @@ Example: six months of actuals 120, 95, 140, 80, 160, 105 against forecasts 110,
 ## Escalation and limitations
 Escalate to accountable executives for trade-offs between service, cost and working capital beyond agreed tolerances; to qualified specialists for product safety, recalls, sanctions, customs and dangerous goods; and to legal and compliance for due-diligence findings involving severe human-rights or environmental harm. The skill produces analyses and plans; it does not commit suppliers, release orders or approve spend.
 
+When a disruption is live: confirm the facts and affected lots or nodes, activate only contingencies recorded as pre-approved in the scenario template, and take allocation rules, customer service changes, expedite spend and second-source qualification to the executive sponsor. Recall, quarantine release and customer notification decisions belong to the product-safety or quality authority. Stock can be rebalanced and plans rerun; shipping a suspect lot, breaking a customer commitment or disclosing a partner's data cannot be undone, so hold those until approved. Share demand, inventory and traceability data with partners only under an agreement that limits use and recipients.
+
 ## Expected output
 Network map with tiers and risks, segmentation, demand plan with error and bias metrics, supply plan with capacity check, buffer policy, S&OP decision record, resilience assessment (TTS and TTR), scenario results, KPI definitions and dashboard, improvement actions.
 

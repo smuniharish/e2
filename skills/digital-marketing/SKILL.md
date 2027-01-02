@@ -85,6 +85,8 @@ Never use deceptive creative, hidden advertising, fake scarcity, fake reviews, b
 - **Landing page mismatch with ad promise** -> wasted spend and policy violations.
 - **Ignoring consent state** -> unlawful tracking and unusable data.
 
+Recovery: when tracking breaks, annotate the affected date range, exclude it from test reads and automated bidding where the platform allows, fix and re-verify the tag, and do not backfill conversions without first-party evidence. When spend overshoots or targeting is wrong, pause the affected campaigns, record the excess and notify the budget owner. When a message goes to people who unsubscribed or lack consent, or an unapproved claim goes live, stop the send or ad, suppress or withdraw, record the scope and route to privacy or legal.
+
 ## Escalation and limitations
 Escalate to legal or compliance for comparative or health, financial or environmental claims, promotions and prize draws, influencer contracts, children, new markets with different consent rules, and any data-sharing with platforms. Escalate budget changes above delegated authority. This skill does not guarantee platform approval, delivery or results; platform rules change frequently.
 

@@ -33,11 +33,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 9. Plan remediation, alternate sourcing, transition or termination when needed.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Supplier tiering gate:** third-party risk, independent of the relationship owner, validates the criticality tier and concentration position that set due diligence depth and review cadence.
+- **Due diligence clearance gate:** due diligence proportionate to the tier is complete, restricted-party screening is clear and no hard-gate finding (sanctions, bribery, forced labour, unremediated breach) remains open.
+- **Contract execution gate:** an authorised signatory, after legal review, signs terms covering measurable SLAs, data handling, audit rights, incident notification, subcontractor approval and exit.
+- **Onboarding readiness gate:** bank details are verified through an independent channel, access is least-privilege with expiry and the incident contact path is tested before the first order or data transfer.
+- **Corrective action escalation gate:** a red scorecard band, repeated amber or any hard-gate breach triggers a formal corrective-action request and contractual consequences approved by the category owner.
+- **Exit decision gate:** the executive sponsor chooses remediate, dual-source, re-tender or exit on residual risk, scorecard trend, switching cost and a tested exit plan.
 
 ## Specialist skills to load
 - `vendor-management`
@@ -68,7 +69,13 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- One-time onboarding checks; questionnaire-only assurance; no exit strategy; unchecked fourth parties.
+- **One-time onboarding checks:** due diligence is never repeated, so ownership changes, lapsed certificates and credit deterioration go unseen; monitor triggers between reviews.
+- **Questionnaire-only assurance:** Tier 1 suppliers are cleared on self-attestation; sample audit reports, test results and certificates instead.
+- **Self-reported scorecards:** supplier-supplied metrics overstate performance; compute from receipts, inspections and tickets.
+- **Scorecards without consequences:** red results change nothing; tie bands to corrective action and commercial remedies.
+- **No tested exit:** lock-in during disputes or failure because data return, transition assistance and alternate supply were never planned.
+- **Unchecked fourth parties:** a sub-tier processor or single-site sub-supplier carries the real risk; require disclosure and change approval.
+- **Bank-detail change by email:** payment fraud through unverified supplier master changes; verify through a pre-registered channel.
 
 
 ## Agent and automation boundaries

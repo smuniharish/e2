@@ -187,7 +187,7 @@ Test: a crawl limited to N levels should not discover an unbounded number of par
 4. Test the redirect map automatically: each old URL returns one 301/308 hop to a 200 page listed in the map; no chains, loops or redirects to blocked URLs.
 5. Launch: deploy redirects with the new site, update internal links to final URLs, submit new sitemaps, keep the old sitemap temporarily so the engine recrawls old URLs and sees redirects, and register a domain change in the console when the host changes.
 6. Monitor daily for the first weeks: 404 spikes, server errors, indexed counts per sitemap, impressions by page group, conversions. Keep redirects in place long term (at least a year; indefinitely for URLs with external links).
-7. Roll back criteria agreed beforehand (for example widespread 5xx, de-indexing directives shipped, redirect failures above a threshold).
+7. Roll back criteria agreed beforehand (for example widespread 5xx, de-indexing directives shipped, redirect failures above a threshold). Rolling back means restoring the previous site and removing or reversing the new redirects together, so that old URLs return 200 again and no redirect loops remain; the go or no-go and rollback decisions belong to the named migration owner.
 
 Redirect-map validation outline (pure function over a recorded response table; run against staging responses captured by a crawler):
 ```python

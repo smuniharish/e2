@@ -50,7 +50,7 @@ Covers architectural significance, concerns and quality attributes, views, style
 - **Sensitivity point:** a design parameter that strongly affects one quality response. **Trade-off point:** a parameter that affects two or more qualities in opposite directions. **Risk / non-risk:** decisions judged problematic or sound against the scenarios.
 - **Tactic:** a design mechanism that moves one quality response (redundancy, caching, rate limiting, bulkheads, encryption, information hiding).
 - **Fitness function:** an automated, repeatable check that an architectural characteristic still holds (dependency rule, latency budget, coupling limit, deploy independence).
-- **Quality model:** a product-quality vocabulary of nine characteristics - functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety - each with sub-characteristics that can be turned into measures.
+- **Quality model:** a product-quality vocabulary (ISO/IEC 25010:2023; the 2011 edition had eight characteristics including usability and portability) of nine characteristics - functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety - each with sub-characteristics that can be turned into measures.
 
 ## Workflow
 1. Frame the decision space: list stakeholders and their concerns, business drivers, hard constraints (regulation, mandated platforms, budget, deadlines) and the current-state architecture. Label each input as fact, estimate or assumption.
@@ -85,7 +85,7 @@ Covers architectural significance, concerns and quality attributes, views, style
 
 ## Core practices
 - **Must:** Write the architecture description for its stakeholders: identify their concerns, choose a viewpoint for each concern, produce the views that apply those viewpoints, keep correspondences between views consistent, and record decisions with their rationale.
-- **Must:** State which of the nine product-quality characteristics - functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility, safety - matter for this system, and make each one measurable.
+- **Must:** No change required; a reviewer with access to ISO/IEC 25010:2023 should confirm the names.
 - **Should:** Evaluate candidate architectures against prioritised quality-attribute scenarios, and record sensitivity points, trade-off points, risks and non-risks explicitly.
 - **Should:** Review designs against operational excellence, security, reliability, performance efficiency, cost optimisation and sustainability, and record the risks you accept.
 - **Consider:** Diagram at consistent levels of abstraction - system context, containers, components and, only where it helps, code - with a key, explicit technology and relationship labels, and supplementary deployment and dynamic views.
@@ -136,7 +136,7 @@ A runnable dependency-rule fitness function is in [views, styles and fitness fun
 - **Ignoring operations and migration** -> correct on paper, undeployable in practice -> include the deployment view, runbooks and migration steps.
 
 ## Escalation and limitations
-Escalate to a qualified human when a decision is costly and hard to reverse (primary data store, cloud provider, public contract), touches safety-critical, regulated or high-value financial functions, or when stakeholders disagree on priorities - the utility tree exposes such conflicts but cannot resolve them. This skill cannot certify conformance to an architecture-description standard, a regulatory regime or a provider framework; it produces evidence for the people who can.
+Escalate to a qualified human when a decision is costly and hard to reverse (primary data store, cloud provider, public contract), touches safety-critical, regulated or high-value financial functions, or when stakeholders disagree on priorities - the utility tree exposes such conflicts but cannot resolve them. An agent may draft scenarios, candidates and ADRs but must leave the ADR status as proposed: acceptance belongs to the named decision owner, hard-to-reverse choices also need the accountable engineering lead and the budget holder, and gate failures (security, privacy, safety, legal) can only be waived by the owner of that gate. If a migration step fails after its rollback point has passed (for example data already written only in the new store), stop further steps and route to the incident process rather than improvising a reverse migration. This skill cannot certify conformance to an architecture-description standard, a regulatory regime or a provider framework; it produces evidence for the people who can.
 
 ## Expected output
 Context and container views (plus deployment and dynamic views where they answer a concern), prioritised quality-attribute scenarios with a utility tree, trade-off analysis (sensitivity points, trade-off points, risks, non-risks), ADRs, capacity and availability estimates, fitness-function definitions, a migration plan and open risks with owners.

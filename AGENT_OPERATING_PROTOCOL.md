@@ -125,6 +125,23 @@ Rules for applying strength:
 
 Repository instructions and Agent Skills are instruction mechanisms, not a technical sandbox or cryptographic enforcement layer. A host may fail to discover, load or follow them, and a model may still make mistakes. Do not promise that a third-party agent can never ignore guidance. Improve adherence through the supported instruction entry point, explicit skill discovery, tool/permission controls, automated tests, review gates and repeated evaluations against the exact product/version. Treat a successful file export as installation evidence only—not proof of discovery or compliance.
 
+### Control matrix: advisory, repository-enforced and host-enforced
+
+| Control | Advisory (agent guidance only) | Enforced by this repository's CI | Must be enforced by the host or owner |
+|---|---|---|---|
+| Skill structure, size, links and routing | — | `e2 validate` (repo, links, routing) | — |
+| Must practices traced to evidence claims | Practice wording and judgement | `validate claims` fails on any untraced Must | Domain review of claim correctness |
+| Source registry, freshness and impact | Re-reading changed sources | `validate sources`, `validate freshness`; `check-freshness --network` is manual | Acting on a changed source |
+| External audit honesty (depth, stages, licences) | Integration judgement | `validate external` | Licence decisions flagged for human review |
+| Expert review status | — | `validate reviews` rejects AI or self approval | Identity and qualification of reviewers |
+| Skill content reviews bound to file hashes | Rubric ratings | `validate skill-reviews` flags stale reviews | Independent expert review |
+| Dependencies, licences and secrets in this repository | — | `cargo deny` and gitleaks jobs | — |
+| Approval before destructive, external or financial actions | Sections 6 and 10 | — | Host permissions, approval gates, sandbox |
+| Prompt-injection resistance | Section 10, `llm-agent-security` | Adversarial evaluation scenarios exist (not executed) | Host instruction hierarchy, tool isolation |
+| Secret handling during agent work | Section 10 | — | Host secret store, redaction, egress controls |
+
+"Enforced by CI" means a change that violates the rule cannot pass the repository's checks. It does not mean an agent using an exported skill will follow the rule.
+
 
 ## 10. Agent safety boundaries
 

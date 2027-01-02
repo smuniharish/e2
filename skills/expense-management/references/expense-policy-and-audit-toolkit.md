@@ -80,7 +80,7 @@ def risk_sample(claims, seed: int, n_random: int, high_value: Decimal):
     return certain + rng.sample(rest, min(n_random, len(rest)))
 ```
 
-On a sample with two same-day hotel lines of 450 and 400 against a 500 limit (merchant names differing only by case and spacing), the split test flags one group totalling 850. The sampler returns every claim at or above the high-value threshold plus a seeded random selection of the rest, so a reviewer can reproduce the sample from the seed.
+On a sample with two same-day hotel lines of 450 and 400 against a 500 limit (merchant names differing only by letter case or leading/trailing spaces; internal spacing or punctuation differences need extra normalisation), the split test flags one group totalling 850. The sampler returns every claim at or above the high-value threshold plus a seeded random selection of the rest, so a reviewer can reproduce the sample from the seed.
 
 ## 4. Sampling approach
 - Stratify: all items above a high-value threshold, all analytic hits, plus a random sample of the remainder.

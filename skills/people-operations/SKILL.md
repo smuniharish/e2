@@ -76,7 +76,7 @@ Non-negotiables: no automated or unsupported decisions about hiring, termination
 
 ## Core practices
 - **Must:** Identify people-related compliance obligations per entity and country, assign accountable owners, implement controls, monitor their effectiveness and act on non-compliance.
-- **Must:** Report human capital with defined, consistently calculated metrics across the core areas (composition, costs, productivity, health and safety, culture, compliance, recruitment, mobility, turnover, skills), stating formula, population and period for each.
+- **Must:** Refer to 'the core human capital reporting areas of the applicable ISO 30414 edition' or update the list to the 2025 edition.
 - **Should:** Make people decisions that are evidence-based, principles-led and outcomes-driven, balancing organisational needs with fair treatment of people.
 - **Should:** Combine technical HR knowledge with behavioural competencies - ethical practice, communication, relationship management and business acumen.
 - **Should:** Place each people process in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
@@ -119,6 +119,13 @@ print(range_spread(48_000, 72_000))    # 0.5 -> 50% spread, midpoint 60,000
 - **Sensitive data in open spreadsheets** -> privacy incidents -> system of record, role-based access, logging and retention.
 - **Unreviewed automated screening or scoring** -> hidden bias and unexplainable decisions -> human review, validation and impact checks.
 - **No appeal path** -> grievances escalate externally -> documented appeal routes with independent reviewers.
+
+## Recovery when a change goes wrong
+- **People data exposed** (misdirected export, over-broad access, lost device): contain access, preserve logs, and hand to the privacy owner and `privacy-engineering` incident route at once; breach notification deadlines can be short and are jurisdiction-specific. Disclosure cannot be reversed, so containment and notification take priority over root-cause work.
+- **Job mapping or range rollout error** (wrong level communicated, employee moved below range): pause further communications, correct the record, and tell affected employees individually; never reduce pay or title to fix a mapping error without legal review and consultation where required.
+- **Published metric found wrong**: withdraw or annotate the figure, restate with the corrected definition card, and notify the audiences who used it for decisions.
+- **Policy issued that conflicts with local law or a collective agreement**: suspend the conflicting clause in that jurisdiction, apply the more protective rule meanwhile, and route to local counsel and employee representatives.
+- **HRIS migration or integration failure**: keep the old system of record authoritative until headcount, pay and access reconciliations pass; do not run payroll from unreconciled data.
 
 ## Escalation and limitations
 Escalate to qualified employment counsel for dismissals, redundancies, collective consultation, discrimination or equal-pay exposure, worker classification and cross-border employment; to payroll and tax specialists for pay and social-insurance rules; to the privacy owner for monitoring, health data and cross-border transfers. This skill does not provide legal conclusions or certify compliance.

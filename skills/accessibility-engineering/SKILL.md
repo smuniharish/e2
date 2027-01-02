@@ -11,6 +11,8 @@ Build products that people with diverse abilities can perceive, understand, navi
 ## When to use
 Use for user interfaces, documents, media, authentication flows, design systems, mobile apps, public services and any user-facing workflow. Determine applicable jurisdiction, platform guidance and conformance target before making compliance claims. Typical triggers: a new component or page, a custom widget (menu, combobox, dialog, tabs, carousel), a form redesign, a design-token or colour change, a procurement or legal accessibility request, or a user complaint from an assistive technology user.
 
+Do not use this skill to decide which accessibility laws or contract clauses apply (for example the European Accessibility Act, ADA, Section 508 or EN 301 549 procurement terms); that is a legal determination routed to `legal-contract-management` and `governance-risk-compliance`, with this skill supplying the technical evidence. It does not replace usability research with disabled participants (`human-factors-engineering`).
+
 ## Specialist routing
 | Task signal | Specialist skill |
 |---|---|
@@ -63,11 +65,13 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 | Announce async status | Persistent `role="status"` or `aria-live="polite"` region | `role="alert"` only for urgent, time-sensitive errors |
 | Modal dialog | Native `<dialog>` with `showModal()` | Custom dialog with focus trap, `aria-modal`, inert background |
 
+Human approval points: an agent may find, fix and test defects, but a named human owner must approve (a) any published conformance claim, accessibility statement or conformance report (accessibility specialist plus legal or compliance where the statement has legal effect), (b) accepting an exception or "disproportionate burden" position (product owner with legal advice), (c) releasing with a known blocker on a critical journey (product owner, with an alternative access route recorded), and (d) colour or token changes that alter brand identity (design-system owner).
+
 Severity guidance for findings: **blocker** (a user cannot complete a task, for example keyboard trap or unlabelled submit button), **serious** (task possible only with major effort or workaround), **moderate** (degraded but workable), **minor** (polish).
 
 ## Core practices
 - **Must:** Make content perceivable, operable, understandable and robust, and test the success criteria with keyboards and assistive technology, not only automated scanners.
-- **Must:** Name the quality characteristics that matter for this product - functional suitability, performance efficiency, compatibility, usability, reliability, security, maintainability, portability - and make each one measurable.
+- **Must:** Name the ISO/IEC 25010:2023 quality characteristics that matter for this product and make each one measurable; do not rely on the withdrawn 2011 list.
 - **Should:** Review for design, functionality, complexity, tests, naming and comments; approve a change once it clearly improves overall code health, even if it is not perfect.
 - **Consider:** Classify each accessibility defect by user impact, attach a detection method and the affected success criterion, and prefer fixes in shared components and framework-level patterns so one correction removes a whole class of defects.
 
@@ -114,6 +118,8 @@ Short patterns follow; the full check catalogue with code is in [WCAG 2.2 AA eng
 - Modal that does not trap or restore focus -> use native `<dialog>` or implement trap and restore.
 - Sticky header covering focused element -> add `scroll-padding-top` matching the header height.
 - Positive `tabindex` values creating a tab order that differs from visual order -> remove; fix DOM order instead.
+- Shared-component fix that regresses consumers (changed markup breaks selectors, focus order or layout in other products) -> version the component, run consumers' keyboard and automated checks before rollout, and keep the previous version available to revert; this is recoverable. A released accessibility statement or conformance report that proves wrong is not silently reversible -> correct it publicly through the approvers above and record the affected period.
+- Blocker discovered in production on a critical journey -> provide and publish an alternative access route (assisted channel, accessible fallback form) while the fix ships, and record the incident.
 
 ## Expected output
 Accessibility findings, affected journeys, criteria mapping, test environment, assistive technology coverage, severity, remediation and residual limitations.

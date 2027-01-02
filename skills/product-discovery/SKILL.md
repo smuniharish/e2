@@ -100,6 +100,15 @@ Find out, cheaply and honestly, whether a problem is real and important for iden
 - **Discovery without end**. Fix: timebox and decision deadline.
 - **Deceptive fake doors**. Fix: honest disclosure, no charges, approval.
 
+## Recovery when research or an experiment goes wrong
+- **Experiment causes confusion, complaints or harm** (users believe a fake-door feature exists, a concierge test misses a promised delivery): stop exposure, tell affected users plainly what happened, honour anything promised, and record the incident in the decision record.
+- **Participant data mishandled** (recording shared too widely, consent missing, identifiable notes in a shared tool): stop further use, restrict or delete the copies, and hand to `privacy-engineering` or the privacy contact to assess notifiability.
+- **Participant withdraws consent**: delete or exclude their data and remove dependent quotes from synthesis; do not keep derived insights that identify them.
+- **Research uncovers a safety, safeguarding or legal issue** (a user describes a harmful workaround, abuse or a data leak in the current product): escalate to the relevant owner immediately rather than waiting for synthesis.
+- **Results are inconclusive or thresholds were set badly**: do not reinterpret; record the result, fix the design and rerun, or ask the decision owner to decide explicitly under uncertainty.
+
+Human approval points: the research plan for sensitive participants (ethics and privacy), any live experiment exposed to real customers (product owner and privacy contact; legal for pricing or claims), contacting participants outside the agreed recruitment channel, and the final proceed, pivot or stop decision (decision owner). The agent prepares and analyses; it does not recruit, contact participants or launch experiments without that approval.
+
 ## Escalation and limitations
 - Research with children, vulnerable people, patients, employees about their employer, or sensitive personal data requires ethics and privacy review before recruitment.
 - Experiments involving pricing, payments, health, financial or safety-related claims need legal and specialist approval.

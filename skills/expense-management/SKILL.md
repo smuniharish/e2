@@ -52,7 +52,7 @@ Approved expense policy and delegation of authority; employee and cost-centre ma
 Apply policy consistently; do not single out individuals without evidence.
 
 ## Core practices
-- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
+- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
 - **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Design expense controls - approval independent of the claimant, risk-based audit, card reconciliation and fraud-risk analytics - and monitor that they operate and that deficiencies are remediated.
@@ -79,6 +79,10 @@ Apply policy consistently; do not single out individuals without evidence.
 - Cards never reconciled -> suspension after deadline; leaver card cancellation in offboarding.
 - Indirect tax reclaimed without valid tax invoice -> evidence rule at line level.
 - Privacy breach from over-collection (medical or family details in receipts) -> minimise and restrict access.
+
+## Failure recovery
+- Overpayment, duplicate reimbursement or payment to the wrong account: stop further payments on the claim, recover through the agreed route (payroll deduction only where lawful and agreed, or repayment), post a reversing entry with support and log it as a control failure with root cause.
+- A reimbursement diverted by fraudulent bank-detail changes may be unrecoverable: escalate at once to fraud, treasury and the bank for a recall attempt, and do not re-pay until the employee's details are re-verified out of band.
 
 ## Escalation and limitations
 Escalate to finance leadership, HR, compliance or legal: suspected fraud, executive expenses outside policy, gifts and hospitality to public officials, potential bribery, taxable-benefit uncertainty, systemic policy breaches and disciplinary matters. This skill does not provide employment-law or tax advice.

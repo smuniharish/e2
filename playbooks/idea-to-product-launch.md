@@ -34,11 +34,12 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 10. Monitor adoption, reliability, customer outcomes and economics; iterate or retire.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Discovery decision gate:** discovery results are compared with the proceed, iterate, pivot or stop thresholds declared before research began, and the riskiest value, usability, feasibility and viability assumptions have evidence from people who match the target users, including those with access needs.
+- **Build investment gate:** the product hypothesis has a defined outcome metric with baseline, target and guardrails, the thin increment and its non-goals are agreed, the delivery team has estimated effort, and funding is released for that increment only.
+- **Design risk gate:** threat model, privacy assessment, accessibility approach and operational support model are complete, and every high risk has a treatment or a named acceptor with an expiry date.
+- **Claims and pricing gate:** price and packaging are approved by the pricing authority after finance review of revenue effects, and every external product claim is recorded with evidence and has passed legal review where comparative, performance, security, health, financial or environmental.
+- **General availability gate:** each staged rollout ring met its pre-declared health and outcome thresholds against a control, rollback was exercised, support and operations confirm readiness, and no Critical or High security finding remains open.
+- **Post-launch outcome gate:** adoption, reliability, customer outcome and unit economics are compared with the success criteria at the agreed review date, and a persevere, iterate, pivot or retire decision is recorded; retirement includes customer notice and migration terms reviewed by legal and account owners.
 
 ## Specialist skills to load
 - `product-discovery`
@@ -71,7 +72,14 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Solution-first discovery; scope creep; ignoring accessibility; launch without support; confusing output with adoption.
+- **Solution-first discovery:** research is designed to confirm a decided feature; reframe it as a user problem and declare failure thresholds before fieldwork.
+- **Validation theatre:** thresholds move after results arrive; freeze thresholds in the opportunity brief and have an independent reviewer check the decision.
+- **Prototype becomes production:** throwaway discovery code ships; rebuild to engineering standards under the build investment gate.
+- **Scope creep:** the thin increment grows to match every stakeholder request; hold non-goals and route additions through reprioritisation.
+- **Ignoring accessibility:** disabled and low-confidence users are absent from research and testing; recruit them from the first round and test against accessibility requirements.
+- **Unsubstantiated launch claims:** marketing outruns evidence; nothing external ships without a claim-register entry.
+- **Launch without support:** customers arrive before runbooks, trained support and on-call exist; make support readiness an exit criterion of every rollout ring.
+- **Confusing output with adoption:** the launch date is treated as success; judge the increment on the outcome metric at the post-launch review and retire what does not earn its cost.
 
 
 ## Agent and automation boundaries

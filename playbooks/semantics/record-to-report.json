@@ -1,0 +1,233 @@
+{
+  "process_id": "record-to-report",
+  "required_inputs": [
+    "Applicable accounting framework and edition, confirmed and dated by a qualified accountant",
+    "Legal entity list, consolidation scope and functional currencies",
+    "Reporting period, statutory and management reporting deadlines",
+    "Materiality thresholds and journal and estimate approval thresholds",
+    "Approved chart of accounts with reporting-line mapping",
+    "Close calendar template with task owners and reviewers",
+    "Role inventory for segregation-of-duties checks in the ledger",
+    "Prior-period workpapers, open audit findings and control matrix"
+  ],
+  "steps": [
+    {
+      "step": 1,
+      "owner_role": "Financial controller",
+      "inputs": ["Framework and edition confirmation", "Entity scope", "Reporting requirements and deadlines"],
+      "outputs": ["Close calendar", "Scope and materiality memo"],
+      "completion_criteria": "Scope memo names framework edition, entities, period, currency and materiality; the close calendar lists every task with working-day offset, preparer, reviewer, dependency, evidence required and escalation path, and was frozen before period end.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P3D", "escalate_to": "CFO"},
+      "next": [{"to": 2, "when": "always"}]
+    },
+    {
+      "step": 2,
+      "owner_role": "Subledger owners (AP, AR, payroll, inventory, treasury)",
+      "inputs": ["Subledger transactions", "Bank statements", "Interface control totals"],
+      "outputs": ["Cut-off confirmations", "Interface control-total report", "Journal support for source entries"],
+      "completion_criteria": "Each subledger owner confirms receipts, invoices, payroll, inventory movements and bank feeds are complete to period end; interface record counts and amounts agree to ledger postings; every source transaction carries its authorization reference and supporting document link.",
+      "on_failure": {"action": "retry", "max_attempts": 3, "timeout": "P1D", "escalate_to": "Financial controller"},
+      "next": [
+        {"to": 3, "when": "control totals agree for every interface"},
+        {"to": 2, "when": "an interface total mismatches and the extract must be rerun or corrected"}
+      ]
+    },
+    {
+      "step": 3,
+      "owner_role": "General ledger accountant with tax specialist",
+      "inputs": ["Captured transactions", "Chart of accounts", "Accounting policies", "Tax determination rules"],
+      "outputs": ["Coded ledger postings", "Exceptions report for missing or inconsistent codes"],
+      "completion_criteria": "No posting hit an inactive or unmapped account; cost-centre, entity and segment dimensions are populated on every line; tax codes follow change-controlled determination rules and the exception report for missing or conflicting tax codes is cleared or assigned to an owner.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P2D", "escalate_to": "Financial controller"},
+      "next": [{"to": 4, "when": "always"}]
+    },
+    {
+      "step": 4,
+      "owner_role": "Reconciliation preparers with independent reviewers",
+      "inputs": ["Trial balance", "Subledger balances", "Bank statements", "Intercompany confirmations"],
+      "outputs": ["Reconciliation pack", "Aged reconciling-item list"],
+      "completion_criteria": "Subledger control accounts equal subledger totals at the same cut-off; bank balances reconcile to the ledger; intercompany pairs agree in transaction currency; each reconciliation is signed by a preparer and a different reviewer by its due date with aged items explained and owned.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P2D", "escalate_to": "Financial controller"},
+      "next": [
+        {"to": 5, "when": "all in-scope accounts reconciled or differences escalated with owner"},
+        {"to": 2, "when": "a reconciling item reveals missing or duplicated source transactions"},
+        {"to": 3, "when": "a reconciling item reveals misclassification"}
+      ]
+    },
+    {
+      "step": 5,
+      "owner_role": "Journal preparers with independent journal approver",
+      "inputs": ["Accrual evidence (receipts not invoiced, timesheets, contracts)", "Estimate models", "Recurring schedules", "FX closing rates"],
+      "outputs": ["Approved journals with support", "Accrual and estimate roll-forwards"],
+      "completion_criteria": "Each accrual and estimate cites independent evidence, calculation and reversal flag; recurring schedules reconcile to opening balances; FX revaluation uses the documented closing rate; high-risk journals (manual, top-side, round amounts, unusual accounts, senior-user postings) carry approver notes; estimates above threshold show controller review and sensitivity.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P1D", "escalate_to": "Financial controller"},
+      "next": [
+        {"to": 6, "when": "journals approved at the Journal approval gate"},
+        {"to": 4, "when": "correcting entries change balances that were already reconciled"}
+      ]
+    },
+    {
+      "step": 6,
+      "owner_role": "Close manager with ledger access administrator",
+      "inputs": ["Journal audit log", "Role inventory", "Close calendar status"],
+      "outputs": ["Segregation-of-duties exception report", "Close calendar completion status"],
+      "completion_criteria": "Audit-log query shows zero self-approved journals or each is re-approved independently; emergency or elevated ledger access granted during close is listed and removed; late calendar tasks have documented reasons and revised times agreed with the controller.",
+      "on_failure": {"action": "block", "max_attempts": 1, "timeout": "P1D", "escalate_to": "Financial controller and internal audit"},
+      "next": [
+        {"to": 7, "when": "no unresolved segregation-of-duties breach"},
+        {"to": 5, "when": "a journal must be re-approved by an independent approver"}
+      ]
+    },
+    {
+      "step": 7,
+      "owner_role": "Financial reporting accountant with FP&A analyst",
+      "inputs": ["Closed trial balance", "Budget and prior-period figures", "Flux thresholds"],
+      "outputs": ["Draft financial statements", "Variance analysis"],
+      "completion_criteria": "Statements tie to the trial balance per entity and consolidated, with eliminations netting to zero; every line above the flux threshold has a driver-based explanation corroborated by an operational owner and evidence, not a restatement of the movement.",
+      "on_failure": {"action": "rework", "max_attempts": 2, "timeout": "P2D", "escalate_to": "Financial controller"},
+      "next": [
+        {"to": 8, "when": "statements tie and variances are explained"},
+        {"to": 5, "when": "flux review identifies an error needing a correcting journal"}
+      ]
+    },
+    {
+      "step": 8,
+      "owner_role": "Financial controller with qualified technical accounting and tax reviewers",
+      "inputs": ["Draft statements", "Judgment and estimate papers", "Events after period end", "Going-concern forecast"],
+      "outputs": ["Judgment memos", "Disclosure checklist", "Subsequent-events log"],
+      "completion_criteria": "Each material judgment and estimate has a memo stating facts, options, chosen treatment, framework reference and sensitivity; going-concern assessment uses the treasury forecast and covenant headroom; events after period end up to sign-off are assessed as adjusting or non-adjusting; disclosure checklist is complete for the framework edition.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P3D", "escalate_to": "CFO and audit committee chair where material"},
+      "next": [
+        {"to": 9, "when": "judgments and disclosures approved"},
+        {"to": 5, "when": "an adjusting event or revised estimate requires a journal"}
+      ]
+    },
+    {
+      "step": 9,
+      "owner_role": "CFO",
+      "inputs": ["Final statements", "Control sign-off checklist", "Open-issue list"],
+      "outputs": ["Control sign-off", "Locked period", "Released statements"],
+      "completion_criteria": "CFO and controller sign-off is recorded with date and the open-issue list attached; the ledger period is locked so that any later posting requires a logged reopen with requester, reason, approver, entries and re-lock time; released statements match the signed version.",
+      "on_failure": {"action": "compensate", "max_attempts": 1, "timeout": "P2D", "escalate_to": "CFO", "compensation": "If an error is found after lock or release, open an approved reopen request, post and review correcting entries, re-lock, reissue or disclose the correction to recipients, and log it as a post-close adjustment."},
+      "next": [
+        {"to": 10, "when": "period locked and statements released"},
+        {"to": 7, "when": "reviewer requires changes to statements or analysis"}
+      ]
+    },
+    {
+      "step": 10,
+      "owner_role": "Financial controller with internal audit",
+      "inputs": ["Close metrics", "Control exceptions", "Audit findings", "Retention schedule"],
+      "outputs": ["Archived close records", "Control deficiency log", "Close retrospective actions"],
+      "completion_criteria": "Workpapers, journal support and reconciliations are archived read-only under the retention schedule; every control exception is logged with severity, root cause, owner and retest criteria; close cycle time, late tasks and post-close adjustments are measured and calendar or control changes are assigned for the next period.",
+      "on_failure": {"action": "escalate", "max_attempts": 1, "timeout": "P10D", "escalate_to": "Chief audit executive"},
+      "next": [{"to": "end", "when": "always"}]
+    }
+  ],
+  "gates": [
+    {
+      "gate": "Close scope gate",
+      "after_step": 1,
+      "criterion": "Framework edition, entities, period, materiality and deadlines confirmed; calendar names preparer, different reviewer, due time and evidence for each task before period end.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Financial controller",
+      "rationale": "Scope or framework errors propagate through every later step; the controller owns the close plan.",
+      "conditions": "Every period close; for mid-period transaction accounting only the framework and policy confirmation applies.",
+      "on_reject": "1"
+    },
+    {
+      "gate": "Interface completeness gate",
+      "after_step": 2,
+      "criterion": "Subledger and bank-feed record counts and amounts agree to ledger postings at cut-off; no postings to inactive or unmapped accounts.",
+      "risk_tier": "low",
+      "approval_required": false,
+      "approver": "Automated control-total comparison; exceptions routed to the subledger owner",
+      "rationale": "A deterministic comparison of control totals; it records evidence and blocks progress on mismatch without needing a human judgment.",
+      "conditions": "Every interface in scope; manually keyed subledgers without control totals fall back to the step 4 reconciliation review.",
+      "on_reject": "2"
+    },
+    {
+      "gate": "Reconciliation review gate",
+      "after_step": 4,
+      "criterion": "Every in-scope account reconciled and reviewed by a non-preparer; suspense itemized and aged; intercompany agrees before elimination.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Reconciliation reviewer independent of the preparer; controller for unresolved material differences",
+      "rationale": "Reconciliations are the primary detective control over completeness and existence of balances.",
+      "conditions": "Review frequency follows account risk tier; low-risk accounts may be reviewed quarterly if policy allows.",
+      "on_reject": "4"
+    },
+    {
+      "gate": "Journal approval gate",
+      "after_step": 5,
+      "criterion": "Every manual, top-side and estimate journal has support, a different approver, and controller review above threshold or when high-risk.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "Independent journal approver; financial controller above threshold",
+      "rationale": "Manual journals and estimates are the main route for error and management override.",
+      "conditions": "System-generated recurring entries with reconciled schedules are covered by schedule review rather than entry-level approval.",
+      "on_reject": "5"
+    },
+    {
+      "gate": "Statement sign-off gate",
+      "after_step": 8,
+      "criterion": "Material judgments, estimates, going concern, subsequent events and disclosures approved by controller and CFO with qualified review before lock and release.",
+      "risk_tier": "high",
+      "approval_required": true,
+      "approver": "CFO (audit committee where material or externally reported)",
+      "rationale": "Released statements are relied on by lenders, regulators and investors; judgments require qualified accountable sign-off.",
+      "conditions": "Every period with external or board reporting; internal-only monthly packs may use controller sign-off within policy.",
+      "on_reject": "8"
+    },
+    {
+      "gate": "Deficiency remediation gate",
+      "after_step": 10,
+      "criterion": "Deficiencies rated on the published scale; significant ones reported to the audit committee; closure only after independent retest.",
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Chief audit executive or delegated internal audit lead",
+      "rationale": "Closing deficiencies on assertion lets control failures recur in the next close.",
+      "conditions": "Applies whenever a control exception or audit finding exists for the period.",
+      "on_reject": "10"
+    }
+  ],
+  "exception_handling": [
+    "Suspected fraud or management override in journals -> preserve evidence, do not alert subjects, restrict access -> CFO and chief audit executive with counsel",
+    "Prior-period error discovered -> assess materiality, determine restatement or correction under the framework -> Financial controller with external auditor",
+    "Unreconciled material difference at deadline -> escalate with owner and estimate of exposure; do not plug -> Financial controller",
+    "Intercompany mismatch between entities -> resolve in transaction currency with both entity controllers before elimination -> Group consolidation lead",
+    "Request to post after period lock -> require logged reopen approval and re-lock verification -> CFO",
+    "Covenant or filing deadline at risk -> notify treasury and legal before the deadline -> CFO",
+    "Uncertain tax position or new jurisdiction obligation -> route to qualified tax adviser before booking -> Head of tax"
+  ],
+  "agent_permissions": {
+    "may": [
+      "Compare interface control totals and flag mismatches",
+      "Prepare draft reconciliations and age reconciling items",
+      "Recalculate accruals, revaluations and estimates independently from source data",
+      "Run journal analytics for self-approval, round amounts, unusual accounts and post-close entries",
+      "Draft flux explanations for owner confirmation and statement tie-outs",
+      "Assemble review packages listing open issues and checks not performed"
+    ],
+    "must_not": [
+      "Post or approve journals, or approve its own preparations",
+      "Lock or reopen periods",
+      "Decide accounting treatment, materiality or disclosure",
+      "Sign off financial statements or control certifications",
+      "File tax returns or regulatory reports",
+      "Clear a reconciling difference by plugging or write-off"
+    ]
+  },
+  "completion_record": [
+    "Scope memo and frozen close calendar",
+    "Interface control-total evidence",
+    "Reconciliation pack with reviewer sign-offs",
+    "Journal listing with preparer, approver and support references",
+    "Variance analysis and statement tie-outs",
+    "Judgment memos, subsequent-events log and disclosure checklist",
+    "CFO sign-off and period lock timestamp",
+    "Control deficiency log with remediation and retest status",
+    "Post-close adjustments, open issues and checks not performed"
+  ]
+}

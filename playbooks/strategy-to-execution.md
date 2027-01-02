@@ -32,11 +32,11 @@ Establish the jurisdiction, organization policy, process boundary, service/custo
 8. Run monthly operating reviews and quarterly strategy refreshes; stop or adapt work when evidence changes.
 
 ## Decision gates and human approvals
-- **Intake gate:** purpose, owner, scope, authority and acceptance criteria are clear.
-- **Feasibility gate:** resources, dependencies, data, supplier and operational constraints are understood.
-- **Risk gate:** safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.
-- **Commitment gate:** spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.
-- **Acceptance gate:** evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.
+- **Strategic framing gate:** the strategic question is written as a choice with a named decision owner, deadline, horizon, non-negotiable constraints and the approved risk appetite it must respect.
+- **Strategic choice gate:** the selected choice set beats a modelled business-as-usual baseline on a reproducible appraisal with sensitivity, switching values and scenario tests, states what stops, and any exposure outside risk appetite is accepted by the board or its delegated body.
+- **Funding commitment gate:** initiative budgets fit the approved financial envelope and constrained-skill capacity, every initiative has an accountable owner and kill criteria, funding is released for the next stage only, and unfunded proposals are published with reasons.
+- **Execution handoff gate:** each funded initiative is acknowledged by its receiving process owner with the required handoff fields, and every unresolved cross-functional dependency conflict carries a recorded decision.
+- **Strategy refresh gate:** at each quarterly refresh or trigger breach, signposts, assumption tests and indicator trends are reviewed against pre-agreed triggers, and continue, adapt or stop decisions rest on forward-looking value only.
 
 ## Specialist skills to load
 - `business-strategy`
@@ -65,7 +65,14 @@ Load only the skills relevant to the actual scope. The process owner/integrator 
 Define each measure with formula, unit, population, exclusions, source, owner, frequency, target rationale and known limitations. Review operational signals at a cadence proportionate to risk; review outcomes and control effectiveness periodically.
 
 ## Common failure modes
-- Strategy as slogan; too many priorities; unfunded commitments; vanity KPIs; no stop decisions.
+- **Strategy as slogan:** ambitions exclude nothing; require explicit where-not-to-play and stop decisions before the strategic choice gate.
+- **Business as usual modelled as zero:** every option looks attractive; model the baseline's own decline or growth.
+- **Fragile recommendation:** the preferred option flips within the plausible error of one assumption; buy evidence on that assumption before committing.
+- **Too many priorities:** initiatives exceed constrained-skill capacity; rank by value per binding constraint and cap work in progress.
+- **Unfunded commitments:** objectives are announced without budgets or owners; hold the cascade until the funding commitment gate passes.
+- **Vanity KPIs:** indicators move without customer or financial outcomes; link each leading indicator to a lagging outcome with a defined formula.
+- **No stop decisions:** sunk cost keeps failing initiatives alive; pre-agree kill criteria and release resources as soon as work stops.
+- **Silent handoffs:** initiatives reach delivery without receiving acknowledgement; quarantine incomplete handoffs.
 
 
 ## Agent and automation boundaries

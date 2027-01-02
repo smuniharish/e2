@@ -16,6 +16,22 @@
 - External audit completed for every skill-like file in the 14 audited repositories: 3,107 records with explicit depth (387 content, 2,719 metadata, 1 listing) and decisions. The 259 deferred-roadmap capabilities are tracked as GAP-031. `e2 validate external` now rejects `status: complete` when a skill-like file is unrecorded or inventory counts disagree with the records (regression test added).
 - Claims CLM-056 to CLM-064 verify version-sensitive facts against official documentation or upstream source tags: MySQL replica applier defaults, Redis lazy-free defaults, the `BACKUP` command family and licence history, Valkey's origin and licence, Kafka 4.4 client, broker and MirrorMaker 2 defaults, Spark real-time mode versions and MongoDB Queryable Encryption query types.
 
+### Added (knowledge depth and integrity remediation)
+- Principles: all 26 rewritten to a common A?N structure (purpose, scope, procedure, worked example, failure modes, review criteria, precedence and related skills) with governance metadata in `principles/index.json`, 78 principle scenarios and `e2 validate principles`.
+- Claims: every `**Must:**` practice is traced to a claim (195 new practice claims, 259 in total); verified claims record how they were verified; E2 recommendations need a rationale and a source. 30 Must practices that overstated their sources were reworded.
+- Skill content reviews: an 18-dimension rubric (`audit/skill-quality-rubric.json`) and 200 reviews (`audit/skill-reviews.json`) bound to SHA-256 hashes of every reviewed file, with `e2 validate skill-reviews` and `e2 quality-report`. Reviews are internal and AI-assisted, not expert sign-off. Defects the reviews found were fixed, including eight generic skill triggers and three oversize `SKILL.md` files.
+- External audits: every covered-by-existing decision now compares content and cites resolving E2 section anchors; per-audit inspection stages and nested licence files are recorded. `evidence/external-discovery.json` lists 16 repositories found but not inspected.
+- Freshness: 404 source records classified by risk, volatility, version sensitivity and legal significance with capped review intervals; `e2 impact --source <id>` lists every dependent claim, skill, reference, workflow, evaluation, sector, jurisdiction and principle.
+- Workflow semantics v2 (`playbooks/semantics/`): process-specific owners, completion criteria, failure actions, transitions and risk-tiered gates; instance validation covers skipped branches and high-risk not-applicable gates.
+- Evaluations: optional `adversarial`, `recovery` and `multi-step` categories (36 new scenarios, 659 in total); six security skills must have an adversarial scenario.
+- Expert review domains for cybersecurity, banking and insurance (no reviews performed).
+- CI: validation on Ubuntu and Windows, `cargo deny` and checksum-verified gitleaks secret scanning.
+- Seven negative regression tests for the new validators (55 tests in total).
+
+### Fixed
+- Dates such as 2026-02-30 were accepted by the date validator.
+- Reported paths used `\` on Windows.
+
 ### Changed
 - Corrected the Redis licence wording, which implied a 7.8 open-source line; listed Redis lazy-free defaults exactly; stated the Spark real-time mode versions.
 - Corrected inconsistent foundation routing across `AGENTS.md`, the protocol, the skills index, the selection guide and adapters.

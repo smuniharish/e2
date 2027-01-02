@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "2.0",
   "process_id": "service-design-to-operation",
   "title": "Service Design to Operation",
   "lifecycle_status": "reference_workflow",
@@ -7,15 +7,12 @@
   "outcome": "Design a usable, supportable, measurable service and transition it into stable operations.",
   "applicability": "Select only after confirming entity, jurisdiction, sector, scope, policy and risk tier.",
   "required_inputs": [
-    "request_or_trigger",
-    "process_owner",
-    "decision_authority",
-    "scope_and_boundary",
-    "jurisdiction_and_sector",
-    "risk_tier",
-    "applicable_policy_and_contracts",
-    "known_constraints",
-    "evidence_access"
+    "Service proposal stating the user problem, intended outcomes and sponsor",
+    "Candidate service owner with authority over cross-team and supplier delivery",
+    "Existing journey, contact, incident and usage data for the current way the need is met",
+    "Business impact analysis criteria and organisational risk appetite",
+    "Accessibility, privacy, safety and sector obligations applicable to the service",
+    "Operations and support capacity available to run the service"
   ],
   "roles": [
     {
@@ -47,84 +44,378 @@
     {
       "step": 1,
       "activity": "Identify users, service outcomes, channels, boundaries and service owner.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Sponsor; named service owner accepts accountability",
+      "inputs": [
+        "Service proposal",
+        "Stakeholder list"
+      ],
+      "outputs": [
+        "Service charter with owner, user groups, outcomes, channels and boundaries"
+      ],
+      "completion_criteria": "A named service owner has accepted accountability for outcomes including supplier and cross-team failures, user groups include those with accessibility needs, and the service boundary states which adjacent services and channels are in and out of scope.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P10D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": 2,
+          "when": "service owner named and boundary agreed"
+        },
+        {
+          "to": "end",
+          "when": "no owner can be named or the need is met by an existing service; redirect the request"
+        }
+      ]
     },
     {
       "step": 2,
       "activity": "Map current journey, backstage processes, dependencies and pain points.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service designer with user researcher and operations representatives",
+      "inputs": [
+        "Service charter",
+        "Journey, contact and incident data",
+        "User research"
+      ],
+      "outputs": [
+        "Current-state journey map",
+        "Service blueprint with backstage and support processes",
+        "Evidenced pain-point list"
+      ],
+      "completion_criteria": "The blueprint traces each customer step to the backstage processes, systems, suppliers and teams that produce it, and every listed pain point cites research or operational data rather than workshop opinion.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Service owner"
+      },
+      "next": [
+        {
+          "to": 3,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 3,
       "activity": "Define service levels, support model, hours, accessibility and continuity needs.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service owner with reliability engineer and continuity lead",
+      "inputs": [
+        "Service blueprint",
+        "Business impact analysis",
+        "Dependency SLOs and supplier terms"
+      ],
+      "outputs": [
+        "Service definition",
+        "SLIs and SLOs",
+        "Draft SLA and OLAs",
+        "Support hours and continuity objectives"
+      ],
+      "completion_criteria": "Each critical journey has a user-side SLI and an SLO no tighter than its hard dependencies allow, any external SLA is looser than the internal SLO, support hours and accessibility conformance target are stated, and RTO and RPO derive from an approved business impact analysis.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Service owner"
+      },
+      "next": [
+        {
+          "to": 4,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 4,
       "activity": "Design roles, processes, knowledge, technology, data and supplier interfaces.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service architect with process owners and supplier manager",
+      "inputs": [
+        "Service definition",
+        "SLOs and continuity objectives",
+        "Future-state blueprint"
+      ],
+      "outputs": [
+        "Future-state blueprint",
+        "Architecture decision records",
+        "RACI and OLAs",
+        "Supplier interface requirements",
+        "Knowledge plan"
+      ],
+      "completion_criteria": "Every backstage step in the future-state blueprint has an owning team and OLA, at least two architecture options including the simplest viable one were compared in recorded decisions, and supplier obligations are mapped to the service levels they underpin.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P20D",
+        "escalate_to": "Service owner"
+      },
+      "next": [
+        {
+          "to": 5,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 5,
       "activity": "Threat-model privacy, security, safety and failure scenarios.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Security architect, privacy officer and human-factors or safety specialist",
+      "inputs": [
+        "Future-state design",
+        "Data flows and trust boundaries",
+        "Critical task list"
+      ],
+      "outputs": [
+        "Threat model",
+        "Privacy impact assessment where personal data is processed",
+        "Use-error and failure-scenario analysis",
+        "Residual risk register"
+      ],
+      "completion_criteria": "High-rated threats, foreseeable use errors on critical tasks and failure scenarios each map to a design control and a planned verification, a privacy impact assessment exists where required, and residual risks have named owners.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P15D",
+        "escalate_to": "Chief information security officer or data protection officer"
+      },
+      "next": [
+        {
+          "to": 6,
+          "when": "residual risks are within appetite or accepted by the risk owner"
+        },
+        {
+          "to": 4,
+          "when": "a threat, use error or failure mode has no acceptable control; redesign"
+        }
+      ]
     },
     {
       "step": 6,
       "activity": "Prototype and test with representative users and operators.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service designer with user researcher; operators participate as test users",
+      "inputs": [
+        "Prototype or test build",
+        "Critical task list",
+        "Representative users and operators"
+      ],
+      "outputs": [
+        "Usability and operability test report",
+        "Prioritised design fixes"
+      ],
+      "completion_criteria": "Representative users, including assistive-technology users, and front-line operators completed every critical task in realistic conditions; each use error or close call has a root cause and a disposition, and task success and effort are reported with sample sizes.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 3,
+        "timeout": "P20D",
+        "escalate_to": "Service owner"
+      },
+      "next": [
+        {
+          "to": 7,
+          "when": "critical tasks succeed against the agreed criteria"
+        },
+        {
+          "to": 4,
+          "when": "critical-task failures or effort show a structural design cause"
+        }
+      ]
     },
     {
       "step": 7,
       "activity": "Define monitoring, alerting, runbooks, capacity, incident and change controls.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Operations manager with site reliability and observability engineers",
+      "inputs": [
+        "SLOs",
+        "Failure scenarios",
+        "Capacity forecast",
+        "Change and incident procedures"
+      ],
+      "outputs": [
+        "Burn-rate alerts and dashboards",
+        "Runbooks",
+        "Capacity plan",
+        "Incident and change model for the service",
+        "Rollback plan"
+      ],
+      "completion_criteria": "An injected failure on each critical journey pages the on-call rota within the expected detection time and links to a runbook, capacity covers forecast peak with headroom, the service is registered in incident and change tooling, and rollback has been rehearsed.",
+      "on_failure": {
+        "action": "retry",
+        "max_attempts": 3,
+        "timeout": "P15D",
+        "escalate_to": "Head of operations"
+      },
+      "next": [
+        {
+          "to": 8,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 8,
       "activity": "Pilot service with clear entry/exit criteria and support coverage.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service owner with operations manager; pilot cohort agreed with sponsor",
+      "inputs": [
+        "Pilot plan with entry and exit criteria",
+        "Operational controls",
+        "Hypercare rota"
+      ],
+      "outputs": [
+        "Pilot results against exit criteria",
+        "Defect and incident log",
+        "Updated runbooks and knowledge"
+      ],
+      "completion_criteria": "The pilot ran for the planned period with named hypercare cover, and measured SLO attainment, task success, contact volume and incident counts are compared with the written exit criteria and the pre-pilot baseline.",
+      "on_failure": {
+        "action": "compensate",
+        "max_attempts": 2,
+        "timeout": "P30D",
+        "escalate_to": "Sponsor",
+        "compensation": "Roll pilot users back to the previous service or a manual workaround, preserve their in-flight requests and data, tell affected users what changed, and keep hypercare staffed until rollback is confirmed."
+      },
+      "next": [
+        {
+          "to": 9,
+          "when": "exit criteria met"
+        },
+        {
+          "to": 7,
+          "when": "operational gaps (alerts, runbooks, capacity, support coverage) caused the miss"
+        },
+        {
+          "to": 4,
+          "when": "design defects caused the miss"
+        }
+      ]
     },
     {
       "step": 9,
       "activity": "Obtain operational acceptance and publish service catalogue/knowledge.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Receiving operations and support owner; catalogue published by service owner",
+      "inputs": [
+        "Pilot results",
+        "Operational acceptance checklist",
+        "Service definition and SLA"
+      ],
+      "outputs": [
+        "Signed operational acceptance",
+        "Service catalogue entry",
+        "Published knowledge articles and request path"
+      ],
+      "completion_criteria": "The receiving support owner has signed operational acceptance with open defects and residual risks listed, the catalogue entry shows owner, hours, request path and the approved SLA in user language, and a sample of users can find and use the request path.",
+      "on_failure": {
+        "action": "rework",
+        "max_attempts": 2,
+        "timeout": "P10D",
+        "escalate_to": "Service owner"
+      },
+      "next": [
+        {
+          "to": 10,
+          "when": "always"
+        }
+      ]
     },
     {
       "step": 10,
       "activity": "Review experience, reliability, cost and outcomes continuously.",
-      "completion_criteria": "Activity completed; output and evidence reference recorded; exceptions documented."
+      "owner_role": "Service owner with service review board",
+      "inputs": [
+        "Event and incident data",
+        "Customer effort and feedback",
+        "Cost data"
+      ],
+      "outputs": [
+        "Service report",
+        "Improvement register",
+        "Hypercare exit decision"
+      ],
+      "completion_criteria": "SLA attainment is recomputed from event data with exclusions shown, and customer effort, mean time to restore and cost per service unit are reviewed against baseline; improvement actions have owners and dates, and hypercare exit is recorded.",
+      "on_failure": {
+        "action": "escalate",
+        "max_attempts": 1,
+        "timeout": "P30D",
+        "escalate_to": "Sponsor"
+      },
+      "next": [
+        {
+          "to": "end",
+          "when": "hypercare exited and first service review complete; ongoing reviews continue under service management"
+        },
+        {
+          "to": 4,
+          "when": "review shows a structural cause that needs redesign before steady state"
+        }
+      ]
     }
   ],
   "decision_gates": [
     {
-      "gate": "Intake gate",
-      "criterion": "purpose, owner, scope, authority and acceptance criteria are clear.",
+      "gate": "Service ownership gate",
+      "criterion": "a named service owner accepts end-to-end accountability, including supplier and cross-team failures, for a bounded service.",
+      "after_step": 1,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Sponsor",
+      "rationale": "Services without a single accountable owner fail at team and supplier boundaries; ownership is an organisational commitment, not a design artefact.",
+      "conditions": "Applies to every new service and to changes that move ownership or boundaries of an existing one.",
+      "on_reject": 1
     },
     {
-      "gate": "Feasibility gate",
-      "criterion": "resources, dependencies, data, supplier and operational constraints are understood.",
+      "gate": "Service level commitment gate",
+      "criterion": "SLOs are achievable given dependency objectives, external SLAs keep margin below internal targets and recovery objectives come from an approved impact analysis.",
+      "after_step": 3,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Service owner with commercial authority; continuity programme authority for RTO and RPO",
+      "rationale": "Published service levels become customer or contractual commitments; objectives tighter than dependencies guarantee breach.",
+      "conditions": "Internal-only services without contractual SLAs may be approved by the service owner alone; regulated services also need compliance sign-off.",
+      "on_reject": 3
     },
     {
-      "gate": "Risk gate",
-      "criterion": "safety, security, privacy, legal, financial, regulatory and reputational exposures have accountable owners and treatments.",
+      "gate": "Design risk acceptance gate",
+      "criterion": "residual security, privacy, safety and failure risks from threat modelling and use-error analysis are within appetite or accepted with expiry by the accountable risk owner.",
+      "after_step": 5,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Accountable risk owner; security and privacy officers for their domains",
+      "rationale": "Design is the cheapest point to remove a risk; accepting it later locks in exposure for users and the organisation.",
+      "conditions": "Mandatory where personal data, payments, safety functions or external users are involved; low-risk internal tooling may record acceptance by the service owner.",
+      "on_reject": 4
     },
     {
-      "gate": "Commitment gate",
-      "criterion": "spend, publication, contract, customer promise, employment action, filing, production change or irreversible action has explicit approval from the authorized human.",
+      "gate": "Pilot entry gate",
+      "criterion": "alerts, runbooks, on-call cover, capacity headroom and a rehearsed rollback exist before real users or data enter the pilot.",
+      "after_step": 7,
+      "risk_tier": "medium",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Operations manager",
+      "rationale": "Pilots expose real users; operations must be able to detect, respond and roll back from day one.",
+      "conditions": "Applies to every pilot with real users or data; internal dry runs on synthetic data may proceed without it.",
+      "on_reject": 7
     },
     {
-      "gate": "Acceptance gate",
-      "criterion": "evidence demonstrates the agreed outcome; exceptions and residual risks are accepted by the correct authority.",
+      "gate": "Operational acceptance gate",
+      "criterion": "pilot exit criteria are met and the receiving support owner, independent of the delivery team, accepts the service with listed defects and residual risks.",
+      "after_step": 8,
+      "risk_tier": "high",
       "approval_required": true,
-      "approver": "Named accountable human with delegated authority"
+      "approver": "Receiving operations and support owner",
+      "rationale": "The team that designed the service cannot accept it into operations; support inherits the incidents and run cost.",
+      "conditions": "Applies before general availability; each later wave of users re-uses this acceptance unless scope changed.",
+      "on_reject": 7
+    },
+    {
+      "gate": "Catalogue publication gate",
+      "criterion": "catalogue entry, SLA wording and knowledge articles match the approved service definition before publication, with legal review for external terms.",
+      "after_step": 9,
+      "risk_tier": "medium",
+      "approval_required": true,
+      "approver": "Service owner; legal or commercial review for externally published service terms",
+      "rationale": "Published service descriptions create user expectations and, externally, may be contractual representations.",
+      "conditions": "Internal catalogue updates that only correct contact details may be published by the catalogue manager.",
+      "on_reject": 9
     }
   ],
   "specialist_skills": [
@@ -163,35 +454,37 @@
     "rule": "A receiving process must acknowledge ownership, validate completeness and reject or quarantine ambiguous/incomplete handoffs."
   },
   "exception_handling": [
-    "Pause affected work when a hard constraint, safety concern, authority gap, material data issue or control failure is detected.",
-    "Record the exception, impact, owner, containment, due date and escalation route.",
-    "Do not invent missing approvals or evidence. Resume only after the authorized owner resolves or explicitly accepts the exception."
+    "A critical dependency or supplier cannot support the required SLO -> renegotiate supplier terms, add redundancy or degradation, or lower the objective with service-owner approval; never publish an SLA the dependency chain cannot meet -> service owner",
+    "Representative users with accessibility needs cannot be recruited -> delay validation of affected critical tasks and record the gap as an open risk at the operational acceptance gate -> user researcher",
+    "Major incident during pilot -> invoke incident-to-restoration, pause new pilot enrolment and decide rollback at the pilot entry authority -> operations manager",
+    "Support team lacks capacity to absorb the service -> hold operational acceptance and escalate staffing or scope options to the sponsor -> head of operations",
+    "Design change requested after operational acceptance -> route through change enablement with risk assessment; re-run affected tests -> service owner"
   ],
   "agent_permissions": {
     "may": [
-      "classify and summarize evidence",
-      "draft artifacts",
-      "identify gaps and options",
-      "run reversible checks within granted permissions",
-      "prepare bounded work packages"
+      "synthesise journey, contact and incident data into evidenced pain points with sources",
+      "draft service definitions, blueprints, runbooks and catalogue entries for owner review",
+      "check SLO arithmetic against dependency objectives and flag infeasible targets",
+      "run synthetic failure tests in non-production environments and report alert behaviour",
+      "recompute SLA attainment from event data"
     ],
     "must_not": [
-      "self-approve high-impact gates",
-      "make reserved professional determinations",
-      "fabricate evidence or approvals",
-      "execute external, destructive, costly or production-impacting actions without authorization"
+      "publish service levels or catalogue entries without the approving owner",
+      "invent user quotes, personas or test results",
+      "enrol real users into a pilot or roll them back without operations approval",
+      "accept residual security, privacy or safety risk",
+      "report component uptime as customer-experienced availability"
     ]
   },
   "completion_record": [
-    "outcome",
-    "decisions",
-    "artifacts_and_locations",
-    "accountable_owners",
-    "evidence_reviewed",
-    "controls_checked",
-    "metrics_and_baseline",
-    "exceptions_and_residual_risks",
-    "assumptions",
-    "not_performed"
+    "service owner acceptance and service boundary",
+    "service blueprint and evidence for pain points",
+    "SLIs, SLOs, SLA, OLAs and their dependency analysis",
+    "threat model, privacy impact assessment and residual risk acceptances",
+    "usability and operability test results with sample sizes",
+    "alert, runbook and rollback test evidence",
+    "pilot results against exit criteria",
+    "signed operational acceptance and catalogue publication approval",
+    "first service review with recomputed SLA attainment and improvement register"
   ]
 }

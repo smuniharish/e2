@@ -84,6 +84,10 @@ Decision or question and owner; reconciled actuals and chart-of-accounts mapping
 - Unit metrics with inconsistent definitions -> metric dictionary.
 - Confidential plans shared broadly -> access control and distribution lists.
 
+## Failure recovery
+- Model or forecast error found after publication: quantify the impact, issue a correction notice to everyone who received it, reissue a versioned model with a change log, and tell decision-makers which decisions relied on the wrong figures so they can be revisited.
+- Record the root cause (input, formula, assumption or process) and add a check that would have caught it.
+
 ## Escalation and limitations
 Escalate to finance leadership or the decision owner: material forecast deterioration, covenant or liquidity implications, assumptions that cannot be evidenced, pressure to alter numbers, conflicts between reported and management figures, and decisions outside delegated authority. Forecasts and models support, but do not make, business decisions; external publication of forecasts can carry legal and regulatory obligations (jurisdiction-specific; confirm locally).
 

@@ -92,6 +92,8 @@ Security questionnaire rule: answer from approved, current evidence (certificati
 ## Escalation and limitations
 Escalate to security for questionnaire answers not covered by approved evidence; to product for roadmap or custom development; to legal for data processing, IP or liability positions; to delivery leadership when effort or capacity is uncertain. This skill does not certify security posture, regulatory compliance or performance under production load.
 
+If a submitted answer, proposal statement or questionnaire response proves inaccurate, tell the account lead and the owner of the affected area promptly, agree the corrected wording with them (and legal where a commitment is involved), correct it with the customer in writing before contract signature, and make sure the statement of work and handoff package carry the corrected position. Never leave a known inaccuracy uncorrected to protect a deal.
+
 ## Expected output
 Discovery summary, prioritised requirements, fit-gap matrix with evidence, risk register for gaps, demo plan, PoC or pilot charter and scorecard, technical proposal input and delivery handoff package.
 

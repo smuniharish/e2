@@ -1,6 +1,6 @@
 ---
 name: robotics-control-engineering
-description: Design robotic and control systems that interact safely and predictably with physical environments under sensing, actuation, timing and uncertainty constraints. Use when this discipline materially affects the task.
+description: Design robotic and control systems that interact safely and predictably with physical environments under sensing, actuation, timing and uncertainty constraints. Use when designing or tuning control loops, state estimation, motion planning, sensor fusion or actuator limits, or safety interlocks and fail-safe behaviour for robots and other physical control systems.
 ---
 
 # Robotics Control Engineering
@@ -10,6 +10,8 @@ Design robotic and control systems that interact safely and predictably with phy
 
 ## When to use
 Use for robots, autonomous systems, industrial control, motion systems, drones, manipulators and cyber-physical systems. Typical triggers: tuning or reviewing a PID loop, porting a continuous-time controller to a fixed-rate digital implementation, adding a state estimator or Kalman filter, diagnosing oscillation, windup or instability, defining safe stop behaviour and interlocks, or planning simulation and hardware-in-the-loop validation.
+
+Do not use as the primary skill for structural or mechanism design, drive and power electronics design, perception-model training or formal safety certification; route those through the specialist table below and keep this skill for the control loop, estimation and motion behaviour.
 
 ## Specialist routing
 | Task signal | Specialist skill |

@@ -88,5 +88,6 @@ Freshness: emission intensities depend on vehicle, fuel, load and the database u
 - Map critical lanes, single points of failure (one port, one carrier, one border crossing) and alternative routes with lead-time and cost.
 - Set trigger points (for example vessel delay over a number of days) for switching modes or expediting.
 - Keep pre-agreed contingency rates or capacity with secondary carriers.
+- Agree in advance who may approve expedite, re-route or premium-freight spend and up to what amount; premium air or charter commitments above that limit need the budget owner's approval, and booked charters or cancelled bookings may carry non-refundable charges.
 - Communicate revised dates to customers proactively with confidence levels.
 - Record decisions and costs for post-event review.

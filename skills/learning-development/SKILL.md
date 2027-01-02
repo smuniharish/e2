@@ -97,9 +97,12 @@ Evaluation plan excerpt:
 - **Content decay** -> outdated procedures taught -> review cycle with owners.
 - **Attributing all improvement to training** -> overstated returns -> comparison groups, trend adjustment, honest caveats.
 - **Inaccessible design** -> exclusion -> accessible formats, captions, alternative assessments.
+- **Competence lapses in a regulated or safety-critical role** (expired certificate, failed re-assessment) -> person keeps doing the work unsupervised -> restrict to supervised work or reassign until re-assessed, notify the line manager and compliance owner, and record the interval.
+- **Mandatory deadline at risk** (delivery slip, vendor failure, low completion) -> silent non-compliance -> escalate to the compliance owner early with the affected population and a recovery schedule; never back-date or bulk-mark completions.
+- **Pilot shows no learning gain** -> scaling an ineffective design -> stop or redesign before rollout; report the null result.
 
 ## Escalation and limitations
-Escalate to safety, legal or compliance owners for mandatory training requirements and licensing; to the privacy owner for learning analytics on individuals; to `performance-management` when a performance gap is specific to one person. This skill does not certify regulatory compliance of a curriculum.
+Escalate to safety, legal or compliance owners for mandatory training requirements and licensing; to the privacy owner for learning analytics on individuals; to `performance-management` when a performance gap is specific to one person. Human decisions: the budget holder or sponsor approves programme spend and vendor contracts; a qualified, designated assessor signs off regulated competence (an agent may prepare evidence but not certify competence); the programme sponsor makes the continue, change or stop decision. This skill does not certify regulatory compliance of a curriculum.
 
 ## Expected output
 - TNA report: problem statement, causes, recommended interventions (training and non-training).

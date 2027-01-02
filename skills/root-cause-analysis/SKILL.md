@@ -171,6 +171,7 @@ See [RCA techniques and templates](references/rca-techniques-and-templates.md) f
 - Incidents with safety, legal, regulatory-reporting or contractual implications require qualified owners (safety engineering, legal, compliance) to review conclusions and wording.
 - If evidence is insufficient to verify a cause, say so and add instrumentation actions rather than asserting a cause.
 - RCA does not establish legal liability or individual performance judgments and must not be used for either.
+- Customer-facing remediation identified during analysis (credits, corrected invoices or records, notifications) and any external publication of the analysis need approval from the accountable business owner and, where relevant, legal; an agent drafts these actions but does not execute or send them.
 
 ## Expected output
 - RCA document: summary, problem statement, impact, timeline, causal analysis (diagrams), verified root causes, contributing factors, detection and response gaps, lessons, actions.

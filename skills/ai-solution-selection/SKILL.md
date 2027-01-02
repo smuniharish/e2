@@ -156,6 +156,7 @@ Revisit when: volume > X, quality < Y, cost > Z, provider/model change
 - Cost surprise at scale: per-request cost estimated without retries, context growth or multi-call chains; recompute with realistic multipliers.
 - Unmaintainable rules: a rules engine grows to thousands of interacting rules because the problem is statistical; switch to a model with rules as guardrails.
 - Lock-in: provider-specific features prevent switching models; keep a provider-neutral interface and a portable evaluation set.
+- Chosen solution degrades after launch (drift, provider model change, cost spike): recoverable if the simplest passing baseline or a human queue was kept deployable behind the same interface; switch traffic to it, then re-run the golden set before re-enabling. Outputs already acted on (messages sent, records posted, decisions communicated) are not undone by the switch; identify and review them through the owning business process.
 
 ## Troubleshooting
 - Quality plateaus below target for every candidate: measure human agreement on the golden set; if humans disagree, redefine labels or add an abstain class.

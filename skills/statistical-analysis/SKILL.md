@@ -55,7 +55,7 @@ Turn noisy data into defensible quantitative conclusions: estimate the quantity 
 9. **Assess power and sensitivity.** For a planned study compute sample size from the minimum effect. For a completed null result report the CI and the effect size the study could detect rather than claiming no effect. Never compute post-hoc power.
 10. **Probe causality honestly.** With randomisation, state the intention-to-treat estimand. Without it, name candidate confounders, pick a design (difference-in-differences, regression adjustment, matching or weighting) and state the identifying assumptions and the checks performed.
 11. **Run robustness checks.** Alternative reasonable specifications, outlier handling, transformation, excluding the first days (novelty), per-segment heterogeneity flagged as exploratory, and a placebo or A/A comparison where available.
-12. **Report.** Decision-relevant summary first, then estimand, data, methods, assumptions and their checks, effect sizes with CIs, p-values where useful, multiplicity handling, robustness results, limitations and what would change the conclusion., with code and data versions.
+12. **Report.** Decision-relevant summary first, then estimand, data, methods, assumptions and their checks, effect sizes with CIs, p-values where useful, multiplicity handling, robustness results, limitations and what would change the conclusion, with code and data versions.
 
 ## Decision guidance
 

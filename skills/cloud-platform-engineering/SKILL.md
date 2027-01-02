@@ -1,6 +1,6 @@
 ---
 name: cloud-platform-engineering
-description: Design and operate cloud and platform capabilities with appropriate security, reliability, performance, cost and portability. Use when this discipline materially affects the task.
+description: Design and operate cloud and platform capabilities with appropriate security, reliability, performance, cost and portability. Use when choosing cloud services or regions, designing landing zones, accounts, networking or identity boundaries, planning multi-region or hybrid deployment, controlling cloud cost, or building an internal platform.
 ---
 
 # Cloud Platform Engineering
@@ -19,6 +19,7 @@ Covers cross-cutting cloud architecture decisions and their review. Provider con
 |---|---|
 | AWS accounts, SCPs, IAM policies, VPC, EC2/ECS/EKS/Lambda, RDS/DynamoDB | `aws-engineering` |
 | Azure management groups, Entra ID, managed identity, Azure Policy, VNet, AKS/App Service/Functions | `azure-engineering` |
+| Google Cloud organization and folders, IAM and workload identity, Shared VPC, GKE/Cloud Run | `gcp-engineering` |
 | Kubernetes clusters, workloads, scheduling, upgrades, network policies | `kubernetes-engineering` |
 | Container images, runtimes, Dockerfiles, image size and provenance | `container-engineering` |
 | Terraform, Bicep, CloudFormation, CDK, state, drift, module design | `infrastructure-as-code` |
@@ -116,7 +117,7 @@ Cloud decision record, architecture diagram, IaC, threat model, cost model, SLOs
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.
-- Related skills": "- `gcp-engineering` - Google Cloud specialist: resource hierarchy, IAM and workload identity, Shared VPC, GKE and Cloud Run, data services, VPC Service Controls, DR and Terraform for Google Cloud.
+- `gcp-engineering` - Google Cloud specialist: resource hierarchy, IAM and workload identity, Shared VPC, GKE and Cloud Run, data services, VPC Service Controls, DR and Terraform for Google Cloud.
 
 ## Reference files
 - [Cloud architecture reference](references/cloud-architecture-reference.md) - landing zone components and hierarchy across providers, tenancy patterns, region and zone selection scoring, guardrail starter set and a cross-provider pillar review checklist.

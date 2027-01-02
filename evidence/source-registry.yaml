@@ -650,7 +650,7 @@ sources:
     type: engineering_standard
     evidence: E1
     domains: [mechanical, simulation, verification]
-    url: https://www.asme.org/codes-standards/find-codes-standards/v-v-10-standard-verification-validation-computational-solid-mechanics
+    url: https://www.asme.org/codes-standards/find-codes-standards/standard-for-verification-and-validation-in-computational-solid-mechanics
     redistribution: link_only
     caveat: "Confirm current edition and scope; model validation remains application-specific."
   - id: ietf-rfcs
@@ -1679,6 +1679,15 @@ sources:
     url: https://ghgprotocol.org/corporate-standard
     redistribution: link_only
     caveat: "Accounting standard under revision; check current scope 2 guidance and any regime-specific requirements before use."
+  - id: ghg-protocol-scope2
+    title: "GHG Protocol Scope 2 Guidance (amendment to the Corporate Standard)"
+    publisher: "World Resources Institute and World Business Council for Sustainable Development"
+    type: sustainability_reporting_standards
+    evidence: E1
+    domains: [sustainability, ghg-accounting, climate, reporting]
+    url: https://ghgprotocol.org/scope-2-guidance
+    redistribution: link_only
+    caveat: "2015 guidance under public consultation (October 2025 to January 2026); check for a revised edition before relying on market-based method details."
   - id: ghg-protocol-scope3
     title: "GHG Protocol Corporate Value Chain (Scope 3) Accounting and Reporting Standard"
     publisher: "World Resources Institute and World Business Council for Sustainable Development"
@@ -3047,3 +3056,588 @@ sources:
     url: https://modelcontextprotocol.io/specification/latest
     redistribution: link_only
     caveat: "Dated revisions change message flow and transports (2026-07-28 removed protocol sessions); confirm the revision your host and SDK implement."
+  - id: linux-kernel-docs
+    title: "The Linux Kernel documentation (cgroup v2, PSI, livepatch)"
+    publisher: "The kernel development community"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.kernel.org/admin-guide/cgroup-v2.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: kernel-org-releases
+    title: "Active kernel releases"
+    publisher: "kernel.org"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.kernel.org/category/releases.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: linux-man-pages
+    title: "Linux man-pages project (getrlimit(2), proc_pid_oom_score_adj(5))"
+    publisher: "Michael Kerrisk / man7.org"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://man7.org/linux/man-pages/man2/getrlimit.2.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: systemd-resource-control
+    title: "systemd.resource-control manual"
+    publisher: "systemd project (freedesktop.org)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: microsoft-windows-server-release-info
+    title: "Windows Server release information"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: microsoft-windows-containers-docs
+    title: "Windows containers documentation (isolation modes, version compatibility)"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: microsoft-win32-job-objects
+    title: "Job Objects (Win32 process and thread documentation)"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/windows/win32/procthread/job-objects
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: microsoft-windows-server-hotpatch
+    title: "Hotpatch for Windows Server"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/windows-server/get-started/hotpatch
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: ubuntu-release-cycle
+    title: "Ubuntu release cycle"
+    publisher: "Canonical"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://ubuntu.com/about/release-cycle
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nist-sp-800-40r4
+    title: "Guide to Enterprise Patch Management Planning: Preventive Maintenance for Technology (SP 800-40 Rev. 4)"
+    publisher: "NIST"
+    type: government_standards_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nist-sp-800-125
+    title: "Guide to Security for Full Virtualization Technologies (SP 800-125)"
+    publisher: "NIST"
+    type: government_standards_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://csrc.nist.gov/pubs/sp/800/125/final
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: rabbitmq-docs
+    title: "RabbitMQ documentation and release information"
+    publisher: "Broadcom / RabbitMQ team"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.rabbitmq.com/release-information
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: amazon-sqs-docs
+    title: "Amazon SQS Developer Guide"
+    publisher: "Amazon Web Services"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/quotas-messages.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: envoy-docs
+    title: "Envoy proxy documentation"
+    publisher: "Envoy Proxy Authors / CNCF"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.envoyproxy.io/docs/envoy/latest/version_history/version_history
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: fastapi-release-notes
+    title: "FastAPI release notes"
+    publisher: "FastAPI (Sebastian Ramirez and contributors)"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://fastapi.tiangolo.com/release-notes/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: starlette-threadpool
+    title: "Starlette threadpool documentation"
+    publisher: "Encode / Starlette"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://starlette.dev/threadpool/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: django-download
+    title: "Django download and supported versions"
+    publisher: "Django Software Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.djangoproject.com/download/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: django-faq-install
+    title: "Django FAQ: What Python version can I use with Django?"
+    publisher: "Django Software Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.djangoproject.com/en/6.1/faq/install/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: spring-boot-generations
+    title: "Spring Boot support generations API"
+    publisher: "Broadcom / spring.io"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://api.spring.io/projects/spring-boot/generations
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: spring-boot-system-requirements
+    title: "Spring Boot system requirements"
+    publisher: "Broadcom / spring.io"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.spring.io/spring-boot/system-requirements.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: aspnetcore-apis-overview
+    title: "Choose between controller-based APIs and Minimal APIs"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: aspnetcore-11-release-notes
+    title: "What's new in ASP.NET Core in .NET 11"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: aspnetcore-10-release-notes
+    title: "What's new in ASP.NET Core in .NET 10"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-10.0
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: aspnetcore-native-aot
+    title: "ASP.NET Core support for Native AOT"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/fundamentals/native-aot
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: a2a-specification
+    title: "Agent2Agent (A2A) Protocol Specification"
+    publisher: "A2A Project (Linux Foundation)"
+    type: open_specification
+    evidence: E2
+    domains: [engineering]
+    url: https://a2a-protocol.org/latest/specification/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: otel-semconv-genai
+    title: "OpenTelemetry GenAI semantic conventions repository"
+    publisher: "OpenTelemetry (CNCF)"
+    type: technical_conventions
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/open-telemetry/semantic-conventions-genai
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: sentence-transformers-releases
+    title: "Sentence Transformers releases"
+    publisher: "UKPLab / Hugging Face"
+    type: public_repository
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/UKPLab/sentence-transformers/releases
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: sentence-transformers-migration
+    title: "Sentence Transformers migration guide"
+    publisher: "UKPLab / Hugging Face"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://sbert.net/docs/migration_guide.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: vllm-releases
+    title: "vLLM releases"
+    publisher: "vLLM project"
+    type: public_repository
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/vllm-project/vllm/releases
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: vllm-quantization-docs
+    title: "vLLM quantization documentation"
+    publisher: "vLLM project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.vllm.ai/en/latest/features/quantization/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: angular-releases
+    title: "Angular versioning and releases"
+    publisher: "Google / Angular team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://angular.dev/reference/releases
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: angular-v22-announcement
+    title: "Announcing Angular v22"
+    publisher: "Google / Angular team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://blog.angular.dev/announcing-angular-v22-c52bb83a4664
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: angular-security-guide
+    title: "Angular security best practices"
+    publisher: "Google / Angular team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://angular.dev/best-practices/security
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: angular-zoneless-guide
+    title: "Angular zoneless guide"
+    publisher: "Google / Angular team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://angular.dev/guide/zoneless
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: angular-hydration-guide
+    title: "Angular hydration guide"
+    publisher: "Google / Angular team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://angular.dev/guide/hydration
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: angular-testing-guide
+    title: "Angular testing guide"
+    publisher: "Google / Angular team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://angular.dev/guide/testing
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: vue-releases
+    title: "Vue releases"
+    publisher: "Vue.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://vuejs.org/about/releases
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: vue2-eol
+    title: "Vue 2 end of life"
+    publisher: "Vue.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://v2.vuejs.org/eol/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: pinia-v4-release
+    title: "Pinia v4.0.0 release notes"
+    publisher: "Vue.js (pinia repository)"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/vuejs/pinia/releases/tag/v4.0.0
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nextjs-caching
+    title: "Next.js caching"
+    publisher: "Vercel / Next.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nextjs.org/docs/app/getting-started/caching
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nextjs-revalidating
+    title: "Next.js revalidating"
+    publisher: "Vercel / Next.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nextjs.org/docs/app/getting-started/revalidating
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nextjs-data-security
+    title: "Next.js data security guide"
+    publisher: "Vercel / Next.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nextjs.org/docs/app/guides/data-security
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nextjs-self-hosting
+    title: "Next.js self-hosting guide"
+    publisher: "Vercel / Next.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nextjs.org/docs/app/guides/self-hosting
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nextjs-support-policy
+    title: "Next.js support policy"
+    publisher: "Vercel / Next.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nextjs.org/support-policy
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nextjs-proxy
+    title: "Next.js proxy file convention"
+    publisher: "Vercel / Next.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nextjs.org/docs/app/api-reference/file-conventions/proxy
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: electron-security
+    title: "Electron security checklist"
+    publisher: "OpenJS Foundation / Electron"
+    type: security_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://www.electronjs.org/docs/latest/tutorial/security
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: electron-timelines
+    title: "Electron release timelines"
+    publisher: "OpenJS Foundation / Electron"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.electronjs.org/docs/latest/tutorial/electron-timelines
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: electron-code-signing
+    title: "Electron code signing"
+    publisher: "OpenJS Foundation / Electron"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.electronjs.org/docs/latest/tutorial/code-signing
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: electron-fuses
+    title: "Electron fuses"
+    publisher: "OpenJS Foundation / Electron"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.electronjs.org/docs/latest/tutorial/fuses
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: tauri-security
+    title: "Tauri security overview"
+    publisher: "Tauri Programme within the Commons Conservancy"
+    type: security_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://v2.tauri.app/security/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: tauri-capabilities
+    title: "Tauri capabilities"
+    publisher: "Tauri Programme within the Commons Conservancy"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://v2.tauri.app/security/capabilities/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: tauri-process-model
+    title: "Tauri process model"
+    publisher: "Tauri Programme within the Commons Conservancy"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://v2.tauri.app/concept/process-model/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: tauri-updater
+    title: "Tauri updater plugin"
+    publisher: "Tauri Programme within the Commons Conservancy"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://v2.tauri.app/plugin/updater/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: tauri-isolation
+    title: "Tauri isolation pattern"
+    publisher: "Tauri Programme within the Commons Conservancy"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://v2.tauri.app/concept/inter-process-communication/isolation/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-release-schedule
+    title: "Node.js release working group schedule"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/nodejs/Release
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-previous-releases
+    title: "Node.js releases"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/en/about/previous-releases
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-permissions
+    title: "Node.js permission model"
+    publisher: "OpenJS Foundation / Node.js"
+    type: security_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/api/permissions.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-cli
+    title: "Node.js command-line options"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/api/cli.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-modules
+    title: "Node.js CommonJS modules"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/api/modules.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-worker-threads
+    title: "Node.js worker threads"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/api/worker_threads.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-backpressure
+    title: "Backpressuring in streams"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/en/learn/modules/backpressuring-in-streams
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-dont-block-event-loop
+    title: "Don't block the event loop"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-event-loop
+    title: "The Node.js event loop, timers and process.nextTick"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-perf-hooks
+    title: "Node.js performance measurement APIs"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/api/perf_hooks.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: nodejs-async-context
+    title: "Node.js asynchronous context tracking"
+    publisher: "OpenJS Foundation / Node.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nodejs.org/api/async_context.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify the current version before relying on it."

@@ -157,6 +157,7 @@ Detailed tuning and streaming procedures are in the reference files.
 - Protect checkpoint and table storage with least-privilege identities; only the owning job may write a checkpoint directory.
 - Encrypt data in transit and at rest per platform policy (RPC authentication and encryption, I/O encryption for shuffle spill if required).
 - Make jobs idempotent so retries after partial failure do not double-write: overwrite partitions atomically or use table-format transactions.
+- Recover a bad commit with the table format's time travel (Delta `RESTORE TABLE ... TO VERSION AS OF`, Iceberg `rollback_to_snapshot`) only while the earlier data files are retained; `VACUUM`, `expire_snapshots` and `remove_orphan_files` make that loss irreversible, so verify new output before running them.
 - Prefer built-in functions and columnar formats (Parquet, ORC) with predicate pushdown for performance; measure before adding caches or hints.
 
 ## Escalation and limitations
