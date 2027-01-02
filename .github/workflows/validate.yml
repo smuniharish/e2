@@ -54,7 +54,13 @@ jobs:
                   if not name.endswith(".md"):
                       continue
                   path = os.path.join(folder, name)
-                  for link in re.findall(r"\]\(([^)\s]+)\)", open(path, encoding="utf-8").read()):
+                  prose, fenced = [], False
+                  for line in open(path, encoding="utf-8"):
+                      if line.lstrip().startswith(("```", "~~~")):
+                          fenced = not fenced
+                      elif not fenced:
+                          prose.append(line)
+                  for link in re.findall(r"\]\(([^)\s]+)\)", "".join(prose)):
                       target = link.split("#")[0]
                       if target and "://" not in target and not target.startswith("mailto:") and not os.path.exists(os.path.join(folder, target)):
                           broken.append(f"{path} -> {link}")
