@@ -1,0 +1,4414 @@
+{
+  "corpus": "https://github.com/github-linguist/linguist/tree/ebda35ed17a8c60935e25f0a9845507b1417e479/samples",
+  "summary": {
+    "samples": 1919,
+    "languages": 314,
+    "unmapped_corpus_languages": 485,
+    "outcomes": {
+      "ambiguous_with_label": 253,
+      "ambiguous_without_label": 0,
+      "correct": 1643,
+      "unknown": 6,
+      "wrong": 17
+    },
+    "precision_when_detected_pct": 99.0,
+    "detected_correct_pct": 85.6,
+    "label_among_candidates_pct": 98.8,
+    "wrong_pct": 0.9
+  },
+  "per_language": [
+    {
+      "label": "ABNF",
+      "id": "abnf",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "AL",
+      "id": "al",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "ActionScript",
+      "id": "actionscript",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Agda",
+      "id": "agda",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Aiken",
+      "id": "aiken",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Alloy",
+      "id": "alloy",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "AngelScript",
+      "id": "angelscript",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Apex",
+      "id": "apex",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "AppleScript",
+      "id": "applescript",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "AsciiDoc",
+      "id": "asciidoc",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Assembly",
+      "id": "nasm",
+      "files": 10,
+      "outcomes": {
+        "ambiguous_with_label": 9,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Astro",
+      "id": "astro",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "AutoHotkey",
+      "id": "autohotkey",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Avro IDL",
+      "id": "avro-idl",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Awk",
+      "id": "awk",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "BAML",
+      "id": "baml",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "BASIC",
+      "id": "basic",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Ballerina",
+      "id": "ballerina",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Batchfile",
+      "id": "batch",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Bend",
+      "id": "bend2",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "BibTeX",
+      "id": "bibtex",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Bicep",
+      "id": "bicep",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "BitBake",
+      "id": "bitbake",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Blade",
+      "id": "blade",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Blueprint",
+      "id": "blueprint",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Bluespec",
+      "id": "bluespec",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Brightscript",
+      "id": "brightscript",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "C",
+      "id": "c",
+      "files": 59,
+      "outcomes": {
+        "ambiguous_with_label": 37,
+        "ambiguous_without_label": 0,
+        "correct": 21,
+        "unknown": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "C#",
+      "id": "csharp",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 9,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "C++",
+      "id": "cpp",
+      "files": 55,
+      "outcomes": {
+        "ambiguous_with_label": 9,
+        "ambiguous_without_label": 0,
+        "correct": 42,
+        "unknown": 0,
+        "wrong": 4
+      }
+    },
+    {
+      "label": "C3",
+      "id": "c3",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CAP CDS",
+      "id": "cds",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CMake",
+      "id": "cmake",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "COBOL",
+      "id": "cobol",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CQL",
+      "id": "cql",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 5,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CSS",
+      "id": "css",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CSV",
+      "id": "csv",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CUE",
+      "id": "cue",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Caddyfile",
+      "id": "caddy",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Cairo",
+      "id": "cairo",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Cedar",
+      "id": "cedar",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Circom",
+      "id": "circom",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Clarity",
+      "id": "clarity",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Clojure",
+      "id": "clojure",
+      "files": 10,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 9,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "CodeQL",
+      "id": "ql",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "ColdFusion",
+      "id": "cfml",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Common Lisp",
+      "id": "commonlisp",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Compact",
+      "id": "compact",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Cooklang",
+      "id": "cooklang",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Crystal",
+      "id": "crystal",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Csound",
+      "id": "csound",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Cuda",
+      "id": "cuda",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Curry",
+      "id": "curry",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Cylc",
+      "id": "cylc",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Cypher",
+      "id": "cypher",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "D",
+      "id": "d",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 5,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "D2",
+      "id": "d2",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "DM",
+      "id": "dm",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Dafny",
+      "id": "dafny",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Dart",
+      "id": "dart",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "DataFlex",
+      "id": "dataflex",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Dhall",
+      "id": "dhall",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Diff",
+      "id": "diff",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Dockerfile",
+      "id": "dockerfile",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Dotenv",
+      "id": "dotenv",
+      "files": 15,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 15,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Dune",
+      "id": "dune",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "E-mail",
+      "id": "mail",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "EBNF",
+      "id": "ebnf",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Earthly",
+      "id": "earthfile",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "EdgeQL",
+      "id": "esdl",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "EditorConfig",
+      "id": "editorconfig",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Eiffel",
+      "id": "eiffel",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Elixir",
+      "id": "elixir",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Elm",
+      "id": "elm",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Elvish",
+      "id": "elvish",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Emacs Lisp",
+      "id": "elisp",
+      "files": 13,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 13,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Erlang",
+      "id": "erlang",
+      "files": 16,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 12,
+        "unknown": 2,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "F#",
+      "id": "fsharp",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "FIRRTL",
+      "id": "firrtl",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Faust",
+      "id": "faust",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Fennel",
+      "id": "fennel",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "FlatBuffers",
+      "id": "flatbuffers",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Flix",
+      "id": "flix",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Fluent",
+      "id": "fluent",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Forth",
+      "id": "forth",
+      "files": 16,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 15,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Fortran",
+      "id": "fortran",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "FreeBASIC",
+      "id": "freebasic",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "FreeMarker",
+      "id": "freemarker",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GAMS",
+      "id": "gams",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GAP",
+      "id": "gap",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GDScript",
+      "id": "gdscript",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GDShader",
+      "id": "gdshader",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GLSL",
+      "id": "glsl",
+      "files": 20,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 19,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GN",
+      "id": "gn",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 11,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Gemini",
+      "id": "gemini",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Gherkin",
+      "id": "gherkin",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Git Attributes",
+      "id": "gitattributes",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Git Config",
+      "id": "git-config",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Gleam",
+      "id": "gleam",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Gnuplot",
+      "id": "gnuplot",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Go",
+      "id": "go",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Go Checksums",
+      "id": "gosum",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Go Module",
+      "id": "gomod",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Go Template",
+      "id": "gotmpl",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Go Workspace",
+      "id": "gowork",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Godot Resource",
+      "id": "godot-resource",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Gradle",
+      "id": "groovy",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "GraphQL",
+      "id": "graphql",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Groovy",
+      "id": "groovy",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HCL",
+      "id": "terraform",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 7,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HLSL",
+      "id": "hlsl",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HOCON",
+      "id": "hocon",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HTML",
+      "id": "html",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HTML+EEX",
+      "id": "heex",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HTML+Razor",
+      "id": "razor",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HXML",
+      "id": "hxml",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Hack",
+      "id": "hack",
+      "files": 30,
+      "outcomes": {
+        "ambiguous_with_label": 7,
+        "ambiguous_without_label": 0,
+        "correct": 23,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Haml",
+      "id": "haml",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Handlebars",
+      "id": "handlebars",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Hare",
+      "id": "hare",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Haskell",
+      "id": "haskell",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "HolyC",
+      "id": "holyc",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Hosts File",
+      "id": "hosts",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Hurl",
+      "id": "hurl",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "IDL",
+      "id": "idl",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "IFC",
+      "id": "ifc",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "INI",
+      "id": "ini",
+      "files": 36,
+      "outcomes": {
+        "ambiguous_with_label": 6,
+        "ambiguous_without_label": 0,
+        "correct": 30,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "ISPC",
+      "id": "ispc",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Idris",
+      "id": "idris",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Ignore List",
+      "id": "gitignore",
+      "files": 32,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 32,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Ink",
+      "id": "ink",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Isabelle",
+      "id": "isabelle",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "JASS",
+      "id": "jass",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "JSON",
+      "id": "json",
+      "files": 40,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 38,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "JSON with Comments",
+      "id": "jsonc",
+      "files": 30,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 29,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "JSON5",
+      "id": "json5",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Jai",
+      "id": "jai",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Janet",
+      "id": "janet",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Jasmin",
+      "id": "jasmin",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Java",
+      "id": "java",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 11,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "JavaScript",
+      "id": "javascript",
+      "files": 42,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 38,
+        "unknown": 0,
+        "wrong": 1
+      }
+    },
+    {
+      "label": "Jinja",
+      "id": "jinja",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Jsonnet",
+      "id": "jsonnet",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Julia",
+      "id": "julia",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Just",
+      "id": "just",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "KCL",
+      "id": "kcl",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "KDL",
+      "id": "kdl",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Koka",
+      "id": "koka",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Kotlin",
+      "id": "kotlin",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Kusto",
+      "id": "kusto",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "LLVM TableGen",
+      "id": "tablegen",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Lean",
+      "id": "lean",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Leo",
+      "id": "leo",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Less",
+      "id": "less",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Liquid",
+      "id": "liquid",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Lua",
+      "id": "lua",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Luau",
+      "id": "luau",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "MATLAB",
+      "id": "matlab",
+      "files": 39,
+      "outcomes": {
+        "ambiguous_with_label": 39,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "MDX",
+      "id": "mdx",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "MLIR",
+      "id": "mlir",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "MQL5",
+      "id": "mql5",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Makefile",
+      "id": "make",
+      "files": 13,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 13,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Markdown",
+      "id": "markdown",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 11,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Mermaid",
+      "id": "mermaid",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 11,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Meson",
+      "id": "meson",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Metal",
+      "id": "metal",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Modelica",
+      "id": "modelica",
+      "files": 12,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 12,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Mojo",
+      "id": "mojo",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "MoonBit",
+      "id": "moonbit",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Motoko",
+      "id": "motoko",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Motorola 68K Assembly",
+      "id": "m68k",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Move",
+      "id": "move",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nearley",
+      "id": "nearley",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "NetLinx",
+      "id": "netlinx",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nextflow",
+      "id": "nextflow",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nginx",
+      "id": "nginx",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nickel",
+      "id": "nickel",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nim",
+      "id": "nim",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nix",
+      "id": "nix",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Nushell",
+      "id": "nushell",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "OCaml",
+      "id": "ocaml",
+      "files": 10,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Objective-C",
+      "id": "objective-c",
+      "files": 22,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 21,
+        "unknown": 0,
+        "wrong": 1
+      }
+    },
+    {
+      "label": "Objective-C++",
+      "id": "objcpp",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Odin",
+      "id": "odin",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Open Policy Agent",
+      "id": "rego",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "OpenCL",
+      "id": "opencl",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "OpenEdge ABL",
+      "id": "abl",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "OpenSCAD",
+      "id": "openscad",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Org",
+      "id": "org",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "PHP",
+      "id": "php",
+      "files": 19,
+      "outcomes": {
+        "ambiguous_with_label": 5,
+        "ambiguous_without_label": 0,
+        "correct": 14,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "PLSQL",
+      "id": "plsql",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 3
+      }
+    },
+    {
+      "label": "Pact",
+      "id": "pact",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Papyrus",
+      "id": "papyrus",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Pascal",
+      "id": "pascal",
+      "files": 13,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 12,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Pawn",
+      "id": "pawn",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Perl",
+      "id": "perl",
+      "files": 28,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 26,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Pic",
+      "id": "pic",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Pkl",
+      "id": "pkl",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "PlantUML",
+      "id": "plantuml",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Pony",
+      "id": "pony",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "PostScript",
+      "id": "postscript",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "PowerShell",
+      "id": "powershell",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Prisma",
+      "id": "prisma",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Prolog",
+      "id": "prolog",
+      "files": 10,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Promela",
+      "id": "promela",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Protocol Buffer",
+      "id": "protobuf",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Pug",
+      "id": "pug",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Puppet",
+      "id": "puppet",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "PureScript",
+      "id": "purescript",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Python",
+      "id": "python",
+      "files": 24,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 22,
+        "unknown": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "QuakeC",
+      "id": "quakec",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Quint",
+      "id": "quint",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "R",
+      "id": "r",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 11,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "RBS",
+      "id": "rbs",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "RON",
+      "id": "ron",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Racket",
+      "id": "racket",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "ReScript",
+      "id": "rescript",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Readline Config",
+      "id": "readline",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Reason",
+      "id": "reason",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Red",
+      "id": "red",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Regular Expression",
+      "id": "regex",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Ring",
+      "id": "ring",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Robots Exclusion Rules",
+      "id": "robots-txt",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Roc",
+      "id": "roc",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Rocq Prover",
+      "id": "coq",
+      "files": 13,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 13,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Roff",
+      "id": "man",
+      "files": 18,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 17,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Ruby",
+      "id": "ruby",
+      "files": 40,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 38,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Rust",
+      "id": "rust",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 1,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SAS",
+      "id": "sas",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SCSS",
+      "id": "scss",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SPARQL",
+      "id": "sparql",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SQL",
+      "id": "sql",
+      "files": 14,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 13,
+        "unknown": 0,
+        "wrong": 1
+      }
+    },
+    {
+      "label": "SSH Config",
+      "id": "ssh-config",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Sage",
+      "id": "sage",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Sass",
+      "id": "sass",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Scala",
+      "id": "scala",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 2
+      }
+    },
+    {
+      "label": "Scheme",
+      "id": "scheme",
+      "files": 8,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Scilab",
+      "id": "scilab",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Shell",
+      "id": "bash",
+      "files": 63,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 61,
+        "unknown": 0,
+        "wrong": 2
+      }
+    },
+    {
+      "label": "ShellCheck Config",
+      "id": "shellcheckrc",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Shen",
+      "id": "shen",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Slang",
+      "id": "slang",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 6,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Slim",
+      "id": "slim",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Slint",
+      "id": "slint",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Smali",
+      "id": "smali",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Smalltalk",
+      "id": "smalltalk",
+      "files": 10,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 10,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Smithy",
+      "id": "smithy",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Snakemake",
+      "id": "snakemake",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SourcePawn",
+      "id": "sourcepawn",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Squirrel",
+      "id": "squirrel",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Stan",
+      "id": "stan",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Standard ML",
+      "id": "sml",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Starlark",
+      "id": "starlark",
+      "files": 12,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 12,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SurrealQL",
+      "id": "surrealql",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Svelte",
+      "id": "svelte",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Sway",
+      "id": "sway",
+      "files": 5,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 5,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Swift",
+      "id": "swift",
+      "files": 43,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 43,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SysML",
+      "id": "sysml",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "SystemVerilog",
+      "id": "systemverilog",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "TLA",
+      "id": "tlaplus",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "TOML",
+      "id": "toml",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 9,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "TSQL",
+      "id": "tsql",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 1
+      }
+    },
+    {
+      "label": "TSV",
+      "id": "tsv",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "TSX",
+      "id": "tsx",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Tact",
+      "id": "tact",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Talon",
+      "id": "talon",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Tape",
+      "id": "vhs",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Tcl",
+      "id": "tcl",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "TeX",
+      "id": "latex",
+      "files": 7,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Teal",
+      "id": "teal",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Terra",
+      "id": "terra",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Thrift",
+      "id": "thrift",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Tolk",
+      "id": "tolk",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Turtle",
+      "id": "turtle",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "TypeScript",
+      "id": "typescript",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 7,
+        "unknown": 0,
+        "wrong": 1
+      }
+    },
+    {
+      "label": "TypeSpec",
+      "id": "typespec",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Typst",
+      "id": "typst",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "UnrealScript",
+      "id": "unrealscript",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "V",
+      "id": "v",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 9,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "VBA",
+      "id": "vba",
+      "files": 10,
+      "outcomes": {
+        "ambiguous_with_label": 10,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "VCL",
+      "id": "vcl",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "VHDL",
+      "id": "vhdl",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Vento",
+      "id": "vento",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Verilog",
+      "id": "verilog",
+      "files": 16,
+      "outcomes": {
+        "ambiguous_with_label": 5,
+        "ambiguous_without_label": 0,
+        "correct": 11,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Verse",
+      "id": "verse",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Vim script",
+      "id": "vim",
+      "files": 9,
+      "outcomes": {
+        "ambiguous_with_label": 1,
+        "ambiguous_without_label": 0,
+        "correct": 8,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Visual Basic 6.0",
+      "id": "vb6",
+      "files": 11,
+      "outcomes": {
+        "ambiguous_with_label": 8,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Vue",
+      "id": "vue",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "WDL",
+      "id": "wdl",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "WESL",
+      "id": "wesl",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "WGSL",
+      "id": "wgsl",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "WebAssembly",
+      "id": "wast",
+      "files": 6,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "WebAssembly Interface Type",
+      "id": "wit",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Wikitext",
+      "id": "wikitext",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Wolfram Language",
+      "id": "wolfram",
+      "files": 15,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 15,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Wren",
+      "id": "wren",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "XCompose",
+      "id": "xcompose",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "XML",
+      "id": "xml",
+      "files": 80,
+      "outcomes": {
+        "ambiguous_with_label": 11,
+        "ambiguous_without_label": 0,
+        "correct": 68,
+        "unknown": 0,
+        "wrong": 1
+      }
+    },
+    {
+      "label": "XQuery",
+      "id": "xquery",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Xonsh",
+      "id": "xonsh",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "YAML",
+      "id": "yaml",
+      "files": 18,
+      "outcomes": {
+        "ambiguous_with_label": 3,
+        "ambiguous_without_label": 0,
+        "correct": 15,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "YANG",
+      "id": "yang",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "YARA",
+      "id": "yara",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Yul",
+      "id": "yul",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "Zig",
+      "id": "zig",
+      "files": 4,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 4,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "desktop",
+      "id": "desktop",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "fish",
+      "id": "fish",
+      "files": 3,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 3,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "hoon",
+      "id": "hoon",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "jq",
+      "id": "jq",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "mcfunction",
+      "id": "mcfunction",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "q",
+      "id": "q",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 2,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "reStructuredText",
+      "id": "restructuredtext",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "templ",
+      "id": "templ",
+      "files": 1,
+      "outcomes": {
+        "ambiguous_with_label": 0,
+        "ambiguous_without_label": 0,
+        "correct": 1,
+        "unknown": 0,
+        "wrong": 0
+      }
+    },
+    {
+      "label": "vCard",
+      "id": "vcard",
+      "files": 2,
+      "outcomes": {
+        "ambiguous_with_label": 2,
+        "ambiguous_without_label": 0,
+        "correct": 0,
+        "unknown": 0,
+        "wrong": 0
+      }
+    }
+  ],
+  "errors": [
+    {
+      "file": "C++/bug1163046.--skeleton.re",
+      "label": "cpp",
+      "outcome": "wrong",
+      "candidates": [
+        "re2c"
+      ]
+    },
+    {
+      "file": "C++/cnokw.re",
+      "label": "cpp",
+      "outcome": "wrong",
+      "candidates": [
+        "re2c"
+      ]
+    },
+    {
+      "file": "C++/cvsignore.re",
+      "label": "cpp",
+      "outcome": "wrong",
+      "candidates": [
+        "re2c"
+      ]
+    },
+    {
+      "file": "C++/simple.re",
+      "label": "cpp",
+      "outcome": "wrong",
+      "candidates": [
+        "re2c"
+      ]
+    },
+    {
+      "file": "JavaScript/merge.js",
+      "label": "javascript",
+      "outcome": "wrong",
+      "candidates": [
+        "applescript"
+      ]
+    },
+    {
+      "file": "Objective-C/cocoa_monitor.m",
+      "label": "objective-c",
+      "outcome": "wrong",
+      "candidates": [
+        "wolfram"
+      ]
+    },
+    {
+      "file": "PLSQL/myobject.sql",
+      "label": "plsql",
+      "outcome": "wrong",
+      "candidates": [
+        "sql"
+      ]
+    },
+    {
+      "file": "PLSQL/print_bool.prc",
+      "label": "plsql",
+      "outcome": "wrong",
+      "candidates": [
+        "sql"
+      ]
+    },
+    {
+      "file": "PLSQL/videodb.ddl",
+      "label": "plsql",
+      "outcome": "wrong",
+      "candidates": [
+        "sql"
+      ]
+    },
+    {
+      "file": "SQL/mysql-sakila-schema.sql",
+      "label": "sql",
+      "outcome": "wrong",
+      "candidates": [
+        "tsql"
+      ]
+    },
+    {
+      "file": "Scala/99-bottles-of-beer",
+      "label": "scala",
+      "outcome": "wrong",
+      "candidates": [
+        "bash"
+      ]
+    },
+    {
+      "file": "Scala/scala",
+      "label": "scala",
+      "outcome": "wrong",
+      "candidates": [
+        "bash"
+      ]
+    },
+    {
+      "file": "Shell/script.zsh",
+      "label": "bash",
+      "outcome": "wrong",
+      "candidates": [
+        "zsh"
+      ]
+    },
+    {
+      "file": "Shell/zsh",
+      "label": "bash",
+      "outcome": "wrong",
+      "candidates": [
+        "zsh"
+      ]
+    },
+    {
+      "file": "TSQL/logical.sql",
+      "label": "tsql",
+      "outcome": "wrong",
+      "candidates": [
+        "sql"
+      ]
+    },
+    {
+      "file": "TypeScript/bin.ts",
+      "label": "typescript",
+      "outcome": "wrong",
+      "candidates": [
+        "javascript"
+      ]
+    },
+    {
+      "file": "XML/WebElement.rs",
+      "label": "xml",
+      "outcome": "wrong",
+      "candidates": [
+        "rust"
+      ]
+    }
+  ],
+  "unmapped_corpus_languages": [
+    "1C Enterprise",
+    "2-Dimensional Array",
+    "4D",
+    "ABAP",
+    "ABAP CDS",
+    "AGS Script",
+    "AIDL",
+    "ALGOL",
+    "AMPL",
+    "API Blueprint",
+    "APL",
+    "ARM Assembly",
+    "ASL",
+    "ASN.1",
+    "ASP.NET",
+    "ATS",
+    "Adblock Filter List",
+    "Adobe Font Metrics",
+    "Aleo",
+    "Alpine Abuild",
+    "Altium Designer",
+    "Answer Set Programming",
+    "Ant Build System",
+    "Antlers",
+    "ApacheConf",
+    "Apollo Guidance Computer",
+    "ArkTS",
+    "Artistic Style Configuration",
+    "AspectJ",
+    "Asymptote",
+    "AviSynth",
+    "B",
+    "B (Formal Method)",
+    "B4X",
+    "BBC BASIC",
+    "BBCode",
+    "BIRD2",
+    "BQN",
+    "Beef",
+    "Befunge",
+    "Berry",
+    "BibTeX Style",
+    "Bikeshed",
+    "BlitzBasic",
+    "BlitzMax",
+    "Bluespec BH",
+    "Boogie",
+    "Brainfuck",
+    "BrighterScript",
+    "Browserslist",
+    "Bru",
+    "BuildStream",
+    "CIL",
+    "CLIPS",
+    "CLLE",
+    "CODEOWNERS",
+    "CSON",
+    "CWeb",
+    "Cabal Config",
+    "Cadence",
+    "Cairo Zero",
+    "CameLIGO",
+    "Cangjie",
+    "Carbon",
+    "CartoCSS",
+    "Ceylon",
+    "Chapel",
+    "Charity",
+    "Checksums",
+    "Cirru",
+    "Clarion",
+    "Classic ASP",
+    "Clean",
+    "Click",
+    "Closure Templates",
+    "Cloud Firestore Security Rules",
+    "Clue",
+    "CoNLL-U",
+    "CoffeeScript",
+    "ColdFusion CFC",
+    "Common Workflow Language",
+    "Component Pascal",
+    "Cool",
+    "Creole",
+    "Csound Document",
+    "Csound Score",
+    "Cue Sheet",
+    "Cycript",
+    "DAX",
+    "DIGITAL Command Language",
+    "DNS Zone",
+    "DTrace",
+    "Daslang",
+    "DataWeave",
+    "Debian Package Control File",
+    "DenizenScript",
+    "Device Modeling Language",
+    "DirectX 3D File",
+    "Dogescript",
+    "E",
+    "ECL",
+    "ECLiPSe",
+    "EJS",
+    "EQ",
+    "Eagle",
+    "EasyCrypt",
+    "Easybuild",
+    "Ecmarkup",
+    "Edge",
+    "Edje Data Collection",
+    "EmberScript",
+    "Euphoria",
+    "FIGlet Font",
+    "FLUX",
+    "FPP",
+    "Fantom",
+    "Filebench WML",
+    "Filterscript",
+    "Formatted",
+    "Frege",
+    "Fstar",
+    "Futhark",
+    "G-code",
+    "GAML",
+    "GCC Machine Description",
+    "GDB",
+    "GEDCOM",
+    "GSC",
+    "Game Maker Language",
+    "Gemfile.lock",
+    "Genero 4gl",
+    "Genero per",
+    "Genie",
+    "Gerber Image",
+    "Git Commit",
+    "Git Revision List",
+    "Glimmer JS",
+    "Glimmer TS",
+    "Glyph Bitmap Distribution Format",
+    "Gno",
+    "Golo",
+    "Goose",
+    "Gosu",
+    "Grace",
+    "Gradle Kotlin DSL",
+    "Grammatical Framework",
+    "Graph Modeling Language",
+    "Graphviz (DOT)",
+    "Groovy Server Pages",
+    "GtkRC",
+    "HAProxy",
+    "HIP",
+    "HLASM",
+    "HTML+ECR",
+    "HTML+ERB",
+    "HiveQL",
+    "Hy",
+    "HyPhy",
+    "IGOR Pro",
+    "IL Assembly",
+    "ImHex Pattern Language",
+    "ImageJ Macro",
+    "Imba",
+    "Indent Profile",
+    "Inform 7",
+    "Inno Setup",
+    "Ioke",
+    "Isabelle ROOT",
+    "J",
+    "JAR Manifest",
+    "JCL",
+    "JFlex",
+    "JSONLD",
+    "JSONiq",
+    "Jac",
+    "Java Properties",
+    "Java Template Engine",
+    "JavaScript+ERB",
+    "Jest Snapshot",
+    "JetBrains MPS",
+    "Jison",
+    "Jison Lex",
+    "Jolie",
+    "Jupyter Notebook",
+    "KFramework",
+    "KRL",
+    "Kaitai Struct",
+    "KakouneScript",
+    "KerML",
+    "KerboScript",
+    "KiCad Layout",
+    "KiCad Legacy Layout",
+    "KiCad Schematic",
+    "Kickstart",
+    "Kit",
+    "KoLmafia ASH",
+    "LFE",
+    "LOLCODE",
+    "LSL",
+    "LTspice Symbol",
+    "LabVIEW",
+    "Lambdapi",
+    "Langium",
+    "Lark",
+    "Lasso",
+    "Latte",
+    "Lean 4",
+    "Lex",
+    "LigoLANG",
+    "Limbo",
+    "Linear Programming",
+    "Linker Script",
+    "Linux Kernel Module",
+    "Liquidsoap",
+    "Literate Agda",
+    "Literate CoffeeScript",
+    "LiveCode Script",
+    "LiveScript",
+    "Lobster",
+    "Logos",
+    "Logtalk",
+    "LookML",
+    "LoomScript",
+    "Lumerical Script",
+    "M",
+    "M3U",
+    "M4",
+    "M4Sugar",
+    "MAXScript",
+    "METAFONT",
+    "MQL4",
+    "MTML",
+    "MUF",
+    "Macaulay2",
+    "Maple",
+    "Marko",
+    "Mask",
+    "Mathematical Programming System",
+    "Maven POM",
+    "Max",
+    "MeTTa",
+    "Mercury",
+    "MetaPost",
+    "Microsoft Developer Studio Project",
+    "Microsoft Visual Studio Solution",
+    "MiniScript",
+    "MiniYAML",
+    "MiniZinc",
+    "MiniZinc Data",
+    "Mint",
+    "Modula-2",
+    "Modula-3",
+    "Module Management System",
+    "Monkey",
+    "Monkey C",
+    "Moocode",
+    "MoonScript",
+    "Muse",
+    "Mustache",
+    "NASL",
+    "NCL",
+    "NEON",
+    "NL",
+    "NMODL",
+    "NPM Config",
+    "NSIS",
+    "NWScript",
+    "Nasal",
+    "Nemerle",
+    "NetLinx+ERB",
+    "NetLogo",
+    "NewLisp",
+    "Nit",
+    "Noir",
+    "Nu",
+    "Nunjucks",
+    "OASv2-json",
+    "OASv2-yaml",
+    "OASv3-json",
+    "OASv3-yaml",
+    "OMNeT++ MSG",
+    "OMNeT++ NED",
+    "Oberon",
+    "Object Data Instance Notation",
+    "ObjectScript",
+    "Objective-J",
+    "Omgrofl",
+    "Opa",
+    "Opal",
+    "OpenQASM",
+    "OpenRC runscript",
+    "OpenStep Property List",
+    "Option List",
+    "OverPy",
+    "OverpassQL",
+    "Ox",
+    "Oxygene",
+    "Oz",
+    "P4",
+    "PDDL",
+    "PEG.js",
+    "PLI",
+    "PLpgSQL",
+    "POV-Ray SDL",
+    "Pan",
+    "Parrot Assembly",
+    "Parrot Internal Representation",
+    "Pep8",
+    "Pickle",
+    "PicoLisp",
+    "PigLatin",
+    "Pike",
+    "Pip Requirements",
+    "Pod",
+    "Pod 6",
+    "PogoScript",
+    "Polar",
+    "Portugol",
+    "PostCSS",
+    "Power Query",
+    "PowerBuilder",
+    "Praat",
+    "ProC",
+    "Processing",
+    "Procfile",
+    "Proguard",
+    "Propeller Spin",
+    "Protocol Buffer Text Format",
+    "Public Key",
+    "PureBasic",
+    "Pyret",
+    "Q#",
+    "QML",
+    "QMake",
+    "Qt Script",
+    "Quake",
+    "Quartus Simulation IP",
+    "QuickBASIC",
+    "RAML",
+    "RAScript",
+    "RDoc",
+    "REXX",
+    "RMarkdown",
+    "ROS Interface",
+    "RPC",
+    "RPGLE",
+    "RPM Spec",
+    "RUNOFF",
+    "Ragel",
+    "Raku",
+    "Rascal",
+    "ReasonLIGO",
+    "Rebol",
+    "Record Jar",
+    "Redirect Rules",
+    "Redscript",
+    "Ren'Py",
+    "RenderScript",
+    "Rez",
+    "Rhai",
+    "Rich Text Format",
+    "Riot",
+    "RobotFramework",
+    "Roff Manpage",
+    "RouterOS Script",
+    "SELinux Policy",
+    "SIP",
+    "SMT",
+    "SQF",
+    "SQLPL",
+    "SRecode Template",
+    "STAR",
+    "STEP",
+    "STON",
+    "SWIG",
+    "Sail",
+    "Salt",
+    "Scaml",
+    "Scenic",
+    "ShaderLab",
+    "ShellSession",
+    "Sieve",
+    "Silverstripe Templates",
+    "Simple File Verification",
+    "Singularity",
+    "Slash",
+    "Slice",
+    "SmPL",
+    "Smarty",
+    "Soong",
+    "SpiceDB Schema",
+    "Stata",
+    "StringTemplate",
+    "Stylus",
+    "SubRip Text",
+    "SugarSS",
+    "SuperCollider",
+    "Survex data",
+    "Sweave",
+    "TI Program",
+    "TL-Verilog",
+    "TMDL",
+    "TSPLIB data",
+    "TSRX",
+    "TXL",
+    "Tcsh",
+    "Tea",
+    "Terraform Template",
+    "Texinfo",
+    "Text",
+    "TextGrid",
+    "TextMate Properties",
+    "Toit",
+    "Tor Config",
+    "Tree-sitter Query",
+    "Turing",
+    "Type Language",
+    "Uiua",
+    "Unity3D Asset",
+    "Unix Assembly",
+    "Uno",
+    "Untyped Plutus Core",
+    "UrWeb",
+    "VBScript",
+    "Valve Data Format",
+    "Velocity Template Language",
+    "Veryl",
+    "Vespa Schema Definition",
+    "Vim Help File",
+    "Vim Snippet",
+    "Vim9 Script",
+    "Visual Basic .NET",
+    "Volt",
+    "Vyper",
+    "Wavefront Material",
+    "Wavefront Object",
+    "Web Ontology Language",
+    "WebIDL",
+    "WebVTT",
+    "Wget Config",
+    "Whiley",
+    "Win32 Message File",
+    "Windows Registry Entries",
+    "Witcher Script",
+    "Wollok",
+    "World of Warcraft Addon Data",
+    "X BitMap",
+    "X Font Directory Index",
+    "X PixMap",
+    "X10",
+    "XC",
+    "XML Property List",
+    "XPages",
+    "XProc",
+    "XS",
+    "XSLT",
+    "Xmake",
+    "Xojo",
+    "Xtend",
+    "YASnippet",
+    "Yacc",
+    "ZAP",
+    "ZIL",
+    "Zeek",
+    "ZenScript",
+    "Zephir",
+    "Zimpl",
+    "Zmodel",
+    "cURL Config",
+    "crontab",
+    "dircolors",
+    "eC",
+    "edn",
+    "env-spec",
+    "iCalendar",
+    "kvlang",
+    "lsFusion",
+    "mIRC Script",
+    "mdsvex",
+    "nanorc",
+    "pkg-config",
+    "sed",
+    "ucode",
+    "wisp",
+    "xBase"
+  ]
+}

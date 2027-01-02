@@ -12,7 +12,7 @@ Generated from repository contents by `e2 counts --write` and checked by `e2 val
 | Skills | 210 |
 | Specialist technology skills | 28 |
 | Skill reference files | 446 |
-| Evaluation scenarios | 728 |
+| Evaluation scenarios | 738 |
 | Registered sources | 814 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |

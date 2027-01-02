@@ -223,6 +223,232 @@
       ],
       "interpretation_risk": "medium",
       "legal_review_required": false
+    },
+    {
+      "id": "EN301549-5",
+      "name": "Generic ICT requirements",
+      "provision": "EN 301 549 clause 5",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "ICT in scope of accessibility law or procurement that uses EN 301 549 as its conformity baseline (for example EAA products and services, or public sector procurement)"
+      ],
+      "not_applicable_when": [
+        "the product has none of the features the clause addresses",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "Applies to all ICT. If functionality is closed to assistive technology, it must still be usable without it, for example through speech output on a kiosk. Biometrics must not be the only means of identification or control. Accessibility information must be preserved when content is converted. Operable parts, locking and toggle controls, key repeat and simultaneous actions have their own criteria. Clause numbers follow V3.2.1 (2021); V4.1.1 (2026) was not read, so confirm numbering and any changed criteria against the version the applicable law or contract names.",
+      "engineering_controls": [
+        {
+          "control": "Identify closed functionality (kiosks, embedded screens, locked-down devices) and provide a built-in non-visual and non-pointer path",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Assistive-technology-free test on the closed device",
+          "evidence": "Test report per closed function"
+        },
+        {
+          "control": "Offer a non-biometric alternative for every biometric identification or control step",
+          "rules": [
+            "ENG-SEC-008",
+            "ENG-TV-021"
+          ],
+          "verification": "Functional test of the alternative path",
+          "evidence": "Test evidence"
+        },
+        {
+          "control": "Keep structure, text alternatives and reading order through format conversion and export",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Round-trip conversion test",
+          "evidence": "Conversion test fixtures and results"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "identity-access-management"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "EN301549-6",
+      "name": "ICT with two-way voice communication",
+      "provision": "EN 301 549 clause 6",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "ICT in scope of accessibility law or procurement that uses EN 301 549 as its conformity baseline (for example EAA products and services, or public sector procurement)"
+      ],
+      "not_applicable_when": [
+        "the product has none of the features the clause addresses",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "ICT that offers two-way voice communication must also offer real-time text (RTT) when it operates in a mode that supports RTT. Clause 6 also covers audio bandwidth for speech, caller identification in accessible form, video communication quality for sign language and lip reading, and alternatives to voice-only services such as voice menus. Clause numbers follow V3.2.1 (2021); V4.1.1 (2026) was not read, so confirm numbering and any changed criteria against the version the applicable law or contract names.",
+      "engineering_controls": [
+        {
+          "control": "Provide RTT alongside voice calls where the platform or network supports it, with interoperable RTT formats",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Interoperability test with a reference RTT endpoint",
+          "evidence": "Test report"
+        },
+        {
+          "control": "Present caller identification and call status in text as well as audio, and give alternatives to voice-only menus",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Screen reader and deaf-user test scenarios",
+          "evidence": "Test report"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "mobile-engineering"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "EN301549-7",
+      "name": "ICT with video capabilities",
+      "provision": "EN 301 549 clause 7",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "ICT in scope of accessibility law or procurement that uses EN 301 549 as its conformity baseline (for example EAA products and services, or public sector procurement)"
+      ],
+      "not_applicable_when": [
+        "the product has none of the features the clause addresses",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "ICT that displays or transmits video with synchronized audio must display, preserve and pass on captions and audio description. It must let users control captions and audio description at the same level of interaction as the primary media controls. Clause numbers follow V3.2.1 (2021); V4.1.1 (2026) was not read, so confirm numbering and any changed criteria against the version the applicable law or contract names.",
+      "engineering_controls": [
+        {
+          "control": "Carry caption and audio description tracks end to end through ingest, transcode and player, and test that no stage strips them",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Pipeline test with captioned reference media",
+          "evidence": "Pipeline test results"
+        },
+        {
+          "control": "Put caption and audio description toggles at the same interaction level as play and volume",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "UI review and user test",
+          "evidence": "Player UI test evidence"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "stream-processing"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "EN301549-11",
+      "name": "Non-web software",
+      "provision": "EN 301 549 clause 11",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "ICT in scope of accessibility law or procurement that uses EN 301 549 as its conformity baseline (for example EAA products and services, or public sector procurement)"
+      ],
+      "not_applicable_when": [
+        "the product has none of the features the clause addresses",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "Non-web software (desktop, mobile apps and platform software) must meet WCAG-derived criteria adapted for software. It must also expose names, roles, states, values and focus to platform accessibility services so that assistive technology can interoperate, honour platform user preferences such as text size, contrast and colour, and make authoring tools produce accessible output where they generate content. Clause numbers follow V3.2.1 (2021); V4.1.1 (2026) was not read, so confirm numbering and any changed criteria against the version the applicable law or contract names.",
+      "engineering_controls": [
+        {
+          "control": "Use platform-native or accessibility-API-backed controls, and test with the platform's screen reader and accessibility inspector",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Automated accessibility checks and manual screen reader passes per release",
+          "evidence": "Accessibility test report per platform"
+        },
+        {
+          "control": "Respect system text size, contrast, colour and reduced-motion settings without loss of content or function",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Preference-matrix UI test",
+          "evidence": "Screenshots or test results per setting"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "mobile-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "EN301549-12",
+      "name": "Documentation and support services",
+      "provision": "EN 301 549 clause 12",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "ICT in scope of accessibility law or procurement that uses EN 301 549 as its conformity baseline (for example EAA products and services, or public sector procurement)"
+      ],
+      "not_applicable_when": [
+        "the product has none of the features the clause addresses",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "Product documentation must describe accessibility and compatibility features and be available in an accessible format. Support services must provide information on those features and communicate in ways that meet the user's communication needs. Clause numbers follow V3.2.1 (2021); V4.1.1 (2026) was not read, so confirm numbering and any changed criteria against the version the applicable law or contract names.",
+      "engineering_controls": [
+        {
+          "control": "Publish accessibility and compatibility documentation in an accessible format and keep it current with each release",
+          "rules": [
+            "ENG-DM-012",
+            "ENG-TV-021"
+          ],
+          "verification": "Documentation review per release",
+          "evidence": "Published accessibility documentation"
+        },
+        {
+          "control": "Give support staff accessibility feature information and provide text, relay or sign-language-compatible contact channels",
+          "rules": [],
+          "verification": "Support channel audit",
+          "evidence": "Support channel inventory",
+          "no_rule_reason": "Staffing and channel choices for support services are operational decisions, not engineering controls."
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "customer-support"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
     }
   ],
   "frameworks": [

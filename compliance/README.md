@@ -20,7 +20,7 @@ flowchart LR
 
 | File | Purpose |
 |---|---|
-| [`frameworks.json`](frameworks.json) | One entry per instrument. Each records: issuer; instrument type and binding effect; status and the date it was verified; jurisdictions; applicability conditions; sources; and the linked pack. An instrument without its own pack records a `pack_decision`: either `covered-by-pack`, naming the pack requirements that carry it, or `omitted`, with the reason. The validator checks that the named requirements exist. |
+| [`frameworks.json`](frameworks.json) | One entry per instrument. Each records: issuer; instrument type and binding effect; status and the date it was verified; jurisdictions; applicability conditions; sources; and the linked pack. An instrument without its own pack records a `pack_decision`: either `covered-by-pack`, naming the pack requirements that carry it, or `omitted`, with the reason. The validator checks that the named requirements exist. Parts of an instrument that are deliberately not covered are listed in `omitted_scope`, and each entry gives the scope, the reason and when to revisit it. |
 | [`packs/*.json`](packs/) | Requirement packs: scope questions, then requirements with their provision, commencement status, effective date, obligation, engineering controls (control, verification, evidence and ENG rules), skills, sources, interpretation risk and legal-review flag. |
 
 ## Classification

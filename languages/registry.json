@@ -642,7 +642,8 @@
       "name": "Alloy",
       "aliases": [],
       "extensions": [
-        ".alloy"
+        ".alloy",
+        ".als"
       ],
       "filenames": [],
       "category": "formal-specification",
@@ -750,7 +751,8 @@
       "name": "AngelScript",
       "aliases": [],
       "extensions": [
-        ".angelscript"
+        ".angelscript",
+        ".as"
       ],
       "filenames": [],
       "category": "other",
@@ -788,7 +790,9 @@
       "name": "Apex",
       "aliases": [],
       "extensions": [
-        ".trigger"
+        ".trigger",
+        ".cls",
+        ".apex"
       ],
       "filenames": [],
       "category": "other",
@@ -855,7 +859,8 @@
       ],
       "extensions": [
         ".adoc",
-        ".asciidoc"
+        ".asciidoc",
+        ".asc"
       ],
       "filenames": [],
       "category": "documentation",
@@ -963,7 +968,13 @@
         "nasm"
       ],
       "extensions": [
-        ".s"
+        ".s",
+        ".asm",
+        ".a51",
+        ".i",
+        ".inc",
+        ".nas",
+        ".nasm"
       ],
       "filenames": [],
       "category": "assembly",
@@ -1026,7 +1037,10 @@
         "ahk"
       ],
       "extensions": [
-        ".ahk"
+        ".ahk",
+        ".ah1",
+        ".ah2",
+        ".ahkl"
       ],
       "filenames": [],
       "category": "scripting",
@@ -1161,7 +1175,11 @@
       "name": "Awk",
       "aliases": [],
       "extensions": [
-        ".awk"
+        ".awk",
+        ".auk",
+        ".gawk",
+        ".mawk",
+        ".nawk"
       ],
       "filenames": [],
       "category": "scripting",
@@ -1274,7 +1292,21 @@
       ],
       "extensions": [
         ".sh",
-        ".bash"
+        ".bash",
+        ".bats",
+        ".cgi",
+        ".command",
+        ".fcgi",
+        ".ksh",
+        ".pacscript",
+        ".sbatch",
+        ".sh.in",
+        ".slurm",
+        ".tmux",
+        ".tool",
+        ".trigger",
+        ".zsh",
+        ".zsh-theme"
       ],
       "filenames": [
         ".bash_aliases",
@@ -1521,7 +1553,8 @@
       "name": "BibTeX",
       "aliases": [],
       "extensions": [
-        ".bib"
+        ".bib",
+        ".bibtex"
       ],
       "filenames": [],
       "category": "markup",
@@ -1541,7 +1574,8 @@
       "name": "Bicep",
       "aliases": [],
       "extensions": [
-        ".bicep"
+        ".bicep",
+        ".bicepparam"
       ],
       "filenames": [],
       "category": "infrastructure",
@@ -1583,7 +1617,8 @@
       "extensions": [
         ".bb",
         ".bbappend",
-        ".bbclass"
+        ".bbclass",
+        ".inc"
       ],
       "filenames": [],
       "category": "build",
@@ -1603,7 +1638,8 @@
       "name": "Blade",
       "aliases": [],
       "extensions": [
-        ".blade"
+        ".blade",
+        ".blade.php"
       ],
       "filenames": [],
       "category": "templating",
@@ -1847,7 +1883,10 @@
       "aliases": [],
       "extensions": [
         ".c",
-        ".h"
+        ".h",
+        ".cats",
+        ".h.in",
+        ".idc"
       ],
       "filenames": [],
       "category": "systems",
@@ -2234,7 +2273,9 @@
         "coldfusion html"
       ],
       "extensions": [
-        ".cfc"
+        ".cfc",
+        ".cfm",
+        ".cfml"
       ],
       "filenames": [],
       "category": "other",
@@ -2443,7 +2484,14 @@
       "extensions": [
         ".clj",
         ".cljs",
-        ".cljc"
+        ".cljc",
+        ".bb",
+        ".boot",
+        ".cl2",
+        ".cljs.hl",
+        ".cljscm",
+        ".cljx",
+        ".hic"
       ],
       "filenames": [
         "riemann.config"
@@ -2531,7 +2579,8 @@
       "name": "CMake",
       "aliases": [],
       "extensions": [
-        ".cmake"
+        ".cmake",
+        ".cmake.in"
       ],
       "filenames": [
         "CMakeLists.txt"
@@ -2634,7 +2683,9 @@
       "extensions": [
         ".cobol",
         ".cob",
-        ".cbl"
+        ".cbl",
+        ".ccp",
+        ".cpy"
       ],
       "filenames": [],
       "category": "legacy",
@@ -2726,7 +2777,13 @@
       ],
       "extensions": [
         ".lisp",
-        ".cl"
+        ".cl",
+        ".asd",
+        ".l",
+        ".lsp",
+        ".ny",
+        ".podsl",
+        ".sexp"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -3014,7 +3071,21 @@
         ".cc",
         ".hpp",
         ".hxx",
-        ".h"
+        ".h",
+        ".c++",
+        ".cp",
+        ".cppm",
+        ".h++",
+        ".hh",
+        ".inc",
+        ".inl",
+        ".ino",
+        ".ipp",
+        ".ixx",
+        ".re",
+        ".tcc",
+        ".tpp",
+        ".txx"
       ],
       "filenames": [],
       "category": "systems",
@@ -3217,7 +3288,11 @@
         "cakescript"
       ],
       "extensions": [
-        ".cs"
+        ".cs",
+        ".cake",
+        ".cs.pp",
+        ".csx",
+        ".linq"
       ],
       "filenames": [],
       "category": "dotnet",
@@ -3447,7 +3522,8 @@
       "aliases": [],
       "extensions": [
         ".cu",
-        ".cuda"
+        ".cuda",
+        ".cuh"
       ],
       "filenames": [],
       "category": "systems",
@@ -3553,7 +3629,8 @@
       ],
       "extensions": [
         ".cypher",
-        ".cql"
+        ".cql",
+        ".cyp"
       ],
       "filenames": [],
       "category": "query",
@@ -3648,7 +3725,8 @@
         "Dlang"
       ],
       "extensions": [
-        ".d"
+        ".d",
+        ".di"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -3959,7 +4037,8 @@
       "name": "desktop",
       "aliases": [],
       "extensions": [
-        ".desktop"
+        ".desktop",
+        ".desktop.in"
       ],
       "filenames": [],
       "category": "configuration",
@@ -4160,7 +4239,8 @@
         "Containerfile"
       ],
       "extensions": [
-        ".dockerfile"
+        ".dockerfile",
+        ".containerfile"
       ],
       "filenames": [
         "Containerfile",
@@ -4505,7 +4585,9 @@
       ],
       "extensions": [
         ".eex",
-        ".leex"
+        ".leex",
+        ".html.eex",
+        ".heex"
       ],
       "filenames": [],
       "category": "templating",
@@ -4550,7 +4632,10 @@
         "lisp data"
       ],
       "extensions": [
-        ".el"
+        ".el",
+        ".eld",
+        ".emacs",
+        ".emacs.desktop"
       ],
       "filenames": [
         ".abbrev_defs",
@@ -4893,7 +4978,13 @@
       "aliases": [],
       "extensions": [
         ".erl",
-        ".hrl"
+        ".hrl",
+        ".app",
+        ".app.src",
+        ".es",
+        ".escript",
+        ".xrl",
+        ".yrl"
       ],
       "filenames": [
         "Emakefile",
@@ -4986,7 +5077,8 @@
       "aliases": [],
       "extensions": [
         ".esdl",
-        ".gel"
+        ".gel",
+        ".edgeql"
       ],
       "filenames": [],
       "category": "query",
@@ -5349,7 +5441,13 @@
       "aliases": [],
       "extensions": [
         ".fth",
-        ".4th"
+        ".4th",
+        ".f",
+        ".for",
+        ".forth",
+        ".fr",
+        ".frt",
+        ".fs"
       ],
       "filenames": [],
       "category": "other",
@@ -5373,7 +5471,10 @@
         ".f95",
         ".f03",
         ".f08",
-        ".f"
+        ".f",
+        ".f77",
+        ".for",
+        ".fpp"
       ],
       "filenames": [],
       "category": "scientific",
@@ -5538,7 +5639,8 @@
       "aliases": [],
       "extensions": [
         ".fs",
-        ".fsx"
+        ".fsx",
+        ".fsi"
       ],
       "filenames": [],
       "category": "dotnet",
@@ -5706,7 +5808,10 @@
       "aliases": [],
       "extensions": [
         ".g",
-        ".gi"
+        ".gi",
+        ".gap",
+        ".gd",
+        ".tst"
       ],
       "filenames": [],
       "category": "scientific",
@@ -5751,7 +5856,8 @@
         ".ngc",
         ".nc",
         ".tap",
-        ".cnc"
+        ".cnc",
+        ".g"
       ],
       "filenames": [],
       "category": "other",
@@ -5791,7 +5897,8 @@
       "name": "GDShader",
       "aliases": [],
       "extensions": [
-        ".gdshader"
+        ".gdshader",
+        ".gdshaderinc"
       ],
       "filenames": [],
       "category": "other",
@@ -5853,7 +5960,8 @@
         "cucumber"
       ],
       "extensions": [
-        ".feature"
+        ".feature",
+        ".story"
       ],
       "filenames": [],
       "category": "other",
@@ -5959,7 +6067,10 @@
       "name": "gitcommit",
       "aliases": [],
       "extensions": [],
-      "filenames": [],
+      "filenames": [
+        ".gitmessage",
+        "COMMIT_EDITMSG"
+      ],
       "category": "other",
       "subgrammar_of": null,
       "grammar": {
@@ -6113,7 +6224,29 @@
       "name": "GLSL",
       "aliases": [],
       "extensions": [
-        ".glsl"
+        ".glsl",
+        ".fp",
+        ".frag",
+        ".frg",
+        ".fs",
+        ".fsh",
+        ".fshader",
+        ".geo",
+        ".geom",
+        ".glslf",
+        ".glslv",
+        ".gs",
+        ".gshader",
+        ".rchit",
+        ".rmiss",
+        ".shader",
+        ".tesc",
+        ".tese",
+        ".vert",
+        ".vrx",
+        ".vs",
+        ".vsh",
+        ".vshader"
       ],
       "filenames": [],
       "category": "other",
@@ -6158,7 +6291,10 @@
       "extensions": [
         ".gp",
         ".gnuplot",
-        ".plt"
+        ".plt",
+        ".gnu",
+        ".p",
+        ".plot"
       ],
       "filenames": [],
       "category": "scientific",
@@ -6309,7 +6445,9 @@
       "aliases": [],
       "extensions": [
         ".tres",
-        ".tscn"
+        ".tscn",
+        ".gdnlib",
+        ".gdns"
       ],
       "filenames": [
         "project.godot"
@@ -6382,7 +6520,11 @@
       "name": "Go Template",
       "aliases": [],
       "extensions": [
-        ".gotmpl"
+        ".gotmpl",
+        ".gohtml",
+        ".html.tmpl",
+        ".tmpl",
+        ".tpl"
       ],
       "filenames": [
         "_helpers.tpl"
@@ -6466,7 +6608,8 @@
       "aliases": [],
       "extensions": [
         ".graphql",
-        ".gql"
+        ".gql",
+        ".graphqls"
       ],
       "filenames": [],
       "category": "interface-definition",
@@ -6584,7 +6727,10 @@
       ],
       "extensions": [
         ".groovy",
-        ".gradle"
+        ".gradle",
+        ".grt",
+        ".gtpl",
+        ".gvy"
       ],
       "filenames": [
         "Jenkinsfile"
@@ -6687,7 +6833,10 @@
       "name": "Hack",
       "aliases": [],
       "extensions": [
-        ".hack"
+        ".hack",
+        ".hh",
+        ".hhi",
+        ".php"
       ],
       "filenames": [],
       "category": "other",
@@ -6707,7 +6856,8 @@
       "name": "Haml",
       "aliases": [],
       "extensions": [
-        ".haml"
+        ".haml",
+        ".haml.deface"
       ],
       "filenames": [],
       "category": "markup",
@@ -6730,7 +6880,8 @@
         "htmlbars"
       ],
       "extensions": [
-        ".handlebars"
+        ".handlebars",
+        ".hbs"
       ],
       "filenames": [],
       "category": "templating",
@@ -6796,7 +6947,8 @@
       "name": "Hare",
       "aliases": [],
       "extensions": [
-        ".hare"
+        ".hare",
+        ".ha"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -6816,7 +6968,9 @@
       "name": "Haskell",
       "aliases": [],
       "extensions": [
-        ".hs"
+        ".hs",
+        ".hs-boot",
+        ".hsc"
       ],
       "filenames": [],
       "category": "functional",
@@ -6940,7 +7094,8 @@
       "name": "Haxe",
       "aliases": [],
       "extensions": [
-        ".hx"
+        ".hx",
+        ".hxsl"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -6964,7 +7119,12 @@
         "terraform"
       ],
       "extensions": [
-        ".hcl"
+        ".hcl",
+        ".nomad",
+        ".tf",
+        ".tfvars",
+        ".tofu",
+        ".workflow"
       ],
       "filenames": [],
       "category": "infrastructure",
@@ -7073,7 +7233,9 @@
         "leex"
       ],
       "extensions": [
-        ".heex"
+        ".heex",
+        ".html.eex",
+        ".leex"
       ],
       "filenames": [],
       "category": "templating",
@@ -7153,7 +7315,11 @@
       "name": "HLSL",
       "aliases": [],
       "extensions": [
-        ".hlsl"
+        ".hlsl",
+        ".cginc",
+        ".fx",
+        ".fxh",
+        ".hlsli"
       ],
       "filenames": [],
       "category": "other",
@@ -7281,7 +7447,12 @@
       ],
       "extensions": [
         ".html",
-        ".htm"
+        ".htm",
+        ".hta",
+        ".html.hl",
+        ".inc",
+        ".xht",
+        ".xhtml"
       ],
       "filenames": [],
       "category": "web",
@@ -7499,7 +7670,9 @@
       "name": "IDL",
       "aliases": [],
       "extensions": [
-        ".idl"
+        ".idl",
+        ".pro",
+        ".dlm"
       ],
       "filenames": [],
       "category": "interface-definition",
@@ -7519,7 +7692,8 @@
       "name": "Idris",
       "aliases": [],
       "extensions": [
-        ".idr"
+        ".idr",
+        ".lidr"
       ],
       "filenames": [],
       "category": "functional",
@@ -7603,7 +7777,22 @@
       ],
       "extensions": [
         ".ini",
-        ".cfg"
+        ".cfg",
+        ".cnf",
+        ".container",
+        ".dof",
+        ".frm",
+        ".lektorproject",
+        ".mount",
+        ".network",
+        ".prefs",
+        ".pro",
+        ".properties",
+        ".service",
+        ".socket",
+        ".target",
+        ".timer",
+        ".url"
       ],
       "filenames": [
         ".buckconfig",
@@ -7854,7 +8043,8 @@
       "extensions": [
         ".jazz",
         ".japp",
-        ".jinc"
+        ".jinc",
+        ".j"
       ],
       "filenames": [],
       "category": "other",
@@ -7897,7 +8087,9 @@
       "name": "Java",
       "aliases": [],
       "extensions": [
-        ".java"
+        ".java",
+        ".jav",
+        ".jsh"
       ],
       "filenames": [],
       "category": "jvm",
@@ -8018,7 +8210,28 @@
         ".js",
         ".jsx",
         ".mjs",
-        ".cjs"
+        ".cjs",
+        "._js",
+        ".bones",
+        ".es",
+        ".es6",
+        ".frag",
+        ".gs",
+        ".jake",
+        ".javascript",
+        ".jsb",
+        ".jscad",
+        ".jsfl",
+        ".jslib",
+        ".jsm",
+        ".jspre",
+        ".jss",
+        ".njs",
+        ".pac",
+        ".sjs",
+        ".ssjs",
+        ".xsjs",
+        ".xsjslib"
       ],
       "filenames": [
         "Jakefile"
@@ -8151,7 +8364,8 @@
       ],
       "extensions": [
         ".j2",
-        ".jinja2"
+        ".jinja2",
+        ".jinja"
       ],
       "filenames": [],
       "category": "templating",
@@ -8325,7 +8539,28 @@
         "topojson"
       ],
       "extensions": [
-        ".json"
+        ".json",
+        ".4DForm",
+        ".4DProject",
+        ".avsc",
+        ".geojson",
+        ".gltf",
+        ".har",
+        ".ice",
+        ".JSON-tmLanguage",
+        ".json.example",
+        ".jsonl",
+        ".mcmeta",
+        ".sarif",
+        ".slnlaunch",
+        ".tact",
+        ".tfstate",
+        ".tfstate.backup",
+        ".topojson",
+        ".webapp",
+        ".webmanifest",
+        ".yy",
+        ".yyp"
       ],
       "filenames": [
         ".all-contributorsrc",
@@ -8505,7 +8740,25 @@
       "name": "JSON with Comments",
       "aliases": [],
       "extensions": [
-        ".jsonc"
+        ".jsonc",
+        ".code-snippets",
+        ".code-workspace",
+        ".hujson",
+        ".sublime-build",
+        ".sublime-color-scheme",
+        ".sublime-commands",
+        ".sublime-completions",
+        ".sublime-keymap",
+        ".sublime-macro",
+        ".sublime-menu",
+        ".sublime-mousemap",
+        ".sublime-project",
+        ".sublime-settings",
+        ".sublime-theme",
+        ".sublime-workspace",
+        ".sublime_metrics",
+        ".sublime_session",
+        ".tsconfig.json"
       ],
       "filenames": [
         ".babelrc",
@@ -8886,7 +9139,8 @@
       "aliases": [],
       "extensions": [
         ".kt",
-        ".kts"
+        ".kts",
+        ".ktm"
       ],
       "filenames": [],
       "category": "jvm",
@@ -9002,7 +9256,8 @@
       "name": "Kusto",
       "aliases": [],
       "extensions": [
-        ".kql"
+        ".kql",
+        ".csl"
       ],
       "filenames": [],
       "category": "query",
@@ -9044,7 +9299,20 @@
         "tex"
       ],
       "extensions": [
-        ".tex"
+        ".tex",
+        ".aux",
+        ".bbx",
+        ".cbx",
+        ".cls",
+        ".dtx",
+        ".ins",
+        ".lbx",
+        ".ltx",
+        ".mkii",
+        ".mkiv",
+        ".mkvi",
+        ".sty",
+        ".toc"
       ],
       "filenames": [],
       "category": "documentation",
@@ -9143,7 +9411,8 @@
       "name": "Lean",
       "aliases": [],
       "extensions": [
-        ".lean"
+        ".lean",
+        ".hlean"
       ],
       "filenames": [],
       "category": "proof-assistant",
@@ -9350,9 +9619,12 @@
       ],
       "extensions": [
         ".lds",
-        ".ld"
+        ".ld",
+        ".x"
       ],
-      "filenames": [],
+      "filenames": [
+        "ld.script"
+      ],
       "category": "other",
       "subgrammar_of": null,
       "grammar": {
@@ -9450,7 +9722,14 @@
       "name": "Lua",
       "aliases": [],
       "extensions": [
-        ".lua"
+        ".lua",
+        ".fcgi",
+        ".nse",
+        ".p8",
+        ".pd_lua",
+        ".rbxs",
+        ".rockspec",
+        ".wlua"
       ],
       "filenames": [
         ".luacheckrc"
@@ -9677,7 +9956,8 @@
         "mbox"
       ],
       "extensions": [
-        ".eml"
+        ".eml",
+        ".mbox"
       ],
       "filenames": [],
       "category": "data",
@@ -9702,7 +9982,11 @@
       ],
       "extensions": [
         ".mk",
-        ".makefile"
+        ".makefile",
+        ".mak",
+        ".d",
+        ".make",
+        ".mkfile"
       ],
       "filenames": [
         "BSDmakefile",
@@ -9796,7 +10080,34 @@
         "troff"
       ],
       "extensions": [
-        ".man"
+        ".man",
+        ".roff",
+        ".1",
+        ".1in",
+        ".1m",
+        ".1x",
+        ".2",
+        ".3",
+        ".3in",
+        ".3m",
+        ".3p",
+        ".3pm",
+        ".3qt",
+        ".3x",
+        ".4",
+        ".5",
+        ".6",
+        ".7",
+        ".8",
+        ".9",
+        ".l",
+        ".mdoc",
+        ".me",
+        ".ms",
+        ".n",
+        ".nr",
+        ".rno",
+        ".tmac"
       ],
       "filenames": [
         "eqnrc",
@@ -9846,7 +10157,16 @@
       ],
       "extensions": [
         ".md",
-        ".markdown"
+        ".markdown",
+        ".livemd",
+        ".mdown",
+        ".mdwn",
+        ".mkd",
+        ".mkdn",
+        ".mkdown",
+        ".ronn",
+        ".scd",
+        ".workbook"
       ],
       "filenames": [
         "contents.lr"
@@ -10097,7 +10417,9 @@
         "wiki"
       ],
       "extensions": [
-        ".mediawiki"
+        ".mediawiki",
+        ".wiki",
+        ".wikitext"
       ],
       "filenames": [],
       "category": "markup",
@@ -10435,7 +10757,12 @@
       ],
       "extensions": [
         ".nasm",
-        ".asm"
+        ".asm",
+        ".a51",
+        ".i",
+        ".inc",
+        ".nas",
+        ".s"
       ],
       "filenames": [],
       "category": "assembly",
@@ -10455,7 +10782,8 @@
       "name": "Nearley",
       "aliases": [],
       "extensions": [
-        ".ne"
+        ".ne",
+        ".nearley"
       ],
       "filenames": [],
       "category": "other",
@@ -10561,7 +10889,9 @@
       ],
       "extensions": [
         ".conf",
-        ".nginx"
+        ".nginx",
+        ".nginxconf",
+        ".vhost"
       ],
       "filenames": [
         "nginx.conf"
@@ -10604,7 +10934,10 @@
       "aliases": [],
       "extensions": [
         ".nim",
-        ".nims"
+        ".nims",
+        ".nim.cfg",
+        ".nimble",
+        ".nimrod"
       ],
       "filenames": [
         "nim.cfg"
@@ -11043,7 +11376,13 @@
       "name": "OCaml",
       "aliases": [],
       "extensions": [
-        ".ml"
+        ".ml",
+        ".eliom",
+        ".eliomi",
+        ".ml4",
+        ".mli",
+        ".mll",
+        ".mly"
       ],
       "filenames": [],
       "category": "functional",
@@ -11473,7 +11812,13 @@
         "objectpascal"
       ],
       "extensions": [
-        ".pas"
+        ".pas",
+        ".dfm",
+        ".dpr",
+        ".inc",
+        ".lpr",
+        ".pascal",
+        ".pp"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -11562,7 +11907,9 @@
       "name": "Pawn",
       "aliases": [],
       "extensions": [
-        ".pwn"
+        ".pwn",
+        ".inc",
+        ".sma"
       ],
       "filenames": [],
       "category": "other",
@@ -11627,7 +11974,15 @@
       ],
       "extensions": [
         ".pl",
-        ".pm"
+        ".pm",
+        ".al",
+        ".cgi",
+        ".fcgi",
+        ".perl",
+        ".ph",
+        ".plx",
+        ".psgi",
+        ".t"
       ],
       "filenames": [
         ".latexmkrc",
@@ -11782,7 +12137,16 @@
         "inc"
       ],
       "extensions": [
-        ".php"
+        ".php",
+        ".aw",
+        ".ctp",
+        ".fcgi",
+        ".inc",
+        ".php3",
+        ".php4",
+        ".php5",
+        ".phps",
+        ".phpt"
       ],
       "filenames": [
         ".php",
@@ -11934,7 +12298,8 @@
         "pikchr"
       ],
       "extensions": [
-        ".pic"
+        ".pic",
+        ".chem"
       ],
       "filenames": [],
       "category": "markup",
@@ -12048,7 +12413,12 @@
         ".vw",
         ".plsql",
         ".plb",
-        ".sql"
+        ".sql",
+        ".pls",
+        ".bdy",
+        ".ddl",
+        ".pck",
+        ".spc"
       ],
       "filenames": [],
       "category": "query",
@@ -12242,7 +12612,9 @@
       ],
       "extensions": [
         ".ps",
-        ".eps"
+        ".eps",
+        ".epsi",
+        ".pfa"
       ],
       "filenames": [],
       "category": "markup",
@@ -12389,7 +12761,10 @@
       "aliases": [],
       "extensions": [
         ".pro",
-        ".pl"
+        ".pl",
+        ".plt",
+        ".prolog",
+        ".yap"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -12702,7 +13077,8 @@
       "name": "Pug",
       "aliases": [],
       "extensions": [
-        ".pug"
+        ".pug",
+        ".jade"
       ],
       "filenames": [],
       "category": "markup",
@@ -12809,7 +13185,22 @@
       "extensions": [
         ".py",
         ".pyi",
-        ".pyw"
+        ".pyw",
+        ".cgi",
+        ".fcgi",
+        ".gyp",
+        ".gypi",
+        ".lmi",
+        ".py3",
+        ".pyde",
+        ".pyp",
+        ".pyt",
+        ".rpy",
+        ".spec",
+        ".tac",
+        ".vpy",
+        ".wsgi",
+        ".xpy"
       ],
       "filenames": [
         ".gclient",
@@ -12952,7 +13343,8 @@
       "name": "CodeQL",
       "aliases": [],
       "extensions": [
-        ".ql"
+        ".ql",
+        ".qll"
       ],
       "filenames": [],
       "category": "query",
@@ -13111,7 +13503,10 @@
         "splus"
       ],
       "extensions": [
-        ".r"
+        ".r",
+        ".rd",
+        ".rhistory",
+        ".rsx"
       ],
       "filenames": [
         ".Rapp.history",
@@ -13202,7 +13597,10 @@
       "name": "Racket",
       "aliases": [],
       "extensions": [
-        ".rkt"
+        ".rkt",
+        ".rktd",
+        ".rktl",
+        ".scrbl"
       ],
       "filenames": [],
       "category": "functional",
@@ -13401,7 +13799,8 @@
       "name": "Reason",
       "aliases": [],
       "extensions": [
-        ".rei"
+        ".rei",
+        ".re"
       ],
       "filenames": [],
       "category": "functional",
@@ -13423,7 +13822,8 @@
         "red/system"
       ],
       "extensions": [
-        ".red"
+        ".red",
+        ".reds"
       ],
       "filenames": [],
       "category": "other",
@@ -13586,7 +13986,10 @@
         "rst"
       ],
       "extensions": [
-        ".rst"
+        ".rst",
+        ".rest",
+        ".rest.txt",
+        ".rst.txt"
       ],
       "filenames": [],
       "category": "documentation",
@@ -13886,7 +14289,28 @@
         "rbx"
       ],
       "extensions": [
-        ".rb"
+        ".rb",
+        ".builder",
+        ".eye",
+        ".fcgi",
+        ".gemspec",
+        ".god",
+        ".jbuilder",
+        ".mspec",
+        ".pluginspec",
+        ".podspec",
+        ".prawn",
+        ".rabl",
+        ".rake",
+        ".rbi",
+        ".rbuild",
+        ".rbw",
+        ".rbx",
+        ".ru",
+        ".ruby",
+        ".spec",
+        ".thor",
+        ".watchr"
       ],
       "filenames": [
         ".irbrc",
@@ -14002,7 +14426,8 @@
         "rs"
       ],
       "extensions": [
-        ".rs"
+        ".rs",
+        ".rs.in"
       ],
       "filenames": [],
       "category": "systems",
@@ -14128,7 +14553,8 @@
       "name": "Sage",
       "aliases": [],
       "extensions": [
-        ".sage"
+        ".sage",
+        ".sagews"
       ],
       "filenames": [],
       "category": "scientific",
@@ -14188,7 +14614,11 @@
       "name": "Scala",
       "aliases": [],
       "extensions": [
-        ".scala"
+        ".scala",
+        ".kojo",
+        ".mill",
+        ".sbt",
+        ".sc"
       ],
       "filenames": [],
       "category": "jvm",
@@ -14298,7 +14728,12 @@
       "name": "Scheme",
       "aliases": [],
       "extensions": [
-        ".scm"
+        ".scm",
+        ".sch",
+        ".sld",
+        ".sls",
+        ".sps",
+        ".ss"
       ],
       "filenames": [],
       "category": "functional",
@@ -14370,7 +14805,8 @@
       "aliases": [],
       "extensions": [
         ".sci",
-        ".sce"
+        ".sce",
+        ".tst"
       ],
       "filenames": [],
       "category": "scientific",
@@ -14689,7 +15125,8 @@
         "squeak"
       ],
       "extensions": [
-        ".st"
+        ".st",
+        ".cs"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -14784,7 +15221,8 @@
       "extensions": [
         ".sml",
         ".sig",
-        ".fun"
+        ".fun",
+        ".ml"
       ],
       "filenames": [],
       "category": "functional",
@@ -14872,7 +15310,8 @@
         "snakefile"
       ],
       "extensions": [
-        ".smk"
+        ".smk",
+        ".snakefile"
       ],
       "filenames": [
         "Snakefile"
@@ -15017,7 +15456,8 @@
       "name": "SPARQL",
       "aliases": [],
       "extensions": [
-        ".sparql"
+        ".sparql",
+        ".rq"
       ],
       "filenames": [],
       "category": "query",
@@ -15125,7 +15565,14 @@
       "name": "SQL",
       "aliases": [],
       "extensions": [
-        ".sql"
+        ".sql",
+        ".ddl",
+        ".inc",
+        ".mysql",
+        ".prc",
+        ".tab",
+        ".udf",
+        ".viw"
       ],
       "filenames": [],
       "category": "query",
@@ -15321,7 +15768,8 @@
       ],
       "extensions": [
         ".star",
-        ".bzl"
+        ".bzl",
+        ".MODULE.bazel"
       ],
       "filenames": [
         "BUCK",
@@ -15883,7 +16331,8 @@
       ],
       "extensions": [
         ".sv",
-        ".svh"
+        ".svh",
+        ".vh"
       ],
       "filenames": [],
       "category": "hardware-description",
@@ -16095,7 +16544,12 @@
         "xdc"
       ],
       "extensions": [
-        ".tcl"
+        ".tcl",
+        ".adp",
+        ".sdc",
+        ".tcl.in",
+        ".tm",
+        ".xdc"
       ],
       "filenames": [
         "owh",
@@ -16253,7 +16707,11 @@
       ],
       "extensions": [
         ".tf",
-        ".tfvars"
+        ".tfvars",
+        ".hcl",
+        ".nomad",
+        ".tofu",
+        ".workflow"
       ],
       "filenames": [],
       "category": "infrastructure",
@@ -16540,7 +16998,8 @@
       "name": "TOML",
       "aliases": [],
       "extensions": [
-        ".toml"
+        ".toml",
+        ".toml.example"
       ],
       "filenames": [
         "Cargo.lock",
@@ -16681,7 +17140,8 @@
         "tab-seperated values"
       ],
       "extensions": [
-        ".tsv"
+        ".tsv",
+        ".vcf"
       ],
       "filenames": [],
       "category": "data",
@@ -16912,7 +17372,8 @@
         "typ"
       ],
       "extensions": [
-        ".typst"
+        ".typst",
+        ".typ"
       ],
       "filenames": [],
       "category": "documentation",
@@ -17186,7 +17647,10 @@
       ],
       "extensions": [
         ".ctl",
-        ".bas"
+        ".bas",
+        ".cls",
+        ".Dsr",
+        ".frm"
       ],
       "filenames": [],
       "category": "legacy",
@@ -17209,7 +17673,9 @@
       ],
       "extensions": [
         ".frm",
-        ".bas"
+        ".bas",
+        ".cls",
+        ".vba"
       ],
       "filenames": [],
       "category": "legacy",
@@ -17232,7 +17698,8 @@
         "virtual contact file"
       ],
       "extensions": [
-        ".vcard"
+        ".vcard",
+        ".vcf"
       ],
       "filenames": [],
       "category": "data",
@@ -17297,7 +17764,8 @@
         ".verilog",
         ".sv",
         ".svh",
-        ".v"
+        ".v",
+        ".veo"
       ],
       "filenames": [],
       "category": "hardware-description",
@@ -17423,7 +17891,13 @@
       "aliases": [],
       "extensions": [
         ".vhdl",
-        ".vhd"
+        ".vhd",
+        ".vhf",
+        ".vhi",
+        ".vho",
+        ".vhs",
+        ".vht",
+        ".vhw"
       ],
       "filenames": [],
       "category": "hardware-description",
@@ -17523,9 +17997,21 @@
       "name": "Vim Script",
       "aliases": [],
       "extensions": [
-        ".vim"
+        ".vim",
+        ".vba",
+        ".vimrc",
+        ".vmb"
       ],
-      "filenames": [],
+      "filenames": [
+        ".exrc",
+        ".gvimrc",
+        ".nvimrc",
+        ".vimrc",
+        "_vimrc",
+        "gvimrc",
+        "nvimrc",
+        "vimrc"
+      ],
       "category": "scripting",
       "subgrammar_of": null,
       "grammar": {
@@ -17672,7 +18158,8 @@
         "wasm"
       ],
       "extensions": [
-        ".wast"
+        ".wast",
+        ".wat"
       ],
       "filenames": [],
       "category": "assembly",
@@ -17815,7 +18302,9 @@
         "wiki"
       ],
       "extensions": [
-        ".wikitext"
+        ".wikitext",
+        ".mediawiki",
+        ".wiki"
       ],
       "filenames": [],
       "category": "markup",
@@ -17862,7 +18351,14 @@
       "extensions": [
         ".wl",
         ".wls",
-        ".m"
+        ".m",
+        ".mathematica",
+        ".cdf",
+        ".ma",
+        ".mt",
+        ".nb",
+        ".nbp",
+        ".wlt"
       ],
       "filenames": [],
       "category": "scientific",
@@ -17972,7 +18468,118 @@
       "extensions": [
         ".xml",
         ".xsl",
-        ".xslt"
+        ".xslt",
+        ".adml",
+        ".admx",
+        ".ant",
+        ".axaml",
+        ".axml",
+        ".builds",
+        ".ccproj",
+        ".ccxml",
+        ".clixml",
+        ".cproject",
+        ".cscfg",
+        ".csdef",
+        ".csl",
+        ".csproj",
+        ".ct",
+        ".depproj",
+        ".dita",
+        ".ditamap",
+        ".ditaval",
+        ".dll.config",
+        ".dotsettings",
+        ".filters",
+        ".fsproj",
+        ".fxml",
+        ".glade",
+        ".gml",
+        ".gmx",
+        ".gpx",
+        ".grxml",
+        ".gst",
+        ".hzp",
+        ".icls",
+        ".iml",
+        ".ivy",
+        ".jelly",
+        ".jsproj",
+        ".kml",
+        ".launch",
+        ".mdpolicy",
+        ".meta4",
+        ".mjml",
+        ".mm",
+        ".mod",
+        ".mojo",
+        ".mxml",
+        ".natvis",
+        ".ncl",
+        ".ndproj",
+        ".nproj",
+        ".nuspec",
+        ".odd",
+        ".osm",
+        ".pkgproj",
+        ".pluginspec",
+        ".proj",
+        ".props",
+        ".ps1xml",
+        ".psc1",
+        ".pt",
+        ".pubxml",
+        ".qhelp",
+        ".rbxmx",
+        ".rdf",
+        ".res",
+        ".resx",
+        ".rss",
+        ".sch",
+        ".scxml",
+        ".sfproj",
+        ".shproj",
+        ".slnx",
+        ".srdf",
+        ".storyboard",
+        ".sublime-snippet",
+        ".sw",
+        ".targets",
+        ".tml",
+        ".ts",
+        ".tsx",
+        ".typ",
+        ".ui",
+        ".urdf",
+        ".ux",
+        ".vbproj",
+        ".vcxproj",
+        ".vsixmanifest",
+        ".vssettings",
+        ".vstemplate",
+        ".vxml",
+        ".wixproj",
+        ".workflow",
+        ".wsb",
+        ".wsdl",
+        ".wsf",
+        ".wxi",
+        ".wxl",
+        ".wxs",
+        ".x3d",
+        ".xacro",
+        ".xaml",
+        ".xib",
+        ".xlf",
+        ".xliff",
+        ".xmi",
+        ".xml.dist",
+        ".xmp",
+        ".xproj",
+        ".xsd",
+        ".xspec",
+        ".xul",
+        ".zcml"
       ],
       "filenames": [
         ".classpath",
@@ -18079,7 +18686,9 @@
       "extensions": [
         ".xq",
         ".xqy",
-        ".xquery"
+        ".xquery",
+        ".xql",
+        ".xqm"
       ],
       "filenames": [],
       "category": "query",
@@ -18144,7 +18753,15 @@
       ],
       "extensions": [
         ".yaml",
-        ".yml"
+        ".yml",
+        ".mir",
+        ".reek",
+        ".rviz",
+        ".sublime-syntax",
+        ".syntax",
+        ".yaml-tmlanguage",
+        ".yaml.sed",
+        ".yml.mysql"
       ],
       "filenames": [
         ".clang-format",
@@ -18372,7 +18989,8 @@
       "name": "Zig",
       "aliases": [],
       "extensions": [
-        ".zig"
+        ".zig",
+        ".zig.zon"
       ],
       "filenames": [],
       "category": "systems",
@@ -18638,5 +19256,27 @@
       "basis": "licence-file-text",
       "note": "Re-checked 2027-01-02 at the pinned revision: COPYRIGHT/README: Apache-2.0 OR MIT except noted portions under W3C licence; manifests say MIT only; pack says Apache-2.0. The W3C text is the 2023 'software-license-2023' version (closest SPDX W3C-20150513; exact id unconfirmed). Registry AND overstates. Conflicting declarations."
     }
-  ]
+  ],
+  "extension_source": {
+    "repository": "https://github.com/github-linguist/linguist",
+    "commit": "ebda35ed17a8c60935e25f0a9845507b1417e479",
+    "file": "lib/linguist/languages.yml",
+    "licence": "MIT",
+    "method": "Extensions and filenames of the Linguist language with the same name, id or alias (or, failing that, the one language whose alphanumeric name matches) were added to each non-subgrammar entry; existing entries were kept.",
+    "exclusions": [
+      {
+        "language": "zsh",
+        "reason": "Matched Linguist 'Shell' only through its alias; Shell extensions belong to bash."
+      },
+      {
+        "language": "octave",
+        "reason": "Matched Linguist 'MATLAB' only through its alias; .matlab stays with matlab."
+      },
+      {
+        "language": "xml",
+        "extension": ".rs",
+        "reason": "Linguist lists .rs for rare XML files; adding it would make every Rust file ambiguous."
+      }
+    ]
+  }
 }

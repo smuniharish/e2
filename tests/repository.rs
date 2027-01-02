@@ -458,6 +458,38 @@ fn detect_language_reports_registry_ambiguity_instead_of_guessing() {
     assert_eq!(results[2]["candidates"], json!(["rust"]));
 }
 
+#[test]
+fn evaluate_detection_scores_a_labelled_corpus() {
+    let tmp = TempDir::new();
+    let corpus = tmp.path().join("corpus");
+    for (dir, file, body) in [
+        ("PHP", "a.inc", "<?php echo 1;\n"),
+        ("Perl", "b.pl", "use strict;\nmy $x = 1;\n"),
+        ("C", "c.h", "int add(int a, int b);\n"),
+        ("Prolog", "d.pl", "use strict;\nmy $x = 1;\n"),
+        ("Not A Registry Language", "e.txt", "x\n"),
+    ] {
+        fs::create_dir_all(corpus.join(dir)).unwrap();
+        fs::write(corpus.join(dir).join(file), body).unwrap();
+    }
+    let report = tmp.path().join("report.json");
+    let output = e2(&[
+        "evaluate-detection",
+        "--corpus",
+        corpus.to_str().unwrap(),
+        "--report",
+        report.to_str().unwrap(),
+    ]);
+    assert_success(&output);
+    let doc: Value = serde_json::from_str(&fs::read_to_string(report).unwrap()).unwrap();
+    let outcomes = &doc["summary"]["outcomes"];
+    assert_eq!(outcomes["correct"], 2, "{doc}");
+    assert_eq!(outcomes["ambiguous_with_label"], 1, "{doc}");
+    assert_eq!(outcomes["wrong"], 1, "{doc}");
+    assert_eq!(doc["summary"]["unmapped_corpus_languages"], 1);
+    assert_eq!(doc["errors"][0]["label"], "prolog");
+}
+
 fn walkdir(dir: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
     for entry in fs::read_dir(dir).unwrap().flatten() {
@@ -1014,15 +1046,35 @@ fn knowledge_registries_pass_and_reject_invalid_data() {
             for f in d["frameworks"].as_array_mut().unwrap() {
                 if f["id"] == "en-301-549" {
                     f["pack_decision"]["requirements"] = json!(["EAA-NOPE"]);
+                    f["pack_decision"]["omitted_scope"][0]
+                        .as_object_mut()
+                        .unwrap()
+                        .remove("revisit_when");
                 }
-                if f["id"] == "uk-dpa-2018" {
+                if f["id"] == "uk-duaa-2025" {
                     f.as_object_mut().unwrap().remove("pack_decision");
                 }
             }
         });
     });
     assert!(out.contains("cites unknown requirement EAA-NOPE"), "{out}");
-    assert!(out.contains("framework uk-dpa-2018: no pack"), "{out}");
+    assert!(
+        out.contains("needs scope, reason and revisit_when"),
+        "{out}"
+    );
+    assert!(out.contains("framework uk-duaa-2025: no pack"), "{out}");
+
+    let out = validate_mutated("rules", |dir| {
+        edit_jsonl(&dir.join("evaluations/scenarios.jsonl"), |v| {
+            if let Some(rules) = v.get_mut("rules").and_then(Value::as_array_mut) {
+                rules.retain(|r| r != "ENG-SEC-027");
+            }
+        });
+    });
+    assert!(
+        out.contains("ENG-SEC-027: mandatory rule is not exercised by any evaluation scenario"),
+        "{out}"
+    );
 
     let out = validate_mutated("compliance", |dir| {
         write_json(&dir.join("compliance/packs/gdpr.json"), |d| {

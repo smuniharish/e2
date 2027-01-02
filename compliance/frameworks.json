@@ -79,7 +79,7 @@
       ],
       "binding": "legally-binding",
       "status": "in-force",
-      "status_detail": "Supplements the UK GDPR (exemptions, Schedule 1 conditions, regulator powers) and contains the law enforcement (Part 3) and intelligence services (Part 4) regimes; amended by DUAA 2025 including new s.164A complaints duty. Text not re-read on 2027-01-02 (legislation.gov.uk unavailable); status taken from DSIT and ICO material.",
+      "status_detail": "Supplements the UK GDPR (exemptions, Schedule 1 conditions, regulator powers) and contains the law enforcement (Part 3) and intelligence services (Part 4) regimes; amended by DUAA 2025 including new s.164A complaints duty. Direct text requests returned 503 on 2027-01-02 (twice); Part 3 and Part 4 provisions were read from legislation.gov.uk search extracts and secondary summaries. Its own pack covers Parts 3 and 4; the provisions that supplement the UK GDPR are carried by the uk-gdpr pack.",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "UK GDPR applies (DPA 2018 supplies conditions and exemptions)",
@@ -92,16 +92,7 @@
       "sectors": [
         "*"
       ],
-      "pack_decision": {
-        "decision": "covered-by-pack",
-        "reason": "Supplements the UK GDPR (Schedule 1 conditions, exemptions, regulator powers) rather than standing alone for general processing, so its engineering-relevant provisions are carried by the UK GDPR pack requirements that cite it. Part 3 (law enforcement) and Part 4 (intelligence services) processing are not covered; they need counsel and a dedicated assessment.",
-        "requirements": [
-          "UKGDPR-02",
-          "UKGDPR-09-10",
-          "UKGDPR-RETENTION",
-          "UKGDPR-COMPLAINTS"
-        ]
-      },
+      "pack": "compliance/packs/uk-dpa-2018.json",
       "sources": [
         "uk-dpa-2018",
         "dsit-duaa-factsheet-uk-gdpr"
@@ -132,14 +123,38 @@
       ],
       "pack_decision": {
         "decision": "covered-by-pack",
-        "reason": "An amending Act: its data-protection changes take effect through the amended UK GDPR and DPA 2018, so they are carried by the UK GDPR pack requirements that cite it. Its other Parts (such as smart data schemes and digital verification services) are not covered and need separate assessment when in scope.",
+        "reason": "An amending Act. Its data-protection changes take effect through the amended UK GDPR and DPA 2018, so the UK GDPR and DPA packs carry them through the requirements that cite it. Its other Parts are recorded as omitted scope, with reasons.",
         "requirements": [
           "UKGDPR-06",
           "UKGDPR-05-1-b",
           "UKGDPR-15",
           "UKGDPR-22A-22D",
           "UKGDPR-44-49",
-          "UKGDPR-COMPLAINTS"
+          "UKGDPR-COMPLAINTS",
+          "UKDPA-P3-50A-50D",
+          "UKDPA-P3-62"
+        ],
+        "omitted_scope": [
+          {
+            "scope": "Part 1 (customer data and business data: smart data schemes)",
+            "reason": "Part 1 is regulation-making powers. Obligations arise only under sector smart data regulations, and none were identified during this review.",
+            "revisit_when": "Smart data regulations are made for a sector a user builds for."
+          },
+          {
+            "scope": "Part 5 amendments to the Privacy and Electronic Communications Regulations (PECR), such as storage and access exemptions, direct marketing and higher PECR fines",
+            "reason": "E2 has no PECR framework or pack, so these amendments have no requirements. Cookie and marketing consent engineering is partly covered by ENG-SEC-042, but not as PECR obligations.",
+            "revisit_when": "A PECR pack is added, or a user's UK project sets cookies, uses similar storage or access technologies, or sends electronic direct marketing."
+          },
+          {
+            "scope": "Part 2 (digital verification services)",
+            "reason": "Obligations apply to providers that register against the UK digital identity and attributes trust framework. Most of Part 2 commenced on 1 Dec 2025, and the s. 45 information gateway commenced later (DSIT). The trust framework itself is the technical baseline and was not reviewed.",
+            "revisit_when": "A user builds or registers a digital verification service."
+          },
+          {
+            "scope": "Parts 3-4 and 6-7 (National Underground Asset Register, registers of births and deaths, and other provisions such as Information Commission governance, health and care information standards, smart meter licences, public service information sharing, online safety data retention, biometrics, trust services, intimate images, copyright and AI reports)",
+            "reason": "These are sector-specific or institutional provisions that need subject-matter legal analysis and are not general software engineering obligations. Several depend on technology or secondary legislation that is not yet in place.",
+            "revisit_when": "A user's project falls in one of these sectors, or a provision creates a general engineering obligation."
+          }
         ]
       },
       "sources": [
@@ -547,9 +562,26 @@
       ],
       "pack_decision": {
         "decision": "covered-by-pack",
-        "reason": "A voluntary technical standard with legal effect only through the law that references it, so it is carried as the conformity baseline in the European Accessibility Act requirement, with web and document testing in the WCAG pack. Clauses beyond web, documents and software (for example hardware and two-way voice communication) are not covered.",
+        "reason": "A voluntary technical standard with legal effect only through the law that references it. It is carried as the conformity baseline in the European Accessibility Act requirement, with web and document testing in the WCAG pack and the generic, voice, video, non-web software and documentation clauses as their own requirements. Functional performance statements (clause 4) are covered through those clause requirements.",
         "requirements": [
-          "EAA-2019-882"
+          "EAA-2019-882",
+          "EN301549-5",
+          "EN301549-6",
+          "EN301549-7",
+          "EN301549-11",
+          "EN301549-12"
+        ],
+        "omitted_scope": [
+          {
+            "scope": "Clause 8 (hardware)",
+            "reason": "Physical products (reach ranges, tactile indication, mechanical operation, hearing aid coupling) need industrial design and product safety expertise outside this software-focused library.",
+            "revisit_when": "E2 adds a hardware or device engineering skill, or a user builds physical ICT."
+          },
+          {
+            "scope": "Clause 13 (ICT providing relay or emergency service access)",
+            "reason": "Relay and emergency service access obligations fall on telecoms and relay service providers under national regulation and need regulator-specific analysis.",
+            "revisit_when": "A user builds relay, emergency calling or telecoms services."
+          }
         ]
       },
       "sources": [

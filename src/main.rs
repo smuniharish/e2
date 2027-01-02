@@ -90,6 +90,18 @@ enum Command {
         #[arg(long)]
         json: bool,
     },
+    /// Measure detect-language against a labelled corpus laid out as <corpus>/<Language>/<files>
+    EvaluateDetection {
+        /// Corpus directory, for example a checkout of GitHub Linguist's samples/
+        #[arg(long)]
+        corpus: PathBuf,
+        /// Optional path for the JSON report
+        #[arg(long)]
+        report: Option<PathBuf>,
+        /// Corpus identity recorded in the report, for example a repository URL and commit
+        #[arg(long)]
+        source: Option<String>,
+    },
     /// Print a per-skill quality report (review status, Must claims, scenarios, references)
     QualityReport {
         /// Optional path for the JSON report
@@ -353,6 +365,16 @@ fn main() -> ExitCode {
             &root_or_exit(root, "detect-language"),
             &paths,
             json,
+        )),
+        Command::EvaluateDetection {
+            corpus,
+            report,
+            source,
+        } => exit(detect::evaluate(
+            &root_or_exit(root, "evaluate-detection"),
+            &corpus,
+            report.as_deref(),
+            source.as_deref(),
         )),
         Command::QualityReport { output } => {
             let root = root_or_exit(root, "quality-report");

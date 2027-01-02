@@ -528,8 +528,9 @@ fn exception_errors(root: &Path, rules: &BTreeMap<String, Value>) -> Vec<String>
     errors
 }
 
-/// Rules no evaluation scenario tags, split into mandatory and other levels. Reported, not
-/// failed: many rules are verified by human review or audit, and a tag is only a definition.
+/// Rules no evaluation scenario tags, split into mandatory and other levels. An untagged mandatory
+/// rule fails validation; other levels are reported only, because many are verified by human
+/// review or audit.
 fn untagged_rules(root: &Path) -> (Vec<String>, usize) {
     let rows = scenarios(root);
     let doc = read_json(&root.join(RULES)).unwrap_or_default();
@@ -548,17 +549,19 @@ fn untagged_rules(root: &Path) -> (Vec<String>, usize) {
 }
 
 pub fn rules(root: &Path) -> bool {
-    let (errors, n) = rules_errors(root);
+    let (mut errors, n) = rules_errors(root);
     println!("Engineering rules: {n}");
     let (mandatory, other) = untagged_rules(root);
+    for id in &mandatory {
+        errors.push(format!(
+            "{id}: mandatory rule is not exercised by any evaluation scenario"
+        ));
+    }
     println!(
         "Scenario coverage: {} of {n} rules tagged by at least one scenario; untagged: {} mandatory, {other} other",
         n - mandatory.len() - other,
         mandatory.len()
     );
-    if !mandatory.is_empty() {
-        println!("  untagged mandatory: {}", mandatory.join(", "));
-    }
     if !report(&errors, "FAIL") {
         return false;
     }
@@ -698,6 +701,23 @@ pub fn compliance_errors(root: &Path) -> (Vec<String>, usize, usize, usize, usiz
                 other => errors.push(format!(
                     "{at}: pack_decision.decision must be covered-by-pack or omitted, not '{other}'"
                 )),
+            }
+            // Parts of an instrument deliberately left uncovered must say why and when to revisit.
+            if let Some(scopes) = d.get("omitted_scope") {
+                let entries = scopes.as_array().cloned().unwrap_or_default();
+                if entries.is_empty() {
+                    errors.push(format!("{at}: omitted_scope must be a non-empty list"));
+                }
+                for e in &entries {
+                    if ["scope", "reason", "revisit_when"]
+                        .iter()
+                        .any(|k| s(e, k).trim().is_empty())
+                    {
+                        errors.push(format!(
+                            "{at}: each omitted_scope entry needs scope, reason and revisit_when"
+                        ));
+                    }
+                }
             }
         }
     }

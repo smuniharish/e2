@@ -88,8 +88,185 @@ static MARKERS: LazyLock<Vec<(&str, &str, Regex)>> = LazyLock::new(|| {
             r"(?mi)^\s*(section|global|extern|bits)\s|\bres[bwdq]\b",
         ),
         (".asm", "m68k", r"(?i)\bmove\.[bwl]\s"),
-        (".inc", "php-only", r"<\?php"),
+        (".inc", "php", r"<\?php"),
         (".inc", "sourcepawn", r"#include\s*<sourcemod>"),
+        (".inc", "pawn", r"#include\s*<a_samp>|(?m)^\s*native\s+\w+\s*\("),
+        (
+            ".inc",
+            "pascal",
+            r"(?mi)^\s*(procedure|function)\s+\w+[^;]*;|^\s*(unit|uses|interface|implementation)\b",
+        ),
+        (
+            ".inc",
+            "sql",
+            r"(?i)\b(SELECT\s+.+\s+FROM|INSERT\s+INTO|CREATE\s+TABLE)\b",
+        ),
+        (
+            ".inc",
+            "html",
+            r"(?i)<(html|head|body|div|table|span|p|ul|a)[\s>]",
+        ),
+        (
+            ".inc",
+            "bitbake",
+            r#"(?m)^\s*(inherit|require)\s+\S|^[A-Z][A-Z0-9_]*(:\w+)?\s*[?:+.]?=\s*""#,
+        ),
+        (".hh", "hack", r"<\?hh"),
+        (
+            ".hh",
+            "cpp",
+            r"(?m)^\s*(#include|class\s+\w+|namespace\b|template\s*<)|\bstd::",
+        ),
+        (".php", "hack", r"<\?hh"),
+        (".php", "php", r"<\?php|<\?="),
+        (
+            ".cls",
+            "apex",
+            r"\b(public|private|global)\s+((virtual|abstract|with\s+sharing|without\s+sharing|inherited\s+sharing)\s+)*class\b",
+        ),
+        (
+            ".cls",
+            "latex",
+            r"\\(ProvidesClass|NeedsTeXFormat|LoadClass|DeclareOption)\b",
+        ),
+        (".cls", "vba", r"(?m)^VERSION\s+1\.0\s+CLASS|^Attribute\s+VB_"),
+        (".cls", "vb6", r"(?m)^VERSION\s+1\.0\s+CLASS|^Attribute\s+VB_"),
+        (
+            ".cls",
+            "abl",
+            r"(?mi)^\s*(class\s+[\w.]+[^:]*:\s*$|using\s+[\w.*]+\s*\.)",
+        ),
+        (".bas", "vba", r"(?m)^Attribute\s+VB_"),
+        (".bas", "vb6", r"(?m)^Attribute\s+VB_"),
+        (
+            ".bas",
+            "freebasic",
+            r"(?mi)^\s*#(include|define|lang)\b|\bDim\s+\w+\s+As\b",
+        ),
+        (
+            ".bas",
+            "basic",
+            r"(?m)^\d+\s+(REM|PRINT|GOTO|LET|IF|FOR|INPUT|DIM|GOSUB|END)\b",
+        ),
+        (".j", "jasmin", r"(?m)^\s*\.(class|method|super|limit)\b"),
+        (
+            ".j",
+            "jass",
+            r"(?m)^\s*(function\s+\w+\s+takes|globals\b|endfunction\b)",
+        ),
+        (".re", "re2c", r"/\*!(re2c|max:re2c|rules:re2c|types:re2c)"),
+        (".re", "reason", r"(?m)^\s*(let|type|module|open)\s+\w+"),
+        (".d", "d", r"(?m)^\s*(module\s+[\w.]+;|import\s+(std|core)\.)"),
+        (".d", "make", r"(?m)^[\w./-]+\.o\s*:"),
+        (
+            ".fs",
+            "fsharp",
+            r"(?m)^\s*(let|open|module|namespace|type)\s+[\w.]+",
+        ),
+        (
+            ".fs",
+            "glsl",
+            r"(?m)^\s*(#version\s+\d+|uniform\s|varying\s|precision\s+\w+p\s)|gl_Frag",
+        ),
+        (".fs", "forth", r"(?m)^\s*:\s+\S+\s|^\\\s"),
+        (".ml", "ocaml", r"(?m)^\s*(let|open|module)\s|;;"),
+        (
+            ".ml",
+            "sml",
+            r"(?m)^\s*(fun|val|structure|signature|datatype|functor)\s",
+        ),
+        (
+            ".pp",
+            "puppet",
+            r"(?m)^\s*(class|define|node)\s+[\w:']+.*\{|=>",
+        ),
+        (
+            ".pp",
+            "pascal",
+            r"(?mi)^\s*(program|unit|uses|procedure|function)\s+\w+",
+        ),
+        (
+            ".cs",
+            "csharp",
+            r"(?m)^\s*(using\s+[\w.]+\s*;|namespace\s+[\w.]+)",
+        ),
+        (".cs", "smalltalk", r"(?m)subclass:\s*#\w+|!\s*$"),
+        (".ts", "xml", r"<\?xml|<TS\s|<!DOCTYPE\s+TS>"),
+        (
+            ".ts",
+            "typescript",
+            r"(?m)^\s*(import|export|const|let|function|interface|class|type|declare)\b",
+        ),
+        (".tsx", "xml", r"<\?xml|<TS\s|<!DOCTYPE\s+TS>"),
+        (
+            ".tsx",
+            "tsx",
+            r"(?m)^\s*(import|export|const|let|function|interface|class|type)\b",
+        ),
+        (
+            ".al",
+            "al",
+            r"(?mi)^\s*(codeunit|table|page|report|tableextension|pageextension|enum|query|xmlport)\s+\d+",
+        ),
+        (
+            ".al",
+            "perl",
+            r"(?m)^\s*(use\s+(strict|warnings)\b|package\s+[\w:]+;|my\s+[$@%]|sub\s+\w+)",
+        ),
+        (
+            ".gd",
+            "gdscript",
+            r"(?m)^\s*(extends|func|signal|onready|@export|class_name)\b",
+        ),
+        (
+            ".gd",
+            "gap",
+            r"(?m)^\s*(DeclareOperation|DeclareAttribute|InstallMethod|BindGlobal|DeclareGlobalFunction)\b",
+        ),
+        (".pro", "prolog", r"(?m)^\s*:-|^[a-z]\w*(\([^)]*\))?\s*:-"),
+        (".pro", "idl", r"(?mi)^\s*(pro|function)\s+\w+\s*(,|$)"),
+        (".pro", "ini", r"(?m)^\s*[A-Z_]+\s*[+\-*]?=\s"),
+        (
+            ".as",
+            "actionscript",
+            r"(?m)^\s*package\b|\bimport\s+flash\.",
+        ),
+        (
+            ".f",
+            "fortran",
+            r"(?mi)^\s*(program|subroutine|module|implicit\s+none)\b|^[c*]\s",
+        ),
+        (".f", "forth", r"(?m)^\s*:\s+\S+\s|^\\\s"),
+        (".es", "erlang", r"(?m)^-(module|export)\("),
+        (
+            ".es",
+            "javascript",
+            r"(?m)^\s*(import|export|const|let|var|function)\b",
+        ),
+        (
+            ".frag",
+            "glsl",
+            r"(?m)^\s*(#version\s+\d+|uniform\s|varying\s|precision\s+\w+p\s)|gl_Frag",
+        ),
+        (
+            ".frag",
+            "javascript",
+            r"(?m)^\s*(import|export|const|let|var|function)\b",
+        ),
+        (
+            ".t",
+            "perl",
+            r"(?m)^\s*(use\s+(strict|warnings|Test)\b|my\s+[$@%])",
+        ),
+        (".t", "terra", r"(?m)^\s*terra\s+\w+|\bterralib\b"),
+        (".ncl", "xml", r"(?m)^\s*<[?!\w]"),
+        (".ncl", "nickel", r"(?m)^\s*let\s+\w+"),
+        (".sw", "xml", r"(?m)^\s*<[?!\w]"),
+        (
+            ".sw",
+            "sway",
+            r"(?m)^\s*(contract|script|predicate|library);|\bfn\s+\w+",
+        ),
         (".cl", "opencl", r"__kernel\b|\bget_global_id\s*\("),
         (
             ".cl",
@@ -342,6 +519,158 @@ pub fn run(root: &Path, paths: &[std::path::PathBuf], as_json: bool) -> bool {
     }
     if as_json {
         println!("{}", serde_json::to_string_pretty(&results).unwrap());
+    }
+    true
+}
+
+fn files_under(dir: &Path, out: &mut Vec<std::path::PathBuf>) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    let mut entries: Vec<_> = entries.flatten().map(|e| e.path()).collect();
+    entries.sort();
+    for p in entries {
+        if p.is_dir() {
+            files_under(&p, out);
+        } else {
+            out.push(p);
+        }
+    }
+}
+
+/// Outcome of one labelled sample, from best to worst.
+const OUTCOMES: [&str; 5] = [
+    "correct",
+    "ambiguous_with_label",
+    "ambiguous_without_label",
+    "wrong",
+    "unknown",
+];
+
+fn outcome(label: &str, d: &Detection) -> &'static str {
+    let has = d.candidates.iter().any(|c| c == label);
+    match (d.status, has) {
+        ("detected", true) => "correct",
+        ("detected", false) => "wrong",
+        ("ambiguous", true) => "ambiguous_with_label",
+        ("ambiguous", false) => "ambiguous_without_label",
+        _ => "unknown",
+    }
+}
+
+/// Runs the detector over a labelled corpus laid out as `<corpus>/<Language name>/**/<file>`
+/// (the layout of GitHub Linguist's `samples/`). Directory names are matched to registry ids by
+/// name, id or alias; unmatched directories are counted and skipped. Informational: returns
+/// false only when the registry or corpus cannot be read.
+pub fn evaluate(root: &Path, corpus: &Path, report: Option<&Path>, source: Option<&str>) -> bool {
+    let registry = match read_json(&root.join(LANGUAGES)) {
+        Ok(r) => r,
+        Err(e) => {
+            eprintln!("ERROR: {e}");
+            return false;
+        }
+    };
+    let index = Index::new(&registry);
+    // A name shared with a sub-grammar (PHP / php-only) labels the base language.
+    let mut by_name: BTreeMap<String, String> = BTreeMap::new();
+    for l in registry["languages"].as_array().into_iter().flatten() {
+        let name = l["name"].as_str().unwrap_or_default().to_lowercase();
+        let id = l["id"].as_str().unwrap_or_default().to_string();
+        if l["subgrammar_of"].is_null() || !by_name.contains_key(&name) {
+            by_name.insert(name, id);
+        }
+    }
+    let Ok(dirs) = std::fs::read_dir(corpus) else {
+        eprintln!("ERROR: cannot read corpus {}", corpus.display());
+        return false;
+    };
+    let mut dirs: Vec<_> = dirs
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect();
+    dirs.sort();
+    let mut totals: BTreeMap<&str, usize> = OUTCOMES.iter().map(|o| (*o, 0)).collect();
+    let mut per_language = Vec::new();
+    let mut errors = Vec::new();
+    let mut unmapped = Vec::new();
+    for dir in &dirs {
+        let label_name = dir.file_name().unwrap().to_string_lossy().to_string();
+        let key = label_name.to_lowercase();
+        let Some(label) = by_name
+            .get(&key)
+            .or_else(|| index.by_alias.get(&key))
+            .cloned()
+        else {
+            unmapped.push(label_name);
+            continue;
+        };
+        let mut files = Vec::new();
+        files_under(dir, &mut files);
+        let mut counts: BTreeMap<&str, usize> = OUTCOMES.iter().map(|o| (*o, 0)).collect();
+        for file in &files {
+            let name = file.file_name().unwrap().to_string_lossy().to_string();
+            let d = detect_with(&index, &name, sample(file).as_deref());
+            let o = outcome(&label, &d);
+            *counts.get_mut(o).unwrap() += 1;
+            *totals.get_mut(o).unwrap() += 1;
+            if o == "wrong" || o == "ambiguous_without_label" {
+                errors.push(json!({
+                    "file": file.strip_prefix(corpus).unwrap_or(file).to_string_lossy().replace('\\', "/"),
+                    "label": label,
+                    "outcome": o,
+                    "candidates": d.candidates,
+                }));
+            }
+        }
+        per_language.push(
+            json!({"label": label_name, "id": label, "files": files.len(), "outcomes": counts}),
+        );
+    }
+    let n: usize = totals.values().sum();
+    let decided = totals["correct"] + totals["wrong"];
+    let pct = |x: usize, of: usize| {
+        if of == 0 {
+            0.0
+        } else {
+            (x as f64 * 1000.0 / of as f64).round() / 10.0
+        }
+    };
+    let summary = json!({
+        "samples": n,
+        "languages": per_language.len(),
+        "unmapped_corpus_languages": unmapped.len(),
+        "outcomes": totals,
+        "precision_when_detected_pct": pct(totals["correct"], decided),
+        "detected_correct_pct": pct(totals["correct"], n),
+        "label_among_candidates_pct": pct(totals["correct"] + totals["ambiguous_with_label"], n),
+        "wrong_pct": pct(totals["wrong"] + totals["ambiguous_without_label"], n),
+    });
+    println!(
+        "Labelled samples: {n} across {} registry languages ({} corpus languages not in the registry)",
+        per_language.len(),
+        unmapped.len()
+    );
+    for o in OUTCOMES {
+        println!("  {o}: {}", totals[o]);
+    }
+    println!(
+        "Precision when a single language is reported: {}%; label among candidates: {}%",
+        summary["precision_when_detected_pct"], summary["label_among_candidates_pct"]
+    );
+    if let Some(path) = report {
+        let doc = json!({
+            "corpus": source.unwrap_or_default(),
+            "summary": summary,
+            "per_language": per_language,
+            "errors": errors,
+            "unmapped_corpus_languages": unmapped,
+        });
+        if let Err(e) = std::fs::write(path, serde_json::to_string_pretty(&doc).unwrap() + "\n") {
+            eprintln!("ERROR: cannot write {}: {e}", path.display());
+            return false;
+        }
+        println!("Wrote {}", path.display());
     }
     true
 }

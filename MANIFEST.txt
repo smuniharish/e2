@@ -43,6 +43,7 @@ compliance/packs/nist-csf.json
 compliance/packs/nist-ssdf.json
 compliance/packs/pci-dss.json
 compliance/packs/soc2.json
+compliance/packs/uk-dpa-2018.json
 compliance/packs/uk-gdpr.json
 compliance/packs/wcag.json
 compliance/README.md
@@ -168,6 +169,7 @@ jurisdiction/united-kingdom.json
 jurisdiction/united-states.json
 languages/ecosystems/python-web-frameworks.json
 languages/README.md
+languages/detection-evaluation.json
 languages/registry.json
 LICENSE
 MANIFEST.txt

@@ -24,7 +24,27 @@ flowchart LR
 
 - **Grammar inventory.** It comes from [`xberg-io/tree-sitter-language-pack`](https://github.com/xberg-io/tree-sitter-language-pack) (MIT), pinned to a commit recorded in `pack.pinned_commit`. That repository was formerly `kreuzberg-dev/…` and `Goldziher/…`. Each grammar records its own repository, pinned revision, licence and licence evidence, because grammars in one pack do not share a licence.
 - **Grammar licences.** These were read from each grammar's licence file at the pinned revision and cross-checked against the pack's declarations. Disagreements, unknowns and manifest-only licences are listed in `licence_review_required` for human review. E2 records grammars for recognition and provenance and does not redistribute them.
-- **Names, aliases and extensions.** These are cross-checked with GitHub Linguist. Categories for languages without an E2 profile are Linguist defaults, which is why many are `other`.
+- **Names, aliases and extensions.** Extensions and filenames were synchronised from GitHub Linguist `languages.yml` at the commit recorded in `extension_source`. Each entry received the extensions of the Linguist language that has the same name, id or alias. Existing entries were kept. Alias-only matches that would have copied another language's extensions (zsh and Octave) and XML's `.rs` are excluded, and the reasons are recorded in `extension_source.exclusions`. Categories for languages without an E2 profile are Linguist defaults, which is why many are `other`.
+
+## Detection accuracy
+
+[`detection-evaluation.json`](detection-evaluation.json) records `e2 evaluate-detection` run against Linguist's labelled `samples/` corpus at the same commit. That corpus has 1,919 files in 314 languages that map to E2. Files in 485 other Linguist languages that E2 does not list were skipped. The report stores file paths and outcomes only; the corpus itself is not redistributed, because its samples have mixed licences.
+
+| Outcome | Files |
+|---|---|
+| Correct, single candidate | 1,643 (85.6%) |
+| Ambiguous, label among candidates | 253 |
+| Ambiguous, label missing | 0 |
+| Wrong | 17 (0.9%) |
+| Unknown | 6 |
+
+When the detector names a single language, it is right 99.0% of the time, and the true label is among the candidates for 98.8% of files. The remaining errors are mostly label granularity: Linguist files re2c sources under C++, zsh scripts under Shell, and some PL/SQL and T-SQL samples contain only portable SQL. Shebang-only Scala scripts are reported as Bash.
+
+**Caveat.** Extensions and the corpus come from the same project, so extension recognition is partly circular. The meaningful part of the measurement is how content markers resolve ambiguous extensions. Rerun the command after changing `MARKERS` in `src/detect.rs` or the registry:
+
+```text
+e2 evaluate-detection --corpus <linguist>/samples --report languages/detection-evaluation.json --source <pinned samples URL>
+```
 - **Languages with no grammar in the pack.** These are listed in `no_grammar` (for example SMT-LIB, Octave, Chisel, Bluespec and JSON Schema) and stay at most *recognised* or *profiled*.
 
 ## Profiles

@@ -390,7 +390,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -3690,7 +3691,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -7800,7 +7802,8 @@
         "disaster-recovery-engineering-baseline",
         "disaster-recovery-engineering-edge-case",
         "disaster-recovery-engineering-tradeoff",
-        "disaster-recovery-engineering-recovery"
+        "disaster-recovery-engineering-recovery",
+        "disaster-recovery-engineering-untested-restore"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -7959,7 +7962,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8264,7 +8268,8 @@
         "privacy-engineering-dpdp-commencement-staging",
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
-        "privacy-engineering-uk-gdpr-duaa-dsar"
+        "privacy-engineering-uk-gdpr-duaa-dsar",
+        "privacy-engineering-uk-law-enforcement-logging"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8298,7 +8303,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8901,7 +8907,8 @@
         "disaster-recovery-engineering-baseline",
         "disaster-recovery-engineering-edge-case",
         "disaster-recovery-engineering-tradeoff",
-        "disaster-recovery-engineering-recovery"
+        "disaster-recovery-engineering-recovery",
+        "disaster-recovery-engineering-untested-restore"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -9060,7 +9067,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -9385,7 +9393,8 @@
         "privacy-engineering-dpdp-commencement-staging",
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
-        "privacy-engineering-uk-gdpr-duaa-dsar"
+        "privacy-engineering-uk-gdpr-duaa-dsar",
+        "privacy-engineering-uk-law-enforcement-logging"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -9417,7 +9426,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -10016,7 +10026,8 @@
         "disaster-recovery-engineering-baseline",
         "disaster-recovery-engineering-edge-case",
         "disaster-recovery-engineering-tradeoff",
-        "disaster-recovery-engineering-recovery"
+        "disaster-recovery-engineering-recovery",
+        "disaster-recovery-engineering-untested-restore"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -10153,7 +10164,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -15718,7 +15730,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -15745,7 +15758,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -15774,7 +15788,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -16070,7 +16085,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -16307,7 +16323,8 @@
       "scenarios": [
         "cloud-security-baseline",
         "cloud-security-edge-case",
-        "cloud-security-tradeoff"
+        "cloud-security-tradeoff",
+        "cloud-security-configuration-drift"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -16711,7 +16728,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17069,7 +17087,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17154,7 +17173,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17392,7 +17412,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17642,7 +17663,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17931,7 +17953,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18010,7 +18033,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18432,7 +18456,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18462,7 +18487,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18972,7 +18998,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19418,7 +19445,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19728,7 +19756,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19932,7 +19961,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19987,7 +20017,8 @@
         "web-application-security-edge-case",
         "web-application-security-tradeoff",
         "web-application-security-adversarial",
-        "web-application-security-pci-saq-a-scripts"
+        "web-application-security-pci-saq-a-scripts",
+        "web-application-security-ldap-template-injection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20256,7 +20287,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20538,7 +20570,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20662,7 +20695,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20712,7 +20746,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20790,7 +20825,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21258,7 +21294,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21360,7 +21397,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21441,7 +21479,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21662,7 +21701,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21787,7 +21827,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22093,7 +22134,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22151,7 +22193,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22221,7 +22264,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22725,7 +22769,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22971,7 +23016,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23106,7 +23152,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23160,7 +23207,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23212,7 +23260,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23358,7 +23407,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23480,7 +23530,8 @@
         "web-application-security-edge-case",
         "web-application-security-tradeoff",
         "web-application-security-adversarial",
-        "web-application-security-pci-saq-a-scripts"
+        "web-application-security-pci-saq-a-scripts",
+        "web-application-security-ldap-template-injection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23501,7 +23552,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24368,7 +24420,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24390,7 +24443,8 @@
         "web-application-security-edge-case",
         "web-application-security-tradeoff",
         "web-application-security-adversarial",
-        "web-application-security-pci-saq-a-scripts"
+        "web-application-security-pci-saq-a-scripts",
+        "web-application-security-ldap-template-injection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25107,7 +25161,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25263,7 +25318,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25494,7 +25550,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25638,7 +25695,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25913,7 +25971,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26032,7 +26091,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26880,7 +26940,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26932,7 +26993,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26984,7 +27046,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27009,7 +27072,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27068,7 +27132,8 @@
         "privacy-engineering-dpdp-commencement-staging",
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
-        "privacy-engineering-uk-gdpr-duaa-dsar"
+        "privacy-engineering-uk-gdpr-duaa-dsar",
+        "privacy-engineering-uk-law-enforcement-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27590,7 +27655,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27617,7 +27683,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28054,7 +28121,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28103,7 +28171,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28135,7 +28204,8 @@
         "privacy-engineering-dpdp-commencement-staging",
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
-        "privacy-engineering-uk-gdpr-duaa-dsar"
+        "privacy-engineering-uk-gdpr-duaa-dsar",
+        "privacy-engineering-uk-law-enforcement-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28618,7 +28688,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -29772,7 +29843,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -29953,7 +30025,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30057,7 +30130,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30167,7 +30241,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30506,7 +30581,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30811,7 +30887,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31015,7 +31092,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31177,7 +31255,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31282,7 +31361,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31409,7 +31489,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31693,7 +31774,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32215,7 +32297,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32369,7 +32452,8 @@
         "web-application-security-edge-case",
         "web-application-security-tradeoff",
         "web-application-security-adversarial",
-        "web-application-security-pci-saq-a-scripts"
+        "web-application-security-pci-saq-a-scripts",
+        "web-application-security-ldap-template-injection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32735,7 +32819,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32783,7 +32868,8 @@
         "threat-modeling-baseline",
         "threat-modeling-edge-case",
         "threat-modeling-tradeoff",
-        "threat-modeling-adversarial"
+        "threat-modeling-adversarial",
+        "threat-modeling-new-document-service"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33147,7 +33233,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33205,7 +33292,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33280,7 +33368,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33525,7 +33614,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33567,7 +33657,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33624,7 +33715,8 @@
         "threat-modeling-baseline",
         "threat-modeling-edge-case",
         "threat-modeling-tradeoff",
-        "threat-modeling-adversarial"
+        "threat-modeling-adversarial",
+        "threat-modeling-new-document-service"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34071,7 +34163,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34429,7 +34522,8 @@
         "privacy-engineering-dpdp-commencement-staging",
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
-        "privacy-engineering-uk-gdpr-duaa-dsar"
+        "privacy-engineering-uk-gdpr-duaa-dsar",
+        "privacy-engineering-uk-law-enforcement-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34631,7 +34725,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34657,7 +34752,8 @@
         "privacy-engineering-dpdp-commencement-staging",
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
-        "privacy-engineering-uk-gdpr-duaa-dsar"
+        "privacy-engineering-uk-gdpr-duaa-dsar",
+        "privacy-engineering-uk-law-enforcement-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -35386,7 +35482,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -35672,7 +35769,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -35746,7 +35844,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -35794,7 +35893,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36014,7 +36114,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36225,7 +36326,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36598,7 +36700,8 @@
       "scenarios": [
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
-        "dependency-engineering-tradeoff"
+        "dependency-engineering-tradeoff",
+        "dependency-engineering-undocumented-dependencies"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36685,7 +36788,8 @@
         "threat-modeling-baseline",
         "threat-modeling-edge-case",
         "threat-modeling-tradeoff",
-        "threat-modeling-adversarial"
+        "threat-modeling-adversarial",
+        "threat-modeling-new-document-service"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36945,7 +37049,8 @@
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
         "observability-engineering-tradeoff",
-        "observability-engineering-cert-in-logging"
+        "observability-engineering-cert-in-logging",
+        "observability-engineering-security-event-logging"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -37702,7 +37807,8 @@
         "threat-modeling-baseline",
         "threat-modeling-edge-case",
         "threat-modeling-tradeoff",
-        "threat-modeling-adversarial"
+        "threat-modeling-adversarial",
+        "threat-modeling-new-document-service"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -37926,7 +38032,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -37948,7 +38055,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -38235,7 +38343,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -38263,7 +38372,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39518,7 +39628,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39691,7 +39802,8 @@
         "software-design-baseline",
         "software-design-edge-case",
         "software-design-tradeoff",
-        "software-design-dry-misapplied"
+        "software-design-dry-misapplied",
+        "software-design-substitutability-contract"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39758,7 +39870,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39782,7 +39895,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39835,7 +39949,8 @@
         "testing-engineering-baseline",
         "testing-engineering-edge-case",
         "testing-engineering-tradeoff",
-        "testing-engineering-coverage-mandate-flaky"
+        "testing-engineering-coverage-mandate-flaky",
+        "testing-engineering-refund-logic-tests"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39935,7 +40050,8 @@
         "threat-modeling-baseline",
         "threat-modeling-edge-case",
         "threat-modeling-tradeoff",
-        "threat-modeling-adversarial"
+        "threat-modeling-adversarial",
+        "threat-modeling-new-document-service"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -40075,7 +40191,8 @@
         "accessibility-engineering-edge-case",
         "accessibility-engineering-tradeoff",
         "accessibility-engineering-wcag-22-claims",
-        "accessibility-engineering-multi-jurisdiction-law"
+        "accessibility-engineering-multi-jurisdiction-law",
+        "accessibility-engineering-video-kiosk-en301549"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"

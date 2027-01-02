@@ -46,7 +46,7 @@ Current inventory, generated from repository contents and checked by `e2 validat
 | Skills | 210 |
 | Specialist technology skills | 28 |
 | Skill reference files | 446 |
-| Evaluation scenarios | 728 |
+| Evaluation scenarios | 738 |
 | Registered sources | 814 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
