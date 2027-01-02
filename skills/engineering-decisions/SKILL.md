@@ -39,7 +39,7 @@ Covers framing, option generation, gating, scoring, risk evaluation, uncertainty
 2. Classify reversibility and stakes; set the depth of analysis accordingly (a two-way door may need one paragraph; a one-way door may need prototypes and review).
 3. List mandatory gates and weighted criteria derived from requirements and quality-attribute priorities; agree weights before scoring options.
 4. Generate at least three options, including "keep the current state" and the simplest viable option.
-5. Eliminate options failing any gate; record why.
+5. Eliminate options failing any gate; record why. For technology choices, check existing capability first and apply the adoption gates; see [technology selection](references/technology-selection.md).
 6. Gather proportionate evidence for the remaining options: prototypes, benchmarks, reference checks, cost estimates; mark each score as measured, estimated or assumed.
 7. Score with the matrix and run sensitivity analysis; see [decision tools](references/decision-tools.md).
 8. Evaluate risks per option (likelihood, impact, detectability, treatment); for uncertain outcomes compute expected value and ask whether more information would change the choice.
@@ -144,6 +144,7 @@ A decision record with framing, gates, options, scores with basis, sensitivity r
 This skill is the arbitration point when other skills' recommendations conflict: record which constraint or priority decided the outcome.
 
 ## Reference files
+- [Technology selection](references/technology-selection.md) - contextual "best", reuse before adoption, candidates from primary sources, hard filters through the adoption gates, evidence-backed comparison, time-boxed trials and a worked type-checker selection method.
 - [Decision tools](references/decision-tools.md) - gated weighted matrix with sensitivity analysis, expected value and value of information, reversibility classification, pre-mortem facilitation script and decision-record lifecycle, with runnable code.
 
 ## Agent conduct and safety

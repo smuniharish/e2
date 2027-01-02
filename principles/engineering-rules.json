@@ -10100,6 +10100,182 @@
       ],
       "version": "1.0.0",
       "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-048",
+      "name": "Pre-adoption gates with evidence-derived decisions",
+      "category": "security",
+      "principles": [
+        "security-at-trust-boundaries",
+        "evidence-before-claims",
+        "minimum-sufficient-complexity"
+      ],
+      "description": "Before a dependency, tool, CI action, plugin, MCP server, model or service is adopted, it passes the gates in intelligence/adoption-gates.json with dated evidence per gate, and its decision state (approved, conditional, rejected or insufficient-evidence) is derived from those results rather than asserted. A critical failure rejects it regardless of features; only a named human with authority may grant a time-limited exception with compensating controls. Post-adoption verification and monitoring triggers are recorded with the decision.",
+      "level": "mandatory",
+      "severity": "high",
+      "applies_when": [
+        "a new third-party component is proposed for a project, including development, build and CI-only components",
+        "an adopted component changes publisher, repository, licence or major version"
+      ],
+      "not_applicable_when": [
+        "the capability is provided by the language standard library or platform already in use",
+        "a throwaway spike that never reaches a shared branch or build"
+      ],
+      "misapplication": "Treating a registry listing, star count or clean vulnerability scan as approval, or letting an AI assistant mark a component approved. Running the full gate set for a patch update of an already-assessed component wastes effort; reassess the gates the change affects.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Check necessity first: the platform, standard library or an existing dependency may already provide the capability.",
+        "Verify identity from the official registry and the repository back-link, not from search results or README text.",
+        "Record unknown instead of pass when evidence is missing; unknown on a critical gate means insufficient evidence.",
+        "Keep conditions concrete (for example: lockfile-only builds, no secrets in jobs that run build scripts)."
+      ],
+      "language_notes": {
+        "rust": "build.rs scripts and procedural macros run at build time; cargo metadata lists them, and crates.io trusted publishing records provenance for crates that use it.",
+        "typescript": "npm lifecycle scripts run at install time; npm provenance attestations link packages to their build.",
+        "python": "sdists may execute build backends; prefer wheels and check PyPI trusted-publisher attestations."
+      },
+      "verification": {
+        "method": "review",
+        "how": "e2 validate intelligence checks every decision record: all gates present, evidence dated, state no more permissive than the gate results, conditional records list conditions, exceptions complete, unexpired and approved by a person.",
+        "evidence": "Decision records under intelligence/decisions/ and the validator output."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "dependency-engineering",
+        "software-supply-chain-security",
+        "latest-compatible-dependencies",
+        "engineering-decisions",
+        "agent-engineering",
+        "llm-agent-security",
+        "api-engineering",
+        "vulnerability-management"
+      ],
+      "sources": [
+        "osv-database",
+        "openssf-scorecard",
+        "slsa",
+        "crates-io-trusted-publishing",
+        "cargo-deny-docs",
+        "mcp-security-best-practices",
+        "nist-ssdf"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-MSI-003",
+      "name": "Reuse a mature capability before building one",
+      "category": "minimum-sufficient-implementation",
+      "principles": [
+        "minimum-sufficient-complexity",
+        "evidence-before-claims"
+      ],
+      "description": "When a requirement needs a capability that the platform, an existing dependency, a maintained library, an official SDK or a managed service already provides, reuse it unless a recorded reason (unmet requirement, failed adoption gate, unacceptable cost or lock-in) justifies custom implementation. Reuse never bypasses the adoption gates, and adding a new component is itself a cost.",
+      "level": "recommended",
+      "severity": "medium",
+      "applies_when": [
+        "a requirement calls for parsing, cryptography, protocol handling, authentication, date and time, concurrency primitives, serialisation or another capability with mature implementations",
+        "an integration with an external system is designed"
+      ],
+      "not_applicable_when": [
+        "the capability is a few lines of straightforward code that a dependency would not make safer",
+        "every candidate failed the adoption gates and the reason is recorded"
+      ],
+      "misapplication": "Adding a large framework or service for a small need, or treating 'a library exists' as a reason to skip the necessity gate. Reimplementing cryptography, parsers or protocols to avoid a dependency is the opposite failure.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Search the platform and existing dependency graph before proposing a new component.",
+        "Compare realistic alternatives, including doing nothing new, and record why each was rejected.",
+        "Record the reason when custom code is chosen, so later reviewers can revisit it when the ecosystem changes."
+      ],
+      "verification": {
+        "method": "review",
+        "how": "Design or code review checks that new custom implementations of common capabilities cite a recorded reason, and that new components have a decision record.",
+        "evidence": "Decision records with alternatives and rejection reasons; review comments."
+      },
+      "exception_policy": "waivable-with-justification",
+      "skills": [
+        "engineering-decisions",
+        "dependency-engineering",
+        "software-design",
+        "architecture-engineering",
+        "api-engineering"
+      ],
+      "sources": [
+        "fowler-yagni",
+        "ousterhout-software-design",
+        "google-engineering-practices"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-TV-023",
+      "name": "Minimum sufficient quality pipeline",
+      "category": "testing",
+      "principles": [
+        "minimum-sufficient-complexity",
+        "evidence-before-claims"
+      ],
+      "description": "A project's quality pipeline contains the baseline controls plus the risk-triggered controls whose risks are present (intelligence/quality-controls.json), with omitted and optional controls justified. Controls that add cost without additional assurance, such as overlapping linters or tests of framework behaviour, are removed.",
+      "level": "recommended",
+      "severity": "medium",
+      "applies_when": [
+        "a project's CI, test or review pipeline is set up or substantially changed",
+        "a new risk appears, such as untrusted input, a public contract or performance requirements"
+      ],
+      "not_applicable_when": [
+        "a throwaway prototype that will not be maintained or deployed"
+      ],
+      "misapplication": "Adopting every listed control regardless of risk, or treating a passing pipeline as proof of correctness. Dropping a required control because it is slow instead of scoping it (for example incremental mutation testing on critical paths).",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Declare project traits and derive the plan with e2 quality-plan; record traits deliberately not claimed.",
+        "Prefer one tool per concern; add a second only for assurance the first does not provide.",
+        "Revisit the plan when traits change."
+      ],
+      "verification": {
+        "method": "review",
+        "how": "Compare the CI pipeline with the quality plan for the declared profile; each required control is present or has a recorded exception.",
+        "evidence": "Project profile, quality plan output and CI configuration."
+      },
+      "exception_policy": "waivable-with-justification",
+      "skills": [
+        "quality-engineering",
+        "testing-engineering",
+        "engineering-foundations"
+      ],
+      "sources": [
+        "istqb-ctfl-syllabus",
+        "google-engineering-practices",
+        "dora-research"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
     }
   ]
 }

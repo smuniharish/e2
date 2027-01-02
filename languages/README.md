@@ -2,23 +2,28 @@
 
 E2 recognises hundreds of languages without writing a shallow skill for each one. [`registry.json`](registry.json) separates three things:
 - **Recognition:** names, aliases, extensions and filenames.
-- **Parsing:** a pinned Tree-sitter grammar.
+- **Grammar registration:** a pinned Tree-sitter grammar in the language pack. E2 records it for recognition and provenance; registration alone does not mean E2 parses or analyses that language.
 - **Engineering depth:** a profile, a recorded toolchain and specialist skills.
 
 ```mermaid
 flowchart LR
-    R[recognised<br/>id, aliases, extensions] --> P[parsed<br/>pinned grammar]
+    R[recognised<br/>id, aliases, extensions] --> P[grammar-registered<br/>pinned grammar]
     P --> F[profiled<br/>baseline profile]
     F --> T[tool-aware<br/>formatter or linter, tests,<br/>package or build, compiler]
-    T --> S[specialist<br/>skill names the language]
-    S --> E[evaluated<br/>successful recorded run<br/>of a tagged scenario]
+    T --> S[specialist<br/>validated specialist_evidence]
+    S --> E[evaluated<br/>successful recorded run<br/>bound to current skill content]
 ```
 
 **Parser availability is not expertise.** Maturity is computed from evidence by `e2 validate languages`, and the declared value must equal the computed one:
-- A language with a grammar but no profile is only *parsed*.
-- *Specialist* requires an E2 skill that declares the language in its description or discusses it at least three times; a passing mention does not count.
+- A language with a grammar but no profile is only *grammar-registered*. This level was called `parsed` before 2027-01; it was renamed because E2 does not parse code with these grammars.
+- *Specialist* requires at least one validated `specialist_evidence` entry that names a file inside a listed specialist skill:
+  - `skill-scope`: the skill's `SKILL.md` description names the language;
+  - `reference`: a `references/` file whose title names the language and has at least 400 words;
+  - `section`: a level-2 or level-3 heading naming the language with at least 300 words beneath it.
+
+  `interop` entries record guidance that covers only a language boundary (for example Zig, Nim, Crystal and D through the C ABI, or Objective-C from Swift). They are validated but never make a language specialist. Mention counts no longer count as evidence.
 - *Evaluated* requires more than a scenario definition. A recorded run (`evaluations/<run>/results.json`) of a scenario tagged with the language must be bound to the specialist skill (`metadata.skill_version` starts with `<skill>@`) and meet the rubric success criterion: treatment condition, complete run metadata, no hard-gate failure and every outcome dimension at least 3. Baseline, failed or low-scoring runs do not count.
-- Six languages are currently *evaluated* (Rust, Java, Go, TypeScript, C and C#) from [languages-2027-01](../evaluations/languages-2027-01.md). `evaluated` means a specialist skill produced a passing treatment run; it does not mean the skill beat the baseline, which is reported separately in that write-up. Run-level currency is not checked automatically, because `skill_version` records a run label rather than a reproducible content hash; re-run evaluations after material skill changes.
+- Six languages are currently *evaluated* (Rust, Java, Go, TypeScript, C and C#) from [languages-2027-01](../evaluations/languages-2027-01.md). `evaluated` means a specialist skill produced a passing treatment run; it does not mean the skill beat the baseline, which is reported separately in that write-up. Run-level currency is checked: run metadata records `skill_content_sha256`, a SHA-256 over the skill's `SKILL.md` and `references/*.md` (LF-normalised; see `skill_content_hash` in `src/governance.rs`). If the skill changes, the run no longer counts and `validate languages` reports the evaluation as stale until it is re-run. For the two 2027-01 runs, the hash was derived afterwards from the git tree at each run's recorded `source_version`, not captured at run time.
 
 ## Sources and provenance
 
@@ -68,6 +73,6 @@ Profiles are baseline guidance. Specialist skills, such as [python-engineering](
 
 ## Known gaps
 
-- **Evaluation is thin.** Six languages are `evaluated`: Rust, Java, Go, TypeScript, C and C#. Each rests on one scenario with three blind-judged treatment runs in [languages-2027-01](../evaluations/languages-2027-01.md). The scenarios were not held out, the judges are AI, and TypeScript and Java showed no improvement over baseline. The other 25 specialist languages have no recorded run.
-- **Shallow coverage remains** for Zig, Nim, Crystal and D (C-ABI interop reference only) and for zsh, fish and AWK (baseline profiles). See [`../audit/technology-coverage.json`](../audit/technology-coverage.json).
+- **Evaluation is thin.** Six languages are `evaluated`: Rust, Java, Go, TypeScript, C and C#. Each rests on one scenario with three blind-judged treatment runs in [languages-2027-01](../evaluations/languages-2027-01.md). The scenarios were not held out, the judges are AI, and TypeScript and Java showed no improvement over baseline. The other 19 specialist languages have no recorded run.
+- **Shallow coverage remains** for Zig, Nim, Crystal, D and Objective-C (interop guidance only, so they are `tool-aware`), JavaScript (covered only through TypeScript and Node.js guidance, with no JavaScript-titled skill, reference or section, so it is `tool-aware`), and zsh, fish and AWK (baseline profiles). See [`../audit/technology-coverage.json`](../audit/technology-coverage.json).
 - **Human review needed** for language profiles, toolchain facts and grammar licence assessments.

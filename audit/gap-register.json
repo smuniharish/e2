@@ -638,6 +638,110 @@
       "verification": "A controlled-maturity language run with expert review recorded.",
       "status": "open",
       "evidence": "evaluations/languages-2027-01.md: treatment 3.46 vs baseline 3.28 over 18 runs each; 18/18 treatment runs passed; judge-found factual errors 9 vs 19."
+    },
+    {
+      "id": "GAP-064",
+      "area": "cli",
+      "severity": "high",
+      "issue": "export wrote directly into the destination: a failure part-way left a mix of old and new skills, and a symlink planted in the shared _e2 bundle or a destination component could redirect writes.",
+      "correction": "Stage the whole export, verify the staged tree (no unexpected links, paths inside the stage, SKILL.md present), then swap targets in with backup and rollback; create files with create_new and refuse symlinked components.",
+      "verification": "Integration tests failed_overwrite_export_leaves_existing_skills_intact and exporter_refuses_symlink_nested_inside_shared_bundle; CI export smoke tests.",
+      "status": "done",
+      "evidence": "src/export.rs stage_and_commit, verify_stage and commit; both tests pass."
+    },
+    {
+      "id": "GAP-065",
+      "area": "evaluation",
+      "severity": "high",
+      "issue": "The scorer counted duplicated run records as extra repetitions and accepted non-string metadata, which could inflate maturity.",
+      "correction": "Count repetitions by distinct run_id, require string metadata, and make validate evaluations check every recorded results.json against defined scenarios, unique run IDs and genuinely held-out run-local scenarios.",
+      "verification": "Integration tests scorer_rejects_duplicate_runs_and_non_string_metadata and recorded_runs_must_bind_to_defined_and_genuinely_held_out_scenarios.",
+      "status": "done",
+      "evidence": "src/score.rs and src/checks.rs recorded_run_errors; tests pass."
+    },
+    {
+      "id": "GAP-066",
+      "area": "cli",
+      "severity": "medium",
+      "issue": "--timeout accepted NaN, infinity and out-of-range values; Duration::from_secs_f64 panics on non-finite input. --workers had no bound.",
+      "correction": "Parse --timeout as a finite number in (0, 120] and --workers in 1-8 at the command line, and re-check in library entry points.",
+      "verification": "Integration test network_settings_reject_non_finite_and_out_of_range_values.",
+      "status": "done",
+      "evidence": "src/sources.rs parse_timeout, valid_timeout and the workers parser; test passes."
+    },
+    {
+      "id": "GAP-067",
+      "area": "languages",
+      "severity": "high",
+      "issue": "Language maturity overstated evidence: a language counted as specialist when any skill mentioned it (including C-ABI interop notes), and evaluated runs were not bound to the skill content they measured.",
+      "correction": "Require specialist_evidence entries (skill, kind, heading) that resolve to real sections; interop-only evidence cannot make a specialist; evaluated requires a successful run whose skill_content_sha256 matches the current skill content. Rename parsed to grammar-registered.",
+      "verification": "validate languages recomputes maturity; unit test interop_and_invalid_evidence_do_not_make_a_specialist.",
+      "status": "done",
+      "evidence": "languages/registry.json: grammar-registered 499, profiled 55, tool-aware 15, specialist 19, evaluated 6; zig, nim, crystal, d, objective-c and javascript demoted to tool-aware."
+    },
+    {
+      "id": "GAP-068",
+      "area": "engineering-intelligence",
+      "severity": "high",
+      "issue": "E2 had no machine-checked model for technology adoption: no pre-adoption gates, no decision states, no record of alternatives, and nothing prevented an AI assessment from claiming approval.",
+      "correction": "Add intelligence/ (adoption gates, quality controls with applicability tiers, integration and MCP assessment dimensions, decision records), validate intelligence (derived states, human-only approval and exceptions, evidence dating, rule, skill, source and toolchain references) and e2 quality-plan; rules ENG-SEC-048, ENG-MSI-003 and ENG-TV-023; skill references and 8 scenarios.",
+      "verification": "cargo test (intelligence unit tests and quality_plan_derives_controls_from_the_profile); e2 validate intelligence.",
+      "status": "done",
+      "evidence": "validate intelligence: 14 gates, 36 quality controls, 11 integration options, 5 decision records (all conditional)."
+    },
+    {
+      "id": "GAP-069",
+      "area": "supply-chain",
+      "severity": "medium",
+      "issue": "E2's own dependency decisions are conditional: clap, regex, serde_json and ureq have no trusted-publishing provenance, and build scripts and procedural macros in four of the five dependency graphs (including aws-lc-sys native compilation under ureq) have not been reviewed. No human has reviewed the decision records.",
+      "correction": "A maintainer reviews the records and the build-time code that runs in CI (or restricts it further), and records human_review; reassess by 2027-04-02 or on any monitoring trigger.",
+      "verification": "human_review.status reviewed in every intelligence/decisions record, with the build-time-execution gate result updated from evidence.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-070",
+      "area": "supply-chain",
+      "severity": "low",
+      "issue": "Cargo.toml declares no rust-version. sha2 0.11.3 requires Rust 1.88, so older toolchains fail with a dependency error rather than a clear minimum-version message.",
+      "correction": "Verify the build on the intended minimum toolchain and declare rust-version, or document that only current stable is supported.",
+      "verification": "CI job on the declared minimum toolchain, or documentation of the support policy.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-071",
+      "area": "supply-chain",
+      "severity": "low",
+      "issue": "Locked versions trail crates.io: serde_json 1.0.157 (1.0.158 available) and ureq 3.6.0 (3.6.1 available) on 2027-01-02.",
+      "correction": "Review changelogs and advisories, upgrade with tests and update the decision records; do not auto-merge.",
+      "verification": "Cargo.lock at the reviewed versions with post_adoption evidence updated.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-072",
+      "area": "testing",
+      "severity": "medium",
+      "issue": "E2's own quality plan (intelligence/profiles/e2.json) requires property-based tests and fuzzing for its Markdown, YAML-layout and JSON parsing, fault-injection tests for the optional network checks and compatibility checks for its CLI contract; none exists.",
+      "correction": "Add property-based tests for link and front-matter parsing and for maturity computation, a fuzz target for the Markdown and registry parsers, fault injection for network checks, and CLI contract tests for exit codes.",
+      "verification": "Tests present and run in CI; quality plan shows no missing required control.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-073",
+      "area": "languages",
+      "severity": "medium",
+      "issue": "JavaScript has no dedicated specialist surface; guidance lives in typescript-engineering and frontend or backend skills, so it is tool-aware only.",
+      "correction": "Add a JavaScript section or reference with its own evidence (runtime differences, module systems, typing via JSDoc or TypeScript checking) and record it as specialist_evidence.",
+      "verification": "validate languages computes javascript as specialist from resolvable evidence.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-074",
+      "area": "engineering-intelligence",
+      "severity": "medium",
+      "issue": "The adoption gates, quality controls, integration dimensions and the three new rules were authored by an AI assistant from registered sources and have not been reviewed by independent security or quality experts.",
+      "correction": "Expert review of intelligence/*.json and ENG-SEC-048, ENG-MSI-003 and ENG-TV-023; record outcomes in review metadata.",
+      "verification": "Review records naming reviewers and dates.",
+      "status": "open"
     }
   ]
 }

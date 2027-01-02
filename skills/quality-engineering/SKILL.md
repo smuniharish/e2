@@ -132,6 +132,7 @@ Escalate when quality targets conflict with dates or budget, when critical escap
 Quality plan or report: selected characteristics with measurable requirements, risk analysis, test strategy by level with entry and exit criteria, gates, defect taxonomy, metric set with definitions and pitfalls, escape analysis findings, improvement actions with owners, current status against objectives and limitations.
 
 ## Reference files
+- [Quality pipeline tiers](references/quality-pipeline-tiers.md) - baseline, risk-triggered, recommended and optional controls derived from project traits with `e2 quality-plan`, removing controls that add cost without assurance, and keeping expensive controls affordable.
 - [Defect taxonomy and escape analysis](references/defect-taxonomy-and-escape-analysis.md) - orthogonal defect attributes, reading distributions, an executed phase-containment calculation, escape analysis procedure and cost of quality.
 - [Quality metrics and their pitfalls](references/quality-metrics-and-pitfalls.md) - metric catalogue with definitions, failure modes and safer alternatives; test strategy across levels; quality gates.
 - [Completion-claim audit](references/completion-claim-audit.md) - false-green patterns (steps that cannot fail, skipped suites, self-mocking tests, silent fallbacks), per-outcome evidence grading and reporting with counts and denominators.

@@ -1417,6 +1417,10 @@ pub fn check_freshness(
     timeout: f64,
     report_path: Option<&Path>,
 ) -> bool {
+    if network && let Some(error) = crate::sources::network_settings_error(timeout, 1) {
+        println!("ERROR: {error}");
+        return false;
+    }
     let (errors, _, _) = freshness_errors(root);
     if !report(&errors, "FAIL") {
         return false;
@@ -2074,6 +2078,25 @@ pub fn content_hash(path: &Path) -> Option<String> {
     let text = read(path).ok()?;
     Some(
         Sha256::digest(text.as_bytes())
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect(),
+    )
+}
+
+/// Canonical content identity of a skill: SHA-256 of a manifest with one `<sha256>  <path>` line
+/// per file of [`skill_review_files`] (sorted, LF-normalised), as `sha256sum` would print it.
+/// Evaluation runs record it so evidence can be checked against the skill content it measured.
+pub fn skill_content_hash(root: &Path, skill: &str) -> Option<String> {
+    use sha2::{Digest, Sha256};
+    let mut files = skill_review_files(root, skill);
+    files.sort();
+    let mut manifest = String::new();
+    for f in &files {
+        manifest.push_str(&format!("{}  {f}\n", content_hash(&root.join(f))?));
+    }
+    Some(
+        Sha256::digest(manifest.as_bytes())
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect(),

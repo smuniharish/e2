@@ -14,6 +14,7 @@ E2 covers engineering and the work around it: product, marketing, sales, custome
 
 - It works out what kind of task it has before it starts changing anything.
 - It applies only the guidance relevant to your project, not everything at once.
+- It looks for a maintained library, service or existing capability before building one, and checks a new dependency's identity, advisories, provenance and licence before adopting it. It never records its own assessment as an approval.
 - It suggests specialist agents only when the work genuinely splits into independent parts, and it stays responsible for the end result.
 - It asks before doing anything destructive, costly, privileged or externally visible.
 - It reports the tests, scans and reviews it actually ran, and says what it couldn't check.
@@ -37,6 +38,7 @@ Prefer to script it? See the [install guide](adapters/README.md). Agents discove
 | **Skills** | Engineering, security, cloud, data, AI/ML, product, marketing, sales, customer, finance, people, operations and governance, with specialist skills for the deep technical work, including Java, Go, C/C++, .NET, GCP, MongoDB, MySQL, Redis, Cassandra/DynamoDB, Kafka and Spark |
 | **Playbooks** | End-to-end processes such as idea-to-launch, incident-to-restoration, lead-to-cash and procure-to-pay |
 | **Sector packs** | Industry guidance from software/SaaS and banking to healthcare, automotive and public sector |
+| **Engineering intelligence** | [Pre-adoption gates, decision records and a tiered quality-control catalogue](intelligence/README.md). `e2 quality-plan --profile <file>` derives the minimum sufficient quality pipeline for a project and explains what it leaves out |
 
 Current inventory, generated from repository contents and checked by `e2 validate docs`:
 
@@ -45,9 +47,9 @@ Current inventory, generated from repository contents and checked by `e2 validat
 |---|---:|
 | Skills | 210 |
 | Specialist technology skills | 28 |
-| Skill reference files | 446 |
-| Evaluation scenarios | 740 |
-| Registered sources | 819 |
+| Skill reference files | 450 |
+| Evaluation scenarios | 748 |
+| Registered sources | 826 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
 | External per-file audit records | 3107 |

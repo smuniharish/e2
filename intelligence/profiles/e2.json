@@ -1,0 +1,28 @@
+{
+ "project": "e2",
+ "languages": [
+  "rust"
+ ],
+ "traits": [
+  "third_party_dependencies",
+  "untrusted_input",
+  "parses_complex_formats",
+  "public_contract",
+  "external_integrations",
+  "long_lived"
+ ],
+ "rationale": {
+  "third_party_dependencies": "Five direct crates.io dependencies, 117 packages in the resolved graph.",
+  "untrusted_input": "Validates and exports repository content that contributors and third-party sources supply; reads HTTP responses in --network checks.",
+  "parses_complex_formats": "Parses Markdown front matter, links and fences, a flat YAML registry layout and JSON registries.",
+  "public_contract": "The e2 CLI, its exit codes and the exported skill layouts are used by people and CI pipelines.",
+  "external_integrations": "Optional HTTP and git ls-remote checks against registered sources.",
+  "long_lived": "Maintained knowledge system with a changelog and repeated audits."
+ },
+ "not_claimed": {
+  "releases_artifacts": "No binaries or packages are published; users build from source.",
+  "networked_service": "A CLI, not a service.",
+  "shared_mutable_state": "Export uses scoped threads over independent files only.",
+  "performance_requirements": "No latency or throughput requirement is stated."
+ }
+}

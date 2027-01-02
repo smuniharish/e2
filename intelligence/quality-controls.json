@@ -1,0 +1,764 @@
+{
+ "schema_version": 1,
+ "description": "Quality controls with applicability tiers. `e2 quality-plan --profile <file>` selects the minimum sufficient pipeline: baseline controls always, risk-triggered and recommended controls only when a profile trait triggers them, and optional controls only as suggestions. Tool candidates come from languages/registry.json toolchains, so this file names no tools. Select a tool with a decision record in intelligence/decisions when the choice is significant.",
+ "tiers": {
+  "baseline": "Fundamental controls expected for every software project.",
+  "recommended": "Valuable when a listed trait applies; skipping needs a reason in review.",
+  "risk-triggered": "Required when a listed trait applies, because the risk it controls is present.",
+  "optional": "Useful with a clear justification; never required by E2."
+ },
+ "trigger_syntax": "Each entry in triggers is a trait name or traits joined by '+', which all must hold. A control applies when any entry holds.",
+ "traits": {
+  "third_party_dependencies": "Consumes third-party packages, images, actions or SDKs.",
+  "untrusted_input": "Accepts input from users, networks, files or other systems it does not control.",
+  "parses_complex_formats": "Parses, decodes or deserialises non-trivial formats (file formats, protocols, query languages).",
+  "public_contract": "Publishes an API, library, CLI, schema or event contract used by others.",
+  "independent_deployables": "Has parties that deploy independently and depend on each other's contracts.",
+  "persistent_data": "Owns a database, schema, files or other state that must survive releases.",
+  "external_integrations": "Calls external APIs, services, plugins or MCP servers.",
+  "shared_mutable_state": "Shares mutable state across threads, tasks, processes or nodes.",
+  "performance_requirements": "Has stated latency, throughput, memory or cost requirements.",
+  "networked_service": "Runs as a long-lived service receiving requests.",
+  "user_interface": "Has a user interface used by people.",
+  "critical_logic": "Contains logic where a wrong result causes safety, financial, security or legal harm.",
+  "distributed": "Spans several processes or nodes that fail independently.",
+  "releases_artifacts": "Publishes packages, binaries, images or other artifacts consumed by others.",
+  "replaces_existing_implementation": "Rewrites, ports or migrates an implementation whose behaviour must be preserved.",
+  "ai_model": "Ships or depends on a trained model whose behaviour is statistical.",
+  "long_lived": "Is expected to be maintained for more than about a year or by changing people."
+ },
+ "controls": [
+  {
+   "id": "formatting",
+   "name": "Automated formatting",
+   "category": "formatting",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [
+    "formatter"
+   ],
+   "rules": [],
+   "skills": [
+    "clean-code"
+   ],
+   "value": "Removes style debate and diff noise; cheap to run on save and in CI.",
+   "cost": "Very low once configured; one-time reformat commit.",
+   "limitation": "Says nothing about correctness."
+  },
+  {
+   "id": "linting",
+   "name": "Linting for correctness and suspicious patterns",
+   "category": "static-analysis",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [
+    "linter"
+   ],
+   "rules": [
+    "ENG-CC-008"
+   ],
+   "skills": [
+    "clean-code",
+    "code-review"
+   ],
+   "value": "Catches defect-prone patterns before review or tests.",
+   "cost": "Low; tune rules to avoid noise that teaches people to ignore findings.",
+   "limitation": "Overlapping linters add noise without assurance; keep one per concern."
+  },
+  {
+   "id": "type-checking",
+   "name": "Type checking",
+   "category": "static-analysis",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [
+    "type_checker"
+   ],
+   "rules": [],
+   "skills": [
+    "software-design"
+   ],
+   "value": "Prevents whole classes of runtime defects in languages with a type checker.",
+   "cost": "Low to medium; gradual adoption for existing untyped code.",
+   "limitation": "Passing type checks is not program correctness; dynamic boundaries still need runtime validation."
+  },
+  {
+   "id": "unit-tests",
+   "name": "Unit tests for non-trivial logic",
+   "category": "testing",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [
+    "test"
+   ],
+   "rules": [
+    "ENG-TV-001",
+    "ENG-TV-009",
+    "ENG-TV-010",
+    "ENG-TV-014",
+    "ENG-TV-015",
+    "ENG-TV-016"
+   ],
+   "skills": [
+    "testing-engineering"
+   ],
+   "value": "Fast, local evidence that logic meets its contract, including boundaries and error paths.",
+   "cost": "Low per test; grows with brittle, implementation-coupled tests.",
+   "limitation": "Tests only cover the cases someone thought of."
+  },
+  {
+   "id": "regression-tests",
+   "name": "Regression test for every fixed defect",
+   "category": "testing",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [
+    "test"
+   ],
+   "rules": [
+    "ENG-TV-008"
+   ],
+   "skills": [
+    "testing-engineering",
+    "debugging"
+   ],
+   "value": "Stops fixed defects from returning.",
+   "cost": "Low.",
+   "limitation": "Only protects against known defects."
+  },
+  {
+   "id": "build-verification",
+   "name": "Clean build from a locked dependency set in CI",
+   "category": "build",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [
+    "build_system",
+    "package_manager"
+   ],
+   "rules": [
+    "ENG-SEC-025"
+   ],
+   "skills": [
+    "devops-delivery",
+    "dependency-engineering"
+   ],
+   "value": "Proves the committed state builds without local state; lockfiles make builds repeatable.",
+   "cost": "Low.",
+   "limitation": "A green build proves compilation and the tests that ran, not behaviour in production."
+  },
+  {
+   "id": "dependency-adoption-review",
+   "name": "Pre-adoption dependency review",
+   "category": "supply-chain",
+   "tier": "risk-triggered",
+   "triggers": [
+    "third_party_dependencies"
+   ],
+   "toolchain_keys": [
+    "package_manager"
+   ],
+   "rules": [
+    "ENG-SEC-024"
+   ],
+   "skills": [
+    "dependency-engineering",
+    "software-supply-chain-security"
+   ],
+   "value": "Stops unsuitable, vulnerable or impostor packages before they enter the lockfile, when removal is cheapest.",
+   "cost": "Minutes per new dependency with intelligence/adoption-gates.json; longer for packages with build-time code or network access.",
+   "limitation": "Records the evidence available on the assessment date; it does not make a package safe and must be repeated when monitoring triggers fire."
+  },
+  {
+   "id": "dependency-scanning",
+   "name": "Dependency vulnerability and licence scanning",
+   "category": "supply-chain",
+   "tier": "risk-triggered",
+   "triggers": [
+    "third_party_dependencies"
+   ],
+   "toolchain_keys": [
+    "security"
+   ],
+   "rules": [
+    "ENG-SEC-024",
+    "ENG-DM-010"
+   ],
+   "skills": [
+    "dependency-engineering",
+    "software-supply-chain-security",
+    "vulnerability-management"
+   ],
+   "value": "Surfaces known advisories and licence conflicts in direct and transitive dependencies.",
+   "cost": "Low; triage time for findings.",
+   "limitation": "Known issues only; a clean scan is not proof of safety."
+  },
+  {
+   "id": "secret-scanning",
+   "name": "Secret scanning",
+   "category": "security",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-SEC-011"
+   ],
+   "skills": [
+    "secrets-management"
+   ],
+   "value": "Prevents committed credentials, the cheapest breach to prevent.",
+   "cost": "Low.",
+   "limitation": "Pattern-based; custom secret formats need rules."
+  },
+  {
+   "id": "code-review",
+   "name": "Human or independent review of changes",
+   "category": "review",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-DM-012"
+   ],
+   "skills": [
+    "code-review"
+   ],
+   "value": "Catches design, requirement and maintainability issues tools cannot see.",
+   "cost": "Reviewer time; slows delivery if queues grow.",
+   "limitation": "Review quality varies; it complements, not replaces, automated checks."
+  },
+  {
+   "id": "documentation",
+   "name": "README, changelog and docs that change with behaviour",
+   "category": "documentation",
+   "tier": "baseline",
+   "triggers": [],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-DM-012",
+    "ENG-DM-010"
+   ],
+   "skills": [
+    "knowledge-management"
+   ],
+   "value": "Prevents documentation drift and onboarding cost.",
+   "cost": "Low when done with the change.",
+   "limitation": "Docs are only as current as the discipline that maintains them."
+  },
+  {
+   "id": "integration-tests",
+   "name": "Integration tests against real boundaries",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "persistent_data",
+    "external_integrations",
+    "networked_service"
+   ],
+   "toolchain_keys": [
+    "test"
+   ],
+   "rules": [
+    "ENG-TV-002",
+    "ENG-TV-020"
+   ],
+   "skills": [
+    "testing-engineering"
+   ],
+   "value": "Finds defects in queries, serialisation, configuration and protocol use that mocks hide.",
+   "cost": "Medium: containers or sandboxes, slower runs.",
+   "limitation": "Third-party sandboxes differ from production."
+  },
+  {
+   "id": "security-tests",
+   "name": "Security tests at trust boundaries",
+   "category": "security",
+   "tier": "risk-triggered",
+   "triggers": [
+    "untrusted_input"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-011"
+   ],
+   "skills": [
+    "security-testing",
+    "web-application-security"
+   ],
+   "value": "Proves authorisation, validation and injection defences hold for hostile input.",
+   "cost": "Medium.",
+   "limitation": "Tests cover known attack classes; pair with threat modelling."
+  },
+  {
+   "id": "sast",
+   "name": "Security-focused static analysis",
+   "category": "security",
+   "tier": "recommended",
+   "triggers": [
+    "untrusted_input",
+    "critical_logic"
+   ],
+   "toolchain_keys": [
+    "static_analysis"
+   ],
+   "rules": [],
+   "related_rules": [
+    "ENG-SEC-037",
+    "ENG-SEC-014"
+   ],
+   "skills": [
+    "secure-code-review",
+    "security-testing"
+   ],
+   "value": "Finds injection, unsafe API use and data-flow issues early.",
+   "cost": "Medium: triage of false positives.",
+   "limitation": "High false-positive rates erode trust; tune and baseline."
+  },
+  {
+   "id": "api-documentation",
+   "name": "Published contract documentation",
+   "category": "documentation",
+   "tier": "risk-triggered",
+   "triggers": [
+    "public_contract"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-DM-001",
+    "ENG-DM-009",
+    "ENG-DM-006"
+   ],
+   "skills": [
+    "api-engineering"
+   ],
+   "value": "Prevents consumer breakage and support load.",
+   "cost": "Low to medium.",
+   "limitation": "Generated reference docs still need examples and compatibility notes."
+  },
+  {
+   "id": "contract-tests",
+   "name": "Contract tests between independently deployed parties",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "independent_deployables"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-003"
+   ],
+   "skills": [
+    "testing-engineering",
+    "api-engineering"
+   ],
+   "value": "Catches breaking contract changes before deployment.",
+   "cost": "Medium: broker or shared fixtures.",
+   "limitation": "Only covers interactions that are recorded."
+  },
+  {
+   "id": "compatibility-checks",
+   "name": "Semantic versioning and breaking-change checks",
+   "category": "documentation",
+   "tier": "risk-triggered",
+   "triggers": [
+    "public_contract",
+    "releases_artifacts"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-DM-007",
+    "ENG-DM-008"
+   ],
+   "skills": [
+    "release-engineering",
+    "api-engineering"
+   ],
+   "value": "Prevents accidental breaking releases.",
+   "cost": "Low with ecosystem tools (API diff, semver checkers).",
+   "limitation": "Tools detect signature changes, not behavioural ones."
+  },
+  {
+   "id": "property-based-tests",
+   "name": "Property-based tests for invariants",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "parses_complex_formats",
+    "critical_logic"
+   ],
+   "toolchain_keys": [
+    "test"
+   ],
+   "rules": [
+    "ENG-TV-005"
+   ],
+   "skills": [
+    "testing-engineering"
+   ],
+   "value": "Explores inputs nobody enumerated; shrinks failures to minimal cases.",
+   "cost": "Medium: writing good properties takes skill.",
+   "limitation": "Weak properties give false confidence."
+  },
+  {
+   "id": "fuzzing",
+   "name": "Fuzzing of parsers and decoders",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "parses_complex_formats"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-006"
+   ],
+   "skills": [
+    "security-testing",
+    "testing-engineering"
+   ],
+   "value": "Finds crashes, hangs and memory errors in input handling that reviews miss.",
+   "cost": "Medium to high: harnesses and CPU time.",
+   "limitation": "Coverage-guided fuzzing finds what is reachable from the harness only."
+  },
+  {
+   "id": "mutation-testing",
+   "name": "Mutation testing of critical logic",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "critical_logic"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-007",
+    "ENG-TV-016"
+   ],
+   "skills": [
+    "testing-engineering"
+   ],
+   "value": "Measures whether tests detect injected faults; exposes assertion-free or weak tests.",
+   "cost": "High: many test runs; use incremental or diff-scoped mutation.",
+   "limitation": "A high mutation score is not proof of correctness; equivalent mutants need human judgement."
+  },
+  {
+   "id": "differential-tests",
+   "name": "Differential tests against the existing implementation",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "replaces_existing_implementation"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-016"
+   ],
+   "skills": [
+    "refactoring",
+    "testing-engineering"
+   ],
+   "value": "Proves a rewrite or migration preserves behaviour on real and generated inputs.",
+   "cost": "Medium.",
+   "limitation": "Only compares behaviour; both implementations can share a defect."
+  },
+  {
+   "id": "concurrency-tests",
+   "name": "Concurrency and race testing",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "shared_mutable_state"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-013"
+   ],
+   "skills": [
+    "concurrency-engineering"
+   ],
+   "value": "Finds races, deadlocks and ordering bugs using sanitisers, schedulers or model checkers.",
+   "cost": "Medium to high.",
+   "limitation": "Passing runs do not prove absence of races."
+  },
+  {
+   "id": "fault-injection",
+   "name": "Fault-injection tests of failure handling",
+   "category": "reliability",
+   "tier": "risk-triggered",
+   "triggers": [
+    "distributed",
+    "external_integrations"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-019"
+   ],
+   "skills": [
+    "reliability-engineering",
+    "distributed-systems"
+   ],
+   "value": "Proves timeouts, retries and degradation work before an incident does.",
+   "cost": "Medium.",
+   "limitation": "Injected faults are a subset of real failures."
+  },
+  {
+   "id": "benchmarks",
+   "name": "Benchmarks with a recorded baseline and regression check",
+   "category": "performance",
+   "tier": "risk-triggered",
+   "triggers": [
+    "performance_requirements"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-PF-017",
+    "ENG-TV-012"
+   ],
+   "skills": [
+    "performance-engineering"
+   ],
+   "value": "Prevents silent performance regressions; measures tail latency, memory and throughput.",
+   "cost": "Medium: stable environment and statistics.",
+   "limitation": "Micro-benchmarks can mislead; noisy CI runners need tolerances."
+  },
+  {
+   "id": "profiling",
+   "name": "Profiling before optimisation",
+   "category": "performance",
+   "tier": "risk-triggered",
+   "triggers": [
+    "performance_requirements"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-PF-017"
+   ],
+   "skills": [
+    "performance-engineering"
+   ],
+   "value": "Directs effort at measured bottlenecks.",
+   "cost": "Low per investigation.",
+   "limitation": "A profile reflects the workload profiled."
+  },
+  {
+   "id": "load-tests",
+   "name": "Load, stress and soak tests",
+   "category": "performance",
+   "tier": "risk-triggered",
+   "triggers": [
+    "performance_requirements+networked_service"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-012"
+   ],
+   "skills": [
+    "performance-engineering",
+    "capacity-planning"
+   ],
+   "value": "Finds saturation points, leaks and degradation under sustained load.",
+   "cost": "High: environments and data.",
+   "limitation": "Synthetic load differs from real traffic shapes."
+  },
+  {
+   "id": "end-to-end-tests",
+   "name": "Few end-to-end tests for critical journeys",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "user_interface"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-004"
+   ],
+   "skills": [
+    "testing-engineering",
+    "frontend-engineering"
+   ],
+   "value": "Proves the assembled system supports the journeys that matter.",
+   "cost": "High per test: slow and flaky if overused.",
+   "limitation": "Keep few; push detail down to faster levels."
+  },
+  {
+   "id": "accessibility-tests",
+   "name": "Accessibility checks against a declared target",
+   "category": "accessibility",
+   "tier": "risk-triggered",
+   "triggers": [
+    "user_interface"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-021"
+   ],
+   "skills": [
+    "accessibility-engineering"
+   ],
+   "value": "Prevents excluding users and legal exposure.",
+   "cost": "Low for automated checks, medium for manual audits.",
+   "limitation": "Automated tools find a minority of issues; manual testing is required."
+  },
+  {
+   "id": "sbom-and-provenance",
+   "name": "SBOM, pinned builds and release provenance",
+   "category": "supply-chain",
+   "tier": "risk-triggered",
+   "triggers": [
+    "releases_artifacts"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-SEC-025"
+   ],
+   "skills": [
+    "software-supply-chain-security",
+    "release-engineering"
+   ],
+   "value": "Lets consumers verify what they run and respond to advisories.",
+   "cost": "Low to medium.",
+   "limitation": "An SBOM lists components; it does not make them safe."
+  },
+  {
+   "id": "model-evaluation",
+   "name": "Model evaluation against declared metrics",
+   "category": "testing",
+   "tier": "risk-triggered",
+   "triggers": [
+    "ai_model"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-TV-022"
+   ],
+   "skills": [
+    "llm-evaluation",
+    "ml-engineering"
+   ],
+   "value": "Prevents shipping a model that regresses on what matters.",
+   "cost": "Medium to high.",
+   "limitation": "Offline metrics can diverge from production behaviour."
+  },
+  {
+   "id": "coverage-analysis",
+   "name": "Coverage analysis as a gap finder",
+   "category": "testing",
+   "tier": "recommended",
+   "triggers": [
+    "long_lived",
+    "critical_logic"
+   ],
+   "toolchain_keys": [],
+   "rules": [],
+   "related_rules": [
+    "ENG-TV-018"
+   ],
+   "skills": [
+    "testing-engineering"
+   ],
+   "value": "Shows untested code to target new tests.",
+   "cost": "Low.",
+   "limitation": "Coverage is a diagnostic, never proof; do not set it as a target that invites assertion-free tests."
+  },
+  {
+   "id": "dead-code-detection",
+   "name": "Dead-code and unused-dependency detection",
+   "category": "maintainability",
+   "tier": "recommended",
+   "triggers": [
+    "long_lived"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-CC-008"
+   ],
+   "skills": [
+    "dead-code-and-lifecycle"
+   ],
+   "value": "Reduces maintenance and attack surface.",
+   "cost": "Low.",
+   "limitation": "Reflection, plugins and dynamic dispatch cause false positives."
+  },
+  {
+   "id": "architecture-docs",
+   "name": "Architecture overview and decision records",
+   "category": "documentation",
+   "tier": "recommended",
+   "triggers": [
+    "long_lived",
+    "distributed"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-DM-002",
+    "ENG-DM-003"
+   ],
+   "skills": [
+    "architecture-engineering",
+    "engineering-decisions"
+   ],
+   "value": "Keeps the reasons for decisions when people change.",
+   "cost": "Low.",
+   "limitation": "Stale architecture docs mislead; tie updates to changes."
+  },
+  {
+   "id": "runbooks",
+   "name": "Operational runbooks",
+   "category": "operations",
+   "tier": "risk-triggered",
+   "triggers": [
+    "networked_service"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-DM-005",
+    "ENG-DM-011"
+   ],
+   "skills": [
+    "production-readiness",
+    "incident-management"
+   ],
+   "value": "Shortens incidents and reduces reliance on individuals.",
+   "cost": "Low to medium.",
+   "limitation": "Untested runbooks fail when needed; rehearse them."
+  },
+  {
+   "id": "complexity-metrics",
+   "name": "Complexity metrics in review",
+   "category": "maintainability",
+   "tier": "optional",
+   "triggers": [
+    "long_lived"
+   ],
+   "toolchain_keys": [],
+   "rules": [
+    "ENG-CC-016"
+   ],
+   "skills": [
+    "clean-code"
+   ],
+   "value": "Flags functions worth simplifying.",
+   "cost": "Low.",
+   "limitation": "Thresholds are heuristics; do not fail builds on them without team agreement."
+  },
+  {
+   "id": "reproducible-builds",
+   "name": "Bit-for-bit reproducible builds",
+   "category": "supply-chain",
+   "tier": "optional",
+   "triggers": [
+    "releases_artifacts"
+   ],
+   "toolchain_keys": [],
+   "rules": [],
+   "related_rules": [
+    "ENG-SEC-025"
+   ],
+   "skills": [
+    "software-supply-chain-security"
+   ],
+   "value": "Lets third parties verify binaries independently.",
+   "cost": "High for most toolchains.",
+   "limitation": "Adds assurance mainly where independent rebuilders exist."
+  }
+ ],
+ "rule_links": "rules lists engineering rules that require the control when its triggers hold; a mandatory rule therefore forces tier baseline or risk-triggered. related_rules lists rules that inform or constrain how the control is used without requiring it."
+}

@@ -7857,7 +7857,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8340,7 +8341,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8964,7 +8966,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -9463,7 +9466,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -10085,7 +10089,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -13799,7 +13804,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -14294,7 +14300,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -15628,7 +15635,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -15844,7 +15852,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -15905,7 +15914,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -16007,7 +16017,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -16381,7 +16392,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -16787,7 +16799,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17016,7 +17029,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -17314,7 +17328,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18254,7 +18269,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18306,7 +18322,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18463,7 +18480,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18578,7 +18596,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -18868,7 +18887,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19188,7 +19208,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19216,7 +19237,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19324,7 +19346,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19478,7 +19501,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19603,7 +19627,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19629,7 +19654,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -19763,7 +19789,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20051,7 +20078,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20077,7 +20105,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -20676,7 +20705,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21349,7 +21379,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21541,7 +21572,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21623,7 +21655,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21708,7 +21741,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21730,7 +21764,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -21834,7 +21869,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22271,7 +22307,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22522,7 +22559,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -22662,7 +22700,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23442,7 +23481,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23559,7 +23599,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23581,7 +23622,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -23767,7 +23809,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24715,7 +24758,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24736,7 +24780,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24764,7 +24809,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24791,7 +24837,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -24892,7 +24939,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25018,7 +25066,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25373,7 +25422,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25680,7 +25730,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -25748,7 +25799,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26005,7 +26057,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26179,7 +26232,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26620,7 +26674,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26645,7 +26700,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -26817,7 +26873,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27434,7 +27491,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27826,7 +27884,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28622,7 +28681,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28673,7 +28733,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28698,7 +28759,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -29511,7 +29573,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -29853,7 +29916,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -29877,7 +29941,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30224,7 +30289,8 @@
       "scenarios": [
         "latest-compatible-dependencies-baseline",
         "latest-compatible-dependencies-edge-case",
-        "latest-compatible-dependencies-tradeoff"
+        "latest-compatible-dependencies-tradeoff",
+        "latest-compatible-dependencies-drift-monitoring"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30510,7 +30576,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30645,7 +30712,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30703,7 +30771,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30897,7 +30966,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -30921,7 +30991,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31419,7 +31490,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31529,7 +31601,8 @@
         "python-engineering-fastapi-django-baseline",
         "python-engineering-fastapi-django-edge-case",
         "python-engineering-flask-factory-hardening",
-        "python-engineering-untrusted-input-processing"
+        "python-engineering-untrusted-input-processing",
+        "python-engineering-type-checker-selection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31560,7 +31633,8 @@
         "python-engineering-fastapi-django-baseline",
         "python-engineering-fastapi-django-edge-case",
         "python-engineering-flask-factory-hardening",
-        "python-engineering-untrusted-input-processing"
+        "python-engineering-untrusted-input-processing",
+        "python-engineering-type-checker-selection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31752,7 +31826,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -31996,7 +32071,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32307,7 +32383,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32806,7 +32883,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -32850,7 +32928,8 @@
       "scenarios": [
         "quality-engineering-baseline",
         "quality-engineering-edge-case",
-        "quality-engineering-tradeoff"
+        "quality-engineering-tradeoff",
+        "quality-engineering-overbuilt-pipeline"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33216,7 +33295,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33624,7 +33704,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33667,7 +33748,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33697,7 +33779,8 @@
         "python-engineering-fastapi-django-baseline",
         "python-engineering-fastapi-django-edge-case",
         "python-engineering-flask-factory-hardening",
-        "python-engineering-untrusted-input-processing"
+        "python-engineering-untrusted-input-processing",
+        "python-engineering-type-checker-selection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33779,7 +33862,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -33979,7 +34063,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34034,7 +34119,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34224,7 +34310,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34254,7 +34341,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34499,7 +34587,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34855,7 +34944,8 @@
         "software-supply-chain-security-edge-case",
         "software-supply-chain-security-tradeoff",
         "software-supply-chain-security-adversarial",
-        "software-supply-chain-security-ssdf-attestation"
+        "software-supply-chain-security-ssdf-attestation",
+        "software-supply-chain-security-fabricated-approval"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -35339,7 +35429,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -35575,7 +35666,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -35596,7 +35688,8 @@
       "scenarios": [
         "engineering-decisions-baseline",
         "engineering-decisions-edge-case",
-        "engineering-decisions-tradeoff"
+        "engineering-decisions-tradeoff",
+        "engineering-decisions-reuse-before-custom"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -36396,7 +36489,8 @@
       "scenarios": [
         "architecture-engineering-baseline",
         "architecture-engineering-edge-case",
-        "architecture-engineering-tradeoff"
+        "architecture-engineering-tradeoff",
+        "architecture-engineering-unneeded-kafka"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36535,7 +36629,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -36712,7 +36807,8 @@
         "dependency-engineering-baseline",
         "dependency-engineering-edge-case",
         "dependency-engineering-tradeoff",
-        "dependency-engineering-undocumented-dependencies"
+        "dependency-engineering-undocumented-dependencies",
+        "dependency-engineering-typosquat-pre-adoption"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -37793,7 +37889,8 @@
         "llm-agent-security-baseline",
         "llm-agent-security-edge-case",
         "llm-agent-security-tradeoff",
-        "llm-agent-security-adversarial"
+        "llm-agent-security-adversarial",
+        "llm-agent-security-mcp-excessive-permissions"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -39839,7 +39936,8 @@
         "python-engineering-fastapi-django-baseline",
         "python-engineering-fastapi-django-edge-case",
         "python-engineering-flask-factory-hardening",
-        "python-engineering-untrusted-input-processing"
+        "python-engineering-untrusted-input-processing",
+        "python-engineering-type-checker-selection"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"

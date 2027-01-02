@@ -748,11 +748,15 @@
         "Review by an AI agent, not an independent qualified domain expert."
       ],
       "re_review_scope": "git diff HEAD of references/graphql-and-grpc.md; web_fetch of grpc.io/docs/guides/retry; SKILL.md size check (17,611 bytes).",
+      "post_review_edits": [
+        "post-review maintainer edit (2027-01-02, engineering-intelligence mandate) added references/integration-selection.md (integration mechanism choice, integration and MCP dimensions) and linked it from SKILL.md; not independently re-checked"
+      ],
       "files": {
-        "skills/api-engineering/SKILL.md": "f9578dbc1011f5bf91bb5437e64a6114e6c88f43d4bb61a675b7e599d52d157d",
+        "skills/api-engineering/SKILL.md": "67b35443b19c38ee5e6704ed724ad88ca041111dcfa98fe8ece334e7c7ce850f",
         "skills/api-engineering/references/api-gateways.md": "f02d2b943821db97ecc1eb8dc21aafab940efdcf113000a3a6e438ad5079e5b0",
         "skills/api-engineering/references/graphql-and-grpc.md": "724674997a891af5dfda4f2c807c66ab7f17de3b1343675d6a8b39b06eb4d082",
         "skills/api-engineering/references/http-api-conventions.md": "05c0c3ba6c73e25eae2cf7cc2527f80b86ec1c929443e467ba44471b4e976e45",
+        "skills/api-engineering/references/integration-selection.md": "22b9bd71cc7c093bba3ad6e4b9773e5aeb035f02d60a69f0e2c3793ff9dbbbf2",
         "skills/api-engineering/references/versioning-and-compatibility.md": "20497c411e7a867ca9ba748a473c5fe2edb6aad8a90c82fe4742d7fa894e04f5"
       }
     },
@@ -4991,8 +4995,12 @@
         "External sources not re-fetched in this pass."
       ],
       "re_review_scope": "Examined SKILL.md (reference description) and new sections 6-8 of lockfile-updates-vulnerabilities-licences.md.",
+      "post_review_edits": [
+        "post-review maintainer edit (2027-01-02, engineering-intelligence mandate) added references/adoption-gates-and-monitoring.md (pre-adoption gates, post-adoption verification, reassessment triggers) and linked it from SKILL.md; not independently re-checked"
+      ],
       "files": {
-        "skills/dependency-engineering/SKILL.md": "cac2b613e24d3601b0931c8e7df341844e991b0b17a51cfefb12eda3205c06c5",
+        "skills/dependency-engineering/SKILL.md": "68dc7ebd5edbe7d33f1c1633b85f508b1a738e3ca6df67d535b255d153c2e330",
+        "skills/dependency-engineering/references/adoption-gates-and-monitoring.md": "31cd47b0458165a5ff4d6e7d2343dc1bb99af3eee072e2021d0640755e4c2508",
         "skills/dependency-engineering/references/lockfile-updates-vulnerabilities-licences.md": "33a2609d260253a5bd8fc9a6a99ba09fd19d8f838579e77824533ff5b6a98a96"
       }
     },
@@ -6150,9 +6158,13 @@
         "Checkpoint practice rests on a single practitioner (E4) source."
       ],
       "re_review_scope": "Examined SKILL.md in full for the added Consider checkpoint bullet in Core practices and its source-map entry (obra-superpowers).",
+      "post_review_edits": [
+        "post-review maintainer edit (2027-01-02, engineering-intelligence mandate) added references/technology-selection.md (contextual selection, reuse first, evidence-backed comparison, type-checker method) and linked it from the workflow; not independently re-checked"
+      ],
       "files": {
-        "skills/engineering-decisions/SKILL.md": "402ec032d160c077807aa9b64bd3681e126ed72aab5a433fe091be03bf9dc514",
-        "skills/engineering-decisions/references/decision-tools.md": "01f9a826cc484f381a556e7e60613ef9fed27122805905560c927e1f70ff4873"
+        "skills/engineering-decisions/SKILL.md": "ff30ce222b58153dca4e68df2520c35f4090e6a7787f46f2991c8a3bcc584baa",
+        "skills/engineering-decisions/references/decision-tools.md": "01f9a826cc484f381a556e7e60613ef9fed27122805905560c927e1f70ff4873",
+        "skills/engineering-decisions/references/technology-selection.md": "872d8842010a003817798c2859c504e822ecfaded6f52751786704ffae215769"
       }
     },
     {
@@ -13158,11 +13170,15 @@
         "Must practices are mapped to sources in evidence/skill-source-map.yaml but have no traced claims in evidence/claims.jsonl; sources were not re-fetched in this review."
       ],
       "re_review_scope": "Examined the SKILL.md reference-list addition and the new untracked references/completion-claim-audit.md (false-green patterns, evidence grading, count-based reporting).",
+      "post_review_edits": [
+        "post-review maintainer edit (2027-01-02, engineering-intelligence mandate) added references/quality-pipeline-tiers.md (applicability tiers and e2 quality-plan) and linked it from SKILL.md; not independently re-checked"
+      ],
       "files": {
-        "skills/quality-engineering/SKILL.md": "e6df0e8bb5b3ebd26ad3eee2d7dcac96ae86acab3bf34dfe42f747763e8a4879",
+        "skills/quality-engineering/SKILL.md": "8672711cc95f4d12726118a835574c6c63b93b48fbbbf75fb668d6726c3787c7",
         "skills/quality-engineering/references/completion-claim-audit.md": "07b30876cb110ebb75bc79ef498249077df22b49bd868ba811e0583235bf0c55",
         "skills/quality-engineering/references/defect-taxonomy-and-escape-analysis.md": "60106807ac87cf4865701d5ef5c1fee19146c5e418050e5565eb8d8725e64e9d",
-        "skills/quality-engineering/references/quality-metrics-and-pitfalls.md": "bb75c1c8a3247e5f0c0487335a2e21f054ecb9aa6af0abc76e23abe9689960b6"
+        "skills/quality-engineering/references/quality-metrics-and-pitfalls.md": "bb75c1c8a3247e5f0c0487335a2e21f054ecb9aa6af0abc76e23abe9689960b6",
+        "skills/quality-engineering/references/quality-pipeline-tiers.md": "604eaaacf255efb37b68fc29a97f628ab9bef563b266c2604fe63df117e00926"
       }
     },
     {

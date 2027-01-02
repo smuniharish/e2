@@ -1,0 +1,249 @@
+{
+ "id": "e2-dependency-ureq",
+ "title": "Optional HTTP client for source reachability and freshness checks",
+ "kind": "dependency",
+ "project": "e2",
+ "subject": {
+  "name": "ureq",
+  "ecosystem": "crates.io",
+  "version": "3.6.0",
+  "repository": "https://github.com/algesten/ureq"
+ },
+ "context": "`e2 check-sources --network` and `e2 check-freshness --network` send HEAD or GET requests to registered source URLs. Network use is opt-in; validation and export never touch the network.",
+ "requirements": [
+  "blocking HTTPS client without an async runtime",
+  "operating-system certificate trust (platform-verifier)",
+  "timeouts"
+ ],
+ "alternatives": [
+  {
+   "name": "reqwest",
+   "rejected_because": "Built on an async runtime (tokio); E2 is a synchronous CLI and would add a much larger graph for the same few requests."
+  },
+  {
+   "name": "curl crate (libcurl)",
+   "rejected_because": "Links a C library and its TLS backend; more native build surface than ureq."
+  },
+  {
+   "name": "Shelling out to curl",
+   "rejected_because": "Platform-dependent availability and flags, and process execution inside validation."
+  },
+  {
+   "name": "No HTTP client (offline only)",
+   "rejected_because": "Source reachability checks are a maintained E2 feature; dropping them would remove continuous source monitoring."
+  }
+ ],
+ "gates": {
+  "necessity": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "src/",
+     "retrieved": "2027-01-02",
+     "finding": "src/sources.rs (check-sources) and src/governance.rs (check-freshness) build a ureq agent only on the --network path, with a global timeout from sources::parse_timeout."
+    }
+   ]
+  },
+  "package-identity": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq/3.6.0",
+     "retrieved": "2027-01-02",
+     "finding": "crates.io crate 'ureq' version 3.6.0, published by crates.io user algesten; checksum d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4."
+    }
+   ]
+  },
+  "repository-linkage": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq",
+     "retrieved": "2027-01-02",
+     "finding": "Registry repository field is https://github.com/algesten/ureq."
+    },
+    {
+     "source": "https://raw.githubusercontent.com/algesten/ureq/main/Cargo.toml",
+     "retrieved": "2027-01-02",
+     "finding": "The repository manifest declares name = \"ureq\", so the link holds in both directions."
+    }
+   ]
+  },
+  "release-history": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq",
+     "retrieved": "2027-01-02",
+     "finding": "121 published versions on crates.io; 3.6.0 is not yanked."
+    }
+   ]
+  },
+  "known-vulnerabilities": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://api.osv.dev/v1/query",
+     "retrieved": "2027-01-02",
+     "finding": "OSV query for crates.io ureq 3.6.0 returned no vulnerabilities."
+    },
+    {
+     "source": "rustsec-advisory-db",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny advisories check passed against the RustSec database on 2027-01-02."
+    }
+   ]
+  },
+  "transitive-vulnerabilities": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "malicious-indicators": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq",
+     "retrieved": "2027-01-02",
+     "finding": "Canonical name of a long-established crate, not a near-miss of another name."
+    },
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "build-time-execution": {
+   "result": "unknown",
+   "evidence": [
+    {
+     "source": "cargo metadata --locked",
+     "retrieved": "2027-01-02",
+     "finding": "21 build scripts and 3 proc-macros execute at build time, including aws-lc-sys, which compiles bundled C and assembly with cmake or cc; not reviewed line by line."
+    }
+   ]
+  },
+  "permissions-and-network": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "src/",
+     "retrieved": "2027-01-02",
+     "finding": "ureq opens network connections only when a --network check runs, to URLs from evidence/source-registry.yaml and source-freshness.json."
+    }
+   ]
+  },
+  "licence": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq/3.6.0",
+     "retrieved": "2027-01-02",
+     "finding": "Declared licence MIT OR Apache-2.0; compatible with E2's Apache-2.0 licence."
+    },
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "provenance": {
+   "result": "unknown",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq/3.6.0",
+     "retrieved": "2027-01-02",
+     "finding": "No trusted-publishing record for this version; the crates.io API returned no trustpub data."
+    }
+   ]
+  },
+  "maintenance": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq",
+     "retrieved": "2027-01-02",
+     "finding": "Version 3.6.0 published 2026-12-05T11:23:20Z; releases continue."
+    }
+   ]
+  },
+  "runtime-support": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/ureq/3.6.0",
+     "retrieved": "2027-01-02",
+     "finding": "Declares rust-version 1.85; CI builds with the current stable toolchain on Linux and Windows."
+    }
+   ]
+  },
+  "compatibility": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "cargo test --locked",
+     "retrieved": "2027-01-02",
+     "finding": "Build, clippy and the full test suite pass with this version on 2027-01-02."
+    }
+   ]
+  }
+ },
+ "state": "conditional",
+ "conditions": [
+  "Build only from the committed Cargo.lock with --locked.",
+  "Keep the cargo-deny advisories, licences and sources checks blocking in CI.",
+  "Without trusted-publishing provenance, rely on lockfile checksums and review diffs of upgrades before accepting them.",
+  "Build-time code runs only in CI jobs with read-only repository permissions and no secrets.",
+  "Keep network access opt-in behind --network, with timeouts capped by parse_timeout."
+ ],
+ "confidence": "medium",
+ "limitations": [
+  "Largest graph in E2 (78 packages across all targets), mostly TLS and platform certificate support.",
+  "Build-time native compilation in aws-lc-sys was not reviewed."
+ ],
+ "assessed_on": "2027-01-02",
+ "assessed_by": "AI assistant (Copilot SDK) from the evidence listed; the dependency was adopted earlier by the maintainer.",
+ "human_review": {
+  "status": "pending",
+  "note": "No human has reviewed this assessment. The state is derived from the gate results, not granted by a person."
+ },
+ "post_adoption": {
+  "verified_on": "2027-01-02",
+  "checks": [
+   {
+    "source": "Cargo.lock",
+    "retrieved": "2027-01-02",
+    "finding": "Checksum in Cargo.lock equals the crates.io version checksum; cargo verifies it on download and CI builds with --locked."
+   },
+   {
+    "source": "cargo metadata --locked",
+    "retrieved": "2027-01-02",
+    "finding": "Resolved graph inspected: 78 packages reachable through normal and build edges on all targets."
+   }
+  ]
+ },
+ "monitoring": {
+  "reassess_by": "2027-04-02",
+  "triggers": [
+   "new advisory for the crate or its graph",
+   "publisher or repository change",
+   "yanked version",
+   "new major version",
+   "licence change",
+   "rust-version above the project's toolchain"
+  ],
+  "observations": [
+   {
+    "observed": "2027-01-02",
+    "finding": "crates.io lists 3.6.1 as the newest stable version; E2 locks 3.6.0. Review and test before upgrading."
+   }
+  ]
+ }
+}

@@ -217,6 +217,16 @@ evidence/third-party-skill-library-review.md
 evidence/third-party-sources.yaml
 GOVERNANCE.md
 IMPLEMENTATION_STATUS.md
+intelligence/adoption-gates.json
+intelligence/decisions/e2-dependency-clap.json
+intelligence/decisions/e2-dependency-regex.json
+intelligence/decisions/e2-dependency-serde-json.json
+intelligence/decisions/e2-dependency-sha2.json
+intelligence/decisions/e2-dependency-ureq.json
+intelligence/integration-assessment.json
+intelligence/profiles/e2.json
+intelligence/quality-controls.json
+intelligence/README.md
 jurisdiction/european-union.json
 jurisdiction/india.json
 jurisdiction/README.md
@@ -357,6 +367,7 @@ skills/algorithm-engineering/SKILL.md
 skills/api-engineering/references/api-gateways.md
 skills/api-engineering/references/graphql-and-grpc.md
 skills/api-engineering/references/http-api-conventions.md
+skills/api-engineering/references/integration-selection.md
 skills/api-engineering/references/versioning-and-compatibility.md
 skills/api-engineering/SKILL.md
 skills/api-security/references/api-controls.md
@@ -494,6 +505,7 @@ skills/deep-learning-engineering/references/training-troubleshooting.md
 skills/deep-learning-engineering/SKILL.md
 skills/demand-generation/references/funnel-and-lead-scoring.md
 skills/demand-generation/SKILL.md
+skills/dependency-engineering/references/adoption-gates-and-monitoring.md
 skills/dependency-engineering/references/lockfile-updates-vulnerabilities-licences.md
 skills/dependency-engineering/SKILL.md
 skills/devops-delivery/references/cicd-pipeline-design.md
@@ -539,6 +551,7 @@ skills/employee-relations/references/case-triage-and-outcomes.md
 skills/employee-relations/references/investigation-procedure.md
 skills/employee-relations/SKILL.md
 skills/engineering-decisions/references/decision-tools.md
+skills/engineering-decisions/references/technology-selection.md
 skills/engineering-decisions/SKILL.md
 skills/engineering-foundations/references/plans-and-execution.md
 skills/engineering-foundations/references/shell-scripting.md
@@ -807,6 +820,7 @@ skills/python-engineering/SKILL.md
 skills/quality-engineering/references/completion-claim-audit.md
 skills/quality-engineering/references/defect-taxonomy-and-escape-analysis.md
 skills/quality-engineering/references/quality-metrics-and-pitfalls.md
+skills/quality-engineering/references/quality-pipeline-tiers.md
 skills/quality-engineering/SKILL.md
 skills/quality-process-improvement/references/spc-msa-dmaic.md
 skills/quality-process-improvement/SKILL.md
@@ -991,6 +1005,7 @@ src/checks.rs
 src/detect.rs
 src/export.rs
 src/governance.rs
+src/intelligence.rs
 src/knowledge.rs
 src/links.rs
 src/main.rs

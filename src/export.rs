@@ -2,7 +2,7 @@
 use crate::util::{KEBAB, canon, expand_home, fence_chunks, resolve_lenient};
 use clap::ValueEnum;
 use regex::Regex;
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::LazyLock;
@@ -107,22 +107,186 @@ pub fn with_dependencies(
     (selected.into_iter().collect(), added)
 }
 
+/// Copies a directory into a path that must not exist yet. Directories are created with
+/// `create_dir` and files with `create_new`, so a pre-existing path or planted symlink fails the
+/// copy instead of being followed.
 fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
-    fs::create_dir_all(to)?;
+    fs::create_dir(to)?;
     for entry in fs::read_dir(from)? {
         let entry = entry?;
         let target = to.join(entry.file_name());
         // Never follow links inside a source skill: they could pull files from outside the library.
-        if entry.file_type()?.is_symlink() {
+        let kind = entry.file_type()?;
+        if kind.is_symlink() {
             return Err(std::io::Error::other(format!(
                 "refusing to copy symlink {}",
                 entry.path().display()
             )));
         }
-        if entry.path().is_dir() {
+        if kind.is_dir() {
             copy_dir(&entry.path(), &target)?;
         } else {
-            fs::copy(entry.path(), &target)?;
+            write_new(&target, &fs::read(entry.path())?)?;
+        }
+    }
+    Ok(())
+}
+
+/// Writes a file that must not already exist (an existing file or symlink is an error).
+fn write_new(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(path)?
+        .write_all(bytes)
+}
+
+/// Creates the missing directories of `path` below `base`, refusing if any existing component
+/// between them is a symlink (or Windows junction), so nothing is created through a redirect.
+fn create_dirs_within(base: &Path, path: &Path) -> Result<(), String> {
+    let rel = path
+        .strip_prefix(base)
+        .map_err(|_| format!("{} is outside {}", path.display(), base.display()))?;
+    let mut current = base.to_path_buf();
+    for part in rel.components() {
+        current.push(part);
+        match fs::symlink_metadata(&current) {
+            Ok(m) if m.file_type().is_symlink() => {
+                return Err(format!(
+                    "refusing to write through symlinked path: {}",
+                    current.display()
+                ));
+            }
+            Ok(m) if !m.is_dir() => {
+                return Err(format!("not a directory: {}", current.display()));
+            }
+            Ok(_) => {}
+            Err(_) => fs::create_dir(&current)
+                .map_err(|e| format!("cannot create {}: {e}", current.display()))?,
+        }
+    }
+    Ok(())
+}
+
+/// Every file below `dir` (relative path, bytes); any symlink inside is an error.
+fn read_tree(dir: &Path) -> Result<Vec<(PathBuf, Vec<u8>)>, String> {
+    let mut files = Vec::new();
+    let mut pending = vec![PathBuf::new()];
+    while let Some(rel) = pending.pop() {
+        let entries = fs::read_dir(dir.join(&rel)).map_err(|e| e.to_string())?;
+        for entry in entries {
+            let entry = entry.map_err(|e| e.to_string())?;
+            let kind = entry.file_type().map_err(|e| e.to_string())?;
+            let child = rel.join(entry.file_name());
+            if kind.is_symlink() {
+                return Err(format!(
+                    "refusing to merge into a bundle containing a symlink: {}",
+                    entry.path().display()
+                ));
+            }
+            if kind.is_dir() {
+                pending.push(child);
+            } else {
+                files.push((child, fs::read(entry.path()).map_err(|e| e.to_string())?));
+            }
+        }
+    }
+    Ok(files)
+}
+
+/// Removes a file, directory tree or link (without following the link).
+fn remove_path(path: &Path) -> std::io::Result<()> {
+    let meta = fs::symlink_metadata(path)?;
+    if meta.file_type().is_symlink() {
+        // Directory links on Windows are removed with remove_dir.
+        fs::remove_file(path).or_else(|_| fs::remove_dir(path))
+    } else if meta.is_dir() {
+        fs::remove_dir_all(path)
+    } else {
+        fs::remove_file(path)
+    }
+}
+
+/// Moves staged paths into place. Existing targets are first renamed to a backup beside them; any
+/// failure restores every target already swapped, so a failed export leaves the destination as it
+/// was. Backups are deleted only after every swap succeeded.
+fn commit(swaps: &[(PathBuf, PathBuf)], tag: &str) -> Result<(), String> {
+    let mut done: Vec<(&Path, Option<PathBuf>)> = Vec::new();
+    let mut failure = None;
+    for (staged, target) in swaps {
+        if is_symlink(target) {
+            failure = Some(format!(
+                "refusing to replace symlink target: {}",
+                target.display()
+            ));
+            break;
+        }
+        let backup = fs::symlink_metadata(target).is_ok().then(|| {
+            let name = target.file_name().unwrap_or_default().to_string_lossy();
+            target.with_file_name(format!(".e2-backup-{tag}-{name}"))
+        });
+        if let Some(b) = &backup
+            && let Err(e) = fs::rename(target, b)
+        {
+            failure = Some(format!("cannot replace {}: {e}", target.display()));
+            break;
+        }
+        if let Err(e) = fs::rename(staged, target) {
+            if let Some(b) = &backup {
+                let _ = fs::rename(b, target);
+            }
+            failure = Some(format!("cannot install {}: {e}", target.display()));
+            break;
+        }
+        done.push((target, backup));
+    }
+    if let Some(error) = failure {
+        for (target, backup) in done.into_iter().rev() {
+            let _ = remove_path(target);
+            if let Some(b) = backup {
+                let _ = fs::rename(b, target);
+            }
+        }
+        return Err(error);
+    }
+    for backup in done.into_iter().filter_map(|(_, b)| b) {
+        let _ = remove_path(&backup);
+    }
+    Ok(())
+}
+
+/// Confirms a staged tree before it is swapped in: no links except the exported skill links in
+/// symlink mode, every path stays inside the staging directory and copied skills have a SKILL.md.
+fn verify_stage(stage: &Path, links: &HashSet<&str>, copied: &[String]) -> Result<(), String> {
+    let base = canon(stage).map_err(|e| e.to_string())?;
+    let mut pending = vec![stage.to_path_buf()];
+    while let Some(dir) = pending.pop() {
+        for entry in fs::read_dir(&dir).map_err(|e| e.to_string())? {
+            let entry = entry.map_err(|e| e.to_string())?;
+            let path = entry.path();
+            let kind = entry.file_type().map_err(|e| e.to_string())?;
+            let top = dir == stage;
+            if kind.is_symlink() {
+                if top && links.contains(entry.file_name().to_string_lossy().as_ref()) {
+                    continue;
+                }
+                return Err(format!(
+                    "staged export contains a symlink: {}",
+                    path.display()
+                ));
+            }
+            if !canon(&path).is_ok_and(|p| p.starts_with(&base)) {
+                return Err(format!("staged path escapes staging: {}", path.display()));
+            }
+            if kind.is_dir() {
+                pending.push(path);
+            }
+        }
+    }
+    for name in copied {
+        if !stage.join(name).join("SKILL.md").is_file() {
+            return Err(format!("staged skill {name} has no SKILL.md"));
         }
     }
     Ok(())
@@ -425,21 +589,73 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
             opts.destination.as_deref().unwrap_or(Path::new(".")),
         )),
     };
-    fs::create_dir_all(&dest).map_err(|e| format!("cannot create {}: {e}", dest.display()))?;
+    match &repo {
+        Some(repo) => create_dirs_within(repo, &dest)?,
+        None => fs::create_dir_all(&dest)
+            .map_err(|e| format!("cannot create {}: {e}", dest.display()))?,
+    }
     let dest = canon(&dest).map_err(|e| e.to_string())?;
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_nanos());
+    let tag = format!("{}-{nanos}", std::process::id());
+    let stage = dest.join(format!(".e2-staging-{tag}"));
+    fs::create_dir(&stage).map_err(|e| format!("cannot create {}: {e}", stage.display()))?;
+    let mut temps = Vec::new();
+    let ctx = Staging {
+        root,
+        opts: &opts,
+        dest: &dest,
+        repo: repo.as_deref(),
+        stage: &stage,
+        tag: &tag,
+    };
+    let result = stage_and_commit(&ctx, &names, &mut temps);
+    let _ = remove_path(&stage);
+    for temp in temps {
+        let _ = remove_path(&temp);
+    }
+    result?;
 
+    println!(
+        "\nExport copies skill content plus the shared E2 files the skills link to (under {BUNDLE}/; links are rewritten to resolve locally, or to the canonical E2 repository when the target is not exported). Optional guidance installs a concise entry point; it does not install tools, grant permissions, configure hooks or guarantee skill activation. Review the result and verify discovery in the target agent/version."
+    );
+    Ok(())
+}
+
+/// Where an export is staged and where it is committed.
+struct Staging<'a> {
+    root: &'a Path,
+    opts: &'a Options,
+    dest: &'a Path,
+    repo: Option<&'a Path>,
+    stage: &'a Path,
+    tag: &'a str,
+}
+
+/// Builds the complete export in the staging directory (and guidance in temporary files beside
+/// their targets), verifies it, then swaps everything into place with rollback on failure.
+/// `temps` collects temporary paths for the caller to clean up whatever the outcome.
+fn stage_and_commit(
+    ctx: &Staging,
+    names: &[String],
+    temps: &mut Vec<PathBuf>,
+) -> Result<(), String> {
+    let (root, opts, dest, stage) = (ctx.root, ctx.opts, ctx.dest, ctx.stage);
+    let skills_root = root.join("skills");
+    let mut swaps: Vec<(PathBuf, PathBuf)> = Vec::new();
     let mut exported = Vec::new();
-    for name in &names {
+    let mut messages = Vec::new();
+    for name in names {
         let target = dest.join(name);
-        let source = skills_root.join(name);
         if is_symlink(&target) {
             return Err(format!(
                 "refusing to replace symlink target: {}",
                 target.display()
             ));
         }
-        if target.exists() {
-            if !canon(&target).is_ok_and(|p| p.starts_with(&dest)) {
+        if fs::symlink_metadata(&target).is_ok() {
+            if !canon(&target).is_ok_and(|p| p.starts_with(dest)) {
                 return Err(format!(
                     "target resolves outside destination: {}",
                     target.display()
@@ -449,25 +665,22 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
                 println!("SKIP existing: {}", target.display());
                 continue;
             }
-            let removed = if target.is_dir() {
-                fs::remove_dir_all(&target)
-            } else {
-                fs::remove_file(&target)
-            };
-            removed.map_err(|e| format!("cannot replace {}: {e}", target.display()))?;
         }
+        let staged = stage.join(name);
+        let source = skills_root.join(name);
         let result = match opts.mode {
-            Mode::Symlink => link_dir(&canon(&source).map_err(|e| e.to_string())?, &target),
-            Mode::Copy => copy_dir(&source, &target),
+            Mode::Symlink => link_dir(&canon(&source).map_err(|e| e.to_string())?, &staged),
+            Mode::Copy => copy_dir(&source, &staged),
         };
         result.map_err(|e| format!("cannot export {name}: {e}"))?;
+        swaps.push((staged, target.clone()));
         exported.push(name.clone());
-        println!("EXPORTED {name} -> {}", target.display());
+        messages.push(format!("EXPORTED {name} -> {}", target.display()));
     }
 
     let all: HashSet<&str> = names.iter().map(String::as_str).collect();
     let shared = if opts.mode == Mode::Copy {
-        shared_files(root, &names, opts.install_guidance)
+        shared_files(root, names, opts.install_guidance)
     } else {
         BTreeSet::new()
     };
@@ -477,37 +690,10 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
         catalogue: opts.install_guidance,
     };
     if opts.mode == Mode::Copy {
-        let bundle = dest.join(BUNDLE);
-        if is_symlink(&bundle) {
-            return Err(format!(
-                "refusing to replace symlink target: {}",
-                bundle.display()
-            ));
-        }
-        for file in &shared {
-            let placed = format!("{BUNDLE}/{file}");
-            let out = dest.join(&placed);
-            if let Some(dir) = out.parent() {
-                fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-            }
-            fs::copy(root.join(file), &out).map_err(|e| format!("cannot bundle {file}: {e}"))?;
-            if file.ends_with(".md") {
-                layout
-                    .rewrite_file(&out, file, &placed)
-                    .map_err(|e| e.to_string())?;
-            }
-        }
-        if !shared.is_empty() {
-            println!(
-                "BUNDLED {} shared E2 file(s) -> {}",
-                shared.len(),
-                bundle.display()
-            );
-        }
         for name in &exported {
-            for file in walk(&dest.join(name)) {
+            for file in walk(&stage.join(name)) {
                 if file.extension().is_some_and(|e| e == "md") {
-                    let rel = file.strip_prefix(&dest).unwrap_or(&file);
+                    let rel = file.strip_prefix(stage).unwrap_or(&file);
                     let placed = rel.to_string_lossy().replace('\\', "/");
                     layout
                         .rewrite_file(&file, &format!("skills/{placed}"), &placed)
@@ -516,12 +702,54 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
             }
         }
     }
+    if !shared.is_empty() {
+        let bundle = dest.join(BUNDLE);
+        if is_symlink(&bundle) {
+            return Err(format!(
+                "refusing to replace symlink target: {}",
+                bundle.display()
+            ));
+        }
+        // The bundle is shared by earlier exports, so the staged bundle keeps its current files
+        // (which must not contain links) and overlays the files this export needs.
+        let mut files: BTreeMap<PathBuf, Vec<u8>> = BTreeMap::new();
+        if bundle.is_dir() {
+            files.extend(read_tree(&bundle)?);
+        }
+        for file in &shared {
+            let placed = format!("{BUNDLE}/{file}");
+            let bytes =
+                fs::read(root.join(file)).map_err(|e| format!("cannot bundle {file}: {e}"))?;
+            let bytes = if file.ends_with(".md") {
+                let text = String::from_utf8_lossy(&bytes);
+                layout.rewrite(&text, file, &placed).into_bytes()
+            } else {
+                bytes
+            };
+            files.insert(PathBuf::from(file), bytes);
+        }
+        let staged = stage.join(BUNDLE);
+        fs::create_dir(&staged).map_err(|e| e.to_string())?;
+        for (rel, bytes) in &files {
+            let out = staged.join(rel);
+            if let Some(dir) = out.parent() {
+                create_dirs_within(&staged, dir)?;
+            }
+            write_new(&out, bytes).map_err(|e| format!("cannot bundle {}: {e}", rel.display()))?;
+        }
+        swaps.push((staged, bundle.clone()));
+        messages.push(format!(
+            "BUNDLED {} shared E2 file(s) -> {}",
+            shared.len(),
+            bundle.display()
+        ));
+    }
 
-    if let (true, Some(target), Some(repo)) = (opts.install_guidance, opts.target, repo.as_ref()) {
+    if let (true, Some(target), Some(repo)) = (opts.install_guidance, opts.target, ctx.repo) {
         for (relative, source) in target.guidance() {
             let guidance = repo.join(relative);
             if let Some(parent) = guidance.parent() {
-                fs::create_dir_all(parent).map_err(|e| e.to_string())?;
+                create_dirs_within(repo, parent)?;
             }
             if is_symlink(&guidance) || !resolve_lenient(&guidance).starts_with(repo) {
                 return Err(format!(
@@ -531,11 +759,16 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
             }
             if guidance.exists() && !opts.overwrite_guidance {
                 println!("SKIP existing guidance (preserved): {}", guidance.display());
-            } else {
-                fs::copy(root.join(source), &guidance)
-                    .map_err(|e| format!("cannot install {relative}: {e}"))?;
-                println!("INSTALLED guidance -> {}", guidance.display());
+                continue;
             }
+            let name = guidance.file_name().unwrap_or_default().to_string_lossy();
+            let temp = guidance.with_file_name(format!(".e2-staging-{}-{name}", ctx.tag));
+            let bytes = fs::read(root.join(source))
+                .map_err(|e| format!("cannot install {relative}: {e}"))?;
+            temps.push(temp.clone());
+            write_new(&temp, &bytes).map_err(|e| format!("cannot install {relative}: {e}"))?;
+            swaps.push((temp, guidance.clone()));
+            messages.push(format!("INSTALLED guidance -> {}", guidance.display()));
         }
         // The entry points route through SELECTION.md, so ship the catalogue beside the skills.
         for file in ["SELECTION.md", "README.md"] {
@@ -551,22 +784,38 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
                     "SKIP existing catalogue (preserved): {}",
                     catalogue.display()
                 );
-            } else {
-                fs::copy(skills_root.join(file), &catalogue)
-                    .map_err(|e| format!("cannot install skills/{file}: {e}"))?;
-                if opts.mode == Mode::Copy {
-                    layout
-                        .rewrite_file(&catalogue, &format!("skills/{file}"), file)
-                        .map_err(|e| e.to_string())?;
-                }
-                println!("INSTALLED catalogue -> {}", catalogue.display());
+                continue;
             }
+            let text = fs::read_to_string(skills_root.join(file))
+                .map_err(|e| format!("cannot install skills/{file}: {e}"))?;
+            let text = if opts.mode == Mode::Copy {
+                layout.rewrite(&text, &format!("skills/{file}"), file)
+            } else {
+                text
+            };
+            let staged = stage.join(file);
+            write_new(&staged, text.as_bytes())
+                .map_err(|e| format!("cannot install skills/{file}: {e}"))?;
+            swaps.push((staged, catalogue.clone()));
+            messages.push(format!("INSTALLED catalogue -> {}", catalogue.display()));
         }
     }
 
-    println!(
-        "\nExport copies skill content plus the shared E2 files the skills link to (under {BUNDLE}/; links are rewritten to resolve locally, or to the canonical E2 repository when the target is not exported). Optional guidance installs a concise entry point; it does not install tools, grant permissions, configure hooks or guarantee skill activation. Review the result and verify discovery in the target agent/version."
-    );
+    let links: HashSet<&str> = if opts.mode == Mode::Symlink {
+        exported.iter().map(String::as_str).collect()
+    } else {
+        HashSet::new()
+    };
+    let copied: &[String] = if opts.mode == Mode::Copy {
+        &exported
+    } else {
+        &[]
+    };
+    verify_stage(stage, &links, copied)?;
+    commit(&swaps, ctx.tag)?;
+    for message in messages {
+        println!("{message}");
+    }
     Ok(())
 }
 

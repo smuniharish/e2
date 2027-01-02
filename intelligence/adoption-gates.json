@@ -1,0 +1,300 @@
+{
+ "schema_version": 1,
+ "description": "Pre-adoption gates for any new dependency, tool, CI action, plugin, SDK, container image, MCP server, model or external service. Each decision record in intelligence/decisions reports every gate. `e2 validate intelligence` derives the strongest allowed decision state from the gate results; a record cannot claim a stronger state than its evidence supports.",
+ "decision_states": {
+  "approved": "Every gate passes or is recorded as not applicable with a reason, and every result cites dated evidence.",
+  "conditional": "No critical gate fails or is unknown, but a major gate fails or is unknown; adoption needs the recorded conditions and compensating controls.",
+  "rejected": "A critical gate fails: unacceptable identity, vulnerability, malicious-indicator or licence risk. Superior features never override this.",
+  "insufficient-evidence": "A critical gate could not be assessed with reliable evidence. Report the limitation instead of guessing."
+ },
+ "results": {
+  "pass": "Evidence supports the gate.",
+  "fail": "Evidence shows the gate is not met.",
+  "unknown": "Evidence is missing or unreliable.",
+  "not-applicable": "The gate does not apply; a reason is required."
+ },
+ "severity": {
+  "critical": "fail means rejected; unknown means at most insufficient-evidence.",
+  "major": "fail or unknown means at most conditional."
+ },
+ "exception_policy": "Only a named human with authority may accept a critical-gate risk. The exception records approver, authority, reason, risk acceptance, scope, expiry and compensating controls. An expired exception fails validation. An AI agent must never create or approve an exception.",
+ "gates": [
+  {
+   "id": "necessity",
+   "title": "Necessity and existing capability",
+   "severity": "major",
+   "covers": [
+    "unnecessary technology adoption",
+    "reimplementing mature capabilities"
+   ],
+   "question": "Is the capability needed at all, and does the project, its platform or an existing dependency already provide it?",
+   "evidence_sources": [
+    "project code and existing dependency graph",
+    "platform and standard-library documentation"
+   ],
+   "limitation": "Necessity is a judgement; record the smallest alternative considered, including writing nothing.",
+   "sources": [
+    "fowler-yagni",
+    "ousterhout-software-design"
+   ]
+  },
+  {
+   "id": "package-identity",
+   "title": "Package and publisher identity",
+   "severity": "critical",
+   "covers": [
+    "package identity",
+    "publisher identity"
+   ],
+   "question": "Is this the exact package the official project publishes under this name, from the expected registry and publisher account?",
+   "evidence_sources": [
+    "official registry metadata (crates.io, PyPI, npm, Maven Central, NuGet, Go module proxy)",
+    "project documentation naming the package"
+   ],
+   "limitation": "Registry presence is not proof of legitimacy; names can be squatted or transferred.",
+   "sources": [
+    "pypi-json-api",
+    "crates-io-data-access"
+   ]
+  },
+  {
+   "id": "repository-linkage",
+   "title": "Repository linkage and authenticity",
+   "severity": "critical",
+   "covers": [
+    "official repository linkage",
+    "repository authenticity"
+   ],
+   "question": "Does the registry entry link to the official source repository, and does that repository link back to the package?",
+   "evidence_sources": [
+    "registry repository field",
+    "repository README or manifest naming the package",
+    "organisation ownership"
+   ],
+   "limitation": "A repository URL in metadata is self-declared; confirm the link in both directions.",
+   "sources": [
+    "openssf-scorecard"
+   ]
+  },
+  {
+   "id": "release-history",
+   "title": "Release history and anomalies",
+   "severity": "major",
+   "covers": [
+    "release history",
+    "suspicious release behaviour",
+    "maintainer changes"
+   ],
+   "question": "Is the release cadence consistent, are versions yanked or withdrawn, and did ownership or publishing change recently?",
+   "evidence_sources": [
+    "registry version list with dates and yanked flags",
+    "repository tags and changelog"
+   ],
+   "limitation": "A long history lowers but does not remove takeover risk.",
+   "sources": [
+    "semver"
+   ]
+  },
+  {
+   "id": "known-vulnerabilities",
+   "title": "Known vulnerabilities (direct)",
+   "severity": "critical",
+   "covers": [
+    "known CVEs",
+    "OSV advisories",
+    "NVD records",
+    "vendor security advisories",
+    "direct dependency vulnerabilities"
+   ],
+   "question": "Does the candidate version have unresolved advisories in ecosystem and general databases?",
+   "evidence_sources": [
+    "OSV",
+    "ecosystem advisory database (RustSec, GitHub Advisory Database, PyPA)",
+    "NVD",
+    "vendor advisories"
+   ],
+   "limitation": "A clean scan is not proof of safety; databases lag and cover known issues only.",
+   "sources": [
+    "osv-database",
+    "rustsec-advisory-db",
+    "nvd-vulnerability-api"
+   ]
+  },
+  {
+   "id": "transitive-vulnerabilities",
+   "title": "Known vulnerabilities (transitive)",
+   "severity": "critical",
+   "covers": [
+    "transitive dependency vulnerabilities"
+   ],
+   "question": "Does the resolved dependency graph pulled in by the candidate contain advisories?",
+   "evidence_sources": [
+    "resolved lockfile scanned with an SCA tool"
+   ],
+   "limitation": "The graph resolved at assessment time can differ from the graph installed later.",
+   "sources": [
+    "osv-database",
+    "cargo-deny-docs"
+   ]
+  },
+  {
+   "id": "malicious-indicators",
+   "title": "Malicious-package indicators",
+   "severity": "critical",
+   "covers": [
+    "malicious packages",
+    "typosquatting",
+    "dependency confusion"
+   ],
+   "question": "Are there signs of typosquatting, dependency confusion between private and public names, obfuscated code or reported malicious behaviour?",
+   "evidence_sources": [
+    "name comparison with popular packages",
+    "registry scoping and index configuration",
+    "malicious-package reports (OSV MAL- entries, registry removals)"
+   ],
+   "limitation": "Indicators find known patterns only; novel attacks can pass every check.",
+   "sources": [
+    "owasp-cs-supply-chain"
+   ]
+  },
+  {
+   "id": "build-time-execution",
+   "title": "Install-time and build-time code execution",
+   "severity": "major",
+   "covers": [
+    "suspicious install scripts",
+    "build dependencies",
+    "code generators"
+   ],
+   "question": "Which install scripts, build scripts, compiler plugins, macros or code generators in the candidate's graph execute during installation or build, and were they reviewed?",
+   "evidence_sources": [
+    "resolved graph with build and install targets (cargo metadata, npm lifecycle scripts, setup.py or PEP 517 backends)",
+    "review of the executing scripts"
+   ],
+   "limitation": "Build-time code runs with the builder's privileges; unreviewed scripts are a gap even in reputable packages.",
+   "sources": [
+    "owasp-cs-supply-chain",
+    "slsa"
+   ]
+  },
+  {
+   "id": "permissions-and-network",
+   "title": "Permissions, network access and credentials",
+   "severity": "major",
+   "covers": [
+    "unusual permissions",
+    "unnecessary network access",
+    "credential handling"
+   ],
+   "question": "Does the candidate request permissions, network access or credentials beyond its stated purpose?",
+   "evidence_sources": [
+    "source review of network and file-system use",
+    "plugin or extension manifest permissions"
+   ],
+   "limitation": "Static review can miss behaviour fetched or enabled at runtime.",
+   "sources": [
+    "owasp-cs-supply-chain"
+   ]
+  },
+  {
+   "id": "licence",
+   "title": "Licence compatibility",
+   "severity": "critical",
+   "covers": [
+    "licence compatibility"
+   ],
+   "question": "Is the declared licence, including transitive licences, compatible with the project's distribution model?",
+   "evidence_sources": [
+    "registry licence field",
+    "licence file at the pinned version",
+    "licence policy check"
+   ],
+   "limitation": "Declared licences can be wrong; unclear cases need legal review, not an agent's judgement.",
+   "sources": [
+    "spdx-license-expressions",
+    "cargo-deny-docs"
+   ]
+  },
+  {
+   "id": "provenance",
+   "title": "Release provenance, signatures and build trust",
+   "severity": "major",
+   "covers": [
+    "release provenance",
+    "signatures",
+    "attestations",
+    "build-system trust"
+   ],
+   "question": "Can the artifact be traced to a source revision and build system through trusted publishing, signatures or attestations?",
+   "evidence_sources": [
+    "registry trusted-publishing data",
+    "Sigstore or ecosystem signatures",
+    "SLSA provenance"
+   ],
+   "limitation": "Many ecosystems do not yet publish provenance; absence is a gap to compensate for, not proof of tampering.",
+   "sources": [
+    "slsa",
+    "sigstore",
+    "crates-io-trusted-publishing"
+   ]
+  },
+  {
+   "id": "maintenance",
+   "title": "Maintenance status",
+   "severity": "major",
+   "covers": [
+    "maintenance status",
+    "unmaintained packages",
+    "abandoned projects"
+   ],
+   "question": "Is the project maintained: recent releases, triaged issues, a security policy and more than one maintainer where risk is high?",
+   "evidence_sources": [
+    "repository activity",
+    "security policy",
+    "OpenSSF Scorecard"
+   ],
+   "limitation": "Activity is a proxy; a mature, finished library can be healthy with few releases.",
+   "sources": [
+    "openssf-scorecard",
+    "github-security-policy-docs"
+   ]
+  },
+  {
+   "id": "runtime-support",
+   "title": "Supported runtimes and platforms",
+   "severity": "major",
+   "covers": [
+    "unsupported runtime versions"
+   ],
+   "question": "Does the candidate support every runtime, platform and toolchain version the project supports?",
+   "evidence_sources": [
+    "declared minimum runtime (rust-version, requires-python, engines)",
+    "CI matrix of the candidate"
+   ],
+   "limitation": "Declared support is not tested support on every platform.",
+   "sources": [
+    "endoflife-date",
+    "semver"
+   ]
+  },
+  {
+   "id": "compatibility",
+   "title": "Compatibility with the project",
+   "severity": "major",
+   "covers": [
+    "known compatibility problems",
+    "breaking changes"
+   ],
+   "question": "Is it compatible with existing dependencies, API contracts and planned upgrades, with no known blocking issues?",
+   "evidence_sources": [
+    "changelog and migration notes",
+    "issue tracker",
+    "a build and test run in the project"
+   ],
+   "limitation": "Compatibility is only demonstrated by building and testing in the project.",
+   "sources": [
+    "semver"
+   ]
+  }
+ ]
+}

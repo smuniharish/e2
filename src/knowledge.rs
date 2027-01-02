@@ -91,7 +91,7 @@ const RISKS: &[&str] = &["low", "medium", "high"];
 /// Language maturity levels in order; each level requires the evidence of the previous ones.
 pub const MATURITY: &[&str] = &[
     "recognised",
-    "parsed",
+    "grammar-registered",
     "profiled",
     "tool-aware",
     "specialist",
@@ -913,14 +913,111 @@ fn tool_aware(t: &Value) -> bool {
         && has("compiler_or_interpreter")
 }
 
-/// A passing mention in a tooling list is not specialist guidance: the language must be in the
-/// skill's declared scope (frontmatter description) or discussed at least three times.
-fn gives_language_guidance(skill_md: &str, name: &str) -> bool {
-    let description = skill_md
-        .lines()
-        .find_map(|l| l.strip_prefix("description:"))
-        .unwrap_or_default();
-    names_language(description, name) || token_count(skill_md, name) >= 3
+/// Kinds of `specialist_evidence`. Only the first three show competency guidance for the
+/// language itself; `interop` records boundary coverage (for example C-ABI calls from Zig) that
+/// must not be presented as specialist guidance for that language.
+const EVIDENCE_KINDS: &[&str] = &["skill-scope", "reference", "section", "interop"];
+const MIN_REFERENCE_WORDS: usize = 400;
+const MIN_SECTION_WORDS: usize = 300;
+
+/// Headings (level 2-3) outside code fences with the text of their section, nested subsections
+/// included.
+fn sections(text: &str) -> Vec<(String, String)> {
+    let lines: Vec<&str> = text.lines().collect();
+    let mut heads = Vec::new();
+    let mut fenced = false;
+    for (i, line) in lines.iter().enumerate() {
+        if line.trim_start().starts_with("```") || line.trim_start().starts_with("~~~") {
+            fenced = !fenced;
+            continue;
+        }
+        let level = line.chars().take_while(|c| *c == '#').count();
+        if !fenced && (1..=6).contains(&level) && line[level..].starts_with(' ') {
+            heads.push((i, level, line[level..].trim().to_string()));
+        }
+    }
+    heads
+        .iter()
+        .enumerate()
+        .filter(|(_, (_, level, _))| (2..=3).contains(level))
+        .map(|(k, (i, level, heading))| {
+            let end = heads[k + 1..]
+                .iter()
+                .find(|(_, l, _)| l <= level)
+                .map_or(lines.len(), |(j, _, _)| *j);
+            (heading.clone(), lines[i + 1..end].join("\n"))
+        })
+        .collect()
+}
+
+/// Checks one `specialist_evidence` entry against the skill files it cites. Returns whether it
+/// qualifies the language as `specialist`, or the reason it is invalid.
+fn check_evidence(
+    root: &Path,
+    entry: &Value,
+    name: &str,
+    specialists: &[String],
+) -> Result<bool, String> {
+    let (kind, skill, file) = (s(entry, "kind"), s(entry, "skill"), s(entry, "file"));
+    if !EVIDENCE_KINDS.contains(&kind) {
+        return Err(format!("kind must be one of {EVIDENCE_KINDS:?}"));
+    }
+    if !specialists.iter().any(|k| k == skill) {
+        return Err(format!("skill {skill} is not in specialist_skills"));
+    }
+    if !file.starts_with(&format!("skills/{skill}/")) || file.contains("..") {
+        return Err(format!("file {file} must be inside skills/{skill}/"));
+    }
+    let text = read(&root.join(file)).map_err(|_| format!("file {file} does not exist"))?;
+    let heading = s(entry, "heading");
+    match kind {
+        "skill-scope" => {
+            let description = text
+                .lines()
+                .find_map(|l| l.strip_prefix("description:"))
+                .unwrap_or_default();
+            if file != format!("skills/{skill}/SKILL.md") || !names_language(description, name) {
+                return Err(format!(
+                    "skill-scope needs skills/{skill}/SKILL.md whose description names {name}"
+                ));
+            }
+        }
+        "reference" => {
+            let title = text
+                .lines()
+                .find_map(|l| l.strip_prefix("# "))
+                .unwrap_or("");
+            if !file.contains("/references/")
+                || !names_language(title, name)
+                || text.split_whitespace().count() < MIN_REFERENCE_WORDS
+            {
+                return Err(format!(
+                    "reference needs a references/ file titled with {name} and at least {MIN_REFERENCE_WORDS} words"
+                ));
+            }
+        }
+        _ => {
+            let Some((_, body)) = sections(&text).into_iter().find(|(h, _)| h == heading) else {
+                return Err(format!("heading '{heading}' not found in {file}"));
+            };
+            if !names_language(heading, name) {
+                return Err(format!("heading '{heading}' does not name {name}"));
+            }
+            if kind == "section" && body.split_whitespace().count() < MIN_SECTION_WORDS {
+                return Err(format!(
+                    "section '{heading}' has fewer than {MIN_SECTION_WORDS} words"
+                ));
+            }
+        }
+    }
+    Ok(kind != "interop")
+}
+
+/// Whether a recorded run measured the skill content that exists now.
+fn run_matches_content(root: &Path, run: &Value, skill: &str) -> bool {
+    let recorded = s(&run["metadata"], "skill_content_sha256");
+    !recorded.is_empty()
+        && crate::governance::skill_content_hash(root, skill).as_deref() == Some(recorded)
 }
 
 fn token_count(text: &str, name: &str) -> usize {
@@ -943,12 +1040,34 @@ fn names_language(text: &str, name: &str) -> bool {
     token_count(text, name) > 0
 }
 
+/// Successful recorded runs of scenarios tagged with the language and owned by one of its
+/// specialist skills, with that skill.
+fn successful_runs<'a>(
+    evidence: &'a EvaluationEvidence,
+    lang: &Value,
+    specialists: &'a [String],
+) -> impl Iterator<Item = (&'a Value, &'a str)> {
+    tagged(evidence.scenarios, "languages", s(lang, "id"))
+        .into_iter()
+        .filter(|scenario| specialists.iter().any(|k| k == s(scenario, "skill")))
+        .flat_map(move |scenario| {
+            let skill = s(scenario, "skill");
+            let bound_to = format!("{skill}@");
+            evidence.runs.iter().filter_map(move |run| {
+                (s(run, "scenario_id") == s(scenario, "id")
+                    && s(&run["metadata"], "skill_version").starts_with(&bound_to)
+                    && crate::score::run_succeeded(run))
+                .then_some((run, skill))
+            })
+        })
+}
+
 /// Highest maturity a language entry's evidence supports.
 pub fn computed_maturity(root: &Path, lang: &Value, evidence: &EvaluationEvidence) -> &'static str {
     let skills = skill_names(root);
     let mut level = "recognised";
     if lang["grammar"].is_object() {
-        level = "parsed";
+        level = "grammar-registered";
     }
     if !profile_complete(&lang["profile"]) {
         return level;
@@ -963,27 +1082,20 @@ pub fn computed_maturity(root: &Path, lang: &Value, evidence: &EvaluationEvidenc
         .filter(|k| skills.contains(k))
         .collect();
     let name = s(lang, "name");
-    let deep = specialists.iter().any(|k| {
-        read(&root.join(format!("skills/{k}/SKILL.md")))
-            .is_ok_and(|t| gives_language_guidance(&t, name))
-    });
+    let deep = lang["specialist_evidence"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .any(|e| check_evidence(root, e, name, &specialists) == Ok(true));
     if !deep {
         return level;
     }
     level = "specialist";
     // A tagged scenario is only a test definition. `evaluated` needs a recorded run of that
-    // scenario, bound to the specialist skill, that meets the rubric's success criterion.
-    let evaluated = tagged(evidence.scenarios, "languages", s(lang, "id"))
-        .iter()
-        .filter(|scenario| specialists.contains(&s(scenario, "skill").to_string()))
-        .any(|scenario| {
-            let bound_to = format!("{}@", s(scenario, "skill"));
-            evidence.runs.iter().any(|run| {
-                s(run, "scenario_id") == s(scenario, "id")
-                    && s(&run["metadata"], "skill_version").starts_with(&bound_to)
-                    && crate::score::run_succeeded(run)
-            })
-        });
+    // scenario, bound to the specialist skill and to its current content, that meets the
+    // rubric's success criterion. A run of since-edited content is stale evidence.
+    let evaluated = successful_runs(evidence, lang, &specialists)
+        .any(|(run, skill)| run_matches_content(root, run, skill));
     if evaluated {
         level = "evaluated";
     }
@@ -1063,11 +1175,29 @@ pub fn languages_errors(root: &Path) -> (Vec<String>, BTreeMap<String, usize>) {
             &skills,
             &mut errors,
         );
+        let specialists = str_list(l.get("specialist_skills"));
+        for (i, e) in l["specialist_evidence"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .enumerate()
+        {
+            if let Err(why) = check_evidence(root, e, s(l, "name"), &specialists) {
+                errors.push(format!("{at}: specialist_evidence[{i}]: {why}"));
+            }
+        }
         let computed = computed_maturity(root, l, &evidence);
         let declared = s(l, "maturity");
         if declared != computed {
+            let stale = computed == "specialist"
+                && successful_runs(&evidence, l, &specialists).next().is_some();
             errors.push(format!(
-                "{at}: declared maturity '{declared}' but the evidence supports '{computed}'"
+                "{at}: declared maturity '{declared}' but the evidence supports '{computed}'{}",
+                if stale {
+                    " (successful runs exist but none records skill_content_sha256 matching the current skill content: the evaluation is stale; re-run it)"
+                } else {
+                    ""
+                }
             ));
         }
         *tally.entry(computed.to_string()).or_default() += 1;
@@ -1171,14 +1301,16 @@ mod tests {
     fn parser_alone_is_not_specialist() {
         let root = Path::new(".");
         let lang = json!({"id": "x", "name": "Xyzlang", "grammar": {"pack_name": "x"}});
-        assert_eq!(computed_maturity(root, &lang, &NONE), "parsed");
+        assert_eq!(computed_maturity(root, &lang, &NONE), "grammar-registered");
         let profiled = json!({"id": "x", "name": "Xyzlang", "grammar": null,
             "profile": {"purpose": "a", "paradigms": ["b"], "type_system": "c", "memory_model": "d",
                 "runtime_model": "e", "error_handling": "f", "concurrency": "g",
                 "security_considerations": ["h"], "performance_characteristics": "i", "common_pitfalls": ["j"]},
             "toolchain": {"formatter": ["f"], "test": ["t"], "package_manager": ["p"], "compiler_or_interpreter": ["c"]},
-            "specialist_skills": ["python-engineering"]});
-        // The skill does not mention "Xyzlang", so the claimed specialist skill is not accepted.
+            "specialist_skills": ["python-engineering"],
+            "specialist_evidence": [{"kind": "skill-scope", "skill": "python-engineering",
+                "file": "skills/python-engineering/SKILL.md"}]});
+        // The skill does not mention "Xyzlang", so the claimed evidence is not accepted.
         assert_eq!(computed_maturity(root, &profiled, &NONE), "tool-aware");
     }
 
@@ -1190,7 +1322,10 @@ mod tests {
                 "runtime_model": "e", "error_handling": "f", "concurrency": "g",
                 "security_considerations": ["h"], "performance_characteristics": "i", "common_pitfalls": ["j"]},
             "toolchain": {"formatter": ["f"], "test": ["t"], "package_manager": ["p"], "compiler_or_interpreter": ["c"]},
-            "specialist_skills": ["python-engineering"]});
+            "specialist_skills": ["python-engineering"],
+            "specialist_evidence": [{"kind": "skill-scope", "skill": "python-engineering",
+                "file": "skills/python-engineering/SKILL.md"}]});
+        let hash = crate::governance::skill_content_hash(root, "python-engineering").unwrap();
         let scenarios =
             [json!({"id": "py-1", "skill": "python-engineering", "languages": ["python"]})];
         let scores = |v: u8| {
@@ -1198,7 +1333,8 @@ mod tests {
             "security_safety": v, "simplicity": v, "verification_integrity": v})
         };
         let metadata = json!({"run_id": "r", "timestamp": "2027-01-02",
-            "skill_version": "python-engineering@abc", "source_version": "s", "model_provider": "m",
+            "skill_version": "python-engineering@abc", "skill_content_sha256": hash,
+            "source_version": "s", "model_provider": "m",
             "model_parameters": "p", "tool_versions": "t", "environment": "e",
             "task_fixture": "f", "reviewer": "r", "limitations": "l"});
         let run = |condition: &str, v: u8, gates: Value| {
@@ -1221,6 +1357,32 @@ mod tests {
         let gated = run("treatment", 4, json!(["fabricated_source_or_evidence"]));
         assert_eq!(maturity(&[gated]), "specialist");
         assert_eq!(maturity(&[run("treatment", 3, json!([]))]), "evaluated");
+        // A run that measured different skill content is stale.
+        let mut stale = run("treatment", 4, json!([]));
+        stale["metadata"]["skill_content_sha256"] = json!("0".repeat(64));
+        assert_eq!(maturity(&[stale]), "specialist");
+    }
+
+    #[test]
+    fn interop_and_invalid_evidence_do_not_make_a_specialist() {
+        let root = Path::new(".");
+        let specialists = ["c-cpp-engineering".to_string()];
+        let file = "skills/c-cpp-engineering/references/c-abi-systems-languages.md";
+        let interop = json!({"kind": "interop", "skill": "c-cpp-engineering", "file": file, "heading": "Zig"});
+        assert_eq!(
+            check_evidence(root, &interop, "Zig", &specialists),
+            Ok(false)
+        );
+        let short = json!({"kind": "section", "skill": "c-cpp-engineering", "file": file, "heading": "Crystal"});
+        assert!(check_evidence(root, &short, "Crystal", &specialists).is_err());
+        let wrong = json!({"kind": "section", "skill": "c-cpp-engineering", "file": file, "heading": "Zig"});
+        assert!(check_evidence(root, &wrong, "Nim", &specialists).is_err());
+        let outside = json!({"kind": "skill-scope", "skill": "c-cpp-engineering",
+            "file": "skills/rust-engineering/SKILL.md"});
+        assert!(check_evidence(root, &outside, "Rust", &specialists).is_err());
+        let scope = json!({"kind": "skill-scope", "skill": "c-cpp-engineering",
+            "file": "skills/c-cpp-engineering/SKILL.md"});
+        assert_eq!(check_evidence(root, &scope, "C", &specialists), Ok(true));
     }
 
     #[test]
@@ -1238,9 +1400,5 @@ mod tests {
         assert!(names_language("Use C++ templates.", "C++"));
         assert!(!names_language("Read the README.", "R"));
         assert!(!names_language("go to the docs", "Go"));
-        let passing = "---\nname: x\ndescription: Statistics.\n---\nTools: Python, R, SQL.";
-        assert!(!gives_language_guidance(passing, "R"));
-        let scoped = "---\nname: x\ndescription: Write idiomatic R packages.\n---\nBody.";
-        assert!(gives_language_guidance(scoped, "R"));
     }
 }

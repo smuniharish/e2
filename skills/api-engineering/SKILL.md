@@ -180,6 +180,7 @@ API specification, consumer map, security model, compatibility policy, examples,
 ## Reference files
 - [HTTP API conventions](references/http-api-conventions.md) — resource naming, status codes, problem details, pagination, filtering, idempotency, conditional requests, rate limits, LROs and webhooks.
 - [Versioning and compatibility](references/versioning-and-compatibility.md) — compatible vs breaking change catalogue, contract-first workflow with OpenAPI and AsyncAPI, deprecation process and CI checks.
+- [Integration selection](references/integration-selection.md) ? choosing between library, official SDK, REST, GraphQL, gRPC, webhooks, plugin, MCP server and custom code; dimensions every integration record addresses; MCP and plugin permissions, tool poisoning and confirmation boundaries.
 - [API gateways](references/api-gateways.md) — when a gateway is justified, gateway versus service responsibilities, authentication boundaries, rate limiting and quotas, request validation, routing, observability, failure modes and verification.
 - [GraphQL and gRPC](references/graphql-and-grpc.md) — GraphQL schema evolution, pagination, batching, cost limits, trusted documents, errors and authorisation; Protobuf compatibility rules; gRPC status codes, deadlines, retries, health, reflection and load balancing; breaking-change checks.
 

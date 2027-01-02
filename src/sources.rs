@@ -143,8 +143,69 @@ fn check_url(agent: &ureq::Agent, url: &str) -> (&'static str, String) {
     }
 }
 
+/// Longest accepted per-request network timeout, in seconds.
+pub const MAX_TIMEOUT_SECS: f64 = 120.0;
+/// Accepted range of concurrent network checks.
+pub const WORKERS: std::ops::RangeInclusive<usize> = 1..=8;
+
+fn valid_timeout(secs: f64) -> bool {
+    secs.is_finite() && secs > 0.0 && secs <= MAX_TIMEOUT_SECS
+}
+
+/// Command-line parser for a per-request timeout: a finite number of seconds in (0, 120].
+/// NaN and infinity are rejected before they can reach `Duration::from_secs_f64`, which panics.
+pub fn parse_timeout(text: &str) -> Result<f64, String> {
+    let secs: f64 = text
+        .trim()
+        .parse()
+        .map_err(|_| format!("{text:?} is not a number of seconds"))?;
+    if valid_timeout(secs) {
+        Ok(secs)
+    } else {
+        Err(format!(
+            "timeout must be a finite number of seconds greater than 0 and at most {MAX_TIMEOUT_SECS}"
+        ))
+    }
+}
+
+/// Command-line parser for the number of concurrent checks (1-8).
+pub fn parse_workers(text: &str) -> Result<usize, String> {
+    text.trim()
+        .parse::<usize>()
+        .ok()
+        .filter(|w| WORKERS.contains(w))
+        .ok_or_else(|| {
+            format!(
+                "workers must be a whole number from {} to {}",
+                WORKERS.start(),
+                WORKERS.end()
+            )
+        })
+}
+
+/// Rejects network settings that did not come through the parsers above (library callers).
+pub fn network_settings_error(timeout: f64, workers: usize) -> Option<String> {
+    if !valid_timeout(timeout) {
+        Some(format!(
+            "timeout must be finite, greater than 0 and at most {MAX_TIMEOUT_SECS} seconds"
+        ))
+    } else if !WORKERS.contains(&workers) {
+        Some(format!(
+            "workers must be from {} to {}",
+            WORKERS.start(),
+            WORKERS.end()
+        ))
+    } else {
+        None
+    }
+}
+
 /// Validates registry metadata; with `network`, also checks reachability using `workers` threads.
 pub fn run(root: &Path, network: bool, timeout: f64, workers: usize) -> bool {
+    if network && let Some(error) = network_settings_error(timeout, workers) {
+        println!("ERROR: {error}");
+        return false;
+    }
     let sources = read_sources(root);
     let mut errors = Vec::new();
     if sources

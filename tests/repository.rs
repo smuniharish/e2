@@ -878,17 +878,12 @@ fn exporter_rejects_guidance_without_target() {
 #[test]
 fn exporter_refuses_symlinked_skill_destination() {
     let tmp = TempDir::new();
-    let skills = tmp.path().join(".agents/skills");
+    let skills = tmp.path().join(".agents").join("skills");
     fs::create_dir_all(&skills).unwrap();
     let outside = tmp.path().join("outside");
     fs::create_dir_all(&outside).unwrap();
-    let link = skills.join("professional-foundations");
-    #[cfg(unix)]
-    let created = std::os::unix::fs::symlink(&outside, &link);
-    #[cfg(windows)]
-    let created = std::os::windows::fs::symlink_dir(&outside, &link);
-    if created.is_err() {
-        eprintln!("skipping: this account cannot create directory symlinks");
+    if !dir_link(&outside, &skills.join("professional-foundations")) {
+        eprintln!("skipping: this account cannot create directory links");
         return;
     }
     let output = e2(&[
@@ -903,6 +898,101 @@ fn exporter_refuses_symlinked_skill_destination() {
     ]);
     assert!(!output.status.success());
     assert!(stderr(&output).contains("refusing to replace symlink"));
+}
+
+/// Creates a directory link: a symlink where the account may create one, otherwise (Windows
+/// without the symlink privilege) a junction, which the exporter must treat the same way.
+fn dir_link(target: &Path, link: &Path) -> bool {
+    #[cfg(unix)]
+    return std::os::unix::fs::symlink(target, link).is_ok();
+    #[cfg(windows)]
+    return std::os::windows::fs::symlink_dir(target, link).is_ok()
+        || Command::new("cmd")
+            .args(["/C", "mklink", "/J"])
+            .arg(link)
+            .arg(target)
+            .output()
+            .is_ok_and(|o| o.status.success());
+}
+
+fn leftovers(dir: &Path) -> Vec<String> {
+    fs::read_dir(dir)
+        .unwrap()
+        .filter_map(Result::ok)
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .filter(|n| n.starts_with(".e2-"))
+        .collect()
+}
+
+#[test]
+fn exporter_refuses_symlink_nested_inside_shared_bundle() {
+    let tmp = TempDir::new();
+    let dest = tmp.path().join("out");
+    let outside = tmp.path().join("outside");
+    fs::create_dir_all(dest.join("_e2")).unwrap();
+    fs::create_dir_all(&outside).unwrap();
+    fs::write(outside.join("engineering-rules.json"), "untouched").unwrap();
+    if !dir_link(&outside, &dest.join("_e2").join("principles")) {
+        eprintln!("skipping: this account cannot create directory links");
+        return;
+    }
+    let output = e2(&[
+        "export",
+        "--destination",
+        dest.to_str().unwrap(),
+        "--skills",
+        "python-engineering",
+    ]);
+    assert!(!output.status.success());
+    assert!(stderr(&output).contains("symlink"), "{}", stderr(&output));
+    assert_eq!(
+        fs::read_to_string(outside.join("engineering-rules.json")).unwrap(),
+        "untouched"
+    );
+    assert_eq!(fs::read_dir(&outside).unwrap().count(), 1);
+    assert!(
+        !dest.join("python-engineering").exists(),
+        "nothing is committed on failure"
+    );
+    assert!(leftovers(&dest).is_empty(), "{:?}", leftovers(&dest));
+}
+
+#[test]
+fn failed_overwrite_export_leaves_existing_skills_intact() {
+    let tmp = TempDir::new();
+    copy_tree(root(), tmp.path());
+    let dest = tmp.path().join("out");
+    let export = |extra: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_e2"))
+            .args(["--root", tmp.arg(), "export", "--destination"])
+            .arg(&dest)
+            .args(["--skills", "debugging", "--no-dependencies"])
+            .args(extra)
+            .output()
+            .unwrap()
+    };
+    assert_success(&export(&[]));
+    let skill = dest.join("debugging/SKILL.md");
+    fs::write(&skill, "previous export").unwrap();
+    let outside = tmp.path().join("outside");
+    fs::create_dir_all(&outside).unwrap();
+    if !dir_link(
+        &outside,
+        &tmp.path().join("skills").join("debugging").join("linked"),
+    ) {
+        eprintln!("skipping: this account cannot create directory links");
+        return;
+    }
+    let output = export(&["--overwrite"]);
+    assert!(!output.status.success());
+    assert!(
+        stderr(&output).contains("refusing to copy symlink"),
+        "{}",
+        stderr(&output)
+    );
+    assert_eq!(fs::read_to_string(&skill).unwrap(), "previous export");
+    assert!(leftovers(&dest).is_empty(), "{:?}", leftovers(&dest));
+    let _ = fs::remove_dir(tmp.path().join("skills/debugging/linked"));
 }
 
 #[test]
@@ -1162,13 +1252,15 @@ fn knowledge_registries_pass_and_reject_invalid_data() {
                 .as_array_mut()
                 .unwrap()
                 .iter_mut()
-                .find(|l| l["maturity"] == "parsed")
+                .find(|l| l["maturity"] == "grammar-registered")
                 .unwrap();
             lang["maturity"] = json!("specialist");
         });
     });
     assert!(
-        out.contains("declared maturity 'specialist' but the evidence supports 'parsed'"),
+        out.contains(
+            "declared maturity 'specialist' but the evidence supports 'grammar-registered'"
+        ),
         "{out}"
     );
 
@@ -1428,6 +1520,133 @@ fn scorer_hard_gate_overrides_mean_and_maturity_needs_metadata() {
 }
 
 #[test]
+fn scorer_rejects_duplicate_runs_and_non_string_metadata() {
+    let meta = |id: &str| {
+        let mut m: serde_json::Map<String, Value> = [
+            "timestamp",
+            "skill_version",
+            "source_version",
+            "model_provider",
+            "model_parameters",
+            "tool_versions",
+            "environment",
+            "task_fixture",
+            "reviewer",
+            "limitations",
+        ]
+        .iter()
+        .map(|k| (k.to_string(), json!("recorded")))
+        .collect();
+        m.insert("run_id".into(), json!(id));
+        for flag in ["blind", "reviewer_independent", "held_out"] {
+            m.insert(flag.into(), json!(true));
+        }
+        Value::Object(m)
+    };
+    let run = |condition: &str, id: &str| {
+        json!({
+            "scenario_id": "s", "agent": "a", "model": "m", "condition": condition,
+            "scores": scores(3), "hard_gate_failures": [], "metadata": meta(id)
+        })
+    };
+    let rejected = |runs: Value, expected: &str| {
+        let tmp = TempDir::new();
+        let input = tmp.path().join("runs.json");
+        fs::write(&input, runs.to_string()).unwrap();
+        let output = e2(&["score", "--input", input.to_str().unwrap()]);
+        assert!(!output.status.success());
+        let text = stdout(&output) + &stderr(&output);
+        assert!(text.contains(expected), "{text}");
+    };
+    // Copying one treatment run three times must not manufacture "controlled" repetitions.
+    let copied = run("treatment", "t1");
+    rejected(
+        json!([
+            run("baseline", "b1"),
+            run("baseline", "b2"),
+            run("baseline", "b3"),
+            copied.clone(),
+            copied.clone(),
+            copied
+        ]),
+        "duplicate",
+    );
+    rejected(
+        json!([run("baseline", "b1"), run("treatment", "b1")]),
+        "duplicate run_id b1",
+    );
+    let mut numeric = run("baseline", "b1");
+    numeric["metadata"]["tool_versions"] = json!(3);
+    rejected(
+        json!([numeric]),
+        "metadata.tool_versions must be a non-empty string",
+    );
+    let distinct = score(json!([
+        run("baseline", "b1"),
+        run("baseline", "b2"),
+        run("baseline", "b3"),
+        run("treatment", "t1"),
+        run("treatment", "t2"),
+        run("treatment", "t3")
+    ]));
+    assert_eq!(distinct["maturity"], "controlled", "{distinct}");
+}
+
+#[test]
+fn recorded_runs_must_bind_to_defined_and_genuinely_held_out_scenarios() {
+    let out = validate_mutated("evaluations", |dir| {
+        mutate_json(
+            &dir.join("evaluations/controlled-2027-01/results.json"),
+            |runs| {
+                let runs = runs.as_array_mut().unwrap();
+                let held = runs
+                    .iter_mut()
+                    .find(|r| r["metadata"]["held_out"] == json!(true))
+                    .unwrap();
+                held["scenario_id"] = json!("debugging-baseline");
+                runs[0]["scenario_id"] = json!("no-such-scenario");
+            },
+        );
+    });
+    assert!(
+        out.contains("is marked held_out but debugging-baseline"),
+        "{out}"
+    );
+    assert!(out.contains("unknown scenario no-such-scenario"), "{out}");
+}
+
+#[test]
+fn network_settings_reject_non_finite_and_out_of_range_values() {
+    for args in [
+        ["check-sources", "--timeout", "NaN"],
+        ["check-sources", "--timeout", "inf"],
+        ["check-sources", "--timeout=-1", "--network"],
+        ["check-sources", "--timeout", "0"],
+        ["check-sources", "--timeout", "121"],
+        ["check-sources", "--workers", "0"],
+        ["check-sources", "--workers", "9"],
+        ["check-freshness", "--timeout", "NaN"],
+        ["check-freshness", "--timeout", "1e309"],
+    ] {
+        let output = e2(&args);
+        assert_eq!(
+            output.status.code(),
+            Some(2),
+            "{args:?}: {}",
+            stderr(&output)
+        );
+        assert!(stderr(&output).contains("invalid value"), "{args:?}");
+    }
+    assert_success(&e2(&[
+        "check-sources",
+        "--timeout",
+        "120",
+        "--workers",
+        "8",
+    ]));
+}
+
+#[test]
 fn repo_check_rejects_oversized_skill_files() {
     let out = validate_mutated("repo", |dir| {
         edit(&dir.join("skills/debugging/SKILL.md"), |t| {
@@ -1584,4 +1803,40 @@ fn evaluations_require_adversarial_scenarios_for_security_skills() {
         "{out}"
     );
     assert!(out.contains("unknown category smoke"), "{out}");
+}
+
+#[test]
+fn quality_plan_derives_controls_from_the_profile() {
+    let tmp = TempDir::new();
+    let plan_path = tmp.path().join("plan.json");
+    let output = e2(&[
+        "quality-plan",
+        "--profile",
+        "intelligence/profiles/e2.json",
+        "--output",
+        plan_path.to_str().unwrap(),
+    ]);
+    assert_success(&output);
+    let plan: Value = serde_json::from_str(&fs::read_to_string(&plan_path).unwrap()).unwrap();
+    let ids = |group: &str| -> BTreeSet<String> {
+        plan[group]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|c| c["id"].as_str().unwrap().to_string())
+            .collect()
+    };
+    let required = ids("required");
+    assert!(required.contains("formatting") && required.contains("fuzzing"));
+    assert!(
+        ids("omitted").contains("load-tests"),
+        "E2 is not a networked service"
+    );
+    assert!(!required.contains("load-tests"));
+
+    let bad = tmp.path().join("bad.json");
+    fs::write(&bad, r#"{"languages": ["rust"], "traits": ["made_up"]}"#).unwrap();
+    let output = e2(&["quality-plan", "--profile", bad.to_str().unwrap()]);
+    assert!(!output.status.success());
+    assert!(stdout(&output).contains("unknown traits"));
 }

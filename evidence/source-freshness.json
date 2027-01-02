@@ -15761,6 +15761,137 @@
       },
       "notes": "No version identifier recorded on 2027-01-02. A change triggers impact analysis (e2 impact) and human review; knowledge is never rewritten automatically.",
       "version_note": "A dated blog post (1 December 2025) with no version metadata; it is not expected to change."
+    },
+    {
+      "source_id": "crates-io-data-access",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://crates.io/data-access",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 90,
+      "classification": {
+        "risk": "medium",
+        "volatility": "high",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "official-technical-documentation",
+        "rationale": "Rule-based from evidence class official-technical-documentation (registry type official_tool_documentation): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "version_note": "HTTP 200 on 2027-01-02 with no stable version identifier; living documentation or database, reviewed by retrieval date."
+    },
+    {
+      "source_id": "crates-io-trusted-publishing",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://crates.io/docs/trusted-publishing",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 90,
+      "classification": {
+        "risk": "medium",
+        "volatility": "high",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "official-technical-documentation",
+        "rationale": "Rule-based from evidence class official-technical-documentation (registry type official_tool_documentation): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "version_note": "HTTP 200 on 2027-01-02 with no stable version identifier; living documentation or database, reviewed by retrieval date."
+    },
+    {
+      "source_id": "rustsec-advisory-db",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://rustsec.org/",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 90,
+      "classification": {
+        "risk": "medium",
+        "volatility": "high",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "official-technical-documentation",
+        "rationale": "Rule-based from evidence class official-technical-documentation (registry type vulnerability_database): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "version_note": "HTTP 200 on 2027-01-02 with no stable version identifier; living documentation or database, reviewed by retrieval date."
+    },
+    {
+      "source_id": "cargo-deny-docs",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://embarkstudios.github.io/cargo-deny/",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 90,
+      "classification": {
+        "risk": "medium",
+        "volatility": "high",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "official-technical-documentation",
+        "rationale": "Rule-based from evidence class official-technical-documentation (registry type official_tool_documentation): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "version_note": "HTTP 200 on 2027-01-02 with no stable version identifier; living documentation or database, reviewed by retrieval date."
+    },
+    {
+      "source_id": "nvd-vulnerability-api",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://nvd.nist.gov/developers/vulnerabilities",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 90,
+      "classification": {
+        "risk": "medium",
+        "volatility": "high",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "official-technical-documentation",
+        "rationale": "Rule-based from evidence class official-technical-documentation (registry type vulnerability_database): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "version_note": "HTTP 200 on 2027-01-02 with no stable version identifier; living documentation or database, reviewed by retrieval date."
+    },
+    {
+      "source_id": "mcp-security-best-practices",
+      "lifecycle_state": "version-recorded",
+      "version_kind": "release",
+      "recorded_version": "2025-06-18",
+      "recorded_on": "2027-01-02",
+      "check_interval_days": 90,
+      "notes": "Dated security best-practices page used by the integration and MCP assessment model in intelligence/integration-assessment.json; compare with the revision the host implements.",
+      "classification": {
+        "risk": "high",
+        "volatility": "low",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "normative-standard",
+        "rationale": "Rule-based from evidence class normative-standard (registry type open_specification): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      }
+    },
+    {
+      "source_id": "github-dependency-review-docs",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 90,
+      "classification": {
+        "risk": "medium",
+        "volatility": "high",
+        "version_sensitive": true,
+        "legal_significance": false,
+        "evidence_class": "official-technical-documentation",
+        "rationale": "Rule-based from evidence class official-technical-documentation (registry type product_documentation): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "version_note": "HTTP 200 on 2027-01-02 with no stable version identifier; living documentation or database, reviewed by retrieval date."
     }
   ],
   "classification_policy": {

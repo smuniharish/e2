@@ -1,0 +1,233 @@
+{
+ "id": "e2-dependency-regex",
+ "title": "Regular expressions for validation and Markdown checks",
+ "kind": "dependency",
+ "project": "e2",
+ "subject": {
+  "name": "regex",
+  "ecosystem": "crates.io",
+  "version": "1.13.2",
+  "repository": "https://github.com/rust-lang/regex"
+ },
+ "context": "E2 validators match identifiers, headings and links in repository files, some contributed by third parties.",
+ "requirements": [
+  "linear-time matching on untrusted text",
+  "Unicode support",
+  "no unsafe backtracking blow-up"
+ ],
+ "alternatives": [
+  {
+   "name": "fancy-regex",
+   "rejected_because": "Adds backtracking features (look-around, back-references) E2 does not need and loses the linear-time guarantee that bounds work on untrusted input."
+  },
+  {
+   "name": "Hand-written string scanning",
+   "rejected_because": "Used where a pattern is trivial; general patterns written by hand are harder to verify than a maintained engine."
+  }
+ ],
+ "gates": {
+  "necessity": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "src/",
+     "retrieved": "2027-01-02",
+     "finding": "src/util.rs, src/knowledge.rs, src/governance.rs, src/export.rs and src/detect.rs compile patterns once in LazyLock statics."
+    }
+   ]
+  },
+  "package-identity": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex/1.13.2",
+     "retrieved": "2027-01-02",
+     "finding": "crates.io crate 'regex' version 1.13.2, maintained by the rust-lang organisation, published by crates.io user BurntSushi; checksum 9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857."
+    }
+   ]
+  },
+  "repository-linkage": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex",
+     "retrieved": "2027-01-02",
+     "finding": "Registry repository field is https://github.com/rust-lang/regex."
+    },
+    {
+     "source": "https://raw.githubusercontent.com/rust-lang/regex/master/Cargo.toml",
+     "retrieved": "2027-01-02",
+     "finding": "The repository manifest declares name = \"regex\", so the link holds in both directions."
+    }
+   ]
+  },
+  "release-history": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex",
+     "retrieved": "2027-01-02",
+     "finding": "170 published versions on crates.io; 1.13.2 is not yanked."
+    }
+   ]
+  },
+  "known-vulnerabilities": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://api.osv.dev/v1/query",
+     "retrieved": "2027-01-02",
+     "finding": "OSV query for crates.io regex 1.13.2 returned no vulnerabilities."
+    },
+    {
+     "source": "rustsec-advisory-db",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny advisories check passed against the RustSec database on 2027-01-02."
+    }
+   ]
+  },
+  "transitive-vulnerabilities": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "malicious-indicators": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex",
+     "retrieved": "2027-01-02",
+     "finding": "Canonical name of a long-established crate, not a near-miss of another name."
+    },
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "build-time-execution": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "cargo metadata --locked",
+     "retrieved": "2027-01-02",
+     "finding": "No build scripts or proc-macros in its 5-package graph."
+    }
+   ]
+  },
+  "permissions-and-network": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "src/",
+     "retrieved": "2027-01-02",
+     "finding": "regex performs no I/O."
+    }
+   ]
+  },
+  "licence": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex/1.13.2",
+     "retrieved": "2027-01-02",
+     "finding": "Declared licence MIT OR Apache-2.0; compatible with E2's Apache-2.0 licence."
+    },
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "provenance": {
+   "result": "unknown",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex/1.13.2",
+     "retrieved": "2027-01-02",
+     "finding": "No trusted-publishing record for this version; the crates.io API returned no trustpub data."
+    }
+   ]
+  },
+  "maintenance": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex",
+     "retrieved": "2027-01-02",
+     "finding": "Version 1.13.2 published 2026-11-18T02:53:15Z; releases continue."
+    }
+   ]
+  },
+  "runtime-support": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/regex/1.13.2",
+     "retrieved": "2027-01-02",
+     "finding": "Declares rust-version 1.65; CI builds with the current stable toolchain on Linux and Windows."
+    }
+   ]
+  },
+  "compatibility": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "cargo test --locked",
+     "retrieved": "2027-01-02",
+     "finding": "Build, clippy and the full test suite pass with this version on 2027-01-02."
+    }
+   ]
+  }
+ },
+ "state": "conditional",
+ "conditions": [
+  "Build only from the committed Cargo.lock with --locked.",
+  "Keep the cargo-deny advisories, licences and sources checks blocking in CI.",
+  "Without trusted-publishing provenance, rely on lockfile checksums and review diffs of upgrades before accepting them."
+ ],
+ "confidence": "high",
+ "limitations": [
+  "Maintenance judged from release activity only."
+ ],
+ "assessed_on": "2027-01-02",
+ "assessed_by": "AI assistant (Copilot SDK) from the evidence listed; the dependency was adopted earlier by the maintainer.",
+ "human_review": {
+  "status": "pending",
+  "note": "No human has reviewed this assessment. The state is derived from the gate results, not granted by a person."
+ },
+ "post_adoption": {
+  "verified_on": "2027-01-02",
+  "checks": [
+   {
+    "source": "Cargo.lock",
+    "retrieved": "2027-01-02",
+    "finding": "Checksum in Cargo.lock equals the crates.io version checksum; cargo verifies it on download and CI builds with --locked."
+   },
+   {
+    "source": "cargo metadata --locked",
+    "retrieved": "2027-01-02",
+    "finding": "Resolved graph inspected: 5 packages reachable through normal and build edges on all targets."
+   }
+  ]
+ },
+ "monitoring": {
+  "reassess_by": "2027-04-02",
+  "triggers": [
+   "new advisory for the crate or its graph",
+   "publisher or repository change",
+   "yanked version",
+   "new major version",
+   "licence change",
+   "rust-version above the project's toolchain"
+  ],
+  "observations": []
+ }
+}

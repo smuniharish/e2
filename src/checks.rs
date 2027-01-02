@@ -448,6 +448,70 @@ fn third_party_records(
     }
 }
 
+/// Every recorded `evaluations/<run>/results.json` must pass the scorer's validation, reference
+/// defined scenarios and use run IDs that are unique across all recorded runs.
+fn recorded_run_errors(root: &Path, scenario_ids: &HashSet<String>) -> Vec<String> {
+    let mut errors = Vec::new();
+    let mut run_ids = HashSet::new();
+    let mut dirs: Vec<_> = std::fs::read_dir(root.join("evaluations"))
+        .into_iter()
+        .flatten()
+        .flatten()
+        .map(|d| d.path().join("results.json"))
+        .filter(|p| p.is_file())
+        .collect();
+    dirs.sort();
+    for path in dirs {
+        let at = path
+            .strip_prefix(root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        let data = match read_json(&path) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(format!("{at}: {e}"));
+                continue;
+            }
+        };
+        errors.extend(
+            crate::score::validate(&data)
+                .into_iter()
+                .map(|e| format!("{at}: {e}")),
+        );
+        // A run folder may define its own scenarios (held-out tasks stay out of the public set).
+        let local: HashSet<String> = read_json(&path.with_file_name("scenarios.json"))
+            .ok()
+            .and_then(|v| v.as_array().cloned())
+            .unwrap_or_default()
+            .iter()
+            .map(|s| s["id"].to_string())
+            .collect();
+        for (i, run) in data.as_array().into_iter().flatten().enumerate() {
+            let scenario = run["scenario_id"].to_string();
+            let id = disp(run.get("scenario_id"));
+            if !scenario_ids.contains(&scenario) && !local.contains(&scenario) {
+                errors.push(format!("{at}: run {i} references unknown scenario {id}"));
+            }
+            if run["metadata"]["held_out"] == Value::Bool(true)
+                && (scenario_ids.contains(&scenario) || !local.contains(&scenario))
+            {
+                errors.push(format!(
+                    "{at}: run {i} is marked held_out but {id} is not a run-local scenario absent from evaluations/scenarios.jsonl"
+                ));
+            }
+            if let Some(id) = run["metadata"]["run_id"].as_str()
+                && !run_ids.insert(id.to_string())
+            {
+                errors.push(format!(
+                    "{at}: run {i} reuses run_id {id} from another file"
+                ));
+            }
+        }
+    }
+    errors
+}
+
 /// Evaluation scenario inventory; does not run an agent.
 pub fn evaluations(root: &Path) -> bool {
     let text = read(&root.join("evaluations/scenarios.jsonl")).unwrap_or_default();
@@ -567,6 +631,7 @@ pub fn evaluations(root: &Path) -> bool {
             list(crate::score::HARD_GATES)
         ));
     }
+    errors.extend(recorded_run_errors(root, &ids));
     println!("Evaluation scenario inventory (scenario validation only; no agent execution)");
     println!(
         "Scenarios: {} | Skills covered: {}/{}",

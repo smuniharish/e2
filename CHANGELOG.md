@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+### Added (prevention-first engineering intelligence, January 2027)
+- **Engineering intelligence model (GAP-068).** New [intelligence/](intelligence/README.md) directory, validated by `e2 validate intelligence`:
+  - 14 pre-adoption gates. Each gate has a severity and evidence expectations, and states its limits.
+  - 36 quality controls in baseline, recommended, risk-triggered and optional tiers.
+  - 11 integration options, with assessment dimensions for integrations and MCP servers.
+  - Decision records. The validator derives each record's state (approved, conditional, insufficient-evidence or rejected) from its gate results, and a record may be stricter but never more permissive. `approved` and risk exceptions need a named human reviewer, and AI or automated reviewers are rejected. An exception also needs an authority, a scope, an unexpired expiry date and compensating controls.
+- **`e2 quality-plan --profile <file> [--output <plan.json>]`.** It selects the baseline controls and the controls triggered by a project's traits and languages, and gives a reason for every control it omits.
+- **Dogfooding.** `intelligence/profiles/e2.json` is E2's own profile, and `intelligence/decisions/` holds decision records for E2's five dependencies. All five are conditional, pending human review (GAP-069 to GAP-072).
+- **New rules:**
+  - ENG-SEC-048 (mandatory): pre-adoption gates.
+  - ENG-MSI-003: reuse before building.
+  - ENG-TV-023: minimum sufficient quality pipeline.
+- **Supporting content.** Eight prevention scenarios; references on adoption gates and monitoring, technology selection, quality pipeline tiers and integration selection; seven registered sources with freshness records.
+
+### Fixed (prevention-first engineering intelligence, January 2027)
+- **Exports are transactional (GAP-064).** An export is staged and verified, then swapped into place with rollback. A failed export leaves the destination unchanged, and links planted in the destination or the shared `_e2/` bundle are refused.
+- **Scorer and recorded runs (GAP-065).** Repetitions are counted by distinct run ID, and metadata must be strings. `validate evaluations` now checks every recorded `results.json` against defined scenarios, unique run IDs and genuinely held-out scenarios.
+- **Network inputs (GAP-066).** `--timeout` rejects NaN, infinity and values outside (0, 120] seconds; these previously could panic. `--workers` is limited to 1-8.
+
+### Changed (prevention-first engineering intelligence, January 2027)
+- **Language maturity (GAP-067).** `parsed` is renamed `grammar-registered`. `specialist` now needs `specialist_evidence` that resolves to a real skill section; interop notes no longer count. `evaluated` needs a run bound to the current skill content hash. Zig, Nim, Crystal, D, Objective-C and JavaScript moved to tool-aware, giving 15 tool-aware and 19 specialist languages. Consumers that read the `parsed` maturity value must switch to `grammar-registered`.
+
 ### Added (remaining-gap remediation, January 2027)
 - **Rule coverage (GAP-057).** Eight execution scenarios exercise the 13 previously untested mandatory rules. An untagged mandatory rule is now a validation error.
 - **`e2 evaluate-detection` (GAP-059).** Measures the language detector on a labelled corpus. On 1,919 Linguist samples it reached 99.0% precision when a single language is named and named the wrong language 0.9% of the time. Results are in `languages/detection-evaluation.json`. Registry extensions are now synchronised from Linguist.

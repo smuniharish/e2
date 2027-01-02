@@ -89,7 +89,7 @@ updates:
 ```
 Add a cooldown or minimum release age where the tool supports it, so new releases are not adopted within the first days after publication.
 
-Lockfile, update, vulnerability and licence procedures are detailed in [Lockfile, updates, vulnerabilities and licences](references/lockfile-updates-vulnerabilities-licences.md).
+Assess every new dependency with the pre-adoption gates before it enters the lockfile, and record the derived decision; see [Adoption gates and monitoring](references/adoption-gates-and-monitoring.md). Lockfile, update, vulnerability and licence procedures are detailed in [Lockfile, updates, vulnerabilities and licences](references/lockfile-updates-vulnerabilities-licences.md).
 
 ## Verification and acceptance
 - License inventory; dependency graph; vulnerability scan; provenance/integrity checks; lockfile reproducibility; compatibility and performance tests; owner and update policy.
@@ -118,6 +118,7 @@ Recovery and approvals:
 Dependency decision record with capability, alternatives, versions, license, provenance, risks, tests and maintenance owner; for updates, a change summary with changelog notes and test evidence; for advisories, an impact assessment and remediation or exception record.
 
 ## Reference files
+- [Adoption gates and monitoring](references/adoption-gates-and-monitoring.md) - ordered pre-adoption gates with dated evidence and derived decision states, per-ecosystem identity and provenance evidence, conditions as controls, post-installation verification of the resolved graph and reassessment triggers.
 - [Lockfile, updates, vulnerabilities and licences](references/lockfile-updates-vulnerabilities-licences.md) - lockfile hygiene per ecosystem, update policy tiers, vulnerability response procedure, licence policy and checks, pruning, package existence checks, mirror lockfile integrity and locating affected copies.
 
 ## Interaction with other skills

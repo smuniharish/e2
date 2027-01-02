@@ -95,6 +95,7 @@ pub fn validate(data: &Value) -> Vec<String> {
         return vec!["input must be a non-empty JSON array".into()];
     };
     let mut errors = Vec::new();
+    let mut run_ids = std::collections::HashSet::new();
     for (index, run) in runs.iter().enumerate() {
         let prefix = format!("run {index}");
         let Some(object) = run.as_object() else {
@@ -187,6 +188,21 @@ pub fn validate(data: &Value) -> Vec<String> {
                         .collect();
                     if !missing.is_empty() {
                         errors.push(format!("{prefix}: metadata missing {}", list(&missing)));
+                    }
+                    for key in METADATA {
+                        if m.get(key).is_some_and(|v| {
+                            !v.is_null() && !v.as_str().is_some_and(|s| !s.trim().is_empty())
+                        }) {
+                            errors.push(format!(
+                                "{prefix}: metadata.{key} must be a non-empty string"
+                            ));
+                        }
+                    }
+                    // A copied record would otherwise inflate repetitions and maturity.
+                    if let Some(id) = m.get("run_id").and_then(Value::as_str)
+                        && !run_ids.insert(id.to_string())
+                    {
+                        errors.push(format!("{prefix}: duplicate run_id {id}"));
                     }
                     for flag in ["blind", "reviewer_independent", "held_out"] {
                         if m.get(flag).is_some_and(|v| !v.is_boolean()) {
@@ -331,7 +347,7 @@ pub fn summarize(data: &Value) -> Value {
 type Pairs<'a> = BTreeMap<(String, String, String), BTreeMap<String, Vec<&'a Value>>>;
 
 /// Evidence maturity: smoke (no complete run metadata), pilot, or controlled
-/// (complete metadata, >=3 runs per condition for every paired scenario, blind and independent
+/// (complete metadata, >=3 distinct run IDs per condition for every paired scenario, blind and independent
 /// scoring, and at least one held-out task).
 fn maturity(runs: &[&Value], pairs: &Pairs) -> (&'static str, Vec<String>) {
     let mut reasons = Vec::new();
@@ -358,7 +374,14 @@ fn maturity(runs: &[&Value], pairs: &Pairs) -> (&'static str, Vec<String>) {
     let mut any = false;
     for c in paired {
         any = true;
-        if c.values().any(|runs| runs.len() < 3) {
+        // Repetitions are distinct run IDs, so a duplicated record never counts twice.
+        let distinct = |runs: &Vec<&Value>| {
+            runs.iter()
+                .filter_map(|r| r["metadata"]["run_id"].as_str())
+                .collect::<std::collections::HashSet<_>>()
+                .len()
+        };
+        if c.values().any(|runs| distinct(runs) < 3) {
             reasons.push("fewer than 3 repeated runs per condition for a paired scenario".into());
             break;
         }

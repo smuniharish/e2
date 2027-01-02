@@ -3,6 +3,7 @@ mod checks;
 mod detect;
 mod export;
 mod governance;
+mod intelligence;
 mod knowledge;
 mod links;
 mod principles;
@@ -42,11 +43,11 @@ enum Command {
         /// Perform remote HTTP checks (may be rate-limited or blocked)
         #[arg(long)]
         network: bool,
-        /// Per-request timeout in seconds
-        #[arg(long, default_value_t = 8.0)]
+        /// Per-request timeout in seconds (greater than 0, at most 120)
+        #[arg(long, default_value_t = 8.0, value_parser = sources::parse_timeout)]
         timeout: f64,
         /// Maximum concurrent checks (1-8)
-        #[arg(long, default_value_t = 4)]
+        #[arg(long, default_value_t = 4, value_parser = sources::parse_workers)]
         workers: usize,
     },
     /// Export selected skills to a project's Agent Skills directory
@@ -108,13 +109,22 @@ enum Command {
         #[arg(long)]
         output: Option<PathBuf>,
     },
+    /// Select the minimum sufficient quality controls for a project profile
+    QualityPlan {
+        /// JSON object with "languages" (registry ids or aliases) and "traits" from intelligence/quality-controls.json
+        #[arg(long)]
+        profile: PathBuf,
+        /// Optional path for the JSON plan
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
     /// Compare recorded source versions with live sources (read-only; never edits records)
     CheckFreshness {
         /// Contact remote sources (git ls-remote, HTTP HEAD)
         #[arg(long)]
         network: bool,
-        /// Per-request timeout in seconds
-        #[arg(long, default_value_t = 10.0)]
+        /// Per-request timeout in seconds (greater than 0, at most 120)
+        #[arg(long, default_value_t = 10.0, value_parser = sources::parse_timeout)]
         timeout: f64,
         /// Optional path for a JSON report
         #[arg(long)]
@@ -144,6 +154,7 @@ enum Check {
     Rules,
     Compliance,
     Languages,
+    Intelligence,
     Docs,
 }
 
@@ -220,6 +231,7 @@ fn run_check(root: &Path, check: Check) -> bool {
         Check::Rules => knowledge::rules(root),
         Check::Compliance => knowledge::compliance(root),
         Check::Languages => knowledge::languages(root),
+        Check::Intelligence => intelligence::validate(root),
         Check::Docs => governance::docs(root),
     }
 }
@@ -267,20 +279,12 @@ fn main() -> ExitCode {
             network,
             timeout,
             workers,
-        } => {
-            if timeout <= 0.0 || !(1..=8).contains(&workers) {
-                usage_error(
-                    "check-sources",
-                    "timeout must be positive and workers must be between 1 and 8".into(),
-                );
-            }
-            exit(sources::run(
-                &root_or_exit(root, "check-sources"),
-                network,
-                timeout,
-                workers,
-            ))
-        }
+        } => exit(sources::run(
+            &root_or_exit(root, "check-sources"),
+            network,
+            timeout,
+            workers,
+        )),
         Command::Export(args) => {
             let root = root_or_exit(root, "export");
             let options = export::Options {
@@ -380,14 +384,16 @@ fn main() -> ExitCode {
             let root = root_or_exit(root, "quality-report");
             exit(governance::quality_report(&root, output.as_deref()))
         }
+        Command::QualityPlan { profile, output } => exit(intelligence::quality_plan(
+            &root_or_exit(root, "quality-plan"),
+            &profile,
+            output.as_deref(),
+        )),
         Command::CheckFreshness {
             network,
             timeout,
             report,
         } => {
-            if timeout <= 0.0 {
-                usage_error("check-freshness", "timeout must be positive".into());
-            }
             let root = root_or_exit(root, "check-freshness");
             exit(governance::check_freshness(
                 &root,

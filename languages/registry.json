@@ -3,11 +3,11 @@
   "description": "Language recognition registry. Parser availability (from the pinned Tree-sitter language pack) is separate from engineering depth; maturity is computed from evidence by `e2 validate languages`.",
   "maturity_levels": {
     "recognised": "E2 can identify the language from names, aliases, extensions or filenames.",
-    "parsed": "A pinned Tree-sitter grammar is available.",
+    "grammar-registered": "A pinned Tree-sitter grammar is registered in the language pack. Registration is not proof that E2 parses or analyses code in that language.",
     "profiled": "A baseline profile exists with at most two unknown fields.",
     "tool-aware": "Formatter or linter, test tool, package manager or build system, and compiler or interpreter are recorded.",
-    "specialist": "A specialist E2 skill gives language-level guidance: its description names the language or its SKILL.md discusses it at least three times as a whole token.",
-    "evaluated": "A recorded run in evaluations/<run>/results.json of a scenario tagged with the language, bound to the specialist skill, met the rubric success criterion: treatment condition, complete run metadata, no hard-gate failure and every outcome dimension at least 3. A scenario definition alone is not evaluation evidence."
+    "specialist": "A specialist E2 skill gives language-level guidance, recorded in specialist_evidence: a skill-scope entry (the skill's SKILL.md description names the language), a reference entry (a references/ file titled with the language, at least 400 words) or a section entry (a heading naming the language with at least 300 words). interop entries document boundary-only guidance and never qualify.",
+    "evaluated": "A recorded run in evaluations/<run>/results.json of a scenario tagged with the language, bound to the specialist skill, met the rubric success criterion: treatment condition, complete run metadata, no hard-gate failure and every outcome dimension at least 3. A scenario definition alone is not evaluation evidence. The run metadata must record skill_content_sha256 matching the current skill content; edited skills need a new run."
   },
   "pack": {
     "repository": "https://github.com/xberg-io/tree-sitter-language-pack",
@@ -354,7 +354,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-abl/blob/b2472983466fcf7226758f6c448e8ad86d554963/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "abnf",
@@ -374,7 +374,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-abnf/blob/f5025af7cd1cca55fef2ccbed22df592d483691a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "acadia",
@@ -392,7 +392,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-acadia/blob/ca65429cdae79875980e6e29697ee6dd6824e25e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "actionscript",
@@ -416,7 +416,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-actionscript/blob/0f3f7cc6127ebd2057a01be030a64a494d43912e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ada",
@@ -595,7 +595,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-aiken/blob/81d4641131402ba5474ccdc3e628ea53738510d7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "al",
@@ -615,7 +615,7 @@
         "licence_evidence": "https://github.com/SShadowS/tree-sitter-al/blob/3752d75de552266f541b1649db18bed4f769091c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "allium",
@@ -635,7 +635,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-allium/blob/b4c546ff51cb658f2bffaabc1420fb261da25515/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "alloy",
@@ -726,7 +726,7 @@
         "licence_evidence": "https://github.com/amber-lang/tree-sitter-amber/blob/258055584785afd219e36a6497141ebe7230c11a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "amdgpuasm",
@@ -744,7 +744,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-amdgpu-asm/blob/27ee01e8a6b97ed87d3cd071b7f9340716daca6f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "angelscript",
@@ -765,7 +765,7 @@
         "licence_evidence": "https://github.com/Relrin/tree-sitter-angelscript/blob/4595504ef9ae3fc7d597a14fd09d9aebc5eaf8e6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "angular",
@@ -783,7 +783,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-angular/blob/56353fd724906c3e30048981ccec64778ea13ba4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "apex",
@@ -805,7 +805,7 @@
         "licence_evidence": "https://github.com/aheber/tree-sitter-sfapex/blob/06b8d2dc9258066df4139592c876bf5c37ce9fe5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "applescript",
@@ -829,7 +829,7 @@
         "licence_evidence": "https://github.com/waddie/tree-sitter-applescript/blob/461187ee495ba3fdabd0250178b013efb18a10c1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "arduino",
@@ -849,7 +849,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-arduino/blob/11dd46c9ae25135c473c0003a133bb06a484af0c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "asciidoc",
@@ -939,7 +939,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-asciidoc/blob/a3b476f658202e0b49843e45112351362d27238a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "askama",
@@ -959,7 +959,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-askama/blob/5748c2f543533b006da0c574b68a7d91b13e4b2d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "asm",
@@ -987,7 +987,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-asm/blob/5b3ed7eea9163a2e08fb961c914135a3ceec97cf/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "asn1",
@@ -1008,7 +1008,7 @@
         "licence_evidence": "https://github.com/JonathanWilbur/tree-sitter-asn1/blob/485ae82bf7193c018ba5d216e52fec14f308edc3/LICENSE.txt"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "astro",
@@ -1028,7 +1028,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-astro/blob/f54160195767bf62eb6dd0f837e05b21e9e3f224/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "autohotkey",
@@ -1053,7 +1053,7 @@
         "licence_evidence": "https://github.com/holy-tao/tree-sitter-autohotkey/blob/10be0bfa368a7726149d22f6a67badb3a11a8530/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "autoit",
@@ -1077,7 +1077,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-autoit/blob/a4f17fde6a51a1fb3fa9211db17cb8ca11b2ba3d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "automad",
@@ -1095,7 +1095,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-automad/blob/6a33165d1078ce8e0859b506c4146a9a2d644590/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "avro-idl",
@@ -1258,7 +1258,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ballerina/blob/4f1ddfa2e52bfabbb70deee40410d7c833d69c47/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "baml",
@@ -1278,7 +1278,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-baml/blob/41fcbc24fb035ca0104662d828fa8a93efde0536/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bash",
@@ -1440,7 +1440,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-basic/blob/ff16e6374912f0a239662f4e84c97ace81a9b888/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bass",
@@ -1458,7 +1458,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-bass/blob/2098d53b89c7f480041ddf3cf73040158a6676ef/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "batch",
@@ -1486,7 +1486,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-batch/blob/5744fcfbfa5f8fa7e267444f4a704a9c87ae2ac7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bazelrc",
@@ -1506,7 +1506,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-bazelrc/blob/12d3273ee499c4d8a32c1ef9c959419e03b227c9/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "beancount",
@@ -1526,7 +1526,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-beancount/blob/2b961b0c5b1aba31dff0b8a1a7480f388e8c9635/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bend2",
@@ -1546,7 +1546,7 @@
         "licence_evidence": "https://github.com/Soulthym/tree-sitter-bend2/blob/997ec087147eb996731cc542ab4931b97049d2a1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bibtex",
@@ -1567,7 +1567,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-bibtex/blob/2edc22c38dda9432c33e63749a69cc01e3431b87/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bicep",
@@ -1588,7 +1588,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-bicep/blob/ffe538b388055bfe7fcd32ac92cc377665534306/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "biscuit",
@@ -1608,7 +1608,7 @@
         "licence_evidence": "https://github.com/eclipse-biscuit/tree-sitter-biscuit/blob/ebdfbb5f98e1655cbd56953c22b7078a0a0a5c28/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bitbake",
@@ -1631,7 +1631,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-bitbake/blob/9e1af186266318c15899a35cb4f44feb3e1215dc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "blade",
@@ -1652,7 +1652,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-blade/blob/70bdbb8e2869ee655a779d8bce4a311efbadba44/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bloblang",
@@ -1673,7 +1673,7 @@
         "licence_evidence": "https://github.com/teyfix/tree-sitter-bloblang/blob/e9c31637f64d42e1aeedc2b0c0e7b5568c85a627/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "blood",
@@ -1693,7 +1693,7 @@
         "licence_evidence": "https://github.com/anomalyco/tree-sitter-blood/blob/53868306130cb4039580b2d12bf9d57684f93ab8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "blueprint",
@@ -1715,7 +1715,7 @@
         "licence_evidence": "https://github.com/smrtrfszm/tree-sitter-blueprint/blob/1c25cd894743c29c9f020bcc09a379b94ee8e209/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bluespec",
@@ -1795,7 +1795,7 @@
         "licence_evidence": "https://github.com/sgruszka/tree-sitter-bpftrace/blob/e745eba28a0fea926693051b26e7b4214b4693e5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "brightscript",
@@ -1815,7 +1815,7 @@
         "licence_evidence": "https://github.com/ajdelcimmuto/tree-sitter-brightscript/blob/0c534d56bb04778d0a3510bed5e720d1fe15cb76/package.json"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bruno",
@@ -1835,7 +1835,7 @@
         "licence_evidence": "https://github.com/kristoferssolo/tree-sitter-bruno/blob/ae487d53546e6d8a279feb40037c5c6b004765e0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "bsl",
@@ -1855,7 +1855,7 @@
         "licence_evidence": "https://github.com/alkoleft/tree-sitter-bsl/blob/0276d95ff0e34e0df4c719243bd19ac1a9d92945/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "buzz",
@@ -1875,7 +1875,7 @@
         "licence_evidence": "https://github.com/buzz-language/tree-sitter-buzz/blob/0916bf1dc3c17503ea162873100e051467fcbb3d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "c",
@@ -1976,6 +1976,28 @@
         "c-cpp-engineering",
         "embedded-systems"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/c-abi-systems-languages.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/c-specifics.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/concepts-patterns-troubleshooting.md"
+        }
+      ],
       "limitations": [
         "MISRA/CERT conformance not certified by E2",
         "compiler-specific extensions and K&R/legacy C not covered"
@@ -2002,7 +2024,7 @@
         "licence_evidence": "https://github.com/c3lang/tree-sitter-c3/blob/c2545c2817e5c43a2caf1a7c455ce86737eb3959/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "caddy",
@@ -2024,7 +2046,7 @@
         "licence_evidence": "https://github.com/Samonitari/tree-sitter-caddy/blob/65b60437983933d00809c8927e7d8a29ca26dfa3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cairo",
@@ -2044,7 +2066,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-cairo/blob/6238f609bea233040fe927858156dee5515a0745/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "capnp",
@@ -2064,7 +2086,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-capnp/blob/12f6114d4db1abf44a6447c6f6bfe93e276024ab/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "carp",
@@ -2084,7 +2106,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-carp/blob/7e259a8d343fd63cfff2b3f388ebdf3097fe553d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "catala-en",
@@ -2104,7 +2126,7 @@
         "licence_evidence": "https://github.com/CatalaLang/tree-sitter-catala/blob/fd6cf0a1b4d88db77f12ef7d22a25ccb7dcf4984/LICENSE.txt"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "catala-fr",
@@ -2124,7 +2146,7 @@
         "licence_evidence": "https://github.com/CatalaLang/tree-sitter-catala/blob/fd6cf0a1b4d88db77f12ef7d22a25ccb7dcf4984/LICENSE.txt"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "catala-pl",
@@ -2144,7 +2166,7 @@
         "licence_evidence": "https://github.com/CatalaLang/tree-sitter-catala/blob/fd6cf0a1b4d88db77f12ef7d22a25ccb7dcf4984/LICENSE.txt"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cdl",
@@ -2162,7 +2184,7 @@
         "licence_evidence": "https://github.com/jatkinson1000/tree-sitter-cdl/blob/8847828a7ffda449342a58d49cf8cff9b58dae39/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cds",
@@ -2183,7 +2205,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cds/blob/053a159a83ffd89a80d7cf66c799f207fe3f238b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cedar",
@@ -2203,7 +2225,7 @@
         "licence_evidence": "https://github.com/SwornSystems/tree-sitter-cedar/blob/2e9f10824728b13d4c019774b32ca0a883e97f96/LICENSE-MIT"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cedarschema",
@@ -2223,7 +2245,7 @@
         "licence_evidence": "https://github.com/SwornSystems/tree-sitter-cedar/blob/2e9f10824728b13d4c019774b32ca0a883e97f96/LICENSE-MIT"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cel",
@@ -2243,7 +2265,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cel/blob/f5c9f9e75fa0271d1e2cdd3fbb59d5b76760819d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cfengine",
@@ -2263,7 +2285,7 @@
         "licence_evidence": "https://github.com/olehermanse/tree-sitter-cfengine/blob/658e816515ea8e91e19f1615e27e0ba72aa64c16/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cfml",
@@ -2288,7 +2310,7 @@
         "licence_evidence": "https://github.com/cfmleditor/tree-sitter-cfml/blob/eed57a84e07ed17d804aece79dea871dc74c345a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "chatito",
@@ -2308,7 +2330,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-chatito/blob/bdeae7f66bf03dba028f94b5f21a56e27ebf539f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "chatl",
@@ -2328,7 +2350,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-chatito/blob/bdeae7f66bf03dba028f94b5f21a56e27ebf539f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "chisel",
@@ -2415,7 +2437,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-chuck/blob/e3e54014b30d7042aed656ed8cd51821bf5f2b5e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "circom",
@@ -2435,7 +2457,7 @@
         "licence_evidence": "https://github.com/Decurity/tree-sitter-circom/blob/2b08e767722ba5474f5ae1d10158f78956602e2a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "clarity",
@@ -2455,7 +2477,7 @@
         "licence_evidence": "https://github.com/xlittlerag/tree-sitter-clarity/blob/f3b7520fa336e877fc7bb180902e325d465da052/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "clingo",
@@ -2475,7 +2497,7 @@
         "licence_evidence": "https://github.com/potassco/tree-sitter-clingo/blob/ce10d87a1b3fa7a940e789904ac9535329c2c026/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "clojure",
@@ -2653,6 +2675,13 @@
       "specialist_skills": [
         "c-cpp-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "cmake-format and cmake-lint repositories were last pushed in 2024; treat as low-maintenance tools."
       ],
@@ -2674,7 +2703,7 @@
         "licence_evidence": "https://github.com/rems-project/tree-sitter-cn/blob/1a002801194095f6f5c4c5f250823ff50f32b075/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cobol",
@@ -2767,7 +2796,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-comment/blob/126f05f4ce5b10598e32fa6af553e28b555d7d42/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "commonlisp",
@@ -2873,7 +2902,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-compact/blob/622070f9257103a579f181f9b5d4fc7ff649a4c5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "concerto",
@@ -2893,7 +2922,7 @@
         "licence_evidence": "https://github.com/accordproject/concerto-tree-sitter/blob/920ba23ea93af56b19dfc38fcddf80b3ddc62685/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "context",
@@ -2916,7 +2945,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-context/blob/c041988fa9a4b3eed19c531586830f3b66459d90/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cooklang",
@@ -2936,7 +2965,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cooklang/blob/62a7e2d9b03b1ef875290c9c38ac5ef008f9f08b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "coq",
@@ -3039,7 +3068,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-corn/blob/6641b86bb7d32cc95362db309d44050fa46597c1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cpon",
@@ -3059,7 +3088,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cpon/blob/9ddfb2ea9dacea74b3b5238bf41c77b7b927a547/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cpp",
@@ -3174,6 +3203,23 @@
       "specialist_skills": [
         "c-cpp-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/concepts-patterns-troubleshooting.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/cpp-specifics.md"
+        }
+      ],
       "limitations": [
         "template metaprogramming and module (C++20) adoption covered only briefly",
         "game-engine and GPU programming out of scope"
@@ -3198,7 +3244,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cql/blob/fbcb90f5a097bff23f6eecaa98e768aa73be6217/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "crystal",
@@ -3275,10 +3321,18 @@
       "specialist_skills": [
         "c-cpp-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "interop",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/c-abi-systems-languages.md",
+          "heading": "Crystal"
+        }
+      ],
       "limitations": [
         "covered by the c-cpp-engineering C ABI reference (interop only)"
       ],
-      "maturity": "specialist"
+      "maturity": "tool-aware"
     },
     {
       "id": "csharp",
@@ -3374,6 +3428,18 @@
       "specialist_skills": [
         "dotnet-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "dotnet-engineering",
+          "file": "skills/dotnet-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "dotnet-engineering",
+          "file": "skills/dotnet-engineering/references/csharp-idioms-and-legacy.md"
+        }
+      ],
       "limitations": [
         "Unity, MAUI and Blazor specifics not covered in depth"
       ],
@@ -3402,7 +3468,7 @@
         "licence_evidence": "https://github.com/PasqualeMainolfi/tree-sitter-csound/blob/fb2ccc2f056b42108369ea0f87a03ed7180f394b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "css",
@@ -3494,7 +3560,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cst/blob/f0771b053314c0bf085ac19d6a27409b51acb45d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "csv",
@@ -3514,7 +3580,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-csv/blob/b60a7483caa7a8bebf17766ced17bf1884dac190/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cuda",
@@ -3536,7 +3602,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-cuda/blob/6f98196b87558ca047c8242a60e4eb1edfadd045/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cue",
@@ -3556,7 +3622,7 @@
         "licence_evidence": "https://github.com/cue-lang/tree-sitter-cue/blob/eefee1c1ee76ccf0d7880814155b67c1738d5f89/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "curry",
@@ -3576,7 +3642,7 @@
         "licence_evidence": "https://github.com/matthesjh/tree-sitter-curry/blob/a05cf3ac5cdcaf47f0c1386ed357701d6973097b/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cyberchef",
@@ -3596,7 +3662,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cyberchef/blob/495d41afc4d9a7f571c50111f37b1788c84273f4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cylc",
@@ -3619,7 +3685,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cylc/blob/42a05c3cc00cc896fe93dea176b2de9808875b44/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "cypher",
@@ -3716,7 +3782,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cython/blob/f3a8dec39f7bc642d0015b17cf6735c1ac61620b/LICENSE-Apache-2.0"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "d",
@@ -3800,10 +3866,18 @@
       "specialist_skills": [
         "c-cpp-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "interop",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/c-abi-systems-languages.md",
+          "heading": "D"
+        }
+      ],
       "limitations": [
         "covered by the c-cpp-engineering C ABI reference (interop and -betterC only)"
       ],
-      "maturity": "specialist"
+      "maturity": "tool-aware"
     },
     {
       "id": "d2",
@@ -3825,7 +3899,7 @@
         "licence_evidence": "https://github.com/ravsii/tree-sitter-d2/blob/6268cff492e3e5579a30ae81feffbe7e222f0a04/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dafny",
@@ -3845,7 +3919,7 @@
         "licence_evidence": "https://github.com/hath995/tree-sitter-dafny/blob/8085572ab23ba703a1f5c1cf753136a3508c68a6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dart",
@@ -3926,6 +4000,23 @@
       "specialist_skills": [
         "dart-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "dart-engineering",
+          "file": "skills/dart-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "dart-engineering",
+          "file": "skills/dart-engineering/references/language-async-isolates.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "dart-engineering",
+          "file": "skills/dart-engineering/references/packaging-build-security.md"
+        }
+      ],
       "limitations": [
         "dart-engineering covers Dart and Flutter application engineering"
       ],
@@ -3949,7 +4040,7 @@
         "licence_evidence": "https://github.com/sonnyfalk/tree-sitter-dataflex/blob/84e63002bbc077c33d6f2f44ba6b1c16cafd31ad/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dataform",
@@ -3969,7 +4060,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dataform/blob/9946ac3fa3f9ca8a53b3ed669ce3ae7853d2ee43/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dbc",
@@ -3989,7 +4080,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dbc/blob/085688be373f8d1eea3ea92650d99c1deb5e6501/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dbml",
@@ -4009,7 +4100,7 @@
         "licence_evidence": "https://github.com/dynamotn/tree-sitter-dbml/blob/5066af94a26dabceb2d71fd928ddb7a20f99b8a3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "debian",
@@ -4030,7 +4121,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-debian/blob/81844201fed45a40f8ea86d111afcbca4f560344/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "desktop",
@@ -4051,7 +4142,7 @@
         "licence_evidence": "https://github.com/ValdezFOmar/tree-sitter-desktop/blob/808dcf17dff1f3525ebee141f457b1620747df9a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "devicetree",
@@ -4072,7 +4163,7 @@
         "licence_evidence": "https://github.com/joelspadin/tree-sitter-devicetree/blob/e78bf56f206cb47bee28a217423acb651e076848/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dfraw",
@@ -4092,7 +4183,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dfraw/blob/378bef2a28b8a6f2c2da5594f0b6874748c36c3e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dhall",
@@ -4186,7 +4277,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-diff/blob/ada384ac7bfc1307f32de474620120add29998fb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "djot",
@@ -4206,7 +4297,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-djot/blob/cf3cec504e495aeadd1af36dcf68205728b8dc9c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dm",
@@ -4230,7 +4321,7 @@
         "licence_evidence": "https://github.com/FeudeyTF/tree-sitter-dm/blob/4f7e44cff1045a200f1f38734c866112ffa99134/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dockerfile",
@@ -4335,7 +4426,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dot/blob/778ccf5b5c303099b7c78da84a131f3724348203/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dotenv",
@@ -4370,7 +4461,7 @@
         "licence_evidence": "https://github.com/pnx/tree-sitter-dotenv/blob/a8c8c604a4a63f670199bd55c09cebb4b3f5a9b3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "doxygen",
@@ -4388,7 +4479,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-doxygen/blob/6069b1815b139080d6c562b5ff9ae2296cbc6602/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dql",
@@ -4408,7 +4499,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dql/blob/0de40e5d2f6875de236acc8b240f1d2c89a0f49c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dtd",
@@ -4428,7 +4519,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-xml/blob/d5871c451d5860a70425d1b564cece4ff238b54a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dune",
@@ -4452,7 +4543,7 @@
         "licence_evidence": "https://github.com/ocaml-dune/tree-sitter-dune/blob/85420ce227000091fe759add76f73d088f6b79c4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "dunstrc",
@@ -4470,7 +4561,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dunstrc/blob/a61508b47db87b4938ca94b209d9cfc5d8c6dec5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "earthfile",
@@ -4490,7 +4581,7 @@
         "licence_evidence": "https://github.com/glehmann/tree-sitter-earthfile/blob/64ab242bda32567a0107ecce6408eab0f77718fb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ebnf",
@@ -4510,7 +4601,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ebnf/blob/fb686b4cb9b9ad9944688372d536c1bf891c3ca8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "editorconfig",
@@ -4534,7 +4625,7 @@
         "licence_evidence": "https://github.com/ValdezFOmar/tree-sitter-editorconfig/blob/fcbed283f6bf6f4f9f9f3390fc3454f2a25869f4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "edoc",
@@ -4554,7 +4645,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-edoc/blob/9f0aa7ab7a43c46ff9bb1164a9d993ebd0437fcd/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "eds",
@@ -4574,7 +4665,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-eds/blob/b94471b4d5300c6bffba8cfe79110d6a297d9460/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "eex",
@@ -4600,7 +4691,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-eex/blob/2902998bc6a61fc19178a57a792807c245d9429b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "eiffel",
@@ -4620,7 +4711,7 @@
         "licence_evidence": "https://github.com/imustafin/tree-sitter-eiffel/blob/ec098b67b98b7f5da10f8d66bdb6c52fc91341fc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "elisp",
@@ -4660,7 +4751,7 @@
         "licence_evidence": "https://github.com/Wilfred/tree-sitter-elisp/blob/0cbf0906d9ee707c8c109422fba9cdd17ae13dcf/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "elixir",
@@ -4748,6 +4839,18 @@
       "specialist_skills": [
         "elixir-erlang-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "elixir-erlang-engineering",
+          "file": "skills/elixir-erlang-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "elixir-erlang-engineering",
+          "file": "skills/elixir-erlang-engineering/references/tooling-testing-types.md"
+        }
+      ],
       "limitations": [
         "elixir-erlang-engineering covers Elixir, OTP, Phoenix and Ecto"
       ],
@@ -4771,7 +4874,7 @@
         "licence_evidence": "https://github.com/elm-tooling/tree-sitter-elm/blob/e1e8fea161a1e66f3997855d316be2a43e4e956f/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "elsa",
@@ -4791,7 +4894,7 @@
         "licence_evidence": "https://github.com/glapa-grossklag/tree-sitter-elsa/blob/0a66b2b3f3c1915e67ad2ef9f7dbd2a84820d9d7/package.json"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "elvish",
@@ -4811,7 +4914,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-elvish/blob/460a396c0815fa992ec863bda30a75e6fc9db2d1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "embedded-perl",
@@ -4831,7 +4934,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-embedded-perl/blob/9cd9d918e4f943b06555b15eaccd7266c7724565/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "embeddedtemplate",
@@ -4851,7 +4954,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-embedded-template/blob/ef4c1e6076e2c163702f39d275f72a5068874425/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "enforce",
@@ -4871,7 +4974,7 @@
         "licence_evidence": "https://github.com/simonvic/tree-sitter-enforce/blob/f6daeccf744141c13b4a94c39d7de22307173735/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "eno",
@@ -4891,7 +4994,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-eno/blob/00b307fd787bac70264c9d4b1e742fe34a2c6c73/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "epics-cmd",
@@ -4909,7 +5012,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-epics-cmd/blob/605da46ff8280f3382105c5389bf480bd787c873/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "epics-db",
@@ -4930,7 +5033,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-epics-db/blob/2b8dee46b5136f46913d24c720c1edfd4e8135a6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "epics-msi-substitution",
@@ -4952,7 +5055,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-epics-msi-substitution/blob/56426a4866eb42967d37d51ac302ed1a8a1c8ca8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "epics-msi-template",
@@ -4970,7 +5073,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-epics-msi-template/blob/6b66e7bf3c5dcb851253cf7d304d27b2aec663ec/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "erlang",
@@ -5066,6 +5169,18 @@
       "specialist_skills": [
         "elixir-erlang-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "elixir-erlang-engineering",
+          "file": "skills/elixir-erlang-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "elixir-erlang-engineering",
+          "file": "skills/elixir-erlang-engineering/references/tooling-testing-types.md"
+        }
+      ],
       "limitations": [
         "elixir-erlang-engineering covers Erlang/OTP; Elixir-only tools (Sobelow, mix_audit) have no Erlang equivalent"
       ],
@@ -5091,7 +5206,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-esdl/blob/a1059ba3d54c1934f96c3bd2c551ca2387757bfc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "eventrule",
@@ -5111,7 +5226,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-eventrule/blob/7c82e58f0fd3313da9f1b928fc6e1f22880142c2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "facility",
@@ -5131,7 +5246,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-facility/blob/6fc48980f3f800dcd7e17424f0d6b35aa501c862/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fastbuild",
@@ -5151,7 +5266,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-fastbuild/blob/87cc584eafd41ceb49254d009c0b8ba0a1555be8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "faust",
@@ -5171,7 +5286,7 @@
         "licence_evidence": "https://github.com/khiner/tree-sitter-faust/blob/598a393136ac393839a328e5690c4879d8e040d3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fennel",
@@ -5191,7 +5306,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-fennel/blob/66223993f3cafee6c0db24c28437820400e15aa8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fga",
@@ -5211,7 +5326,7 @@
         "licence_evidence": "https://github.com/matoous/tree-sitter-fga/blob/b17d4593107baea124197bc8a034579c90e9ff12/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fidl",
@@ -5231,7 +5346,7 @@
         "licence_evidence": "https://github.com/google/tree-sitter-fidl/blob/bd81f6429a1539b05f52a4344bc9f6ac11d73d1f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "firm",
@@ -5251,7 +5366,7 @@
         "licence_evidence": "https://github.com/42futures/tree-sitter-firm/blob/a71bf1fa3d158d1ab2778342dadbf3c091bae572/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "firrtl",
@@ -5271,7 +5386,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-firrtl/blob/9befc7c299100069ae46ee0cb8ab070e947081ad/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fish",
@@ -5357,7 +5472,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-flatbuffers/blob/d317e585cc8c18e319c5372115f593983e6287a1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "flix",
@@ -5377,7 +5492,7 @@
         "licence_evidence": "https://github.com/wstein/tree-sitter-flix/blob/870ac0d09a1bc6e274e05ff22a4aa8259c937ca6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fluent",
@@ -5397,7 +5512,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-fluent/blob/1bb11a2ae7d1af5d95150cb93c3378152d045bdd/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fluentbit",
@@ -5415,7 +5530,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-fluentbit/blob/6094255613410d2cb883a8c016438fef83d10032/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "foam",
@@ -5433,7 +5548,7 @@
         "licence_evidence": "https://github.com/FoamScience/tree-sitter-foam/blob/f72e493dadcca6a334c113b4cbaf864460541de4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "forth",
@@ -5460,7 +5575,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-forth/blob/46317fd6feeb5c7ab9ac7996d3de250b47f5642d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fortran",
@@ -5585,7 +5700,7 @@
         "licence_evidence": "https://github.com/griff-rees/tree-sitter-fountain/blob/1fc1af6b6eddfaa6f107cfe383aec50b8e6813b7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "freebasic",
@@ -5608,7 +5723,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-freebasic/blob/d5d720e03f6f3b47fc08fb323ea4b4cd24d8a524/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "freemarker",
@@ -5631,7 +5746,7 @@
         "licence_evidence": "https://github.com/trislu/tree-sitter-freemarker/blob/388c9bb250c200df1db2087fa122e213585d9f0b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fsharp",
@@ -5740,7 +5855,7 @@
         "licence_evidence": "https://github.com/ionide/tree-sitter-fsharp/blob/2e040feeae1044d9b763b592d83f829de5b4ec82/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "func",
@@ -5760,7 +5875,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-func/blob/f780ca55e65e7d7360d0229331763e16c452fc98/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "fusion",
@@ -5780,7 +5895,7 @@
         "licence_evidence": "https://gitlab.com/jirgn/tree-sitter-fusion/-/raw/19db2f47ba4c3a0f6238d4ae0e2abfca16e61dd6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gams",
@@ -5800,7 +5915,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gams/blob/db75baca109cc2c5177cfed157be31cc46493898/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gap",
@@ -5824,7 +5939,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gap/blob/5ac579bd33645accf6ad42af18a18399332589f6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gaptst",
@@ -5844,7 +5959,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gaptst/blob/e962c608dc647a4f88bba55d23ba0931deef7206/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gcode",
@@ -5870,7 +5985,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gcode/blob/0ed32151887eddeabcc00fdb4e196742e724764f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gdscript",
@@ -5890,7 +6005,7 @@
         "licence_evidence": "https://github.com/PrestonKnopp/tree-sitter-gdscript/blob/872e2e96905892c954da4101c74b884d0155f4d8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gdshader",
@@ -5911,7 +6026,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gdshader/blob/4b06048c30a8459678c917e2bf862dea56c6169c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gemini",
@@ -5933,7 +6048,7 @@
         "licence_evidence": "https://git.sr.ht/~nbsp/tree-sitter-gemini/archive/b60a42df3f76bd4e8f988465309d705a007dc506.tar.gz"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ghactions",
@@ -5951,7 +6066,7 @@
         "licence_evidence": "https://github.com/rmuir/tree-sitter-ghactions/blob/7a9cf6e0b4276fda6b28ee5c0261fad2bc25e5c8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gherkin",
@@ -5974,7 +6089,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gherkin/blob/268c315a1fdf8258b05b5b669343ab100a309a34/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ghostty",
@@ -5992,7 +6107,7 @@
         "licence_evidence": "https://github.com/bezhermoso/tree-sitter-ghostty/blob/a2075c3761a41449bb4faf69794c902dfef6d70e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "git-config",
@@ -6020,7 +6135,7 @@
         "licence_evidence": "https://github.com/the-mikedavis/tree-sitter-git-config/blob/3a61756a81a86291a0f48e3eeeaa0692b9981aa9/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "git-rebase",
@@ -6038,7 +6153,7 @@
         "licence_evidence": "https://github.com/the-mikedavis/tree-sitter-git-rebase/blob/32686d6b72980b36f876ae2d07719c9c3ed154e2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gitattributes",
@@ -6060,7 +6175,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-gitattributes/blob/8aa2846322d8d4f0711156418a51edcb149ff66a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gitcommit",
@@ -6081,7 +6196,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gitcommit/blob/64dc262fae2f6d9ce457a5817012f675ae8d2f99/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gitignore",
@@ -6137,7 +6252,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gitignore/blob/856043e3b9c7d72d2da854353623969ccfe62e31/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gleam",
@@ -6157,7 +6272,7 @@
         "licence_evidence": "https://github.com/gleam-lang/tree-sitter-gleam/blob/fa6d0d94804f1b342e175865a3dbeb316ee5115e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "glimmer",
@@ -6177,7 +6292,7 @@
         "licence_evidence": "https://github.com/ember-tooling/tree-sitter-glimmer/blob/c67a73679db2945a686ca45d3e5318d86138e72a/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "glimmer-javascript",
@@ -6197,7 +6312,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-glimmer-javascript/blob/35747a80168b62f08dac88dc7ba1a1edc2753855/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "glimmer-typescript",
@@ -6217,7 +6332,7 @@
         "licence_evidence": "https://github.com/ember-tooling/tree-sitter-glimmer-typescript/blob/d4485f6d69392428cd8bbb4cbc035ddea5520ad5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "glsl",
@@ -6259,7 +6374,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-glsl/blob/412309eb56af466c11f5ad454a0292ad127060dc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gn",
@@ -6282,7 +6397,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gn/blob/04fb19064ad06982891219220afe7422beb348d1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gnuplot",
@@ -6307,7 +6422,7 @@
         "licence_evidence": "https://github.com/dpezto/tree-sitter-gnuplot/blob/e91d52295f8daaa401bf2a2602dec67fa4a92925/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "go",
@@ -6397,6 +6512,18 @@
       "specialist_skills": [
         "go-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "go-engineering",
+          "file": "skills/go-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "go-engineering",
+          "file": "skills/go-engineering/references/concepts-patterns-troubleshooting.md"
+        }
+      ],
       "limitations": [
         "cgo and assembly not covered in depth",
         "TinyGo/embedded targets not covered"
@@ -6419,7 +6546,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-go-format-string/blob/df22ce172c4896b1e84e7a8d90771e4d16d8058d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "goctl",
@@ -6437,7 +6564,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-goctl/blob/6d1f594319f0ceb65f5ee4295ca09e5a5584df97/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "godot-resource",
@@ -6462,7 +6589,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-godot-resource/blob/16ccad938a6ec8880f579ce5121e22808762a7a7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gomod",
@@ -6487,7 +6614,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gomod/blob/bf2400dc13ed27dde0016f6cb696ef458864dab4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gosum",
@@ -6513,7 +6640,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gosum/blob/547c4fcc24bb228248eaf7c15dddfa0e196f3898/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gotmpl",
@@ -6539,7 +6666,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gotmpl/blob/4cc1a731cedf445d33247ea351e3a1e10d9e9a43/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gowork",
@@ -6562,7 +6689,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gowork/blob/0606ac8ac6c8ca463ee854413fe76f2f0ef8a591/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gpg",
@@ -6580,7 +6707,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gpg-config/blob/9de694dcebe8b5d316496e4d7a5fddbdf4403a53/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gpr",
@@ -6600,7 +6727,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gpr/blob/234dc59f1d43abfff3a3171a1d4a309a89c38b41/LICENSE-Apache-2.0"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "graphql",
@@ -6696,7 +6823,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gren/blob/18835cdb7df5400d0db0e129331a10c17709b190/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "gritql",
@@ -6717,7 +6844,7 @@
         "licence_evidence": "https://github.com/biomejs/tree-sitter-gritql/blob/ecaec54b30685c23e65013b2f116a1fb65284f2e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "groovy",
@@ -6826,7 +6953,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gstlaunch/blob/658d91ca763f5a69bdc614cd8a23553d70fb2b32/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hack",
@@ -6849,7 +6976,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hack/blob/5a8734fa7d6d1a4088e374e000eae018f084beeb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "haml",
@@ -6870,7 +6997,7 @@
         "licence_evidence": "https://github.com/vitallium/tree-sitter-haml/blob/3d6ebc9b228b7118d52ca8753af830b9d011d505/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "handlebars",
@@ -6961,7 +7088,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hare/blob/61b70f3b446a960f42198f60a8c0597479bbfa6d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "haskell",
@@ -7046,6 +7173,13 @@
       "specialist_skills": [
         "haskell-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "haskell-engineering",
+          "file": "skills/haskell-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "haskell-engineering covers Haskell language, packaging, testing and profiling"
       ],
@@ -7069,7 +7203,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-haskell-literate/blob/05651bd2df090db053856c57db2f943b01ebd12b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "haskell-persistent",
@@ -7087,7 +7221,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-haskell-persistent/blob/3d5d84003557f5e74dc1a7b2a72ba117a19c73e0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "haxe",
@@ -7108,7 +7242,7 @@
         "licence_evidence": "https://github.com/vantreeseba/tree-sitter-haxe/blob/a25faf5efa842502a326ec803cfbe5a442a11e7c/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hcl",
@@ -7223,7 +7357,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hdl/blob/0903e2d93b39b70f43a497229034d253ba5d9402/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "heex",
@@ -7248,7 +7382,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-heex/blob/2444f9da63253bc73267efc76496b68496833cdb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "helm",
@@ -7268,7 +7402,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gotmpl/blob/4cc1a731cedf445d33247ea351e3a1e10d9e9a43/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hjson",
@@ -7288,7 +7422,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hjson/blob/85286f897f4462d3bd39890135783ab0a8f3ef73/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hledger",
@@ -7308,7 +7442,7 @@
         "licence_evidence": "https://github.com/chrislloyd/tree-sitter-hledger/blob/c7163ac06001800f9243857c1cf7adcea39cf70b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hlsl",
@@ -7332,7 +7466,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hlsl/blob/7aa18e67873cb20fb7b6ef7077f4503c06dacc9e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hlsplaylist",
@@ -7352,7 +7486,7 @@
         "licence_evidence": "https://github.com/Freed-Wu/tree-sitter-hlsplaylist/blob/138d60bb9930f25188fbce4ff4d8c962414ff664/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hocon",
@@ -7375,7 +7509,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hocon/blob/d9ce7fe545ce97406541f924fed50328b55c0be8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "holyc",
@@ -7395,7 +7529,7 @@
         "licence_evidence": "https://github.com/undivisible/tree-sitter-holyc/blob/3614057ccc39131e48322f2390e6460915646168/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hoon",
@@ -7415,7 +7549,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hoon/blob/b7196826b6da0bd0190238d1c092fba1e5836d78/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hosts",
@@ -7437,7 +7571,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hosts/blob/a2cab1c3152d30dfa1512b62f9173b056d173740/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "html",
@@ -7545,7 +7679,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-htmldjango/blob/e5c4a6b327a89162f23ff77f8b3e37fb7e8303d4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "htmlmustache",
@@ -7565,7 +7699,7 @@
         "licence_evidence": "https://github.com/PrairieLearn/tree-sitter-htmlmustache/blob/4cc8657a19148e36b6aabc25b677536f605c1b7d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "http",
@@ -7585,7 +7719,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-http/blob/a1922c7cd24544646b94262da3367c575f8c4d3d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hurl",
@@ -7605,7 +7739,7 @@
         "licence_evidence": "https://github.com/pfeiferj/tree-sitter-hurl/blob/83defb6c6577442ffdf313f0e464e1524094ea01/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hxml",
@@ -7625,7 +7759,7 @@
         "licence_evidence": "https://github.com/tong/tree-sitter-hxml/blob/b47f9d710552b88b6b96f958ab13e202e8a28225/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hygen-template",
@@ -7645,7 +7779,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hygen-template/blob/b2feb22103e2b88688e8f1cf520a208fbaf5e7d8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "hyprlang",
@@ -7663,7 +7797,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hyprlang/blob/d90a25d707adbd526d292ba604e6e696b0c2cbcb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "idl",
@@ -7685,7 +7819,7 @@
         "licence_evidence": "https://github.com/cathaysia/tree-sitter-idl/blob/bba2a7b82ee5a6619463da9871adf4bdc7ff08c6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "idris",
@@ -7706,7 +7840,7 @@
         "licence_evidence": "https://github.com/kayhide/tree-sitter-idris/blob/5104c80fda9cb767f8d8000452c38ddf09ecb382/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "iec61131-3-st",
@@ -7726,7 +7860,7 @@
         "licence_evidence": "https://github.com/HeytalePazguato/tree-sitter-iec61131-3-st/blob/00e24f50f8ded0d71c146659030fb66d7c4d1529/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "iex",
@@ -7746,7 +7880,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-iex/blob/650382faf8bed3507ae4b0617d9257f13a662ee9/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ifc",
@@ -7766,7 +7900,7 @@
         "licence_evidence": "https://github.com/NepomukWolf/tree-sitter-ifc/blob/168e01eba32896cfbdacea38fdb068343d43073c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ini",
@@ -7878,7 +8012,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ink/blob/59f6dba5f5cc231aa05f90f85080e3c441395a1f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "isabelle",
@@ -7974,7 +8108,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-ispc/blob/ba1bb38ac8ddfa6aa7571cbfe9b4d029f7f77447/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jai",
@@ -7994,7 +8128,7 @@
         "licence_evidence": "https://github.com/constantitus/tree-sitter-jai/blob/3f8ee754d6531a1672d9e36cd54e81580fcec02c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jakt",
@@ -8014,7 +8148,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jakt/blob/c4d449c8f4bd64cf0a94e092fea448af1b16836b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "janet",
@@ -8034,7 +8168,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-janet/blob/b87373bdf7c891c39cb74e11f77954bf9c014c15/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jasmin",
@@ -8057,7 +8191,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jasmin/blob/68741d627d4254a5ac02773b951942f40a7ff879/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jass",
@@ -8080,7 +8214,7 @@
         "licence_evidence": "https://github.com/WarRaft/tree-sitter-jass/blob/34fcf4491d7aff7ee2a371e35ec692d9b1341b6b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "java",
@@ -8175,6 +8309,18 @@
       "specialist_skills": [
         "java-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "java-engineering",
+          "file": "skills/java-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "java-engineering",
+          "file": "skills/java-engineering/references/concepts-patterns-troubleshooting.md"
+        }
+      ],
       "limitations": [
         "Android runtime (ART) and GraalVM Native Image internals out of scope",
         "framework depth (Spring, Jakarta EE) only where JVM shows through"
@@ -8197,7 +8343,7 @@
         "licence_evidence": "https://github.com/rmuir/tree-sitter-javadoc/blob/13287f1ea408d1f3a7f88b7fcc72c2b4e64e3e0f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "javascript",
@@ -8331,7 +8477,7 @@
         "no skill dedicated to untyped JavaScript; guidance arrives via TypeScript and frontend skills",
         "Deno/Bun runtime specifics not covered in depth"
       ],
-      "maturity": "specialist"
+      "maturity": "tool-aware"
     },
     {
       "id": "jelly",
@@ -8351,7 +8497,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jelly/blob/6f2352ba9c2c92046b2093ba067be0b389dcb51b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jinja",
@@ -8449,7 +8595,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jjdescription/blob/1ab05eed400f5aa4a73c07995faedb3822c5929f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jjrevset",
@@ -8469,7 +8615,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jjrevset/blob/bcfe7d3eb77f2e280002bd978d04246409ca6490/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jjtemplate",
@@ -8489,7 +8635,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jjtemplate/blob/d1d9b638c74ec5c77449cfc1d5c4b48eb5bcf34e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jq",
@@ -8509,7 +8655,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jq/blob/badda3183b3b5eef56996bbf0c317c7d73fd3792/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jsdoc",
@@ -8527,7 +8673,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jsdoc/blob/7427564497ec7aa5253c0fe46fde98835ddb0e16/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "json",
@@ -8733,7 +8879,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-json5/blob/54961a9a8f9c50df5d585c866e247cbf4b68b0aa/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jsonc",
@@ -8787,7 +8933,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jsonc/blob/b540e0dd1f96774e698dd9c0c7ae7dbf92525ed5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "jsonnet",
@@ -8883,7 +9029,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-jsp/blob/83a86b3f172a7093d21f57c046279745eedfbcac/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "julia",
@@ -8960,6 +9106,23 @@
       "specialist_skills": [
         "julia-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "julia-engineering",
+          "file": "skills/julia-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "julia-engineering",
+          "file": "skills/julia-engineering/references/packages-environments-reproducibility.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "julia-engineering",
+          "file": "skills/julia-engineering/references/performance-type-stability-parallelism.md"
+        }
+      ],
       "limitations": [
         "julia-engineering covers Julia performance, packaging and numerical testing"
       ],
@@ -8992,7 +9155,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-just/blob/de481af9ba15c19e19b1d533544f2dace3613f8c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kcl",
@@ -9015,7 +9178,7 @@
         "licence_evidence": "https://github.com/kcl-lang/tree-sitter-kcl/blob/28e40b9df67f0f463dacccb65d0d0ed3721a4de2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kconfig",
@@ -9033,7 +9196,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-kconfig/blob/af8dd0192ce5a1d336ee3c5963748fb0816fc531/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kdl",
@@ -9053,7 +9216,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-kdl/blob/e8ff98a113e175b84b92ec2096820517c1e10a66/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kitty",
@@ -9071,7 +9234,7 @@
         "licence_evidence": "https://github.com/OXY2DEV/tree-sitter-kitty/blob/0e3eca6e786356bd37b1633f5e8b5a1c864333c1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kiwi",
@@ -9091,7 +9254,7 @@
         "licence_evidence": "https://github.com/palmcivet/kiwi-vscode/blob/120affa954a0c190b801b8eeb7bb746ece1bda18/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "klog",
@@ -9111,7 +9274,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-klog/blob/effc5624b8335792f76d7683d33726749d7a4097/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "koka",
@@ -9131,7 +9294,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-koka/blob/68b3c1de3c0425be41961e782e7b4cb68fb961ee/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kotlin",
@@ -9225,6 +9388,18 @@
         "java-engineering",
         "mobile-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "java-engineering",
+          "file": "skills/java-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "java-engineering",
+          "file": "skills/java-engineering/references/kotlin-jvm.md"
+        }
+      ],
       "limitations": [
         "Kotlin Multiplatform, Kotlin/Native and Kotlin/JS not covered in depth",
         "mobile-engineering covers platform concerns, not language idioms"
@@ -9249,7 +9424,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-koto/blob/4df415157b0b0e9f31ce5a04874866ff2fc6aa9b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "kusto",
@@ -9270,7 +9445,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-kusto/blob/30ade5378fe1d0722849bb287d7d9b510a8951a8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "lalrpop",
@@ -9290,7 +9465,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-lalrpop/blob/75197df96448d7fcc0e469bc66c0d12fcc1a0106/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "latex",
@@ -9404,7 +9579,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ldif/blob/81949f6642b4d99f796e040cd24e897462a94be7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "lean",
@@ -9507,7 +9682,7 @@
         "licence_evidence": "https://github.com/cbarrete/tree-sitter-ledger/blob/d5f3973cfe2d42f98819336ce6334ada75b7696f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "leo",
@@ -9527,7 +9702,7 @@
         "licence_evidence": "https://github.com/r001/tree-sitter-leo/blob/6bc5564917edacd070afc4d33cf5e2e677831ea9/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "less",
@@ -9549,7 +9724,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-less/blob/42b397df54c60e77f0b458e5bca6ab5d903237a4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "likec4",
@@ -9570,7 +9745,7 @@
         "licence_evidence": "https://github.com/martynovs/tree-sitter-likec4/blob/a679f35058772a53e41cff900576b006a4560c1b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "lilypond",
@@ -9591,7 +9766,7 @@
         "licence_evidence": "https://github.com/nwhetsell/tree-sitter-lilypond/blob/df1d45eca6b29158760cce484bed0ab402e50829/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "lilypond-scheme",
@@ -9609,7 +9784,7 @@
         "licence_evidence": "https://github.com/nwhetsell/tree-sitter-lilypond/blob/df1d45eca6b29158760cce484bed0ab402e50829/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "linkerscript",
@@ -9635,7 +9810,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-linkerscript/blob/30a94c030c59d35c435c614b1ce099d053c24d87/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "liquid",
@@ -9655,7 +9830,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-liquid/blob/ce5a21b2348cd7e1da0dd918ff04c61f69322a55/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "llvm",
@@ -9675,7 +9850,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-llvm/blob/2667106f19d23f4eb00c342ce7949bfcd9002007/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "llvm-mir",
@@ -9695,7 +9870,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-llvm-mir/blob/bc4622142dc164ca95ff20da49825c33f385c502/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "log",
@@ -9715,7 +9890,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-log/blob/5c155f8d4de523a13bf78603dba87d197cfa45fa/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "lua",
@@ -9804,6 +9979,14 @@
       "specialist_skills": [
         "shell-scripting-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "section",
+          "skill": "shell-scripting-engineering",
+          "file": "skills/shell-scripting-engineering/references/other-scripting-languages.md",
+          "heading": "Lua"
+        }
+      ],
       "limitations": [
         "covered by a shell-scripting-engineering reference (embedding and scripting); redis-engineering covers Redis scripts"
       ],
@@ -9825,7 +10008,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-lua-format-string/blob/13e394fe723d530fbe230b3f32f76762ea818151/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "luadoc",
@@ -9843,7 +10026,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-luadoc/blob/d2aaba43842a622b4d61c5da2e142e59f97dc2b5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "luap",
@@ -9861,7 +10044,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-luap/blob/bce583de600faea14a9acda0f71daf209ef8fd91/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "luau",
@@ -9881,7 +10064,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-luau/blob/943ef940abfb95451c9b966fe6f670cf05886501/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "m68k",
@@ -9905,7 +10088,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-m68k/blob/26d1105f0893a88ec50ddda4b59edf7683e1f194/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mach",
@@ -9925,7 +10108,7 @@
         "licence_evidence": "https://github.com/briar-systems/mach-tree-sitter/blob/5c3f4fe8693c5b517f67a1d97f276de6405c72ff/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "magik",
@@ -9945,7 +10128,7 @@
         "licence_evidence": "https://github.com/krn-robin/tree-sitter-magik/blob/f22f0213179287d1e95b9488de55aef949c3e9e0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mail",
@@ -9970,7 +10153,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-mail/blob/c1c2279e14c603a3ad5b7860e84f3dd9747c0ed3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "make",
@@ -10126,7 +10309,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-man/blob/8d0711cfa17259b173a140b80959824d1f0893e2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "markdoc",
@@ -10146,7 +10329,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-markdoc/blob/ff1e6ef2615ca1f71d9abbd8485067020992b1c7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "markdown",
@@ -10252,7 +10435,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-markdown/blob/41ff24a6c775492c543b09228aeb98d1cd2b3a0f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "matlab",
@@ -10350,7 +10533,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-maud/blob/1158998bfc16f4d69afbb7abd8976af08fa551b5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mcfunction",
@@ -10370,7 +10553,7 @@
         "licence_evidence": "https://github.com/rockide/tree-sitter-mcfunction/blob/a6667734c8022fb93398e429260309fc104d9e9a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mdn",
@@ -10388,7 +10571,7 @@
         "licence_evidence": "https://github.com/mdn/tree-sitter-mdn/blob/c1b307fcd1ca825698fb71cb40999b32764fefe8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mdx",
@@ -10408,7 +10591,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-mdx/blob/f48a36f43990e61cf41dcd1cddcfc89a4059920d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mediawiki",
@@ -10432,7 +10615,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-mediawiki/blob/8f49e743941b4b9008d9792042071a74285aa8cc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mel",
@@ -10453,7 +10636,7 @@
         "licence_evidence": "https://github.com/ColinKennedy/tree-sitter-mel/blob/351fe81ab5f9bd2fe104646c86c9ed4da54866a0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "menhir",
@@ -10473,7 +10656,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-menhir/blob/0a5ef90b15fdb3c07e012c1be65c5affeabc1e86/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mermaid",
@@ -10496,7 +10679,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-mermaid/blob/bd6ca68fa9fcd92a562d54e1b3f77bd07a7f44f0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "meson",
@@ -10519,7 +10702,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-meson/blob/3c4304db4aca0498c5c6e238b5e1c0050bd986da/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "metal",
@@ -10541,7 +10724,7 @@
         "licence_evidence": "https://github.com/Jack-Adam-Mwanzo/tree-sitter-metal/blob/53f57c1dce930e14d67b3dd3bea23827ea341a2e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "metamath",
@@ -10561,7 +10744,7 @@
         "licence_evidence": "https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath/archive/f42e2e0242b0a98ffd57acdfa8f96c0fe9a9c03e.tar.gz"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "migoto",
@@ -10581,7 +10764,7 @@
         "licence_evidence": "https://github.com/lupomikti/tree-sitter-migoto/blob/8695aab48f97c6075907d55cc06f8e5c5064c535/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mlir",
@@ -10601,7 +10784,7 @@
         "licence_evidence": "https://github.com/artagnon/tree-sitter-mlir/blob/1750e08d16bade35bae71d980abb8c21e8244b83/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "modelica",
@@ -10621,7 +10804,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-modelica/blob/6f40f24e6220ca5a7dbde8f6868377d4ce78ddde/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mojo",
@@ -10641,7 +10824,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-mojo/blob/95980d7a57113a0f9770ed8034b5daaccc4e4d4b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "moonbit",
@@ -10666,7 +10849,7 @@
         "licence_evidence": "https://github.com/moonbitlang/tree-sitter-moonbit/blob/6cf40c415f7627c118c5f3735175d00aa2fb59aa/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "motoko",
@@ -10686,7 +10869,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-motoko/blob/599923c3e9ca031da0616300f5f7da44d71321c3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "move",
@@ -10706,7 +10889,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-move/blob/c6c1b4acb7db20a46154112c06c9216917e3084e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "move-aptos",
@@ -10724,7 +10907,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-move-aptos/blob/ebe171c42e93ab615d6fa3404b0cb495a9fef6eb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "mql5",
@@ -10746,7 +10929,7 @@
         "licence_evidence": "https://github.com/mskelton/tree-sitter-mql5/blob/3e4c4fdc5d42b1ec650bf5e6b5464017d05bcccf/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nasm",
@@ -10775,7 +10958,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-nasm/blob/fda4189294acf069822076180ee311bda0ad61b1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nearley",
@@ -10796,7 +10979,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-nearley/blob/d1ae280c5de86b90ac870c9f0e21668a79bed14d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ned",
@@ -10816,7 +10999,7 @@
         "licence_evidence": "https://github.com/omnetpp/tree-sitter-ned/blob/6c0664c9f3db1fe96d2c2837b451e3aaa90b23b1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "netlinx",
@@ -10837,7 +11020,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-netlinx/blob/f0a7d3d7810f00882e4e54b057d40cce3c0c940d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nextflow",
@@ -10859,7 +11042,7 @@
         "licence_evidence": "https://github.com/nextflow-io/tree-sitter-nextflow/blob/b27430d88bf201d559dc1be426988388da8e5a54/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nftables",
@@ -10879,7 +11062,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-nftables/blob/1a1032ea92bf070fd08a20aeabe0a3b9cff88f3f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nginx",
@@ -10906,7 +11089,7 @@
         "licence_evidence": "https://github.com/opa-oz/tree-sitter-nginx/blob/7cdf006ed1addef698fc680ae31721950f85e5e9/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nickel",
@@ -10926,7 +11109,7 @@
         "licence_evidence": "https://github.com/nickel-lang/tree-sitter-nickel/blob/993603d47173b0b6098f92a4d6a89505f719fec2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nim",
@@ -11009,10 +11192,18 @@
       "specialist_skills": [
         "c-cpp-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "interop",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/c-abi-systems-languages.md",
+          "heading": "Nim"
+        }
+      ],
       "limitations": [
         "covered by the c-cpp-engineering C ABI reference (interop only)"
       ],
-      "maturity": "specialist"
+      "maturity": "tool-aware"
     },
     {
       "id": "nim-format-string",
@@ -11030,7 +11221,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-nim-format-string/blob/ee5e348288d355f6055d6407b38d81cf0dffcc2c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ninja",
@@ -11050,7 +11241,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ninja/blob/817cd4af2cf47d8260c9050467d115be5324586d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nix",
@@ -11155,7 +11346,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-norg/blob/91fb81515a9fc96eec3d3bc5c07b7fa1f1e1e3ec/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "norg-meta",
@@ -11173,7 +11364,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-norg-meta/blob/ab3a82a2f24183316b9077d70bbd031d6dfeb002/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nqc",
@@ -11193,7 +11384,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-nqc/blob/4effa3a9107f3d584b4e0c15bb91d489dda633b0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "nushell",
@@ -11216,7 +11407,7 @@
         "licence_evidence": "https://github.com/nushell/tree-sitter-nu/blob/99817023fe9be1c56d1723112b757a9aa6217f3c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "objcpp",
@@ -11240,7 +11431,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-objcpp/blob/3262f2562dd7a6891dbc296c175926f00d249d39/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "objective-c",
@@ -11325,11 +11516,19 @@
       "specialist_skills": [
         "swift-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "interop",
+          "skill": "swift-engineering",
+          "file": "skills/swift-engineering/references/objc-interop-migration.md",
+          "heading": "Annotating Objective-C for Swift"
+        }
+      ],
       "limitations": [
         "covered as interoperability and migration in a swift-engineering reference, not as a primary language",
         "archive documentation is no longer updated by Apple"
       ],
-      "maturity": "specialist"
+      "maturity": "tool-aware"
     },
     {
       "id": "objectscript-routine",
@@ -11351,7 +11550,7 @@
         "licence_evidence": "https://github.com/intersystems/tree-sitter-objectscript/blob/d9db1f079cf21a3ad1ad639541a6170382622e65/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "objectscript-udl",
@@ -11369,7 +11568,7 @@
         "licence_evidence": "https://github.com/intersystems/tree-sitter-objectscript/blob/d9db1f079cf21a3ad1ad639541a6170382622e65/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ocaml",
@@ -11453,6 +11652,24 @@
       "specialist_skills": [
         "haskell-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "haskell-engineering",
+          "file": "skills/haskell-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "haskell-engineering",
+          "file": "skills/haskell-engineering/references/ocaml-for-functional-practitioners.md"
+        },
+        {
+          "kind": "section",
+          "skill": "haskell-engineering",
+          "file": "skills/haskell-engineering/references/ocaml-for-functional-practitioners.md",
+          "heading": "4. OCaml 5 parallelism and effects"
+        }
+      ],
       "limitations": [
         "covered by a haskell-engineering reference for typed functional practitioners, not a dedicated skill"
       ],
@@ -11476,7 +11693,7 @@
         "licence_evidence": "https://github.com/tree-sitter/tree-sitter-ocaml/blob/a1c562e73ab787dcc69fdc2e5510c53bbce5364f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ocamllex",
@@ -11496,7 +11713,7 @@
         "licence_evidence": "https://github.com/314eter/tree-sitter-ocamllex/blob/64d543e98b4092e2efe5d0c93d78ff4db9cbff39/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "octave",
@@ -11582,7 +11799,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-odin/blob/f1c213b7707a923497c9cf3747b6f4fb4f369e7f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ohm",
@@ -11602,7 +11819,7 @@
         "licence_evidence": "https://github.com/novusnota/tree-sitter-ohm/blob/9b24a72929be9b587d487f765bb44f5aa77cdbb2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "onescript",
@@ -11622,7 +11839,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-onescript/blob/513d77e844ece356f6503f36f344687c24ebc2c3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "opam",
@@ -11642,7 +11859,7 @@
         "licence_evidence": "https://github.com/tmcgilchrist/tree-sitter-opam/blob/274979e341a7d6495dfeb212b98b35486391fd5a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "opencl",
@@ -11663,7 +11880,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-opencl/blob/bc84d8c1200f8acfc7503671cbd78e619827872e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "opengoal",
@@ -11683,7 +11900,7 @@
         "licence_evidence": "https://github.com/open-goal/tree-sitter-opengoal/blob/3333640fe4cedf04e02ddc3dbdcd180d8f9f04f7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "openscad",
@@ -11703,7 +11920,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-openscad/blob/e3fbbf556eaf69c5a66ed9b5b81b9c004a68f6fd/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "org",
@@ -11723,7 +11940,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-org/blob/412bea8f10b67654ad0588c46007faa40c6127e8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pact",
@@ -11744,7 +11961,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pact/blob/dcd1f7d39e584b25677836f0d65ca39f17650c30/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pandoc-markdown",
@@ -11764,7 +11981,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pandoc-markdown/blob/2ededd35b6dd115f8a8a12273f0bc4bcd1502441/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pandoc-markdown-inline",
@@ -11782,7 +11999,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pandoc-markdown/blob/2ededd35b6dd115f8a8a12273f0bc4bcd1502441/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "papyrus",
@@ -11802,7 +12019,7 @@
         "licence_evidence": "https://github.com/ayooh/tree-sitter-papyrus/blob/c0b273021625c15ba48d0e4c7afac289e69df040/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pascal",
@@ -11900,7 +12117,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-passwd/blob/923718e28f3a4a9cad7bdcf6c68b70e35b01e725/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pawn",
@@ -11922,7 +12139,7 @@
         "licence_evidence": "https://github.com/pawnkit/tree-sitter-pawn/blob/211691ef5277b829af87879f0cc08f0a1d83428f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pem",
@@ -11942,7 +12159,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pem/blob/fc8d88a5c51c3acd9f7b44842015331ea71edc47/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "penrose",
@@ -11964,7 +12181,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-penrose/blob/63bff4cee0589b701c8c91c02a65281b7d18d4ff/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "perl",
@@ -12064,6 +12281,14 @@
       "specialist_skills": [
         "shell-scripting-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "section",
+          "skill": "shell-scripting-engineering",
+          "file": "skills/shell-scripting-engineering/references/other-scripting-languages.md",
+          "heading": "Perl"
+        }
+      ],
       "limitations": [
         "covered by a shell-scripting-engineering reference for existing scripts, not deep application guidance",
         "no maintained Perl-specific security scanner verified"
@@ -12088,7 +12313,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-perm/blob/4b6424fb1e7be0bb229d87fa4864412410a7a5c4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pest",
@@ -12108,7 +12333,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pest/blob/a6d9a5847183216007ad682067511cc5675aa548/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pgn",
@@ -12128,7 +12353,7 @@
         "licence_evidence": "https://github.com/rolandwalker/tree-sitter-pgn/blob/85fb5a2f09dbd70b0028c04c4177d2e20979211e/tree-sitter.json"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "php",
@@ -12232,6 +12457,13 @@
       "specialist_skills": [
         "php-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "php-engineering",
+          "file": "skills/php-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "php-engineering covers PHP, Composer and framework security; framework versions move quickly, so check them"
       ],
@@ -12271,7 +12503,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-php/blob/7b77dc42652bc0e747786455c5f7913bbec324ba/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "phpdoc",
@@ -12289,7 +12521,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-phpdoc/blob/c451c86148018d27e9c3065acd34681a05c73a78/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pic",
@@ -12312,7 +12544,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pic/blob/da0c008d34dfabda38027786f9107f0e2d43ab4e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "picat",
@@ -12333,7 +12565,7 @@
         "licence_evidence": "https://github.com/dlr-ft/tree-sitter-picat/blob/ecb6b07d280f2cef8214bc4b999ad83ac1d9205c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pkl",
@@ -12353,7 +12585,7 @@
         "licence_evidence": "https://github.com/apple/tree-sitter-pkl/blob/438dc0ddd3785ffa4d173a91fa956e193957d022/LICENSE.txt"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "plantuml",
@@ -12375,7 +12607,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-plantuml/blob/66be7d0835c276a8e3a0008d84bc92eae0ca829e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "plplus",
@@ -12395,7 +12627,7 @@
         "licence_evidence": "https://github.com/nbeibitov/tree-sitter-plplus/blob/3fe17d86ac4dacc18b1533cfe86a53555e6bda07/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "plsql",
@@ -12431,7 +12663,7 @@
         "licence_evidence": "https://github.com/njank/tree-sitter-plsql/blob/c22a1beb528690ead578d0e80c32486d084371f0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pluscal",
@@ -12520,7 +12752,7 @@
         "licence_evidence": "https://github.com/djee79/tree-sitter-pml/blob/1ea5b91368197969a291cfc87c2a83dbf2dc46fe/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "po",
@@ -12541,7 +12773,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-po/blob/77060d385f2061d4d39ac44e7f01d12119f5c73c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "poe-filter",
@@ -12561,7 +12793,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-poe-filter/blob/588010ebeca9bc6e908dd8287c27b02451f1a280/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pony",
@@ -12581,7 +12813,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pony/blob/60acd4399bc152c05daa3220232d8142f4dc8548/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "postgres",
@@ -12602,7 +12834,7 @@
         "licence_evidence": "https://github.com/gmr/tree-sitter-postgres/blob/efc03235e040e23a9d919ebec9dc38dabe003f3f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "postscript",
@@ -12627,7 +12859,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-postscript/blob/a8812cf221ac0035aec53f28ff7a9d975b49dd81/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "powershell",
@@ -12712,6 +12944,18 @@
       "specialist_skills": [
         "shell-scripting-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "shell-scripting-engineering",
+          "file": "skills/shell-scripting-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "shell-scripting-engineering",
+          "file": "skills/shell-scripting-engineering/references/powershell-engineering.md"
+        }
+      ],
       "limitations": [
         "shell-scripting-engineering covers PowerShell scripting; Windows administration policy is out of scope"
       ],
@@ -12733,7 +12977,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-printf/blob/5adf54edf955fcc2f7a3d0ded0c07b087b2d2f59/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "prisma",
@@ -12753,7 +12997,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-prisma/blob/8b5dff133af8988e88d9c2014451a5b201b20fa2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "prolog",
@@ -12850,7 +13094,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-promela/blob/abba6ef7004a09a328c3cbf203a686ed0fd1e3ac/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "promql",
@@ -12870,7 +13114,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-promql/blob/f40f4105dcf5524f9ec957ab6c5f7de8dddc239a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "properties",
@@ -12890,7 +13134,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-properties/blob/343e793bec7c139ccec25ffbecf661e63fbb4704/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "property-list",
@@ -12912,7 +13156,7 @@
         "licence_evidence": "https://github.com/Formkunft/tree-sitter-property-list/blob/85c9c2b7b20aea2933d5330fa4c0ddfaf0a412eb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "protobuf",
@@ -13010,7 +13254,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-proverif/blob/de3f8845ef2a1afc7c9b4717a6df90c9c21d6f64/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "prql",
@@ -13030,7 +13274,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-prql/blob/abb003a5d7b28c00a4843e34037a1f772eab5fbb/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "psv",
@@ -13050,7 +13294,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-csv/blob/b60a7483caa7a8bebf17766ced17bf1884dac190/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ptx",
@@ -13070,7 +13314,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ptx/blob/d3e4d459a59940cc6eda424666c2c1adaf910240/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pug",
@@ -13091,7 +13335,7 @@
         "licence_evidence": "https://github.com/zealot128/tree-sitter-pug/blob/27d9808b06cd63b3ec0f04aa4ea2e1932bd334aa/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "puppet",
@@ -13113,7 +13357,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-puppet/blob/158990f06c9a9ac9f06f41ec0921015449263a65/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "purescript",
@@ -13133,7 +13377,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-purescript/blob/2f4371127b7c00afcd45407129d3232de9b889bd/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pymanifest",
@@ -13151,7 +13395,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-pymanifest/blob/dad6cb5ab67d9eb01a32ac1411f51f02d502f729/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "pyrope",
@@ -13171,7 +13415,7 @@
         "licence_evidence": "https://github.com/masc-ucsc/tree-sitter-pyrope/blob/16662196e3d62e9678e11732dec6271e93261ad3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "python",
@@ -13291,6 +13535,18 @@
       "specialist_skills": [
         "python-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "python-engineering",
+          "file": "skills/python-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "python-engineering",
+          "file": "skills/python-engineering/references/async-and-other-frameworks.md"
+        }
+      ],
       "limitations": [
         "C-extension authoring and CPython C API not covered in depth",
         "free-threaded build compatibility guidance is limited",
@@ -13316,7 +13572,7 @@
         "licence_evidence": "https://github.com/Gchouchou/tree-sitter-q/blob/e1b4248bf79b37939088ec9781528c7fa072dee7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "qf",
@@ -13336,7 +13592,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-qf/blob/bf361017c502220ed7aec3a8e39eff48aa58a002/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ql",
@@ -13357,7 +13613,7 @@
         "licence_evidence": "https://github.com/tree-sitter/tree-sitter-ql/blob/d9d6c853caf0f882e6371e4d4da5817c48c8a8d8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ql-dbscheme",
@@ -13377,7 +13633,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ql-dbscheme/blob/51257c43e53301be9e8737b8f4e7a775b5f42bd8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "qmldir",
@@ -13395,7 +13651,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-qmldir/blob/c57e00865a1a6f1cca83340d6dad91f13df55479/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "qmljs",
@@ -13415,7 +13671,7 @@
         "licence_evidence": "https://github.com/yuja/tree-sitter-qmljs/blob/de96ed62abded51fcdfcbeaaa120e0dd0d20c697/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "quakec",
@@ -13435,7 +13691,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-quakec/blob/0d41d35301e0bb52c3793c0de14f67c5a1aab19b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "quarto",
@@ -13455,7 +13711,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-quarto/blob/924960f474a3c68a169db65033388bb87db171f6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "query",
@@ -13473,7 +13729,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-query/blob/8e9e223812ff30854fbc912adbec696ba5f0e023/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "quint",
@@ -13493,7 +13749,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-quint/blob/21cd82d51d65f7c00645e30eeb95ab7a08013b29/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "r",
@@ -13688,7 +13944,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-rasi/blob/2bb00996427a0faf59f8f9db4f965a6d02f28d85/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "razor",
@@ -13709,7 +13965,7 @@
         "licence_evidence": "https://github.com/tris203/tree-sitter-razor/blob/d4664e409caaea12f73c9525484e3cf88b1cf718/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rbs",
@@ -13729,7 +13985,7 @@
         "licence_evidence": "https://github.com/joker1007/tree-sitter-rbs/blob/ff2d91789c0edec421b5c51bad79f59a2abfa81e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rcl",
@@ -13749,7 +14005,7 @@
         "licence_evidence": "https://github.com/rcl-lang/tree-sitter-rcl/blob/325ab83bbc7099e9696e07e65a7efaad4a46ecce/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "re2c",
@@ -13769,7 +14025,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-re2c/blob/758edbcd7b5c3fdf843f8e089566f2679dda5a46/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "readline",
@@ -13792,7 +14048,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-readline/blob/5a886b8b66f896a8a5afd01a7238ba04c3ae780a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "reason",
@@ -13813,7 +14069,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-reason/blob/ce01e58964c25ab5e1aeb181462238279de2c7c5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "red",
@@ -13836,7 +14092,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-red/blob/27420af1dce8d47daa427507d3f6ae7e7bcc6816/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "regex",
@@ -13859,7 +14115,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-regex/blob/7ed72bd0aeeb0a5624b515af8864fa4bc2b351b7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rego",
@@ -13956,7 +14212,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-requirements/blob/db402603d0437d4ddf17a6d7381f0cf33a5007aa/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rescript",
@@ -13977,7 +14233,7 @@
         "licence_evidence": "https://github.com/rescript-lang/tree-sitter-rescript/blob/d23cd687d509a5f8adeda8207bae71f704da7c5b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "restructuredtext",
@@ -14072,7 +14328,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-rifleconf/blob/790656206e45b1cb65545a3aa4b15e6556d8f048/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ring",
@@ -14094,7 +14350,7 @@
         "licence_evidence": "https://github.com/ysdragon/tree-sitter-ring/blob/b44d254e571ecba248eee803bdc5d70d00ec677f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "robot",
@@ -14114,7 +14370,7 @@
         "licence_evidence": "https://github.com/Hubro/tree-sitter-robot/blob/85c0bf63b7146292404974e6b01d3f5cb2c80708/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "robots-txt",
@@ -14140,7 +14396,7 @@
         "licence_evidence": "https://github.com/opa-oz/tree-sitter-robots-txt/blob/0c066107e3548de79316a6a4ec771e2f7cf7c468/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "roc",
@@ -14160,7 +14416,7 @@
         "licence_evidence": "https://github.com/faldor20/tree-sitter-roc/blob/dbff3e8d78c7c2defd727188466fc91d4ee61ca8/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ron",
@@ -14180,7 +14436,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ron/blob/c3ba5dbe14e0ee64cda0f2cf968e024984d4c99c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "roto",
@@ -14200,7 +14456,7 @@
         "licence_evidence": "https://github.com/NLnetLabs/tree-sitter-roto/blob/4dcf1aacfe8b5105aa2227ee6f990200e6afcee1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rpmspec",
@@ -14220,7 +14476,7 @@
         "licence_evidence": "https://gitlab.com/cryptomilk/tree-sitter-rpmspec/-/raw/9fa05be50b782a9777e74d1902ea4fae871443be/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rshtml",
@@ -14238,7 +14494,7 @@
         "licence_evidence": "https://github.com/rshtml/tree-sitter-rshtml/blob/5b87e030cb0effa914f35f2c211b9d2fb1276516/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rstml",
@@ -14256,7 +14512,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-rstml/blob/0d4e60a94bc4b9d232477a06056f6070bf7074ff/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rtf",
@@ -14276,7 +14532,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-rtf/blob/152ecb570e0ba947ba09f8b0a92d9daa702801ff/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ruby",
@@ -14414,6 +14670,13 @@
       "specialist_skills": [
         "ruby-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "ruby-engineering",
+          "file": "skills/ruby-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "ruby-engineering covers Ruby and Rails; gems outside its scope need their own documentation"
       ],
@@ -14506,6 +14769,13 @@
       "specialist_skills": [
         "rust-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "rust-engineering",
+          "file": "skills/rust-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "embedded no_std, kernel and unsafe-heavy FFI work covered only briefly",
         "macro authoring guidance is limited"
@@ -14528,7 +14798,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-rust-format-args/blob/8838959d8d1d6f5d35735b531056850d79e4d731/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "rust-with-rstml",
@@ -14546,7 +14816,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-rstml/blob/0d4e60a94bc4b9d232477a06056f6070bf7074ff/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sage",
@@ -14567,7 +14837,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sage/blob/38d0470ef71f416e5c5035d0a0d45d1e88901f33/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sas",
@@ -14587,7 +14857,7 @@
         "licence_evidence": "https://github.com/ix-infrastructure/tree-sitter-sas/blob/657dde82c9a81d3f4fdd792be3b5042d600e0322/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sass",
@@ -14607,7 +14877,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sass/blob/b9f3d7d22c9633b955e00ac380303f00cf476869/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "scala",
@@ -14698,6 +14968,24 @@
         "scala-engineering",
         "spark-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "scala-engineering",
+          "file": "skills/scala-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "scala-engineering",
+          "file": "skills/scala-engineering/references/scala3-migration-compat.md"
+        },
+        {
+          "kind": "section",
+          "skill": "scala-engineering",
+          "file": "skills/scala-engineering/references/scala3-migration-compat.md",
+          "heading": "2. Migration from Scala 2.13"
+        }
+      ],
       "limitations": [
         "scala-engineering covers the Scala language; java-engineering covers JVM runtime tuning and spark-engineering covers Spark jobs"
       ],
@@ -14721,7 +15009,7 @@
         "licence_evidence": "https://github.com/rockorager/tree-sitter-scfg/blob/d850fd470445d73de318a21d734d1e09e29b773c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "scheme",
@@ -14819,7 +15107,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-scilab/blob/f51cb0c91eb742408de41057daea1d37c5e04a88/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "scss",
@@ -14914,7 +15202,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-seed7/blob/22b0160fb56c5a35fba0593230ffaa9081729b43/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "selinux",
@@ -14934,7 +15222,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-selinux/blob/b286e8c09b627ed831a565684a8675b1ec4797c7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sflog",
@@ -14954,7 +15242,7 @@
         "licence_evidence": "https://github.com/aheber/tree-sitter-sfapex/blob/06b8d2dc9258066df4139592c876bf5c37ce9fe5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sgf",
@@ -14974,7 +15262,7 @@
         "licence_evidence": "https://github.com/lykahb/tree-sitter-sgf/blob/b7e0fb713b29495722e056fdc3dc4f889f6d6ed2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "shellcheckrc",
@@ -14996,7 +15284,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-shellcheckrc/blob/2e06e19742e1ce55e53e6646ac8b50c2f8fe2699/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "shen",
@@ -15016,7 +15304,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-shen/blob/7195ca53129e86aad8e927636d12f458509e19ea/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "slang",
@@ -15036,7 +15324,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-slang/blob/1d7bed0e2f89158f20759cd949301cdf4a5e4800/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "slim",
@@ -15056,7 +15344,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-slim/blob/c5cbd1db7da7c9ea3b6e5c4b46ff19c0034d1ec2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "slint",
@@ -15076,7 +15364,7 @@
         "licence_evidence": "https://github.com/slint-ui/tree-sitter-slint/blob/0571ad2fddb0079bb5d0dc849a49ca872e21c954/README.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "slisp",
@@ -15096,7 +15384,7 @@
         "licence_evidence": "https://git.sr.ht/~xguerin/tree-sitter-slisp/archive/2105d4c2e030d3db3d98c47634bb704862e114a9.tar.gz"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "smali",
@@ -15116,7 +15404,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-smali/blob/cdf4fd71a6e24cc1da5b1061420f2489fc9e8ff3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "smalltalk",
@@ -15212,7 +15500,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-smithy/blob/e54dbd63952b3a11bf0cd5f0aadaa636aaf61ef7/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sml",
@@ -15235,7 +15523,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sml/blob/4783d87808d63de5af43f57a040ce14e83380465/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "smtlib",
@@ -15326,7 +15614,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-snakemake/blob/5c7b8a76c73c6163ea13fc77c33b39736db9c2c1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "snl",
@@ -15346,7 +15634,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-snl/blob/a637e6e02040213605ec2109c850be0762ddd951/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "solidity",
@@ -15366,7 +15654,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-solidity/blob/4b7897fdd330aa0ed26f9fa2ee38d0eca0fd4e7d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "soql",
@@ -15386,7 +15674,7 @@
         "licence_evidence": "https://github.com/aheber/tree-sitter-sfapex/blob/06b8d2dc9258066df4139592c876bf5c37ce9fe5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sosl",
@@ -15406,7 +15694,7 @@
         "licence_evidence": "https://github.com/aheber/tree-sitter-sfapex/blob/06b8d2dc9258066df4139592c876bf5c37ce9fe5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "souffle",
@@ -15426,7 +15714,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-souffle/blob/09637820f3f0dce26322eeb73ad907a3010c4106/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sourcepawn",
@@ -15449,7 +15737,7 @@
         "licence_evidence": "https://github.com/nilshelmig/tree-sitter-sourcepawn/blob/2ef2d389c29b952f8b23909783f7d3c7972046f5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sparql",
@@ -15538,7 +15826,7 @@
         "licence_evidence": "https://github.com/authzed/tree-sitter-spicedb/blob/6bba27682a2f4e297a8f6fd19539f550d27009e2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "spicy",
@@ -15558,7 +15846,7 @@
         "licence_evidence": "https://github.com/bbannier/tree-sitter-spicy/blob/77c2f0c1bfbf4691fa26556f3bb651d58211fd4f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sql",
@@ -15668,7 +15956,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sql-bigquery/blob/d4c87653ff04c70f5e068c2eba97375191c46774/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sqlite",
@@ -15686,7 +15974,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sqlite/blob/92456a2afffc720d718ca7852544266792217d4b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "squirrel",
@@ -15707,7 +15995,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-squirrel/blob/2c0ddebc48fdf14a2e1e7df19b625c26fc263a00/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ssh-config",
@@ -15737,7 +16025,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-ssh-config/blob/0c35b243392268f48fd096607da192d76c843398/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "stan",
@@ -15757,7 +16045,7 @@
         "licence_evidence": "https://github.com/WardBrian/tree-sitter-stan/blob/5cb0af258b56a422da16eb372b1bbe422f136e52/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "starlark",
@@ -15867,7 +16155,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-stencil/blob/3678bcd0cbb31ac7f8a54a9f86ad24b283edc08b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "strace",
@@ -15887,7 +16175,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-strace/blob/c8f7aebf0fe7e72e16b03d406a902ad5023d1fd3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "streamdevice-proto",
@@ -15905,7 +16193,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-streamdevice-proto/blob/551f10b8b58f3b4889f965d0db96b9f69506472f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "strictdoc",
@@ -15925,7 +16213,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-strictdoc/blob/755f865616134ebbcff7cc64b30828374de74b2d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "structured-text",
@@ -15946,7 +16234,7 @@
         "licence_evidence": "https://github.com/teunreyniers/tree-sitter-structured-text/blob/cd7ed70495c3529790a065a008d00972525d7849/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "structurizr",
@@ -15966,7 +16254,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-structurizr/blob/e15aa06cda8d29bef70929a66c69c3c90896248d/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "styled",
@@ -15984,7 +16272,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-styled/blob/1e7ed6a850e831dce01706e5cc0f8520f3263258/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "styx",
@@ -16002,7 +16290,7 @@
         "licence_evidence": "https://github.com/bearcove/styx/blob/5a8e4669562e560937c27308e2ece70de63e0ba8/crates/tree-sitter-styx/LICENSE-MIT"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "superhtml",
@@ -16022,7 +16310,7 @@
         "licence_evidence": "https://github.com/kristoff-it/superhtml/blob/b00f3d25e7e8103d18c08961ca39be7c282923ed/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "surrealql",
@@ -16045,7 +16333,7 @@
         "licence_evidence": "https://github.com/surrealdb/surrealql-tree-sitter/blob/329dcec0a057e4bc25d71e2c97e16c391573ecb0/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "svelte",
@@ -16150,7 +16438,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sway/blob/a2e32501e8429a740cf5704940c730370f32e706/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "swift",
@@ -16233,6 +16521,23 @@
         "mobile-engineering",
         "swift-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "swift-engineering",
+          "file": "skills/swift-engineering/SKILL.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "swift-engineering",
+          "file": "skills/swift-engineering/references/concurrency-migration.md"
+        },
+        {
+          "kind": "reference",
+          "skill": "swift-engineering",
+          "file": "skills/swift-engineering/references/packages-testing-server.md"
+        }
+      ],
       "limitations": [
         "swift-engineering covers the Swift language, concurrency and server-side Swift; mobile-engineering covers iOS platform concerns",
         "mobile-engineering covers iOS platform concerns, not Swift language depth"
@@ -16257,7 +16562,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sxhkdrc/blob/0104671d1b7d3419579e8ff92c5853a7f0367a61/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "sysml",
@@ -16280,7 +16585,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-sysml/blob/278207c2a9d2dcab3be1bbacf575a029a9f040ac/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "systemrdl",
@@ -16300,7 +16605,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-systemrdl/blob/bbe001e43892c041040a0ce5fd0e4ceaf0eee479/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "systemtap",
@@ -16321,7 +16626,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-systemtap/blob/c28f7431af723cd5eda5d4233b4fc04616c6b93e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "systemverilog",
@@ -16432,7 +16737,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-syzlang/blob/89dcdb62b98a8faed4dfc0c852ad84dcdac6041e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "t32",
@@ -16454,7 +16759,7 @@
         "licence_evidence": "https://github.com/xasc/tree-sitter-t32/blob/d36444f35ca71cc2dbd4c7db6ef872281fafedd1/REUSE.toml"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tablegen",
@@ -16474,7 +16779,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-tablegen/blob/f3a193edf4855d95466912b6071d11cec16cbf00/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tact",
@@ -16494,7 +16799,7 @@
         "licence_evidence": "https://github.com/tact-lang/tree-sitter-tact/blob/1c689f0a8bbe5910db628a62bfc26d37f54bf9be/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "talon",
@@ -16514,7 +16819,7 @@
         "licence_evidence": "https://github.com/talonhub/tree-sitter-talon/blob/292515921c4bc50cd3dd2df833d2fd773265994c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "task",
@@ -16534,7 +16839,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-task/blob/69a755794dfe6f690bd43618bc859408557e7e85/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tcl",
@@ -16636,7 +16941,7 @@
         "licence_evidence": "https://github.com/euclidianAce/tree-sitter-teal/blob/ac6b42ffb23d5d52b582c02508dd3524ac0ba3df/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "templ",
@@ -16656,7 +16961,7 @@
         "licence_evidence": "https://github.com/vrischmann/tree-sitter-templ/blob/14b3c846ca3a48df7c6f56be9b72bba3f855e86f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tera",
@@ -16676,7 +16981,7 @@
         "licence_evidence": "https://github.com/uncenter/tree-sitter-tera/blob/72c5edefc3cb0a1be52a5722dc1daf5e1dab0629/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "terra",
@@ -16696,7 +17001,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-terra/blob/02304a1765fcc6f15ab22f90bd194b19dda0a1cf/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "terraform",
@@ -16724,7 +17029,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-hcl/blob/7819c031801edb127186c6c748b1a99c3b989ff3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "test",
@@ -16742,7 +17047,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-test/blob/a87b0473b8b545b127f5de0c888afe681362ff41/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "textproto",
@@ -16763,7 +17068,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-textproto/blob/ce45cf5ce8ccd77c514f01c962e23719b06b2929/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "thrift",
@@ -16931,7 +17236,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-tmux/blob/44abd7406cb015137a3c9954f6776deaccf42e50/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tmuxf",
@@ -16951,7 +17256,7 @@
         "licence_evidence": "https://github.com/Freed-Wu/tree-sitter-tmuxf/blob/d2a8c8879c195de6c2b57cf3cbbf05c91745ec06/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "todotxt",
@@ -16971,7 +17276,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-todotxt/blob/b09c411d9d176b91242ac782bd4cbf0a0f6a0a1c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tolk",
@@ -16991,7 +17296,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-tolk/blob/0048fec9e731be1f9919c6d8cb05654df3538401/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "toml",
@@ -17091,7 +17396,7 @@
         "licence_evidence": "https://github.com/3swordman/tree-sitter-toon/blob/9baf2a4d7955b150b80c10f88bcc49c96f265985/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tql",
@@ -17111,7 +17416,7 @@
         "licence_evidence": "https://github.com/tenzir/tree-sitter-tql/blob/ee34f433e42dfe9222b26c9b75172fee18f8dfac/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tsql",
@@ -17131,7 +17436,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-tsql/blob/6c97face589f66440eaf95f5c8d83c538230b655/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tsv",
@@ -17154,7 +17459,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-csv/blob/b60a7483caa7a8bebf17766ced17bf1884dac190/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "tsx",
@@ -17176,7 +17481,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-typescript/blob/5525e5aa98468421500205a4aa85bb8d4baa5014/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "turtle",
@@ -17196,7 +17501,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-turtle/blob/3232b4b0caf80bbdc25dbed4cbb06077e832ad2a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "twig",
@@ -17216,7 +17521,7 @@
         "licence_evidence": "https://github.com/gbprod/tree-sitter-twig/blob/2208d2a3c3ee7ef378e97df2e51c18feb7ee9dfc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "typescript",
@@ -17316,6 +17621,13 @@
         "typescript-engineering",
         "frontend-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "typescript-engineering",
+          "file": "skills/typescript-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "compiler API and custom transformer work not covered",
         "declaration-file authoring for third-party libraries covered only briefly"
@@ -17342,7 +17654,7 @@
         "licence_evidence": "https://github.com/happenslol/tree-sitter-typespec/blob/6775617c3b7b2fe1bdcd39a14ba7de6c94bb4348/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "typoscript",
@@ -17363,7 +17675,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-typoscript/blob/cb1dac0144c4478d03c61db8cd243c57af6d55da/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "typst",
@@ -17453,7 +17765,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-udev/blob/fd07ea16f9a337c99ba27485c36bb46f202d0b10/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "umka",
@@ -17473,7 +17785,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-umka/blob/8d52ba708bdffbf936f53a2becd5da69d3ca478e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ungrammar",
@@ -17491,7 +17803,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ungrammar/blob/5e10fc5e9f5f26eab5c9e35472241a0a107e8bdd/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "unison",
@@ -17511,7 +17823,7 @@
         "licence_evidence": "https://github.com/kylegoetz/tree-sitter-unison/blob/bd385224a50baa039d0390fc749be0a0a3071b75/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "unrealscript",
@@ -17531,7 +17843,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-unrealscript/blob/1bf6e28be5145698b26611b007606b087fbfae10/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "uxntal",
@@ -17551,7 +17863,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-uxntal/blob/0864f4b9bed41b265e02800bd68cf185b8cc45f2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "v",
@@ -17573,7 +17885,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-v/blob/c025a57e294ec70c274494b9edcdd16b0cc2dac3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vala",
@@ -17594,7 +17906,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-vala/blob/bc3c61014b0c212cd125b28636a1ae765445c1ab/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "varlink",
@@ -17614,7 +17926,7 @@
         "licence_evidence": "https://github.com/bachorp/tree-sitter-varlink/blob/95f420e12b703fdc66cd0c2c46c801fe189a178b/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vb",
@@ -17634,7 +17946,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-vb-dotnet/blob/8a4137af19582c2a9b3f788c42da0530e08231ad/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vb6",
@@ -17663,7 +17975,7 @@
         "licence_evidence": "https://github.com/harumiWeb/tree-sitter-vba/blob/ec6e767a4ea943ae069dd36ff5ffc40897575096/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vba",
@@ -17688,7 +18000,7 @@
         "licence_evidence": "https://github.com/harumiWeb/tree-sitter-vba/blob/ec6e767a4ea943ae069dd36ff5ffc40897575096/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vcard",
@@ -17712,7 +18024,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-vcard/blob/d4c993607be43b12a79d1151c0122d6d884c051c/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vcl",
@@ -17732,7 +18044,7 @@
         "licence_evidence": "https://github.com/ntsk/tree-sitter-vcl/blob/13f1ed8601543762c01925362420537acf78c8f3/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vento",
@@ -17752,7 +18064,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-vento/blob/4b08e28258c26553902bbe086130c11e3089d9ae/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "verilog",
@@ -17840,6 +18152,13 @@
       "specialist_skills": [
         "hardware-description-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "skill-scope",
+          "skill": "hardware-description-engineering",
+          "file": "skills/hardware-description-engineering/SKILL.md"
+        }
+      ],
       "limitations": [
         "hardware-description-engineering covers RTL design and verification; vendor tool flows need vendor documentation",
         "IEEE standards are paywalled; only the standard's landing page was verified."
@@ -17865,7 +18184,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-verse/blob/caa23bfd8fca3a90f9e6db1cd624aefcf4cc2346/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "verus",
@@ -17883,7 +18202,7 @@
         "licence_evidence": "https://github.com/secure-foundations/tree-sitter-verus/blob/0c939ef2ec0a188c3cf24518474fb8082db02ec4/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vhdl",
@@ -17990,7 +18309,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-vhs/blob/3a6f91c14f3fe71d7928d842497deaa38415c057/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vim",
@@ -18022,7 +18341,7 @@
         "licence_evidence": "https://github.com/tree-sitter-grammars/tree-sitter-vim/blob/70521bc96d5f09e7ac80effe0d563f45b68cdcfc/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vimdoc",
@@ -18042,7 +18361,7 @@
         "licence_evidence": "https://github.com/neovim/tree-sitter-vimdoc/blob/b2d85c1f9d6a756d1d594c49f20cf1a6ee0da03a/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vrl",
@@ -18062,7 +18381,7 @@
         "licence_evidence": "https://github.com/belltoy/tree-sitter-vrl/blob/8cf3be35891e366087c01bef55d3fe96750997a5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "vue",
@@ -18146,6 +18465,13 @@
       "specialist_skills": [
         "frontend-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "reference",
+          "skill": "frontend-engineering",
+          "file": "skills/frontend-engineering/references/vue-patterns.md"
+        }
+      ],
       "limitations": [
         "Nuxt and Vue 2 migration covered in a reference only"
       ],
@@ -18172,7 +18498,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-wast/blob/19305caa9870692a202afe9cfc3f87c383071ca1/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wat",
@@ -18192,7 +18518,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-wat/blob/72df01726878240ac090d6df1e7a12fc5527425e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wdl",
@@ -18214,7 +18540,7 @@
         "licence_evidence": "https://github.com/stjude-rust-labs/tree-sitter-wdl/blob/5f731840131408ca81569474b075bdf68b8ead3f/LICENSE-MIT"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "werk",
@@ -18234,7 +18560,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-werk/blob/2b2ed2f46e1eea4235395e28df029ec7fd01944f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wesl",
@@ -18254,7 +18580,7 @@
         "licence_evidence": "https://github.com/webgpu-tools/tree-sitter-wesl/blob/b600a65818e4dd7f4d32407d1427643c27f3c389/COPYRIGHT"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wgsl",
@@ -18274,7 +18600,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-wgsl/blob/b0d79a07d479fd39e8e3eaffc5a217af0e0594be/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wgsl-bevy",
@@ -18292,7 +18618,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-wgsl-bevy/blob/72837f6c38d90cf6f13c00ac8700f2c2211666ab/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wikitext",
@@ -18317,7 +18643,7 @@
         "licence_evidence": "https://github.com/wikimedia/tree-sitter-wikitext/blob/ed3827f9bde7ef77ab8ba71554d66ab2ba0b7fe2/LICENSE.md"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wit",
@@ -18337,7 +18663,7 @@
         "licence_evidence": "https://github.com/bytecodealliance/tree-sitter-wit/blob/f777cdbe11281ccc68ffa30bd7ea34cdf4ddbec6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wolfram",
@@ -18371,7 +18697,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-wolfram/blob/02e03f65c39d641786abc24f9c8ddc86ec9e6be2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "wren",
@@ -18393,7 +18719,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-wren/blob/ccc2f3997254657c8fdf14bd7ff47aa4cbf6a00f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "x12",
@@ -18413,7 +18739,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-x12/blob/48fc510be6549ad98fc7aa4eb4e969728b1ec6c9/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "xcompose",
@@ -18435,7 +18761,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-xcompose/blob/821cf576d9883353f4490a0b758918813018809e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "xit",
@@ -18455,7 +18781,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-xit/blob/6652845aa24f3ae7d5fb60f3d34984b8c1ca9d94/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "xml",
@@ -18677,7 +19003,7 @@
         "licence_evidence": "https://github.com/FoamScience/tree-sitter-xonsh/blob/956a48a6c2a5644ccdb274d918355718b1ea41b5/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "xquery",
@@ -18701,7 +19027,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-xquery/blob/46383f2416b1c5b5aaa6bca4f66aef0d71900d08/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "xresources",
@@ -18722,7 +19048,7 @@
         "licence_evidence": "https://github.com/ValdezFOmar/tree-sitter-xresources/blob/09ba29084c5806adde4208e71ebb5ed165afaf56/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "xtc",
@@ -18743,7 +19069,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-xtc/blob/da4a47fd9797a7a096ee04ada41542941be585f6/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "yaml",
@@ -18861,7 +19187,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-yang/blob/e3c4c5a37819951d38253651947f846a5fd2c326/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "yara",
@@ -18882,7 +19208,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-yara/blob/6a7e284158ae62155a1d6071a050a19205beb86e/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "yarnspinner",
@@ -18902,7 +19228,7 @@
         "licence_evidence": "https://github.com/yuna0x0/tree-sitter-yarn-spinner/blob/b0748ca9e00a7a5c2c665fa25d1780c9fdcaff2f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ysh",
@@ -18922,7 +19248,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-ysh/blob/f4a0a825254cc48aeb7db443ffe3491b0fa15541/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "yuck",
@@ -18942,7 +19268,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-yuck/blob/a80af3dcded28171314beef41deeb59e774ed302/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "yul",
@@ -18962,7 +19288,7 @@
         "licence_evidence": "https://github.com/grammar-grove/tree-sitter-yul/blob/e8490c5e0fd2df64dad97510c1ba3d733c5426b2/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "zathurarc",
@@ -18982,7 +19308,7 @@
         "licence_evidence": "https://github.com/Freed-Wu/tree-sitter-zathurarc/blob/5ba144ba47c12ad5efe32142b5fc1b871fafb116/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "zig",
@@ -19058,10 +19384,18 @@
       "specialist_skills": [
         "c-cpp-engineering"
       ],
+      "specialist_evidence": [
+        {
+          "kind": "interop",
+          "skill": "c-cpp-engineering",
+          "file": "skills/c-cpp-engineering/references/c-abi-systems-languages.md",
+          "heading": "Zig"
+        }
+      ],
       "limitations": [
         "covered by the c-cpp-engineering C ABI reference (interop and build); pre-1.0 language, APIs change between releases; mode names and @cImport changed in 0.17 (see CLM-310)"
       ],
-      "maturity": "specialist"
+      "maturity": "tool-aware"
     },
     {
       "id": "ziggy",
@@ -19081,7 +19415,7 @@
         "licence_evidence": "https://github.com/kristoff-it/ziggy/blob/7fc62a537ba3e3a84287025b5b794e0cfaadef2f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "ziggy-schema",
@@ -19099,7 +19433,7 @@
         "licence_evidence": "https://github.com/kristoff-it/ziggy/blob/7fc62a537ba3e3a84287025b5b794e0cfaadef2f/LICENSE"
       },
       "specialist_skills": [],
-      "maturity": "parsed"
+      "maturity": "grammar-registered"
     },
     {
       "id": "zsh",

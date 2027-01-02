@@ -1,0 +1,239 @@
+{
+ "id": "e2-dependency-serde-json",
+ "title": "JSON parsing and writing for registries and reports",
+ "kind": "dependency",
+ "project": "e2",
+ "subject": {
+  "name": "serde_json",
+  "ecosystem": "crates.io",
+  "version": "1.0.157",
+  "repository": "https://github.com/serde-rs/json"
+ },
+ "context": "Every E2 registry, evaluation result and report is JSON. Writes must keep key order so that regenerated files produce minimal diffs.",
+ "requirements": [
+  "strict RFC 8259 parsing",
+  "preserve_order feature for stable output",
+  "untyped Value access for schema-light registries"
+ ],
+ "alternatives": [
+  {
+   "name": "simd-json",
+   "rejected_because": "Optimises throughput E2 does not need (files are small) and adds more unsafe code and platform-specific paths."
+  },
+  {
+   "name": "Hand-written JSON handling",
+   "rejected_because": "JSON parsing is a mature capability; custom parsers are a classic source of defects at trust boundaries."
+  }
+ ],
+ "gates": {
+  "necessity": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "src/",
+     "retrieved": "2027-01-02",
+     "finding": "Used across src/ through serde_json::Value and to_string_pretty."
+    }
+   ]
+  },
+  "package-identity": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json/1.0.157",
+     "retrieved": "2027-01-02",
+     "finding": "crates.io crate 'serde_json' version 1.0.157, published by crates.io user dtolnay; checksum debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc."
+    }
+   ]
+  },
+  "repository-linkage": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json",
+     "retrieved": "2027-01-02",
+     "finding": "Registry repository field is https://github.com/serde-rs/json."
+    },
+    {
+     "source": "https://raw.githubusercontent.com/serde-rs/json/master/Cargo.toml",
+     "retrieved": "2027-01-02",
+     "finding": "The repository manifest declares name = \"serde_json\", so the link holds in both directions."
+    }
+   ]
+  },
+  "release-history": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json",
+     "retrieved": "2027-01-02",
+     "finding": "190 published versions on crates.io; 1.0.157 is not yanked."
+    }
+   ]
+  },
+  "known-vulnerabilities": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://api.osv.dev/v1/query",
+     "retrieved": "2027-01-02",
+     "finding": "OSV query for crates.io serde_json 1.0.157 returned no vulnerabilities."
+    },
+    {
+     "source": "rustsec-advisory-db",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny advisories check passed against the RustSec database on 2027-01-02."
+    }
+   ]
+  },
+  "transitive-vulnerabilities": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "malicious-indicators": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json",
+     "retrieved": "2027-01-02",
+     "finding": "Canonical name of a long-established crate, not a near-miss of another name."
+    },
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "build-time-execution": {
+   "result": "unknown",
+   "evidence": [
+    {
+     "source": "cargo metadata --locked",
+     "retrieved": "2027-01-02",
+     "finding": "6 build scripts (including serde_json's own and serde's) and 1 proc-macro (serde_derive) execute at build time; not reviewed line by line."
+    }
+   ]
+  },
+  "permissions-and-network": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "src/",
+     "retrieved": "2027-01-02",
+     "finding": "serde_json performs no network access; E2 passes it only text it has read."
+    }
+   ]
+  },
+  "licence": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json/1.0.157",
+     "retrieved": "2027-01-02",
+     "finding": "Declared licence MIT OR Apache-2.0; compatible with E2's Apache-2.0 licence."
+    },
+    {
+     "source": "deny.toml",
+     "retrieved": "2027-01-02",
+     "finding": "cargo-deny policy allows only the crates.io index, denies unknown git sources, yanked crates and licences outside the allow-list; `cargo deny check` on 2027-01-02: advisories ok, bans ok, licenses ok, sources ok."
+    }
+   ]
+  },
+  "provenance": {
+   "result": "unknown",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json/1.0.157",
+     "retrieved": "2027-01-02",
+     "finding": "No trusted-publishing record for this version; the crates.io API returned no trustpub data."
+    }
+   ]
+  },
+  "maintenance": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json",
+     "retrieved": "2027-01-02",
+     "finding": "Version 1.0.157 published 2026-12-07T03:08:15Z; releases continue."
+    }
+   ]
+  },
+  "runtime-support": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "https://crates.io/api/v1/crates/serde_json/1.0.157",
+     "retrieved": "2027-01-02",
+     "finding": "Declares rust-version 1.71; CI builds with the current stable toolchain on Linux and Windows."
+    }
+   ]
+  },
+  "compatibility": {
+   "result": "pass",
+   "evidence": [
+    {
+     "source": "cargo test --locked",
+     "retrieved": "2027-01-02",
+     "finding": "Build, clippy and the full test suite pass with this version on 2027-01-02."
+    }
+   ]
+  }
+ },
+ "state": "conditional",
+ "conditions": [
+  "Build only from the committed Cargo.lock with --locked.",
+  "Keep the cargo-deny advisories, licences and sources checks blocking in CI.",
+  "Without trusted-publishing provenance, rely on lockfile checksums and review diffs of upgrades before accepting them.",
+  "Build-time code runs only in CI jobs with read-only repository permissions and no secrets."
+ ],
+ "confidence": "high",
+ "limitations": [
+  "Build-time code was not reviewed."
+ ],
+ "assessed_on": "2027-01-02",
+ "assessed_by": "AI assistant (Copilot SDK) from the evidence listed; the dependency was adopted earlier by the maintainer.",
+ "human_review": {
+  "status": "pending",
+  "note": "No human has reviewed this assessment. The state is derived from the gate results, not granted by a person."
+ },
+ "post_adoption": {
+  "verified_on": "2027-01-02",
+  "checks": [
+   {
+    "source": "Cargo.lock",
+    "retrieved": "2027-01-02",
+    "finding": "Checksum in Cargo.lock equals the crates.io version checksum; cargo verifies it on download and CI builds with --locked."
+   },
+   {
+    "source": "cargo metadata --locked",
+    "retrieved": "2027-01-02",
+    "finding": "Resolved graph inspected: 15 packages reachable through normal and build edges on all targets."
+   }
+  ]
+ },
+ "monitoring": {
+  "reassess_by": "2027-04-02",
+  "triggers": [
+   "new advisory for the crate or its graph",
+   "publisher or repository change",
+   "yanked version",
+   "new major version",
+   "licence change",
+   "rust-version above the project's toolchain"
+  ],
+  "observations": [
+   {
+    "observed": "2027-01-02",
+    "finding": "crates.io lists 1.0.158 as the newest stable version; E2 locks 1.0.157. Upgrade is a patch release and should be reviewed and tested, not applied silently."
+   }
+  ]
+ }
+}

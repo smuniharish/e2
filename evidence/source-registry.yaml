@@ -7376,3 +7376,66 @@ sources:
     url: https://dlang.org/spec/interfaceToC.html
     redistribution: link_only
     caveat: "Specification page for the current DMD front end."
+  - id: crates-io-data-access
+    title: "crates.io data access policy and API"
+    publisher: "Rust Foundation / crates.io team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [dependencies, software-engineering]
+    url: https://crates.io/data-access
+    redistribution: link_only
+    caveat: "Per-crate and per-version JSON (repository, licence, checksum, yanked, trusted-publishing data) is served by the crates.io API under this policy; rate limits and a descriptive User-Agent are required."
+  - id: crates-io-trusted-publishing
+    title: "crates.io trusted publishing"
+    publisher: "Rust Foundation / crates.io team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [dependencies, security, supply-chain]
+    url: https://crates.io/docs/trusted-publishing
+    redistribution: link_only
+    caveat: "Records which CI workflow published a version; absence does not mean a release is malicious, and presence does not prove the source is safe."
+  - id: rustsec-advisory-db
+    title: "RustSec Advisory Database"
+    publisher: "Rust Secure Code Working Group"
+    type: vulnerability_database
+    evidence: E2
+    domains: [dependencies, security, vulnerabilities]
+    url: https://rustsec.org/
+    redistribution: link_only
+    caveat: "Covers crates.io advisories, including unmaintained and unsound notices; absence of an advisory is not evidence of safety."
+  - id: cargo-deny-docs
+    title: "cargo-deny documentation"
+    publisher: "Embark Studios"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [dependencies, security, supply-chain]
+    url: https://embarkstudios.github.io/cargo-deny/
+    redistribution: link_only
+    caveat: "Checks advisories, licences, bans and sources against project policy; results depend on the configured policy and the advisory database snapshot."
+  - id: nvd-vulnerability-api
+    title: "NVD vulnerability API"
+    publisher: "NIST"
+    type: vulnerability_database
+    evidence: E2
+    domains: [dependencies, security, vulnerabilities]
+    url: https://nvd.nist.gov/developers/vulnerabilities
+    redistribution: link_only
+    caveat: "CVE enrichment can lag publication; use with ecosystem databases such as OSV rather than alone."
+  - id: mcp-security-best-practices
+    title: "Model Context Protocol security best practices"
+    publisher: "Model Context Protocol project"
+    type: open_specification
+    evidence: E1
+    domains: [agent-tooling, security]
+    url: https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices
+    redistribution: link_only
+    caveat: "Dated revision; confirm the revision your host and SDK implement."
+  - id: github-dependency-review-docs
+    title: "About dependency review"
+    publisher: "GitHub"
+    type: product_documentation
+    evidence: E2
+    domains: [dependencies, security, supply-chain]
+    url: https://docs.github.com/en/code-security/supply-chain-security/understanding-your-software-supply-chain/about-dependency-review
+    redistribution: link_only
+    caveat: "Shows dependency changes and known advisories in pull requests; it does not detect malicious packages without advisories."
