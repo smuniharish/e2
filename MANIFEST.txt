@@ -931,6 +931,7 @@ skills/workforce-planning/references/supply-demand-modelling.md
 skills/workforce-planning/references/workforce-scenarios-and-actions.md
 skills/workforce-planning/SKILL.md
 src/checks.rs
+src/detect.rs
 src/export.rs
 src/governance.rs
 src/knowledge.rs

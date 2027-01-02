@@ -108,3 +108,11 @@ See `distributed-systems` and `observability-engineering`.
 
 ## 11. Stop rule and escalation
 After three failed fix attempts, or when each fix moves the problem elsewhere, stop and write down: what is known, what was tried and why it failed, and which assumptions remain untested. Then ask whether the design is sound (shared mutable state, unclear ownership, mismatched abstraction) and involve the code owner before further fixes.
+
+## 12. Resource exhaustion and expiry
+Failures that appear suddenly after long healthy operation, often across unrelated features at once, usually mean a finite resource ran out or a time-bound credential expired rather than a code change.
+- **Disk or inode exhaustion:** writes, logging, temporary files or database commits fail (`ENOSPC`, "no space left on device") while reads still work. Check both free bytes and free inodes (`df -h`, `df -i` on Linux), and find the growth source (logs without rotation, unpruned artefacts, WAL or binlog retention) before deleting anything.
+- **Certificate expiry:** TLS handshakes fail with an expired-certificate or "certificate not yet valid" error for every client at once. Inspect the served chain and its validity dates (for example `openssl s_client -connect host:443 -showcerts`), including intermediates and client certificates; also check the host clock, because a skewed clock gives the same symptom.
+- **Handle, connection and quota limits:** "too many open files", pool-acquire timeouts or provider `429`/quota errors after gradual growth. Compare current use with the configured limit (`ulimit -n`, pool metrics, the provider quota console) and look for leaks as in section 5 before raising the limit.
+- **Expired secrets and tokens:** authentication to a dependency fails for all requests at once. Check the credential's expiry and the rotation job's last run.
+Fix the immediate condition, then remove the recurrence: add an alert on the remaining headroom or time-to-expiry, automate rotation or cleanup, and record the event for `incident-management`. See `reliability-engineering` and `observability-engineering`.

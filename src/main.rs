@@ -1,5 +1,6 @@
 //! `e2`: validate the E2 repository and install its Agent Skills into other projects.
 mod checks;
+mod detect;
 mod export;
 mod governance;
 mod knowledge;
@@ -80,6 +81,15 @@ enum Command {
         #[arg(long)]
         source: String,
     },
+    /// Identify the registered language of source files; reports ambiguous candidates instead of guessing
+    DetectLanguage {
+        /// Files to classify (a path that does not exist is classified by its name only)
+        #[arg(required = true)]
+        paths: Vec<PathBuf>,
+        /// Print JSON instead of text
+        #[arg(long)]
+        json: bool,
+    },
     /// Print a per-skill quality report (review status, Must claims, scenarios, references)
     QualityReport {
         /// Optional path for the JSON report
@@ -155,6 +165,10 @@ struct ExportArgs {
     /// Replace an existing instruction entry point
     #[arg(long, requires = "install_guidance")]
     overwrite_guidance: bool,
+    /// Export only the named skills, without the foundation skills and parent domain skills
+    /// that skills/routing.json says they load alongside
+    #[arg(long, conflicts_with = "all")]
+    no_dependencies: bool,
 }
 
 /// Prints a usage error for `subcommand` and exits with status 2.
@@ -267,6 +281,7 @@ fn main() -> ExitCode {
                 overwrite: args.overwrite,
                 install_guidance: args.install_guidance,
                 overwrite_guidance: args.overwrite_guidance,
+                dependencies: !args.no_dependencies,
             };
             match export::run(&root, options) {
                 Ok(()) => ExitCode::SUCCESS,
@@ -333,6 +348,11 @@ fn main() -> ExitCode {
         Command::Impact { source } => exit(governance::impact_report(
             &root_or_exit(root, "impact"),
             &source,
+        )),
+        Command::DetectLanguage { paths, json } => exit(detect::run(
+            &root_or_exit(root, "detect-language"),
+            &paths,
+            json,
         )),
         Command::QualityReport { output } => {
             let root = root_or_exit(root, "quality-report");

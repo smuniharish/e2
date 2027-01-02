@@ -2420,10 +2420,11 @@
       ],
       "re_review_scope": "Examined SKILL.md (two new reference-list entries, including the engineering-rules.json registry link) and the new untracked references/shell-scripts-and-comment-hygiene.md (shell safety, comment/marker/directive hygiene).",
       "post_review_edits": [
-        "post-review maintainer edit (2027-01-02) corrected the shell reference: pipefail is in POSIX.1-2024, flagged by the shell-scripting-engineering review; not independently re-checked"
+        "post-review maintainer edit (2027-01-02) corrected the shell reference: pipefail is in POSIX.1-2024, flagged by the shell-scripting-engineering review; not independently re-checked",
+        "post-review maintainer edit (2027-01-02, production-readiness mandate) added contextual decision rows for long functions and loop-invariant expressions versus idiomatic iteration; not independently re-checked"
       ],
       "files": {
-        "skills/clean-code/SKILL.md": "2200e1eceff4a00c8152097004ca0b44ac6c44cd6052719b03e2da69ad5d4443",
+        "skills/clean-code/SKILL.md": "9b56d60ba930273d0327da4ab08fe3e6e1db71f3db67f49720dc92acc2baf04f",
         "skills/clean-code/references/shell-scripts-and-comment-hygiene.md": "3ded5f5cc753ac19473df479fd94734d9480ca9e75d15800e6bd15becbc4a45b",
         "skills/clean-code/references/smells-before-after.md": "8aa7c4aba4be9c84c43af44c183d81986985e015669bdd58ad7b4570670d2f9e"
       }
@@ -4698,9 +4699,12 @@
         "Tool commands (debuggers, profilers) are illustrative and not version-pinned.",
         "External sources could not be re-fetched in this review (network unavailable); source fidelity was checked only against the source map, not re-read."
       ],
+      "post_review_edits": [
+        "post-review maintainer edit (2027-01-02, production-readiness mandate) added a resource-exhaustion and expiry failure class (disk and inodes, certificates, handle and quota limits, expired credentials) to references/techniques-by-failure-type.md; not independently re-checked"
+      ],
       "files": {
         "skills/debugging/SKILL.md": "f4cab82da5c2e595886d79c1aee8e0dac4e47b13e01aefc0769cf35791205aeb",
-        "skills/debugging/references/techniques-by-failure-type.md": "f3e85846d6f660aa8d61c2a1e47a9d0f7c4614fbdbbb5da297b4b044efeaa985"
+        "skills/debugging/references/techniques-by-failure-type.md": "ed77721d5309e7ffd9b880579506aa528b9f3e325af000025c18b29b06d51565"
       }
     },
     {
@@ -16204,8 +16208,11 @@
         "Linked policy and rules are authored-unreviewed and resolve only when the principles/ tree ships with the skill."
       ],
       "re_review_scope": "Examined the added reference line in SKILL.md and the linked principles/policies/minimum-sufficient-implementation.md and ENG-MSI-001/002 in principles/engineering-rules.json.",
+      "post_review_edits": [
+        "post-review maintainer edit (2027-01-02, production-readiness mandate) added decision rows for database indexes (execution plans first), concurrency (profiling and contention model first) and memoisation; not independently re-checked"
+      ],
       "files": {
-        "skills/simplicity-engineering/SKILL.md": "623e4008ba142afd9b20ffa7477c75f035a2d21671096614cd6bb3a9901d93d0",
+        "skills/simplicity-engineering/SKILL.md": "4fe1e0351f4df1ab76c15a4b2c2cc0babed79528bcf41fd369366e6b34523a15",
         "skills/simplicity-engineering/references/complexity-budget-and-justification.md": "b55681a5ebd92821dfc6bbf222b956e1f8f4d6bd007a85519ca6d788b160086f"
       }
     },

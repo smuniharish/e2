@@ -92,6 +92,16 @@
       "sectors": [
         "*"
       ],
+      "pack_decision": {
+        "decision": "covered-by-pack",
+        "reason": "Supplements the UK GDPR (Schedule 1 conditions, exemptions, regulator powers) rather than standing alone for general processing, so its engineering-relevant provisions are carried by the UK GDPR pack requirements that cite it. Part 3 (law enforcement) and Part 4 (intelligence services) processing are not covered; they need counsel and a dedicated assessment.",
+        "requirements": [
+          "UKGDPR-02",
+          "UKGDPR-09-10",
+          "UKGDPR-RETENTION",
+          "UKGDPR-COMPLAINTS"
+        ]
+      },
       "sources": [
         "uk-dpa-2018",
         "dsit-duaa-factsheet-uk-gdpr"
@@ -120,6 +130,18 @@
       "sectors": [
         "*"
       ],
+      "pack_decision": {
+        "decision": "covered-by-pack",
+        "reason": "An amending Act: its data-protection changes take effect through the amended UK GDPR and DPA 2018, so they are carried by the UK GDPR pack requirements that cite it. Its other Parts (such as smart data schemes and digital verification services) are not covered and need separate assessment when in scope.",
+        "requirements": [
+          "UKGDPR-06",
+          "UKGDPR-05-1-b",
+          "UKGDPR-15",
+          "UKGDPR-22A-22D",
+          "UKGDPR-44-49",
+          "UKGDPR-COMPLAINTS"
+        ]
+      },
       "sources": [
         "uk-duaa-2025",
         "dsit-duaa-commencement",
@@ -237,6 +259,13 @@
       "sectors": [
         "*"
       ],
+      "pack_decision": {
+        "decision": "covered-by-pack",
+        "reason": "Omitted by DPDP Act s.44(2) from its computed commencement on 13 May 2027, so a separate pack for a sunsetting regime was not authored. The transition is carried by the DPDP pack requirement; obligations before commencement need counsel.",
+        "requirements": [
+          "DPDP-44-43A"
+        ]
+      },
       "sources": [
         "india-dpdp-act-2023",
         "india-dpdp-commencement-gsr-843e"
@@ -516,6 +545,13 @@
       "sectors": [
         "*"
       ],
+      "pack_decision": {
+        "decision": "covered-by-pack",
+        "reason": "A voluntary technical standard with legal effect only through the law that references it, so it is carried as the conformity baseline in the European Accessibility Act requirement, with web and document testing in the WCAG pack. Clauses beyond web, documents and software (for example hardware and two-way voice communication) are not covered.",
+        "requirements": [
+          "EAA-2019-882"
+        ]
+      },
       "sources": [
         "etsi-en-301-549"
       ],

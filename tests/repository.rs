@@ -400,6 +400,64 @@ fn exporter_bundles_shared_files_so_copied_links_resolve() {
     assert!(readme.contains("https://github.com/smuniharish/e2/blob/main/"));
 }
 
+#[test]
+fn selective_export_includes_routing_dependencies_unless_disabled() {
+    let tmp = TempDir::new();
+    assert_success(&e2(&[
+        "export",
+        "--destination",
+        tmp.arg(),
+        "--skills",
+        "c-cpp-engineering",
+    ]));
+    for skill in [
+        "c-cpp-engineering",
+        "professional-foundations",
+        "engineering-foundations",
+        "backend-engineering",
+        "embedded-systems",
+    ] {
+        assert!(tmp.path().join(skill).join("SKILL.md").is_file(), "{skill}");
+    }
+    let bare = TempDir::new();
+    assert_success(&e2(&[
+        "export",
+        "--destination",
+        bare.arg(),
+        "--skills",
+        "c-cpp-engineering",
+        "--no-dependencies",
+    ]));
+    assert!(bare.path().join("c-cpp-engineering").is_dir());
+    assert!(!bare.path().join("professional-foundations").exists());
+}
+
+#[test]
+fn detect_language_reports_registry_ambiguity_instead_of_guessing() {
+    let tmp = TempDir::new();
+    let header = tmp.path().join("plain.h");
+    let objc = tmp.path().join("view.h");
+    fs::write(&header, "int add(int a, int b);\n").unwrap();
+    fs::write(
+        &objc,
+        "#import <Foundation/Foundation.h>\n@interface V : NSObject\n@end\n",
+    )
+    .unwrap();
+    let output = e2(&[
+        "detect-language",
+        "--json",
+        header.to_str().unwrap(),
+        objc.to_str().unwrap(),
+        "missing.rs",
+    ]);
+    assert_success(&output);
+    let results: Value = serde_json::from_str(&stdout(&output)).unwrap();
+    assert_eq!(results[0]["status"], "ambiguous");
+    assert_eq!(results[0]["candidates"], json!(["c", "cpp", "objective-c"]));
+    assert_eq!(results[1]["candidates"], json!(["objective-c"]));
+    assert_eq!(results[2]["candidates"], json!(["rust"]));
+}
+
 fn walkdir(dir: &Path) -> Vec<PathBuf> {
     let mut files = Vec::new();
     for entry in fs::read_dir(dir).unwrap().flatten() {
@@ -950,6 +1008,21 @@ fn knowledge_registries_pass_and_reject_invalid_data() {
         out.contains("a regulation must be classified as legally-binding"),
         "{out}"
     );
+
+    let out = validate_mutated("compliance", |dir| {
+        write_json(&dir.join("compliance/frameworks.json"), |d| {
+            for f in d["frameworks"].as_array_mut().unwrap() {
+                if f["id"] == "en-301-549" {
+                    f["pack_decision"]["requirements"] = json!(["EAA-NOPE"]);
+                }
+                if f["id"] == "uk-dpa-2018" {
+                    f.as_object_mut().unwrap().remove("pack_decision");
+                }
+            }
+        });
+    });
+    assert!(out.contains("cites unknown requirement EAA-NOPE"), "{out}");
+    assert!(out.contains("framework uk-dpa-2018: no pack"), "{out}");
 
     let out = validate_mutated("compliance", |dir| {
         write_json(&dir.join("compliance/packs/gdpr.json"), |d| {

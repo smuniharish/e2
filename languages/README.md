@@ -11,13 +11,14 @@ flowchart LR
     P --> F[profiled<br/>baseline profile]
     F --> T[tool-aware<br/>formatter or linter, tests,<br/>package or build, compiler]
     T --> S[specialist<br/>skill names the language]
-    S --> E[evaluated<br/>tagged scenario for that skill]
+    S --> E[evaluated<br/>successful recorded run<br/>of a tagged scenario]
 ```
 
 **Parser availability is not expertise.** Maturity is computed from evidence by `e2 validate languages`, and the declared value must equal the computed one:
 - A language with a grammar but no profile is only *parsed*.
-- *Specialist* requires an E2 skill whose SKILL.md gives guidance for that language.
-- *Evaluated* additionally requires an evaluation scenario tagged with the language and run against that skill.
+- *Specialist* requires an E2 skill that declares the language in its description or discusses it at least three times; a passing mention does not count.
+- *Evaluated* requires more than a scenario definition. A recorded run (`evaluations/<run>/results.json`) of a scenario tagged with the language must be bound to the specialist skill (`metadata.skill_version` starts with `<skill>@`) and meet the rubric success criterion: treatment condition, complete run metadata, no hard-gate failure and every outcome dimension at least 3. Baseline, failed or low-scoring runs do not count.
+- No language is currently *evaluated*: the only recorded runs ([controlled-2027-01](../evaluations/controlled-2027-01.md)) did not use language-tagged scenarios. Run-level currency is not checked automatically, because `skill_version` records a run label rather than a reproducible content hash; re-run evaluations after material skill changes.
 
 ## Sources and provenance
 
@@ -47,5 +48,6 @@ Profiles are baseline guidance. Specialist skills, such as [python-engineering](
 
 ## Known gaps
 
-- **No E2 specialist skill yet** for hardware description languages (Verilog, SystemVerilog, VHDL, Chisel, Bluespec) or for several mainstream languages, including Ruby, PHP, Dart, Elixir, Haskell, OCaml, Zig and Julia. These languages are profiled only. See [`../audit/technology-coverage.json`](../audit/technology-coverage.json).
+- **Specialist skills are not evaluated.** 31 languages have specialist guidance, but none has a successful recorded evaluation run.
+- **Shallow coverage remains** for Zig, Nim, Crystal and D (C-ABI interop reference only) and for zsh, fish and AWK (baseline profiles). See [`../audit/technology-coverage.json`](../audit/technology-coverage.json).
 - **Human review needed** for language profiles, toolchain facts and grammar licence assessments.

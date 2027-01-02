@@ -200,6 +200,23 @@ pub fn validate(data: &Value) -> Vec<String> {
     errors
 }
 
+/// Success criterion for one recorded run (evaluations/rubric.yaml): a well-formed treatment run
+/// with complete metadata, no hard-gate failure and every outcome dimension at least
+/// `meets_criteria` (3). A scenario that exists but has no such run is not evidence of success.
+pub fn run_succeeded(run: &Value) -> bool {
+    validate(&Value::Array(vec![run.clone()])).is_empty()
+        && run["condition"] == "treatment"
+        && run["hard_gate_failures"]
+            .as_array()
+            .is_some_and(Vec::is_empty)
+        && DIMENSIONS.iter().all(|d| score(run, d) >= 3.0)
+        && METADATA.iter().all(|k| {
+            run["metadata"][*k]
+                .as_str()
+                .is_some_and(|v| !v.trim().is_empty())
+        })
+}
+
 pub fn summarize(data: &Value) -> Value {
     let runs: Vec<&Value> = data
         .as_array()

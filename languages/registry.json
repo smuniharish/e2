@@ -6,8 +6,8 @@
     "parsed": "A pinned Tree-sitter grammar is available.",
     "profiled": "A baseline profile exists with at most two unknown fields.",
     "tool-aware": "Formatter or linter, test tool, package manager or build system, and compiler or interpreter are recorded.",
-    "specialist": "A specialist E2 skill gives language-level guidance (its SKILL.md names the language).",
-    "evaluated": "An evaluation scenario tagged with the language exercises that specialist skill."
+    "specialist": "A specialist E2 skill gives language-level guidance: its description names the language or its SKILL.md discusses it at least three times as a whole token.",
+    "evaluated": "A recorded run in evaluations/<run>/results.json of a scenario tagged with the language, bound to the specialist skill, met the rubric success criterion: treatment condition, complete run metadata, no hard-gate failure and every outcome dimension at least 3. A scenario definition alone is not evaluation evidence."
   },
   "pack": {
     "repository": "https://github.com/xberg-io/tree-sitter-language-pack",
@@ -1941,7 +1941,7 @@
         "MISRA/CERT conformance not certified by E2",
         "compiler-specific extensions and K&R/legacy C not covered"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "c3",
@@ -3013,7 +3013,8 @@
         ".cxx",
         ".cc",
         ".hpp",
-        ".hxx"
+        ".hxx",
+        ".h"
       ],
       "filenames": [],
       "category": "systems",
@@ -3301,7 +3302,7 @@
       "limitations": [
         "Unity, MAUI and Blazor specifics not covered in depth"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "csound",
@@ -6264,7 +6265,7 @@
         "cgo and assembly not covered in depth",
         "TinyGo/embedded targets not covered"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "go-format-string",
@@ -7986,7 +7987,7 @@
         "Android runtime (ART) and GraalVM Native Image internals out of scope",
         "framework depth (Spring, Jakarta EE) only where JVM shows through"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "javadoc",
@@ -8974,7 +8975,7 @@
         "Kotlin Multiplatform, Kotlin/Native and Kotlin/JS not covered in depth",
         "mobile-engineering covers platform concerns, not language idioms"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "koto",
@@ -9940,7 +9941,8 @@
         "octave"
       ],
       "extensions": [
-        ".matlab"
+        ".matlab",
+        ".m"
       ],
       "filenames": [],
       "category": "scientific",
@@ -10916,7 +10918,8 @@
         "objectivec"
       ],
       "extensions": [
-        ".m"
+        ".m",
+        ".h"
       ],
       "filenames": [],
       "category": "systems",
@@ -12044,7 +12047,8 @@
         ".trg",
         ".vw",
         ".plsql",
-        ".plb"
+        ".plb",
+        ".sql"
       ],
       "filenames": [],
       "category": "query",
@@ -12384,7 +12388,8 @@
       "name": "Prolog",
       "aliases": [],
       "extensions": [
-        ".pro"
+        ".pro",
+        ".pl"
       ],
       "filenames": [],
       "category": "general-purpose",
@@ -12900,7 +12905,7 @@
         "free-threaded build compatibility guidance is limited",
         "framework-specific depth (Django, FastAPI) lives in separate references, not the language skill"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "q",
@@ -14080,7 +14085,7 @@
         "embedded no_std, kernel and unsafe-heavy FFI work covered only briefly",
         "macro authoring guidance is limited"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "rust-format-args",
@@ -14266,7 +14271,7 @@
       "limitations": [
         "scala-engineering covers the Scala language; java-engineering covers JVM runtime tuning and spark-engineering covers Spark jobs"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "scfg",
@@ -16855,7 +16860,7 @@
         "compiler API and custom transformer work not covered",
         "declaration-file authoring for third-party libraries covered only briefly"
       ],
-      "maturity": "evaluated"
+      "maturity": "specialist"
     },
     {
       "id": "typespec",
@@ -17180,7 +17185,8 @@
         "visual basic classic"
       ],
       "extensions": [
-        ".ctl"
+        ".ctl",
+        ".bas"
       ],
       "filenames": [],
       "category": "legacy",
@@ -17202,7 +17208,8 @@
         "visual basic for applications"
       ],
       "extensions": [
-        ".frm"
+        ".frm",
+        ".bas"
       ],
       "filenames": [],
       "category": "legacy",
@@ -17289,7 +17296,8 @@
       "extensions": [
         ".verilog",
         ".sv",
-        ".svh"
+        ".svh",
+        ".v"
       ],
       "filenames": [],
       "category": "hardware-description",
@@ -17853,7 +17861,8 @@
       ],
       "extensions": [
         ".wl",
-        ".wls"
+        ".wls",
+        ".m"
       ],
       "filenames": [],
       "category": "scientific",

@@ -64,6 +64,47 @@ pub struct Options {
     pub overwrite: bool,
     pub install_guidance: bool,
     pub overwrite_guidance: bool,
+    /// Add the skills each selected skill depends on (see [`with_dependencies`]).
+    pub dependencies: bool,
+}
+
+/// Adds the routing dependencies of `names`: every foundation-layer skill (the routing contract
+/// loads them before any domain or specialist skill) and, transitively, each skill's routing
+/// parents (a specialist is loaded alongside its parent domain skill). Returns the full sorted
+/// selection and the skills that were added.
+pub fn with_dependencies(
+    routing: &serde_json::Value,
+    names: &[String],
+) -> (Vec<String>, Vec<String>) {
+    let skills = &routing["skills"];
+    let mut selected: BTreeSet<String> = names.iter().cloned().collect();
+    if let Some(all) = skills.as_object() {
+        selected.extend(
+            all.iter()
+                .filter(|(_, v)| v["layer"] == "foundation")
+                .map(|(k, _)| k.clone()),
+        );
+    }
+    let mut pending: Vec<String> = selected.iter().cloned().collect();
+    while let Some(name) = pending.pop() {
+        for parent in skills[name.as_str()]["parents"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|p| p.as_str())
+        {
+            if selected.insert(parent.to_string()) {
+                pending.push(parent.to_string());
+            }
+        }
+    }
+    let requested: BTreeSet<&String> = names.iter().collect();
+    let added = selected
+        .iter()
+        .filter(|n| !requested.contains(n))
+        .cloned()
+        .collect();
+    (selected.into_iter().collect(), added)
 }
 
 fn copy_dir(from: &Path, to: &Path) -> std::io::Result<()> {
@@ -298,6 +339,21 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
     if opts.install_guidance && opts.target.is_none() {
         return Err("--install-guidance requires a named --target".into());
     }
+    let names = if opts.all {
+        names
+    } else if opts.dependencies {
+        let routing = crate::util::read_json(&root.join("skills/routing.json"))?;
+        let (selection, added) = with_dependencies(&routing, &names);
+        if !added.is_empty() {
+            println!("DEPENDENCIES added: {}", added.join(", "));
+        }
+        selection
+    } else {
+        println!(
+            "WARNING: --no-dependencies: foundation and parent domain skills are not exported; links to them point to the canonical repository and need network access"
+        );
+        names
+    };
 
     let mut repo = None;
     let dest = match opts.target {
@@ -469,4 +525,35 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
         "\nExport copies skill content plus the shared E2 files the skills link to (under {BUNDLE}/; links are rewritten to resolve locally, or to the canonical E2 repository when the target is not exported). Optional guidance installs a concise entry point; it does not install tools, grant permissions, configure hooks or guarantee skill activation. Review the result and verify discovery in the target agent/version."
     );
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn selective_export_adds_foundations_and_parent_chain() {
+        let routing = json!({"skills": {
+            "professional-foundations": {"layer": "foundation"},
+            "engineering-foundations": {"layer": "foundation"},
+            "backend-engineering": {"layer": "domain"},
+            "embedded-systems": {"layer": "domain"},
+            "c-cpp-engineering": {"layer": "specialist", "parents": ["backend-engineering", "embedded-systems"]},
+            "finance-accounting": {"layer": "domain"}
+        }});
+        let (all, added) = with_dependencies(&routing, &["c-cpp-engineering".to_string()]);
+        assert_eq!(
+            all,
+            [
+                "backend-engineering",
+                "c-cpp-engineering",
+                "embedded-systems",
+                "engineering-foundations",
+                "professional-foundations"
+            ]
+        );
+        assert!(!added.contains(&"c-cpp-engineering".to_string()));
+        assert!(!all.contains(&"finance-accounting".to_string()));
+    }
 }

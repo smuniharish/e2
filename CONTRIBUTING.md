@@ -18,7 +18,7 @@ Every skill must:
 1. Have a lowercase-hyphenated directory and matching `name` in YAML frontmatter.
 2. Have a concise `description` that helps an agent decide when to load it.
 3. Define scope, inputs/context, workflow, decision criteria, verification, failure modes and output expectations.
-4. Where guidance depends on external material, express its substance in the skill's `## Core practices` section in original wording, marked **Must:** (E1 standards, specifications, law), **Should:** (E2–E3 established or measured practice) or **Consider:** (E4–E5 heuristics) according to the source's evidence class. Record the source IDs from `evidence/source-registry.yaml` for the skill in `evidence/skill-source-map.yaml`. Do not add a references section or source names to `SKILL.md`; the skill text stays self-contained.
+4. Where guidance depends on external material, express its substance in the skill's `## Core practices` section in original wording, marked **Must:** (E1 standards, specifications, law), **Should:** (E2â€“E3 established or measured practice) or **Consider:** (E4â€“E5 heuristics) according to the source's evidence class. Record the source IDs from `evidence/source-registry.yaml` for the skill in `evidence/skill-source-map.yaml`. Do not add a references section or source names to `SKILL.md`; the skill text stays self-contained.
 5. Include at least one evaluation scenario or update an existing one.
 6. Avoid duplicating the universal constitution unnecessarily.
 7. Distinguish mandatory requirements from recommendations and hypotheses.
@@ -34,6 +34,14 @@ When adding a source, record its publisher/author, source type, canonical URL, a
 - Sources whose version matters get a record in `evidence/source-freshness.json`. A changed source opens a review; never rewrite skills automatically from upstream changes.
 - An inspected external skill repository gets a per-file record in `evidence/external-audit/<source_id>.json`; regenerate the matrix with `e2 build-coverage-matrix`. Mark it `partial` unless every relevant file was read.
 - Never mark expert review as approved for AI or self review (`evidence/expert-reviews.json`).
+
+## Rules, compliance, languages and exports
+
+- **Engineering rules** (`principles/engineering-rules.json`, see [`principles/README.md`](principles/README.md)): give a unique ID and name, rationale, applicability, exceptions, verification and source IDs. New rules stay `authored-unreviewed` until a qualified reviewer records otherwise. Tag the scenarios that exercise a rule with its ID in `evaluations/scenarios.jsonl`; `cargo run -- validate rules` reports untagged rules.
+- **Compliance** (`compliance/`, see [`compliance/README.md`](compliance/README.md)): a framework without a pack needs a `pack_decision` (`covered-by-pack` with the covering requirement IDs, or `omitted`) and a reason. Every control maps to rules or records a `no_rule_reason`. Requirements that need legal interpretation keep their legal-review flag; do not clear it without a recorded review.
+- **Languages** (`languages/registry.json`, see [`languages/README.md`](languages/README.md)): maturity is computed from evidence, and `evaluated` requires a successful recorded run. When an extension is shared between languages, list it on each one. `cargo run -- detect-language <path>` then reports the ambiguity rather than guessing.
+- **Exports**: a selective export includes the foundation skills and the routing parents of each selected skill. Pass `--no-dependencies` only when the host already provides them. Check an export end to end with `cargo run -- export --target <host> --repository <dir> --skills <name>`.
+- **Gaps**: record a gap you cannot close in `audit/gap-register.json`. Use `done` only with evidence, and `deferred` only with a reason.
 
 ## Validation
 

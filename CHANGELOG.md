@@ -2,8 +2,20 @@
 
 ## Unreleased
 
+### Changed (production-readiness mandate, January 2027)
+- **Language maturity is now evidence-based.** A language reaches `evaluated` only with a successful recorded evaluation run, not just a tagged scenario. As a result, the 9 languages previously marked `evaluated` are now `specialist` (31 specialist, 0 evaluated).
+- **New `e2 detect-language <paths> [--json]` command.** It works through the evidence in order: filename, then shebang, then the longest extension suffix, then content markers. It reports `detected`, `ambiguous` or `unknown` rather than guessing. The registry also gained shared extensions verified against GitHub Linguist: `.h`, `.pl`, `.v`, `.m`, `.sql` and `.bas` (GAP-059 records that the detector has not been evaluated against a labelled corpus).
+- **Selective exports now include their dependencies.** `export --skills` adds the foundation skills and transitive routing parents of each selected skill. Pass `--no-dependencies` to opt out.
+- **Rule validation.** `validate rules` now rejects duplicate rule names and reports which rules no scenario exercises. 15 scenarios were tagged with the rules they exercise; 13 mandatory rules still have no scenario (GAP-057).
+- **Compliance frameworks without a pack** must record a `pack_decision`, and the validator checks the requirements it cites. UK DPA 2018, UK DUAA 2025, the India IT Act s.43A SPDI Rules and EN 301 549 now record which pack requirements cover them; GAP-060 records the parts left uncovered.
+- **New skill guidance:**
+  - Debugging: resource-exhaustion and expiry failures.
+  - Clean code: function-length and loop-invariant hoisting decisions.
+  - Simplicity: database indexes, concurrency and memoisation require measurement first.
+- **CONTRIBUTING** now covers rules, compliance, languages, exports and the gap register. New tests take the suite to 70.
+
 ### Added (gap closure, January 2027)
-- Ten specialist language skills: `ruby-engineering`, `php-engineering`, `scala-engineering`, `swift-engineering`, `dart-engineering`, `elixir-erlang-engineering`, `haskell-engineering` (with OCaml), `julia-engineering`, `hardware-description-engineering` and `shell-scripting-engineering`, plus a Zig, Nim, Crystal and D C-ABI reference in `c-cpp-engineering` (GAP-054). Language registry maturity was resynced: 9 tool-aware, 22 specialist, 9 evaluated.
+- Ten specialist language skills: `ruby-engineering`, `php-engineering`, `scala-engineering`, `swift-engineering`, `dart-engineering`, `elixir-erlang-engineering`, `haskell-engineering` (with OCaml), `julia-engineering`, `hardware-description-engineering` and `shell-scripting-engineering`, plus a Zig, Nim, Crystal and D C-ABI reference in `c-cpp-engineering` (GAP-054). Language registry maturity was resynced: 9 tool-aware, 22 specialist, 9 evaluated (superseded above).
 - A controlled baseline-versus-treatment evaluation ([evaluations/controlled-2027-01.md](evaluations/controlled-2027-01.md)): 6 held-out scenarios, 3 runs per condition, blind AI judges. Treatment averaged 3.61 against 3.21 for baseline (permutation p < 0.001). The judges were AI and treatment answers were longer, so the result is evidence, not proof (GAP-030).
 - Exports bundle every shared E2 file that a skill links to (rules, compliance, language registry, policies) under `_e2/` and rewrite links to resolve locally (GAP-055).
 - Integration of the 288 deferred external capabilities: 304 audit records are now integrated, none deferred, and one was excluded as investment advice (GAP-031). References were added for mobile primary sources, internationalisation, GraphQL/gRPC and non-vLLM inference engines (GAP-046).

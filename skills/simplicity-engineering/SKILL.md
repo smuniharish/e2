@@ -48,6 +48,9 @@ Covers justification of mechanisms, complexity budgets, comparison of total comp
 | New microservice | Does it need independent scaling, deployment cadence, ownership or failure isolation now? | module in the existing deployable | separate team ownership or isolation is a present requirement |
 | Interface or factory with one implementation | Is a second implementation real and near? | concrete class; extract an interface when the second one arrives | it is a test seam that cannot be achieved more simply, or a published plugin contract |
 | Cache | Is there a measured latency or cost problem the cache solves? | query or index tuning | measured need and a clear invalidation rule |
+| Database index | Do the real query patterns and their execution plans show a scan this index removes? | leave the schema as is; rewrite the query | the plan and measured latency improve and the write and storage cost is acceptable |
+| Concurrency or parallelism | Has profiling shown the bottleneck is waiting or CPU that can be split, and what shared state would contend? | sequential code | the work is independent, the contention model is understood and a measurement shows the gain |
+| Memoising a computation | Is the computation measurably expensive and repeated with the same inputs? | recompute it | profiling shows it matters and the inputs have a clear invalidation rule |
 | Queue or async worker | Is work slow, bursty or failure-prone enough to decouple? | synchronous call with timeout | measured latency, burst absorption or retry isolation needed |
 | New dependency | Does it replace substantial, risky code we would otherwise write? | standard library or existing dependency | it removes real risk and is maintained and licensed acceptably |
 | Configuration option | Will different deployments really need different values? | constant with a clear name | an operator must change it without a release |

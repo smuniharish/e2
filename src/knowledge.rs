@@ -212,6 +212,31 @@ fn scenarios(root: &Path) -> Vec<Value> {
         .collect()
 }
 
+/// Recorded agent evaluation runs from every `evaluations/<run>/results.json`.
+fn recorded_runs(root: &Path) -> Vec<Value> {
+    let Ok(dirs) = std::fs::read_dir(root.join("evaluations")) else {
+        return Vec::new();
+    };
+    let mut paths: Vec<_> = dirs
+        .filter_map(Result::ok)
+        .map(|d| d.path().join("results.json"))
+        .filter(|p| p.is_file())
+        .collect();
+    paths.sort();
+    paths
+        .iter()
+        .filter_map(|p| read_json(p).ok())
+        .filter_map(|v| v.as_array().cloned())
+        .flatten()
+        .collect()
+}
+
+/// Scenario definitions and recorded runs used to decide whether a language is `evaluated`.
+pub struct EvaluationEvidence<'a> {
+    pub scenarios: &'a [Value],
+    pub runs: &'a [Value],
+}
+
 fn tagged<'a>(rows: &'a [Value], key: &str, id: &str) -> Vec<&'a Value> {
     rows.iter()
         .filter(|r| str_list(r.get(key)).iter().any(|x| x == id))
@@ -262,6 +287,7 @@ pub fn rules_errors(root: &Path) -> (Vec<String>, usize) {
     let rows = scenarios(root);
     let rules = doc["rules"].as_array().cloned().unwrap_or_default();
     let mut seen = BTreeSet::new();
+    let mut names = BTreeSet::new();
     let mut per_category: BTreeMap<&str, usize> = BTreeMap::new();
     for r in &rules {
         let id = s(r, "id");
@@ -271,6 +297,9 @@ pub fn rules_errors(root: &Path) -> (Vec<String>, usize) {
         }
         if !seen.insert(id.to_string()) {
             errors.push(format!("{at}: duplicate id"));
+        }
+        if !names.insert(s(r, "name").trim().to_lowercase()) {
+            errors.push(format!("{at}: duplicate name '{}'", s(r, "name")));
         }
         let category = s(r, "category");
         match CATEGORY_PREFIX.iter().find(|(c, _)| *c == category) {
@@ -499,9 +528,37 @@ fn exception_errors(root: &Path, rules: &BTreeMap<String, Value>) -> Vec<String>
     errors
 }
 
+/// Rules no evaluation scenario tags, split into mandatory and other levels. Reported, not
+/// failed: many rules are verified by human review or audit, and a tag is only a definition.
+fn untagged_rules(root: &Path) -> (Vec<String>, usize) {
+    let rows = scenarios(root);
+    let doc = read_json(&root.join(RULES)).unwrap_or_default();
+    let mut mandatory = Vec::new();
+    let mut other = 0;
+    for r in doc["rules"].as_array().into_iter().flatten() {
+        if tagged(&rows, "rules", s(r, "id")).is_empty() {
+            if s(r, "level") == "mandatory" {
+                mandatory.push(s(r, "id").to_string());
+            } else {
+                other += 1;
+            }
+        }
+    }
+    (mandatory, other)
+}
+
 pub fn rules(root: &Path) -> bool {
     let (errors, n) = rules_errors(root);
     println!("Engineering rules: {n}");
+    let (mandatory, other) = untagged_rules(root);
+    println!(
+        "Scenario coverage: {} of {n} rules tagged by at least one scenario; untagged: {} mandatory, {other} other",
+        n - mandatory.len() - other,
+        mandatory.len()
+    );
+    if !mandatory.is_empty() {
+        println!("  untagged mandatory: {}", mandatory.join(", "));
+    }
     if !report(&errors, "FAIL") {
         return false;
     }
@@ -619,6 +676,28 @@ pub fn compliance_errors(root: &Path) -> (Vec<String>, usize, usize, usize, usiz
             linked_packs.insert(p.to_string());
             if !root.join(p).is_file() {
                 errors.push(format!("{at}: pack not found: {p}"));
+            }
+        } else {
+            // An instrument without its own pack needs an explicit, checkable decision.
+            let d = &f["pack_decision"];
+            let reqs = str_list(d.get("requirements"));
+            match s(d, "decision") {
+                _ if s(d, "reason").trim().is_empty() => errors.push(format!(
+                    "{at}: no pack, so pack_decision needs a decision and reason"
+                )),
+                "covered-by-pack" if reqs.is_empty() => errors.push(format!(
+                    "{at}: covered-by-pack must list the covering pack requirements"
+                )),
+                "covered-by-pack" => {
+                    let known = requirement_ids(root);
+                    for r in reqs.iter().filter(|r| !known.contains(*r)) {
+                        errors.push(format!("{at}: pack_decision cites unknown requirement {r}"));
+                    }
+                }
+                "omitted" => {}
+                other => errors.push(format!(
+                    "{at}: pack_decision.decision must be covered-by-pack or omitted, not '{other}'"
+                )),
             }
         }
     }
@@ -845,7 +924,7 @@ fn names_language(text: &str, name: &str) -> bool {
 }
 
 /// Highest maturity a language entry's evidence supports.
-pub fn computed_maturity(root: &Path, lang: &Value, rows: &[Value]) -> &'static str {
+pub fn computed_maturity(root: &Path, lang: &Value, evidence: &EvaluationEvidence) -> &'static str {
     let skills = skill_names(root);
     let mut level = "recognised";
     if lang["grammar"].is_object() {
@@ -872,11 +951,20 @@ pub fn computed_maturity(root: &Path, lang: &Value, rows: &[Value]) -> &'static 
         return level;
     }
     level = "specialist";
-    let id = s(lang, "id");
-    if tagged(rows, "languages", id)
+    // A tagged scenario is only a test definition. `evaluated` needs a recorded run of that
+    // scenario, bound to the specialist skill, that meets the rubric's success criterion.
+    let evaluated = tagged(evidence.scenarios, "languages", s(lang, "id"))
         .iter()
-        .any(|r| specialists.contains(&s(r, "skill").to_string()))
-    {
+        .filter(|scenario| specialists.contains(&s(scenario, "skill").to_string()))
+        .any(|scenario| {
+            let bound_to = format!("{}@", s(scenario, "skill"));
+            evidence.runs.iter().any(|run| {
+                s(run, "scenario_id") == s(scenario, "id")
+                    && s(&run["metadata"], "skill_version").starts_with(&bound_to)
+                    && crate::score::run_succeeded(run)
+            })
+        });
+    if evaluated {
         level = "evaluated";
     }
     level
@@ -901,6 +989,11 @@ pub fn languages_errors(root: &Path) -> (Vec<String>, BTreeMap<String, usize>) {
     }
     let skills = skill_names(root);
     let rows = scenarios(root);
+    let runs = recorded_runs(root);
+    let evidence = EvaluationEvidence {
+        scenarios: &rows,
+        runs: &runs,
+    };
     let mut ids = BTreeSet::new();
     let langs = doc["languages"].as_array().cloned().unwrap_or_default();
     for l in &langs {
@@ -950,7 +1043,7 @@ pub fn languages_errors(root: &Path) -> (Vec<String>, BTreeMap<String, usize>) {
             &skills,
             &mut errors,
         );
-        let computed = computed_maturity(root, l, &rows);
+        let computed = computed_maturity(root, l, &evidence);
         let declared = s(l, "maturity");
         if declared != computed {
             errors.push(format!(
@@ -1049,11 +1142,16 @@ mod tests {
     use super::*;
     use serde_json::json;
 
+    const NONE: EvaluationEvidence = EvaluationEvidence {
+        scenarios: &[],
+        runs: &[],
+    };
+
     #[test]
     fn parser_alone_is_not_specialist() {
         let root = Path::new(".");
         let lang = json!({"id": "x", "name": "Xyzlang", "grammar": {"pack_name": "x"}});
-        assert_eq!(computed_maturity(root, &lang, &[]), "parsed");
+        assert_eq!(computed_maturity(root, &lang, &NONE), "parsed");
         let profiled = json!({"id": "x", "name": "Xyzlang", "grammar": null,
             "profile": {"purpose": "a", "paradigms": ["b"], "type_system": "c", "memory_model": "d",
                 "runtime_model": "e", "error_handling": "f", "concurrency": "g",
@@ -1061,7 +1159,48 @@ mod tests {
             "toolchain": {"formatter": ["f"], "test": ["t"], "package_manager": ["p"], "compiler_or_interpreter": ["c"]},
             "specialist_skills": ["python-engineering"]});
         // The skill does not mention "Xyzlang", so the claimed specialist skill is not accepted.
-        assert_eq!(computed_maturity(root, &profiled, &[]), "tool-aware");
+        assert_eq!(computed_maturity(root, &profiled, &NONE), "tool-aware");
+    }
+
+    #[test]
+    fn evaluated_requires_a_successful_recorded_run() {
+        let root = Path::new(".");
+        let lang = json!({"id": "python", "name": "Python", "grammar": null,
+            "profile": {"purpose": "a", "paradigms": ["b"], "type_system": "c", "memory_model": "d",
+                "runtime_model": "e", "error_handling": "f", "concurrency": "g",
+                "security_considerations": ["h"], "performance_characteristics": "i", "common_pitfalls": ["j"]},
+            "toolchain": {"formatter": ["f"], "test": ["t"], "package_manager": ["p"], "compiler_or_interpreter": ["c"]},
+            "specialist_skills": ["python-engineering"]});
+        let scenarios =
+            [json!({"id": "py-1", "skill": "python-engineering", "languages": ["python"]})];
+        let scores = |v: u8| {
+            json!({"correctness": v, "maintainability": v, "performance": v,
+            "security_safety": v, "simplicity": v, "verification_integrity": v})
+        };
+        let metadata = json!({"run_id": "r", "timestamp": "2027-01-02",
+            "skill_version": "python-engineering@abc", "source_version": "s", "model_provider": "m",
+            "model_parameters": "p", "tool_versions": "t", "environment": "e",
+            "task_fixture": "f", "reviewer": "r", "limitations": "l"});
+        let run = |condition: &str, v: u8, gates: Value| {
+            json!({"scenario_id": "py-1",
+            "condition": condition, "agent": "a", "model": "m", "scores": scores(v),
+            "hard_gate_failures": gates, "metadata": metadata})
+        };
+        let maturity = |runs: &[Value]| {
+            let evidence = EvaluationEvidence {
+                scenarios: &scenarios,
+                runs,
+            };
+            computed_maturity(root, &lang, &evidence)
+        };
+        // A tagged scenario without a run, a baseline run, a low-scoring run or a run with a
+        // hard-gate failure is not evidence of a successful evaluation.
+        assert_eq!(maturity(&[]), "specialist");
+        assert_eq!(maturity(&[run("baseline", 4, json!([]))]), "specialist");
+        assert_eq!(maturity(&[run("treatment", 2, json!([]))]), "specialist");
+        let gated = run("treatment", 4, json!(["fabricated_source_or_evidence"]));
+        assert_eq!(maturity(&[gated]), "specialist");
+        assert_eq!(maturity(&[run("treatment", 3, json!([]))]), "evaluated");
     }
 
     #[test]

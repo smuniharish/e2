@@ -53,6 +53,8 @@ Covers local code quality: names, functions, parameters, conditionals, data repr
 | Exceptions vs result values | follow the language and codebase convention | expected, frequent outcomes may be values even in exception-based code |
 | Comments vs clearer code | make the code say it | why, constraints and links to decisions belong in comments |
 | Cleanup inside a feature change | small cleanups that touch the same lines | broad cleanup goes in a separate change |
+| Long function | split where a part names a distinct concept or has its own reason to change | never split only to meet a line count; a long, linear, well-named sequence can be clearer than many tiny calls |
+| Loop-invariant expression | iterate directly (`for item in &items`) when the index is not needed | hoist an invariant into a named variable only when it is expensive, has side effects or the name adds meaning; cheap calls such as a length are usually optimised or negligible, so measure before hoisting for speed |
 
 - Readability is judged by the team that maintains the code; when opinions differ, prefer the documented style guide, then the dominant local convention.
 - Do not introduce a pattern, abstraction or library to make code look cleaner; that is `simplicity-engineering` territory and usually the opposite.

@@ -566,6 +566,43 @@
       "verification": "Compatibility results recorded for each host and version.",
       "status": "deferred",
       "reason": "Requires interactive access to the third-party host agents under test, which the maintainer agent does not have."
+    },
+    {
+      "id": "GAP-057",
+      "area": "evaluation",
+      "severity": "medium",
+      "issue": "13 mandatory engineering rules (ENG-DP-003, RL-010, TV-001, TV-010, TV-017, DM-010, SEC-001, SEC-004, SEC-007, SEC-018, SEC-019, SEC-026, SEC-027) are not exercised by any evaluation scenario.",
+      "correction": "Author execution scenarios that test each rule and tag them with the rule ID.",
+      "verification": "e2 validate rules reports no untagged mandatory rule.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-058",
+      "area": "governance",
+      "severity": "high",
+      "issue": "All 170 engineering rules are authored-unreviewed; no qualified engineer has reviewed their rationale, exceptions or severity.",
+      "correction": "Obtain and record review by a qualified reviewer for each rule category.",
+      "verification": "Rule review_status updated only with a recorded reviewer and date.",
+      "status": "deferred",
+      "reason": "Requires qualified human reviewers; an AI maintainer must not record its own review as approval."
+    },
+    {
+      "id": "GAP-059",
+      "area": "languages",
+      "severity": "medium",
+      "issue": "e2 detect-language uses filename, shebang, extension and a small set of content markers, and has not been measured against a labelled file corpus.",
+      "correction": "Evaluate detection against a labelled corpus (for example Linguist samples, subject to licence) and record precision and ambiguity rates.",
+      "verification": "Recorded corpus results with per-language precision.",
+      "status": "open"
+    },
+    {
+      "id": "GAP-060",
+      "area": "compliance",
+      "severity": "medium",
+      "issue": "Packs cover only the data-protection and accessibility parts of UK DPA 2018, UK DUAA 2025 and EN 301 549; DPA Parts 3-4 (law enforcement, intelligence), DUAA non-data-protection Parts and EN 301 549 non-web clauses have no requirements.",
+      "correction": "Add requirements for those parts if a user needs them, with legal review.",
+      "verification": "Pack requirements present with legal-review flags, or an explicit omitted decision.",
+      "status": "open"
     }
   ]
 }
