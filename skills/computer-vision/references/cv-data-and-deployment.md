@@ -36,6 +36,48 @@ Label noise budget: if inter-annotator agreement is low for a class, the model's
 
 Rules: transform targets together with images; validate a grid of augmented samples with targets drawn on them before training; keep evaluation transforms deterministic.
 
+## Fine-tuning and augmentation code
+Fine-tuning a torchvision backbone with its matching transforms (the `weights=` enum API needs torchvision 0.13 or later and `transforms.v2` is stable from 0.17; verify against the installed version):
+```python
+import torch
+from torch import nn
+from torchvision.models import resnet50, ResNet50_Weights
+
+weights = ResNet50_Weights.DEFAULT
+model = resnet50(weights=weights)
+eval_tf = weights.transforms()          # resize, crop, scale and normalise as in pretraining
+model.fc = nn.Linear(model.fc.in_features, num_classes)
+
+for p in model.parameters():            # linear probe first
+    p.requires_grad = False
+for p in model.fc.parameters():
+    p.requires_grad = True
+
+# later, full fine-tune with discriminative learning rates
+for p in model.parameters():
+    p.requires_grad = True
+optimizer = torch.optim.AdamW([
+    {"params": [p for n, p in model.named_parameters() if not n.startswith("fc.")], "lr": 1e-4},
+    {"params": model.fc.parameters(), "lr": 1e-3},
+], weight_decay=0.05)
+```
+
+Training augmentation that keeps boxes consistent (torchvision transforms v2):
+```python
+import torch
+from torchvision.transforms import v2
+
+train_tf = v2.Compose([
+    v2.ToImage(),
+    v2.RandomPhotometricDistort(p=0.5),
+    v2.RandomHorizontalFlip(p=0.5),      # remove for text or left/right-specific classes
+    v2.RandomResizedCrop(size=(640, 640), scale=(0.5, 1.0), antialias=True),
+    v2.SanitizeBoundingBoxes(),          # drop boxes that became degenerate
+    v2.ToDtype(torch.float32, scale=True),
+])
+# pass targets as tv_tensors.BoundingBoxes(format="XYXY", canvas_size=(H, W)) so they are transformed too
+```
+
 ## Preprocessing parity checklist
 - [ ] Decode library and version the same in training and serving (decoders can differ slightly).
 - [ ] EXIF orientation handled identically.
@@ -74,3 +116,10 @@ def unletterbox(boxes_xyxy, scale, pad_x, pad_y):
 - Outcome disparity: compare error rates across those groups; similar overall accuracy can hide large gaps.
 - Privacy by design: blur or crop faces and plates when identity is not needed; minimise retention; restrict raw image access; log predictions without raw images when possible.
 - Purpose limitation: images collected for one purpose (quality inspection) should not silently be reused for another (worker monitoring) without review.
+
+## Troubleshooting
+- Good validation, poor production: compare production input statistics (brightness histogram, resolution, aspect ratio, compression level, channel means) with training; sample and inspect production images; check preprocessing parity.
+- Detector misses small objects: check anchor or stride suitability, input resolution, tiling for large frames, and AP for small objects.
+- Many duplicate boxes: NMS threshold too high, or class-agnostic NMS needed.
+- Segmentation boundaries blurry: loss dominated by interior pixels; add Dice or boundary-aware loss, check mask resizing uses nearest-neighbour interpolation.
+- Fine-tuning makes things worse than a linear probe: learning rate too high for the backbone, BatchNorm statistics disrupted by small batches; lower backbone LR or freeze BatchNorm.

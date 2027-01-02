@@ -1,0 +1,588 @@
+{
+  "schema_version": 1,
+  "framework": "ccpa-cpra",
+  "title": "California Consumer Privacy Act as amended by the CPRA, with CalPrivacy regulations",
+  "status_note": "Statute (Civ. Code 1798.100 et seq.) with CPRA amendments operative 2023-01-01. CalPrivacy regulations updated by the package approved by OAL on 2025-09-22, effective 2026-01-01 (cybersecurity audits, risk assessments, ADMT, insurance), with phased dates to 2030. Monetary thresholds CPI-adjusted from 2027-01-01. OOPS amendments are proposed only (comments to 2027-01-20). Verified 2027-01-02.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Is the entity for-profit, doing business in California and determining purposes and means of processing?",
+    "Did it have annual gross revenue over the CPI-adjusted threshold ($28,488,750 from 2027-01-01) in the preceding calendar year?",
+    "Does it annually buy, sell or share personal information of 100,000+ consumers or households?",
+    "Does it derive 50%+ of annual revenue from selling or sharing personal information?",
+    "Is it controlled by, or in a joint venture with, a covered business sharing branding and personal information?",
+    "Is it acting as a service provider or contractor for a covered business?",
+    "Does it sell or share personal information, or use sensitive personal information beyond permitted purposes?",
+    "Does it use ADMT for significant decisions or meet the cybersecurity-audit criteria in 11 CCR 7120?",
+    "Is any dataset covered by a statutory exemption (e.g. HIPAA PHI, GLBA) that counsel has confirmed?"
+  ],
+  "requirements": [
+    {
+      "id": "CCPA-1798.100-a",
+      "name": "Notice at collection",
+      "provision": "Civ. Code 1798.100(a)-(b); 11 CCR 7012",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business controls collection of a California consumer's personal information (online, in an app, on premises or by phone)"
+      ],
+      "not_applicable_when": [
+        "The entity does not meet the Civil Code 1798.140(d) definition of business and is not a service provider, contractor or third party receiving personal information from one",
+        "Information is exempt under a statutory exemption (e.g. PHI governed by HIPAA under 1798.146) - confirm with counsel"
+      ],
+      "obligation": "At or before collection, tell consumers which categories of personal and sensitive personal information are collected, why, whether each is sold or shared, and how long each category is kept (or the criteria). New incompatible purposes need fresh notice.",
+      "engineering_controls": [
+        {
+          "control": "Maintain a machine-readable data inventory mapping each collection point (form field, SDK, cookie, API) to PI category, purpose, sale/share flag and retention period; render the notice from it",
+          "rules": [
+            "ENG-SEC-039",
+            "ENG-SEC-040"
+          ],
+          "verification": "Diff the inventory against fields actually captured by forms, event schemas and third-party tags in a release",
+          "evidence": "Versioned inventory plus a release check report showing no uninventoried fields"
+        },
+        {
+          "control": "Display or link the notice at every collection surface before submission, including mobile apps and offline/phone scripts",
+          "rules": [],
+          "verification": "UI test asserts the notice link is visible before the first input is submitted on each collection surface",
+          "evidence": "Automated UI test results and screenshots per surface"
+        },
+        {
+          "control": "Block deployment of new purposes or categories until the inventory and notice are updated (purpose registry check in CI)",
+          "rules": [],
+          "verification": "Change review checklist item plus CI check that new event properties map to a registered purpose",
+          "evidence": "CI log and approved change record"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "data-engineering"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-1798.100-c",
+      "name": "Necessity, proportionality and purpose compatibility",
+      "provision": "Civ. Code 1798.100(c); 11 CCR 7002",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business collects, uses, retains or shares consumer personal information"
+      ],
+      "not_applicable_when": [
+        "The entity does not meet the Civil Code 1798.140(d) definition of business and is not a service provider, contractor or third party receiving personal information from one"
+      ],
+      "obligation": "Collection, use, retention and sharing must be reasonably necessary and proportionate to the disclosed purpose, or to a compatible disclosed purpose; incompatible further processing is not allowed.",
+      "engineering_controls": [
+        {
+          "control": "Record for each data flow the purpose, the minimum fields needed and why; reject schema changes that add fields without a documented purpose",
+          "rules": [
+            "ENG-SEC-014"
+          ],
+          "verification": "Privacy design review at design time; schema linter compares payload fields against the purpose registry",
+          "evidence": "Design review record and linter output"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "software-design"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-1798.100-a3",
+      "name": "Retention period disclosure and enforcement",
+      "provision": "Civ. Code 1798.100(a)(3)",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business retains personal information"
+      ],
+      "not_applicable_when": [
+        "The entity does not meet the Civil Code 1798.140(d) definition of business and is not a service provider, contractor or third party receiving personal information from one"
+      ],
+      "obligation": "Disclose intended retention per category and do not keep personal information for a disclosed purpose longer than reasonably necessary.",
+      "engineering_controls": [
+        {
+          "control": "Implement retention as code: per-category TTLs or scheduled deletion jobs covering primary stores, replicas, search indexes, analytics copies and backups (with documented backup expiry)",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Test job seeds aged records and asserts deletion across every store; monitor job success",
+          "evidence": "Retention job test results, run logs and alert history"
+        },
+        {
+          "control": "Reconcile the published retention periods with configured TTLs",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Quarterly automated comparison of notice text/inventory values with storage configuration",
+          "evidence": "Reconciliation report"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "document-record-management"
+      ],
+      "sources": [
+        "ccpa-statute"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-RIGHTS",
+      "name": "Rights to know, delete and correct",
+      "provision": "Civ. Code 1798.105, 1798.106, 1798.110, 1798.115, 1798.130",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business receives consumer requests"
+      ],
+      "not_applicable_when": [
+        "The entity does not meet the Civil Code 1798.140(d) definition of business and is not a service provider, contractor or third party receiving personal information from one",
+        "A statutory exception to deletion applies to a specific record (e.g. legal obligation) - document it per request"
+      ],
+      "obligation": "Offer at least two request methods (online-only businesses with a direct relationship may use email plus a web method), verify requests proportionately without forcing account creation, and respond within 45 days (one 45-day extension with notice). Deletion and correction must reach service providers and contractors as required.",
+      "engineering_controls": [
+        {
+          "control": "Build a request workflow that tracks intake date, verification, due date (45 days) and extension notice; alert before deadlines",
+          "rules": [
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Integration test creates requests and checks deadline computation and escalation",
+          "evidence": "Request log with timestamps and SLA dashboard"
+        },
+        {
+          "control": "Implement subject lookup and export across all systems keyed by a stable identity graph; produce a portable, readily usable format",
+          "rules": [
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "End-to-end test with seeded subject verifies every inventoried store is searched",
+          "evidence": "Export test report and coverage map"
+        },
+        {
+          "control": "Propagate deletion/correction to processors via API or ticket and record confirmation",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Test that deletion events fan out to each registered processor integration",
+          "evidence": "Processor confirmation records"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "identity-access-management"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-1798.120",
+      "name": "Opt-out of sale and sharing",
+      "provision": "Civ. Code 1798.120, 1798.135",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business sells personal information or shares it for cross-context behavioural advertising"
+      ],
+      "not_applicable_when": [
+        "The business neither sells nor shares personal information (record the analysis of each third-party tag and data transfer)"
+      ],
+      "obligation": "Consumers may direct the business to stop selling or sharing their personal information; the business must provide the required opt-out methods and honour opt-outs for the required period before asking again.",
+      "engineering_controls": [
+        {
+          "control": "Classify every third-party tag, SDK and data feed as sale/share/service-provider/none and gate sale/share flows behind a per-user opt-out state",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Tag audit crawl with and without opt-out state; assert no sale/share endpoints fire after opt-out",
+          "evidence": "Crawl reports and tag classification register"
+        },
+        {
+          "control": "Persist opt-out state server-side for known users and propagate it to downstream ad and analytics partners",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-SEC-041"
+          ],
+          "verification": "Integration test verifies opt-out propagates to partner suppression lists",
+          "evidence": "Propagation logs"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "web-application-security"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-REG-7025",
+      "name": "Opt-out preference signals (e.g. Global Privacy Control)",
+      "provision": "11 CCR 7025",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "A covered business sells or shares personal information and collects personal information online"
+      ],
+      "not_applicable_when": [
+        "The business does not sell or share personal information (7025(c)(1) states processing the signal is then not required)"
+      ],
+      "obligation": "Treat a qualifying opt-out preference signal (sent in a commonly recognised format such as an HTTP header or JavaScript object) as a valid opt-out of sale/sharing for that browser or device and any associated profile, including pseudonymous profiles, and for the consumer if known.",
+      "engineering_controls": [
+        {
+          "control": "Read the Sec-GPC request header and navigator.globalPrivacyControl before any sale/share tag loads; apply opt-out to the device profile and the logged-in account",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Automated browser test with GPC enabled asserts sale/share tags are suppressed on first page load and the account flag is set",
+          "evidence": "Test run artefacts and network captures"
+        },
+        {
+          "control": "Record receipt and processing of signals for reporting and audit",
+          "rules": [
+            "ENG-RL-012",
+            "ENG-SEC-041"
+          ],
+          "verification": "Inspect logs for signal receipt events correlated with suppression",
+          "evidence": "Signal processing log"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "web-application-security"
+      ],
+      "sources": [
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-REG-OOPS-PROPOSED",
+      "name": "Proposed amendments on opt-out preference signals",
+      "provision": "Proposed CalPrivacy OOPS regulations (notice 2026-12-04)",
+      "status": "pending",
+      "effective_date": "unknown",
+      "applies_when": [
+        "A business that sells or shares personal information online wants to prepare for proposed rules"
+      ],
+      "not_applicable_when": [
+        "Any enforcement or compliance claim: the rules are proposed, not adopted"
+      ],
+      "obligation": "CalPrivacy has proposed rules that would expressly recognise GPC, address pseudonymous profiles, cookie syncing and browser features, and require honouring signals before deploying sale/share tracking. Comment period runs to 2027-01-20; not in effect.",
+      "engineering_controls": [
+        {
+          "control": "Track the rulemaking and design GPC handling so signals are evaluated before any tracking code executes, which the proposal would require",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Rulemaking watch item reviewed at each stage; architecture review of tag-loading order",
+          "evidence": "Regulatory watch log and design note"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "cppa-oops-proposed-regulations"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-1798.121",
+      "name": "Right to limit use of sensitive personal information",
+      "provision": "Civ. Code 1798.121, 1798.135; 11 CCR 7027",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business uses or discloses sensitive personal information for purposes beyond those listed in 1798.121(a) and regulations"
+      ],
+      "not_applicable_when": [
+        "Sensitive personal information is collected or processed without the purpose of inferring characteristics about a consumer (1798.121(d), as defined by regulation)"
+      ],
+      "obligation": "Consumers may limit use of their sensitive personal information to what is necessary to provide expected goods or services and other permitted purposes; after a limit request the business and its processors must stop other uses unless the consumer later consents.",
+      "engineering_controls": [
+        {
+          "control": "Tag sensitive PI fields (precise geolocation, government IDs, account credentials, health, biometrics, etc.) in the schema and enforce purpose-based access checks on them",
+          "rules": [
+            "ENG-SEC-009",
+            "ENG-TV-011",
+            "ENG-SEC-041"
+          ],
+          "verification": "Policy test: queries for non-permitted purposes on tagged fields are denied when the limit flag is set",
+          "evidence": "Access policy tests and audit logs"
+        },
+        {
+          "control": "Provide a 'Limit the Use of My Sensitive Personal Information' path where required and propagate the flag to processors",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-SEC-041"
+          ],
+          "verification": "UI and integration tests",
+          "evidence": "Test reports and propagation records"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "identity-access-management",
+        "data-engineering"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-1798.100-d",
+      "name": "Contracts with service providers, contractors and third parties",
+      "provision": "Civ. Code 1798.100(d); 11 CCR 7051, 7053",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business sells, shares or discloses personal information to a third party, service provider or contractor"
+      ],
+      "not_applicable_when": [
+        "The entity does not meet the Civil Code 1798.140(d) definition of business and is not a service provider, contractor or third party receiving personal information from one"
+      ],
+      "obligation": "Agreements must limit use to specified purposes, bind the recipient to CCPA obligations and equivalent protection, give the business rights to ensure and to stop/remediate misuse, and require notice if the recipient can no longer comply.",
+      "engineering_controls": [
+        {
+          "control": "Maintain a processor/recipient register linking each data integration to its contract, permitted purposes and data categories; block new integrations without a linked contract",
+          "rules": [],
+          "verification": "Procurement and architecture review gate; periodic reconciliation of outbound data flows against the register",
+          "evidence": "Register, contract references and reconciliation report"
+        },
+        {
+          "control": "Enforce purpose limits technically where possible (scoped API keys, field-level minimisation in exports)",
+          "rules": [
+            "ENG-SEC-003",
+            "ENG-SEC-009",
+            "ENG-SEC-039",
+            "ENG-SEC-041"
+          ],
+          "verification": "Review export jobs for fields beyond the contracted categories",
+          "evidence": "Export configuration review"
+        }
+      ],
+      "skills": [
+        "vendor-management",
+        "legal-contract-management",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-1798.150",
+      "name": "Reasonable security and breach private right of action",
+      "provision": "Civ. Code 1798.100(e), 1798.150, 1798.81.5",
+      "status": "in-force",
+      "effective_date": "2023-01-01",
+      "applies_when": [
+        "A covered business holds personal information of the kinds listed in 1798.81.5(d)(1)(A), or email plus password/security answer"
+      ],
+      "not_applicable_when": [
+        "The entity does not meet the Civil Code 1798.140(d) definition of business and is not a service provider, contractor or third party receiving personal information from one"
+      ],
+      "obligation": "Maintain reasonable security appropriate to the data. Consumers whose nonencrypted and nonredacted information is exfiltrated, stolen or disclosed because of a failure of reasonable security may sue for statutory damages (inflation-adjusted to $114-$855 per consumer per incident from 2027-01-01, or actual damages if greater); post-breach security improvements do not count as a cure.",
+      "engineering_controls": [
+        {
+          "control": "Encrypt covered data elements at rest and in transit with managed keys; redact them in logs and non-production copies",
+          "rules": [
+            "ENG-SEC-034",
+            "ENG-SEC-038",
+            "ENG-SEC-013",
+            "ENG-RL-012"
+          ],
+          "verification": "Configuration scan and log scanning for unredacted identifiers",
+          "evidence": "Scan results and key management records"
+        },
+        {
+          "control": "Protect credentials with salted adaptive hashing, MFA and credential-stuffing controls",
+          "rules": [
+            "ENG-SEC-012",
+            "ENG-SEC-008",
+            "ENG-SEC-029",
+            "ENG-TV-011"
+          ],
+          "verification": "Security testing against owasp-asvs authentication requirements",
+          "evidence": "Test report"
+        },
+        {
+          "control": "Run a documented security programme (risk assessment, vulnerability management, incident response) so reasonableness can be evidenced",
+          "rules": [
+            "ENG-SEC-006",
+            "ENG-SEC-024",
+            "ENG-DM-005"
+          ],
+          "verification": "Internal audit against a chosen control framework",
+          "evidence": "Audit report and risk register"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "cloud-security",
+        "security-incident-response"
+      ],
+      "sources": [
+        "ccpa-statute",
+        "ccpa-monetary-thresholds",
+        "owasp-asvs"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-REG-7120",
+      "name": "Annual cybersecurity audit",
+      "provision": "11 CCR 7120-7124",
+      "status": "in-force",
+      "effective_date": "2026-01-01",
+      "applies_when": [
+        "Business meets 1798.140(d)(1)(C) (50%+ revenue from selling/sharing), or meets the revenue threshold and processed PI of 250,000+ consumers/households or sensitive PI of 50,000+ consumers in the preceding year"
+      ],
+      "not_applicable_when": [
+        "Business does not meet the 7120(b) significant-risk criteria"
+      ],
+      "obligation": "Qualifying businesses must complete an independent cybersecurity audit. First audit reports are due 2028-04-01 (2026 revenue over $100M), 2029-04-01 ($50M-$100M in 2027) or 2030-04-01 (under $50M in 2028), then annually.",
+      "engineering_controls": [
+        {
+          "control": "Maintain evidence-ready control documentation (asset inventory, access control, MFA, encryption, logging, vulnerability management, incident response, vendor oversight) mapped to the audit components in the regulation",
+          "rules": [],
+          "verification": "Pre-audit readiness review against the regulation's component list",
+          "evidence": "Control-to-evidence matrix and readiness report"
+        },
+        {
+          "control": "Compute applicability each January from revenue and processing volumes and record the decision",
+          "rules": [],
+          "verification": "Annual applicability worksheet reviewed by counsel",
+          "evidence": "Signed applicability record"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "internal-audit",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-REG-7150",
+      "name": "Risk assessments",
+      "provision": "11 CCR 7150-7157",
+      "status": "in-force",
+      "effective_date": "2026-01-01",
+      "applies_when": [
+        "Business undertakes processing listed in 7150(b) (e.g. selling/sharing PI, processing sensitive PI, using ADMT for significant decisions and other listed activities)"
+      ],
+      "not_applicable_when": [
+        "No processing activity listed in 7150(b) is carried out"
+      ],
+      "obligation": "Conduct and document a risk assessment before initiating listed processing, update it on material change, keep it for the longer of the processing duration or five years, and submit required information to the agency. Existing processing must be assessed by 2027-12-31; 2026-2027 submissions are due 2028-04-01.",
+      "engineering_controls": [
+        {
+          "control": "Embed a risk assessment template in the design review process, triggered automatically when a change touches sale/share, sensitive PI or ADMT",
+          "rules": [],
+          "verification": "Design review gate requires a linked assessment id before release",
+          "evidence": "Assessment records with version history"
+        },
+        {
+          "control": "Record material-change triggers (new purpose, new data, new recipients) in change management and re-open the assessment",
+          "rules": [],
+          "verification": "Change records sampled during internal audit",
+          "evidence": "Audit sample results"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "document-record-management"
+      ],
+      "sources": [
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "CCPA-REG-7200",
+      "name": "Automated decisionmaking technology for significant decisions",
+      "provision": "11 CCR 7200-7222",
+      "status": "in-force",
+      "effective_date": "2027-01-01",
+      "applies_when": [
+        "Business uses ADMT to make a significant decision concerning a consumer"
+      ],
+      "not_applicable_when": [
+        "ADMT is not used for a significant decision as defined in the regulations"
+      ],
+      "obligation": "Businesses using ADMT for significant decisions must comply by 2027-01-01 (or from first use thereafter), including pre-use notice, opt-out (subject to regulatory exceptions) and access rights regarding the ADMT.",
+      "engineering_controls": [
+        {
+          "control": "Inventory models and rules engines that make or substantially replace human decisions about consumers; classify against the significant-decision definition",
+          "rules": [],
+          "verification": "Model registry review each release",
+          "evidence": "Model inventory with classification"
+        },
+        {
+          "control": "Implement pre-use notice, opt-out or documented exception (e.g. human appeal), and an access-request response that explains logic and outcome",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "End-to-end test of notice, opt-out routing to a non-ADMT path, and access response",
+          "evidence": "Test records and sample responses"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "ccpa-regulations"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    }
+  ]
+}

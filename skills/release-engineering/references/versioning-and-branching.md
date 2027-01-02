@@ -104,3 +104,63 @@ Automate detection with API-diff tools for the language, schema diff for APIs (O
 - Decide whether packages version independently (most flexible) or in lockstep (simpler for tightly coupled sets).
 - Derive which packages changed from the dependency graph, not from directory names alone.
 - Publish in dependency order and make the publish step idempotent so a partial failure can be resumed without republishing an existing version.
+
+## 7. Commit messages and automated versioning
+
+**Message shape** (repository conventions take precedence where they exist):
+
+```
+type(scope)!: imperative summary of about 50 characters, no full stop
+
+Why the change is needed: the problem in the present tense, the reasoning,
+and alternatives considered. The diff shows what changed; the body explains why.
+
+BREAKING CHANGE: what breaks and how to migrate
+Refs: #123
+```
+
+- **Subject:** a type (`feat`, `fix`, and others the project defines such as `docs`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`), an optional scope naming the area, and an imperative summary ("add retry to upload", not "added" or "adds").
+- **Body:** why, not a line-by-line restatement of the diff.
+- **Footers** in trailer format (`Token: value`): `BREAKING CHANGE:` with migration notes, issue references, co-author trailers.
+
+**Mapping to versions** under the Conventional Commits convention with semantic versioning:
+
+| Commits since last release include | Version bump |
+|---|---|
+| `BREAKING CHANGE:` footer or `!` after type or scope | MAJOR |
+| `feat` | MINOR |
+| `fix` | PATCH |
+| Only other types | No release required by the convention (the project may still choose to release) |
+
+**Changelog generation:** release tooling reads commits since the last tag, groups `feat` under Added, `fix` under Fixed and breaking changes under a prominent Breaking section with migration notes, then proposes the version. Review the generated notes before release: commit subjects are written for developers and may need rewording for consumers (section 4). A squash-merge workflow must keep the convention in the squashed commit message.
+
+**Should:** lint commit messages (or pull request titles in squash workflows) in CI when versions are computed from them, because one mistyped type silently changes the version.
+
+## 8. Branch names
+
+**Default format** (override with the repository's documented convention when one exists; check contributing guides, existing branch names and CI rules first):
+
+```
+<type>/<short-description>[-<issue-id>]
+feature/upload-retry-482   fix/null-invoice-total   release/1.4   hotfix/1.4.1
+```
+
+- Lower case, words separated by hyphens, types from a short agreed list (`feature`, `fix`, `hotfix`, `release`, `docs`, `chore`).
+- Allowed characters: letters, digits, `-`, `.`, `/` as a separator. Git also forbids, among others: `..`; a component starting with `.` or ending with `.lock`; a trailing `/` or `.`; spaces, control characters and `~ ^ : ? * [ \`; the sequence `@{`; and the name `@`.
+- **Automated validation:** `git check-ref-format --branch "<name>"` rejects invalid names; add a pattern check for the local convention in a hook or CI.
+- **Detect the trunk before branching:** read the remote's default branch (for example `git remote show origin` or the symbolic ref `refs/remotes/origin/HEAD`) rather than assuming `main` or `master`, fetch, and branch from the up-to-date remote trunk.
+
+## 9. Completing a development branch
+
+Applies to people and agents finishing work on a branch.
+
+1. **Run the full test suite** (and the project's lint and build) on the branch, rebased on or merged with the current base. Offer integration only when it passes; if it fails, report the failures and stop.
+2. **Confirm the base branch** the work should go into (the detected trunk or a named release branch).
+3. **Present the integration options** and wait for an explicit choice:
+   - merge locally into the base branch;
+   - push the branch and open a pull request;
+   - keep the branch as it is for later.
+   Agents merge, push or open pull requests only after the person chooses that option.
+4. **Discard only on explicit request,** after showing what would be lost (unpushed commits, uncommitted changes) and getting confirmation.
+5. **Clean up worktrees by ownership:** remove (`git worktree remove`) only worktrees this workflow created, after their changes are integrated or deliberately discarded, then `git worktree prune`. Leave worktrees created by the person, other tools or other agents untouched, and never delete a locked worktree.
+6. **Report** the final state: branch, commits, where it went, test results and anything left behind.

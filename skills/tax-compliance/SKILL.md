@@ -51,7 +51,7 @@ Legal-entity list with registrations; jurisdictions of operation and the activit
 | Aggressive planning idea | Refer to tax leadership and policy; consider reputational and legal risk | Implementing without approval |
 
 ## Core practices
-- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
 - **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
 - **Must:** Under IFRS, measure current tax at the rates and laws enacted or substantively enacted at the reporting date, recognise deferred tax on temporary differences between carrying amounts and tax bases, and recognise deferred tax assets only to the extent that future taxable profit is probable; under other frameworks apply the equivalent income-tax standard.
 - **Should:** Price related-party transactions at arm's length, selecting the most appropriate method on the basis of a functional and comparability analysis, and keep documentation consistent across tax types.

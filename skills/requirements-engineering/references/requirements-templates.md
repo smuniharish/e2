@@ -150,3 +150,33 @@ print("unverified:", unverified, "orphans:", orphans)
 ```
 
 Such a checker catches form, not meaning: a perfectly formed requirement can still be wrong or unnecessary. Use it before human review, not instead of it.
+
+## 8. Issue template (defect or change request)
+
+Use one template for reported problems so triage can reproduce, judge impact and decide. A report may turn out to be a defect, a misunderstanding, a duplicate or a change request; the template records what was observed, not a verdict.
+
+```
+Title: <component>: <observed behaviour> when <condition>   (short, specific, searchable)
+Type: defect | change request | question        Reporter, role, date:
+Environment and version: <build or commit, platform, configuration, data set, feature flags>
+Context: <what the user or test was doing; related requirement or test id>
+
+Steps to reproduce:
+1. <minimal, numbered steps from a known starting state>
+2. ...
+Reproducibility: always | intermittent (<n> of <m> attempts) | once
+
+Expected result: <what should happen, citing the requirement, acceptance criterion or documentation>
+Actual result: <what happened; exact error text, logs, screenshots or recordings, with secrets and personal data removed>
+
+Impact: <who is affected, how many or how often, what they cannot do, workaround if any,
+         data, security, safety, financial or compliance consequence>
+Severity (degree of impact):            Priority (urgency to fix, set by the owner):
+Links: <requirement, test case, duplicates searched, related incidents>
+```
+
+- Every issue states impact, even when small ("cosmetic; no workaround needed"); an issue without impact cannot be prioritised.
+- Keep severity (impact) and priority (when to fix) separate; the reporter proposes severity, the owner sets priority.
+- Search for duplicates before filing and link what was found.
+- Expected results cite a source; if none exists, the issue is probably a requirement gap or change request and is triaged as such.
+- Security vulnerabilities go through the private disclosure route, not a public tracker.

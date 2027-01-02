@@ -99,8 +99,11 @@ impl Drop for TempDir {
 
 fn source_map_lines() -> Vec<(String, String)> {
     let pattern = Regex::new(r"(?m)^  ([a-z0-9-]+): \[(.*)\]$").unwrap();
+    // Core-practice sources only; the `supporting:` section lists audit-integrated extras.
+    let text = read("evidence/skill-source-map.yaml");
+    let core = text.split("\nsupporting:\n").next().unwrap().to_string();
     pattern
-        .captures_iter(&read("evidence/skill-source-map.yaml"))
+        .captures_iter(&core)
         .map(|c| (c[1].to_string(), c[2].to_string()))
         .collect()
 }
@@ -251,16 +254,20 @@ fn skill_selection_references_only_existing_skills() {
 
 #[test]
 fn all_principles_are_indexed() {
-    let files: BTreeSet<String> = fs::read_dir(root().join("principles"))
-        .unwrap()
-        .filter_map(Result::ok)
-        .map(|e| e.file_name().to_string_lossy().into_owned())
-        .filter(|n| n.ends_with(".md") && n != "README.md")
-        .collect();
+    let mut files = BTreeSet::new();
+    for dir in ["", "policies/"] {
+        for entry in fs::read_dir(root().join("principles").join(dir)).unwrap() {
+            let name = entry.unwrap().file_name().to_string_lossy().into_owned();
+            if name.ends_with(".md") && name != "README.md" {
+                files.insert(format!("{dir}{name}"));
+            }
+        }
+    }
     let linked: BTreeSet<String> = Regex::new(r"\]\(([^)]+\.md)\)")
         .unwrap()
         .captures_iter(&read("principles/README.md"))
         .map(|c| c[1].to_string())
+        .filter(|l| !l.starts_with("../"))
         .collect();
     assert_eq!(files, linked);
 }
@@ -290,13 +297,15 @@ fn professional_foundations_and_enterprise_domain_crosswalk_exist() {
 
 #[test]
 fn skill_source_map_has_no_duplicate_keys() {
-    let keys: Vec<String> = Regex::new(r"(?m)^  ([a-z0-9-]+): \[")
-        .unwrap()
-        .captures_iter(&read("evidence/skill-source-map.yaml"))
-        .map(|c| c[1].to_string())
-        .collect();
-    let unique: HashSet<&String> = keys.iter().collect();
-    assert_eq!(keys.len(), unique.len(), "duplicate YAML mapping key");
+    let key = Regex::new(r"(?m)^  ([a-z0-9-]+): \[").unwrap();
+    for section in read("evidence/skill-source-map.yaml").split("\nsupporting:\n") {
+        let keys: Vec<String> = key
+            .captures_iter(section)
+            .map(|c| c[1].to_string())
+            .collect();
+        let unique: HashSet<&String> = keys.iter().collect();
+        assert_eq!(keys.len(), unique.len(), "duplicate YAML mapping key");
+    }
 }
 
 #[test]
@@ -408,6 +417,16 @@ fn exporter_can_install_target_guidance_without_overwriting_existing() {
         for relative in expected {
             assert!(tmp.path().join(relative).is_file(), "{target}: {relative}");
         }
+        let skills_dir = match target {
+            "copilot" => ".github/skills",
+            "claude-code" => ".claude/skills",
+            "codex" => ".agents/skills",
+            _ => "skills",
+        };
+        assert!(
+            tmp.path().join(skills_dir).join("SELECTION.md").is_file(),
+            "{target}: routing catalogue installed beside the skills"
+        );
     }
 }
 
@@ -845,6 +864,77 @@ fn governance_checks_pass_on_the_repository() {
     ] {
         assert_success(&e2(&["validate", check]));
     }
+}
+
+fn write_json(path: &Path, f: impl FnOnce(&mut Value)) {
+    let mut doc: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
+    f(&mut doc);
+    fs::write(path, doc.to_string()).unwrap();
+}
+
+#[test]
+fn knowledge_registries_pass_and_reject_invalid_data() {
+    for check in ["rules", "compliance", "languages"] {
+        assert_success(&e2(&["validate", check]));
+    }
+
+    let out = validate_mutated("compliance", |dir| {
+        write_json(&dir.join("compliance/frameworks.json"), |d| {
+            let gdpr = d["frameworks"]
+                .as_array_mut()
+                .unwrap()
+                .iter_mut()
+                .find(|f| f["id"] == "gdpr")
+                .unwrap();
+            gdpr["binding"] = json!("voluntary");
+        });
+    });
+    assert!(
+        out.contains("a regulation must be classified as legally-binding"),
+        "{out}"
+    );
+
+    let out = validate_mutated("languages", |dir| {
+        write_json(&dir.join("languages/registry.json"), |d| {
+            let lang = d["languages"]
+                .as_array_mut()
+                .unwrap()
+                .iter_mut()
+                .find(|l| l["maturity"] == "parsed")
+                .unwrap();
+            lang["maturity"] = json!("specialist");
+        });
+    });
+    assert!(
+        out.contains("declared maturity 'specialist' but the evidence supports 'parsed'"),
+        "{out}"
+    );
+
+    let out = validate_mutated("rules", |dir| {
+        let rules = read_json("principles/engineering-rules.json");
+        let locked = rules["rules"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|r| r["exception_policy"] == "not-waivable")
+            .unwrap()["id"]
+            .clone();
+        let pack = read_json("compliance/packs/gdpr.json");
+        let requirement = pack["requirements"][0]["id"].clone();
+        let waiver = |id: &str, rule: &Value| {
+            json!({"id": id, "rule": rule, "scope": "svc", "reason": "r", "risks": ["x"],
+                "compensating_controls": ["y"], "approver": "lead",
+                "approved_on": "2025-01-01", "expires": "2099-01-01"})
+        };
+        write_json(&dir.join("principles/rule-exceptions.json"), |d| {
+            d["exceptions"] = json!([waiver("EXC-001", &locked), waiver("EXC-002", &requirement)]);
+        });
+    });
+    assert!(out.contains("is not waivable"), "{out}");
+    assert!(
+        out.contains("compliance requirements cannot be waived"),
+        "{out}"
+    );
 }
 
 #[test]

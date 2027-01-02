@@ -62,3 +62,40 @@ Example: 46 approved requirements, 44 traced to objectives, 41 with passed tests
 - Root causes of shortfalls separated into solution, adoption and context causes.
 - Recommendations: keep, adjust, enhance, replace or retire; owners and dates.
 - Lessons for future analysis (missed stakeholders, rule defects, assumptions that failed).
+
+## 7. Outcome and proposal-evidence trace
+
+Extends the traceability matrix upwards, so every requirement can be followed to the outcome it serves and to the evidence that justified funding it.
+
+| Outcome ID | Outcome (measurable change, baseline, target, date) | Proposal claim | Evidence for the claim (source, date, strength) | Requirements | Measure after release | Status |
+|---|---|---|---|---|---|---|
+| O-01 | Cut invoice exceptions from 12% to 6% of volume by Q3 | Automated matching removes most exceptions | Sample of 400 exceptions classified; 58% were match failures (finance ops, March) | R-014, R-015 | Exception rate from ledger, monthly | Evidence verified |
+| O-02 | Supplier onboarding under 5 working days | Self-service portal | Supplier interviews (n=9) - indicative only | R-021 | Median days, onboarding log | Evidence weak - test first |
+
+Workflow:
+
+1. Write outcomes as a change in a measured state with baseline, target and date; an output ("deliver a portal") is not an outcome.
+2. For each claim in the proposal or business case, record the evidence, who produced it, when, and its strength (measured, sampled, expert view, assumption).
+3. Link requirements to outcomes. A requirement with no outcome is a scope question; an outcome with no requirement is a gap.
+4. Mark claims resting only on assumptions as hypotheses and plan the cheapest test before committing the dependent requirements.
+5. After release, record the measured result against the target and feed it into the solution evaluation (section 6).
+
+**Should:** show decision makers which outcomes rest on weak evidence before approval, not after delivery.
+
+## 8. Qualitative project risk register
+
+For projects without data for quantitative risk analysis. Use ordinal scales defined in advance and applied consistently.
+
+| ID | Risk (cause - event - effect) | Category | Likelihood (1-5) | Impact (1-5) | Rating | Proximity | Owner | Response (avoid, reduce, transfer, accept) | Trigger or early warning | Next review | Status |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| RK-03 | Because the legacy export is undocumented, data mapping may slip, delaying UAT by 3+ weeks | Data | 4 | 3 | High | Next 6 weeks | Data lead | Reduce: profile export in sprint 1 | Profiling not started by week 2 | Weekly | Open |
+
+Rules:
+
+1. Write each risk as cause, uncertain event and effect on an objective; an issue that has already happened goes to the issue log.
+2. Define each likelihood and impact level in words and ranges before rating (for example impact 4 = slips a milestone by more than two weeks or costs more than 5% of budget). Publish the definitions with the register.
+3. Treat the rating as a ranking aid, not a measurement; do not multiply ordinal scores into precise-looking numbers or compare them across projects with different scales.
+4. Every risk above the agreed threshold has an owner, a response with a date and a trigger.
+5. Review at a fixed cadence and at each stage gate; record closed risks and what happened.
+
+**Should:** escalate risks whose response exceeds the project's authority to the sponsor, following `governance-risk-compliance` for enterprise risk appetite.

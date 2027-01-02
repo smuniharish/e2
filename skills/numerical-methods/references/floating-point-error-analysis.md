@@ -135,3 +135,53 @@ f = 2.0 * np.sin(x / 2.0) ** 2 / x**2
 q = -0.5 * (b + math.copysign(math.sqrt(b * b - 4 * a * c), b))
 x1, x2 = q / a, c / q
 ```
+
+## Appendix B. Comparison, summation and Monte Carlo snippets
+Comparing floats:
+```python
+import math, numpy as np
+math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)   # symmetric; set abs_tol for values near zero
+np.isclose(x, y, rtol=1e-7, atol=1e-10)            # asymmetric: |x - y| <= atol + rtol * |y|
+np.finfo(np.float64).eps                            # 2.220446049250313e-16
+```
+
+Compensated summation:
+```python
+import math
+import numpy as np
+def kahan_sum(values):
+    total, comp = 0.0, 0.0
+    for v in values:
+        y = v - comp
+        t = total + y
+        comp = (t - total) - y
+        total = t
+    return total
+
+math.fsum(values)        # exactly rounded sum of floats
+np.sum(arr)              # partial pairwise summation (always when no axis is given); not compensated
+```
+
+Root finding and stiff ODEs with explicit tolerances (SciPy `solve_ivp` defaults are rtol 1e-3 and atol 1e-6):
+```python
+from scipy.optimize import brentq
+root = brentq(f, a, b, xtol=1e-12)             # requires f(a), f(b) of opposite sign
+
+from scipy.integrate import solve_ivp
+sol = solve_ivp(rhs, (0.0, 10.0), y0, method="BDF", rtol=1e-8, atol=1e-10, jac=jac)
+if not sol.success:
+    raise RuntimeError(sol.message)
+```
+
+Independent Monte Carlo streams (`Generator.spawn` needs NumPy 1.25 or later; `SeedSequence.spawn` works on older versions):
+```python
+rng = np.random.default_rng(20270102)
+worker_rngs = rng.spawn(8)   # one independent child generator per worker
+```
+Consider variance reduction (antithetic or control variates, importance sampling, quasi-Monte Carlo) before buying precision with sample count.
+
+## Appendix C. Troubleshooting quick reference
+- NaN appears: bisect the computation with isfinite checks; common sources are 0/0, inf - inf, sqrt or log of negative values from rounding, and overflow in exp.
+- Results change with thread count or hardware: reduction order differs; use deterministic reductions or tolerances; check fast-math flags.
+- Iterative solver stalls: check scaling, conditioning and preconditioner; inspect residual history.
+- Convergence order lower than theory: errors not in asymptotic range, a bug in boundary treatment, a non-smooth solution, or a lower-order component dominating.

@@ -148,9 +148,10 @@ Review report with verdict, severity-labelled findings with file/line, evidence,
 - `clean-code` - naming and readability conventions.
 - `technical-debt-management` - tracking surrounding problems exposed by the change.
 - `engineering-decisions` - escalating unresolved design disagreements.
+- `release-engineering` - commit-message review against [Versioning and branching](../release-engineering/references/versioning-and-branching.md) section 7 (commit messages and automated versioning).
 
 ## Reference files
-- [Reviewer checklist](references/reviewer-checklist.md) - ordered checklist by review dimension plus risk-specific prompts for security, concurrency, data, APIs, infrastructure and generated code.
+- [Reviewer checklist](references/reviewer-checklist.md) - ordered checklist by review dimension plus risk-specific prompts for security, concurrency, data, APIs, infrastructure and generated code, snapshot and coverage declaration, isolated reviewer brief and patch risk rating.
 - [Receiving review](references/receiving-review.md) - author-side protocol: preparing changes, evaluating feedback, pushing back, resolving disagreement and response templates.
 
 ## Interaction with other skills

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "description": "Recorded, time-limited waivers of waivable engineering rules for a specific scope. Not-waivable rules and compliance requirements cannot be waived here; record a reviewed not-applicable determination for requirements instead.",
+  "template": {
+    "id": "EXC-NNN",
+    "rule": "ENG-XX-NNN",
+    "scope": "repository, service or component the waiver covers",
+    "reason": "why the rule is unsuitable in this context",
+    "risks": [
+      "risk accepted"
+    ],
+    "compensating_controls": [
+      "control that reduces the risk"
+    ],
+    "approver": "role or name (required for critical and high rules)",
+    "approved_on": "YYYY-MM-DD",
+    "expires": "YYYY-MM-DD"
+  },
+  "exceptions": []
+}

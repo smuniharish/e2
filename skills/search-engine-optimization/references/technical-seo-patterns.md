@@ -216,3 +216,25 @@ def redirect_problems(mapping: dict[str, str], responses: dict[str, tuple[int, s
 - Do not serve crawlers different content from users (cloaking); dynamic rendering is a workaround, not a recommended architecture.
 
 Freshness: rendering behaviour and tool names change; check current search-engine documentation; last reviewed 2026-12.
+
+## Failure modes and troubleshooting
+### Common failure modes
+- **Disallow used to de-index** -> URLs stay indexed without content. Fix: allow crawl, add `noindex`, re-block only after removal if needed.
+- **Staging `noindex` or disallow-all shipped to production** -> sudden de-indexing. Fix: release checks on robots meta, headers and robots.txt; protect staging with authentication.
+- **Conflicting canonical signals** (canonical to A, sitemap lists B, internal links to C) -> engine chooses its own canonical. Fix: align all signals.
+- **Canonical to a redirected, non-200 or `noindex` URL** -> hint ignored. Fix: canonical targets must be final, indexable 200 URLs.
+- **hreflang without return links or pointing to non-canonical URLs** -> annotations ignored. Fix: generate the full reciprocal set from one locale table.
+- **Redirect chains and blanket home-page redirects in migrations** -> lost signals and soft 404s. Fix: one-hop, like-for-like redirect map tested before cut-over.
+- **Primary content or links rendered only after interaction** -> content invisible to the indexer. Fix: server-render; use real anchor links.
+- **Structured data that does not match the page** (fabricated reviews, invisible questions) -> loss of rich-result eligibility or manual action.
+- **Keyword stuffing, doorways and scaled thin pages** -> demotion. Fix: consolidate around intent.
+- **Attributing every fluctuation to a search update** -> missed regressions. Fix: timeline releases and check technical signals first.
+
+### Troubleshooting
+| Symptom | Likely causes | First checks |
+|---|---|---|
+| Indexed though blocked by robots.txt | Disallow on pages that should carry `noindex` or be indexable | robots.txt rules vs intended state |
+| Engine chose a different canonical | Conflicting signals, near-identical content | Canonical, internal links, sitemap, content diff |
+| Many pages crawled but not indexed | Thin or duplicative pages, weak internal linking | Uniqueness, link depth, page value |
+| Sharp impression drop on one date | Release regression, manual action, security issue, search update | Release log, manual-action and security reports, robots and status codes |
+| Rich results disappeared | Feature retired, markup error, policy issue | Engine documentation changelog, rich-result test |

@@ -135,7 +135,7 @@ When a stage goes wrong part-way (assessment platform outage, wrong questions or
 - `governance-risk-compliance` - control evidence for regulated hiring.
 
 ## Reference files
-- [Structured selection](references/structured-selection.md) - job analysis, method choice by validity, interview kit construction, anchored scales, debrief and decision rules.
+- [Structured selection](references/structured-selection.md) - job analysis, method choice by validity, interview kit construction, anchored scales, debrief and decision rules, advert structure and language check.
 - [Adverse-impact monitoring](references/adverse-impact-monitoring.md) - stage-level calculation, four-fifths heuristic, significance tests, small-sample handling, worked examples and investigation steps.
 
 ## Agent conduct and safety

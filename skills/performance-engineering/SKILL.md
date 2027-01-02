@@ -183,7 +183,7 @@ See the specialist routing table above; `testing-engineering` places performance
 
 ## Reference files
 - [Workload modelling and load testing](references/workload-and-load-testing.md) - workload model template, open versus closed generators, coordinated omission with a runnable demonstration, test plans for load, stress, spike and soak.
-- [Profiling and flame graphs](references/profiling-and-flame-graphs.md) - CPU, allocation, lock and off-CPU profiling by runtime, reading and diffing flame graphs, benchmark hygiene and statistical regression gates.
+- [Profiling and flame graphs](references/profiling-and-flame-graphs.md) - CPU, allocation, lock and off-CPU profiling by runtime, reading and diffing flame graphs, benchmark hygiene, statistical regression gates, an experiment loop and web page investigation.
 - [Queueing and scalability arithmetic](references/capacity-math.md) - Little's law, utilisation law, response-time growth near saturation and a runnable Universal Scalability Law fit with worked numbers.
 
 ## Interaction with other skills

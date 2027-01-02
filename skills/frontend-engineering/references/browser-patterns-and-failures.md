@@ -124,3 +124,16 @@ Generate baselines on the same operating system, browser build and fonts used in
 | Two copies of state disagree | Same fact stored in two places | Single source of truth; derive the rest |
 | Flaky E2E tests | Fixed sleeps, CSS-structure selectors, shared data | Web-first assertions, role locators, isolated seeded data |
 | Bundle doubled after a small import | Barrel file or whole-library import defeats tree shaking | Import from specific module paths; analyse the bundle |
+
+## Parallel independent requests
+
+```ts
+// Sequential awaits create a waterfall: total time = a + b + c.
+// Starting independent work together costs roughly max(a, b, c).
+const [user, orders, prefs] = await Promise.all([
+  getUser(id),
+  getOrders(id),
+  getPreferences(id),
+]);
+```
+Use `Promise.allSettled` when one failure must not discard the others, and render partial results with per-region error states.

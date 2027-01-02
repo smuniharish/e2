@@ -181,6 +181,7 @@ See [RCA techniques and templates](references/rca-techniques-and-templates.md) f
 ## Related skills
 - `debugging` - locating the defect and verifying the technical mechanism.
 - `incident-management` - running response and producing the incident record this analysis starts from.
+- `incident-management` - falsifiable hypotheses, upstream health gates and fix verification with comparable windows in [Triage gates and fix verification](../incident-management/references/triage-gates-and-fix-verification.md).
 - `reliability-engineering` - SLO impact and resilience improvements from actions.
 - `observability-engineering` - detection gaps and instrumentation actions.
 - `quality-process-improvement` - cross-incident trend analysis and process controls.

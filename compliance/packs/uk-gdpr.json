@@ -1,0 +1,1629 @@
+{
+  "schema_version": 1,
+  "framework": "uk-gdpr",
+  "title": "UK GDPR and Data Protection Act 2018 engineering pack (as amended by the Data (Use and Access) Act 2025)",
+  "status_note": "UK GDPR is the retained version of Regulation (EU) 2016/679 read with the DPA 2018 and amended by the Data (Use and Access) Act 2025. DSIT reports Royal Assent 19 June 2025, most Part 5 data-protection changes commenced 5 Feb 2026, Art. 17(1)(g) from 31 Mar 2026, and transfer of the Information Commissioner's functions to the Information Commission from 30 Sep 2026. legislation.gov.uk was unavailable on 2027-01-02, so UK consolidated text and provision-level commencement were not re-read; mirrored requirements assume the retained text matches the EU text where DUAA changes were not reported. Regulator references mean the Information Commission (formerly ICO).",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Does the system process information relating to identified or identifiable living individuals?",
+    "Does any controller or processor have an establishment in the UK, with processing in the context of its activities?",
+    "If not established in the UK: are goods or services offered to, or behaviour monitored of, people in the UK?",
+    "Is the processing for law enforcement (DPA 2018 Part 3) or by intelligence services (Part 4) rather than general processing?",
+    "Does EU GDPR also apply to the same processing (parallel compliance, different transfer tools and representatives)?",
+    "Would any purpose fall under a recognised legitimate interest in Annex 1, or does it need ordinary legitimate interests with balancing?",
+    "Are there solely automated significant decisions, and do they involve special-category data?",
+    "Is an information society service likely to be accessed by children?",
+    "Are data transferred or accessible outside the UK, and which UK mechanism (adequacy regulations, IDTA, Addendum, BCR, exception) applies?",
+    "Does special-category or criminal-offence processing need a DPA 2018 Schedule 1 condition and appropriate policy document?",
+    "How many persons does the organisation employ and is processing occasional (Art. 30(5))?",
+    "Is there a complaints process meeting the DPA 2018 s.164A duties?"
+  ],
+  "requirements": [
+    {
+      "id": "UKGDPR-03",
+      "name": "Territorial scope (UK)",
+      "provision": "UK GDPR Art. 3",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "controller or processor has an establishment in the UK and processes in the context of its activities",
+        "controller or processor outside the UK offers goods or services to, or monitors the behaviour of, people in the UK"
+      ],
+      "not_applicable_when": [
+        "no UK establishment, no targeting of and no monitoring of people in the UK"
+      ],
+      "obligation": "Same structure as EU Art. 3 but keyed to the UK: establishment in the UK, or targeting or monitoring people in the UK. EU and UK regimes can apply to the same processing in parallel; decide each separately. UK text not re-read on 2027-01-02 (legislation.gov.uk unavailable).",
+      "engineering_controls": [
+        {
+          "control": "Separate UK applicability decision alongside the EU one, using the same fact base (entities, markets, tracking)",
+          "rules": [],
+          "verification": "Review at each market or entity change",
+          "evidence": "Signed UK applicability decision"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-02",
+      "name": "Material scope and household exemption",
+      "provision": "Art. 2(1)-(2)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "personal data are processed wholly or partly by automated means",
+        "manual records form or are intended to form part of a filing system"
+      ],
+      "not_applicable_when": [
+        "a natural person processes data in a purely personal or household activity (provider processing still in scope)",
+        "processing for law-enforcement purposes by competent authorities (DPA 2018 Part 3) or by the intelligence services (DPA 2018 Part 4)"
+      ],
+      "obligation": "GDPR covers automated processing and structured manual filing systems, with listed exclusions. The household exemption protects individuals acting privately, not businesses that provide services to them. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Scope triage in design review: automated or filing-system processing, household-only use, law-enforcement purpose",
+          "rules": [],
+          "verification": "Reviewer confirms each exclusion claimed is supported by a stated fact",
+          "evidence": "Design-review record listing exclusions claimed and why"
+        },
+        {
+          "control": "For consumer tools, separate the user's household processing from the provider's own processing (telemetry, sync, support access) and treat the latter as in scope",
+          "rules": [
+            "ENG-DM-002"
+          ],
+          "verification": "Data-flow diagram distinguishes user-controlled data from provider-processed data",
+          "evidence": "Annotated data-flow diagram"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-04-1",
+      "name": "Personal data identification incl. pseudonymised data",
+      "provision": "Art. 4(1), 4(5); Recital 26",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "system stores or derives data relating to an identified or identifiable natural person, including online identifiers, device ids, location and inferred attributes"
+      ],
+      "not_applicable_when": [
+        "data are genuinely anonymous: no one can reasonably re-identify individuals using means reasonably likely to be used, including linkage (document the test)",
+        "data relate only to legal persons or deceased persons (check national law for the latter)"
+      ],
+      "obligation": "Treat any information that can single out, link or identify a person, directly or indirectly, as personal data. Pseudonymised data (identifiers replaced, key kept separately) remain personal data; only effective anonymisation takes data outside UK GDPR. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Field-level classification in schemas and event catalogues (direct identifier, quasi-identifier, pseudonymous id, special category, non-personal) generated from code annotations",
+          "rules": [],
+          "verification": "CI check fails on new fields without a classification; periodic reconciliation of inventory against live schemas",
+          "evidence": "Classification report and CI log"
+        },
+        {
+          "control": "Pseudonymisation with keyed tokens or HMAC, keys stored separately with restricted access; label outputs as personal data",
+          "rules": [
+            "ENG-SEC-012",
+            "ENG-SEC-013",
+            "ENG-SEC-041"
+          ],
+          "verification": "Attempt re-identification with and without the key in a controlled test; confirm unkeyed hashes of emails/phones are not used",
+          "evidence": "Re-identification test record and key-access audit log"
+        },
+        {
+          "control": "Anonymisation claims require a documented re-identification risk assessment (linkage, singling out, inference) before data are treated as out of scope",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Independent reviewer challenges the assessment with available auxiliary datasets",
+          "evidence": "Signed anonymisation assessment"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-modeling",
+        "cryptography-engineering",
+        "threat-modeling"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-ROLES",
+      "name": "Controller and processor roles",
+      "provision": "Art. 4(7), 4(8), 24, 26, 28",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "role allocation is already fixed by UK law for the processing (still record it)"
+      ],
+      "obligation": "Determine for each processing activity who decides purposes and essential means (controller, possibly joint controllers under Art. 26) and who processes on behalf of a controller (processor). The controller must implement and be able to demonstrate appropriate measures (Art. 24); it may only use processors giving sufficient guarantees (Art. 28(1)). [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Role register per processing activity and per customer contract: controller, joint controller, processor, sub-processor, with rationale",
+          "rules": [],
+          "verification": "Legal review of role allocation for each new product or integration; check consistency with contracts",
+          "evidence": "Role register entry with reviewer sign-off"
+        },
+        {
+          "control": "Technical enforcement of processor role: customer data used only on documented instructions; product analytics or model training on customer data blocked unless the role analysis and contract allow it",
+          "rules": [
+            "ENG-SEC-009"
+          ],
+          "verification": "Data-access policy tests and purpose tags on pipelines; audit of data uses against instructions",
+          "evidence": "Policy-as-code test results and pipeline purpose-tag report"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "legal-contract-management",
+        "vendor-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-06",
+      "name": "Lawful basis incl. recognised legitimate interests",
+      "provision": "UK GDPR Art. 6(1), Annex 1 (inserted by DUAA s.70, Sch. 4)",
+      "status": "commenced",
+      "effective_date": "2021-01-01",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "any processing of personal data"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "UK GDPR keeps the six EU lawful bases and adds a 'recognised legitimate interests' basis for listed purposes in Annex 1 (e.g. crime prevention, safeguarding vulnerable people, emergencies, national security, assisting public-interest tasks) that still requires necessity but not a balancing test. Outside the list, ordinary legitimate interests with a balancing assessment still apply. Provision-level commencement date not verified.",
+      "engineering_controls": [
+        {
+          "control": "Purpose registry supports 'recognised legitimate interest' as a distinct basis with the Annex 1 condition cited and necessity rationale recorded",
+          "rules": [],
+          "verification": "Counsel confirms the Annex 1 condition is met; balancing assessments retained for ordinary legitimate interests",
+          "evidence": "Purpose registry entries with condition references"
+        },
+        {
+          "control": "Keep EU and UK basis decisions separate where both regimes apply (the recognised basis has no EU equivalent)",
+          "rules": [],
+          "verification": "Registry check flags UK-only bases used for EU-scoped processing",
+          "evidence": "Registry validation output"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true,
+      "status_note": "UK GDPR applied from the end of the Brexit implementation period (in force 1 January 2021). Later amendments by the Data (Use and Access) Act 2025 may change the text; check legislation.gov.uk for the current version before relying on wording."
+    },
+    {
+      "id": "UKGDPR-05-1-b",
+      "name": "Purpose limitation and compatible further processing",
+      "provision": "UK GDPR Art. 5(1)(b), Art. 8A (inserted by DUAA s.71)",
+      "status": "commenced",
+      "effective_date": "2021-01-01",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "further processing for research, archiving or statistics under the UK research safeguards (Art. 84A-84D inserted by DUAA s.86-87)"
+      ],
+      "obligation": "The principle is unchanged, but new Art. 8A sets out when further processing is compatible, including listed public-interest circumstances, and confirms an Art. 6(1) basis is needed for further processing. Research and statistical purposes are now defined in the UK GDPR text (DUAA s.67) and broad consent for areas of research is allowed (s.68). Provision-level commencement date not verified.",
+      "engineering_controls": [
+        {
+          "control": "Compatibility assessment step in the purpose-change gate referencing Art. 8A conditions; research uses checked against Art. 84A-84D safeguards",
+          "rules": [
+            "ENG-SEC-039"
+          ],
+          "verification": "Sample purpose changes show an Art. 8A analysis",
+          "evidence": "Compatibility records"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "ml-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true,
+      "status_note": "UK GDPR applied from the end of the Brexit implementation period (in force 1 January 2021). Later amendments by the Data (Use and Access) Act 2025 may change the text; check legislation.gov.uk for the current version before relying on wording."
+    },
+    {
+      "id": "UKGDPR-05-1-a",
+      "name": "Lawfulness, fairness and transparency",
+      "provision": "Art. 5(1)(a)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "Process lawfully, fairly and transparently: no hidden processing, deceptive interfaces or uses people would not reasonably expect. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Design review for dark patterns and unexpected processing (pre-ticked boxes, asymmetric choices, hidden sharing)",
+          "rules": [],
+          "verification": "UX review checklist completed for flows that collect data or obtain choices",
+          "evidence": "Review record with screenshots"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "product-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-05-1-c",
+      "name": "Data minimisation",
+      "provision": "Art. 5(1)(c)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "Collect and keep only data that are adequate, relevant and limited to what the purpose needs. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Field-level necessity justification in schema review: each personal field names the purpose it serves and why a coarser form (age band, region, truncated postcode) is insufficient",
+          "rules": [
+            "ENG-SEC-014",
+            "ENG-SEC-039"
+          ],
+          "verification": "Schema-review gate rejects personal fields without justification; periodic review removes unused fields (query-usage statistics)",
+          "evidence": "Schema review record and unused-field report"
+        },
+        {
+          "control": "Log and telemetry allow-lists; redaction at source; no full request bodies or query strings with identifiers",
+          "rules": [
+            "ENG-RL-012",
+            "ENG-SEC-027",
+            "ENG-SEC-039"
+          ],
+          "verification": "Automated scan of log samples for emails, phone numbers, tokens and precise location",
+          "evidence": "Scan results with zero unexpected findings or tracked remediation"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-modeling",
+        "observability-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-05-1-d",
+      "name": "Accuracy",
+      "provision": "Art. 5(1)(d)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "records intentionally historical (e.g. audit logs) where the record is accurate as a record of what happened"
+      ],
+      "obligation": "Keep personal data accurate and, where necessary, up to date; take reasonable steps to correct or erase inaccurate data without delay. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Self-service profile correction and a correction path for data the user cannot edit; correction propagated to derived stores and recipients",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-PF-012",
+            "ENG-SEC-041"
+          ],
+          "verification": "End-to-end test: change a value and verify downstream stores and caches reflect it within the defined SLA",
+          "evidence": "Test results and propagation SLA dashboard"
+        },
+        {
+          "control": "Data-quality checks on identity-affecting fields (validation at entry, stale-record flags for decisions relying on the data)",
+          "rules": [
+            "ENG-CR-001",
+            "ENG-SEC-014"
+          ],
+          "verification": "Data-quality monitor with thresholds and alerts",
+          "evidence": "Data-quality report"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-quality-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-05-1-e",
+      "name": "Storage limitation",
+      "provision": "Art. 5(1)(e)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "data kept solely for archiving in the public interest, research or statistics with Art. 89(1) safeguards (longer storage permitted, safeguards still required)"
+      ],
+      "obligation": "Keep data in identifiable form no longer than the purpose needs. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Retention schedule: every store (DB, object storage, logs, caches, search indexes, warehouse, backups, processors) has a retention period and deletion or anonymisation trigger",
+          "rules": [
+            "ENG-RL-012",
+            "ENG-SEC-027",
+            "ENG-SEC-040"
+          ],
+          "verification": "Inventory reconciliation shows no store without a retention rule; TTL/partition-drop jobs monitored",
+          "evidence": "Retention schedule and job success metrics"
+        },
+        {
+          "control": "Enforcement by TTLs and partition expiry rather than manual deletes; alerts when data exceed retention",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Query for records older than retention returns zero (or tracked exceptions such as legal holds)",
+          "evidence": "Periodic over-retention query output"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "storage-engineering",
+        "data-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-05-1-f",
+      "name": "Integrity and confidentiality",
+      "provision": "Art. 5(1)(f)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "Protect personal data against unauthorised or unlawful processing and accidental loss, destruction or damage with appropriate technical and organisational measures (detailed in Art. 32). [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Security baseline for personal-data stores: encryption in transit and at rest, least-privilege access, privileged-access logging, backup integrity checks",
+          "rules": [
+            "ENG-SEC-034",
+            "ENG-SEC-038",
+            "ENG-SEC-003",
+            "ENG-SEC-027"
+          ],
+          "verification": "Security testing and access reviews; see GDPR-32",
+          "evidence": "Security test reports and access-review records"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "security-engineering",
+        "identity-access-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-05-2",
+      "name": "Accountability",
+      "provision": "Art. 5(2), 24",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "organisation acts as controller"
+      ],
+      "not_applicable_when": [
+        "organisation acts solely as processor (processor duties under Art. 28-32 still apply)"
+      ],
+      "obligation": "The controller must not only comply with the principles but be able to demonstrate compliance with evidence. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Evidence store linking each principle and requirement to controls, owners, test results and review dates (this pack can seed it)",
+          "rules": [],
+          "verification": "Quarterly check that evidence is current; stale evidence flagged",
+          "evidence": "Control-evidence matrix with dates"
+        },
+        {
+          "control": "Immutable audit trail for privacy decisions (lawful basis, DPIA sign-off, retention exceptions, transfer approvals)",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-SEC-040"
+          ],
+          "verification": "Sample decisions and confirm they are traceable to an approver",
+          "evidence": "Decision log extract"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-12-14",
+      "name": "Transparency and privacy notices",
+      "provision": "Art. 12, 13, 14",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "data collected from the data subject (Art. 13) or obtained from other sources (Art. 14)"
+      ],
+      "not_applicable_when": [
+        "the data subject already has the information (Art. 13(4), 14(5)(a))",
+        "Art. 14(5) exceptions such as impossibility or disproportionate effort (requires documented assessment and other protective measures)"
+      ],
+      "obligation": "Give concise, intelligible, easily accessible information at collection (or within a reasonable period, at the latest one month, for indirectly obtained data): identity, purposes, lawful basis, legitimate interests, recipients, transfers, retention, rights, automated decisions and the source of data. Use plain language, especially for children. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Notice generated from the purpose registry, processor list and retention schedule so it cannot drift from actual processing",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Diff check between notice content and registry on each release",
+          "evidence": "Notice version history with registry snapshot"
+        },
+        {
+          "control": "Just-in-time notices at collection points; indirect-source workflow that triggers notification within the Art. 14(3) time limits",
+          "rules": [],
+          "verification": "UI tests confirm notice links at each collection form; scheduler test for indirect-collection notices",
+          "evidence": "UI test results and notification job logs"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "product-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-15",
+      "name": "Right of access incl. stop-the-clock and proportionate searches",
+      "provision": "UK GDPR Art. 12, 12A, 15 (amended by DUAA s.75-78)",
+      "status": "commenced",
+      "effective_date": "2021-01-01",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "organisation is controller for the data requested"
+      ],
+      "not_applicable_when": [
+        "organisation is only a processor",
+        "an exemption under DPA 2018 Schedules 2-4 applies (document it)"
+      ],
+      "obligation": "As in the EU, provide access within one month (extendable), but UK law now lets the controller pause the clock while it reasonably needs the requester to clarify or provide information, and codifies that searches need to be reasonable and proportionate. Provision-level commencement date not verified.",
+      "engineering_controls": [
+        {
+          "control": "Request workflow with a 'clock paused' state that records why clarification was requested and when it arrived; deadline recalculated automatically",
+          "rules": [],
+          "verification": "Workflow tests for pause/resume; audit that pauses are justified",
+          "evidence": "Request log with pause events"
+        },
+        {
+          "control": "Search-scope record documenting which systems were searched and why others were reasonably excluded, backed by the per-subject inventory",
+          "rules": [],
+          "verification": "Sample responses have a scope record",
+          "evidence": "Search-scope records"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "customer-support",
+        "backend-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true,
+      "status_note": "UK GDPR applied from the end of the Brexit implementation period (in force 1 January 2021). Later amendments by the Data (Use and Access) Act 2025 may change the text; check legislation.gov.uk for the current version before relying on wording."
+    },
+    {
+      "id": "UKGDPR-16",
+      "name": "Right to rectification",
+      "provision": "Art. 16",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "organisation is controller"
+      ],
+      "not_applicable_when": [
+        "organisation is only a processor (assist controller)"
+      ],
+      "obligation": "Correct inaccurate data and complete incomplete data without undue delay on request. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Correction workflow updating the source of truth and propagating to replicas, caches, search indexes and recipients",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-PF-012",
+            "ENG-SEC-041"
+          ],
+          "verification": "Propagation test across stores; recipients notified via GDPR-19 mechanism",
+          "evidence": "Test results and correction log"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "customer-support"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-17",
+      "name": "Right to erasure incl. malicious-allegation ground",
+      "provision": "UK GDPR Art. 17 incl. Art. 17(1)(g)",
+      "status": "commenced",
+      "effective_date": "2026-03-31",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "an Art. 17(1) ground applies, including new (g): data processed because of an unfounded allegation by a person convicted of stalking or harassment of the data subject or subject to a stalking protection order"
+      ],
+      "not_applicable_when": [
+        "Art. 17(3) exceptions apply"
+      ],
+      "obligation": "EU-equivalent erasure right plus a UK-only ground (Art. 17(1)(g)) in force from 31 March 2026 via the Victims and Prisoners Act 2024, as reported by DSIT. Engineering controls are the same as the EU erasure control set.",
+      "engineering_controls": [
+        {
+          "control": "Deletion workflow driven by the data inventory with per-store completion records and downstream propagation to replicas, caches, search indexes, warehouses, logs and processors",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-SEC-039",
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Synthetic-subject deletion test then search every store; request not closed until all stores confirm or have documented expiry",
+          "evidence": "Per-store deletion receipts"
+        },
+        {
+          "control": "Backup policy: backups expire within a defined window; restored backups replay a deletion ledger before use",
+          "rules": [
+            "ENG-RL-010",
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Restore drill verifies deleted subjects are removed after restore",
+          "evidence": "Restore drill record"
+        },
+        {
+          "control": "Legal-hold and exception check before deletion, with reason recorded",
+          "rules": [
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Sample requests refused or partially fulfilled show a recorded Art. 17(3) ground",
+          "evidence": "Exception log"
+        },
+        {
+          "control": "Intake reason code for the Art. 17(1)(g) ground with evidence handling that avoids re-exposing the victim",
+          "rules": [
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Case-handling review with safeguarding input",
+          "evidence": "Case records"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "storage-engineering",
+        "data-engineering",
+        "customer-support"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-18",
+      "name": "Right to restriction",
+      "provision": "Art. 18",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "accuracy contested, processing unlawful but subject opposes erasure, data needed by subject for legal claims, or objection pending verification"
+      ],
+      "not_applicable_when": [
+        "none of the Art. 18(1) conditions apply"
+      ],
+      "obligation": "Mark data so that, apart from storage, they are processed only with consent, for legal claims, to protect others or for important public interest; tell the subject before lifting the restriction. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Restriction flag on subject records enforced by data-access layer and pipelines (excluded from processing, marketing, model training, exports)",
+          "rules": [
+            "ENG-SEC-009",
+            "ENG-SEC-041"
+          ],
+          "verification": "Tests confirm restricted subjects are excluded from jobs and queries",
+          "evidence": "Test results and restriction register"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "backend-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-19",
+      "name": "Notification of rectification, erasure or restriction to recipients",
+      "provision": "Art. 19",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "data were disclosed to recipients"
+      ],
+      "not_applicable_when": [
+        "notifying proves impossible or involves disproportionate effort (document)"
+      ],
+      "obligation": "Tell each recipient about rectifications, erasures and restrictions unless impossible or disproportionate, and tell the subject who the recipients are on request. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Recipient registry per subject or per dataset and an outbound notification mechanism (API call, event, ticket) for each change type",
+          "rules": [
+            "ENG-RL-007",
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Integration test confirms recipients receive change events; reconciliation of acknowledgements",
+          "evidence": "Outbound notification log"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "api-engineering",
+        "vendor-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-20",
+      "name": "Right to data portability",
+      "provision": "Art. 20",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "processing based on consent or contract and carried out by automated means"
+      ],
+      "not_applicable_when": [
+        "processing based on legal obligation, public task or legitimate interests",
+        "data not provided by the data subject (e.g. derived inferences), though observed data from use of a service are generally treated as provided"
+      ],
+      "obligation": "Provide data the subject gave you in a structured, commonly used, machine-readable format and transmit directly to another controller where technically feasible. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Portable export in documented open formats (JSON/CSV with schema) scoped to provided and observed data",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Schema validation of export; round-trip import test",
+          "evidence": "Export schema documentation and test report"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "api-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-21",
+      "name": "Right to object",
+      "provision": "Art. 21",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "processing based on public task or legitimate interests (Art. 21(1)) or for direct marketing (Art. 21(2))"
+      ],
+      "not_applicable_when": [
+        "processing based on consent (withdrawal applies instead) or contract"
+      ],
+      "obligation": "Stop processing on objection unless compelling legitimate grounds override (not available for direct marketing, which must stop unconditionally). Present the right clearly at the latest at first communication. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Objection and marketing suppression list enforced across all marketing channels and profiling jobs, honoured by processors",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Send test campaign to suppressed synthetic subject; confirm no delivery",
+          "evidence": "Suppression test result"
+        },
+        {
+          "control": "Machine-readable opt-out signals in online services where applicable (Art. 21(5) permits automated means)",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Verify signal handling in UI and backend",
+          "evidence": "Test evidence"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "backend-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-22A-22D",
+      "name": "Automated decision-making",
+      "provision": "UK GDPR Art. 22A-22D (replacing Art. 22; DUAA s.80, Sch. 6)",
+      "status": "pending",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "significant decisions based solely on automated processing"
+      ],
+      "not_applicable_when": [
+        "meaningful human involvement in the decision",
+        "no legal or similarly significant effect"
+      ],
+      "obligation": "The UK replaced the Art. 22 general prohibition with a more permissive regime: solely automated significant decisions are allowed more widely if safeguards are in place (information about the decision, ability to make representations, obtain human intervention and contest). Tighter restrictions remain where special-category data are involved (details not re-read). Provision-level commencement date not verified.",
+      "engineering_controls": [
+        {
+          "control": "Decision inventory with the UK safeguard set implemented per decision: notice of the decision, representation channel, human review and contest path",
+          "rules": [],
+          "verification": "End-to-end test of each safeguard; legal review of special-category involvement",
+          "evidence": "Safeguard test results"
+        },
+        {
+          "control": "Do not reuse a UK design for EU users without checking EU Art. 22 conditions (necessity for contract, law or explicit consent)",
+          "rules": [],
+          "verification": "Jurisdiction flag on each automated decision",
+          "evidence": "Decision inventory"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "ml-engineering",
+        "product-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true,
+      "status_note": "Inserted or substantially amended by the Data (Use and Access) Act 2025, which commences in stages by regulations. The commencement date could not be verified (legislation.gov.uk unavailable at authoring time); confirm before treating as in force."
+    },
+    {
+      "id": "UKGDPR-07",
+      "name": "Consent conditions and consent management",
+      "provision": "Art. 4(11), 7",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "consent is the chosen lawful basis or an Art. 9(2)(a) condition"
+      ],
+      "not_applicable_when": [
+        "another lawful basis is used (do not ask for consent as a formality when another basis applies)"
+      ],
+      "obligation": "Consent must be freely given, specific, informed and unambiguous by clear affirmative action; the controller must be able to prove it, requests must be distinguishable and plain, withdrawal must be as easy as giving, and tying a service to unnecessary consent weighs against freedom. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Consent ledger: subject, purpose id, notice version, timestamp, mechanism, withdrawal; append-only",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Sample consents can be traced to the exact text shown; withdrawals propagate within defined SLA",
+          "evidence": "Consent ledger extract"
+        },
+        {
+          "control": "Granular, unbundled UI with no pre-ticked boxes and a withdrawal control reachable as easily as the grant",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "UI tests and design review for parity of accept/reject",
+          "evidence": "UI test results and screenshots"
+        },
+        {
+          "control": "Downstream enforcement: processing jobs check consent state at run time; processors receive withdrawals",
+          "rules": [
+            "ENG-SEC-009",
+            "ENG-RL-007",
+            "ENG-SEC-041"
+          ],
+          "verification": "Withdraw consent for synthetic subject; confirm processing stops",
+          "evidence": "Test log"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "backend-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-09-10",
+      "name": "Special categories and criminal-offence data",
+      "provision": "Art. 9, 10",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "data reveal racial or ethnic origin, political opinions, religious or philosophical beliefs, trade-union membership, genetic, biometric (for unique identification), health, sex life or sexual orientation; or criminal convictions and offences"
+      ],
+      "not_applicable_when": [
+        "no such data collected or inferable (check inferences and free text)"
+      ],
+      "obligation": "Special-category processing needs an Art. 9(2) condition, and many UK conditions require a condition in DPA 2018 Schedule 1 and, for some, an appropriate policy document. Criminal-offence data need authority under DPA 2018 Schedule 1. DUAA s.72 lets relevant international law support Art. 9(2)(g) public-interest processing. UK text not re-read on 2027-01-02.",
+      "engineering_controls": [
+        {
+          "control": "Sensitive-data classification including inferred data; separate storage with stricter access, encryption and logging",
+          "rules": [
+            "ENG-SEC-003",
+            "ENG-SEC-009",
+            "ENG-SEC-034",
+            "ENG-SEC-027"
+          ],
+          "verification": "Scanner for sensitive fields and free text; access-review of sensitive stores",
+          "evidence": "Classification report and access reviews"
+        },
+        {
+          "control": "Art. 9(2) condition and any DPA 2018 Schedule 1 condition and appropriate policy document recorded per purpose before launch; DPIA screening triggered automatically",
+          "rules": [],
+          "verification": "Legal sign-off present for each sensitive purpose",
+          "evidence": "Legal sign-off and DPIA link"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "security-engineering",
+        "ml-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018",
+        "dsit-duaa-factsheet-uk-gdpr"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-08",
+      "name": "Children's consent for information society services",
+      "provision": "UK GDPR Art. 8 (age set by UK law)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "consent is the basis and an information society service is offered directly to a child"
+      ],
+      "not_applicable_when": [
+        "service not offered directly to children"
+      ],
+      "obligation": "Parental authorisation is needed below the UK age of digital consent, which UK law sets below the EU default of 16 (13 in the DPA 2018 as enacted; current text not re-read on 2027-01-02). Configure per jurisdiction rather than hard-coding one age.",
+      "engineering_controls": [
+        {
+          "control": "Per-jurisdiction age threshold configuration including a UK value confirmed by counsel",
+          "rules": [],
+          "verification": "Configuration test for UK threshold",
+          "evidence": "Configuration record"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-25",
+      "name": "Data protection by design and default incl. children's higher protection matters",
+      "provision": "UK GDPR Art. 25(1A)-(1B) (DUAA s.81)",
+      "status": "commenced",
+      "effective_date": "2021-01-01",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "controller designs processing; for (1A)-(1B): information society service likely to be accessed by children"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "EU-equivalent by-design and by-default duty, plus a UK duty for information society services likely to be accessed by children to take account of children's higher protection matters (how to protect and support children, their lower awareness of risks, differing needs at different ages). Provision-level commencement date not verified.",
+      "engineering_controls": [
+        {
+          "control": "Privacy review gate in the design process (inventory, minimisation, retention, access, defaults) for changes touching personal data",
+          "rules": [
+            "ENG-SEC-001",
+            "ENG-MSI-002",
+            "ENG-SEC-039",
+            "ENG-SEC-040"
+          ],
+          "verification": "Design docs contain completed privacy section; reviewer sign-off",
+          "evidence": "Design review records"
+        },
+        {
+          "control": "Privacy-protective defaults: private visibility, minimal sharing, optional fields off, short retention",
+          "rules": [
+            "ENG-SEC-002",
+            "ENG-CR-010",
+            "ENG-SEC-040"
+          ],
+          "verification": "Automated tests assert default settings for new accounts",
+          "evidence": "Default-settings test results"
+        },
+        {
+          "control": "'Likely to be accessed by children' assessment and, where positive, age-appropriate design review covering the higher protection matters",
+          "rules": [],
+          "verification": "Design review record per release for child-accessible services",
+          "evidence": "Children's design review"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "product-management",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true,
+      "status_note": "UK GDPR applied from the end of the Brexit implementation period (in force 1 January 2021). Later amendments by the Data (Use and Access) Act 2025 may change the text; check legislation.gov.uk for the current version before relying on wording."
+    },
+    {
+      "id": "UKGDPR-30",
+      "name": "Records of processing activities",
+      "provision": "Art. 30",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "controller or processor, unless the Art. 30(5) exemption applies"
+      ],
+      "not_applicable_when": [
+        "Art. 30(5): enterprise or organisation employing fewer than 250 persons, unless the processing is likely to result in a risk, is not occasional, or includes special categories or criminal-offence data (in practice recurring processing such as HR or customer data usually removes the exemption)"
+      ],
+      "obligation": "Maintain a written record of processing activities with the Art. 30 content and provide it to the regulator on request; the fewer-than-250 employee exemption is limited as in the EU text. The EU Omnibus amendment does not change UK law. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "RoPA generated from the purpose registry, inventory, processor list, transfer register and retention schedule",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Completeness check for each Art. 30(1)/(2) element; reconciliation with live systems",
+          "evidence": "RoPA export and reconciliation report"
+        },
+        {
+          "control": "Exemption analysis documented if relying on Art. 30(5) (headcount, occasional nature, risk, special categories)",
+          "rules": [],
+          "verification": "Annual re-check of headcount and processing nature",
+          "evidence": "Exemption memo"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-35",
+      "name": "Data protection impact assessment",
+      "provision": "Art. 35",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "processing likely to result in high risk, including the Art. 35(3) cases (systematic and extensive profiling with significant effects, large-scale special-category or criminal data, large-scale systematic monitoring of public areas) and items on the Information Commission's list"
+      ],
+      "not_applicable_when": [
+        "processing unlikely to result in high risk (record screening outcome)",
+        "processing on the Information Commission's no-DPIA list"
+      ],
+      "obligation": "Before high-risk processing, assess necessity, proportionality, risks to individuals and mitigating measures; seek the DPO's advice; review when risk changes. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "DPIA screening questionnaire in the change process that scores EDPB-style high-risk criteria and the national list",
+          "rules": [],
+          "verification": "Screening completed for each change touching personal data; high scores block release until DPIA is signed",
+          "evidence": "Screening records and release gate logs"
+        },
+        {
+          "control": "DPIA template linking risks to controls in this pack and residual-risk acceptance by an accountable owner",
+          "rules": [],
+          "verification": "DPIA reviewed by DPO/counsel; re-review on material change",
+          "evidence": "Signed DPIA"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "threat-modeling"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-36",
+      "name": "Prior consultation",
+      "provision": "Art. 36",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "DPIA shows high residual risk in the absence of mitigating measures"
+      ],
+      "not_applicable_when": [
+        "DPIA concludes that residual risk has been reduced to an acceptable level"
+      ],
+      "obligation": "Consult the Information Commission (the ICO until 30 Sep 2026) before processing when the DPIA indicates high risk that the controller cannot mitigate; the authority has up to eight weeks (extendable by six) to advise. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "DPIA outcome gate: high residual risk triggers consultation workflow and blocks launch",
+          "rules": [],
+          "verification": "Release pipeline checks DPIA residual-risk field",
+          "evidence": "Consultation record and authority response"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-32",
+      "name": "Security of processing",
+      "provision": "Art. 32",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "controller or processor"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "Implement security appropriate to the risk, including as appropriate pseudonymisation and encryption, ongoing confidentiality, integrity, availability and resilience, timely restoration after incidents, and regular testing of effectiveness; ensure staff act only on instructions. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Risk-based security control set for personal-data systems (encryption, key management, access control, MFA for admin, logging, vulnerability management)",
+          "rules": [
+            "ENG-SEC-013",
+            "ENG-SEC-003",
+            "ENG-SEC-027",
+            "ENG-SEC-024"
+          ],
+          "verification": "Security testing, configuration scans and access reviews on a schedule",
+          "evidence": "Test and scan reports"
+        },
+        {
+          "control": "Backup and restore capability with tested recovery objectives",
+          "rules": [
+            "ENG-RL-010"
+          ],
+          "verification": "Restore drills",
+          "evidence": "Drill records"
+        },
+        {
+          "control": "Regular control-effectiveness testing (penetration tests, control audits)",
+          "rules": [
+            "ENG-TV-011",
+            "ENG-SEC-037"
+          ],
+          "verification": "Findings tracked to closure",
+          "evidence": "Test reports and remediation tracker"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "privacy-engineering",
+        "cryptography-engineering",
+        "identity-access-management",
+        "business-continuity"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "UKGDPR-33",
+      "name": "Breach notification to supervisory authority",
+      "provision": "Art. 33",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "a personal data breach occurs (confidentiality, integrity or availability)"
+      ],
+      "not_applicable_when": [
+        "breach is unlikely to result in a risk to individuals (the decision and facts must still be documented under Art. 33(5))"
+      ],
+      "obligation": "Notify the competent Information Commission (the ICO until 30 Sep 2026) without undue delay and where feasible within 72 hours of becoming aware, with reasons for any delay; information may be phased. Processors notify controllers without undue delay. Document every breach. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Detection and intake: security alerts, support tickets and processor notices route to a breach triage queue",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-RL-016"
+          ],
+          "verification": "Tabletop exercises measure time from detection to triage",
+          "evidence": "Exercise reports"
+        },
+        {
+          "control": "Severity triage rubric (data categories, volume, identifiability, likely consequences) deciding notify/no-notify and high-risk",
+          "rules": [],
+          "verification": "Sample triage decisions reviewed by DPO/counsel",
+          "evidence": "Triage records"
+        },
+        {
+          "control": "72-hour clock started at awareness with escalation timers; notification template with Art. 33(3) content",
+          "rules": [],
+          "verification": "Clock visible in incident tooling; drill shows template completion within 72h",
+          "evidence": "Incident timeline"
+        },
+        {
+          "control": "Breach register and evidence log for all breaches, including non-notified ones",
+          "rules": [],
+          "verification": "Register reviewed quarterly",
+          "evidence": "Breach register"
+        }
+      ],
+      "skills": [
+        "security-incident-response",
+        "privacy-engineering",
+        "incident-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-34",
+      "name": "Communication of breach to data subjects",
+      "provision": "Art. 34",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "breach likely to result in high risk to individuals"
+      ],
+      "not_applicable_when": [
+        "Art. 34(3): data rendered unintelligible (e.g. encrypted with uncompromised keys), subsequent measures remove the high risk, or individual contact would involve disproportionate effort (public communication instead)"
+      ],
+      "obligation": "Tell affected people without undue delay in clear language about the breach, likely consequences, measures taken and a contact point. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Affected-subject identification query from access logs and data inventory; contact pipeline with plain-language templates",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-SEC-039"
+          ],
+          "verification": "Drill identifies affected synthetic subjects and sends communications",
+          "evidence": "Drill record and template versions"
+        },
+        {
+          "control": "Encryption and key-compromise assessment to support Art. 34(3)(a) decisions",
+          "rules": [
+            "ENG-SEC-013"
+          ],
+          "verification": "Key-management logs reviewed during incident",
+          "evidence": "Key-compromise assessment"
+        }
+      ],
+      "skills": [
+        "security-incident-response",
+        "privacy-engineering",
+        "customer-support"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-44-49",
+      "name": "International transfers (UK)",
+      "provision": "UK GDPR Chapter V (as amended by DUAA s.85, Sch. 7)",
+      "status": "pending",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "personal data are transferred or made accessible outside the UK ('restricted transfer')"
+      ],
+      "not_applicable_when": [
+        "processing and access stay in the UK",
+        "transfer to a country covered by UK adequacy regulations (record reliance)"
+      ],
+      "obligation": "UK transfers rely on UK adequacy regulations, UK appropriate safeguards (the ICO's International Data Transfer Agreement, the UK Addendum to the EU SCCs, UK BCRs) or exceptions. Exporters using safeguards must be satisfied, acting reasonably and proportionately, that protection after transfer is 'not materially lower' than in the UK (the 'data protection test'; the ICO still calls the assessment a transfer risk assessment). EU SCCs alone do not cover UK transfers.",
+      "engineering_controls": [
+        {
+          "control": "Transfer register with separate UK mechanism field (adequacy regulation, IDTA, Addendum, UK BCR, exception)",
+          "rules": [],
+          "verification": "Reconcile with processor locations and cloud regions",
+          "evidence": "Transfer register"
+        },
+        {
+          "control": "UK transfer risk assessment recorded against the 'not materially lower' test",
+          "rules": [],
+          "verification": "Counsel review per transfer",
+          "evidence": "TRA documents and signed IDTA/Addendum"
+        },
+        {
+          "control": "Region pinning and egress controls as in the EU control set",
+          "rules": [
+            "ENG-SEC-034"
+          ],
+          "verification": "Policy tests",
+          "evidence": "Policy test results"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "legal-contract-management",
+        "vendor-management",
+        "cloud-security"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "ico-international-transfers-guidance"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true,
+      "status_note": "Inserted or substantially amended by the Data (Use and Access) Act 2025, which commences in stages by regulations. The commencement date could not be verified (legislation.gov.uk unavailable at authoring time); confirm before treating as in force."
+    },
+    {
+      "id": "UKGDPR-28-3",
+      "name": "Processor agreements",
+      "provision": "Art. 28(2)-(4), 28(3)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "a processor or sub-processor handles personal data on behalf of a controller"
+      ],
+      "not_applicable_when": [
+        "recipient is an independent controller (different agreement needed) or joint controller (Art. 26 arrangement)"
+      ],
+      "obligation": "Processing by a processor must be governed by a binding contract covering subject matter, duration, nature and purpose, data types, data subjects and the Art. 28(3)(a)-(h) terms (instructions, confidentiality, security, sub-processor authorisation, assistance with rights and Art. 32-36, deletion or return at end, audit). Sub-processors must carry the same obligations. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Vendor onboarding gate: no production data flow to a vendor until the DPA is signed and the vendor is in the processor register",
+          "rules": [],
+          "verification": "Egress/integration inventory reconciled with processor register",
+          "evidence": "Processor register and signed DPAs"
+        },
+        {
+          "control": "Contractual obligations mapped to technical integration: deletion/return at end of contract, breach notice channel, rights-assistance API",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Offboarding test confirms deletion certificate from vendor",
+          "evidence": "Deletion certificates"
+        }
+      ],
+      "skills": [
+        "legal-contract-management",
+        "vendor-management",
+        "procurement",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-37-39",
+      "name": "Data protection officer",
+      "provision": "Art. 37-39",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "public authority or body (except courts acting judicially), or core activities involve large-scale regular and systematic monitoring, or large-scale special-category or criminal-offence data",
+        "UK law requires a DPO in other cases"
+      ],
+      "not_applicable_when": [
+        "none of the Art. 37(1) conditions and no national requirement (voluntary appointment still brings the Art. 38-39 rules)"
+      ],
+      "obligation": "Designate a DPO where required, publish contact details and notify them to the authority; involve the DPO properly and in a timely manner, ensure independence and resources, and avoid conflicts of interest. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Applicability assessment documented (core activities, large scale, monitoring, sensitive data, national law)",
+          "rules": [],
+          "verification": "Re-assess on new products",
+          "evidence": "DPO applicability memo"
+        },
+        {
+          "control": "DPO involvement hooks: DPIA and breach workflows require DPO consultation step",
+          "rules": [],
+          "verification": "Workflow audit shows DPO consulted",
+          "evidence": "Workflow logs"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-27",
+      "name": "UK representative",
+      "provision": "UK GDPR Art. 27",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "controller or processor not established in the UK but in scope through targeting or monitoring"
+      ],
+      "not_applicable_when": [
+        "exemptions equivalent to EU Art. 27(2)",
+        "UK establishment exists"
+      ],
+      "obligation": "Designate a representative in the UK. An EU representative does not satisfy the UK requirement and vice versa. UK text not re-read on 2027-01-02.",
+      "engineering_controls": [
+        {
+          "control": "Separate UK representative appointment recorded and published in the notice",
+          "rules": [],
+          "verification": "Notice check",
+          "evidence": "Appointment letter"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-RETENTION",
+      "name": "Retention and deletion lifecycle",
+      "provision": "Art. 5(1)(e), 17, 30(1)(f)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)"
+      ],
+      "not_applicable_when": [
+        "no personal data processed"
+      ],
+      "obligation": "Derived requirement: combine storage limitation, erasure and record-keeping into an operated lifecycle so data are deleted or anonymised when purposes end, and erasure requests reach every copy. [Mirrors the EU provision as retained in UK law; UK consolidated text not re-read on 2027-01-02 because legislation.gov.uk was unavailable.]",
+      "engineering_controls": [
+        {
+          "control": "Single retention and deletion service used by all stores: TTL policies, deletion ledger, per-store adapters, legal-hold override with reason",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Monthly over-retention query and deletion-ledger reconciliation",
+          "evidence": "Reconciliation report"
+        },
+        {
+          "control": "Backups: immutable but time-bounded; document that erased data persist in backups only until expiry and are not restored into live systems without replaying deletions",
+          "rules": [
+            "ENG-RL-010",
+            "ENG-SEC-040"
+          ],
+          "verification": "Restore drill with ledger replay",
+          "evidence": "Drill evidence"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "storage-engineering",
+        "data-engineering"
+      ],
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKGDPR-COMPLAINTS",
+      "name": "Data protection complaints handled by controllers",
+      "provision": "DPA 2018 s.164A (inserted by DUAA s.103)",
+      "status": "pending",
+      "effective_date": "unknown",
+      "applies_when": [
+        "UK GDPR applies to the processing (see UKGDPR-03 and UKGDPR-02)",
+        "organisation is a controller"
+      ],
+      "not_applicable_when": [
+        "none; ICO guidance states there are no exemptions"
+      ],
+      "obligation": "Controllers must give people a way to complain about data protection infringements, acknowledge complaints within 30 days, respond without undue delay with appropriate enquiries and keep people informed, and tell them the outcome. Reported in force from 19 June 2026; that date was not verified from legislation.gov.uk.",
+      "engineering_controls": [
+        {
+          "control": "Complaint intake across channels (form, email, staff) routed to a tracked queue with 30-day acknowledgement timer and outcome record",
+          "rules": [],
+          "verification": "SLA dashboard; sample complaints for acknowledgement and outcome",
+          "evidence": "Complaint log"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "customer-support",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "uk-duaa-2025",
+        "uk-dpa-2018",
+        "ico-data-protection-complaints-guidance",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true,
+      "status_note": "Inserted or substantially amended by the Data (Use and Access) Act 2025, which commences in stages by regulations. The commencement date could not be verified (legislation.gov.uk unavailable at authoring time); confirm before treating as in force."
+    }
+  ]
+}

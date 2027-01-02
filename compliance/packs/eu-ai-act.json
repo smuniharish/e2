@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "framework": "eu-ai-act",
+  "title": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689) as amended by the AI Omnibus",
+  "status_note": "Entered into force 2024-08-01. Art. 113 as consolidated at 2026-07-27: general application 2026-08-02; Chapters I-II 2025-02-02 (new Art. 5 points from 2026-12-02); GPAI, governance and penalties 2025-08-02 (except Art. 101); high-risk Annex III 2027-12-02; Annex I 2028-08-02. The AI Omnibus is adopted and in force since 2026-07-27, not merely proposed. Verified from Commission sources 2027-01-02; EUR-Lex itself could not be fetched.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Is the output an 'AI system' or a 'general-purpose AI model' under the Regulation's definitions and Commission guidelines?",
+    "Is the organisation a provider, deployer, importer, distributor or product manufacturer for this system?",
+    "Is the system placed on the EU market, put into service in the EU, or is its output used in the EU?",
+    "Does any use match an Art. 5 prohibition?",
+    "Is the system in an Annex III area or a safety component of an Annex I product, and does an Art. 6(3) derogation apply?",
+    "Does it interact with people, generate synthetic content or perform emotion recognition/biometric categorisation (Art. 50)?",
+    "Is the organisation an SME or small mid-cap eligible for simplified obligations?"
+  ],
+  "requirements": [
+    {
+      "id": "AIA-ART5",
+      "name": "Prohibited AI practices",
+      "provision": "Art. 5",
+      "status": "in-force",
+      "effective_date": "2025-02-02",
+      "applies_when": [
+        "Any AI system placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "Uses outside the Regulation's scope under Art. 2"
+      ],
+      "obligation": "Certain practices are banned, including harmful manipulation, exploitation of vulnerabilities, social scoring, individual crime-risk prediction based on profiling, untargeted facial image scraping, emotion recognition in workplaces and education, sensitive biometric categorisation and (with exceptions) real-time remote biometric identification for law enforcement. The AI Omnibus adds a ban on systems generating non-consensual intimate content or CSAM, applicable from 2026-12-02.",
+      "engineering_controls": [
+        {
+          "control": "Screen every AI use case against the Art. 5 list at intake and record the outcome; stop any match",
+          "rules": [],
+          "verification": "AI use-case register review by governance",
+          "evidence": "Screening record per use case"
+        },
+        {
+          "control": "For generative systems, implement and test safeguards against producing non-consensual intimate imagery and CSAM",
+          "rules": [],
+          "verification": "Red-team evaluation with refusal-rate metrics",
+          "evidence": "Evaluation report"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "ml-engineering",
+        "llm-agent-security"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART4",
+      "name": "AI literacy",
+      "provision": "Art. 4 (as amended by the AI Omnibus)",
+      "status": "in-force",
+      "effective_date": "2025-02-02",
+      "applies_when": [
+        "An organisation provides or deploys AI systems"
+      ],
+      "not_applicable_when": [
+        "No AI systems are provided or deployed"
+      ],
+      "obligation": "Originally required providers and deployers to take measures to ensure sufficient AI literacy of staff; the Commission states the Omnibus simplified this and gave the Commission and Member States a stronger promotional role. The amended wording was not read in this review.",
+      "engineering_controls": [
+        {
+          "control": "Role-based training on capabilities, limits and risks of the AI systems staff operate; record completion",
+          "rules": [],
+          "verification": "Training records review",
+          "evidence": "Training completion records"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART6",
+      "name": "High-risk classification",
+      "provision": "Art. 6, Annex I, Annex III",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "A provider places an AI system on the EU market in an Annex III area (biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration, justice/democracy) or as a safety component/product under Annex I legislation"
+      ],
+      "not_applicable_when": [
+        "System falls outside Annex I and Annex III"
+      ],
+      "obligation": "Determine whether a system is high-risk. Annex III rules apply from 2027-12-02 and Annex I product rules from 2028-08-02 following the AI Omnibus (originally 2026-08-02 and 2027-08-02). A provider relying on the Art. 6(3) derogation must document the assessment.",
+      "engineering_controls": [
+        {
+          "control": "Classification worksheet per AI system covering intended purpose, Annex I/III mapping, Art. 6(3) derogation reasoning and profiling check; re-run on change of intended purpose",
+          "rules": [],
+          "verification": "Governance review and sign-off",
+          "evidence": "Signed classification record"
+        },
+        {
+          "control": "Maintain an AI system inventory with role (provider, deployer, importer, distributor) per system",
+          "rules": [],
+          "verification": "Quarterly inventory reconciliation with model registry and procurement",
+          "evidence": "Inventory"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "ml-engineering",
+        "mlops"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART9",
+      "name": "Risk management system",
+      "provision": "Art. 9",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "Providers of high-risk systems must run a documented, iterative risk management process across the lifecycle: identify and evaluate foreseeable risks including under foreseeable misuse, adopt mitigation measures and test the system.",
+      "engineering_controls": [
+        {
+          "control": "Lifecycle risk register per high-risk system linked to test cases and mitigations; update on retraining and post-market findings",
+          "rules": [],
+          "verification": "Review at each release gate",
+          "evidence": "Risk register and linked test results"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "governance-risk-compliance",
+        "testing-engineering"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "nist-ai-rmf"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART10",
+      "name": "Data and data governance",
+      "provision": "Art. 10",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "Training, validation and test data for high-risk systems must follow governance practices addressing relevance, representativeness, errors, completeness and bias examination and mitigation. The Omnibus allows processing of special categories of personal data for bias detection and correction under conditions.",
+      "engineering_controls": [
+        {
+          "control": "Datasheets per dataset recording provenance, collection, labelling, preprocessing, known gaps and representativeness analysis",
+          "rules": [],
+          "verification": "Data quality checks and bias metrics in the training pipeline",
+          "evidence": "Datasheets and pipeline reports"
+        },
+        {
+          "control": "Bias evaluation across relevant groups with thresholds and documented mitigation; strict access controls when special-category data is used",
+          "rules": [
+            "ENG-SEC-003"
+          ],
+          "verification": "Evaluation report review; access audit",
+          "evidence": "Bias report and access logs"
+        }
+      ],
+      "skills": [
+        "data-quality-engineering",
+        "ml-engineering",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART11",
+      "name": "Technical documentation",
+      "provision": "Art. 11, Annex IV",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "Prepare technical documentation before placing a high-risk system on the market and keep it up to date; simplified documentation is available to SMEs and, after the Omnibus, small mid-caps.",
+      "engineering_controls": [
+        {
+          "control": "Generate documentation from the model registry (architecture, data, metrics, versions) and keep it versioned with each release",
+          "rules": [
+            "ENG-DM-012"
+          ],
+          "verification": "Release gate checks documentation completeness",
+          "evidence": "Versioned technical file"
+        }
+      ],
+      "skills": [
+        "mlops",
+        "document-record-management"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART12",
+      "name": "Record-keeping (logging)",
+      "provision": "Art. 12",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "High-risk systems must technically allow automatic recording of events over their lifetime to support traceability, risk identification and post-market monitoring.",
+      "engineering_controls": [
+        {
+          "control": "Emit structured inference logs (timestamp, model version, input reference, output, confidence, human override) with retention aligned to legal requirements and privacy minimisation",
+          "rules": [
+            "ENG-RL-012",
+            "ENG-SEC-039",
+            "ENG-SEC-040"
+          ],
+          "verification": "Test that each decision path logs required fields; retention configuration check",
+          "evidence": "Log schema, samples and retention config"
+        }
+      ],
+      "skills": [
+        "observability-engineering",
+        "mlops",
+        "model-serving-inference"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART14",
+      "name": "Human oversight",
+      "provision": "Art. 14",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "High-risk systems must be designed so natural persons can effectively oversee them, understand limits, avoid automation bias, interpret output and decide not to use, override or stop the system.",
+      "engineering_controls": [
+        {
+          "control": "Oversight UI showing output, confidence and key factors, with override and stop controls; record every override",
+          "rules": [],
+          "verification": "Usability test with oversight staff; verify stop control halts processing",
+          "evidence": "Usability findings and override logs"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART15",
+      "name": "Accuracy, robustness and cybersecurity",
+      "provision": "Art. 15",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "High-risk systems must reach and declare appropriate accuracy levels and be resilient to errors, inconsistencies and attacks such as data poisoning, adversarial examples and model manipulation.",
+      "engineering_controls": [
+        {
+          "control": "Declared accuracy metrics with test-set provenance; regression gates on retraining",
+          "rules": [],
+          "verification": "Evaluation pipeline blocks release below thresholds",
+          "evidence": "Evaluation reports"
+        },
+        {
+          "control": "Threat model covering poisoning, evasion, model extraction and prompt injection; adversarial testing",
+          "rules": [
+            "ENG-SEC-006",
+            "ENG-SEC-035",
+            "ENG-TV-011"
+          ],
+          "verification": "Security test and red-team results",
+          "evidence": "Threat model and test report"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "security-testing",
+        "threat-modeling",
+        "llm-agent-security"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "owasp-llm-top10"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART26",
+      "name": "Deployer obligations for high-risk systems",
+      "provision": "Art. 26",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An organisation uses a high-risk AI system under its authority in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel",
+        "Purely personal non-professional use"
+      ],
+      "obligation": "Deployers must use systems per instructions, assign competent human oversight, monitor operation, keep automatically generated logs under their control and inform affected persons where required. Article text was not re-read in this review.",
+      "engineering_controls": [
+        {
+          "control": "Deployment checklist: instructions reviewed, oversight owners named, monitoring and log retention configured, affected-person notices in place",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Pre-go-live review",
+          "evidence": "Signed deployment checklist"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "mlops"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART50",
+      "name": "Transparency for certain AI systems",
+      "provision": "Art. 50",
+      "status": "in-force",
+      "effective_date": "2026-08-02",
+      "applies_when": [
+        "A system interacts directly with people, generates synthetic audio/image/video/text, performs emotion recognition or biometric categorisation, or produces deep fakes or public-interest text"
+      ],
+      "not_applicable_when": [
+        "Obvious AI interaction from a reasonable person's view (Art. 50(1))",
+        "Assistive editing that does not substantially alter input (Art. 50(2))",
+        "Human-reviewed text under editorial responsibility (Art. 50(4))"
+      ],
+      "obligation": "Tell people they are interacting with AI, mark synthetic outputs in machine-readable, detectable form, inform people exposed to emotion recognition/biometric categorisation, and disclose deep fakes and AI-generated public-interest text, at the latest at first interaction, in accessible form. Providers of generative systems placed on the market before 2026-08-02 have until 2026-12-02 to comply with Art. 50(2).",
+      "engineering_controls": [
+        {
+          "control": "Conversational UI discloses AI at session start; disclosure is accessible to screen readers",
+          "rules": [],
+          "verification": "UI test and accessibility check",
+          "evidence": "Test results"
+        },
+        {
+          "control": "Embed machine-readable provenance/watermark metadata in generated media and text where feasible; verify detection survives common transformations",
+          "rules": [],
+          "verification": "Robustness test of marking after compression/cropping",
+          "evidence": "Marking test report"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "frontend-engineering",
+        "accessibility-engineering"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART53",
+      "name": "Obligations for providers of general-purpose AI models",
+      "provision": "Art. 53",
+      "status": "in-force",
+      "effective_date": "2025-08-02",
+      "applies_when": [
+        "An organisation places a general-purpose AI model on the EU market"
+      ],
+      "not_applicable_when": [
+        "Organisation only integrates a third-party GPAI model into its own system without modifying it in a way that makes it a provider - confirm with Commission GPAI guidelines"
+      ],
+      "obligation": "GPAI model providers must keep technical documentation, give information to downstream providers, have a copyright compliance policy and publish a training-content summary using the Commission template. The GPAI Code of Practice is a voluntary route to demonstrate compliance.",
+      "engineering_controls": [
+        {
+          "control": "Model card and downstream integration documentation versioned per model release; published training-content summary",
+          "rules": [],
+          "verification": "Documentation completeness review per release",
+          "evidence": "Model documentation and published summary"
+        },
+        {
+          "control": "Honour text-and-data-mining opt-outs in crawlers and record data sources",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Crawler test against robots/opt-out signals",
+          "evidence": "Crawler configuration and logs"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "mlops",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART55",
+      "name": "GPAI models with systemic risk",
+      "provision": "Art. 55",
+      "status": "in-force",
+      "effective_date": "2025-08-02",
+      "applies_when": [
+        "A GPAI model is classified as having systemic risk"
+      ],
+      "not_applicable_when": [
+        "Model is not classified as systemic-risk"
+      ],
+      "obligation": "Providers must additionally evaluate models (including adversarial testing), assess and mitigate systemic risks, track and report serious incidents, and ensure adequate cybersecurity.",
+      "engineering_controls": [
+        {
+          "control": "Systemic-risk evaluation suite and red-teaming before release; incident tracking channel to the AI Office",
+          "rules": [],
+          "verification": "Evaluation and incident drill review",
+          "evidence": "Evaluation reports and incident log"
+        }
+      ],
+      "skills": [
+        "ml-engineering",
+        "llm-agent-security",
+        "security-incident-response"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "AIA-ART72-73",
+      "name": "Post-market monitoring and serious incident reporting",
+      "provision": "Art. 72, Art. 73",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-12-02",
+      "applies_when": [
+        "An AI system is high-risk under Art. 6(2)/Annex III (from 2027-12-02) or Art. 6(1)/Annex I (from 2028-08-02)",
+        "The system or its output is placed on the market, put into service or used in the EU"
+      ],
+      "not_applicable_when": [
+        "The system is not high-risk (including a documented Art. 6(3) derogation)",
+        "Excluded uses such as exclusively military/defence or pure scientific research and development - confirm scope with counsel"
+      ],
+      "obligation": "Providers of high-risk systems must run a post-market monitoring plan and report serious incidents to market surveillance authorities within the set deadlines (not re-read here).",
+      "engineering_controls": [
+        {
+          "control": "Production monitoring of performance drift, error rates and complaints feeding the risk register; incident classification with a reporting clock",
+          "rules": [
+            "ENG-RL-011",
+            "ENG-RL-016"
+          ],
+          "verification": "Drift alert test; incident drill",
+          "evidence": "Monitoring dashboards and drill report"
+        }
+      ],
+      "skills": [
+        "mlops",
+        "observability-engineering",
+        "incident-management"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    }
+  ]
+}

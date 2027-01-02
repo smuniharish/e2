@@ -56,6 +56,9 @@ Stop before further actions compound the problem. Preserve state and evidence, a
 ## Expected output
 A task-specific plan or deliverable; selected-skill trace; source/evidence record; assumptions and decision log; risk/approval boundaries; verification evidence; owners and next actions; limitations and unresolved questions.
 
+## Reference files
+- [Claim verification](references/claim-verification.md) - claim extraction, high-risk categories, red flags and a per-claim verification status table.
+
 ## Interaction with other skills
 This skill routes work to relevant disciplines. Use `engineering-foundations` for engineering-heavy work; use business, product, commercial, finance, people, operations and governance skills as applicable. Use `multi-agent-coordination` for complex independent workstreams. Use `engineering-decisions` for engineering tradeoffs and a transparent decision record for non-engineering tradeoffs.
 

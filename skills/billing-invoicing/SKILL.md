@@ -52,7 +52,7 @@ Signed contract or order with price, terms, billing frequency and start date; cu
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
 - **Must:** Keep invoicing separate from revenue recognition - recognise revenue when performance obligations are satisfied, allocating the transaction price on relative stand-alone selling prices where the framework requires it, and reconcile billings to revenue and contract balances.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Design billing controls - pre-bill review, numbering integrity, credit-note authority, segregation of pricing setup from billing and collections - and monitor that they operate.

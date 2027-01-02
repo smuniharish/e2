@@ -135,3 +135,9 @@ Asking "why" repeatedly can move from symptom to deeper causes, but:
 - Check for side effects on neighbouring metrics.
 - Record the final explanation, the evidence, the rejected hypotheses and what would have found it faster.
 - Add a test, alert or check that would detect recurrence.
+
+## 10. Staying on the real goal
+- **Goal-substitution guard**: write the original goal at the top of the working log. If you switch to an easier proxy (a narrower scope, a passing test instead of working behaviour, a workaround instead of a fix), say so explicitly in the report, with the reason and what remains of the original goal. Never present the proxy result as the original outcome.
+- **Progress standard**: classify each step's result as outcome progress (the goal metric moved), causal progress (a hypothesis was confirmed or eliminated with evidence) or directional progress (a signal suggests the direction but proves nothing). Only the first two count as progress in a status report.
+- **Stop local tweaking**: after two or three attempts that change details without producing outcome or causal progress, stop tweaking. Step back to the problem statement, the is/is-not grid or the issue tree, and choose a test that can discriminate between hypotheses.
+- **Feasibility tiers**: report honestly which tier the goal is in: achievable with the current approach; achievable with named extra resources, access or time; achievable only in reduced form (state the reduction); or not achievable with the evidence so far (state what would change that).

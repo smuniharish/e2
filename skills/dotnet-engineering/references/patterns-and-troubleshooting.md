@@ -80,3 +80,17 @@ Detailed GC configuration, async hazards and diagnostic procedures are in the re
 - Hangs and starvation: in `dotnet-dump analyze`, `threadpool`, `clrthreads`, `clrstack -all`, `syncblk` and `dumpasync` show blocked threads, held monitors and pending async state machines.
 - Crash dumps: `DOTNET_DbgEnableMiniDump=1` with `DOTNET_DbgMiniDumpType` and `DOTNET_DbgMiniDumpName` writes a dump on unhandled crashes.
 - In containers, the diagnostic tools need the process's diagnostic IPC socket in `/tmp`; share it with a sidecar or run the tools in the same container. Do not leave `DOTNET_EnableDiagnostics=0` set if you expect to diagnose.
+
+## Failure mode catalogue
+
+Each entry reads symptom -> cause -> fix.
+
+- Latency climbs under load while CPU is low -> sync-over-async (`.Result`, `.Wait()`) blocking thread-pool threads -> make the call chain async; confirm with thread-pool queue length and blocked stacks in a dump.
+- UI or legacy ASP.NET deadlock -> blocking on a task whose continuation needs the captured `SynchronizationContext` -> async all the way; `ConfigureAwait(false)` in libraries.
+- Socket exhaustion or stale DNS -> `new HttpClient()` per request, or a static client never refreshing connections -> `IHttpClientFactory` or `SocketsHttpHandler.PooledConnectionLifetime`.
+- `ObjectDisposedException` in background work -> scoped service (for example a `DbContext`) captured beyond its scope -> create a scope with `IServiceScopeFactory` inside the work item.
+- Gen2 and LOH grow steadily -> large buffers allocated per request or caches without bounds -> `ArrayPool<T>`, streaming, bounded `MemoryCache` with size limits.
+- Container OOM-killed although managed heap looks small -> native memory, many threads or a heap hard limit above the real budget -> compare working set with GC heap size, set `HeapHardLimitPercent`, inspect native allocations.
+- Native AOT app fails at run time with missing members -> reflection on types the trimmer removed -> source generators, `[DynamicallyAccessedMembers]`, fix every trim warning rather than suppressing.
+- `PlatformNotSupportedException` from `BinaryFormatter` after upgrading to .NET 9 or later -> implementation removed -> migrate the payload format.
+- Undefined behaviour with `ValueTask` -> awaited twice, awaited concurrently or `.Result` read before completion -> await once or call `AsTask()`.

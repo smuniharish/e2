@@ -128,7 +128,7 @@ Decision brief containing: strategic question and owner; fact base with sources 
 - `corporate-development` - inorganic options.
 
 ## Reference files
-- [Strategic analysis toolkit](references/strategic-analysis-toolkit.md) - scoring templates for industry forces, VRIN tests, value-chain cost drivers, scenario construction, and the coherence check.
+- [Strategic analysis toolkit](references/strategic-analysis-toolkit.md) - scoring templates for industry forces, VRIN tests, value-chain cost drivers, scenario construction, the coherence check, an OKR method and an external-shock transmission map.
 - [Option appraisal worked example](references/option-appraisal-worked-example.md) - longlist screening, discounted cash flow, optimism adjustment, sensitivity, switching values, the verification script and a decision record template.
 
 ## Agent conduct and safety

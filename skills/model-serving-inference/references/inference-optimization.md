@@ -59,7 +59,7 @@ A cheap proposer drafts tokens and the target model verifies them in one pass; s
 | Data parallelism (DP) | Whole replicas | Model fits; need more throughput | Memory per replica |
 | Expert parallelism (EP) | MoE experts across devices | Large mixture-of-experts models | Routing imbalance and all-to-all traffic |
 
-Rules of thumb from the vLLM documentation: use one device if the model fits; use TP within a node; across nodes set TP to the devices per node and PP to the number of nodes; the number of attention heads must be divisible by the TP size, otherwise consider PP; without a fast interconnect, compare TP and PP empirically.
+Rules of thumb from the vLLM documentation: use one device if the model fits; use TP within a node; across nodes set TP to the devices per node and PP to the number of nodes; the TP size must be compatible with the model's attention-head layout (check the engine's error messages and documentation), otherwise consider PP; without a fast interconnect, compare TP and PP empirically.
 
 ## 6. Measurement method
 
@@ -93,7 +93,7 @@ Rules of thumb from the vLLM documentation: use one device if the model fits; us
 
 ## 9. Version notes
 
-Verified 2026-12-27:
+Verified 2026-12-27 (engine comparison re-checked 2027-01-02 in [Inference engine selection](inference-engine-selection.md)):
 
 - vLLM latest release v0.36.0 (2026-12-25), https://github.com/vllm-project/vllm/releases. Stable documentation: https://docs.vllm.ai/en/stable/; the `latest` documentation tracks the developer preview.
 - Quantisation formats and hardware matrix, including the activation-quantisation fallback warning and `VLLM_STRICT_QUANT_SCHEME`, and the TorchAO integration marked deprecated in the developer-preview docs: https://docs.vllm.ai/en/latest/features/quantization/.
@@ -103,6 +103,6 @@ Verified 2026-12-27:
 
 ## 10. Limitations
 
-- Only vLLM is named because its facts were verified for this review; other engines (for example TensorRT-LLM, SGLang, llama.cpp, Text Generation Inference) have different feature sets and must be checked against their own documentation.
+- Sections 1 to 6 use vLLM as the worked example; other engines differ. The engine comparison, selection criteria and engine benchmark method are in [Inference engine selection](inference-engine-selection.md).
 - Gains are workload and hardware specific; no figure here substitutes for measurement.
 - Training-time compression (distillation, quantisation-aware training) is covered in [Model export and compression](model-export-compression.md).

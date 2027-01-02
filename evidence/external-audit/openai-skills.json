@@ -58,7 +58,391 @@
       "skills/.system/plugin-creator/LICENSE.txt",
       "skills/.system/skill-creator/LICENSE.txt",
       "skills/.system/skill-installer/LICENSE.txt"
-    ]
+    ],
+    "preliminary_assessment": {
+      "date": "2027-01-02",
+      "method": "AI-assisted text comparison of each nested licence file fetched at the recorded commit against standard licence texts; not legal advice and not a substitute for the required human review",
+      "counts": {
+        "low": 38,
+        "medium": 8
+      },
+      "files": [
+        {
+          "path": "skills/.curated/aspnet-core/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/aspnet-core/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/chatgpt-apps/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/chatgpt-apps/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/cli-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/cli-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/cloudflare-deploy/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/cloudflare-deploy/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/define-goal/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/define-goal/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/figma-code-connect-components/LICENSE.TXT",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-code-connect-components/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma-create-design-system-rules/LICENSE.TXT",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-create-design-system-rules/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma-create-new-file/LICENSE.TXT",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-create-new-file/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma-generate-design/LICENSE.TXT",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-generate-design/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma-generate-library/LICENSE.TXT",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-generate-library/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma-implement-design/LICENSE.txt",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-implement-design/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma-use/LICENSE.TXT",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma-use/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/figma/LICENSE.txt",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "skills/.curated/figma/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "skills/.curated/gh-address-comments/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/gh-address-comments/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/gh-fix-ci/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/gh-fix-ci/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/hatch-pet/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/hatch-pet/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/jupyter-notebook/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/jupyter-notebook/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/linear/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/linear/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/migrate-to-codex/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/migrate-to-codex/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/netlify-deploy/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/netlify-deploy/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/notion-knowledge-capture/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "skills/.curated/notion-knowledge-capture/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/notion-meeting-intelligence/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "skills/.curated/notion-meeting-intelligence/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/notion-research-documentation/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "skills/.curated/notion-research-documentation/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/notion-spec-to-implementation/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "skills/.curated/notion-spec-to-implementation/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/openai-docs/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/openai-docs/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/pdf/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/pdf/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/playwright-interactive/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; Copyright (c) Microsoft Corporation; accompanied by NOTICE.txt)",
+          "governs": "skills/.curated/playwright-interactive/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [
+            "skills/.curated/playwright-interactive/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. Affected records used concepts only: skills/.curated/playwright-interactive/SKILL.md [integrated] -> testing-engineering."
+        },
+        {
+          "path": "skills/.curated/playwright-interactive/NOTICE.txt",
+          "licence": "NOTICE (not a licence grant): reused Playwright icon assets attributed to Microsoft playwright-cli, Apache-2.0 (see sibling LICENSE.txt)",
+          "governs": "skills/.curated/playwright-interactive/ (notice accompanies the licence for this directory)",
+          "risk": "low",
+          "records_informed": [
+            "skills/.curated/playwright-interactive/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. NOTICE-file preservation duty applies only to redistribution of the Work, which E2 does not do. Affected records used concepts only: skills/.curated/playwright-interactive/SKILL.md [integrated] -> testing-engineering."
+        },
+        {
+          "path": "skills/.curated/playwright/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; Copyright (c) Microsoft Corporation; accompanied by NOTICE.txt)",
+          "governs": "skills/.curated/playwright/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/playwright/NOTICE.txt",
+          "licence": "NOTICE (not a licence grant): skill derived from microsoft/playwright-cli skills/playwright-cli/SKILL.md, Apache-2.0, with listed modifications",
+          "governs": "skills/.curated/playwright/ (notice accompanies the licence for this directory)",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. NOTICE-file preservation duty applies only to redistribution, which E2 does not do."
+        },
+        {
+          "path": "skills/.curated/render-deploy/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/render-deploy/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/screenshot/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/screenshot/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/security-best-practices/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/security-best-practices/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/security-ownership-map/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/security-ownership-map/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/security-threat-model/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/security-threat-model/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [
+            "skills/.curated/security-threat-model/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. Affected records used concepts only: skills/.curated/security-threat-model/SKILL.md [covered-by-existing] -> threat-modeling."
+        },
+        {
+          "path": "skills/.curated/sentry/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/sentry/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/speech/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/speech/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/transcribe/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/transcribe/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/vercel-deploy/LICENSE.txt",
+          "licence": "MIT (Copyright (c) 2026 Vercel)",
+          "governs": "skills/.curated/vercel-deploy/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/winui-app/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/winui-app/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.curated/yeet/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.curated/yeet/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.system/imagegen/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.system/imagegen/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.system/openai-docs/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.system/openai-docs/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.system/plugin-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.system/plugin-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.system/skill-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.system/skill-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/.system/skill-installer/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/.system/skill-installer/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        }
+      ]
+    }
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -77,29 +461,21 @@
       "capability": "Guides ASP.NET Core app-model selection, implementation, testing, security, and version upgrades.",
       "depth": "content",
       "e2_skills": [
-        "dotnet-engineering",
-        "backend-engineering",
-        "api-engineering"
+        "dotnet-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Framework-specific decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR, and gRPC, plus framework upgrade guidance.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Framework-specific decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR, and gRPC, plus framework upgrade guidance.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/aspnet-core/SKILL.md at 49f948faa925; compared with E2 skills dotnet-engineering, backend-engineering, api-engineering",
-      "priority": "P3",
-      "why_it_matters": "Framework choice errors in ASP.NET Core are costly to reverse.",
-      "acceptance_criteria": [
-        "dotnet-engineering adds decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR and gRPC",
-        "Upgrade guidance is version-checked",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Decision paths for Blazor, Razor Pages, MVC, Minimal APIs, SignalR and gRPC; upgrade steps checked against the .NET 10 to 11 migration guide.",
+      "e2_references": [
+        "skills/dotnet-engineering/references/aspnet-app-models.md",
+        "skills/dotnet-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "dotnet-engineering",
+      "evidence": "Content inspection: read skills/.curated/aspnet-core/SKILL.md at 49f948faa925; compared with E2 skills dotnet-engineering, backend-engineering, api-engineering; Integration review 2027-01-02: Read Learn: choose an ASP.NET Core web UI, SignalR introduction (transports), gRPC supported platforms (gRPC-Web), migrate from .NET 10 to .NET 11. aspnet-app-models.md sections 1 and 3. Validators pass.",
+      "related_e2_skills": [
         "backend-engineering",
         "api-engineering"
-      ],
-      "owner_role": ".NET platform lead"
+      ]
     },
     {
       "path": "skills/.curated/chatgpt-apps/SKILL.md",
@@ -124,33 +500,23 @@
       "capability": "Designs and packages durable, composable command-line tools from APIs, SDKs, specifications, or existing workflows.",
       "depth": "content",
       "e2_skills": [
-        "software-design",
-        "api-engineering",
-        "rust-engineering",
-        "typescript-engineering",
-        "python-engineering"
+        "software-design"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Reusable CLI contracts for stable JSON, discovery and ID resolution, dry-run writes, safe authentication, installation outside a repo, and cross-directory smoke tests.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Reusable CLI contracts for stable JSON, discovery and ID resolution, dry-run writes, safe authentication, installation outside a repo, and cross-directory smoke tests.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/cli-creator/SKILL.md at 49f948faa925; compared with E2 skills software-design, api-engineering, rust-engineering, typescript-engineering, python-engineering",
-      "priority": "P3",
-      "why_it_matters": "Composable CLIs need stable contracts for scripting and agents.",
-      "acceptance_criteria": [
-        "software-design adds a CLI contract: stable JSON, dry-run writes and safe authentication",
-        "Cross-directory smoke tests are required",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Section 2 CLI contracts: conventions, stable versioned JSON, discovery and ID resolution, dry-run writes and confirmation, safe authentication, working-directory independence and cross-directory smoke tests.",
+      "e2_references": [
+        "skills/software-design/references/mistake-proofing-and-cli-contracts.md",
+        "skills/software-design/SKILL.md"
       ],
-      "dependencies": [
-        "software-design",
+      "evidence": "Content inspection: read skills/.curated/cli-creator/SKILL.md at 49f948faa925; compared with E2 skills software-design, api-engineering, rust-engineering, typescript-engineering, python-engineering; Integration review 2027-01-02: POSIX XBD chapter 12 utility conventions, GNU Coding Standards (command-line interfaces), CWE-214 and clig.dev (no secrets in flags, --json output) read.",
+      "related_e2_skills": [
         "api-engineering",
         "rust-engineering",
         "typescript-engineering",
         "python-engineering"
-      ],
-      "owner_role": "Developer experience lead"
+      ]
     },
     {
       "path": "skills/.curated/cloudflare-deploy/SKILL.md",
@@ -363,27 +729,20 @@
       "capability": "Creates reproducible experiment or tutorial notebooks and validates their structure and execution.",
       "depth": "content",
       "e2_skills": [
-        "python-engineering",
-        "data-analytics"
+        "python-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Notebook-specific scaffolding, safe targeted edits, focused runnable cells, top-to-bottom execution, and clear reporting when execution is unavailable.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Notebook-specific scaffolding, safe targeted edits, focused runnable cells, top-to-bottom execution, and clear reporting when execution is unavailable.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/jupyter-notebook/SKILL.md at 49f948faa925; compared with E2 skills python-engineering, data-analytics",
-      "priority": "P3",
-      "why_it_matters": "Notebooks are often not reproducible top to bottom.",
-      "acceptance_criteria": [
-        "python-engineering or data-analytics adds notebook scaffolding and targeted-edit guidance",
-        "Notebooks run top to bottom or report why not",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Notebook scaffolding, targeted cell edits and fresh-kernel top-to-bottom runs with reporting added to python-engineering.",
+      "e2_references": [
+        "skills/python-engineering/references/notebooks-and-docstrings.md",
+        "skills/python-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "python-engineering",
+      "evidence": "Content inspection: read skills/.curated/jupyter-notebook/SKILL.md at 49f948faa925; compared with E2 skills python-engineering, data-analytics; Integration review 2027-01-02: Read nbclient client docs, nbconvert execute API and usage, nbformat format description. notebooks-and-docstrings.md sections 2-4; the scaffold and edit scripts were run with nbformat and the notebook executed with jupyter nbconvert --execute in a scratch virtual environment.",
+      "related_e2_skills": [
         "data-analytics"
-      ],
-      "owner_role": "Data science lead"
+      ]
     },
     {
       "path": "skills/.curated/linear/SKILL.md",
@@ -520,21 +879,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "PDF-specific extraction and generation tool selection plus render-and-inspect checks for clipping, spacing, tables, and glyphs.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: PDF-specific extraction and generation tool selection plus render-and-inspect checks for clipping, spacing, tables, and glyphs.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/pdf/SKILL.md at 49f948faa925; compared with E2 skills document-record-management",
-      "priority": "P3",
-      "why_it_matters": "PDF output defects are only visible when rendered.",
-      "acceptance_criteria": [
-        "document-record-management adds PDF tool selection guidance",
-        "Render-and-inspect checks cover clipping, tables and glyphs",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added a tool-neutral reference: DOCX package validation and tracked-change integrity; PDF extraction, tables, OCR, forms, merge/split, metadata, protection and generation as an approach table (record 2 tool selection is covered at approach level, not by product); render-and-inspect before delivery covering clipping, tables, glyphs and spacing.",
+      "e2_references": [
+        "skills/document-record-management/references/office-and-pdf-document-handling.md",
+        "skills/document-record-management/SKILL.md"
       ],
-      "dependencies": [
-        "document-record-management"
-      ],
-      "owner_role": "Document management lead"
+      "evidence": "Content inspection: read skills/.curated/pdf/SKILL.md at 49f948faa925; compared with E2 skills document-record-management; Integration review 2027-01-02: Read ECMA-376 landing page (parts, OPC), PDF Association ISO 32000-2 and ISO 14289-1 pages, W3C WCAG 2.2 PDF techniques index (PDF1-PDF9, PDF7 OCR). Content written in own words; no vendor tool named."
     },
     {
       "path": "skills/.curated/playwright-interactive/SKILL.md",
@@ -564,22 +915,16 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "CLI-oriented Playwright automation with refreshed DOM references, interaction troubleshooting, artifact handling, and an explicit preference not to substitute test specs.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: CLI-oriented Playwright automation with refreshed DOM references, interaction troubleshooting, artifact handling, and an explicit preference not to substitute test specs.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/playwright/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering",
-      "priority": "P3",
-      "why_it_matters": "Interactive browser automation needs fresh element references to be reliable.",
-      "acceptance_criteria": [
-        "testing-engineering adds CLI-driven browser automation guidance with refreshed references",
-        "Artifacts are captured and reported",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "covered-by-existing",
+      "rationale": "Tool-neutral browser automation loop already requires re-reading rendered state before acting, role-based locators, artifact capture and reporting; CLI-specific reference refresh commands are vendor-specific and intentionally not added.",
+      "e2_references": [
+        "skills/testing-engineering/references/browser-qa-evidence.md"
       ],
-      "dependencies": [
-        "testing-engineering",
-        "frontend-engineering"
-      ],
-      "owner_role": "Quality engineering lead"
+      "evidence": "Content inspection: read skills/.curated/playwright/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering; Integration review 2027-01-02: Re-read browser-qa-evidence.md.",
+      "e2_sections": [
+        "skills/testing-engineering/references/browser-qa-evidence.md#The loop",
+        "skills/testing-engineering/references/browser-qa-evidence.md#Reporting"
+      ]
     },
     {
       "path": "skills/.curated/render-deploy/SKILL.md",
@@ -609,9 +954,9 @@
       "existing_coverage": "partial",
       "missing_coverage": "Cross-platform desktop capture selection, permission preflight, app/window/region targeting, and explicit output-path reporting.",
       "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Cross-platform desktop capture selection, permission preflight, app/window/region targeting, and explicit output-path reporting.",
+      "rationale": "Desktop screen capture selection and OS permission preflight are platform tooling (macOS screen-recording permission, Windows/Linux capture APIs), not a technology-agnostic testing practice; output-path reporting is already required by browser-qa-evidence.md Reporting.",
       "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/screenshot/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering",
+      "evidence": "Content inspection: read skills/.curated/screenshot/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering; Integration review 2027-01-02: Reviewed scope against browser-qa-evidence.md.",
       "priority": "P3",
       "why_it_matters": "Screenshot capture needs permission checks and explicit output paths.",
       "acceptance_criteria": [
@@ -631,29 +976,21 @@
       "capability": "Selects language- and framework-specific security references and applies them to secure coding or requested reviews.",
       "depth": "content",
       "e2_skills": [
-        "secure-code-review",
-        "security-engineering",
-        "web-application-security"
+        "secure-code-review"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Explicit supported-language scope, reference selection by stack, and prioritization of critical issues during passive code changes.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Explicit supported-language scope, reference selection by stack, and prioritization of critical issues during passive code changes.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/security-best-practices/SKILL.md at 49f948faa925; compared with E2 skills secure-code-review, security-engineering, web-application-security",
-      "priority": "P2",
-      "why_it_matters": "Stack-specific security guidance catches issues generic rules miss.",
-      "acceptance_criteria": [
-        "secure-code-review adds reference selection by language and framework",
-        "Critical issues are prioritised during passive code changes",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Finding chaining via feature handoffs, limit analysis, shared object/tenant/session/time-window checks, removal of non-essential links, separate chain rating with part ratings kept, unproven links as needs-validation hypotheses; stack-based reference selection with declared scope; surfacing critical issues found during unrelated changes.",
+      "e2_references": [
+        "skills/secure-code-review/references/finding-chains-and-stack-references.md",
+        "skills/secure-code-review/SKILL.md"
       ],
-      "dependencies": [
-        "secure-code-review",
+      "evidence": "Content inspection: read skills/.curated/security-best-practices/SKILL.md at 49f948faa925; compared with E2 skills secure-code-review, security-engineering, web-application-security; Integration review 2027-01-02: Read FIRST CVSS v3.1 and v4.0 User Guides 'Vulnerability Chaining' (analyst lists distinct vulnerabilities and chained score; combine least-restrictive exploitability with most-impactful impact; not a formal metric). Read the OWASP Cheat Sheet Series index for framework-specific sheets.",
+      "related_e2_skills": [
         "security-engineering",
         "web-application-security"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "skills/.curated/security-ownership-map/SKILL.md",
@@ -661,27 +998,20 @@
       "capability": "Analyzes repository history to map code maintainers, sensitive ownership, bus factor, and co-change clusters.",
       "depth": "content",
       "e2_skills": [
-        "vulnerability-management",
-        "software-supply-chain-security"
+        "vulnerability-management"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Git-history-derived ownership topology, sensitive-path weighting, co-change clustering, bounded graph queries, and orphaned-code reporting.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Git-history-derived ownership topology, sensitive-path weighting, co-change clustering, bounded graph queries, and orphaned-code reporting.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview, Requirements, Workflow, Quick start, Sensitivity rules, Output artifacts, LLM query helper, Basic security queries, Summary format, Graph persistence, Notes. E2 check: skills/vulnerability-management/SKILL.md; skills/software-supply-chain-security/SKILL.md.",
-      "priority": "P3",
-      "why_it_matters": "Orphaned sensitive code is a security risk.",
-      "acceptance_criteria": [
-        "vulnerability-management adds a git-history ownership map with sensitive-path weighting",
-        "Orphaned code is reported with owners to assign",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Section 4: history-based ownership map with sensitive-path weighting and orphaned-code report with proposed owners.",
+      "e2_references": [
+        "skills/vulnerability-management/references/vex-advisories-ownership.md",
+        "skills/vulnerability-management/SKILL.md"
       ],
-      "dependencies": [
-        "vulnerability-management",
+      "evidence": "Read full body: Overview, Requirements, Workflow, Quick start, Sensitivity rules, Output artifacts, LLM query helper, Basic security queries, Summary format, Graph persistence, Notes. E2 check: skills/vulnerability-management/SKILL.md; skills/software-supply-chain-security/SKILL.md.; Integration review 2027-01-02: ['bird-2011-dont-touch-my-code']",
+      "related_e2_skills": [
         "software-supply-chain-security"
-      ],
-      "owner_role": "Security lead"
+      ]
     },
     {
       "path": "skills/.curated/security-threat-model/SKILL.md",
@@ -779,21 +1109,12 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "WinUI-specific packaging choices, stock-control-first design, adaptive layouts, setup readiness checks, and objective app-launch verification.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: WinUI-specific packaging choices, stock-control-first design, adaptive layouts, setup readiness checks, and objective app-launch verification.",
-      "e2_references": [],
-      "evidence": "Read full body: Required Flow, Common Routes, Environment Rules, Reference Rules. E2 check: planned dotnet-engineering target; skills/frontend-engineering/SKILL.md; skills/accessibility-engineering/SKILL.md.",
-      "priority": "P3",
-      "why_it_matters": "WinUI apps need packaging and launch verification guidance.",
-      "acceptance_criteria": [
-        "dotnet-engineering adds WinUI packaging and adaptive layout guidance",
-        "App launch is verified objectively",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "WinUI packaging models and adaptive layout with AdaptiveTrigger; objective, scripted launch verification procedure.",
+      "e2_references": [
+        "skills/dotnet-engineering/references/desktop-and-mobile-ui.md"
       ],
-      "dependencies": [
-        "dotnet-engineering"
-      ],
-      "owner_role": ".NET platform lead"
+      "evidence": "Read full body: Required Flow, Common Routes, Environment Rules, Reference Rules. E2 check: planned dotnet-engineering target; skills/frontend-engineering/SKILL.md; skills/accessibility-engineering/SKILL.md.; Integration review 2027-01-02: Read Learn: Windows app packaging overview and packaging models (package identity, external location), XAML responsive layouts (VisualStateManager, AdaptiveTrigger). desktop-and-mobile-ui.md section 3 including 'Verifying the app launches'. The procedure was not executed: no WinUI app was built in this environment."
     },
     {
       "path": "skills/.curated/yeet/SKILL.md",

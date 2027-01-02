@@ -130,3 +130,36 @@ Symptom: product page p75 LCP 4.3 s on mobile, desktop fine.
 Trace: TTFB 0.6 s, load delay 1.9 s, load duration 1.2 s, render delay 0.6 s. The hero image was a CSS background set by a client component after hydration.
 Fix: render the hero as `<img>` in server HTML with `srcset`, `sizes`, `fetchpriority="high"` and explicit dimensions; convert to AVIF at three widths.
 Result in lab (same throttling, median of 5 runs): load delay 0.1 s, duration 0.5 s, LCP 1.9 s. Confirm in field data over the next 28-day window before closing.
+
+## 10. Anti-pattern catalogue
+
+Each entry has a stable ID for review comments and tickets, the vital it mainly affects, how to detect it and the fix. Severity is not fixed per entry: assign it from the measured effect on the affected route at p75 (field data where available, otherwise a throttled lab run on the target device class).
+
+| Severity | Rule |
+|---|---|
+| S1 | The anti-pattern pushes a vital into the poor band (LCP over 4.0 s, INP over 500 ms, CLS over 0.25). Block release of the change or fix first. |
+| S2 | The anti-pattern pushes a vital out of the good band (LCP over 2.5 s, INP over 200 ms, CLS over 0.1). Fix before release unless the owner accepts it. |
+| S3 | Measurable regression while the vital stays good, or budget (bundle size, TBT) exceeded. Fix in the normal backlog. |
+| S4 | No measured effect yet; hygiene finding that is likely to regress a vital as the page grows. |
+
+| ID | Anti-pattern | Vital | Detection | Fix |
+|---|---|---|---|---|
+| LCP-01 | LCP image lazy-loaded | LCP | LCP element has `loading="lazy"`; trace shows late request start | Remove lazy loading from above-the-fold images; add `fetchpriority="high"` |
+| LCP-02 | LCP resource discovered late (CSS background, injected by script, client-rendered) | LCP | Large resource load delay in the LCP breakdown; image absent from initial HTML | Put the image in server HTML as `<img>`; preload only if it cannot be in HTML |
+| LCP-03 | Oversized or unoptimised hero image | LCP | Long load duration; transferred bytes much larger than rendered size | Responsive `srcset` and `sizes`, modern formats, CDN resizing |
+| LCP-04 | Main content rendered only on the client | LCP | Empty or skeleton HTML in view-source; LCP after hydration | Server-render or statically generate the main content |
+| LCP-05 | Render-blocking scripts or large CSS in `<head>` | LCP | Render delay dominates; blocking resources listed in the trace | `defer` or `async` scripts, inline critical CSS, load the rest later |
+| LCP-06 | Slow or uncached document response, redirect chains | LCP | TTFB dominates the breakdown; server timing | Cache at the edge, stream HTML, remove redirects, fix slow data access |
+| INP-01 | Long task in an event handler | INP | Trace shows a long processing phase for the interaction; long animation frame entries attribute the script | Do only the visible update before the next paint, yield (`scheduler.yield()` where supported, else `setTimeout`), move work to a Web Worker |
+| INP-02 | Main thread busy during interaction (hydration, third-party scripts, timers) | INP | Large input delay; long tasks overlapping the interaction | Reduce and defer client JavaScript, split hydration, delay non-critical third parties |
+| INP-03 | State update re-renders a large tree | INP | Framework profiler shows broad re-renders; long processing | Narrow state scope, selectors, memoise on evidence, mark non-urgent updates as transitions |
+| INP-04 | Layout thrashing (interleaved DOM reads and writes) | INP | Forced reflow warnings in the trace | Batch reads before writes; avoid layout reads in loops |
+| INP-05 | Very large DOM or unvirtualised long lists | INP | High element count; long style and layout in presentation delay | Virtualise lists, paginate, `content-visibility: auto` for off-screen sections |
+| CLS-01 | Media and embeds without reserved space | CLS | Layout shift entries point at images, iframes or ad slots | `width` and `height` attributes or `aspect-ratio`; fixed-size ad slots |
+| CLS-02 | Content injected above existing content after load | CLS | Shift sources are banners, consent bars or late data inserted at the top | Reserve space, insert below the viewport, or use overlays |
+| CLS-03 | Web font swap with different metrics | CLS | Shift coincides with font load | Preload key fonts, size-adjusted fallbacks, `font-display: optional` where acceptable |
+| CLS-04 | Animating layout properties | CLS | Shifts during animations; layout in every frame | Animate `transform` and `opacity` only |
+| ALL-01 | Whole-library imports and duplicate dependencies | LCP, INP | Bundle analyser shows large or duplicated modules on the route | Import specific modules, dedupe, split heavy features with dynamic `import()` |
+| ALL-02 | Third-party script loaded synchronously or without an owner | LCP, INP | Script inventory; third-party main-thread time in the trace | Remove unused scripts, load with `async`/`defer` or after load, assign an owner and budget |
+
+Detection should end with a number: record the vital, percentile, device class and the before value, and re-measure with the same settings after the fix.

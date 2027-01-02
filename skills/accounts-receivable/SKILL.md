@@ -59,7 +59,7 @@ Do not treat issuing an invoice as proof that revenue was earned. Use no coerciv
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
 - **Must:** Measure the loss allowance on receivables from expected credit losses that reflect past experience, current conditions and reasonable, supportable forecasts; where the framework is IFRS-based, trade receivables without a significant financing component carry lifetime expected losses, and a provision matrix is an acceptable practical method.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.

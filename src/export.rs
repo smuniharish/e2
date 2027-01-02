@@ -227,6 +227,26 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
                 println!("INSTALLED guidance -> {}", guidance.display());
             }
         }
+        // The entry points route through SELECTION.md, so ship the catalogue beside the skills.
+        for file in ["SELECTION.md", "README.md"] {
+            let catalogue = dest.join(file);
+            if is_symlink(&catalogue) {
+                return Err(format!(
+                    "refusing to replace symlink target: {}",
+                    catalogue.display()
+                ));
+            }
+            if catalogue.exists() && !opts.overwrite_guidance {
+                println!(
+                    "SKIP existing catalogue (preserved): {}",
+                    catalogue.display()
+                );
+            } else {
+                fs::copy(skills_root.join(file), &catalogue)
+                    .map_err(|e| format!("cannot install skills/{file}: {e}"))?;
+                println!("INSTALLED catalogue -> {}", catalogue.display());
+            }
+        }
     }
 
     println!(

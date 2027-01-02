@@ -119,3 +119,24 @@ Choosing an activation definition:
 - Which milestones slipped and why (provider, customer, product, data)?
 - Which defects escaped to hypercare, and which test would have caught them?
 - What should change in the playbook, product or sales qualification?
+
+## 9. Self-serve setup friction audit
+
+For product-led (self-serve) onboarding, walk the setup path as a new user in each main use case and record every step.
+
+| Step | Friction type | Evidence (drop-off, time, support tickets, session recordings) | Disposition |
+|---|---|---|---|
+| e.g. company size field | field asked before value | 18% abandon on this screen | Defer |
+
+Friction types: a field or question; a context switch (leave the product to find information, check email, install something, ask a colleague); a wait state (approval, verification, data import, provisioning).
+
+Dispositions:
+- **Cut:** not needed for the user or the business now. Know why every question is asked; if nobody can say, cut it.
+- **Defer:** needed later; ask at the moment it becomes relevant.
+- **Default:** pre-fill a sensible value the user can change; use sample data so empty states show what the product looks like in use, clearly marked and easy to remove.
+- **Assist:** keep it, but add help, an import, an integration or a human offer at that step.
+
+Related practices:
+- **Branch by use case** only when use cases need different first actions; ask one clear question early and route, with a way to switch.
+- **Lifecycle messaging by behaviour:** triggered by what the user has or has not done; suppress any nudge for an action already completed; at most one onboarding message per day per user across email and in-app, with in-app preferred while the user is active.
+- **Validate against retention.** Treat each change as an experiment: compare activation and the retention measure already used to validate the activation definition (§6) with a holdout or before-and-after design of sufficient size. A change that lifts setup completion but not retention is not a win.

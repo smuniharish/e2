@@ -68,6 +68,7 @@ Covers framing, option generation, gating, scoring, risk evaluation, uncertainty
 - **Must:** Identify, analyse and evaluate the risks of each option against explicit criteria and risk appetite, and record the chosen treatment, owner and residual risk.
 - **Should:** Evaluate options against prioritised quality-attribute scenarios and name the sensitivity points, trade-off points, risks and non-risks the analysis reveals.
 - **Should:** Review consequential decisions across operational excellence, security, reliability, performance efficiency, cost and sustainability, and record which concerns were accepted as trade-offs.
+- **Consider:** For ambiguous or non-trivial work, stop at a checkpoint before building: state the problem and constraints, present two or three viable options with their trade-offs, recommend one with the reason, and proceed only after the decision owner approves; record the approval.
 - **Consider:** Record each architecturally significant decision as a short, numbered record with context, decision, status and consequences, and keep superseded records rather than rewriting them.
 - **Consider:** Run a pre-mortem before committing: assume the decision has failed, have participants explain the failure independently, and turn credible stories into mitigations or a different choice.
 

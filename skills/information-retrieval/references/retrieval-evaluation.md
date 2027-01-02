@@ -131,3 +131,4 @@ def paired_bootstrap(a, b, iters=10000, seed=7):
 - [ ] Metric definitions (gain function, threshold, k) stated in the report.
 - [ ] Paired confidence intervals reported; slice results shown; worst regressions inspected.
 - [ ] Corpus snapshot, index parameters and model versions recorded with the results.
+- [ ] Raw embedding similarity scores, if reported, are interpreted against an unrelated-pair floor from the same model and corpus, never compared across models directly (see the embedding similarity analysis section of the `natural-language-processing` evaluation metrics reference).

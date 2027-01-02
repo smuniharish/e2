@@ -109,3 +109,14 @@ commit -> build (once) -> digest D -> sign + provenance + SBOM
 - [ ] Signature verification checks identity and issuer; enforced at admission.
 - [ ] Same digest promoted through all environments.
 - [ ] Break-glass and key or identity compromise procedures documented and rehearsed.
+
+## 8. Distribution content audit
+
+Before release, confirm the package contains exactly what was intended, by identity rather than by totals (a correct count can hide one missing and one extra item).
+
+1. **Intended set:** list items from source (for example every module, skill, plugin or asset directory declared in the repository), each with a stable identity (name and path, or ID).
+2. **Manifest set:** the items the release manifest or package metadata declares.
+3. **Observed set:** the items the consumer would actually discover, obtained by unpacking the built artefact and running the same discovery or loading logic a consumer uses.
+4. **Reconcile** the three sets by identity and report: intended but missing; present but not intended; declared but not discoverable; discoverable but not declared.
+5. **Flag content that should never ship:** templates and examples left in discovery paths, nested archives, backup or temporary files, duplicates (the same identity twice, or the same content under two names), files that fail to parse, secrets and local configuration.
+6. **Gate:** any mismatch or flagged item fails the release job; allowed exceptions are listed in a reviewed file with a reason. Keep the reconciliation report with the release evidence.

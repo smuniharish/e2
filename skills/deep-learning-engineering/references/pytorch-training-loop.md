@@ -179,6 +179,46 @@ optimizer = torch.optim.AdamW(
 
 The warmup-then-cosine schedule is the `lr_lambda` inside `train` above; step it once per optimiser step.
 
+## Memory, profiling and launch snippets
+Activation checkpointing for a block (recompute in backward to save memory):
+```python
+from torch.utils.checkpoint import checkpoint
+def forward(self, x):
+    for block in self.blocks:
+        x = checkpoint(block, x, use_reentrant=False)
+    return self.head(x)
+```
+
+Peak-memory measurement for batch sizing:
+```python
+torch.cuda.reset_peak_memory_stats()
+loss = train_step(batch)
+print(torch.cuda.max_memory_allocated() / 2**30, "GiB peak tensors")
+print(torch.cuda.memory_summary(abbreviated=True))
+```
+
+Profiling a few steps:
+```python
+from torch.profiler import profile, schedule, ProfilerActivity, tensorboard_trace_handler
+with profile(
+    activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
+    schedule=schedule(wait=1, warmup=1, active=3, repeat=1),
+    on_trace_ready=tensorboard_trace_handler("./prof"),
+    record_shapes=True, profile_memory=True,
+) as prof:
+    for step, batch in enumerate(train_loader):
+        train_step(batch)
+        prof.step()
+        if step >= 6:
+            break
+print(prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=15))
+```
+
+Distributed launch (single node, 4 GPUs):
+```bash
+torchrun --standalone --nproc_per_node=4 train.py --config cfg.yaml
+```
+
 ## Unit tests worth having
 ```python
 def test_gradients_flow(model, batch):

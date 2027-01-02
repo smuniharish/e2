@@ -118,23 +118,6 @@ function label(s: PaymentState): string {
 }
 ```
 
-### Branded identifiers
-```ts
-declare const brand: unique symbol;
-type Brand<T, B extends string> = T & { readonly [brand]: B };
-
-type UserId = Brand<string, "UserId">;
-type OrderId = Brand<string, "OrderId">;
-
-function toUserId(raw: string): UserId {
-  if (!/^usr_[a-z0-9]{12}$/.test(raw)) throw new Error("Invalid user id");
-  return raw as UserId; // the only place the assertion is allowed
-}
-
-declare function getOrder(id: OrderId): Promise<unknown>;
-// getOrder(toUserId("usr_abcdefabcdef")); // compile error: UserId is not OrderId
-```
-
 ### Parse at the boundary (schema library with inference)
 ```ts
 import { z } from "zod";
@@ -157,57 +140,6 @@ export function parseCreateOrder(body: unknown):
 ```
 Object schemas strip unknown keys by default in this library; use a strict mode if unknown keys should be rejected. Verify API details against the installed version.
 
-### Generic constraint deriving types from data
-```ts
-function pluck<T, K extends keyof T>(items: readonly T[], key: K): T[K][] {
-  return items.map((i) => i[key]);
-}
-
-const routes = {
-  home: "/",
-  order: "/orders/:id",
-} as const satisfies Record<string, `/${string}`>;
-type RouteName = keyof typeof routes; // "home" | "order"
-```
-`satisfies` checks the value against a type without widening it, so literal types are preserved.
-
-### Bounded concurrency with cancellation
-```ts
-export async function mapLimit<T, R>(
-  items: readonly T[],
-  limit: number,
-  fn: (item: T, signal: AbortSignal) => Promise<R>,
-  signal?: AbortSignal,
-): Promise<R[]> {
-  signal?.throwIfAborted();
-  const results = new Array<R>(items.length);
-  const controller = new AbortController();
-  const onAbort = () => controller.abort(signal?.reason);
-  signal?.addEventListener("abort", onAbort, { once: true });
-  let next = 0;
-  async function worker(): Promise<void> {
-    while (next < items.length) {
-      controller.signal.throwIfAborted();
-      const i = next++;
-      results[i] = await fn(items[i] as T, controller.signal);
-    }
-  }
-  try {
-    await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-    return results;
-  } catch (e) {
-    controller.abort(e); // stop remaining workers on first failure
-    throw e;
-  } finally {
-    signal?.removeEventListener("abort", onAbort);
-  }
-}
-
-// Usage with an overall timeout:
-// await mapLimit(urls, 8, (u, s) => fetch(u, { signal: s }).then((r) => r.text()), AbortSignal.timeout(30_000));
-```
-JavaScript is single-threaded, so `next++` between awaits is race-free.
-
 ### No floating promises
 ```ts
 // Incorrect: rejection is unhandled and the caller cannot know completion
@@ -219,7 +151,7 @@ void backgroundQueue.add(() => saveAudit(event)); // queue handles and logs reje
 ```
 Enable the type-aware lint rules that flag floating and misused promises.
 
-Detailed compiler options, module interop and type-level testing are in the reference file.
+Branded identifiers, a generic constraint deriving types from data (`pluck`, `satisfies`) and bounded concurrency with cancellation (`mapLimit`) are in [Compiler, modules and type patterns](references/compiler-modules-and-type-patterns.md#10-more-implementation-patterns), with compiler options, module interop and type-level testing.
 
 ## Verification and acceptance
 - `tsc --noEmit` (or `tsc -b`) passes in CI with `strict` and the agreed additional flags; no new `any`, `@ts-ignore` or unexplained `as`/`!` in the diff.

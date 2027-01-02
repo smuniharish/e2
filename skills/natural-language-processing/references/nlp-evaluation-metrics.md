@@ -103,6 +103,15 @@ For model A versus B, bootstrap the difference on identical resamples; a 95 perc
 5. **Pretraining contamination**: for public benchmarks, check long n-gram overlap (for example 13-gram) between test items and any accessible pretraining or fine-tuning corpora; prefer private, recently created or time-split evaluation sets for decisions.
 6. **Label leakage**: features or metadata that encode the label (ticket queue name in the text, annotator notes).
 
+## Embedding similarity analysis
+Raw cosine similarities from neural encoders are hard to interpret: many models produce anisotropic embeddings that occupy a narrow cone, so even unrelated texts score well above zero, and the level differs by model, layer and domain.
+
+1. **Unrelated-pair floor.** Alongside every reported similarity, report the distribution of cosine for unrelated pairs drawn from the same corpus, model, layer and preprocessing (random pairs, or pairs known to differ). Interpret a score only relative to that floor, for example as the gap above its mean or as a percentile of it.
+2. **Anisotropy measure.** Report the mean cosine between random pairs (the floor mean) as a simple anisotropy measure; optionally add the share of variance explained by the top principal components. A high value means absolute thresholds will not transfer.
+3. **Centring.** If you centre vectors (subtract the mean, optionally remove a few dominant principal directions, then renormalise), estimate the mean and directions from a sample of the same domain and split you analyse, not from another corpus, and fit them on training or reference data only so test items do not leak into the transform. Report results with and without centring.
+4. **Cross-model comparison.** Cosine values from different models, layers or dimensions are not on a common scale. Compare models by rank-based or task outcomes on the same pairs (Spearman correlation with human judgments, retrieval metrics), or by a representation-similarity index such as centred kernel alignment; align spaces explicitly (for example an orthogonal mapping fitted on held-out anchor pairs) before comparing individual vectors.
+5. **Spread and minimum detectable effect.** Report the standard deviation or interquartile range of similarities in each group, the number of pairs, and a bootstrap interval for any difference between groups. Before claiming a difference, compute the smallest difference the sample can detect at the chosen power and significance level; a difference below it is inconclusive, not absent.
+
 ## Reporting template
 | Item | Value |
 |---|---|

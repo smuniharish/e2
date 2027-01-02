@@ -149,3 +149,34 @@ code and configuration changes roll back by redeploying the previous artifact or
 
 - `GET /livez` -> 200 if the process can still make progress (event loop or worker pool responsive). No dependency checks: a database outage must not restart every instance.
 - `GET /readyz` -> 200 only when startup is complete, the process is not draining, and critical dependencies are reachable (cached check, short timeout). 503 during drain.
+
+## Service boundaries
+
+| Signal | Prefer modular monolith | Prefer separate service |
+|---|---|---|
+| Team size and ownership | One or few teams share the code | Independent teams need independent release cadence |
+| Consistency needs | Cross-entity transactions are common | Bounded context with its own data and few cross-boundary invariants |
+| Scaling profile | Uniform load | One component has very different scaling, runtime or isolation needs |
+| Operational maturity | Limited tracing, deployment automation, on-call | Mature CI/CD, tracing and service ownership in place |
+
+A distributed monolith (services that deploy together and share a database) has the costs of both and the benefits of neither.
+
+## Failure mode catalogue
+
+Each entry reads symptom -> cause -> fix.
+
+- Duplicate charges or emails after a client retry -> non-idempotent POST with side effects -> idempotency key table or unique business key.
+- Event published for a rolled-back transaction, or never published -> dual write -> transactional outbox.
+- Consumer stuck on one message forever -> no attempt limit or DLQ -> bounded retries with backoff, then dead-letter.
+- Message processed twice concurrently -> visibility timeout shorter than processing time -> extend the lease with heartbeats or shorten the work; keep the handler idempotent anyway.
+- Pool exhaustion and cascading latency -> slow query or network call held inside a transaction, or pool too small for concurrency -> move calls out of transactions, add an acquisition timeout, size the pool.
+- Request threads hang during a dependency incident -> missing timeouts -> timeouts on connect, read, pool acquire and statement.
+- Retry storm -> retries at several layers without jitter or budget -> single retry layer, jitter, retry budget, honour Retry-After.
+- Cross-tenant data leak -> query missing a tenant filter, or cache key without tenant -> centralised scoping, row-level security, tenant in cache keys, negative tests.
+- Deep OFFSET pages time out -> every skipped row is scanned -> keyset pagination.
+- Instances restarted during a database outage -> liveness checks dependencies -> dependency checks only in readiness.
+- 502s on every deploy -> process exits on SIGTERM before the load balancer deregisters it -> fail readiness, wait, drain, then exit.
+
+## Retry decision
+
+Retry only when the operation is idempotent (or protected by an idempotency key), the error is transient (timeouts, 503, 429 with Retry-After, connection reset) and the remaining deadline allows it. Retry at one layer only to avoid multiplicative amplification.

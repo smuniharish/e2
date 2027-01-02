@@ -1,0 +1,583 @@
+{
+  "schema_version": 1,
+  "framework": "pci-dss",
+  "title": "PCI DSS v4.0.1 engineering pack",
+  "status_note": "Summarised in E2's own words; requirement numbers refer to PCI DSS v4.0.1. The standard PDF returned 403, so numbering is from the PCI SSC blog posts fetched plus prior knowledge; future-dated items were effective 31 Mar 2025. 'in-force' means the current version is active, not that it binds you: obligation arises from card brand/acquirer agreements.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Do any of our systems store, process or transmit PAN or sensitive authentication data?",
+    "Could any of our systems, scripts or staff affect the security of a CDE (including a web page that redirects to or iframes a payment page)?",
+    "Which validation method does our acquirer or the payment brands require (ROC, which SAQ)?",
+    "Which requirements are managed by third-party service providers, and do we hold their current AOCs?"
+  ],
+  "requirements": [
+    {
+      "id": "PCI-SCOPE",
+      "name": "Define and confirm PCI DSS scope",
+      "provision": "Scope section; Req. 12.5.2 (12.5.2.1 service providers)",
+      "status": "in-force",
+      "effective_date": "2024-03-31",
+      "applies_when": [
+        "any entity in the card payment chain"
+      ],
+      "not_applicable_when": [
+        "no cardholder data and no ability to affect a CDE (record the reasoning)"
+      ],
+      "obligation": "Identify every location and flow of account data and every system that is in, connected to, or can affect the CDE; use segmentation to shrink scope and re-confirm scope at least annually (service providers more often and after significant change).",
+      "engineering_controls": [
+        {
+          "control": "Maintain a data-flow diagram and asset inventory of CDE and connected-to systems, including cloud and ephemeral workloads",
+          "rules": [
+            "ENG-DM-002"
+          ],
+          "verification": "Trace each payment path end to end; compare inventory with cloud APIs",
+          "evidence": "Versioned data-flow diagram, inventory export, annual scope confirmation record"
+        },
+        {
+          "control": "Enforce segmentation between CDE and other networks with deny-by-default rules and test it",
+          "rules": [
+            "ENG-SEC-034",
+            "ENG-SEC-005"
+          ],
+          "verification": "Segmentation penetration test from out-of-scope segments",
+          "evidence": "Segmentation test report"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "networking-engineering",
+        "threat-modeling"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-scoping-guidance"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "PCI-SAQ-A",
+      "name": "SAQ A eligibility and residual obligations for outsourced e-commerce",
+      "provision": "SAQ A (Jan 2025 revision) eligibility criteria; Req. 6.4.3, 11.6.1, 12.3.1 in the standard",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "merchant fully outsources account data functions to PCI DSS compliant third parties (redirect or embedded iframe payment page)"
+      ],
+      "not_applicable_when": [
+        "merchant's own page captures or handles card data (SAQ A-EP or D applies)",
+        "acquirer requires a different validation method"
+      ],
+      "obligation": "SAQ A no longer lists 6.4.3 and 11.6.1; instead the merchant must confirm its site is not susceptible to script attacks that could affect its e-commerce systems. The underlying DSS requirements are not removed, quarterly ASV scans of the merchant site still apply, and eligibility must be justified.",
+      "engineering_controls": [
+        {
+          "control": "Document why the site is not susceptible to script attacks affecting the payment flow (e.g. CSP restricting script sources, SRI, hosted page isolation, or TPSP-provided script protection)",
+          "rules": [
+            "ENG-SEC-026",
+            "ENG-SEC-023",
+            "ENG-SEC-041"
+          ],
+          "verification": "Review with the acquirer/QSA; test CSP and iframe embedding",
+          "evidence": "Eligibility rationale, CSP policy, TPSP AOC covering script protection"
+        },
+        {
+          "control": "Run quarterly external ASV scans of the merchant web server hosting the redirect/iframe",
+          "rules": [
+            "ENG-SEC-037"
+          ],
+          "verification": "Check four passing scans per year",
+          "evidence": "ASV scan reports"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "web-application-security",
+        "vendor-management"
+      ],
+      "sources": [
+        "pci-ssc-saq-a-2025-update",
+        "pci-ssc-saq-v4-changes"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "PCI-3-SAD",
+      "name": "Do not retain sensitive authentication data and minimise stored account data",
+      "provision": "Req. 3.2.1, 3.3.1",
+      "status": "in-force",
+      "effective_date": "2024-03-31",
+      "applies_when": [
+        "account data is stored anywhere, including logs, queues, backups and analytics"
+      ],
+      "not_applicable_when": [
+        "no account data is ever stored (tokenised by provider before reaching your systems)"
+      ],
+      "obligation": "Keep account data only as long as a documented business need requires and purge it on schedule; never keep full track, card verification codes or PIN data after authorisation.",
+      "engineering_controls": [
+        {
+          "control": "Tokenise PAN at the earliest point and keep raw PAN out of application databases",
+          "rules": [
+            "ENG-SEC-039",
+            "ENG-SEC-040"
+          ],
+          "verification": "Data discovery scans for PAN patterns across stores and logs",
+          "evidence": "Discovery scan results, tokenisation design"
+        },
+        {
+          "control": "Scrub CVV/track/PIN fields from request logging and error reporting",
+          "rules": [
+            "ENG-RL-012",
+            "ENG-SEC-027",
+            "ENG-SEC-028",
+            "ENG-SEC-039"
+          ],
+          "verification": "Unit tests asserting redaction; log sampling",
+          "evidence": "Redaction tests, log review record"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "privacy-engineering",
+        "data-engineering"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "PCI-3-PAN",
+      "name": "Render stored PAN unreadable and manage keys",
+      "provision": "Req. 3.5.1 (3.5.1.1 keyed hashes), 3.6, 3.7",
+      "status": "in-force",
+      "effective_date": "2024-03-31",
+      "applies_when": [
+        "PAN is stored"
+      ],
+      "not_applicable_when": [
+        "PAN is never stored"
+      ],
+      "obligation": "Stored PAN must be unreadable (strong cryptography, truncation, tokenisation or keyed cryptographic hashes). Keys need documented generation, distribution, storage, rotation and retirement with split responsibilities. Keyed-hash provisions were future-dated to 31 Mar 2025.",
+      "engineering_controls": [
+        {
+          "control": "Encrypt or keyed-hash PAN fields with keys held in an HSM or managed KMS, never in code or config",
+          "rules": [
+            "ENG-SEC-012",
+            "ENG-SEC-013",
+            "ENG-SEC-011"
+          ],
+          "verification": "Secret scanning; KMS policy review",
+          "evidence": "KMS key policies, crypto design doc"
+        },
+        {
+          "control": "Automate key rotation and record cryptoperiods",
+          "rules": [
+            "ENG-SEC-013"
+          ],
+          "verification": "Inspect rotation logs",
+          "evidence": "Key lifecycle records"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "cryptography-engineering",
+        "secrets-management"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-v4-0-1-announcement"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "PCI-4-TRANSIT",
+      "name": "Strong cryptography for PAN over open public networks",
+      "provision": "Req. 4.2.1, 4.2.1.1",
+      "status": "in-force",
+      "effective_date": "2024-03-31",
+      "applies_when": [
+        "PAN is transmitted over open, public networks"
+      ],
+      "not_applicable_when": [
+        "PAN never traverses your systems or public networks under your control"
+      ],
+      "obligation": "Protect PAN in transit with strong, current protocols and trusted, valid certificates, and keep an inventory of trusted keys and certificates (inventory was future-dated).",
+      "engineering_controls": [
+        {
+          "control": "Enforce modern TLS with certificate validation on every hop carrying PAN, including internal service calls crossing untrusted networks",
+          "rules": [
+            "ENG-SEC-038"
+          ],
+          "verification": "TLS configuration scans; certificate expiry monitoring",
+          "evidence": "Scan output, certificate inventory"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "cryptography-engineering",
+        "networking-engineering"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-6-SDLC",
+      "name": "Secure development and vulnerability management for in-scope software",
+      "provision": "Req. 6.2.x, 6.3.1-6.3.3, 6.5.x",
+      "status": "in-force",
+      "effective_date": "2024-03-31",
+      "applies_when": [
+        "bespoke or custom software in or affecting the CDE"
+      ],
+      "not_applicable_when": [
+        "only validated third-party payment software is used and no in-house code affects the CDE"
+      ],
+      "obligation": "Develop in-scope software securely, train developers, review custom code before release, prevent common attack classes, keep an inventory of bespoke/custom software and third-party components, rank vulnerabilities and install critical patches within one month (v4.0.1 reverted the 30-day rule to critical only), and control changes.",
+      "engineering_controls": [
+        {
+          "control": "Mandatory security-focused code review and SAST on every change to in-scope code",
+          "rules": [
+            "ENG-SEC-037"
+          ],
+          "verification": "CI gate evidence; reviewer independence",
+          "evidence": "PR review records, SAST reports"
+        },
+        {
+          "control": "Maintain an SBOM/component inventory and track CVEs against it",
+          "rules": [
+            "ENG-SEC-024",
+            "ENG-SEC-025"
+          ],
+          "verification": "Diff SBOM with deployed artefacts",
+          "evidence": "SBOM, vulnerability tickets with SLA"
+        },
+        {
+          "control": "Change control with approval, testing and rollback for CDE changes",
+          "rules": [
+            "ENG-RL-010"
+          ],
+          "verification": "Sample changes for approvals and test evidence",
+          "evidence": "Change records"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "secure-code-review",
+        "software-supply-chain-security",
+        "vulnerability-management"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-v4-0-1-announcement"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-6-4-2",
+      "name": "Automated protection for public-facing web applications",
+      "provision": "Req. 6.4.1, 6.4.2",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "public-facing web applications in or affecting the CDE"
+      ],
+      "not_applicable_when": [
+        "no public-facing web application is in scope"
+      ],
+      "obligation": "Protect public-facing web apps against known attacks; an automated technical solution that detects and prevents web attacks (e.g. WAF) became mandatory on 31 Mar 2025.",
+      "engineering_controls": [
+        {
+          "control": "Deploy a WAF in blocking mode with alerting and keep rules current",
+          "rules": [],
+          "verification": "Attack simulation against staging",
+          "evidence": "WAF config, alert samples"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "web-application-security"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-6-4-3",
+      "name": "Manage payment page scripts",
+      "provision": "Req. 6.4.3",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "a payment page (including the parent page hosting an iframe) loads scripts in the consumer's browser"
+      ],
+      "not_applicable_when": [
+        "validated under the Jan 2025 SAQ A with documented eligibility (confirm with acquirer)"
+      ],
+      "obligation": "Every script on the payment page must be authorised, its integrity assured, and listed in an inventory with a written justification.",
+      "engineering_controls": [
+        {
+          "control": "Inventory payment-page scripts with owner and business justification; block unlisted scripts via CSP",
+          "rules": [
+            "ENG-SEC-026"
+          ],
+          "verification": "Compare CSP and inventory with scripts observed in browser",
+          "evidence": "Script inventory, CSP, approval records"
+        },
+        {
+          "control": "Use Subresource Integrity or hash-based CSP for static scripts",
+          "rules": [
+            "ENG-SEC-025"
+          ],
+          "verification": "Automated check that SRI/hashes match",
+          "evidence": "CI check output"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "web-application-security",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-ecommerce-guidance",
+        "pci-ssc-saq-a-2025-update"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "PCI-8-MFA",
+      "name": "Strong authentication and MFA for all CDE access",
+      "provision": "Req. 8.3.x, 8.4.2, 8.4.3, 8.6.x",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "users or administrators access CDE components"
+      ],
+      "not_applicable_when": [
+        "no human or non-console access to the CDE exists"
+      ],
+      "obligation": "Use unique IDs, strong authentication factors and MFA for all non-console access into the CDE and all remote network access; accounts authenticated only with phishing-resistant factors are exempt from the all-access MFA note (v4.0.1). Manage system/application accounts and their credentials.",
+      "engineering_controls": [
+        {
+          "control": "Enforce phishing-resistant MFA (FIDO2/WebAuthn) via the IdP for all CDE access paths",
+          "rules": [
+            "ENG-SEC-008"
+          ],
+          "verification": "Attempt access without MFA; review IdP policy",
+          "evidence": "IdP policy export, test record"
+        },
+        {
+          "control": "Vault and rotate service-account secrets; forbid hard-coded credentials",
+          "rules": [
+            "ENG-SEC-011"
+          ],
+          "verification": "Secret scanning in CI",
+          "evidence": "Vault audit logs, scan results"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "identity-access-management",
+        "secrets-management"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-v4-0-1-announcement"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-10-LOG",
+      "name": "Audit logging and automated log review",
+      "provision": "Req. 10.2.x, 10.3.x, 10.4.1.1, 10.7.x",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "any CDE or connected system"
+      ],
+      "not_applicable_when": [
+        "none in scope"
+      ],
+      "obligation": "Log user and administrator actions and security events on in-scope components, protect logs from tampering, retain them, review them with automated mechanisms, and detect and respond to failures of critical security controls.",
+      "engineering_controls": [
+        {
+          "control": "Centralise immutable logs with retention meeting the requirement and alert on defined events",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-RL-012",
+            "ENG-SEC-040"
+          ],
+          "verification": "Query for required event types; tamper test",
+          "evidence": "SIEM rules, retention config"
+        },
+        {
+          "control": "Alert when logging, AV, IDS or other critical controls stop working",
+          "rules": [
+            "ENG-RL-016"
+          ],
+          "verification": "Disable a control in test and confirm alert",
+          "evidence": "Alert test record"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "observability-engineering",
+        "security-incident-response"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-11-TEST",
+      "name": "Vulnerability scanning and penetration testing",
+      "provision": "Req. 11.3.1.x, 11.3.2, 11.4.x",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "in-scope systems"
+      ],
+      "not_applicable_when": [
+        "none in scope"
+      ],
+      "obligation": "Run internal scans (authenticated from 31 Mar 2025) and quarterly external ASV scans, remediate per risk ranking, and perform annual and post-change penetration testing including segmentation checks.",
+      "engineering_controls": [
+        {
+          "control": "Schedule authenticated internal scans and quarterly ASV scans; track findings to closure",
+          "rules": [
+            "ENG-SEC-037"
+          ],
+          "verification": "Scan schedule and rescans",
+          "evidence": "Scan reports, remediation tickets"
+        },
+        {
+          "control": "Annual application and network penetration test with methodology",
+          "rules": [
+            "ENG-TV-011"
+          ],
+          "verification": "Review scope vs inventory",
+          "evidence": "Pen test report"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "security-testing",
+        "vulnerability-management"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-11-6-1",
+      "name": "Detect unauthorised changes to payment pages",
+      "provision": "Req. 11.6.1 (frequency via 12.3.1 TRA)",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "payment pages are served to consumer browsers from your environment or parent page"
+      ],
+      "not_applicable_when": [
+        "validated under Jan 2025 SAQ A with documented eligibility (confirm with acquirer)"
+      ],
+      "obligation": "Detect unauthorised modification of security-impacting HTTP headers and payment page script contents as received by the browser, alert staff, and run the check at least weekly or at a frequency set by a targeted risk analysis.",
+      "engineering_controls": [
+        {
+          "control": "Deploy browser-side or synthetic monitoring comparing served scripts and headers to an approved baseline",
+          "rules": [
+            "ENG-SEC-026",
+            "ENG-RL-016"
+          ],
+          "verification": "Inject a benign change in staging and confirm alert",
+          "evidence": "Monitoring config, alert test"
+        },
+        {
+          "control": "Document the targeted risk analysis if not running weekly",
+          "rules": [],
+          "verification": "Review TRA",
+          "evidence": "TRA document"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "web-application-security",
+        "observability-engineering"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-ecommerce-guidance"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "PCI-12-TPSP",
+      "name": "Risk analyses, service provider management and incident response",
+      "provision": "Req. 12.3.1, 12.8.x, 12.10.x (12.10.7)",
+      "status": "in-force",
+      "effective_date": "2025-03-31",
+      "applies_when": [
+        "any entity under PCI DSS"
+      ],
+      "not_applicable_when": [
+        "not applicable only if PCI DSS itself does not apply"
+      ],
+      "obligation": "Perform targeted risk analyses where requirements allow flexible frequency; keep a list of third-party service providers, written agreements on which requirements each manages, and monitor their compliance status; maintain and test an incident response plan, including handling PAN found where it should not be.",
+      "engineering_controls": [
+        {
+          "control": "Maintain a TPSP responsibility matrix and collect current AOCs annually",
+          "rules": [],
+          "verification": "Check AOC dates and coverage",
+          "evidence": "Responsibility matrix, AOCs"
+        },
+        {
+          "control": "Incident runbook for suspected compromise and unexpected PAN discovery, exercised yearly",
+          "rules": [
+            "ENG-DM-005"
+          ],
+          "verification": "Tabletop exercise",
+          "evidence": "Exercise report"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "vendor-management",
+        "incident-management"
+      ],
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-saq-a-2025-update"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    }
+  ]
+}

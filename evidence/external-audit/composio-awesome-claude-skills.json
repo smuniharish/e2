@@ -25,7 +25,121 @@
       "slack-gif-creator/LICENSE.txt",
       "theme-factory/LICENSE.txt",
       "webapp-testing/LICENSE.txt"
-    ]
+    ],
+    "preliminary_assessment": {
+      "date": "2027-01-02",
+      "method": "AI-assisted text comparison of each nested licence file fetched at the recorded commit against standard licence texts; not legal advice and not a substitute for the required human review",
+      "counts": {
+        "low": 9,
+        "medium": 4
+      },
+      "files": [
+        {
+          "path": "artifacts-builder/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "artifacts-builder/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "brand-guidelines/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "brand-guidelines/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "canvas-design/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "canvas-design/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "document-skills/docx/LICENSE.txt",
+          "licence": "Proprietary: '(c) 2025 Anthropic, PBC. All rights reserved.' Use governed by Anthropic Consumer/Commercial Terms plus additional restrictions (no extraction/retention outside the Services, no reproduction, no derivative works, no distribution, no reverse engineering; viewing conveys no licence). Not an SPDX licence.",
+          "governs": "document-skills/docx/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Proprietary/source-available terms. No E2 record marked integrated or covered-by-existing was informed by this directory. Terms purport to bar derivative works and retention outside Anthropic's Services; whether mere reading-for-ideas by E2 is restricted is unclear ? FLAG for human review. Do not use these folders as a source; Apache-2.0 successors exist in anthropics/skills at the audited commit (skills/docx|pdf|pptx|xlsx)."
+        },
+        {
+          "path": "document-skills/pdf/LICENSE.txt",
+          "licence": "Proprietary: '(c) 2025 Anthropic, PBC. All rights reserved.' Use governed by Anthropic Consumer/Commercial Terms plus additional restrictions (no extraction/retention outside the Services, no reproduction, no derivative works, no distribution, no reverse engineering; viewing conveys no licence). Not an SPDX licence.",
+          "governs": "document-skills/pdf/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Proprietary/source-available terms. No E2 record marked integrated or covered-by-existing was informed by this directory. Terms purport to bar derivative works and retention outside Anthropic's Services; whether mere reading-for-ideas by E2 is restricted is unclear ? FLAG for human review. Do not use these folders as a source; Apache-2.0 successors exist in anthropics/skills at the audited commit (skills/docx|pdf|pptx|xlsx)."
+        },
+        {
+          "path": "document-skills/pptx/LICENSE.txt",
+          "licence": "Proprietary: '(c) 2025 Anthropic, PBC. All rights reserved.' Use governed by Anthropic Consumer/Commercial Terms plus additional restrictions (no extraction/retention outside the Services, no reproduction, no derivative works, no distribution, no reverse engineering; viewing conveys no licence). Not an SPDX licence.",
+          "governs": "document-skills/pptx/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Proprietary/source-available terms. No E2 record marked integrated or covered-by-existing was informed by this directory. Terms purport to bar derivative works and retention outside Anthropic's Services; whether mere reading-for-ideas by E2 is restricted is unclear ? FLAG for human review. Do not use these folders as a source; Apache-2.0 successors exist in anthropics/skills at the audited commit (skills/docx|pdf|pptx|xlsx)."
+        },
+        {
+          "path": "document-skills/xlsx/LICENSE.txt",
+          "licence": "Proprietary: '(c) 2025 Anthropic, PBC. All rights reserved.' Use governed by Anthropic Consumer/Commercial Terms plus additional restrictions (no extraction/retention outside the Services, no reproduction, no derivative works, no distribution, no reverse engineering; viewing conveys no licence). Not an SPDX licence.",
+          "governs": "document-skills/xlsx/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Proprietary/source-available terms. No E2 record marked integrated or covered-by-existing was informed by this directory. Terms purport to bar derivative works and retention outside Anthropic's Services; whether mere reading-for-ideas by E2 is restricted is unclear ? FLAG for human review. Do not use these folders as a source; Apache-2.0 successors exist in anthropics/skills at the audited commit (skills/docx|pdf|pptx|xlsx)."
+        },
+        {
+          "path": "internal-comms/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "internal-comms/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "mcp-builder/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "mcp-builder/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skill-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skill-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "slack-gif-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "slack-gif-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "theme-factory/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "theme-factory/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "webapp-testing/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "webapp-testing/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        }
+      ]
+    }
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -4663,27 +4777,20 @@
       "capability": "Crawl, map and scrape public websites into structured data with depth limits, batching, async job polling and rate-limit backoff.",
       "depth": "content",
       "e2_skills": [
-        "data-engineering",
-        "privacy-engineering"
+        "data-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Consumer-side practice for collecting third-party web data: honouring robots rules as a crawler, site terms and content licences, personal-data screening, politeness and rate budgets, provenance capture, and never bypassing CAPTCHAs or access controls.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Consumer-side practice for collecting third-party web data: honouring robots rules as a crawler, site terms and content licences, personal-data screening, politeness and rate budgets, provenance capture, and never bypassing CAPTCHAs or access controls. The file is a vendor wrapper without legal or ethical guardrails, but exposes a real E2 gap: backoff is covered, robots rules only from the site-owner side, and sales-development merely bans terms-breaching scraping.",
-      "e2_references": [],
-      "evidence": "Read full body: Setup; Core Workflows (Scrape a Single Page, Crawl an Entire Site, Extract Structured Data, Batch Scrape Multiple URLs, Map Website Structure, Monitor and Manage Crawl Jobs); Known Pitfalls; Quick Reference. E2 check: grep 'scrap|robots.txt|captcha|crawl' over skills (robots only as site-owner rules in search-engine-optimization/SKILL.md and references/technical-seo-patterns.md; abuse view in api-security/SKILL.md; one terms line in sales-development/references/prospecting-qualification-toolkit.md); grep 'terms of service|polite|429' (backoff in data-engineering/references/orchestration-and-backfills.md, backend-engineering/references/runtime-operations.md; no crawler-etiquette or scraping-legality guidance). Blob 064c46018ce3 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Crawling third-party sites carries legal, privacy and reliability risks.",
-      "acceptance_criteria": [
-        "data-engineering adds a consumer-side web data collection practice honouring robots rules and terms",
-        "Personal-data screening links to privacy-engineering",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "§2 web collection per RFC 9309 with robots handling and no-bypass (Should).",
+      "e2_references": [
+        "skills/data-engineering/references/migration-web-collection-and-cost-guards.md",
+        "skills/data-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "data-engineering",
+      "evidence": "Read full body: Setup; Core Workflows (Scrape a Single Page, Crawl an Entire Site, Extract Structured Data, Batch Scrape Multiple URLs, Map Website Structure, Monitor and Manage Crawl Jobs); Known Pitfalls; Quick Reference. E2 check: grep 'scrap|robots.txt|captcha|crawl' over skills (robots only as site-owner rules in search-engine-optimization/SKILL.md and references/technical-seo-patterns.md; abuse view in api-security/SKILL.md; one terms line in sales-development/references/prospecting-qualification-toolkit.md); grep 'terms of service|polite|429' (backoff in data-engineering/references/orchestration-and-backfills.md, backend-engineering/references/runtime-operations.md; no crawler-etiquette or scraping-legality guidance). Blob 064c46018ce3 at the recorded commit.; Integration review 2027-01-02: Read RFC 9309 (longest match, redirects, 4xx/5xx handling, caching, not access authorization).",
+      "related_e2_skills": [
         "privacy-engineering"
-      ],
-      "owner_role": "Data engineering lead"
+      ]
     },
     {
       "path": "composio-skills/fireflies-automation/SKILL.md",
@@ -12792,9 +12899,9 @@
       "existing_coverage": "partial",
       "missing_coverage": "Routine internal update formats (3P progress/plans/problems, company newsletters, FAQ answers, incident and leadership updates) with format selection by audience and example-first drafting.",
       "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Routine internal update formats (3P progress/plans/problems, company newsletters, FAQ answers, incident and leadership updates) with format selection by audience and example-first drafting. corporate-communications covers announcement packs and audience sequencing and humanized-writing covers plain prose, but neither provides the routine internal-update formats this skill is built on.",
+      "rationale": "Acceptance criteria require corporate-communications to provide progress-update, newsletter and FAQ formats with audience-based selection. corporate-communications is owned by another workstream (D2), so D3 cannot edit it; humanized-writing already covers clarity and audience fit. Lead asked to route it to the corporate-communications owner.",
       "e2_references": [],
-      "evidence": "Content inspection: read internal-comms/SKILL.md at be2a406907db; compared with E2 skills corporate-communications, humanized-writing",
+      "evidence": "Content inspection: read internal-comms/SKILL.md at be2a406907db; compared with E2 skills corporate-communications, humanized-writing; Integration review 2027-01-02: No D3-owned file can satisfy the criterion as written; see requests_for_lead.",
       "priority": "P3",
       "why_it_matters": "Routine internal updates are frequent and benefit from fixed, audience-matched formats.",
       "acceptance_criteria": [
@@ -12867,21 +12974,14 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "MCP server design: tool schemas, error results, stdio/HTTP transport security, capability minimisation.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: MCP server design: tool schemas, error results, stdio/HTTP transport security, capability minimisation.",
-      "e2_references": [],
-      "evidence": "Content inspection: read mcp-builder/SKILL.md at be2a406907db; compared with E2 skills agent-engineering",
-      "priority": "P1",
-      "why_it_matters": "MCP servers expose tools to agents and are a direct security boundary.",
-      "acceptance_criteria": [
-        "agent-engineering adds MCP server design for tool schemas, error results and capability minimisation",
-        "Transport security for stdio and HTTP is checked with llm-agent-security",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Tool schema, error-result and capability-minimisation guidance already existed; a build workflow was added and a transport-security row (stdio stdout purity, HTTP auth, Origin, loopback) added to the llm-agent-security control checklist.",
+      "e2_references": [
+        "skills/agent-engineering/references/mcp-tool-servers.md",
+        "skills/llm-agent-security/references/control-checklist.md",
+        "skills/agent-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "agent-engineering"
-      ],
-      "owner_role": "Agent platform lead"
+      "evidence": "Content inspection: read mcp-builder/SKILL.md at be2a406907db; compared with E2 skills agent-engineering; Integration review 2027-01-02: modelcontextprotocol.io 2026-07-28 changelog read 2027-01-02"
     },
     {
       "path": "meeting-insights-analyzer/SKILL.md",
@@ -12919,21 +13019,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Authoring reusable agent skills: frontmatter name and description that drive triggering, progressive disclosure into references and scripts, bundled resources and iterative testing against example prompts.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Authoring reusable agent skills: frontmatter name and description that drive triggering, progressive disclosure into references and scripts, bundled resources and iterative testing against example prompts. agent-engineering only advises keeping instruction files short and checked in; it has no skill-package authoring method.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skill-creator/SKILL.md at be2a406907db; compared with E2 skills agent-engineering",
-      "priority": "P2",
-      "why_it_matters": "E2 is itself a skill library; a skill authoring method keeps new skills consistent and well-triggered.",
-      "acceptance_criteria": [
-        "agent-engineering adds a skill authoring reference covering frontmatter, progressive disclosure and bundled resources",
-        "New skills are tested against example prompts before release",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "New skill-authoring reference covers frontmatter name/description as trigger, progressive disclosure, bundled resources and testing against example prompts with a no-skill baseline.",
+      "e2_references": [
+        "skills/agent-engineering/references/skill-authoring.md",
+        "skills/agent-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "agent-engineering"
-      ],
-      "owner_role": "Agent platform lead"
+      "evidence": "Content inspection: read skill-creator/SKILL.md at be2a406907db; compared with E2 skills agent-engineering; Integration review 2027-01-02: agentskills.io/specification; Anthropic skill authoring best practices page"
     },
     {
       "path": "skill-share/SKILL.md",
@@ -13037,22 +13129,16 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A browser QA loop for local web apps: server lifecycle helper, waiting for network idle before inspecting the DOM, reconnaissance-then-action selector discovery, and screenshot and console-log evidence capture.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Browser QA loop evidence capture.",
-      "e2_references": [],
-      "evidence": "Content inspection: read webapp-testing/SKILL.md at be2a406907db; compared with E2 skills testing-engineering, frontend-engineering",
-      "priority": "P2",
-      "why_it_matters": "Agent-driven browser checks need reliable waits and captured evidence.",
-      "acceptance_criteria": [
-        "testing-engineering adds a browser QA loop: server lifecycle, waiting for network idle, reconnaissance before action",
-        "Screenshots and console logs are captured as evidence",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "covered-by-existing",
+      "rationale": "The browser QA loop already covers starting the app and waiting on readiness conditions instead of sleeps, reconnaissance of the rendered state before acting, and screenshot plus console-log evidence.",
+      "e2_references": [
+        "skills/testing-engineering/references/browser-qa-evidence.md"
       ],
-      "dependencies": [
-        "testing-engineering",
-        "frontend-engineering"
-      ],
-      "owner_role": "Quality engineering lead"
+      "evidence": "Content inspection: read webapp-testing/SKILL.md at be2a406907db; compared with E2 skills testing-engineering, frontend-engineering; Integration review 2027-01-02: Re-read browser-qa-evidence.md 'The loop' steps 2, 3, 5 and 6 and 'Reporting'.",
+      "e2_sections": [
+        "skills/testing-engineering/references/browser-qa-evidence.md#The loop",
+        "skills/testing-engineering/references/browser-qa-evidence.md#Reporting"
+      ]
     }
   ],
   "inspection_stages": {

@@ -30,7 +30,164 @@
       "skills/web-artifacts-builder/LICENSE.txt",
       "skills/webapp-testing/LICENSE.txt",
       "skills/xlsx/LICENSE.txt"
-    ]
+    ],
+    "preliminary_assessment": {
+      "date": "2027-01-02",
+      "method": "AI-assisted text comparison of each nested licence file fetched at the recorded commit against standard licence texts; not legal advice and not a substitute for the required human review",
+      "counts": {
+        "low": 18
+      },
+      "files": [
+        {
+          "path": "skills/academy-guide/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/academy-guide/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/algorithmic-art/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/algorithmic-art/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/brand-guidelines/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/brand-guidelines/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/canvas-design/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/canvas-design/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/claude-api/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/claude-api/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/discernment-nudge/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/discernment-nudge/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/docx/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/docx/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/frontend-design/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim terms; no appendix)",
+          "governs": "skills/frontend-design/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/internal-comms/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/internal-comms/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/mcp-builder/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/mcp-builder/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [
+            "skills/mcp-builder/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. Affected records used concepts only: skills/mcp-builder/SKILL.md [integrated] -> agent-engineering."
+        },
+        {
+          "path": "skills/pdf/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/pdf/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/pptx/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/pptx/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/skill-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/skill-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/slack-gif-creator/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/slack-gif-creator/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/theme-factory/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/theme-factory/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/web-artifacts-builder/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/web-artifacts-builder/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "skills/webapp-testing/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; appendix: Copyright 2026 Anthropic, PBC)",
+          "governs": "skills/webapp-testing/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [
+            "skills/webapp-testing/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. Affected records used concepts only: skills/webapp-testing/SKILL.md [integrated] -> testing-engineering."
+        },
+        {
+          "path": "skills/xlsx/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "skills/xlsx/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        }
+      ]
+    }
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -94,21 +251,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A general visual-composition method for balancing hierarchy, spacing, palette, and final-artifact inspection.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A general visual-composition method for balancing hierarchy, spacing, palette, and final-artifact inspection.",
-      "e2_references": [],
-      "evidence": "Read full body: Design Philosophy, Subtle Reference, Canvas Creation, Final Step, Multi-Page Option; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Visual artefacts produced by agents need a repeatable composition and self-inspection method.",
-      "acceptance_criteria": [
-        "human-factors-engineering gains a visual composition checklist covering hierarchy, spacing and palette",
-        "The checklist requires rendering and inspecting the final artefact before delivery",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Composition checklist (hierarchy, grid, spacing, palette, contrast, typography) and a render-and-inspect Should added.",
+      "e2_references": [
+        "skills/human-factors-engineering/references/visual-artefact-qa.md",
+        "skills/human-factors-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "human-factors-engineering"
-      ],
-      "owner_role": "Design lead"
+      "evidence": "Read full body: Design Philosophy, Subtle Reference, Canvas Creation, Final Step, Multi-Page Option; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: ['wcag22']"
     },
     {
       "path": "skills/claude-api/SKILL.md",
@@ -138,21 +287,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A calibrated post-answer prompt to scrutinize concrete assumptions, evidence, and unknown user context.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A calibrated post-answer prompt to scrutinize concrete assumptions, evidence, and unknown user context.",
-      "e2_references": [],
-      "evidence": "Read full body: Why, When to offer, When not to, Writing the prompts, Output format; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Prompting users to scrutinise assumptions reduces over-reliance on agent answers.",
-      "acceptance_criteria": [
-        "ai-solution-selection describes a calibrated post-answer prompt naming concrete assumptions and unknowns",
-        "Guidance states when the nudge is omitted to avoid noise",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Calibrated post-answer review prompt added as a Should (section 4 of the new reference) with omission rules and an example; decision record skeleton gains 'Assumptions and unknowns'.",
+      "e2_references": [
+        "skills/ai-solution-selection/SKILL.md",
+        "skills/ai-solution-selection/references/decision-patterns-and-review.md"
       ],
-      "dependencies": [
-        "ai-solution-selection"
-      ],
-      "owner_role": "AI product lead"
+      "evidence": "Read full body: Why, When to offer, When not to, Writing the prompts, Output format; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Practice-based addition; no new Must."
     },
     {
       "path": "skills/doc-coauthoring/SKILL.md",
@@ -160,27 +301,20 @@
       "capability": "Guides users through collaborative document drafting, refinement, and reader testing.",
       "depth": "content",
       "e2_skills": [
-        "humanized-writing",
-        "business-analysis"
+        "humanized-writing"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A staged co-authoring flow, context gathering, section-by-section iteration, and reader testing with an unfamiliar reader.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A staged co-authoring flow, context gathering, section-by-section iteration, and reader testing with an unfamiliar reader.",
-      "e2_references": [],
-      "evidence": "Read full body: When to Offer, Stages 1–3, Final Review, Tips for Effective Guidance; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Staged co-authoring with reader testing produces documents that work for their real audience.",
-      "acceptance_criteria": [
-        "humanized-writing documents a staged flow: context gathering, section iteration and reader testing",
-        "Reader testing uses a reader without prior context and records gaps found",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added a staged co-authoring flow (context gathering, section-by-section iteration, cold-reader test that records gaps found) as section 1 of a new documentation-craft reference linked from SKILL.md.",
+      "e2_references": [
+        "skills/humanized-writing/references/documentation-craft.md",
+        "skills/humanized-writing/SKILL.md"
       ],
-      "dependencies": [
-        "humanized-writing",
+      "evidence": "Read full body: When to Offer, Stages 1–3, Final Review, Tips for Effective Guidance; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Grounded in digital.gov plain-language testing guidance (paraphrase test, test with real readers at least twice), read 2027-01-02; wording is original.",
+      "related_e2_skills": [
         "business-analysis"
-      ],
-      "owner_role": "Documentation lead"
+      ]
     },
     {
       "path": "skills/docx/SKILL.md",
@@ -192,21 +326,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "DOCX-specific operations, tracked-change integrity, package validation, and visual rendering checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: DOCX-specific operations, tracked-change integrity, package validation, and visual rendering checks.",
-      "e2_references": [],
-      "evidence": "Read full body: creation, editing, verification, tracked changes, comments, dependencies; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Editing Word files without breaking tracked changes or package validity is a common agent task.",
-      "acceptance_criteria": [
-        "document-record-management covers tracked-change integrity and package validation for DOCX",
-        "A render-and-inspect check is required before delivery",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added a tool-neutral reference: DOCX package validation and tracked-change integrity; PDF extraction, tables, OCR, forms, merge/split, metadata, protection and generation as an approach table (record 2 tool selection is covered at approach level, not by product); render-and-inspect before delivery covering clipping, tables, glyphs and spacing.",
+      "e2_references": [
+        "skills/document-record-management/references/office-and-pdf-document-handling.md",
+        "skills/document-record-management/SKILL.md"
       ],
-      "dependencies": [
-        "document-record-management"
-      ],
-      "owner_role": "Document management lead"
+      "evidence": "Read full body: creation, editing, verification, tracked changes, comments, dependencies; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read ECMA-376 landing page (parts, OPC), PDF Association ISO 32000-2 and ISO 14289-1 pages, W3C WCAG 2.2 PDF techniques index (PDF1-PDF9, PDF7 OCR). Content written in own words; no vendor tool named."
     },
     {
       "path": "skills/frontend-design/SKILL.md",
@@ -214,27 +340,20 @@
       "capability": "Plans and critiques distinctive web interfaces, with deliberate visual, interaction, and copy choices.",
       "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "accessibility-engineering"
+        "frontend-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A distinctiveness-focused design-planning pass, anti-template critique, and practical interface-copy guidance.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A distinctiveness-focused design-planning pass, anti-template critique, and practical interface-copy guidance.",
-      "e2_references": [],
-      "evidence": "Read full body: Ground designs, Design principles, Process, Restraint and self-critique, More on writing; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Generic template output weakens product quality; a design-planning pass counters it.",
-      "acceptance_criteria": [
-        "frontend-engineering adds a design-planning step with an anti-template critique",
-        "Interface copy guidance is included and checked against accessibility-engineering",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Design-planning step with anti-template critique and interface copy guidance now in frontend-engineering; copy is checked against accessibility-engineering.",
+      "e2_references": [
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md",
+        "skills/frontend-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "frontend-engineering",
+      "evidence": "Read full body: Ground designs, Design principles, Process, Restraint and self-critique, More on writing; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read Apple HIG Writing, WCAG 2.2 Understanding 2.3.3, MDN View Transition API. visual-design-and-fidelity.md section 1 (design brief, Anti-template critique) and section 2 (Interface copy, with an accessibility-engineering check). Validators pass.",
+      "related_e2_skills": [
         "accessibility-engineering"
-      ],
-      "owner_role": "Frontend lead"
+      ]
     },
     {
       "path": "skills/internal-comms/SKILL.md",
@@ -247,22 +366,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Selecting a communication format and consulting audience-specific examples before drafting.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Selecting a communication format and consulting audience-specific examples before drafting.",
-      "e2_references": [],
-      "evidence": "Read full body: When to use, How to use, Keywords; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Routine internal updates are frequent and benefit from fixed, audience-matched formats.",
-      "acceptance_criteria": [
-        "corporate-communications provides formats for progress updates, newsletters and FAQ answers",
-        "Format selection by audience is documented with examples",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "One reference covering internal format selection by audience (progress update, newsletter, FAQ, action notice, manager pack), press release structure with approved quotes and fact-sheet tracing, journalist targeting/pitch/exclusive/embargo/follow-up limits with disclosure rules, and community operations (staffed-hours targets, complaint vs bad faith, moderation ladder, responder limits, UGC consent, sensitive disclosure, escalation to the crisis playbook). Pitch craft is labelled practice guidance; no Must added.",
+      "e2_references": [
+        "skills/corporate-communications/references/formats-media-and-community.md",
+        "skills/corporate-communications/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-communications",
-        "humanized-writing"
-      ],
-      "owner_role": "Internal communications lead"
+      "evidence": "Read full body: When to use, How to use, Keywords; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read GOV.UK style guide (front-loading, active voice), Samaritans online safety guideline index (moderation, communicating with users in distress), SEC Regulation FD material already in registry, CAP Code 2.1-2.4 (recognisable marketing). No primary source for pitch craft was found; those points are E2 practice recommendations."
     },
     {
       "path": "skills/mcp-builder/SKILL.md",
@@ -291,21 +401,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "PDF-specific extraction, OCR, form, merge/split, metadata, protection, and rendering workflows.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: PDF-specific extraction, OCR, form, merge/split, metadata, protection, and rendering workflows.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview, Quick Start, Python Libraries, Command-Line Tools, Common Tasks, Quick Reference; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "PDF extraction and generation errors silently corrupt records and outputs.",
-      "acceptance_criteria": [
-        "document-record-management covers extraction, OCR, forms, merge and split, and metadata",
-        "Rendered pages are inspected before delivery",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added a tool-neutral reference: DOCX package validation and tracked-change integrity; PDF extraction, tables, OCR, forms, merge/split, metadata, protection and generation as an approach table (record 2 tool selection is covered at approach level, not by product); render-and-inspect before delivery covering clipping, tables, glyphs and spacing.",
+      "e2_references": [
+        "skills/document-record-management/references/office-and-pdf-document-handling.md",
+        "skills/document-record-management/SKILL.md"
       ],
-      "dependencies": [
-        "document-record-management"
-      ],
-      "owner_role": "Document management lead"
+      "evidence": "Read full body: Overview, Quick Start, Python Libraries, Command-Line Tools, Common Tasks, Quick Reference; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read ECMA-376 landing page (parts, OPC), PDF Association ISO 32000-2 and ISO 14289-1 pages, W3C WCAG 2.2 PDF techniques index (PDF1-PDF9, PDF7 OCR). Content written in own words; no vendor tool named."
     },
     {
       "path": "skills/pptx/SKILL.md",
@@ -318,22 +420,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "PowerPoint-specific structured decks, OOXML-safe edits, slide narrative, template handling, and schema plus visual QA.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: PowerPoint-specific structured decks, OOXML-safe edits, slide narrative, template handling, and schema plus visual QA.",
-      "e2_references": [],
-      "evidence": "Read full body: PPTX workflow, scripts, pptxgenjs gotchas, structured decks, editing/templates, deck flow, design ideas; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Slide decks are a common deliverable and break easily when OOXML is edited unsafely.",
-      "acceptance_criteria": [
-        "A reference covers slide narrative, template handling and OOXML-safe edits",
-        "Schema validation and visual QA are required before delivery",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Slide narrative, template handling, PresentationML part relationships, schema validation and visual QA before delivery added.",
+      "e2_references": [
+        "skills/human-factors-engineering/references/visual-artefact-qa.md",
+        "skills/human-factors-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "human-factors-engineering",
-        "humanized-writing"
-      ],
-      "owner_role": "Communications lead"
+      "evidence": "Read full body: PPTX workflow, scripts, pptxgenjs gotchas, structured decks, editing/templates, deck flow, design ideas; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: ['microsoft-open-xml-presentationml']"
     },
     {
       "path": "skills/skill-creator/SKILL.md",
@@ -373,21 +466,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A consent-based process for previewing and applying a consistent visual theme.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A consent-based process for previewing and applying a consistent visual theme.",
-      "e2_references": [],
-      "evidence": "Read full body: Purpose, Usage Instructions, Themes Available, Theme Details, Application Process, Create your Own Theme; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Consistent, user-approved theming avoids rework on visual artefacts.",
-      "acceptance_criteria": [
-        "human-factors-engineering describes previewing a theme and obtaining consent before applying it",
-        "Theme tokens are applied consistently across the artefact",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Theme as design tokens with aliases, consistent application, preview and owner consent before applying, reversible change.",
+      "e2_references": [
+        "skills/human-factors-engineering/references/visual-artefact-qa.md",
+        "skills/human-factors-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "human-factors-engineering"
-      ],
-      "owner_role": "Design lead"
+      "evidence": "Read full body: Purpose, Usage Instructions, Themes Available, Theme Details, Application Process, Create your Own Theme; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: ['dtcg-design-tokens-format']"
     },
     {
       "path": "skills/web-artifacts-builder/SKILL.md",

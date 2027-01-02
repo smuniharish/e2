@@ -86,6 +86,28 @@ A report is a claim, not evidence. The lead treats it as untrusted until verifie
 
 Recovery: integrate packages one at a time onto a recorded baseline. If integrated verification fails, return to the last verified baseline and re-apply packages singly to isolate the cause; return a failing package to its owner with the failing evidence rather than patching it silently. If a contributor acted outside its contract (edited unowned files, ran a privileged action), discard that output, record the deviation and, for external effects, follow the owning system's incident or rollback process.
 
+### Review and fix loop
+For agent-driven execution of a planned sequence of tasks, run each task through the same loop:
+
+1. The lead issues the task contract (section 4) to an implementer working in an isolated branch, worktree or sandbox.
+2. The implementer returns a handoff report (section 5) and its diff.
+3. A reviewer who did not write the change, given the contract, the diff and the acceptance criteria but not the implementer's reasoning, checks the diff in isolation: first that it does what the contract asks and nothing else, then code quality, tests and risks. Findings are classified as blocking or non-blocking with file and line.
+4. Blocking findings go back to the implementer as a new, specific contract; the reviewer checks the fix against the original findings.
+5. Cap the loop (for example three rounds). If blocking findings remain, stop and escalate to the lead or the user with the open findings rather than lowering the bar.
+6. The lead runs the section 6 checks and integrates only reviewed, passing changes.
+
+### Progress record
+Keep a progress record outside any agent's context so work survives interruption and a fresh lead can resume:
+
+```text
+Plan: link or id, baseline commit
+Task id | contract link | owner | status (pending, in progress, in review, fixing, done, blocked) | branch or commit | review round | checks run and result | open findings | last update
+Decisions made during execution, with reason
+Next action
+```
+
+Update it at every state change. On resume, trust only what the record and the repository show: re-run checks for tasks marked done since the last verified baseline, and restart in-progress tasks from their contract.
+
 ## 7. When not to parallelise
 - The task is small or a single coherent change; one agent finishes faster than the coordination overhead.
 - Failures are related or the root cause is unknown.

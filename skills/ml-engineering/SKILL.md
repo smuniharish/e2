@@ -109,7 +109,7 @@ Stop when the model meets the acceptance thresholds with uncertainty considered,
 - If a deployed model breaches its rollback criteria or causes harm, roll back to the previous approved version or the baseline rule, notify the decision owner, and investigate before retraining.
 
 ## Reference files
-- [ML lifecycle and evaluation design](references/ml-lifecycle-evaluation-design.md): stage-by-stage lifecycle with artefacts and gates, evaluation design template, split and metric selection, and acceptance criteria.
+- [ML lifecycle and evaluation design](references/ml-lifecycle-evaluation-design.md): stage-by-stage lifecycle with artefacts and gates, evaluation design template, split and metric selection, acceptance criteria, and evaluation harness integrity (null and positive controls, baseline reproduction, held-out access logging).
 
 ## Expected output
 ML experiment record, data contract, model card, evaluation report, deployment plan and monitoring/rollback criteria. For multi-stage work, also an evaluation design document written before modelling and a routing note naming the specialist skills applied.

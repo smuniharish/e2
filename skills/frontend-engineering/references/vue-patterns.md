@@ -102,6 +102,27 @@ Further traps from the reactivity guide:
 - Large immutable data (lists of thousands of rows from an API) does not need deep reactivity; use `shallowRef` and replace the whole value.
 - `watch` on a reactive object is deep by default; on a getter it is shallow unless `{ deep: true }` is set. Be explicit about which you need.
 
+### Computed versus watchers
+
+| Need | Use | Why |
+|---|---|---|
+| A value derived from other state | `computed` | Cached until a dependency changes; keeps the getter pure |
+| A side effect when state changes (fetch, storage, analytics, imperative DOM or third-party API) | `watch` with an explicit source | Runs only when that source changes; old and new values available |
+| A side effect that depends on everything it reads | `watchEffect` | Tracks dependencies read synchronously; reads after the first `await` are not tracked |
+| Reading the updated DOM in the callback | `{ flush: 'post' }` or `watchPostEffect` | Callbacks run before the owner's DOM update by default |
+| React to the first change only | `{ once: true }` (3.4+) | Avoids a manual stop |
+
+- Keep computed getters free of side effects (no state mutation, requests or DOM changes) and never mutate a computed's return value; change the source state instead.
+- Register cleanup for async side effects. `onWatcherCleanup` (3.5+) must be called synchronously inside the watcher, before any `await`; the `onCleanup` argument passed to the callback has no such restriction.
+- Create watchers synchronously in `setup` or `<script setup>` so they stop with the component. A watcher created in a timer or after an `await` is not bound to the component and leaks unless you call the handle it returns.
+- Watch a getter (`() => obj.count`), not a value read from reactive state (`obj.count`), or the watcher receives a plain number and never fires.
+
+### Template security
+
+- Text interpolation and bound attributes are escaped; `v-html`, `innerHTML` in render functions and user-supplied templates are not. Never pass untrusted HTML to them without a maintained sanitiser, and never compile user-provided templates in the browser or on the server.
+- Bound URLs (`:href`, `:src`, `:action`) can still carry `javascript:` URLs; allowlist `http:` and `https:` (and other schemes you need) before binding, and remember a valid URL can still lead somewhere unsafe.
+- User-provided styles bound with `:style` can overlay or disguise interface elements (clickjacking); allow only specific properties and values, or isolate such content in a sandboxed iframe.
+
 ## 4. State with Pinia
 
 Pinia 4 is ESM-only and expects `@vue/devtools-api` v8 to be installed alongside it; check both when upgrading from Pinia 3.

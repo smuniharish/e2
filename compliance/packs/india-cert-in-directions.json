@@ -1,0 +1,300 @@
+{
+  "schema_version": 1,
+  "framework": "india-cert-in-directions-2022",
+  "title": "CERT-In Directions of 28 April 2022 under IT Act s.70B(6)",
+  "status_note": "In force since 27 Jun 2022 (computed from 60 days after issue), and 25 Sep 2022 for MSMEs. The FAQs are non-binding and state they are not a legal document.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Do you operate ICT systems serving users in India as a service provider, intermediary, data centre, body corporate or government body?",
+    "Are you a data centre, VPS, cloud or public VPN provider?",
+    "Do you provide virtual asset exchange, service or custodian wallet services?",
+    "Are you an MSME under S.O. 1702(E)?",
+    "Where are your logs stored, and can you produce 180 days of logs to CERT-In on request?"
+  ],
+  "requirements": [
+    {
+      "id": "CERTIN-i",
+      "name": "Clock synchronisation",
+      "provision": "CERT-In Directions (i)",
+      "status": "in-force",
+      "effective_date": "2022-06-27",
+      "applies_when": [
+        "Service provider, intermediary, data centre, body corporate or government organisation with ICT systems subject to the IT Act"
+      ],
+      "not_applicable_when": [
+        "Individual acting in a personal capacity (FAQ Q7)"
+      ],
+      "obligation": "Synchronise all ICT system clocks to NIC or NPL NTP servers or to sources traceable to them; entities spanning jurisdictions may use another accurate standard source. FAQs say UTC is acceptable if the time zone is recorded and cloud-native time services are acceptable.",
+      "engineering_controls": [
+        {
+          "control": "Configure NTP to samay1.nic.in / samay2.nic.in / time.nplindia.org or a traceable cloud time service; record time zone in logs",
+          "rules": [],
+          "verification": "Fleet configuration scan and clock-drift monitoring",
+          "evidence": "NTP config; drift dashboard"
+        }
+      ],
+      "skills": [
+        "observability-engineering",
+        "security-engineering"
+      ],
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-faq-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "CERTIN-ii",
+      "name": "Six-hour incident reporting",
+      "provision": "CERT-In Directions (ii), Annexure I",
+      "status": "in-force",
+      "effective_date": "2022-06-27",
+      "applies_when": [
+        "Service provider, intermediary, data centre, body corporate or government organisation with ICT systems subject to the IT Act",
+        "A cyber incident of an Annexure I type is noticed or brought to notice"
+      ],
+      "not_applicable_when": [
+        "Individual acting in a personal capacity (FAQ Q7)"
+      ],
+      "obligation": "Report listed cyber incidents (20 types including targeted scanning, compromise, ransomware, data breach and data leak, attacks on cloud and IoT) to CERT-In within six hours of noticing them. FAQs allow an initial report with available facts and later updates, and say the duty rests with each entity that notices the incident and overrides contractual confidentiality.",
+      "engineering_controls": [
+        {
+          "control": "Incident classification mapped to Annexure I types with a six-hour reporting step in the incident runbook, pre-filled form and on-call owner",
+          "rules": [
+            "ENG-DM-005"
+          ],
+          "verification": "Timed tabletop; audit of reported incidents against detection timestamps",
+          "evidence": "Runbook; exercise report; report submissions"
+        },
+        {
+          "control": "Contract clauses requiring providers to notify you fast enough to meet your own six-hour clock",
+          "rules": [],
+          "verification": "Contract review",
+          "evidence": "Clauses"
+        }
+      ],
+      "skills": [
+        "security-incident-response",
+        "incident-management",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-faq-2022",
+        "nist-sp-800-61r3"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CERTIN-iii",
+      "name": "Point of Contact and compliance with CERT-In requests",
+      "provision": "CERT-In Directions (iii), Annexure II",
+      "status": "in-force",
+      "effective_date": "2022-06-27",
+      "applies_when": [
+        "Service provider, intermediary, data centre, body corporate or government organisation with ICT systems subject to the IT Act"
+      ],
+      "not_applicable_when": [
+        "Individual acting in a personal capacity (FAQ Q7)"
+      ],
+      "obligation": "Designate and register a Point of Contact with CERT-In and act on CERT-In orders and information requests. FAQs say entities without an Indian presence still designate one.",
+      "engineering_controls": [
+        {
+          "control": "Register and maintain the PoC; route CERT-In requests to a tracked queue with owner",
+          "rules": [],
+          "verification": "Annual PoC verification; request log review",
+          "evidence": "PoC submission; request log"
+        }
+      ],
+      "skills": [
+        "security-incident-response",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-faq-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "CERTIN-iv",
+      "name": "Log retention for 180 days",
+      "provision": "CERT-In Directions (iv)",
+      "status": "in-force",
+      "effective_date": "2022-06-27",
+      "applies_when": [
+        "Service provider, intermediary, data centre, body corporate or government organisation with ICT systems subject to the IT Act"
+      ],
+      "not_applicable_when": [
+        "Individual acting in a personal capacity (FAQ Q7)"
+      ],
+      "obligation": "Enable logs of all ICT systems and keep them securely for a rolling 180 days within Indian jurisdiction, producing them to CERT-In on request. FAQ Q35 suggests logs held abroad are acceptable if produced in time, which conflicts with the direction text; treat localisation as the safer reading pending advice.",
+      "engineering_controls": [
+        {
+          "control": "Central log pipeline covering all ICT systems (success and failure events) with immutable 180-day retention in an India region",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-RL-012",
+            "ENG-SEC-040"
+          ],
+          "verification": "Coverage inventory vs log sources; retention and region policy test",
+          "evidence": "Log source inventory; storage policy; region configuration"
+        },
+        {
+          "control": "Procedure to export logs to CERT-In on an authorised request",
+          "rules": [
+            "ENG-SEC-040",
+            "ENG-SEC-041"
+          ],
+          "verification": "Drill",
+          "evidence": "Drill record"
+        }
+      ],
+      "skills": [
+        "observability-engineering",
+        "security-engineering",
+        "cloud-security"
+      ],
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-faq-2022"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "CERTIN-v",
+      "name": "Subscriber records for data centre, VPS, cloud and VPN providers",
+      "provision": "CERT-In Directions (v)",
+      "status": "in-force",
+      "effective_date": "2022-06-27",
+      "applies_when": [
+        "Data centre, virtual private server, cloud service or VPN service provider"
+      ],
+      "not_applicable_when": [
+        "Enterprise or corporate VPN used internally rather than offered to the public (FAQ Q34)"
+      ],
+      "obligation": "Register and keep for five years after cancellation: validated subscriber name, period of hire, allotted IPs, email and IP with timestamp at registration, purpose, validated address and contact, and ownership pattern. Validation items (a) and (f) took effect 25 Sep 2022.",
+      "engineering_controls": [
+        {
+          "control": "Onboarding KYC capturing each field with validation and a five-year post-cancellation retention rule",
+          "rules": [
+            "ENG-CR-001",
+            "ENG-SEC-040"
+          ],
+          "verification": "Schema check and retention test",
+          "evidence": "KYC schema; retention configuration"
+        }
+      ],
+      "skills": [
+        "identity-access-management",
+        "privacy-engineering",
+        "data-engineering"
+      ],
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-extension-2022",
+        "cert-in-directions-faq-2022"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CERTIN-vi",
+      "name": "Virtual asset KYC and transaction records",
+      "provision": "CERT-In Directions (vi), Annexure III",
+      "status": "in-force",
+      "effective_date": "2022-06-27",
+      "applies_when": [
+        "Virtual asset service provider, exchange or custodian wallet provider"
+      ],
+      "not_applicable_when": [
+        "No virtual asset services"
+      ],
+      "obligation": "Keep KYC information and financial transaction records for five years.",
+      "engineering_controls": [
+        {
+          "control": "KYC and transaction ledger with five-year retention and retrieval",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Retention test",
+          "evidence": "Ledger configuration"
+        }
+      ],
+      "skills": [
+        "data-engineering",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-faq-2022"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "CERTIN-MSME",
+      "name": "MSME deferral",
+      "provision": "CERT-In extension of 27 Jun 2022",
+      "status": "in-force",
+      "effective_date": "2022-09-25",
+      "applies_when": [
+        "Entity classified as micro, small or medium enterprise under S.O. 1702(E)"
+      ],
+      "not_applicable_when": [
+        "Entity is not an MSME"
+      ],
+      "obligation": "For MSMEs the Directions took effect on 25 Sep 2022; this deferral has passed.",
+      "engineering_controls": [
+        {
+          "control": "Record MSME status and confirm all Directions controls are live",
+          "rules": [],
+          "verification": "Compliance review",
+          "evidence": "Status record"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "cert-in-directions-extension-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "CERTIN-FAQ-PENALTY",
+      "name": "Consequence of non-compliance",
+      "provision": "IT Act s.70B(7) as described in CERT-In FAQs",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Service provider, intermediary, data centre, body corporate or government organisation with ICT systems subject to the IT Act"
+      ],
+      "not_applicable_when": [
+        "Individual acting in a personal capacity (FAQ Q7)"
+      ],
+      "obligation": "The FAQs state non-compliance may be punished under s.70B(7) with imprisonment up to one year and/or a fine up to INR 1 lakh. The IT Act text was not read.",
+      "engineering_controls": [
+        {
+          "control": "Record the penalty exposure in the risk register",
+          "rules": [],
+          "verification": "Review",
+          "evidence": "Risk register"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "cert-in-directions-faq-2022"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    }
+  ]
+}

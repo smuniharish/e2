@@ -92,7 +92,7 @@ An assisted onboarding with one integration and a customer-record migration of a
 
 Critical path: access, configuration, trial migration, readiness, go-live. A 5-day delay in customer access moves first value by 5 days unless configuration can proceed in a sandbox.
 
-Detailed templates, the readiness checklist and migration reconciliation procedure are in [onboarding plans and go-live readiness](references/onboarding-plan-and-go-live-readiness.md).
+Detailed templates, the readiness checklist and migration reconciliation procedure are in [onboarding plans and go-live readiness](references/onboarding-plan-and-go-live-readiness.md), which also covers the self-serve setup friction audit.
 
 ## Verification and acceptance
 - Every contract commitment and handoff promise traces to a milestone or a documented decision.

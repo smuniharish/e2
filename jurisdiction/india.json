@@ -66,10 +66,28 @@
     "tax-compliance",
     "employee-relations",
     "payroll-benefits-operations",
-    "finance-accounting"
+    "finance-accounting",
+    "security-incident-response",
+    "observability-engineering"
   ],
   "registry_sources": [
-    "icai-accounting-standards"
+    "icai-accounting-standards",
+    "india-dpdp-act-2023",
+    "india-dpdp-commencement-gsr-843e",
+    "india-dpb-establishment-gsr-844e",
+    "india-dpdp-rules-2025",
+    "pib-dpdp-rules-2025",
+    "cert-in-directions-2022",
+    "cert-in-directions-extension-2022",
+    "cert-in-directions-faq-2022"
   ],
-  "mapping_note": "related_skills route jurisdiction-specific work to E2 skills; registry_sources are registered official sources for discovery. Neither establishes applicability, which must be determined from current official text with qualified professionals."
+  "mapping_note": "related_skills route jurisdiction-specific work to E2 skills; registry_sources are registered official sources for discovery. Neither establishes applicability, which must be determined from current official text with qualified professionals.",
+  "compliance_frameworks": [
+    "india-dpdp-act-2023",
+    "india-dpdp-rules-2025",
+    "india-cert-in-directions-2022",
+    "india-it-act-43a-spdi",
+    "india-rpwd-act",
+    "india-gigw"
+  ]
 }

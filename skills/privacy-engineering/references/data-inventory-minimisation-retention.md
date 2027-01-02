@@ -74,7 +74,19 @@ Deletion propagation design:
 - Legal holds override deletion only through an explicit, recorded hold.
 
 ## 5. Impact assessment structure
-Trigger when processing is high risk: large scale, sensitive categories, systematic monitoring, profiling or automated decisions with significant effects, new technologies (including AI), combining datasets, or vulnerable subjects.
+Screen every new or changed processing operation against the nine high-risk criteria used by EU supervisory guidance (WP248 rev.01, endorsed by the EDPB), and record the screening result even when no assessment follows:
+
+1. Evaluation or scoring, including profiling and prediction.
+2. Automated decisions with legal or similarly significant effect.
+3. Systematic monitoring, including of publicly accessible areas.
+4. Sensitive or highly personal data (special categories, criminal data, location, communications, financial).
+5. Large scale (number of people, volume, duration, geographic reach).
+6. Matching or combining datasets beyond people's reasonable expectations.
+7. Vulnerable data subjects (employees, children, patients, people in a weaker position).
+8. Innovative use of technology, including new AI uses.
+9. Processing that prevents people exercising a right or using a service or contract.
+
+- **Should:** Treat two or more criteria as requiring a full assessment, and one criterion as requiring a recorded decision by the privacy lead; check the supervisory authority's national list, which can add or remove cases. Complete the assessment before processing starts.
 
 Sections:
 1. Description: purposes, data, subjects, flows, technologies, processors.
@@ -83,6 +95,26 @@ Sections:
 4. Controls: technical and organisational measures mapped to each risk.
 5. Residual risk and sign-off: accountable owner, privacy and legal review, consultation decisions.
 6. Review triggers: changes in purpose, data, vendor, geography or model.
+
+Retention and disposal review: at each assessment review, and at least annually, confirm for every store in section 4 that the retention period still matches a recorded purpose or legal obligation, that deletion jobs ran (evidence per store) and that disposed media and processor copies were destroyed. Shorten or delete where the purpose has lapsed.
+
+## 5a. Breach pre-mapping and impact estimate
+Prepare before an incident so notification decisions are fast. This is planning input for counsel and `security-incident-response`, not a notifiability decision.
+
+For each store and flow in the inventory record: data classes, approximate record and person counts, jurisdictions of the people, whether data is encrypted with keys held separately, and the notification regimes that may apply (for example regulator notification within 72 hours of awareness and notification to individuals where risk is high under the GDPR; sector and national rules vary).
+
+Score each exposure path (internet-facing interface, vendor access, internal role, backup copy) using the factors supervisory guidance lists for breach risk:
+
+| Factor | Question |
+|---|---|
+| Breach type | Confidentiality, integrity or availability loss? |
+| Nature, sensitivity and volume | Which classes, in what combinations (identity plus financial data enables fraud)? |
+| Ease of identification | Can a recipient identify people directly or by matching? |
+| Severity of consequences | Discrimination, fraud, physical harm, distress, loss of control? Is it reversible? |
+| Special characteristics | Children or vulnerable people; a controller whose role raises expectations (health, finance)? |
+| Number of people | Order of magnitude affected |
+
+Output per store: a likely-risk band (unlikely, risk, high risk) with the reasoning, the containment step that most reduces it (revoke access, rotate keys, delete copy) and a pointer to the incident runbook's notification step. Keep a record of every breach, including those judged not notifiable.
 
 ## 6. Privacy in logs, telemetry and analytics
 - Log allow-list per service; reject or drop unknown fields.

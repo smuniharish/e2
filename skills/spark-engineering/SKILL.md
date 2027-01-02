@@ -65,19 +65,9 @@ Covers Apache Spark 3.5 and 4.x (4.3 is the latest release as of 2026-12; 3.5 re
 | Per-row custom logic in Python | Built-in functions; vectorised pandas UDFs | Row-at-a-time Python UDFs on hot paths |
 | Fewer output files | `coalesce` when reducing partitions without rebalance; table-format compaction | `repartition(1)` on large outputs |
 
-| Streaming need | Prefer | Notes |
-|---|---|---|
-| Exactly-once output to files or tables | File sink or table-format sink with checkpoint | Exactly-once with replayable sources and one writer per checkpoint |
-| Output to Kafka | Kafka sink | At-least-once; dedupe downstream by key or id |
-| Arbitrary sink | `foreachBatch` writing idempotently keyed by `batchId` | At-least-once unless the write is idempotent |
-| Process backlog then stop | `Trigger.AvailableNow` | `Trigger.Once` is deprecated |
-| Aggregates with bounded state | Watermark plus append or update mode | Complete mode keeps all state |
+Streaming sink, trigger and output-mode choices (file and table sinks exactly-once with a replayable source; Kafka sink and `foreachBatch` at-least-once unless writes are idempotent; `Trigger.AvailableNow` for bounded backlogs; watermarks with append or update mode to bound state) are detailed in [Structured Streaming and tables](references/structured-streaming-and-tables.md) sections 2, 5 and 6.
 
-| Table format concern | Delta Lake | Iceberg | Hudi |
-|---|---|---|---|
-| Compaction | `OPTIMIZE` | `rewrite_data_files` procedure | Clustering and compaction services |
-| Old file removal | `VACUUM` (7-day default retention) | `expire_snapshots`, `remove_orphan_files` | Cleaner service |
-| Time travel | `VERSION AS OF`, `TIMESTAMP AS OF` | `VERSION AS OF` (snapshot, branch or tag), `TIMESTAMP AS OF` | Point-in-time queries by commit instant |
+Table-format equivalents for compaction, old-file removal and time travel (Delta Lake, Iceberg, Hudi) are compared in [Structured Streaming and tables](references/structured-streaming-and-tables.md) section 7.
 
 ## Core practices
 - **Should:** Tune from the Spark documentation's configuration and tuning guidance as applied to the running version: read the physical plan and Spark UI first, keep AQE enabled, and change one setting at a time with measured before and after stage metrics.
@@ -93,38 +83,7 @@ df = orders.join(customers, "customer_id").groupBy("country").agg(F.sum("amount"
 df.explain("formatted")   # check PushedFilters, BroadcastHashJoin vs SortMergeJoin, Exchange count
 ```
 
-Baseline settings to review rather than copy (Spark 4.x names):
-```properties
-spark.sql.adaptive.enabled=true                         # default since 3.2
-spark.sql.adaptive.coalescePartitions.enabled=true
-spark.sql.adaptive.advisoryPartitionSizeInBytes=64m     # default; raise for large jobs
-spark.sql.adaptive.skewJoin.enabled=true                # factor 5.0, threshold 256 MB by default
-spark.sql.shuffle.partitions=200                        # initial count; AQE coalesces it
-spark.sql.files.maxPartitionBytes=128m
-spark.sql.autoBroadcastJoinThreshold=10m
-```
-
-Salting a skewed aggregation when AQE is not enough:
-```python
-salted = events.withColumn("salt", (F.rand() * 16).cast("int"))
-partial = salted.groupBy("key", "salt").agg(F.sum("v").alias("v"))
-result = partial.groupBy("key").agg(F.sum("v").alias("v"))
-```
-
-Idempotent streaming upsert with `foreachBatch` (Delta example):
-```python
-def upsert(batch_df, batch_id):
-    (target.alias("t").merge(batch_df.dropDuplicates(["order_id"]).alias("s"), "t.order_id = s.order_id")
-        .whenMatchedUpdateAll().whenNotMatchedInsertAll().execute())
-
-(spark.readStream.format("kafka").option("subscribe", "orders.v1")
-    .option("maxOffsetsPerTrigger", 200000).load()
-    .select(parse("value").alias("o")).select("o.*")
-    .writeStream.foreachBatch(upsert)
-    .option("checkpointLocation", "s3://lake/checkpoints/orders_upsert")
-    .trigger(processingTime="1 minute").start())
-```
-Detailed tuning and streaming procedures are in the reference files.
+Further patterns live in the references: baseline AQE and file settings to review, two-phase salting, packaging (`provided` scope, no hard-coded master), explicit input schemas and the accumulator caveat in [Performance tuning](references/performance-tuning.md); the idempotent `foreachBatch` upsert in [Structured Streaming and tables](references/structured-streaming-and-tables.md).
 
 ## Verification and acceptance
 - Correctness: row counts, key uniqueness and reconciliation totals match the source or expected values; reruns of the same input produce identical output (or identical table state after upserts).

@@ -78,3 +78,54 @@ Read the recommended choice set across this grid. Every row must be "consistent"
 | Grow share in segment X | Qualified pipeline in X | Revenue share in X | Segment-specific offer | Named executive | Approved amount | Confirmed with resource owner | Stop if win rate below agreed threshold after two quarters | Quarterly |
 
 Keep three to five objectives; more dilutes focus. Each initiative appears in the portfolio register managed with `portfolio-management`.
+
+## 8. OKR method
+
+Objectives and key results (OKRs) translate strategy into a short list of outcomes for a period, usually a quarter, with annual objectives above them.
+
+Quality rules:
+
+1. **Objective:** qualitative, ambitious and directional; says what will be different and why it matters. Avoid "maintain" or "continue" wording, which signals business as usual rather than a priority.
+2. **Key result:** measurable outcome with a baseline, a target and a date; it shows the objective was met. Activities and deliverables ("launch X", "hold 5 workshops") are tasks, not key results.
+3. If no baseline exists, the first key result is to establish it, with the method and date. Allow at most one milestone-style key result per objective, and give it acceptance criteria.
+   Sufficiency test: if every key result is met, is the objective clearly achieved? If not, a key result is missing.
+4. Three to five objectives per team and about three key results each. More dilutes focus.
+5. Pair each growth key result with a guardrail measure (quality, cost, customer harm) so it cannot be met by degrading something else.
+6. Link each objective to a strategic choice in the cascade (section 7). An objective that links to nothing is either missing from the strategy or not a priority.
+7. OKRs are visible across the organisation so teams can find dependencies. Each key result has one named owner; cross-team dependencies are acknowledged by the other team before the period starts.
+   Cascade by contribution: a team writes key results for the part of a higher objective it can influence, rather than splitting a parent target arithmetically.
+   Keep run-the-business health metrics (uptime, close accuracy, attrition) on a separate dashboard with thresholds; they become OKRs only when they need to change.
+8. OKRs are not used to rate individual performance; linking them to pay or ratings encourages sandbagged targets.
+
+Scoring and review cadence:
+
+| When | Activity | Output |
+|---|---|---|
+| Before period | Draft, check against rules, resolve cross-team dependencies | Published OKRs with owners and baselines |
+| Weekly or fortnightly | Update key-result progress and confidence; raise blockers | Status with a short note per key result |
+| Mid-period | Re-plan actions; change a key result only if its premise proved wrong, and record why | Change log |
+| End of period | Score each key result from 0.0 to 1.0 against its target; reflect on causes | Scores and lessons |
+
+For ambitious (stretch) key results, a score around 0.6-0.7 is a reasonable outcome; consistently scoring 1.0 suggests targets were too safe, and consistently low scores suggest over-commitment or poor planning. Separate committed key results, which are expected to score 1.0, from stretch ones and label each.
+
+**Should:** review the OKR set against the strategy at each period end and carry forward only what remains a priority.
+
+## 9. External-shock transmission map
+
+Use when an external event (interest-rate change, tariff, commodity price move, regulation, pandemic, conflict, technology shift) may affect the business. The aim is a causal map from shock to business effects, with evidence that would prove each link wrong.
+
+1. **Define the shock:** what changed, size, date, expected persistence and the source of the information.
+2. **List transmission channels.** For a monetary-policy shock, for example, central banks describe channels through market and bank interest rates, expectations, asset prices and exchange rates, the balance between saving and investment, and the supply of credit. Other shocks have their own channels: input costs, demand, supply availability, competitor behaviour, regulation, workforce.
+3. **Trace first-order effects** on the business (cost of debt, input price, order volume) and **second-order effects** through customers, suppliers and competitors (customer budgets, supplier solvency, competitor pricing).
+4. **Estimate lags and size** with ranges; effects of macroeconomic shocks typically arrive with long and variable delays.
+5. **Add falsifying evidence and monitoring signals** for each link.
+6. **State what is already reflected** in the current plan, budget, forecast, contracts, hedges or market prices, and what is not.
+
+| Channel | First-order effect | Second-order effect | Lag | Size range | Evidence that would falsify | Monitoring signal and source | Already reflected in plan or price? |
+|---|---|---|---|---|---|---|---|
+| Bank lending rates | Floating-rate interest cost up | Customers delay capital purchases | 1-3 quarters | +0.4-0.8m interest | Lenders hold rates; pipeline conversion unchanged | Facility rate resets; pipeline stage-to-close rate | Interest yes (budget uses forward curve); demand no |
+| Exchange rate | Imported component cost up | Competitors with local supply gain price advantage | 0-2 quarters | 2-4% COGS | Supplier absorbs change; hedges cover | Supplier price notices; hedge coverage report | Partly - 60% hedged |
+
+**Should:** treat the map as a set of hypotheses; update it when monitoring signals move and route material financial effects to `financial-planning-analysis`.
+
+**Should:** avoid predicting market prices; state only whether current plans and observable prices appear to include the effect, with the source.

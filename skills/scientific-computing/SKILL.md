@@ -23,6 +23,7 @@ Use for simulation, numerical analysis, scientific software, research pipelines,
 | ML model training and evaluation pipelines | `ml-engineering`, `deep-learning-engineering`, `mlops` |
 | Data pipelines feeding simulations | `data-engineering`, `data-quality-engineering` |
 | Build determinism and dependency pinning | `release-engineering`, `dependency-engineering` |
+| Sequencing and genomics analysis QC: read QC, reference builds, RNA-seq, chromatin assays, variant calling, microbiome, single-cell | this skill with [genomics QC reference](references/genomics-sequencing-qc.md), plus `statistical-analysis` |
 | Physical-system models in safety contexts | `safety-critical-engineering`, `mechanical-engineering`, `robotics-control-engineering` |
 
 ## Scope and non-goals
@@ -164,6 +165,7 @@ Computational methods report, assumptions, numerical verification evidence (conv
 
 ## Reference files
 - [Verification, validation and reproducible computational research](references/verification-validation-reproducibility.md) - V&V plan template, validation metrics, uncertainty quantification steps, reproducibility package and review checklist.
+- [Genomics and sequencing analysis QC](references/genomics-sequencing-qc.md) - raw-data provenance and read-retention ledger, duplication by assay type, reference-build consistency, RNA-seq design and contrasts, chromatin, variant, UMI, microbiome and single-cell QC gates, clinical-use escalation.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

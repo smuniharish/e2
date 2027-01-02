@@ -117,3 +117,91 @@ Post-launch review at fixed points (for example 30, 90 and 180 days):
 3. Forecast accuracy and updated assumptions.
 4. Decision: scale, adjust (segment, message, motion, price) or withdraw.
 5. Lessons for the launch playbook, with owners.
+
+## 8. From positioning to motion plans
+
+Take the positioning statement from `product-marketing` (target customer, category, key benefit, alternative, proof) and turn it into a plan per motion.
+
+### Initial segment (beachhead) scoring
+
+Score candidate segments 1-5 on each criterion, weight and rank. Weights are examples; set your own.
+
+| Criterion | Weight | What a 5 looks like |
+|---|---|---|
+| Acute, urgent problem with budget | 25% | Buyers already spend money or effort on workarounds |
+| Reachability: membership can be listed | 15% | You can name most organisations or people in the segment |
+| Word-of-mouth density | 15% | Members talk to each other (associations, communities, events) |
+| Fit with current product without major gaps | 20% | Pilot evidence shows core jobs done today |
+| Deal size fits the motion you can afford | 15% | See the fit check below |
+| Proof transferable to the next segment | 10% | References and case studies are credible to adjacent segments |
+
+### Deal-size-to-motion fit
+
+| Typical first-year value | Motion that the economics usually support |
+|---|---|
+| Very small | Self-serve, product-led, no sales contact |
+| Small to mid | Inside sales or sales-assisted self-serve |
+| Large | Field or enterprise sales with solution support |
+
+Check: customer acquisition cost from the planned motion divided by gross margin per customer per month gives payback in months; compare with your target.
+
+### Reconcile share with capacity
+
+The obtainable share from the bottom-up forecast (section 4) must fit weekly funnel capacity: leads the channels can generate, meetings or trials sales and onboarding can handle, and deals that can close within the cycle length. Use the smaller figure.
+
+### Kill or pivot thresholds
+
+For each channel and motion, record the metric, the threshold, the review date (after the channel's normal ramp time, for example after enough cycles for paid search learning or a full sales cycle for outbound) and the decision the threshold triggers (stop, change segment, change message, change motion). A threshold without a named decision is not a threshold.
+
+### Founder-led selling and new-market entry
+
+- In the earliest phase, founders sell directly to learn objections, buying process and pricing before hiring sales; document the repeatable process before handing it over.
+- When entering a new market or segment, audit each proof point (references, case studies, certifications, integrations) for transferability: does the new buyer find it relevant, and may it be used there? Replace proof that does not transfer.
+
+## 9. Launch-day execution and follow-through
+
+All blocking gates in section 2 still apply; nothing here relaxes them.
+
+1. **One date owner.** A single named person can move the launch date. Inside the final two weeks, any date change triggers a re-plan of dependent assets and notifications the same day.
+2. **One-sentence launch message** approved first; every asset derives from it.
+3. **Asset freeze** about a week before launch: changes after the freeze need the date owner's approval.
+4. **End-to-end test** of the path a new customer takes (page, sign-up or purchase, payment, onboarding email, first use) on production before go.
+5. **Day-of runbook** by hour: who publishes what, in which order and channel (staggered rather than all at once so issues can be fixed between waves), who monitors metrics and errors, who replies on which channels on a rotation, and a pre-drafted holding statement for an outage or serious issue.
+6. **Honest copy:** state at least one real limitation or the intended audience, and avoid claims beyond the claims register.
+7. **Community norms:** follow each community's self-promotion rules, disclose affiliation, and never solicit votes, reviews or upvotes in ways the platform prohibits.
+8. **Follow-through week:** a second send to non-openers with a different subject, follow-up posts with early customer stories (with permission), repurposing of launch material, and answers to common questions added to documentation.
+9. **Post-launch review** at the dates set in section 7, comparing results with the forecast and recording decisions.
+
+## 10. Product-qualified leads and sales assistance
+
+A product-qualified lead (PQL) is an account or user whose product behaviour shows they have experienced value and fit the profile that tends to buy.
+
+1. **Define signals** from data: activation events, depth of use (key features, frequency), breadth (users invited, teams), limits reached, and fit attributes (company size, industry). Find which signals precede paid conversion in historical cohorts rather than guessing.
+2. **Set thresholds** per signal combination with the conversion rate observed above and below each, and review them quarterly.
+3. **Add sales assistance when** the expected deal value justifies human cost, accounts show buying complexity (multiple users, procurement, security review), or usage stalls just before a value moment that a person can unblock. Keep self-serve available; sales assistance should help, not block.
+4. **Test it:** compare assisted and unassisted PQLs with a holdout, measuring conversion, revenue and cost per conversion.
+
+**Growth equations** that link the stages:
+
+```
+New paying accounts = sign-ups x activation rate x conversion rate of activated accounts
+Net revenue retention = (starting revenue + expansion - contraction - churn) / starting revenue
+Revenue next period = existing revenue x net revenue retention + new paying accounts x average starting revenue
+```
+
+Use the equations to find which stage limits growth before spending on the others.
+
+## 11. AI product go-to-market
+
+- **Describe the autonomy level** the product operates at, in the buyer's terms:
+
+| Level | What the AI does | Human role |
+|---|---|---|
+| Assist | Suggests; user decides and acts | Full control |
+| Act with approval | Prepares actions; user approves each | Approver |
+| Act with oversight | Acts within set limits; user reviews samples and exceptions | Supervisor |
+| Autonomous within scope | Acts within a defined scope with monitoring and stop controls | Owner of scope and controls |
+
+- **Handle operational-ownership objections** directly: who is accountable when the AI is wrong; how errors are detected, corrected and reported; what the controls, logs, evaluation results and escalation paths are; how the customer's operations team keeps control (limits, approvals, stop switch). Involve the operations team that will run it, not only the buyer, in evaluation and pilots.
+- **Evidence:** use the customer's own pilot measurements and published evaluation methods; do not present anecdotal statistics or single-customer results as general rules.
+- **Pricing** for variable inference cost: see `pricing-revenue-management` (usage and outcome pricing guardrails).

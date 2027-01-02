@@ -49,6 +49,10 @@ Skill files do not cite sources. Provenance is kept in the evidence layer instea
 | Free-to-read books that are not openly licensed (for example Forecasting: Principles and Practice) | All rights reserved | Concepts and methods only |
 | KCS practices guide | CC BY-NC | Concepts only; no text reproduced |
 | Peer-reviewed papers and practitioner books | Publisher's terms | Ideas and published results described in E2's own words |
+| xberg-io/tree-sitter-language-pack (commit `6d371e7`) and GitHub Linguist | MIT | Language identifiers, aliases, extensions and grammar provenance are recorded as metadata in `languages/registry.json`; no grammar, parser or pack code is redistributed |
+| Individual Tree-sitter grammars listed in `languages/registry.json` | Per grammar, read from each grammar's licence file at the pinned revision (mostly MIT; also Apache-2.0, BSD, ISC and others) | Recorded for provenance only and not redistributed. 21 grammars whose licence is unknown, disagrees with the pack's declaration or rests only on manifests are listed in `licence_review_required` for human review before any redistribution |
+| Laws, regulations and official guidance summarised in `compliance/` (GDPR, UK GDPR, India DPDP Act and Rules, CERT-In directions, CCPA/CPRA, HIPAA, EU AI Act) | Official texts under each government's reuse terms | Obligations restated in E2's own words with citations; not legal advice |
+| PCI DSS, SOC 2 criteria, ISO/IEC 27001 and 27701, WCAG | Publisher's terms (PCI SSC, AICPA, ISO/IEC, W3C) | Described in general terms from public pages; no requirement text reproduced |
 
 E2 imports no third-party scripts, hooks, agent definitions or tool configurations. All automation in E2 is its own Rust code in `src/`.
 

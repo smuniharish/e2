@@ -186,6 +186,8 @@ Test strategy, risk-to-test mapping, test results, known gaps and release recomm
 - [Test techniques with examples](references/test-techniques.md) - doubles, TDD details, property-based testing, fuzzing, contract testing, mutation testing, performance tests and coverage limits.
 - [Flaky tests and suite health](references/flaky-tests-and-suite-health.md) - flakiness causes and fixes, quarantine policy, determinism techniques, suite speed and test data management.
 - [Browser QA with evidence](references/browser-qa-evidence.md) - inventory, readiness, real-input actions, evidence capture, viewports and reporting for browser-driven verification.
+- [Test gap audit](references/test-gap-audit.md) - source-to-test mapping, detection of tests that mock away or cannot fail, P0-P3 risk rubric, confirmed versus inferred gaps and report with denominators.
+- Related: [Visual design and fidelity](../frontend-engineering/references/visual-design-and-fidelity.md) section 7 - fidelity review; [Java testing and API docs](../java-engineering/references/testing-and-api-docs.md) section 1 - assertions.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

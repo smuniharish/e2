@@ -225,13 +225,31 @@ pub fn repo(root: &Path) -> bool {
     if map_path.exists() {
         let map_line = Regex::new(r"^  ([a-z0-9-]+): \[(.*?)\]$").unwrap();
         let mut mapped = BTreeSet::new();
+        let mut supporting = BTreeSet::new();
+        let mut part = "";
         for line in read(&map_path).unwrap_or_default().lines() {
+            if let Some(name) = line
+                .strip_suffix(':')
+                .filter(|n| !n.starts_with([' ', '#']))
+            {
+                part = if name == "supporting" {
+                    "supporting"
+                } else {
+                    "map"
+                };
+                continue;
+            }
             let Some(c) = map_line.captures(line) else {
                 continue;
             };
             let skill = c[1].to_string();
-            if !mapped.insert(skill.clone()) {
-                errors.push(format!("skill-source-map: duplicate mapping key {skill}"));
+            let keys = if part == "supporting" {
+                &mut supporting
+            } else {
+                &mut mapped
+            };
+            if !keys.insert(skill.clone()) {
+                errors.push(format!("skill-source-map: duplicate {part} key {skill}"));
                 continue;
             }
             for id in c[2].split(',').map(str::trim).filter(|s| !s.is_empty()) {
@@ -248,6 +266,11 @@ pub fn repo(root: &Path) -> bool {
         for skill in mapped.difference(&seen) {
             errors.push(format!(
                 "skill-source-map: mapping for unknown skill {skill}"
+            ));
+        }
+        for skill in supporting.difference(&mapped) {
+            errors.push(format!(
+                "skill-source-map: supporting sources for unmapped skill {skill}"
             ));
         }
         let label = Regex::new(r"^- \*\*(Must|Should|Consider):\*\* \S").unwrap();

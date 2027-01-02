@@ -45,13 +45,13 @@ Current inventory, generated from repository contents and checked by `e2 validat
 |---|---:|
 | Skills | 200 |
 | Specialist technology skills | 18 |
-| Skill reference files | 334 |
-| Evaluation scenarios | 659 |
-| Registered sources | 404 |
+| Skill reference files | 405 |
+| Evaluation scenarios | 698 |
+| Registered sources | 759 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
 | External per-file audit records | 3107 |
-| Evidence claims | 259 |
+| Evidence claims | 264 |
 | Process playbooks | 20 |
 | Workflow specifications | 20 |
 | Sector packs | 15 |

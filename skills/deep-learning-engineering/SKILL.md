@@ -68,10 +68,7 @@ Produce neural-network training code that is correct, reproducible enough to deb
 | Need exact reruns for debugging | Seeds, `torch.use_deterministic_algorithms(True)`, `cudnn.benchmark=False` | Leaving determinism on for production throughput runs without measuring the cost |
 | Input shapes fixed, throughput matters | `cudnn.benchmark=True`, consider `torch.compile` after correctness is proven | Compiling before the eager loop is correct |
 
-Thresholds and rules of thumb (verify per project):
-- Validation loss rising while training loss falls for several evaluations: overfitting; add regularisation or data, or stop early.
-- GPU utilisation persistently well below saturation while the data-loading stage dominates profiles: data-bound; fix the input pipeline before touching the model.
-- Gradient-norm spikes several orders of magnitude above the running median: clip (global norm, typically 1.0 for transformers) and investigate data or LR.
+Rules of thumb for overfitting, data-bound GPUs and gradient-norm spikes are in [Training troubleshooting](references/training-troubleshooting.md#rules-of-thumb).
 
 ## Core practices
 - **Should:** Write training loops that toggle train and eval modes explicitly, disable gradient tracking for evaluation, unscale gradients before clipping under fp16 loss scaling, persist state dicts for every stateful component and treat determinism as a per-platform debugging aid rather than a guarantee.
@@ -79,47 +76,9 @@ Thresholds and rules of thumb (verify per project):
 - **Consider:** Treat the model as one component of a system whose data pipeline, evaluation slices and operational constraints decide success; debug data before architecture and compare against a simple baseline before scaling.
 
 ## Implementation patterns
-Seeding, worker seeding, a GPU-ready DataLoader, AdamW weight-decay groups and the warmup-cosine schedule are in [the reference training loop](references/pytorch-training-loop.md#building-blocks).
-
-Activation checkpointing for a block (recompute in backward to save memory):
-```python
-from torch.utils.checkpoint import checkpoint
-def forward(self, x):
-    for block in self.blocks:
-        x = checkpoint(block, x, use_reentrant=False)
-    return self.head(x)
-```
-
-Peak-memory measurement for batch sizing:
-```python
-torch.cuda.reset_peak_memory_stats()
-loss = train_step(batch)
-print(torch.cuda.max_memory_allocated() / 2**30, "GiB peak tensors")
-print(torch.cuda.memory_summary(abbreviated=True))
-```
-
-Profiling a few steps:
-```python
-from torch.profiler import profile, schedule, ProfilerActivity, tensorboard_trace_handler
-with profile(
-    activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA],
-    schedule=schedule(wait=1, warmup=1, active=3, repeat=1),
-    on_trace_ready=tensorboard_trace_handler("./prof"),
-    record_shapes=True, profile_memory=True,
-) as prof:
-    for step, batch in enumerate(train_loader):
-        train_step(batch)
-        prof.step()
-        if step >= 6:
-            break
-print(prof.key_averages().table(sort_by="self_cpu_time_total", row_limit=15))
-```
-
-Distributed launch (single node, 4 GPUs):
-```bash
-torchrun --standalone --nproc_per_node=4 train.py --config cfg.yaml
-```
-The single-GPU to DDP changes (process group, sampler, `no_sync`, rank-0 saving, metric reduction) are tabulated in [the reference training loop](references/pytorch-training-loop.md#distributed-ddp-deltas).
+- Seeding, worker seeding, a GPU-ready DataLoader, AdamW weight-decay groups and the warmup-cosine schedule: [building blocks](references/pytorch-training-loop.md#building-blocks).
+- Activation checkpointing per block (`torch.utils.checkpoint.checkpoint(block, x, use_reentrant=False)`), peak-memory measurement for batch sizing, a short `torch.profiler` schedule and `torchrun` launch: [memory, profiling and launch snippets](references/pytorch-training-loop.md#memory-profiling-and-launch-snippets).
+- Single-GPU to DDP changes (process group, sampler, `no_sync`, rank-0 saving, metric reduction): [DDP deltas](references/pytorch-training-loop.md#distributed-ddp-deltas).
 
 ## Verification and acceptance
 - One-batch overfit test passes (training loss approaches zero within a few hundred steps).

@@ -23,6 +23,8 @@ Mark each control Implemented, Partial, Not applicable (with reason) or Missing,
 | Human approval for consequential actions displays exact parameters and cannot be satisfied by model output | Approval flow test |
 | Step, recursion and tool-call count limits | Config and test |
 | Third-party tool servers and plugins reviewed, pinned and permission-scoped; tool descriptions treated as untrusted | Review record |
+| Tool-server transports secured: stdio servers write only protocol messages to stdout; HTTP servers authenticate every request, authorise per tool, validate `Origin` and bind local servers to loopback (see `agent-engineering` MCP tool servers reference) | Transport tests for stdout purity, forged `Origin`, missing and wrong-tenant credentials |
+| Skill, plugin and instruction bundles reviewed read-only before install or merge ([Skill bundles and inter-agent messaging](skill-bundle-and-agent-messaging-review.md)) | Review report with verdict and coverage |
 
 ## 3. Output handling and exfiltration
 | Control | Evidence |

@@ -34,7 +34,208 @@
       "plugins/temporal/LICENSE",
       "plugins/test-android-apps/skills/android-emulator-qa/LICENSE.txt",
       "plugins/zoom/LICENSE"
-    ]
+    ],
+    "preliminary_assessment": {
+      "date": "2027-01-02",
+      "method": "AI-assisted text comparison of each nested licence file fetched at the recorded commit against standard licence texts; not legal advice and not a substitute for the required human review",
+      "counts": {
+        "low": 20,
+        "medium": 2
+      },
+      "files": [
+        {
+          "path": "plugins/boltz-api-cli/LICENSE",
+          "licence": "MIT (Copyright (c) 2026 Boltz)",
+          "governs": "plugins/boltz-api-cli/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/cloudflare/skills/agents-sdk/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/cloudflare/skills/agents-sdk/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/cloudflare/skills/cloudflare/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/cloudflare/skills/cloudflare/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/cloudflare/skills/wrangler/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/cloudflare/skills/wrangler/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/defense-factory/LICENSE",
+          "licence": "Apache-2.0 (verbatim; Copyright 2025 OpenAI)",
+          "governs": "plugins/defense-factory/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [
+            "plugins/defense-factory/skills/encryption-pqc-audit/SKILL.md",
+            "plugins/defense-factory/skills/optimize-container/SKILL.md",
+            "plugins/defense-factory/skills/security-diff-scan/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. Affected records used concepts only: plugins/defense-factory/skills/encryption-pqc-audit/SKILL.md [covered-by-existing] -> cryptography-engineering; plugins/defense-factory/skills/optimize-container/SKILL.md [covered-by-existing] -> container-engineering; plugins/defense-factory/skills/security-diff-scan/SKILL.md [covered-by-existing] -> secure-code-review."
+        },
+        {
+          "path": "plugins/expo/LICENSE",
+          "licence": "MIT (Copyright (c) 2025-present 650 Industries, Inc. (Expo))",
+          "governs": "plugins/expo/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/figma/LICENSE.txt",
+          "licence": "Custom terms (not SPDX): use governed by the Figma Developer Terms (https://www.figma.com/legal/developer-terms/); states that 'accessing, downloading, or using' the Materials, including via automated systems or AI agents, constitutes agreement; beta, may be withdrawn.",
+          "governs": "plugins/figma/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Contract-style terms purporting to bind on access. No E2 record marked integrated or covered-by-existing was informed by this directory. Because the terms claim acceptance by mere access (including by AI agents), whether E2's inspection/reading-for-ideas is itself restricted is unclear ? FLAG for human review; avoid using as a source."
+        },
+        {
+          "path": "plugins/mixpanel-headless/LICENSE",
+          "licence": "MIT (Copyright (c) 2025 Jared McFarland)",
+          "governs": "plugins/mixpanel-headless/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/notion/skills/notion-knowledge-capture/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "plugins/notion/skills/notion-knowledge-capture/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/notion/skills/notion-meeting-intelligence/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "plugins/notion/skills/notion-meeting-intelligence/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/notion/skills/notion-research-documentation/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "plugins/notion/skills/notion-research-documentation/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/notion/skills/notion-spec-to-implementation/LICENSE.txt",
+          "licence": "MIT (text without the 'MIT License' title; Copyright 2025 Notion Labs, Inc.)",
+          "governs": "plugins/notion/skills/notion-spec-to-implementation/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/openai-developers/skills/build-chatgpt-app/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/openai-developers/skills/build-chatgpt-app/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/openai-developers/skills/chatgpt-app-submission/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/openai-developers/skills/chatgpt-app-submission/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/posthog/skills/posthog/LICENSE.txt",
+          "licence": "MIT (Copyright (c) PostHog, Inc.)",
+          "governs": "plugins/posthog/skills/posthog/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/public-equity-investing/skills/earnings-preview/LICENSE.txt",
+          "licence": "Proprietary, custom: 'Proprietary - Internal Use Only ... Redistribution outside your organization is not permitted without explicit permission.' Not SPDX.",
+          "governs": "plugins/public-equity-investing/skills/earnings-preview/ and everything beneath it",
+          "risk": "medium",
+          "records_informed": [],
+          "consequence": "Restricts redistribution only; does not on its face restrict reading. No E2 record marked integrated or covered-by-existing was informed by this directory. No reproduction by E2; keep excluded as a source ? FLAG for human confirmation."
+        },
+        {
+          "path": "plugins/sentry/skills/sentry/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/sentry/skills/sentry/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/supabase/LICENSE",
+          "licence": "MIT (Copyright (c) 2025 Supabase)",
+          "governs": "plugins/supabase/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/superpowers/LICENSE",
+          "licence": "MIT (Copyright (c) 2025 Jesse Vincent)",
+          "governs": "plugins/superpowers/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [
+            "plugins/superpowers/skills/brainstorming/SKILL.md",
+            "plugins/superpowers/skills/dispatching-parallel-agents/SKILL.md",
+            "plugins/superpowers/skills/executing-plans/SKILL.md",
+            "plugins/superpowers/skills/receiving-code-review/SKILL.md",
+            "plugins/superpowers/skills/requesting-code-review/SKILL.md",
+            "plugins/superpowers/skills/subagent-driven-development/SKILL.md",
+            "plugins/superpowers/skills/systematic-debugging/SKILL.md",
+            "plugins/superpowers/skills/test-driven-development/SKILL.md",
+            "plugins/superpowers/skills/verification-before-completion/SKILL.md",
+            "plugins/superpowers/skills/writing-plans/SKILL.md"
+          ],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading. Affected records used concepts only: plugins/superpowers/skills/brainstorming/SKILL.md [covered-by-existing] -> specification-driven-development, requirements-engineering, product-discovery; plugins/superpowers/skills/dispatching-parallel-agents/SKILL.md [covered-by-existing] -> multi-agent-coordination; plugins/superpowers/skills/executing-plans/SKILL.md [covered-by-existing] -> specification-driven-development; plugins/superpowers/skills/receiving-code-review/SKILL.md [covered-by-existing] -> code-review; plugins/superpowers/skills/requesting-code-review/SKILL.md [covered-by-existing] -> code-review; plugins/superpowers/skills/subagent-driven-development/SKILL.md [covered-by-existing] -> multi-agent-coordination, code-review, specification-driven-development; plugins/superpowers/skills/systematic-debugging/SKILL.md [covered-by-existing] -> debugging, root-cause-analysis; plugins/superpowers/skills/test-driven-development/SKILL.md [covered-by-existing] -> testing-engineering; plugins/superpowers/skills/verification-before-completion/SKILL.md [covered-by-existing] -> engineering-foundations, professional-foundations, multi-agent-coordination; plugins/superpowers/skills/writing-plans/SKILL.md [covered-by-existing] -> specification-driven-development."
+        },
+        {
+          "path": "plugins/temporal/LICENSE",
+          "licence": "MIT (Copyright (c) 2026 Temporal Technologies Inc.)",
+          "governs": "plugins/temporal/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/test-android-apps/skills/android-emulator-qa/LICENSE.txt",
+          "licence": "Apache-2.0 (verbatim; unfilled appendix template)",
+          "governs": "plugins/test-android-apps/skills/android-emulator-qa/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        },
+        {
+          "path": "plugins/zoom/LICENSE",
+          "licence": "MIT (Copyright (c) 2025 Zoom Video Communications, Inc.)",
+          "governs": "plugins/zoom/ and everything beneath it",
+          "risk": "low",
+          "records_informed": [],
+          "consequence": "Permissive licence; E2 reproduces no text, so no notice/attribution obligation is triggered and there is no restriction on independent authoring informed by reading."
+        }
+      ]
+    }
   },
   "inventory": {
     "method": "git ls-tree -r HEAD on a blobless clone; skill-like files match SKILL.md, *.instructions.md, *.agent.md, *.prompt.md, AGENTS.md",
@@ -42,7 +243,7 @@
     "skill_like_files": 578,
     "skill_like_files_recorded": 578,
     "records": 578,
-    "content_depth_records": 110
+    "content_depth_records": 119
   },
   "status": "complete",
   "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
@@ -820,27 +1021,20 @@
       "capability": "Design of live operational dashboards: update models, stale/late data states, downsampling, coordinated views, frame and memory budgets.",
       "depth": "content",
       "e2_skills": [
-        "data-analytics",
-        "observability-engineering"
+        "data-analytics"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Real-time visual design rules: last-known-good display with distinct stale/offline states, update-cadence labelling, ring buffers and downsampling for charts, brush-and-link interaction, focal-path layout.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Real-time visual design rules: last-known-good display with distinct stale/offline states, update-cadence labelling, ring buffers and downsampling for charts, brush-and-link interaction, focal-path layout. E2 mentions dashboards only as analysis outputs and telemetry signals; nothing on streaming-chart failure states, render budgets or scan-first layout. Owner should be data-analytics with an observability cross-reference.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview; Default Questions; Real-Time Design Rules; Layout and Scanning Defaults; Interaction Patterns; Performance Defaults; Output Expectations. E2 check: grep 'downsampl' (only telemetry/mobile/audio), 'overview first|details on demand' (0), 'situation awareness' (human-factors only); read data-analytics/SKILL.md chart section. Blob 6e2999c20b15 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Operational dashboards that show stale or partial data as if live drive wrong interventions during incidents and operations reviews.",
-      "acceptance_criteria": [
-        "data-analytics or observability-engineering documents distinct live, stale, delayed and offline display states with last-known-good values",
-        "Guidance covers update-cadence labelling, downsampling and bounded buffers for streaming charts",
-        "A review check confirms that the default view answers the primary monitoring question without interaction"
+      "decision": "integrated",
+      "rationale": "Section 7: live/delayed/stale/offline states with last-known-good values, cadence labels, bounded ring buffers with min/max/mean downsampling, brush-and-link, pause-on-interaction, focal-path default-view review check; operational dashboards routed to observability-engineering.",
+      "e2_references": [
+        "skills/data-analytics/SKILL.md",
+        "skills/data-analytics/references/dashboards-and-reporting.md"
       ],
-      "dependencies": [
-        "data-analytics",
+      "evidence": "Read full body: Overview; Default Questions; Real-Time Design Rules; Layout and Scanning Defaults; Interaction Patterns; Performance Defaults; Output Expectations. E2 check: grep 'downsampl' (only telemetry/mobile/audio), 'overview first|details on demand' (0), 'situation awareness' (human-factors only); read data-analytics/SKILL.md chart section. Blob 6e2999c20b15 at the recorded commit.; Integration review 2027-01-02: Acceptance criteria met in data-analytics (owned skill).",
+      "related_e2_skills": [
         "observability-engineering"
-      ],
-      "owner_role": "Data visualisation lead"
+      ]
     },
     {
       "path": "plugins/build-web-data-visualization/skills/data-visualization/SKILL.md",
@@ -868,26 +1062,15 @@
       ],
       "existing_coverage": "Partial. project-program-management covers schedules, baselines and critical path.",
       "missing_coverage": "Visual-surface choices for schedules and import-field provenance from project tools.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection: E2 covers schedule management content but not building schedule visualizations, which is the external skill's core.",
+      "decision": "integrated",
+      "rationale": "Schedule view selection (milestone, Gantt, network, board/burn-up, line of balance), single schedule model feeding all chart levels, normalised schedule model, baseline/critical-path/data-date styling not by colour alone, frozen grid, table alternative and link to testing-engineering for chart tests.",
       "e2_references": [
-        "skills/project-program-management/references/delivery-governance-toolkit.md"
+        "skills/project-program-management/references/meeting-records-and-schedule-visuals.md",
+        "skills/project-program-management/SKILL.md"
       ],
-      "evidence": "Content inspection: read plugins/build-web-data-visualization/skills/gantt-chart-visualization/SKILL.md at e9ae26d8afef; compared with project-program-management/references/delivery-governance-toolkit.md#3. Schedule health check",
+      "evidence": "Content inspection: read plugins/build-web-data-visualization/skills/gantt-chart-visualization/SKILL.md at e9ae26d8afef; compared with project-program-management/references/delivery-governance-toolkit.md#3. Schedule health check; Integration review 2027-01-02: Read NASA Schedule Management Handbook (2024 update): CPM, Gantt and network diagram display, consistent coding of detailed and summary Gantt levels. GAO-16-89G returned 403.",
       "e2_sections": [
         "skills/project-program-management/references/delivery-governance-toolkit.md#3. Schedule health check"
-      ],
-      "priority": "P3",
-      "why_it_matters": "Schedule views are often built as Gantt charts when another view fits better, and hide baseline and critical path.",
-      "owner_role": "Frontend engineering lead",
-      "acceptance_criteria": [
-        "A visualization reference states when Gantt fits and when alternatives are better",
-        "Guidance covers a normalised schedule model, baseline and critical-path styling and frozen grid",
-        "Chart tests are linked to testing-engineering"
-      ],
-      "dependencies": [
-        "project-program-management",
-        "frontend-engineering"
       ]
     },
     {
@@ -900,21 +1083,13 @@
       ],
       "existing_coverage": "none",
       "missing_coverage": "Map-or-not decision, choropleth normalisation by population/area, projection distortion, point-overlap strategies, multiscale symbol behaviour, source and coordinate-reference ledger.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Map-or-not decision, choropleth normalisation by population/area, projection distortion, point-overlap strategies, multiscale symbol behaviour, source and coordinate-reference ledger. E2 has no cartographic guidance; choropleth and projection pitfalls mislead decisions as badly as truncated axes. Stack lists are vendor detail, but the analytical method is technology-agnostic.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview; Working Pattern; Output Expectations; References. E2 check: grep 'choropleth' (0), 'projection' (only finance/ML senses), 'geograph' (strategy/territory contexts, no mapping method). Blob 51b926ba198c at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Unnormalised choropleths and distorting projections mislead geographic decisions as badly as truncated axes do for ordinary charts.",
-      "acceptance_criteria": [
-        "A visualisation reference states when a map is the wrong answer and a ranked chart is better",
-        "Choropleth guidance requires rate or density normalisation and a stated classification scheme",
-        "Projection, coordinate reference system and data source are recorded for every published map"
+      "decision": "integrated",
+      "rationale": "Section 2: map-or-not (ranked chart often better), choropleth normalisation and stated classification scheme, projection choice, point overlap, multiscale symbols, map ledger Should recording source, CRS, projection, boundary vintage.",
+      "e2_references": [
+        "skills/data-analytics/SKILL.md",
+        "skills/data-analytics/references/visual-critique-maps-notebooks.md"
       ],
-      "dependencies": [
-        "data-analytics"
-      ],
-      "owner_role": "Data visualisation lead"
+      "evidence": "Read full body: Overview; Working Pattern; Output Expectations; References. E2 check: grep 'choropleth' (0), 'projection' (only finance/ML senses), 'geograph' (strategy/territory contexts, no mapping method). Blob 51b926ba198c at the recorded commit.; Integration review 2027-01-02: Acceptance criteria met."
     },
     {
       "path": "plugins/build-web-data-visualization/skills/grammar-of-graphics-and-declarative-visualization/SKILL.md",
@@ -937,27 +1112,20 @@
       "capability": "Selects automatic layout for node-link diagrams: tree, layered, force, radial; separate edge routing, overlap removal and layout stability.",
       "depth": "content",
       "e2_skills": [
-        "algorithm-engineering",
-        "frontend-engineering"
+        "algorithm-engineering"
       ],
       "existing_coverage": "none",
       "missing_coverage": "Graph-family classification to layout algorithm (tidy tree, Sugiyama layered, stress/force, radial), orthogonal routing, overlap removal phases, stability under edits, readability criteria.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Graph-family classification to layout algorithm (tidy tree, Sugiyama layered, stress/force, radial), orthogonal routing, overlap removal phases, stability under edits, readability criteria. No E2 skill addresses graph drawing; dependency, ERD and state-machine diagrams are common engineering artefacts. Algorithm choice is vendor-neutral; the tool list (Graphviz, ELK) is illustrative only.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview; Core Workflow; Algorithm Defaults; Stack Defaults; Anti-Patterns; Output Expectations. E2 check: grep across E2 skills for 'graph layout' (0) and 'Sugiyama|force-directed|graph drawing' (0); 'state machine' hits are semantic, not diagram drawing. Blob d60850662765 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Dependency graphs, ERDs and state diagrams become unreadable when layout algorithms are chosen by habit rather than by graph family.",
-      "acceptance_criteria": [
-        "A reference maps graph families (trees, layered DAGs, general networks) to suitable layout approaches",
-        "Readability criteria (crossings, overlap, stability under edits) are stated as review checks",
-        "Large graphs require filtering or aggregation guidance rather than rendering everything"
+      "decision": "integrated",
+      "rationale": "Section 6: graph family to layout approach table, readability review checks (crossings, overlap, stability) and large-graph filtering or aggregation.",
+      "e2_references": [
+        "skills/algorithm-engineering/references/algorithm-families-and-benchmarking.md",
+        "skills/algorithm-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "algorithm-engineering",
+      "evidence": "Read full body: Overview; Core Workflow; Algorithm Defaults; Stack Defaults; Anti-Patterns; Output Expectations. E2 check: grep across E2 skills for 'graph layout' (0) and 'Sugiyama|force-directed|graph drawing' (0); 'state machine' hits are semantic, not diagram drawing. Blob d60850662765 at the recorded commit.; Integration review 2027-01-02: ['graphviz-layout-docs']",
+      "related_e2_skills": [
         "frontend-engineering"
-      ],
-      "owner_role": "Data visualisation lead"
+      ]
     },
     {
       "path": "plugins/build-web-data-visualization/skills/react-and-nextjs-data-visualization/SKILL.md",
@@ -1048,7 +1216,7 @@
       ],
       "evidence": "Content inspection: read plugins/build-web-data-visualization/skills/testing-data-visualizations/SKILL.md at e9ae26d8afef; compared with frontend-engineering/SKILL.md#Testing layer selection; frontend-engineering/references/browser-patterns-and-failures.md#Visual regression snapshot; testing-engineering/SKILL.md#Which technique?",
       "e2_sections": [
-        "skills/frontend-engineering/SKILL.md#Testing layer selection",
+        "skills/frontend-engineering/SKILL.md#Components, memoisation and test layers",
         "skills/frontend-engineering/references/browser-patterns-and-failures.md#Visual regression snapshot",
         "skills/testing-engineering/SKILL.md#Which technique?"
       ]
@@ -1120,22 +1288,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Visual encoding effectiveness ranking, direct labelling over detached legends, claim titles, annotation, default-visible versus interactive detail, static-screenshot test, structured critique checklist.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Visual encoding effectiveness ranking, direct labelling over detached legends, claim titles, annotation, default-visible versus interactive detail, static-screenshot test, structured critique checklist. E2 data-analytics has a short chart-choice table and honest-axis rule but no critique method or layout guidance. Some body content (mandatory generated concept images) is harness-specific and should not be imported.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview; Default Procedure; Layout and Interaction Defaults; Chart Selection Heuristics; Critique Checklist; Anti-Patterns. E2 check: data-analytics/SKILL.md 'Choosing a chart' and metric-definitions-and-validation.md chart table; grep 'visuali' (4 hits, none methodological). Blob 7ac5e20f0945 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Charts that are technically correct but badly encoded or unlabelled lead readers to the wrong conclusion; E2 has selection rules but no critique method.",
-      "acceptance_criteria": [
-        "data-analytics gains a visual critique checklist covering encoding effectiveness, direct labels, claim titles and annotation",
-        "The checklist includes a static-rendering test at the target size",
-        "Chart-specific accessibility (non-visual path to the key insight) is included"
+      "decision": "integrated",
+      "rationale": "Section 1: critique checklist with encoding-effectiveness ranking, claim titles, direct labels, annotation, default-visible vs interactive, static-rendering test at target size, non-visual path to key insight linked to accessibility-engineering.",
+      "e2_references": [
+        "skills/data-analytics/SKILL.md",
+        "skills/data-analytics/references/visual-critique-maps-notebooks.md"
       ],
-      "dependencies": [
-        "data-analytics",
-        "accessibility-engineering"
-      ],
-      "owner_role": "Data visualisation lead"
+      "evidence": "Read full body: Overview; Default Procedure; Layout and Interaction Defaults; Chart Selection Heuristics; Critique Checklist; Anti-Patterns. E2 check: data-analytics/SKILL.md 'Choosing a chart' and metric-definitions-and-validation.md chart table; grep 'visuali' (4 hits, none methodological). Blob 7ac5e20f0945 at the recorded commit.; Integration review 2027-01-02: Acceptance criteria met."
     },
     {
       "path": "plugins/canva/skills/canva-brand-check/SKILL.md",
@@ -1442,27 +1601,20 @@
       "capability": "Assesses an immutable patch's program impact, regression risk, test evidence, and recoverability.",
       "depth": "content",
       "e2_skills": [
-        "code-review",
-        "release-engineering"
+        "code-review"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Separate impact from likelihood and test protection, trace semantic effects through callers, and distinguish defects from evidence gaps.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Separate impact from likelihood and test protection, trace semantic effects through callers, and distinguish defects from evidence gaps.",
-      "e2_references": [],
-      "evidence": "Read full body: Workflow, Recommendation, Output, Hard Rules. E2 check: skills/code-review/SKILL.md and skills/release-engineering/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P2",
-      "why_it_matters": "Reviewers conflate how bad a change could be with how likely it is to break, so risky patches ship with weak tests and safe ones are over-reviewed.",
-      "acceptance_criteria": [
-        "code-review documents rating impact, likelihood and test protection separately for a patch",
-        "Semantic effects are traced through callers before a risk rating is given",
-        "Reports separate confirmed defects from gaps in evidence"
+      "decision": "integrated",
+      "rationale": "Section 12: impact, likelihood and test-protection rating, caller tracing, defects separated from evidence gaps.",
+      "e2_references": [
+        "skills/code-review/references/reviewer-checklist.md",
+        "skills/code-review/SKILL.md"
       ],
-      "dependencies": [
-        "code-review",
+      "evidence": "Read full body: Workflow, Recommendation, Output, Hard Rules. E2 check: skills/code-review/SKILL.md and skills/release-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: ['google-engineering-practices']",
+      "related_e2_skills": [
         "release-engineering"
-      ],
-      "owner_role": "Code review standards owner"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/attack-path-analysis/SKILL.md",
@@ -1470,27 +1622,19 @@
       "capability": "Evaluates whether a candidate has a supported attacker route, meaningful impact, and reportable severity.",
       "depth": "content",
       "e2_skills": [
-        "security-engineering",
-        "threat-modeling"
+        "security-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Explicitly distinguish controls, counterevidence, prerequisites, source support, impact, likelihood, and policy decision.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Explicitly distinguish controls, counterevidence, prerequisites, source support, impact, likelihood, and policy decision.",
-      "e2_references": [],
-      "evidence": "Read full body: Establish the attack path, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/threat-modeling/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P2",
-      "why_it_matters": "Attack-path claims without stated prerequisites and counterevidence either overstate risk or dismiss real exploit chains.",
-      "acceptance_criteria": [
-        "threat-modeling or security-engineering documents an attack-path record with attacker, entry point, controls, prerequisites and counterevidence",
-        "Impact and likelihood are rated separately from the policy decision",
-        "Unsupported steps are labelled as assumptions"
+      "decision": "integrated",
+      "rationale": "Section 5 attack-path record; impact, likelihood and policy decision rated separately; unsupported steps labelled assumptions.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "dependencies": [
-        "threat-modeling",
-        "security-engineering"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Establish the attack path, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/threat-modeling/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
+        "threat-modeling"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/check-skills/SKILL.md",
@@ -1498,27 +1642,20 @@
       "capability": "Reviews imported agent skills and bundles for unsafe instructions, scripts, permissions, and dependencies.",
       "depth": "content",
       "e2_skills": [
-        "agent-engineering",
         "llm-agent-security"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Read-only pre-install audit of skill files, referenced scripts, permissions, and dependencies without activating them.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Read-only pre-install audit of skill files, referenced scripts, permissions, and dependencies without activating them.",
-      "e2_references": [],
-      "evidence": "Read full body: Establish the target, Trace behavior, Report the decision. E2 check: skills/agent-engineering/SKILL.md and skills/llm-agent-security/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P1",
-      "why_it_matters": "Third-party skills and instruction bundles can carry hidden actions; installing them unreviewed gives untrusted text control of an agent with tool access.",
-      "acceptance_criteria": [
-        "llm-agent-security documents a read-only pre-install review of skill files, referenced scripts, permissions and dependencies",
-        "The review never activates or executes the bundle under inspection",
-        "Verdicts distinguish block, needs review, incomplete and pass, with coverage stated"
+      "decision": "integrated",
+      "rationale": "Read-only pre-install review in a clean workspace without activation; block/needs review/incomplete/pass verdicts with coverage.",
+      "e2_references": [
+        "skills/llm-agent-security/references/skill-bundle-and-agent-messaging-review.md",
+        "skills/llm-agent-security/SKILL.md"
       ],
-      "dependencies": [
-        "llm-agent-security",
+      "evidence": "Read full body: Establish the target, Trace behavior, Report the decision. E2 check: skills/agent-engineering/SKILL.md and skills/llm-agent-security/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation; OWASP ASI04 agentic supply chain",
+      "related_e2_skills": [
         "agent-engineering"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/cloud-findings/SKILL.md",
@@ -1544,21 +1681,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Multi-pass review with finding carry-forward, scan limits, and distinction between zero findings and incomplete execution.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Multi-pass review with finding carry-forward, scan limits, and distinction between zero findings and incomplete execution.",
-      "e2_references": [],
-      "evidence": "Read full body: Deep Security Scan, steps 1-5. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P3",
-      "why_it_matters": "A single scan pass misses findings, and reporting zero findings from an incomplete run creates false assurance.",
-      "acceptance_criteria": [
-        "security-testing describes multi-pass review with carry-forward of earlier findings and a stop rule",
-        "Reports distinguish a completed scan with zero findings from an incomplete or time-limited one"
+      "decision": "integrated",
+      "rationale": "Multi-pass review with carry-forward and a recorded stop rule, and completed-with-zero-findings versus incomplete reports, in security-findings-workflow.md section 2; linked from security-testing.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md",
+        "skills/security-testing/SKILL.md"
       ],
-      "dependencies": [
-        "security-testing",
-        "security-engineering"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Deep Security Scan, steps 1-5. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed; Lead cross-link pass 2027-01-02: security-testing Related skills now points to security-findings-workflow.md sections 2, 3 and 7 (multi-pass, stop rule, completeness)"
     },
     {
       "path": "plugins/codex-security/skills/define-security-policy/SKILL.md",
@@ -1566,27 +1695,19 @@
       "capability": "Defines repository security policy using verified system boundaries, invariants, exclusions, and severity context.",
       "depth": "content",
       "e2_skills": [
-        "security-engineering",
-        "governance-risk-compliance"
+        "security-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Document trusted actors, threat boundaries, reportability, accepted risk, and compensating controls from evidence.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Document trusted actors, threat boundaries, reportability, accepted risk, and compensating controls from evidence.",
-      "e2_references": [],
-      "evidence": "Read full body: Find the Applicable Policies, Establish the Security Boundary, Draft the Policy, Apply and Verify. E2 check: skills/security-engineering/SKILL.md and skills/governance-risk-compliance/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P2",
-      "why_it_matters": "Without a written security policy, triage decisions about what is reportable or accepted drift between reviewers and releases.",
-      "acceptance_criteria": [
-        "governance-risk-compliance or security-engineering provides a repository security policy template covering trusted actors, boundaries and reportability",
-        "Accepted risks record owner, compensating control and review date",
-        "Policy statements are derived from evidence in the system, not assumed"
+      "decision": "integrated",
+      "rationale": "Section 9 repository security policy: trusted actors, boundaries, reportability, accepted risks with owner/compensating control/review date, evidence-derived statements.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "dependencies": [
-        "security-engineering",
+      "evidence": "Read full body: Find the Applicable Policies, Establish the Security Boundary, Draft the Policy, Apply and Verify. E2 check: skills/security-engineering/SKILL.md and skills/governance-risk-compliance/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
         "governance-risk-compliance"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/finding-discovery/SKILL.md",
@@ -1595,26 +1716,20 @@
       "depth": "content",
       "e2_skills": [
         "security-engineering",
-        "web-application-security"
+        "secure-code-review"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Retain root-control and entrypoint evidence, counterevidence, reachability assumptions, duplicate instances, and explicit proof gaps.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Retain root-control and entrypoint evidence, counterevidence, reachability assumptions, duplicate instances, and explicit proof gaps.",
-      "e2_references": [],
-      "evidence": "Read full body: Select the Workflow, Evidence Criteria, Candidate Output. E2 check: skills/security-engineering/SKILL.md and skills/web-application-security/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P1",
-      "why_it_matters": "Findings reported without source-to-sink evidence and counterevidence waste triage effort and erode trust in security review.",
-      "acceptance_criteria": [
-        "secure-code-review requires each finding to record entry point, root control location, counterevidence and reachability assumptions",
-        "Duplicate instances are grouped under one root cause",
-        "Proof gaps are stated explicitly rather than implied away"
+      "decision": "integrated",
+      "rationale": "Finding record with entry point, root control, counterevidence, reachability assumptions, grouped instances and explicit proof gaps in security-findings-workflow.md section 3; linked from secure-code-review.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md",
+        "skills/secure-code-review/SKILL.md"
       ],
-      "dependencies": [
-        "secure-code-review",
+      "evidence": "Read full body: Select the Workflow, Evidence Criteria, Candidate Output. E2 check: skills/security-engineering/SKILL.md and skills/web-application-security/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed; Lead cross-link pass 2027-01-02: secure-code-review Related skills now points to security-findings-workflow.md section 3 (finding record)",
+      "related_e2_skills": [
         "web-application-security"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/fix-finding/SKILL.md",
@@ -1622,29 +1737,20 @@
       "capability": "Implements a minimal security repair and verifies it against the original vulnerability and legitimate behavior.",
       "depth": "content",
       "e2_skills": [
-        "security-engineering",
-        "debugging",
-        "testing-engineering"
+        "security-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Explicit verification modes, bypass and regression challenges, least-change repair, and separate stage authorization.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Explicit verification modes, bypass and regression challenges, least-change repair, and separate stage authorization.",
-      "e2_references": [],
-      "evidence": "Read full body: Objective, Verification Mode, Patch Contract, Implementation Workflow, Review the fix, Workbench Remediation Stages, Outcome and Output Contract, Hard Rules. E2 check: skills/security-engineering/SKILL.md, skills/debugging/SKILL.md, skills/testing-engineering/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P1",
-      "why_it_matters": "Security fixes that patch the named example but not the shared boundary leave bypasses, and unverified fixes are reported as closed.",
-      "acceptance_criteria": [
-        "A remediation procedure requires the smallest fix at the shared enforcement boundary with a no-change outcome when code is already safe",
-        "The patch is challenged for sibling bypass paths and newly rejected legitimate inputs before verification",
-        "Verification mode (executed versus static) is stated and independent review is used for high-impact fixes"
+      "decision": "integrated",
+      "rationale": "Section 6 remediation: no-change outcome, fix at shared enforcement boundary, sibling-bypass and legitimate-input challenges, stated verification mode, independent review for high impact.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "dependencies": [
-        "security-engineering",
-        "testing-engineering",
-        "debugging"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Objective, Verification Mode, Patch Contract, Implementation Workflow, Review the fix, Workbench Remediation Stages, Outcome and Output Contract, Hard Rules. E2 check: skills/security-engineering/SKILL.md, skills/debugging/SKILL.md, skills/testing-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
+        "debugging",
+        "testing-engineering"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/propose-security-hardening/SKILL.md",
@@ -1652,26 +1758,19 @@
       "capability": "Develops structural security recommendations grounded in source evidence and compares alternatives and residual risk.",
       "depth": "content",
       "e2_skills": [
-        "security-engineering",
-        "architecture-engineering"
+        "security-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Compare system-level approaches with local fixes, control ownership, residual risk, migration cost, and evidence that could change the choice.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Compare system-level approaches with local fixes, control ownership, residual risk, migration cost, and evidence that could change the choice.",
-      "e2_references": [],
-      "evidence": "Read full body: Evidence and scope, Develop the recommendation, Output, Implementation. E2 check: skills/security-engineering/SKILL.md and skills/architecture-engineering/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P3",
-      "why_it_matters": "Repeated local fixes for one class of flaw cost more than a system-level control, but hardening proposals rarely compare the two explicitly.",
-      "acceptance_criteria": [
-        "security-engineering documents comparing system-level hardening options with local fixes on residual risk, ownership and migration cost",
-        "Each proposal names the evidence that would change the recommendation"
+      "decision": "integrated",
+      "rationale": "Section 8 hardening options compared on residual risk, ownership, migration cost with evidence that would change the recommendation.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "dependencies": [
-        "security-engineering",
+      "evidence": "Read full body: Evidence and scope, Develop the recommendation, Output, Implementation. E2 check: skills/security-engineering/SKILL.md and skills/architecture-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
         "architecture-engineering"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/publish-findings/SKILL.md",
@@ -1692,27 +1791,20 @@
       "capability": "Traces vulnerable package alerts through dependency manifests and checks upgrade or mitigation options.",
       "depth": "content",
       "e2_skills": [
-        "dependency-engineering",
-        "vulnerability-management"
+        "dependency-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Identify every direct/transitive and platform-specific copy, verify affected ranges/backports, and distinguish checkout evidence from deployed status.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Identify every direct/transitive and platform-specific copy, verify affected ranges/backports, and distinguish checkout evidence from deployed status.",
-      "e2_references": [],
-      "evidence": "Read full body: Resolve a dependency alert, steps 1-3, reporting and evidence requirements. E2 check: skills/dependency-engineering/SKILL.md and skills/vulnerability-management/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P1",
-      "why_it_matters": "Dependency alerts closed by bumping one manifest often leave vulnerable transitive or vendored copies deployed.",
-      "acceptance_criteria": [
-        "vulnerability-management documents locating every direct, transitive and platform-specific copy of an affected package",
-        "Affected ranges and vendor backports are verified before declaring exposure",
-        "Reports distinguish repository evidence from deployed status"
+      "decision": "integrated",
+      "rationale": "Section 8 locates direct, transitive, vendored, bundled and platform-specific copies, verifies OSV affected ranges and distributor backports, and separates repository evidence from deployed status. vulnerability-management cross-link requested.",
+      "e2_references": [
+        "skills/dependency-engineering/references/lockfile-updates-vulnerabilities-licences.md",
+        "skills/dependency-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "vulnerability-management",
-        "dependency-engineering"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Resolve a dependency alert, steps 1-3, reporting and evidence requirements. E2 check: skills/dependency-engineering/SKILL.md and skills/vulnerability-management/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: OSV schema and Debian security FAQ (backported fixes keep the upstream version) read.",
+      "related_e2_skills": [
+        "vulnerability-management"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/security-diff-scan/SKILL.md",
@@ -1742,21 +1834,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Target-binding, independent audit workflow, evidence-based validation, and transparent limitations for a whole-repository scan.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Target-binding, independent audit workflow, evidence-based validation, and transparent limitations for a whole-repository scan.",
-      "e2_references": [],
-      "evidence": "Read full body: Security Scan, Run the audit. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P3",
-      "why_it_matters": "Whole-repository security scans without bound targets and stated limitations are presented as complete assurance.",
-      "acceptance_criteria": [
-        "security-testing describes binding a scan to an exact target and scope",
-        "Scan reports list what was not examined and validation performed per finding"
+      "decision": "integrated",
+      "rationale": "Scan bound to an exact target and scope, report listing what was not examined, and per-finding validation mode in security-findings-workflow.md section 2; linked from security-testing.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md",
+        "skills/security-testing/SKILL.md"
       ],
-      "dependencies": [
-        "security-testing",
-        "security-engineering"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Security Scan, Run the audit. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed; Lead cross-link pass 2027-01-02: security-testing Related skills now points to security-findings-workflow.md section 2 (scan scope and report)"
     },
     {
       "path": "plugins/codex-security/skills/threat-model-visualize/SKILL.md",
@@ -1779,26 +1863,20 @@
       "capability": "Creates or reuses a repository threat model while respecting scope, policy, and snapshot identity.",
       "depth": "content",
       "e2_skills": [
-        "threat-modeling",
-        "architecture-engineering"
+        "threat-modeling"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Version-aware model reuse, strict precedence for user-supplied policy, and isolation of per-scan models from shared caches.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Version-aware model reuse, strict precedence for user-supplied policy, and isolation of per-scan models from shared caches.",
-      "e2_references": [],
-      "evidence": "Read full body: Select the Model, Retain the Result. E2 check: skills/threat-modeling/SKILL.md and skills/architecture-engineering/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P3",
-      "why_it_matters": "Reusing a stale threat model after architecture changes, or overriding a user-supplied policy, silently changes what counts as a threat.",
-      "acceptance_criteria": [
-        "threat-modeling documents when an existing model can be reused and which changes force revision",
-        "User-supplied policy takes precedence over inferred assumptions and the precedence is recorded"
+      "decision": "integrated",
+      "rationale": "Model reuse conditions and revision-forcing changes; policy precedence over inferred assumptions with recorded source.",
+      "e2_references": [
+        "skills/threat-modeling/references/threat-prompts.md",
+        "skills/threat-modeling/SKILL.md"
       ],
-      "dependencies": [
-        "threat-modeling",
+      "evidence": "Read full body: Select the Model, Retain the Result. E2 check: skills/threat-modeling/SKILL.md and skills/architecture-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: ['owasp-cheat-sheets']",
+      "related_e2_skills": [
         "architecture-engineering"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/track-findings/SKILL.md",
@@ -1824,21 +1902,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Separate confirmed, disproved, and unresolved claims; preserve provenance and identify the smallest fact that would resolve uncertainty.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Separate confirmed, disproved, and unresolved claims; preserve provenance and identify the smallest fact that would resolve uncertainty.",
-      "e2_references": [],
-      "evidence": "Read full body: Intake, Jira and Linear intake, GitHub intake, Normalize the inputs, Review the security policy, Assess the specific claim, Verdicts, Rank and route, Return the result. E2 check: skills/security-engineering/SKILL.md and skills/vulnerability-management/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P1",
-      "why_it_matters": "Triage that blends confirmed, disproved and unresolved claims causes both missed vulnerabilities and wasted remediation.",
-      "acceptance_criteria": [
-        "vulnerability-management documents triage outcomes of confirmed, disproved and unresolved with provenance for each",
-        "Unresolved findings name the smallest fact that would settle them and who can supply it"
+      "decision": "integrated",
+      "rationale": "Confirmed, disproved and unresolved triage outcomes with provenance, and the smallest settling fact with who can supply it, in security-findings-workflow.md section 4; linked from vulnerability-management.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md",
+        "skills/vulnerability-management/SKILL.md"
       ],
-      "dependencies": [
-        "vulnerability-management",
-        "security-engineering"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Intake, Jira and Linear intake, GitHub intake, Normalize the inputs, Review the security policy, Assess the specific claim, Verdicts, Rank and route, Return the result. E2 check: skills/security-engineering/SKILL.md and skills/vulnerability-management/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed; Lead cross-link pass 2027-01-02: vulnerability-management Related skills now points to security-findings-workflow.md sections 4 and 10 (triage outcomes, advisory)"
     },
     {
       "path": "plugins/codex-security/skills/validation/SKILL.md",
@@ -1852,9 +1922,11 @@
       "existing_coverage": "partial",
       "missing_coverage": "Candidate-level dispositions, confidence, retained closure evidence, and clear separation of static conclusions from executed tests.",
       "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Candidate-level dispositions, confidence, retained closure evidence, and clear separation of static conclusions from executed tests.",
-      "e2_references": [],
-      "evidence": "Read full body: Assess the candidates, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.",
+      "rationale": "Criterion names security-testing (not owned). Per-finding validation mode and static-versus-executed separation drafted in sections 2, 3 and 7.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
+      ],
+      "evidence": "Read full body: Assess the candidates, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed",
       "priority": "P2",
       "why_it_matters": "Static reasoning reported as if it were an executed test overstates confidence in a finding's validity.",
       "acceptance_criteria": [
@@ -1873,26 +1945,19 @@
       "capability": "Checks whether a reported security flaw is fixed while preserving original behavior.",
       "depth": "content",
       "e2_skills": [
-        "security-engineering",
-        "testing-engineering"
+        "security-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Verify the original exploit path and legitimate behavior separately, with explicit outcomes and proof-gap handling.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Verify the original exploit path and legitimate behavior separately, with explicit outcomes and proof-gap handling.",
-      "e2_references": [],
-      "evidence": "Read full body: When to Use, Objective, Assessment Method, Verification Workflow, Result Contract. E2 check: skills/security-engineering/SKILL.md and skills/testing-engineering/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P1",
-      "why_it_matters": "A fix verified only by its own unit test can still leave the original exploit path open or break legitimate use.",
-      "acceptance_criteria": [
-        "Fix verification re-tests the original exploit path and legitimate behaviour as separate checks",
-        "Each check records an explicit outcome, and proof gaps block a verified status"
+      "decision": "integrated",
+      "rationale": "Section 7 fix verification: exploit path and legitimate behaviour as separate checks with explicit outcomes; proof gaps block verified status.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "dependencies": [
-        "security-engineering",
+      "evidence": "Read full body: When to Use, Objective, Assessment Method, Verification Workflow, Result Contract. E2 check: skills/security-engineering/SKILL.md and skills/testing-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
         "testing-engineering"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/vulnerability-writeup/SKILL.md",
@@ -1900,27 +1965,19 @@
       "capability": "Produces portable vulnerability reports with claims tied to source evidence and observed tests.",
       "depth": "content",
       "e2_skills": [
-        "security-engineering",
-        "humanized-writing"
+        "security-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Separate source inspection, reproduction, and inference; validate affected-version claims and report limitations accurately.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Separate source inspection, reproduction, and inference; validate affected-version claims and report limitations accurately.",
-      "e2_references": [],
-      "evidence": "Read full body: Establish the evidence, Draft and review, Proofs of concept, Delivery. E2 check: skills/security-engineering/SKILL.md and skills/humanized-writing/SKILL.md (keyword search); skills/README.md.",
-      "priority": "P2",
-      "why_it_matters": "Advisories that mix inference with reproduction or misstate affected versions mislead downstream patch decisions.",
-      "acceptance_criteria": [
-        "vulnerability-management or security-engineering provides an advisory template separating source inspection, reproduction and inference",
-        "Affected and fixed versions are verified against released artefacts",
-        "Limitations are stated in the advisory"
+      "decision": "integrated",
+      "rationale": "Section 10 advisory: source inspection, reproduction and inference separated; versions verified against released artefacts; limitations stated.",
+      "e2_references": [
+        "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "dependencies": [
-        "vulnerability-management",
+      "evidence": "Read full body: Establish the evidence, Draft and review, Proofs of concept, Delivery. E2 check: skills/security-engineering/SKILL.md and skills/humanized-writing/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
         "humanized-writing"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/creative-production/skills/intake/SKILL.md",
@@ -2178,36 +2235,25 @@
       "capability": "Creates reproducible SQL/Python notebooks with clear structure, hygiene and a validation checklist.",
       "depth": "content",
       "e2_skills": [
-        "data-analytics",
-        "research-methodology",
-        "python-engineering"
+        "data-analytics"
       ],
       "existing_coverage": "partial: E2 covers computational reproducibility in general: versioned code, data checksums, lockfiles, seeds, configuration in files, a single entry point and a run manifest.",
       "missing_coverage": "Notebook-specific practice is absent: restart-and-run-all before sharing, hidden-state and out-of-order execution risks, reader-facing section structure (tl;dr, methods, data, results, takeaways written from executed output), notebook-safe editing via nbformat rather than raw JSON, parameter cells, and keeping heavy SQL out of embedded strings.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection shows the external skill is about notebooks as reviewable artefacts; E2's reproducibility guidance does not address notebook execution-state failure modes, so coverage was overstated at metadata depth.",
+      "decision": "integrated",
+      "rationale": "Section 3: restart-and-run-all, hidden-state and execution-order checks, reader structure (TL;DR, question, data, methods, results, takeaways from executed output), parameters cell, external SQL, nbformat editing with nbformat.validate, nbconvert execution, clean-kernel execution record checklist.",
       "e2_references": [
-        "skills/research-methodology/SKILL.md",
-        "skills/research-methodology/references/reproducibility-ethics-reporting.md"
+        "skills/data-analytics/SKILL.md",
+        "skills/data-analytics/references/visual-critique-maps-notebooks.md"
       ],
-      "evidence": "Content inspection: read plugins/data-analytics/skills/jupyter-notebooks/SKILL.md at e9ae26d8afef; compared with skills/research-methodology/references/reproducibility-ethics-reporting.md#2. Computational reproducibility package; skills/research-methodology/SKILL.md#Reproducibility capture in Python",
+      "evidence": "Content inspection: read plugins/data-analytics/skills/jupyter-notebooks/SKILL.md at e9ae26d8afef; compared with skills/research-methodology/references/reproducibility-ethics-reporting.md#2. Computational reproducibility package; skills/research-methodology/SKILL.md#Reproducibility capture in Python; Integration review 2027-01-02: Acceptance criteria met.",
       "e2_sections": [
         "skills/research-methodology/references/reproducibility-ethics-reporting.md#2. Computational reproducibility package",
         "skills/research-methodology/SKILL.md#Reproducibility capture in Python"
       ],
-      "priority": "P3",
-      "why_it_matters": "Notebooks are a common analysis and ML hand-off format; hidden state and out-of-order cells produce results that cannot be reproduced, undermining the reproducibility claims E2 otherwise requires.",
-      "acceptance_criteria": [
-        "data-analytics or research-methodology gains a notebook section covering restart-and-run-all, execution-order and hidden-state checks before results are shared",
-        "Guidance specifies a reader-facing notebook structure with conclusions written from executed outputs",
-        "Notebook editing guidance prefers structured tooling over raw JSON edits and requires a structural validation step",
-        "Verification checklist includes a clean-kernel execution record (environment, commit, timestamp)"
-      ],
-      "dependencies": [
+      "related_e2_skills": [
         "research-methodology",
         "python-engineering"
-      ],
-      "owner_role": "Data analytics lead"
+      ]
     },
     {
       "path": "plugins/data-analytics/skills/kpi-reporting/SKILL.md",
@@ -2485,27 +2531,20 @@
       "capability": "Tests whether several findings combine into a stronger attack by verifying each handoff and rejecting unsupported links.",
       "depth": "content",
       "e2_skills": [
-        "secure-code-review",
-        "vulnerability-management"
+        "secure-code-review"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Method for chaining findings: pair by feature handoffs, check what limited each impact, verify same object/tenant/time window, drop non-essential links, rate combined harm separately.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Method for chaining findings: pair by feature handoffs, check what limited each impact, verify same object/tenant/time window, drop non-essential links, rate combined harm separately. E2 mentions chained conditions only in passing (pentest value, threat-prompt likelihood scale); no procedure for proving or disproving a chain. Vendor MCP preamble excluded.",
-      "e2_references": [],
-      "evidence": "Read full body: Choose pairs; Verify the chain; Report. E2 check: grep 'chain' in security skills -> security-testing/SKILL.md line 40, threat-modeling/references/threat-prompts.md line 61 only; 'exploit chain|chaining' (no security hits). Blob f2fc09e7c208 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Individually low findings can combine into a serious exploit; without a chaining method reviewers either ignore chains or assert them without proof.",
-      "acceptance_criteria": [
-        "secure-code-review documents pairing findings through feature handoffs and checking that each link shares object, tenant and timing",
-        "Non-essential links are removed and combined impact is rated separately from the parts",
-        "Unproven links are labelled as hypotheses"
+      "decision": "integrated",
+      "rationale": "Finding chaining via feature handoffs, limit analysis, shared object/tenant/session/time-window checks, removal of non-essential links, separate chain rating with part ratings kept, unproven links as needs-validation hypotheses; stack-based reference selection with declared scope; surfacing critical issues found during unrelated changes.",
+      "e2_references": [
+        "skills/secure-code-review/references/finding-chains-and-stack-references.md",
+        "skills/secure-code-review/SKILL.md"
       ],
-      "dependencies": [
-        "secure-code-review",
+      "evidence": "Read full body: Choose pairs; Verify the chain; Report. E2 check: grep 'chain' in security skills -> security-testing/SKILL.md line 40, threat-modeling/references/threat-prompts.md line 61 only; 'exploit chain|chaining' (no security hits). Blob f2fc09e7c208 at the recorded commit.; Integration review 2027-01-02: Read FIRST CVSS v3.1 and v4.0 User Guides 'Vulnerability Chaining' (analyst lists distinct vulnerabilities and chained score; combine least-restrictive exploitability with most-impactful impact; not a formal metric). Read the OWASP Cheat Sheet Series index for framework-specific sheets.",
+      "related_e2_skills": [
         "vulnerability-management"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/defense-factory/skills/check-skills/SKILL.md",
@@ -2513,27 +2552,19 @@
       "capability": "Pre-install security review of agent skill bundles for unsafe instructions, scripts, exfiltration, self-modification and permissions, with a verdict.",
       "depth": "content",
       "e2_skills": [
-        "llm-agent-security",
-        "software-supply-chain-security"
+        "llm-agent-security"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Workflow for reviewing skill/instruction bundles as untrusted: inspect from a clean workspace without activating, trace trigger-to-effect across files, flag hidden actions and mutable downloads, BLOCK/REVIEW/INCOMPLETE/PASS verdicts with coverage.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Workflow for reviewing skill/instruction bundles as untrusted: inspect from a clean workspace without activating, trace trigger-to-effect across files, flag hidden actions and mutable downloads, BLOCK/REVIEW/INCOMPLETE/PASS verdicts with coverage. E2 llm-agent-security has one checklist row on reviewing plugins and tool servers but no procedure for auditing skill files, which is directly relevant to libraries like E2. Vendor MCP instruction excluded.",
-      "e2_references": [],
-      "evidence": "Read full body: Establish the target; Trace behavior; Report the decision. E2 check: grep 'skill|plugin|extension' in llm-agent-security, agent-engineering/references/mcp-tool-servers.md, software-supply-chain-security -> llm-agent-security/references/control-checklist.md line 25 only. Blob 6c61676c8bba at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "E2 is itself a skills library; auditing incoming skill bundles as untrusted input protects every agent that loads them.",
-      "acceptance_criteria": [
-        "llm-agent-security provides a procedure for inspecting skill bundles from a clean workspace without activation",
-        "The procedure traces trigger-to-effect across files and flags hidden actions and mutable downloads",
-        "Verdicts of block, review, incomplete and pass are reported with coverage"
+      "decision": "integrated",
+      "rationale": "Clean-workspace inspection without activation, trigger-to-effect trace, hidden actions and mutable downloads, BLOCK/REVIEW/INCOMPLETE/PASS with coverage.",
+      "e2_references": [
+        "skills/llm-agent-security/references/skill-bundle-and-agent-messaging-review.md"
       ],
-      "dependencies": [
-        "llm-agent-security",
+      "evidence": "Read full body: Establish the target; Trace behavior; Report the decision. E2 check: grep 'skill|plugin|extension' in llm-agent-security, agent-engineering/references/mcp-tool-servers.md, software-supply-chain-security -> llm-agent-security/references/control-checklist.md line 25 only. Blob 6c61676c8bba at the recorded commit.; Integration review 2027-01-02: E2 recommendation",
+      "related_e2_skills": [
         "software-supply-chain-security"
-      ],
-      "owner_role": "Application security lead"
+      ]
     },
     {
       "path": "plugins/defense-factory/skills/deep-security-scan/SKILL.md",
@@ -2558,34 +2589,23 @@
       "depth": "content",
       "e2_skills": [
         "threat-modeling",
-        "vulnerability-management",
         "secure-code-review"
       ],
       "existing_coverage": "Partial. threat-modeling covers scope, boundaries and accepted risks; vulnerability-management covers disclosure.",
       "missing_coverage": "Repository-level policy file stating reportable findings and accepted-risk exclusions.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection: E2 produces threat models and vulnerability workflows but no repository security policy document, which is the external skill's core.",
+      "decision": "integrated",
+      "rationale": "Repository security policy outline (scope, boundaries, invariants, reportable findings, exclusions, accepted risks) with owner confirmation of exclusions; linked from threat-modeling; secure-code-review link requested from the lead.",
       "e2_references": [
-        "skills/threat-modeling/SKILL.md",
-        "skills/vulnerability-management/SKILL.md"
+        "skills/threat-modeling/references/threat-prompts.md",
+        "skills/threat-modeling/SKILL.md"
       ],
-      "evidence": "Content inspection: read plugins/defense-factory/skills/define-security-policy/SKILL.md at e9ae26d8afef; compared with threat-modeling/SKILL.md#Workflow; vulnerability-management/SKILL.md#Workflow",
+      "evidence": "Content inspection: read plugins/defense-factory/skills/define-security-policy/SKILL.md at e9ae26d8afef; compared with threat-modeling/SKILL.md#Workflow; vulnerability-management/SKILL.md#Workflow; Integration review 2027-01-02: ['owasp-cheat-sheets', 'github-security-policy-docs']",
       "e2_sections": [
         "skills/threat-modeling/SKILL.md#Workflow",
         "skills/vulnerability-management/SKILL.md#Workflow"
       ],
-      "priority": "P3",
-      "why_it_matters": "Without a repository security policy, reviewers and scanners disagree on what counts as a finding and re-report accepted risks.",
-      "owner_role": "Application security lead",
-      "acceptance_criteria": [
-        "A reference gives a repository security policy outline: scope, trust boundaries, invariants, reportable findings, exclusions and accepted risks",
-        "Exclusions require owner confirmation",
-        "Linked from threat-modeling and secure-code-review"
-      ],
-      "dependencies": [
-        "threat-modeling",
-        "vulnerability-management",
-        "secure-code-review"
+      "related_e2_skills": [
+        "vulnerability-management"
       ]
     },
     {
@@ -2636,35 +2656,24 @@
       "depth": "content",
       "e2_skills": [
         "vulnerability-management",
-        "code-review",
-        "multi-agent-coordination"
+        "code-review"
       ],
       "existing_coverage": "partial: E2 covers decomposition, isolated workspaces, task contracts, verifying subagent output and independent adversarial review.",
       "missing_coverage": "Competitive multi-candidate solving is absent: several isolated solvers on a pinned base, frozen candidate patches identified by tree hash, blind per-candidate review, a judge scoring against a rubric with an acceptance threshold, refine/restart rounds with bounded iterations, and replay verification that the delivered diff equals the reviewed tree.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection shows a portable best-of-N remediation pattern wrapped in Codex-specific spawn mechanics; E2 decomposes work but never has agents compete on the same task, so coverage was overstated.",
+      "decision": "integrated",
+      "rationale": "Section 3: competing candidate fixes justified by cost of a wrong fix, isolated solvers, frozen identifiers, blind rubric review with threshold, bounded rounds, hash-verified delivery. Placed in vulnerability-management (D1-owned); multi-agent-coordination link requested from the lead. E2 recommendation.",
       "e2_references": [
-        "skills/multi-agent-coordination/SKILL.md",
-        "skills/multi-agent-coordination/references/decomposition-and-handoffs.md"
+        "skills/vulnerability-management/references/vex-advisories-ownership.md",
+        "skills/vulnerability-management/SKILL.md"
       ],
       "evidence": "Content inspection: read plugins/defense-factory/skills/fix-finding-multipass/SKILL.md at e9ae26d8afef; compared with skills/multi-agent-coordination/references/decomposition-and-handoffs.md#6. Verifying subagent output; skills/multi-agent-coordination/SKILL.md#Workflow",
       "e2_sections": [
         "skills/multi-agent-coordination/references/decomposition-and-handoffs.md#6. Verifying subagent output",
         "skills/multi-agent-coordination/SKILL.md#Workflow"
       ],
-      "priority": "P3",
-      "why_it_matters": "For high-risk fixes, independent candidate solutions with blind review reduce correlated errors from a single agent; without guidance agents either skip this or run it without isolation, leaking candidates between solvers and judges.",
-      "acceptance_criteria": [
-        "multi-agent-coordination documents when competing candidate solutions are justified by risk and cost",
-        "Guidance requires isolation between solvers, frozen candidate identifiers and blind review before judging",
-        "Selection uses a stated rubric and threshold, with a bounded number of refinement rounds",
-        "The delivered change is verified to match the reviewed candidate exactly"
-      ],
-      "dependencies": [
-        "multi-agent-coordination",
-        "code-review"
-      ],
-      "owner_role": "Agent engineering lead"
+      "related_e2_skills": [
+        "multi-agent-coordination"
+      ]
     },
     {
       "path": "plugins/defense-factory/skills/fix-finding/SKILL.md",
@@ -2888,22 +2897,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Report-authoring discipline: claim-versus-evidence separation, verifying affected and fixed releases from released code not commit containment, never fabricating PoC output, portable citations, duplicate grouping by root cause.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Report-authoring discipline: claim-versus-evidence separation, verifying affected and fixed releases from released code not commit containment, never fabricating PoC output, portable citations, duplicate grouping by root cause. E2 covers disclosure handling and findings with reproduction steps, but not how to write a defensible advisory. Vendor storage paths and MCP preamble should be dropped.",
-      "e2_references": [],
-      "evidence": "Read full body: Establish the evidence; Draft and review; Proofs of concept; Delivery. E2 check: grep 'disclosure', 'proof of concept|PoC', 'affected version|advisory' -> vulnerability-management/SKILL.md lines 14,19,46; security-testing/references/test-planning.md line 74. Blob 97c333a864dc at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Advisories with fabricated proof-of-concept output or versions inferred from commit containment cause wrong patch decisions downstream.",
-      "acceptance_criteria": [
-        "An advisory-writing reference requires claim-versus-evidence separation and never fabricating reproduction output",
-        "Affected and fixed releases are checked against released code",
-        "Duplicate reports are grouped by root cause"
+      "decision": "integrated",
+      "rationale": "Section 2: claim-versus-evidence separation, no fabricated reproduction output, affected and fixed versions checked against released artefacts, duplicates grouped by root cause.",
+      "e2_references": [
+        "skills/vulnerability-management/references/vex-advisories-ownership.md",
+        "skills/vulnerability-management/SKILL.md"
       ],
-      "dependencies": [
-        "vulnerability-management",
-        "security-testing"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Establish the evidence; Draft and review; Proofs of concept; Delivery. E2 check: grep 'disclosure', 'proof of concept|PoC', 'affected version|advisory' -> vulnerability-management/SKILL.md lines 14,19,46; security-testing/references/test-planning.md line 74. Blob 97c333a864dc at the recorded commit.; Integration review 2027-01-02: ['first-cvss-v4', 'osv-database']"
     },
     {
       "path": "plugins/dropbox/skills/clean-up-dropbox-content/SKILL.md",
@@ -3435,27 +3435,20 @@
       "capability": "Set interactive game architecture: simulation state separate from rendering, an explicit input-action map, manifest-keyed assets, serialisable save state and debug/perf toggles.",
       "depth": "content",
       "e2_skills": [
-        "software-design",
-        "frontend-engineering"
+        "software-design"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No guidance on game/real-time interactive architecture: simulation-render separation, input action mapping, save-state boundaries, frame-budget and debug overlay design.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No guidance on game/real-time interactive architecture: simulation-render separation, input action mapping, save-state boundaries, frame-budget and debug overlay design. Core rules are engine-agnostic and sound; E2 covers modularity generally but not real-time interactive/game loops. Engine-selection defaults (Phaser, Three.js, R3F) are vendor opinion and should not be imported as universal.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview; Use This Skill When; Architecture Rules; Engine Selection; Implementation Checklist; Anti-Patterns. E2 check: grep 'game loop', 'fixed timestep', 'requestAnimationFrame|render loop' -> 0 hits; 'canvas|WebGL' absent from frontend-engineering and software-design SKILL.md Blob 1fe88e9c7c63 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Interactive real-time applications fail in ways general UI guidance does not anticipate: frame budgets, input mapping and save-state corruption.",
-      "acceptance_criteria": [
-        "software-design or frontend-engineering gains a reference on separating simulation from rendering and mapping input to actions",
-        "Frame-budget measurement and debug overlays are covered",
-        "The reference includes game-specific browser QA checks (canvas screenshots, context loss, pointer lock)"
+      "decision": "integrated",
+      "rationale": "New realtime-simulation-loops reference: simulation and rendering separation, fixed step, input-to-action mapping, save-state boundaries, frame budget with percentiles, debug overlay and browser QA checks for canvas screenshots, context loss and pointer lock.",
+      "e2_references": [
+        "skills/software-design/references/realtime-simulation-loops.md",
+        "skills/software-design/SKILL.md"
       ],
-      "dependencies": [
-        "software-design",
+      "evidence": "Read full body: Overview; Use This Skill When; Architecture Rules; Engine Selection; Implementation Checklist; Anti-Patterns. E2 check: grep 'game loop', 'fixed timestep', 'requestAnimationFrame|render loop' -> 0 hits; 'canvas|WebGL' absent from frontend-engineering and software-design SKILL.md Blob 1fe88e9c7c63 at the recorded commit.; Integration review 2027-01-02: MDN 'Anatomy of a video game', webglcontextlost event and WEBGL_lose_context, and Pointer Lock API pages read; WICG Long Tasks read.",
+      "related_e2_skills": [
         "frontend-engineering"
-      ],
-      "owner_role": "Frontend engineering lead"
+      ]
     },
     {
       "path": "plugins/google-drive/skills/google-docs/SKILL.md",
@@ -4450,28 +4443,22 @@
       "path": "plugins/ngs-analysis/skills/ngs-amplicon-microbiome/SKILL.md",
       "name": "ngs-amplicon-microbiome",
       "capability": "Plan marker-gene amplicon microbiome analysis: primer trimming, denoising, taxonomy assignment and diversity outputs with QC guardrails.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Computational-biology analysis is professional knowledge absent from E2; tool names (nf-core/ampliseq, QIIME2, DADA2) are examples, but QC guardrails transfer. Owner should be a future genomics specialist under scientific-computing.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob 950abfcf5a3f at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Amplicon studies are distorted by untrimmed primers and contamination; E2 has no sequencing QC guidance to catch this.",
-      "acceptance_criteria": [
-        "A genomics reference under scientific-computing covers primer trimming checks, negative controls and read-retention reporting",
-        "Taxonomy outputs record the reference database and version"
+      "decision": "integrated",
+      "rationale": "Section 8: primer removal verified, negative and positive controls, read-retention ledger (section 1), taxonomy database and version recorded.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Metadata only; body not read (batch cap) Blob 950abfcf5a3f at the recorded commit.; Integration review 2027-01-02: DADA2 tutorial; FastQC duplication module.; Lead content inspection 2027-01-02: full body (5791 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-analysis-router/SKILL.md",
@@ -4492,28 +4479,22 @@
       "path": "plugins/ngs-analysis/skills/ngs-atacseq-peaks-qc/SKILL.md",
       "name": "ngs-atacseq-peaks-qc",
       "capability": "Plan chromatin-accessibility analysis with alignment, TSS enrichment, fragment-size, blacklist filtering, peak calling and differential accessibility QC.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Assay-specific QC gates are domain knowledge E2 lacks entirely; same bioinformatics gap as the RNA-seq and variant files.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob 4aac45a7c925 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Chromatin accessibility analyses without fragment-size and enrichment QC produce peaks that do not reflect biology.",
-      "acceptance_criteria": [
-        "A genomics reference lists assay QC gates (fragment distribution, enrichment at promoters, replicate concordance)",
-        "Reference build and blacklist versions are recorded"
+      "decision": "integrated",
+      "rationale": "Section 5: fragment distribution, TSS enrichment, FRiP and complexity with standard-dependent thresholds, replicate concordance (IDR), blacklist and build versions recorded.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Metadata only; body not read (batch cap) Blob 4aac45a7c925 at the recorded commit.; Integration review 2027-01-02: ENCODE ATAC-seq standards.; Lead content inspection 2027-01-02: full body (3532 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-bcl-to-fastq/SKILL.md",
@@ -4534,28 +4515,22 @@
       "path": "plugins/ngs-analysis/skills/ngs-bulk-rnaseq-counts-qc/SKILL.md",
       "name": "ngs-bulk-rnaseq-counts-qc",
       "capability": "Plan FASTQ-to-count processing for bulk RNA-seq with strandedness, annotation, alignment or pseudoalignment and count-matrix QC.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Part of the bioinformatics gap; strandedness and annotation-matching checks are domain QC that E2's generic data-quality guidance does not reach.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob da2c07e731cb at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Count matrices built with the wrong strandedness or mismatched annotation invalidate every downstream expression result.",
-      "acceptance_criteria": [
-        "A genomics reference requires verifying strandedness and annotation version against the reference build",
-        "Sample-level QC (library size, mapping rate, outlier samples) is reported before analysis"
+      "decision": "integrated",
+      "rationale": "Section 4: strandedness verified empirically, annotation version matched to build, sample-level QC (library size, mapping rate, outliers) reported before modelling.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Metadata only; body not read (batch cap) Blob da2c07e731cb at the recorded commit.; Integration review 2027-01-02: DESeq2 vignette; practice.; Lead content inspection 2027-01-02: full body (4037 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-bulk-rnaseq-differential-expression/SKILL.md",
@@ -4563,27 +4538,20 @@
       "capability": "Run differential expression from count matrices with explicit design formula, contrasts, replication checks, batch handling and effect-size reporting.",
       "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also missing: design-formula and contrast manifest, refusing under-replicated contrasts, avoiding contrast-informed filtering.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also missing: design-formula and contrast manifest, refusing under-replicated contrasts, avoiding contrast-informed filtering. Strong statistical discipline (state design and contrast, model pairing, report effect size and adjusted p) that E2 statistical-analysis does not apply to omics. Tool choices are reasonable examples, not universal.",
-      "e2_references": [],
-      "evidence": "Read full body: Essential Inputs; Preconditions; Route; Decision Points; Outputs. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob a2f24e4b397a at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Differential expression results are often reported from under-replicated or ill-specified designs, producing unreplicable findings.",
-      "acceptance_criteria": [
-        "statistical-analysis or a genomics reference requires a written design formula and contrast manifest before modelling",
-        "Contrasts without adequate biological replication are refused or clearly labelled exploratory",
-        "Results report effect size and multiplicity-adjusted significance"
+      "decision": "integrated",
+      "rationale": "Section 4: Should write design formula and contrast manifest before modelling; unreplicated contrasts refused or labelled exploratory; no contrast-informed filtering; effect size plus BH-adjusted significance.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "statistical-analysis",
-        "scientific-computing"
-      ],
-      "owner_role": "Scientific computing lead"
+      "evidence": "Read full body: Essential Inputs; Preconditions; Route; Decision Points; Outputs. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob a2f24e4b397a at the recorded commit.; Integration review 2027-01-02: DESeq2 vignette (design, raw counts, technical replicates, padj, LFC shrinkage, no-replicate FAQ).",
+      "related_e2_skills": [
+        "statistical-analysis"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-bulk-rnaseq/SKILL.md",
@@ -4604,28 +4572,22 @@
       "path": "plugins/ngs-analysis/skills/ngs-chip-cutrun-peaks-qc/SKILL.md",
       "name": "ngs-chip-cutrun-peaks-qc",
       "capability": "Plan ChIP-seq and CUT&RUN/Tag analysis with control handling, spike-ins, narrow versus broad peaks, replicates and differential binding.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Epigenomic assay QC is domain knowledge E2 lacks; same owner as the other sequencing-analysis gaps.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob 54ab4ed993da at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Binding-site assays without matched controls and replicate checks yield peaks driven by background noise.",
-      "acceptance_criteria": [
-        "A genomics reference covers control matching, enrichment metrics and replicate reproducibility for peak calls",
-        "Peak-calling parameters and reference versions are recorded"
+      "decision": "integrated",
+      "rationale": "Section 5: matched controls, enrichment metrics, replicate reproducibility, peak caller version and parameters and reference versions recorded.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Metadata only; body not read (batch cap) Blob 54ab4ed993da at the recorded commit.; Integration review 2027-01-02: ENCODE TF ChIP-seq standards.; Lead content inspection 2027-01-02: full body (3756 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-dna-germline-variants/SKILL.md",
@@ -4633,27 +4595,20 @@
       "capability": "Plan germline variant calling with reference-build consistency, known-sites, target regions, sample identity, sex and contamination checks, and joint calling.",
       "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: never mixing genome builds, carrying target BEDs through, separating QC from clinical interpretation.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: never mixing genome builds, carrying target BEDs through, separating QC from clinical interpretation. Sound, largely tool-agnostic QC discipline absent from E2; correctly scopes clinical interpretation out. Safety note: any clinical use requires a validated workflow and qualified sign-off.",
-      "e2_references": [],
-      "evidence": "Read full body: Essential Inputs; Route; Decision Points; Outputs. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob c2b38b6859f0 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Germline variant calls mixed across genome builds or outside target regions are silently wrong, and may be misused clinically.",
-      "acceptance_criteria": [
-        "A genomics reference forbids mixing genome builds and carries target region files through the pipeline",
-        "Sample-identity and contamination checks are required",
-        "The reference states that clinical interpretation requires a validated workflow and qualified sign-off"
+      "decision": "integrated",
+      "rationale": "Sections 3, 6, 11: never mix builds, carry target BEDs through, sample identity and contamination checks, clinical interpretation requires validated workflow and qualified sign-off.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Read full body: Essential Inputs; Route; Decision Points; Outputs. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob c2b38b6859f0 at the recorded commit.; Integration review 2027-01-02: GATK documentation; practice.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-dna-somatic-variants/SKILL.md",
@@ -4661,53 +4616,41 @@
       "capability": "Plan tumour variant calling with pairing validation, panel-of-normals, contamination, purity and tumour-only false-positive caveats.",
       "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: tumour-normal pairing validation and tumour-only caveats.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: tumour-normal pairing validation and tumour-only caveats. Domain QC and honest-uncertainty rules (do not present tumour-only calls as confirmed somatic) that E2 lacks. Clinical reporting needs validated pipelines and expert review.",
-      "e2_references": [],
-      "evidence": "Read full body: Essential Inputs; Route; Decision Points; Outputs. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob 17bb91769a9d at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Tumour-only calls presented as confirmed somatic variants overstate certainty in high-stakes oncology contexts.",
-      "acceptance_criteria": [
-        "A genomics reference requires validating tumour-normal pairing before somatic calling",
-        "Tumour-only outputs carry explicit caveats",
-        "Clinical use is escalated to validated pipelines and expert review"
+      "decision": "integrated",
+      "rationale": "Sections 6, 11: Should validate tumour-normal pairing before somatic calling, tumour-only caveats, clinical use escalated.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Read full body: Essential Inputs; Route; Decision Points; Outputs. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob 17bb91769a9d at the recorded commit.; Integration review 2027-01-02: GATK Mutect2 documentation (FilterMutectCalls, CalculateContamination, tumour-normal).",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-dna-umi-panel-variants/SKILL.md",
       "name": "ngs-dna-umi-panel-variants",
       "capability": "Plan targeted-panel variant calling using UMIs and duplex consensus for low-frequency variants with coverage QC.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Low-frequency calling with molecular barcodes is specialist domain knowledge with no E2 home.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob 3586245eada9 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Low-frequency variant calls without molecular-barcode consensus and family-size checks are dominated by sequencing error.",
-      "acceptance_criteria": [
-        "A genomics reference covers barcode consensus, family-size distribution and limit-of-detection reporting"
+      "decision": "integrated",
+      "rationale": "Section 7: UMI consensus, family-size distribution, consensus depth and limit-of-detection reporting; explicitly labelled practice-based (no primary standard read).",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Metadata only; body not read (batch cap) Blob 3586245eada9 at the recorded commit.; Integration review 2027-01-02: No primary source read; practice-based, stated in the reference.; Lead content inspection 2027-01-02: full body (3799 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-dna-variant-calling/SKILL.md",
@@ -4745,26 +4688,20 @@
       "capability": "Validate raw read files, interpret quality reports and decide whether trimming is warranted without overwriting raw data.",
       "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: interpreting duplication by assay type and preserving raw inputs.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: interpreting duplication by assay type and preserving raw inputs. Interpretation rules (classify overrepresented sequences before filtering, judge duplication by assay, never overwrite raw reads) are transferable domain QC missing from E2.",
-      "e2_references": [],
-      "evidence": "Read full body: Essential Inputs; Public Tools; Preflight; Local Execution; Interpretation Rules; Kickoff Pattern; Output Review. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob f9c8b7cf6bbf at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Raw-read QC is the first gate for every sequencing analysis; misread duplication or overwritten raw files corrupt everything downstream.",
-      "acceptance_criteria": [
-        "A genomics reference explains interpreting duplication and overrepresented sequences by assay type",
-        "Raw inputs are preserved read-only and every filtering step reports reads retained"
+      "decision": "integrated",
+      "rationale": "Sections 1-2: raw inputs read-only and checksummed, per-step read-retention ledger, duplication and overrepresented sequences interpreted by assay type.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
-        "data-quality-engineering"
-      ],
-      "owner_role": "Scientific computing lead"
+      "evidence": "Read full body: Essential Inputs; Public Tools; Preflight; Local Execution; Interpretation Rules; Kickoff Pattern; Output Review. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob f9c8b7cf6bbf at the recorded commit.; Integration review 2027-01-02: FastQC duplication module documentation.",
+      "related_e2_skills": [
+        "statistical-analysis"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/ngs-runtime-env/SKILL.md",
@@ -4800,28 +4737,22 @@
       "path": "plugins/ngs-analysis/skills/ngs-shotgun-metagenomics/SKILL.md",
       "name": "ngs-shotgun-metagenomics",
       "capability": "Plan shotgun metagenomics QC, host-read depletion, taxonomic and functional profiling.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Metagenomic profiling QC is domain knowledge E2 lacks; same bioinformatics owner.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob 84d08e943d34 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Metagenomic profiles depend heavily on host depletion and database choice, which are rarely reported.",
-      "acceptance_criteria": [
-        "A genomics reference requires host-read removal reporting and database version recording",
-        "Negative controls and contamination checks are described"
+      "decision": "integrated",
+      "rationale": "Section 9: host-read removal reported per sample, database version recorded, negative/positive controls and contamination checks. Host removal partly practice-based.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Metadata only; body not read (batch cap) Blob 84d08e943d34 at the recorded commit.; Integration review 2027-01-02: No primary source read for host removal; practice-based.; Lead content inspection 2027-01-02: full body (4886 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/ngs-analysis/skills/scrna-seq-qc/SKILL.md",
@@ -4829,26 +4760,20 @@
       "capability": "Quality-control and annotate single-cell RNA data with data-driven thresholds, per-batch doublet detection, conservative labelling and provenance.",
       "depth": "content",
       "e2_skills": [
-        "scientific-computing",
-        "statistical-analysis"
+        "scientific-computing"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: threshold justification plots, flagging rather than dropping cells, memory-safe sparse processing.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 has no bioinformatics/genomics guidance: sequencing QC gates, reference-build consistency, replicate and contrast design, contamination and sample-identity checks. Also: threshold justification plots, flagging rather than dropping cells, memory-safe sparse processing. Good evidence practice (justify thresholds from distributions, record counts removed per filter, label uncertain clusters unknown). Mandating one doublet tool is vendor preference, not a universal rule.",
-      "e2_references": [],
-      "evidence": "Read full body: Start Here; Workflow; Deliverables; Embedded Runner; Resources. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob 4c60e7ff7426 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Single-cell filtering thresholds chosen without justification remove real cell populations or keep doublets, biasing every cluster.",
-      "acceptance_criteria": [
-        "A genomics reference requires thresholds justified from plotted distributions and counts removed per filter",
-        "Uncertain cells and clusters are flagged or labelled unknown rather than silently dropped"
+      "decision": "integrated",
+      "rationale": "Section 10: thresholds justified from plotted distributions (MAD outlier rules), cells removed per filter reported, uncertain cells flagged or labelled unknown, sparse memory-safe processing.",
+      "e2_references": [
+        "skills/scientific-computing/SKILL.md",
+        "skills/scientific-computing/references/genomics-sequencing-qc.md"
       ],
-      "dependencies": [
-        "scientific-computing",
+      "evidence": "Read full body: Start Here; Workflow; Deliverables; Embedded Runner; Resources. E2 check: grep across skills/ for 'RNA-seq', 'bioinformatic', 'genom', 'biological replicate', 'doublet' returned 0 hits; scientific-computing and statistical-analysis are generic only Blob 4c60e7ff7426 at the recorded commit.; Integration review 2027-01-02: OSCA quality-control chapter.",
+      "related_e2_skills": [
         "statistical-analysis"
-      ],
-      "owner_role": "Scientific computing lead"
+      ]
     },
     {
       "path": "plugins/notion/skills/notion-knowledge-capture/SKILL.md",
@@ -5299,35 +5224,24 @@
       "capability": "Compare a rendered prototype against its visual target for fidelity before handoff.",
       "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "testing-engineering"
+        "frontend-engineering"
       ],
       "existing_coverage": "partial: E2 has separate visual sign-off at target viewports and pixel-diff visual regression against a previous baseline.",
       "missing_coverage": "Design-fidelity QA against a source design is absent: matching viewport, state, theme and content between design and implementation; side-by-side comparison in one view; prioritised P0-P2 fidelity findings (layout, spacing, typography, colour, assets, states); iterate fix-recapture-compare until no actionable findings; blocked result when either artefact is unavailable.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection shows the skill compares a rendered build with its design source; E2 only compares a build with its own earlier baseline, so coverage was overstated.",
+      "decision": "integrated",
+      "rationale": "Design-fidelity review with state matching, P0-P2 severity, pass rule of no open high-severity findings, mandatory post-fix recapture, and a blocked result for missing artefacts.",
       "e2_references": [
-        "skills/frontend-engineering/references/browser-patterns-and-failures.md",
-        "skills/testing-engineering/references/browser-qa-evidence.md"
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md",
+        "skills/frontend-engineering/SKILL.md"
       ],
-      "evidence": "Content inspection: read plugins/product-design/skills/design-qa/SKILL.md at e9ae26d8afef; compared with skills/testing-engineering/references/browser-qa-evidence.md#The loop; skills/frontend-engineering/references/browser-patterns-and-failures.md#Visual regression snapshot",
+      "evidence": "Content inspection: read plugins/product-design/skills/design-qa/SKILL.md at e9ae26d8afef; compared with skills/testing-engineering/references/browser-qa-evidence.md#The loop; skills/frontend-engineering/references/browser-patterns-and-failures.md#Visual regression snapshot; Integration review 2027-01-02: Read Playwright visual comparisons docs. visual-design-and-fidelity.md section 7 'Fidelity review'.",
       "e2_sections": [
         "skills/testing-engineering/references/browser-qa-evidence.md#The loop",
         "skills/frontend-engineering/references/browser-patterns-and-failures.md#Visual regression snapshot"
       ],
-      "priority": "P2",
-      "why_it_matters": "Agents increasingly build UIs from mockups or generated images; without a fidelity loop they declare completion on builds that visibly diverge from the approved design.",
-      "acceptance_criteria": [
-        "frontend-engineering or testing-engineering gains a design-fidelity review procedure with state-matching rules",
-        "Findings use a severity scale and a pass rule of no actionable high-severity differences",
-        "The procedure requires post-fix recapture and comparison, not code inspection alone",
-        "Missing design or implementation artefacts produce a blocked result rather than a pass"
-      ],
-      "dependencies": [
-        "frontend-engineering",
+      "related_e2_skills": [
         "testing-engineering"
-      ],
-      "owner_role": "Frontend engineering lead"
+      ]
     },
     {
       "path": "plugins/product-design/skills/get-context/SKILL.md",
@@ -5373,32 +5287,24 @@
       "capability": "Implement a mockup or screenshot as a faithful, responsive frontend with parallel asset production.",
       "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "accessibility-engineering"
+        "frontend-engineering"
       ],
       "existing_coverage": "partial: E2 covers building accessible, responsive, performant UIs with existing design systems and tokens, and browser verification.",
       "missing_coverage": "Implementing from a visual target is absent: resolving the exact selected image, extracting layout grid, spacing, type scale and colour tokens from it, deciding which assets to reproduce versus substitute, responsive extrapolation for viewports the image does not show, and handing off to a fidelity QA loop.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection shows the portable core is image-to-implementation translation, which E2 does not describe; much of the body is Work Mode preview plumbing, which is vendor-specific and excluded.",
+      "decision": "integrated",
+      "rationale": "Procedure from a static visual target to components and tokens, recording assumptions for unshown responsive behaviour, ending in the fidelity review.",
       "e2_references": [
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md",
         "skills/frontend-engineering/SKILL.md"
       ],
-      "evidence": "Content inspection: read plugins/product-design/skills/image-to-code/SKILL.md at e9ae26d8afef; compared with skills/frontend-engineering/SKILL.md#Workflow; skills/frontend-engineering/SKILL.md#Core practices",
+      "evidence": "Content inspection: read plugins/product-design/skills/image-to-code/SKILL.md at e9ae26d8afef; compared with skills/frontend-engineering/SKILL.md#Workflow; skills/frontend-engineering/SKILL.md#Core practices; Integration review 2027-01-02: visual-design-and-fidelity.md section 6 'From a visual target to code', which ends by running section 7.",
       "e2_sections": [
         "skills/frontend-engineering/SKILL.md#Workflow",
         "skills/frontend-engineering/SKILL.md#Core practices"
       ],
-      "priority": "P3",
-      "why_it_matters": "Screenshot- and mockup-driven UI generation is a frequent agent task; without guidance agents approximate the image loosely and invent responsive behaviour.",
-      "acceptance_criteria": [
-        "frontend-engineering documents a procedure for translating a static visual target into components and tokens",
-        "Guidance covers responsive behaviour not shown in the source and records assumptions",
-        "The procedure ends with the design-fidelity QA loop defined for the design-qa roadmap item"
-      ],
-      "dependencies": [
-        "frontend-engineering"
-      ],
-      "owner_role": "Frontend engineering lead"
+      "related_e2_skills": [
+        "accessibility-engineering"
+      ]
     },
     {
       "path": "plugins/product-design/skills/index/SKILL.md",
@@ -5513,55 +5419,43 @@
       "path": "plugins/public-equity-investing/skills/catalyst-calendar/SKILL.md",
       "name": "catalyst-calendar",
       "capability": "Build dated calendars of company and market events likely to move listed equities.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "financial-planning-analysis"
+        "corporate-development"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Investment research is a professional domain E2 does not cover; candidate for a new investment-research skill drawing on corporate-development valuation.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob bfdb71e0c99d at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Untracked catalysts cause investment theses to be surprised by scheduled events; value is limited to investment-research users.",
-      "acceptance_criteria": [
-        "A future investment-research skill includes a catalyst register with date confidence, expected impact and source",
-        "Material non-public information guardrails apply to every entry"
+      "decision": "integrated",
+      "rationale": "Catalyst register with date confidence, impact and source, each entry checked against the MNPI guardrail (sections 1 and 4). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
+      "evidence": "Metadata only; body not read (batch cap) Blob bfdb71e0c99d at the recorded commit.; Integration review 2027-01-02: ['cfa-standard-iia-mnpi', 'eu-market-abuse-regulation']; Lead content inspection 2027-01-02: full body (11904 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "financial-planning-analysis"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/company-tearsheet/SKILL.md",
       "name": "company-tearsheet",
       "capability": "Produce a source-backed one-page profile of a listed issuer.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "financial-planning-analysis"
+        "corporate-development"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Issuer profiling overlaps market-research and corporate-development screening, but listed-equity framing and source-timestamp rules are missing.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob e63b85af6c24 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Issuer summaries without source timestamps mix stale and current facts.",
-      "acceptance_criteria": [
-        "An investment-research reference provides a company profile template with a timestamp and source per figure",
-        "Company facts are separated from consensus estimates and analyst opinion"
+      "decision": "integrated",
+      "rationale": "Company profile with as-of timestamp and per-figure source, facts separated from consensus and opinion (sections 2 and 6). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
-        "market-research"
-      ],
-      "owner_role": "Investment research lead"
+      "evidence": "Metadata only; body not read (batch cap) Blob e63b85af6c24 at the recorded commit.; Integration review 2027-01-02: ['sec-edgar']; Lead content inspection 2027-01-02: full body (13200 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "financial-planning-analysis"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/comps-valuation/SKILL.md",
@@ -5619,56 +5513,42 @@
       "depth": "content",
       "e2_skills": [
         "financial-planning-analysis",
-        "data-analytics",
-        "investor-relations"
+        "data-analytics"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No general pre-circulation document QC method: repeated-number tie-out, unit and chart-axis consistency, footnote coverage, severity scale, circulation verdict, preserve original.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No general pre-circulation document QC method: repeated-number tie-out, unit and chart-axis consistency, footnote coverage, severity scale, circulation verdict, preserve original. The method is broadly reusable beyond equity decks; E2 has tie-out only inside FPA, IR disclosure and tax workpapers. Good honesty rule: separate confirmed mismatches from items needing review.",
-      "e2_references": [],
-      "evidence": "Read full body: Purpose; Operating principles; Workflow (classify, extract, QC map, issue checks, confidence, posture, output); Severity rules; P0 skill routing. E2 check: grep 'tie-out|tie out' -> investor-relations, tax-compliance, financial-planning-analysis only; 'footnote' -> 1 unrelated hit Blob b802af6c747b at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "Circulated decks and reports with numbers that disagree across pages damage credibility and can misstate financial information.",
-      "acceptance_criteria": [
-        "A general document QC reference covers repeated-number tie-out, unit and axis consistency and footnote coverage",
-        "Findings use a severity scale and end with a circulation verdict",
-        "Confirmed mismatches are separated from items needing review, and the original is preserved"
+      "decision": "integrated",
+      "rationale": "Controlled model update on a copy with source-to-cell map and treatment labels, overwritten-formula and stale-value checks and change log; filings normalisation with source id per value, retained conflicts, comparability bridges for restated segments/KPIs and a no-back-solving rule; pre-circulation QC with tie-out, units/axes, footnotes, severity scale, confirmed vs needs-review and circulation verdict with preserved original.",
+      "e2_references": [
+        "skills/financial-planning-analysis/references/model-updates-filings-and-document-qc.md",
+        "skills/financial-planning-analysis/SKILL.md"
       ],
-      "dependencies": [
-        "financial-planning-analysis",
-        "data-analytics",
+      "evidence": "Read full body: Purpose; Operating principles; Workflow (classify, extract, QC map, issue checks, confidence, posture, output); Severity rules; P0 skill routing. E2 check: grep 'tie-out|tie out' -> investor-relations, tax-compliance, financial-planning-analysis only; 'footnote' -> 1 unrelated hit Blob b802af6c747b at the recorded commit.; Integration review 2027-01-02: Read ICAEW Financial Modelling Code (checks, master check, avoid hardcoding, do not leave calculation on manual, single workbook version risk) and SEC EDGAR API documentation (frames API returns last-filed fact per period, so the same item can have multiple filed values). IFRS 8 text could not be read (IFRS site requires login; IAS Plus returned empty), so restatement bridging is stated generically without citing IFRS 8 paragraphs.",
+      "related_e2_skills": [
         "investor-relations"
-      ],
-      "owner_role": "Finance reporting lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/earnings-deep-dive/SKILL.md",
       "name": "earnings-deep-dive",
       "capability": "Analyse reported results, guidance and call commentary against expectations after an earnings release.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "corporate-development",
-        "financial-planning-analysis",
-        "investor-relations"
+        "financial-planning-analysis"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Post-results investor analysis is uncovered; investor-relations handles the issuer side only. Same family as earnings-preview.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap) Blob 82ec52d3f51a at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Post-results analysis that compares against the wrong basis or stale expectations misreads the quarter.",
-      "acceptance_criteria": [
-        "An investment-research reference covers comparing results with pre-event expectations on a consistent reporting basis",
-        "Guidance changes are separated from reported results"
+      "decision": "integrated",
+      "rationale": "Results versus timestamped pre-event expectations on a consistent basis; guidance changes kept separate (section 5). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "financial-planning-analysis",
+      "evidence": "Metadata only; body not read (batch cap) Blob 82ec52d3f51a at the recorded commit.; Integration review 2027-01-02: ['esma-apm-guidelines']; Lead content inspection 2027-01-02: full body (14349 bytes) read via jsDelivr mirror at commit e9ae26d8afef; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
         "investor-relations"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/earnings-preview/SKILL.md",
@@ -5677,26 +5557,20 @@
       "depth": "content",
       "e2_skills": [
         "corporate-development",
-        "financial-planning-analysis",
-        "investor-relations"
+        "financial-planning-analysis"
       ],
       "existing_coverage": "none",
       "missing_coverage": "E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Also: freeze-time stamping, GAAP versus adjusted basis alignment.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Also: freeze-time stamping, GAAP versus adjusted basis alignment. Rigorous, transferable investor-analysis discipline (timestamp inputs, separate fact from inference, no MNPI, evidence-calibrated actions) with no E2 owner. Output-format and connector details are vendor-specific.",
-      "e2_references": [],
-      "evidence": "Read full body: Skill Configuration; Deliverable Intake; Route; Non-Negotiables; Workflow; Sub-agent decomposition; Deterministic Contract; Handoffs; HTML Guidance; PM Judgment Layer. E2 check: grep for 'equity research|buy-side|sell-side', 'earnings call', 'catalyst', 'merger arb', 'MNPI' found only corporate-development (M&A valuation), investor-relations (issuer-side MNPI/results) and engineering-decisions (expected value); no investment-research workflow Blob 37fc81751974 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Pre-results expectations without freeze-time stamps or consistent GAAP versus adjusted basis cannot be evaluated afterwards.",
-      "acceptance_criteria": [
-        "An investment-research reference requires timestamping inputs and aligning accounting basis before comparison",
-        "Fact and inference are labelled, and MNPI guardrails are explicit"
+      "decision": "integrated",
+      "rationale": "Timestamped inputs, accounting-basis alignment, posture labels separating fact and inference, MNPI guardrail (sections 1, 2 and 5). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "financial-planning-analysis",
+      "evidence": "Read full body: Skill Configuration; Deliverable Intake; Route; Non-Negotiables; Workflow; Sub-agent decomposition; Deterministic Contract; Handoffs; HTML Guidance; PM Judgment Layer. E2 check: grep for 'equity research|buy-side|sell-side', 'earnings call', 'catalyst', 'merger arb', 'MNPI' found only corporate-development (M&A valuation), investor-relations (issuer-side MNPI/results) and engineering-decisions (expected value); no investment-research workflow Blob 37fc81751974 at the recorded commit.; Integration review 2027-01-02: ['esma-apm-guidelines', 'cfa-standard-iia-mnpi']",
+      "related_e2_skills": [
         "investor-relations"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/economic-impact-report/SKILL.md",
@@ -5709,22 +5583,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Causal transmission mapping from an external shock to first- and higher-order business impacts, priced-in assessment and monitoring signals.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Causal transmission mapping from an external shock to first- and higher-order business impacts, priced-in assessment and monitoring signals. Transmission-channel mapping with falsifiers and counterarguments is reusable for corporate strategy too; E2 has scenario analysis but no shock-impact causal method.",
-      "e2_references": [],
-      "evidence": "Read full body: Goal; Use When; Non-Negotiables; Causal Spine; Workflow; No Portfolio / Watchlist Fallback. E2 check: grep 'scenario tree|probability-weighted' -> engineering-decisions, treasury only; business-strategy covers industry analysis, not shock transmission Blob 3e26e8a7475b at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Strategy teams react to external shocks without mapping how they transmit to revenue, costs and demand, so responses target the wrong exposure.",
-      "acceptance_criteria": [
-        "business-strategy documents a transmission-channel map from shock to first- and second-order business effects",
-        "Each channel lists falsifying evidence and monitoring signals",
-        "The output states what is already reflected in plans or prices"
+      "decision": "integrated",
+      "rationale": "Section 9 external-shock transmission map with first- and second-order effects, lags, falsifying evidence, monitoring signals and a column stating what is already reflected in plans or prices.",
+      "e2_references": [
+        "skills/business-strategy/references/strategic-analysis-toolkit.md",
+        "skills/business-strategy/SKILL.md"
       ],
-      "dependencies": [
-        "business-strategy",
-        "financial-planning-analysis"
-      ],
-      "owner_role": "Strategy lead"
+      "evidence": "Read full body: Goal; Use When; Non-Negotiables; Causal Spine; Workflow; No Portfolio / Watchlist Fallback. E2 check: grep 'scenario tree|probability-weighted' -> engineering-decisions, treasury only; business-strategy covers industry analysis, not shock transmission Blob 3e26e8a7475b at the recorded commit.; Integration review 2027-01-02: ECB 'Transmission mechanism of monetary policy' page read."
     },
     {
       "path": "plugins/public-equity-investing/skills/equity-model-update/SKILL.md",
@@ -5736,21 +5601,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Safe-update procedure for existing spreadsheet models: work on a copy, source-to-cell map with treatment labels, formula-overwrite and stale-cache warnings, change log.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Safe-update procedure for existing spreadsheet models: work on a copy, source-to-cell map with treatment labels, formula-overwrite and stale-cache warnings, change log. E2 sets model-building standards but not the controlled update of someone else's workbook, a frequent error source. Equity-specific EPS rules are narrower.",
-      "e2_references": [],
-      "evidence": "Read full body: Use When; Do Not Use For; When To Invoke Support; Workflow; Executable Contract; Output Standard. E2 check: financial-planning-analysis/SKILL.md and references/fpa-models-and-analysis.md (hard-codes, versions, checks sheet) - no copy-only update or source-to-cell mapping Blob d51e014081b1 at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "Updating another person's spreadsheet model in place is a frequent source of overwritten formulas and unnoticed errors in financial decisions.",
-      "acceptance_criteria": [
-        "financial-planning-analysis documents a controlled model-update procedure working on a copy with a change log",
-        "Each updated input maps source to cell with a treatment label",
-        "Checks detect overwritten formulas and stale cached values before release"
+      "decision": "integrated",
+      "rationale": "Controlled model update on a copy with source-to-cell map and treatment labels, overwritten-formula and stale-value checks and change log; filings normalisation with source id per value, retained conflicts, comparability bridges for restated segments/KPIs and a no-back-solving rule; pre-circulation QC with tie-out, units/axes, footnotes, severity scale, confirmed vs needs-review and circulation verdict with preserved original.",
+      "e2_references": [
+        "skills/financial-planning-analysis/references/model-updates-filings-and-document-qc.md",
+        "skills/financial-planning-analysis/SKILL.md"
       ],
-      "dependencies": [
-        "financial-planning-analysis"
-      ],
-      "owner_role": "FP&A lead"
+      "evidence": "Read full body: Use When; Do Not Use For; When To Invoke Support; Workflow; Executable Contract; Output Standard. E2 check: financial-planning-analysis/SKILL.md and references/fpa-models-and-analysis.md (hard-codes, versions, checks sheet) - no copy-only update or source-to-cell mapping Blob d51e014081b1 at the recorded commit.; Integration review 2027-01-02: Read ICAEW Financial Modelling Code (checks, master check, avoid hardcoding, do not leave calculation on manual, single workbook version risk) and SEC EDGAR API documentation (frames API returns last-filed fact per period, so the same item can have multiple filed values). IFRS 8 text could not be read (IFRS site requires login; IAS Plus returned empty), so restatement bridging is stated generically without citing IFRS 8 paragraphs."
     },
     {
       "path": "plugins/public-equity-investing/skills/event-driven-analyzer/SKILL.md",
@@ -5758,26 +5615,20 @@
       "capability": "Underwrite dated corporate events (mergers, spins, litigation) with fact packs, timelines, implied probabilities, scenario trees, gating items and red-team.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "engineering-decisions"
+        "corporate-development"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Also: merger-spread and implied-probability maths, probabilities summing to 100%.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 lacks a public-equity investment research workflow: expectation bars versus consensus, catalyst and event underwriting, PM action posture, MNPI guardrails. Also: merger-spread and implied-probability maths, probabilities summing to 100%. E2 has expected-value decision tools and M&A execution, but not investor-side event underwriting. Good guardrails: no trades on possible MNPI, compliance escalation.",
-      "e2_references": [],
-      "evidence": "Read full body: Purpose; Do Not Use; Required Posture; Workflow; Output Modes; HTML Guidance; Reference Map. E2 check: grep for 'equity research|buy-side|sell-side', 'earnings call', 'catalyst', 'merger arb', 'MNPI' found only corporate-development (M&A valuation), investor-relations (issuer-side MNPI/results) and engineering-decisions (expected value); no investment-research workflow Blob 3502ea0e4b4e at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Event-driven positions mispriced through inconsistent probabilities or spread maths create avoidable losses.",
-      "acceptance_criteria": [
-        "An investment-research reference covers implied-probability and spread calculations with scenario probabilities summing to one",
-        "Compliance escalation for possible MNPI is mandatory"
+      "decision": "integrated",
+      "rationale": "Deal spread and implied-probability formulas, scenario probabilities summing to one, mandatory escalation for possible MNPI (sections 1 and 8). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
+      "evidence": "Read full body: Purpose; Do Not Use; Required Posture; Workflow; Output Modes; HTML Guidance; Reference Map. E2 check: grep for 'equity research|buy-side|sell-side', 'earnings call', 'catalyst', 'merger arb', 'MNPI' found only corporate-development (M&A valuation), investor-relations (issuer-side MNPI/results) and engineering-decisions (expected value); no investment-research workflow Blob 3502ea0e4b4e at the recorded commit.; Integration review 2027-01-02: ['cfa-standard-iia-mnpi', 'eu-market-abuse-regulation']",
+      "related_e2_skills": [
         "engineering-decisions"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/financials-normalizer/SKILL.md",
@@ -5790,22 +5641,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Normalising external filings: source IDs per value, retaining conflicts, comparability bridges for restated segments/KPIs, refusing to back-solve values.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Normalising external filings: source IDs per value, retaining conflicts, comparability bridges for restated segments/KPIs, refusing to back-solve values. corporate-development mentions quality-of-earnings normalisation only briefly; the traceability and comparability rules are reusable for any external financial analysis.",
-      "e2_references": [],
-      "evidence": "Read full body: Purpose; Non-Negotiables; Workflow; Evidence Labels; Final Response; Reference Map. E2 check: grep 'quality of earnings' -> corporate-development only; 'non-GAAP' -> investor-relations only; no external-filing normalisation procedure Blob dbd0fa7e72f2 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Analyses built on externally sourced financials lose traceability when values are back-solved or restatements are ignored.",
-      "acceptance_criteria": [
-        "financial-planning-analysis or corporate-development documents normalising external filings with a source identifier per value",
-        "Conflicting source values are retained with the chosen treatment",
-        "Restated segments and KPIs get explicit comparability bridges, and back-solving is prohibited"
+      "decision": "integrated",
+      "rationale": "Controlled model update on a copy with source-to-cell map and treatment labels, overwritten-formula and stale-value checks and change log; filings normalisation with source id per value, retained conflicts, comparability bridges for restated segments/KPIs and a no-back-solving rule; pre-circulation QC with tie-out, units/axes, footnotes, severity scale, confirmed vs needs-review and circulation verdict with preserved original.",
+      "e2_references": [
+        "skills/financial-planning-analysis/references/model-updates-filings-and-document-qc.md",
+        "skills/financial-planning-analysis/SKILL.md"
       ],
-      "dependencies": [
-        "financial-planning-analysis",
-        "corporate-development"
-      ],
-      "owner_role": "FP&A lead"
+      "evidence": "Read full body: Purpose; Non-Negotiables; Workflow; Evidence Labels; Final Response; Reference Map. E2 check: grep 'quality of earnings' -> corporate-development only; 'non-GAAP' -> investor-relations only; no external-filing normalisation procedure Blob dbd0fa7e72f2 at the recorded commit.; Integration review 2027-01-02: Read ICAEW Financial Modelling Code (checks, master check, avoid hardcoding, do not leave calculation on manual, single workbook version risk) and SEC EDGAR API documentation (frames API returns last-filed fact per period, so the same item can have multiple filed values). IFRS 8 text could not be read (IFRS site requires login; IAS Plus returned empty), so restatement bridging is stated generically without citing IFRS 8 paragraphs."
     },
     {
       "path": "plugins/public-equity-investing/skills/idea-generation/SKILL.md",
@@ -5813,25 +5655,20 @@
       "capability": "Triage listed-equity screen results into research-priority buckets, testing exposure proof, priced-in expectations, catalysts and false positives before deeper work.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "market-research"
+        "corporate-development"
       ],
       "existing_coverage": "none",
       "missing_coverage": "Buy-side listed-securities research: candidate funnels, variant perception, priced-in expectations tests, crowding evidence, exposure attribution for thematic screens.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Buy-side listed-securities research: candidate funnels, variant perception, priced-in expectations tests, crowding evidence, exposure attribution for thematic screens. E2 has no public-markets investment research skill; corporate-development values whole transactions, not tradable securities. Workflow is mostly generic professional judgement, though tied to plugin connectors and HTML output conventions. Not investment advice; keep human-review guardrail.",
-      "e2_references": [],
-      "evidence": "Read full body: Purpose, Operating Rules, Workflow, Output Contract, HTML Guidance, PM Judgment Layer. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 9f41a2827300 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Idea screens without priced-in tests and crowding checks mostly rediscover consensus.",
-      "acceptance_criteria": [
-        "An investment-research reference defines a candidate funnel with variant perception and expectations tests"
+      "decision": "integrated",
+      "rationale": "Idea funnel with variant perception and expectations tests (section 7). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
+      "evidence": "Read full body: Purpose, Operating Rules, Workflow, Output Contract, HTML Guidance, PM Judgment Layer. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 9f41a2827300 at the recorded commit.; Integration review 2027-01-02: ['sec-edgar']",
+      "related_e2_skills": [
         "market-research"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/initiating-coverage/SKILL.md",
@@ -5844,21 +5681,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Securities-research report architecture: key debates, variant perception, target-price logic, evidence-confidence versus underwriting-readiness labelling, financed-growth gate.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Securities-research report architecture: key debates, variant perception, target-price logic, evidence-confidence versus underwriting-readiness labelling, financed-growth gate. Valuation triangulation exists in corporate-development and forecasting in FP&A, but no E2 skill owns equity research reports, rating/target-price discipline or separation of company facts from street estimates. Plugin-specific scripts and HTML rules are not portable.",
-      "e2_references": [],
-      "evidence": "Read full body: (long lines truncated) Purpose, Do Not Use, Non-Negotiables, Workflow, Artifact Contract, PM Judgment Layer. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob e9b89884da73 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Research initiations without a structured debate and target-price logic mix company facts with street estimates.",
-      "acceptance_criteria": [
-        "An investment-research reference provides an initiation structure with key debates, valuation triangulation and target-price logic",
-        "Evidence confidence is labelled separately from readiness to act"
+      "decision": "integrated",
+      "rationale": "Initiation structure with key debates, triangulated valuation and target-value logic; evidence confidence labelled separately from readiness to act (section 7). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
-        "financial-planning-analysis"
-      ],
-      "owner_role": "Investment research lead"
+      "evidence": "Read full body: (long lines truncated) Purpose, Do Not Use, Non-Negotiables, Workflow, Artifact Contract, PM Judgment Layer. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob e9b89884da73 at the recorded commit.; Integration review 2027-01-02: ['ivsc-international-valuation-standards']"
     },
     {
       "path": "plugins/public-equity-investing/skills/long-short-pitch/SKILL.md",
@@ -5866,27 +5695,20 @@
       "capability": "Build a long, short or pair trade pitch covering mispricing, expression, catalyst path, scenario returns, kill criteria and add/trim/cover rules.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "treasury-cash-management"
+        "corporate-development"
       ],
       "existing_coverage": "none",
       "missing_coverage": "Trade construction discipline: variant wedge, what is priced in, short borrow/squeeze/cover rules, pair hedge ratios, scenario expected value, action rules.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Trade construction discipline: variant wedge, what is priced in, short borrow/squeeze/cover rules, pair hedge ratios, scenario expected value, action rules. Nothing in E2 covers trade expression or position action discipline; treasury hedging is corporate FX/rates only. Strong non-advice and screen-grade labelling guardrails are reusable; output-format rules are plugin-specific.",
-      "e2_references": [],
-      "evidence": "Read full body: (long lines truncated) Goal, Use When, Operating Defaults, Sparse Context, Output Spine, HTML Guidance, QA Self-Check. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 271816ab9a28 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Trade ideas without priced-in analysis, borrow and squeeze checks or action rules lead to undisciplined positions.",
-      "acceptance_criteria": [
-        "An investment-research reference covers variant wedge, scenario expected value and explicit entry, add, trim and exit rules",
-        "Short-side borrow and squeeze risks and pair hedge ratios are included",
-        "Outputs carry a non-advice label"
+      "decision": "integrated",
+      "rationale": "Variant wedge, scenario expected value, entry/add/trim/exit rules, short borrow and squeeze risks, pair hedge ratios, non-advice label (section 8). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
+      "evidence": "Read full body: (long lines truncated) Goal, Use When, Operating Defaults, Sparse Context, Output Spine, HTML Guidance, QA Self-Check. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 271816ab9a28 at the recorded commit.; Integration review 2027-01-02: ['cfa-standard-iia-mnpi']",
+      "related_e2_skills": [
         "treasury-cash-management"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/meeting-prep/SKILL.md",
@@ -5894,26 +5716,20 @@
       "capability": "Prepare investor meeting briefs with ranked must-ask questions, listen-fors, evasive-answer follow-ups, compliance boundaries and post-meeting action tracking.",
       "depth": "content",
       "e2_skills": [
-        "investor-relations",
-        "market-research"
+        "investor-relations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Buy-side meeting preparation with MNPI-safe question design; E2 investor-relations covers the issuer side and market-research covers interview guides generally.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Buy-side meeting preparation with MNPI-safe question design; E2 investor-relations covers the issuer side and market-research covers interview guides generally. E2 handles MNPI from the issuer's disclosure-control perspective and interview design generically, but not investor-side meeting preparation. Lower value than other cluster items; belongs with a future investment research skill.",
-      "e2_references": [],
-      "evidence": "Read full body: (long lines truncated) Mission, Boundary, Workflow, First-Class Meeting Modes, HTML Guidance. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob ae5c58f14714 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Investor meetings prepared without MNPI-safe question design risk compliance breaches.",
-      "acceptance_criteria": [
-        "An investment-research reference provides a meeting brief with questions designed to avoid soliciting MNPI",
-        "Follow-up records separate public from meeting-derived information"
+      "decision": "integrated",
+      "rationale": "Investor-side meeting brief with compliance status, question design that avoids soliciting MNPI (prefer/avoid table), handling accidental MNPI, and follow-up notes separating public from meeting-derived information.",
+      "e2_references": [
+        "skills/investor-relations/references/investor-side-meeting-prep.md",
+        "skills/investor-relations/SKILL.md"
       ],
-      "dependencies": [
-        "investor-relations",
+      "evidence": "Read full body: (long lines truncated) Mission, Boundary, Workflow, First-Class Meeting Modes, HTML Guidance. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob ae5c58f14714 at the recorded commit.; Integration review 2027-01-02: Read CFA Institute Standard II(A) guidance: mosaic theory, expert networks, firewalls, achieving public dissemination, not inducing insiders to disclose, encouraging press releases before analyst meetings.",
+      "related_e2_skills": [
         "market-research"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/memo-builder/SKILL.md",
@@ -5921,26 +5737,20 @@
       "capability": "Draft or review formal investment committee and PM memos with decision ask, what-must-be-true, valuation scenarios, risks, catalysts and open items.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "humanized-writing"
+        "corporate-development"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Investment committee memo structure for listed securities; corporate-development has an investment-committee route for transactions only.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Investment committee memo structure for listed securities; corporate-development has an investment-committee route for transactions only. Memo spine overlaps corporate-development's transaction approvals, but buy-side memo modes, priced-in framing and source-posture labels are absent. DOCX/HTML packaging scripts are tool-specific and should not be imported.",
-      "e2_references": [],
-      "evidence": "Read full body: (long lines truncated) Goal, Use When, Artifact Boundary, Source And Mode Selection, Default Memo Spine, Handoffs. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob f6a6127bef53 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Investment committee memos without a standard spine make decisions hard to compare and audit.",
-      "acceptance_criteria": [
-        "An investment-research reference provides a memo structure with thesis, priced-in view, risks and decision requested",
-        "Source posture labels indicate verified, estimated and opinion content"
+      "decision": "integrated",
+      "rationale": "Memo structure with thesis, priced-in view, risks, decision requested and posture labels (section 9). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
+      "evidence": "Read full body: (long lines truncated) Goal, Use When, Artifact Boundary, Source And Mode Selection, Default Memo Spine, Handoffs. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob f6a6127bef53 at the recorded commit.; Integration review 2027-01-02: ['sec-edgar']",
+      "related_e2_skills": [
         "humanized-writing"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/model-audit-tieout/SKILL.md",
@@ -5978,9 +5788,9 @@
       "existing_coverage": "none",
       "missing_coverage": "Investment position sizing and hedge design: loss-budget interpretation, factor/beta exposure mapping, liquidity days-to-exit, borrow and squeeze, basis-risk ledger, resize triggers.",
       "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Investment position sizing and hedge design: loss-budget interpretation, factor/beta exposure mapping, liquidity days-to-exit, borrow and squeeze, basis-risk ledger, resize triggers. E2 treasury covers corporate FX and interest-rate hedging, not portfolio position sizing or equity factor hedges. Includes useful safety rules: no implementation language without live inputs, scenario versus absolute loss caps, hedge-failure case.",
+      "rationale": "Kept deferred. Loss-budget sizing, factor and beta exposure, days-to-exit liquidity and hedge resizing are portfolio investment-management activities; treasury-cash-management covers corporate liquidity and hedging of business exposures, and position-sizing guidance would amount to investment advice outside E2's scope without licensed review. No primary source was read to ground it.",
       "e2_references": [],
-      "evidence": "Read full body: Purpose, Mode Selection, PM/Risk Lens, Boundary With Credit Markets, Context Modes, Workflow, Output Contract. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 0e79ee66209c at the recorded commit.",
+      "evidence": "Read full body: Purpose, Mode Selection, PM/Risk Lens, Boundary With Credit Markets, Context Modes, Workflow, Output Contract. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 0e79ee66209c at the recorded commit.; Integration review 2027-01-02: Out of scope for a corporate treasury skill; would need a dedicated, regulated investment skill.",
       "priority": "P2",
       "why_it_matters": "Position sizing without loss budgets, liquidity and factor exposure analysis concentrates risk unknowingly.",
       "acceptance_criteria": [
@@ -6038,27 +5848,20 @@
       "capability": "Maintain a falsifiable investment thesis over time with pillars, KPI thresholds, evidence ledger, kill criteria and action triggers, preserving original underwriting.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "knowledge-management"
+        "corporate-development"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Ongoing thesis monitoring for held securities: append-only evidence ledger, company-thesis versus security-readiness status, threshold provenance, red-team review.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Ongoing thesis monitoring for held securities: append-only evidence ledger, company-thesis versus security-readiness status, threshold provenance, red-team review. corporate-development tracks post-deal synergy capture, not investment theses for tradable securities. The falsifiable-pillar and threshold-origin discipline is a reusable decision-monitoring pattern currently absent from E2.",
-      "e2_references": [],
-      "evidence": "Read full body: (long lines truncated) Purpose, Non-negotiables, When To Load References, Operating Modes, Workflow Contract, Default Output, PM Judgment Layer. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 72f8aae62e52 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Theses that are not monitored against falsifiable pillars persist after the evidence has turned; the pattern applies to any strategic bet.",
-      "acceptance_criteria": [
-        "A decision-monitoring reference defines falsifiable pillars with thresholds and the origin of each threshold",
-        "Evidence is logged append-only with dates and sources",
-        "A periodic red-team review is scheduled and recorded"
+      "decision": "integrated",
+      "rationale": "Thesis tracker with falsifiable pillars, thresholds and their origin, append-only evidence log and scheduled red-team review (section 4). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "corporate-development",
+      "evidence": "Read full body: (long lines truncated) Purpose, Non-negotiables, When To Load References, Operating Modes, Workflow Contract, Default Output, PM Judgment Layer. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 72f8aae62e52 at the recorded commit.; Integration review 2027-01-02: ['klein-premortem']",
+      "related_e2_skills": [
         "knowledge-management"
-      ],
-      "owner_role": "Investment research lead"
+      ]
     },
     {
       "path": "plugins/public-equity-investing/skills/three-statement-model-builder/SKILL.md",
@@ -6763,34 +6566,24 @@
       "depth": "content",
       "e2_skills": [
         "release-engineering",
-        "code-review",
-        "multi-agent-coordination"
+        "code-review"
       ],
       "existing_coverage": "partial: E2 requires verification before completion and isolated workspaces such as separate branches or worktrees for concurrent work.",
       "missing_coverage": "No branch-completion procedure: require a green full suite before offering integration, confirm the base branch, present a fixed set of integration options (merge locally, push and open a pull request, keep as is), discard only on explicit request with confirmation, and clean up worktrees according to who created them while leaving externally managed workspaces untouched.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection shows a concrete end-of-work integration protocol; E2 has the preconditions but not the protocol, and integration choices are externally visible actions that need an explicit human decision.",
+      "decision": "integrated",
+      "rationale": "Section 9 branch completion: full suite must pass, confirm base, present merge/PR/keep options and act only on explicit choice, discard only with confirmation, remove only worktrees this workflow created and never locked or externally managed ones.",
       "e2_references": [
-        "skills/engineering-foundations/SKILL.md",
-        "skills/multi-agent-coordination/references/decomposition-and-handoffs.md"
+        "skills/release-engineering/references/versioning-and-branching.md",
+        "skills/release-engineering/SKILL.md"
       ],
-      "evidence": "Content inspection: read plugins/superpowers/skills/finishing-a-development-branch/SKILL.md at e9ae26d8afef; compared with skills/engineering-foundations/SKILL.md#Verification and acceptance; skills/multi-agent-coordination/references/decomposition-and-handoffs.md#3. Ownership boundaries",
+      "evidence": "Content inspection: read plugins/superpowers/skills/finishing-a-development-branch/SKILL.md at e9ae26d8afef; compared with skills/engineering-foundations/SKILL.md#Verification and acceptance; skills/multi-agent-coordination/references/decomposition-and-handoffs.md#3. Ownership boundaries; Integration review 2027-01-02: git worktree documentation read (add, remove, prune, lock).",
       "e2_sections": [
         "skills/engineering-foundations/SKILL.md#Verification and acceptance",
         "skills/multi-agent-coordination/references/decomposition-and-handoffs.md#3. Ownership boundaries"
       ],
-      "priority": "P3",
-      "why_it_matters": "Agents finishing work in branches or worktrees either merge without consent, leave orphaned worktrees, or discard work; a short protocol prevents irreversible or unwanted integration actions.",
-      "acceptance_criteria": [
-        "release-engineering or multi-agent-coordination documents a branch-completion procedure gated on a passing suite",
-        "Integration options are presented to the human, and merge, push or discard happen only on explicit choice",
-        "Worktree cleanup rules distinguish agent-created from externally managed workspaces"
-      ],
-      "dependencies": [
-        "release-engineering",
+      "related_e2_skills": [
         "multi-agent-coordination"
-      ],
-      "owner_role": "Release engineering lead"
+      ]
     },
     {
       "path": "plugins/superpowers/skills/receiving-code-review/SKILL.md",
@@ -6999,27 +6792,19 @@
       "capability": "Author and behaviour-test reusable agent skill files: baseline-failure scenarios, trigger-focused descriptions, matching guidance form to failure type, controlled wording tests.",
       "depth": "content",
       "e2_skills": [
-        "agent-engineering",
-        "llm-evaluation"
+        "agent-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Authoring standards for agent skills/instruction files: trigger-only descriptions, progressive disclosure, guidance form chosen by failure type, baseline-without-guidance controls and repeated micro-tests.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Authoring standards for agent skills/instruction files: trigger-only descriptions, progressive disclosure, guidance form chosen by failure type, baseline-without-guidance controls and repeated micro-tests. E2 is a skills library yet no skill owns authoring and validating skills; agent-engineering only says keep instruction files short, and llm-evaluation covers baseline comparison and repeated trials generally. Dogmatic delete-untested-skills rule and harness paths should not be imported.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview, TDD Mapping, SKILL.md Structure, Skill Discovery Optimization, Iron Law, Testing All Skill Types, Match the Form to the Failure, Bulletproofing, Micro-Test Wording, Checklist. E2 check: grep skills for 'skill authoring|writing skills|SKILL.md format' (none); 'instruction file' hits agent-engineering/SKILL.md line 75 and memory-design.md; llm-evaluation/SKILL.md baseline, variance, paired comparison. Blob f33f39f523c8 at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "E2 is a skills library with no skill for authoring and testing skills, so new skills vary in trigger quality and are not validated against a no-guidance baseline.",
-      "acceptance_criteria": [
-        "agent-engineering gains a skill-authoring reference covering trigger-only descriptions and progressive disclosure",
-        "Guidance form (rule, checklist, example) is chosen by the failure it prevents",
-        "New or changed skills are evaluated against a baseline without the skill using repeated trials"
+      "decision": "integrated",
+      "rationale": "Trigger-only descriptions, progressive disclosure, guidance form chosen by failure type table, baseline-without-skill repeated trials.",
+      "e2_references": [
+        "skills/agent-engineering/references/skill-authoring.md"
       ],
-      "dependencies": [
-        "agent-engineering",
+      "evidence": "Read full body: Overview, TDD Mapping, SKILL.md Structure, Skill Discovery Optimization, Iron Law, Testing All Skill Types, Match the Form to the Failure, Bulletproofing, Micro-Test Wording, Checklist. E2 check: grep skills for 'skill authoring|writing skills|SKILL.md format' (none); 'instruction file' hits agent-engineering/SKILL.md line 75 and memory-design.md; llm-evaluation/SKILL.md baseline, variance, paired comparison. Blob f33f39f523c8 at the recorded commit.; Integration review 2027-01-02: Anthropic skill authoring best practices (evaluation-driven development, baseline)",
+      "related_e2_skills": [
         "llm-evaluation"
-      ],
-      "owner_role": "Agent engineering lead"
+      ]
     },
     {
       "path": "plugins/temporal/skills/temporal-cloud-setup/SKILL.md",

@@ -6,7 +6,7 @@
       "url": "https://www.legislation.gov.uk/"
     },
     {
-      "name": "Information Commissioner\u2019s Office",
+      "name": "Information Commissioner’s Office",
       "url": "https://ico.org.uk/"
     },
     {
@@ -61,5 +61,10 @@
     "uk-green-book",
     "govuk-service-manual"
   ],
-  "mapping_note": "related_skills route jurisdiction-specific work to E2 skills; registry_sources are registered official sources for discovery. Neither establishes applicability, which must be determined from current official text with qualified professionals."
+  "mapping_note": "related_skills route jurisdiction-specific work to E2 skills; registry_sources are registered official sources for discovery. Neither establishes applicability, which must be determined from current official text with qualified professionals.",
+  "compliance_frameworks": [
+    "uk-gdpr",
+    "uk-dpa-2018",
+    "uk-duaa-2025"
+  ]
 }

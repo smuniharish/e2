@@ -104,51 +104,13 @@ Prefer analytic or automatic derivatives; finite-difference step sizes trade tru
 - **Should:** Check every library solver's returned status, set tolerances explicitly instead of relying on defaults, and prefer factorisation-based solves and the documented algorithm options over hand-rolled methods.
 
 ## Implementation patterns
+- **Comparing floats:** use `math.isclose` (symmetric; set `abs_tol` near zero) or `np.isclose`/`np.testing.assert_allclose` (tolerance relative to the second argument) with tolerances from the accuracy target; never `==` on computed floats except sentinels.
+- **Summation:** `math.fsum` gives an exactly rounded reference; `np.sum` uses pairwise summation, not compensation; Kahan helps long accumulations, but fast-math reassociation can delete its compensation.
+- **Cancellation and linear algebra:** rewrite with `log1p`, `expm1`, `hypot`, `logsumexp` and stable quadratic roots; solve with factorisations instead of explicit inverses, check `np.linalg.cond`, verify gradients with `scipy.optimize.check_grad`.
+- **Root finding and ODEs:** `brentq` needs a sign-change bracket; `solve_ivp` defaults (rtol 1e-3, atol 1e-6) are loose for much scientific work; set them explicitly, scale atol per component and raise when `sol.success` is false.
+- **Monte Carlo:** the standard error of a mean is sigma / sqrt(N), so one more digit costs 100x the samples; report it and give each worker an independent stream (`Generator.spawn` or `SeedSequence.spawn`).
 
-### Comparing floats
-```python
-import math, numpy as np
-math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-12)   # symmetric; set abs_tol for values near zero
-np.isclose(x, y, rtol=1e-7, atol=1e-10)            # asymmetric: |x - y| <= atol + rtol * |y|
-np.finfo(np.float64).eps                            # 2.220446049250313e-16
-```
-Never use `==` on computed floats except for deliberate checks such as exact zero sentinels; choose tolerances from the problem's accuracy, not arbitrarily.
-
-### Accurate summation
-```python
-import math
-import numpy as np
-def kahan_sum(values):
-    total, comp = 0.0, 0.0
-    for v in values:
-        y = v - comp
-        t = total + y
-        comp = (t - total) - y
-        total = t
-    return total
-
-math.fsum(values)        # exactly rounded sum of floats
-np.sum(arr)              # partial pairwise summation (always when no axis is given); not compensated
-```
-Aggressive compiler optimisation flags that permit reassociation (fast-math) can remove compensation terms; check build flags for compiled code.
-
-### Cancellation, linear algebra and gradient checks
-Rewrite cancelling expressions with `log1p`, `expm1`, `hypot`, `logsumexp` and stable quadratic roots; solve with factorisations (`scipy.linalg.solve`, `lu_factor`, `cho_factor`) instead of explicit inverses and check `np.linalg.cond`; verify analytic gradients with `scipy.optimize.check_grad` before optimising. Tested snippets are in the references.
-
-### Root finding and ODEs
-```python
-from scipy.optimize import brentq
-root = brentq(f, a, b, xtol=1e-12)             # requires f(a), f(b) of opposite sign
-
-from scipy.integrate import solve_ivp
-sol = solve_ivp(rhs, (0.0, 10.0), y0, method="BDF", rtol=1e-8, atol=1e-10, jac=jac)
-if not sol.success:
-    raise RuntimeError(sol.message)
-```
-`solve_ivp` defaults (rtol 1e-3, atol 1e-6) are loose for many scientific uses; set them explicitly and scale atol per component when magnitudes differ.
-
-### Monte Carlo error
-Standard error of a Monte Carlo mean estimate is sigma / sqrt(N): one more decimal digit costs 100 times more samples. Report the estimate with its standard error; use independent seeded streams per worker (`np.random.default_rng(seed).spawn(n)` or `SeedSequence.spawn`), and consider variance reduction (antithetic or control variates, importance sampling, quasi-Monte Carlo).
+Tested snippets for each pattern are in [Floating point and error analysis](references/floating-point-error-analysis.md) Appendix B and [Solvers and verification](references/solvers-and-verification.md).
 
 ## Verification and acceptance
 - Observed order of convergence on at least three successive refinements matches the theoretical order within a small margin (for example 1.9 to 2.1 for a second-order scheme) in the asymptotic range.
@@ -175,10 +137,7 @@ Standard error of a Monte Carlo mean estimate is sigma / sqrt(N): one more decim
 - **Mixed precision surprise**: reduced-precision matrix multiply changes results. Verify against float64.
 
 ## Troubleshooting
-- NaN appears: bisect the computation with isfinite checks; common sources are 0/0, inf - inf, sqrt or log of negative values from rounding, and overflow in exp.
-- Results change with thread count or hardware: reduction order differs; use deterministic reductions or tolerances; check fast-math flags.
-- Iterative solver stalls: check scaling, conditioning and preconditioner; inspect residual history.
-- Convergence order lower than theory: errors not in asymptotic range, a bug in boundary treatment, a non-smooth solution, or a lower-order component dominating.
+Symptom-by-symptom checks for NaN, thread- or hardware-dependent results, stalled iterative solvers and low observed convergence order are in [Floating point and error analysis](references/floating-point-error-analysis.md) Appendix C.
 
 ## Security, reliability and performance
 - Validate untrusted numerical inputs (non-finite values, extreme magnitudes, huge sizes) at boundaries to prevent crashes and resource exhaustion.

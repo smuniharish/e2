@@ -57,7 +57,7 @@ export async function fetchAll(urls: readonly string[], signal: AbortSignal, lim
   return results
 }
 ```
-On the first failure `Promise.all` rejects but the other workers keep fetching; abort a shared controller in a `catch` (as the `mapLimit` pattern in the skill does) when remaining work must stop.
+On the first failure `Promise.all` rejects but the other workers keep fetching; abort a shared controller in a `catch` (as the `mapLimit` pattern in the compiler and type patterns reference does) when remaining work must stop.
 
 - `Promise.all` for independent work that must all succeed; `Promise.allSettled` when partial results are acceptable and each failure is handled.
 - Bound concurrency against downstream limits (database pool size, API rate limits); unbounded `Promise.all(items.map(...))` over thousands of items exhausts sockets and memory.

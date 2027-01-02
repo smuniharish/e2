@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+### Added (engineering rules, compliance and language intelligence)
+- `principles/engineering-rules.json`: 160 machine-readable engineering rules across clean code, design, correctness, performance, reliability, testing, documentation, security and the minimum-sufficient-implementation policy. Each rule records applicability and inapplicability conditions, level (mandatory, recommended, conditional, advisory, not-applicable), severity, exception policy, misapplication warnings, verification, evidence and sources. Mandatory security rules cannot be waived. `principles/rule-exceptions.json` records time-limited, approved waivers; compliance requirements cannot be waived.
+- `principles/policies/minimum-sufficient-implementation.md`: a 13-step decision order and explicit rejection conditions. The simplest implementation that passes every mandatory requirement wins; line count never overrides validation, security, error handling or resource safety.
+- `compliance/`: 24 frameworks classified by instrument type (law, regulation, subordinate rules, regulator direction, standard, certification framework, attestation, contractual standard, voluntary framework, policy mandate) and binding force. 15 packs hold 210 requirements with commencement status, applicability conditions, engineering controls, verification, interpretation risk and a legal-review flag. Packs cover GDPR, UK GDPR, India DPDP Act and Rules 2025, CERT-In directions, CCPA/CPRA, HIPAA, PCI DSS, SOC 2, ISO/IEC 27001 and 27701, NIST CSF 2.0, NIST SSDF, the EU AI Act, WCAG 2.2 and related accessibility obligations. Jurisdiction files list their frameworks.
+- `languages/registry.json`: 594 languages from a pinned Tree-sitter language pack (`xberg-io/tree-sitter-language-pack`, MIT, commit `6d371e7`) with per-grammar repository, revision, licence and evidence, 95 baseline profiles, toolchains and six maturity levels. Declared maturity must equal the level the evidence supports; a parser alone is never specialist support. 21 grammar licences are flagged for human review.
+- `languages/ecosystems/python-web-frameworks.json` and three `python-engineering` references: an implementation-level Flask reference, a framework-selection matrix and coverage of async and other frameworks (16 frameworks, classified by execution model and role, no universal winner).
+- `e2 validate rules`, `e2 validate compliance` and `e2 validate languages`, with unit tests and an integration test that rejects a misclassified instrument, overstated language maturity and waivers of not-waivable rules and compliance requirements.
+- 161 registry sources with freshness records; 39 scenarios tagged to rules, compliance packs and languages (698 in total).
+
+### Changed (engineering rules, compliance and language intelligence)
+- `evidence/skill-source-map.yaml` (version 3) separates the core `map:` (one source per labelled core practice) from `supporting:` sources integrated by the external audit. Readers use the union.
+- Specialist language maturity now needs the language in the skill's declared scope or discussed repeatedly, matched as a whole token. Fortran, R and Scala were downgraded from specialist/evaluated to tool-aware because their skills mention them only in passing.
+- Registry currency: OWASP ASVS points to 5.0.0 and SLSA to specification v1.2; the OWASP Top 10 record points to its 2025 edition record.
+
+### Fixed (skill re-review)
+- Restored eight Core-practices Must lines (seven finance skills, CLM-068; architecture-engineering, CLM-076) that had been overwritten by review notes, and the matching claim `practice` text.
+- general-ledger-period-close: the annual impairment test now follows IAS 36.10.
+- rag-engineering: graph community summaries carry the intersection of their sources' access controls, built per access partition.
+- model-serving-inference: TGI is recorded as archived (read-only since 2026-03-21).
+- python-engineering: framework kinds match the registry, the broken registry pointer is fixed, and DRF's Python support is corrected to 3.10+.
+
 ### Added (knowledge completeness and production-readiness remediation)
 - Eleven specialist skills justified by `audit/technology-coverage.json`: `java-engineering` (Java and Kotlin), `go-engineering`, `c-cpp-engineering`, `dotnet-engineering`, `gcp-engineering`, `mongodb-engineering`, `mysql-engineering`, `redis-engineering`, `partitioned-nosql-engineering` (Cassandra and DynamoDB), `kafka-engineering` and `spark-engineering`, each with references and baseline, edge-case and tradeoff scenarios. Flink is a `stream-processing` reference. Other assessed technologies are deferred with reasons in the roadmap.
 - References from the external audit: MCP tool servers and agent change hygiene (`agent-engineering`), browser QA evidence (`testing-engineering`) and a security finding contract (`secure-code-review`).
@@ -18,7 +39,7 @@
 
 ### Added (knowledge depth and integrity remediation)
 - Principles: all 26 rewritten to a common A?N structure (purpose, scope, procedure, worked example, failure modes, review criteria, precedence and related skills) with governance metadata in `principles/index.json`, 78 principle scenarios and `e2 validate principles`.
-- Claims: every `**Must:**` practice is traced to a claim (195 new practice claims, 259 in total); verified claims record how they were verified; E2 recommendations need a rationale and a source. 30 Must practices that overstated their sources were reworded.
+- Claims: every `**Must:**` practice is traced to a claim (195 new practice claims, 264 in total as of this release); verified claims record how they were verified; E2 recommendations need a rationale and a source. 30 Must practices that overstated their sources were reworded.
 - Skill content reviews: an 18-dimension rubric (`audit/skill-quality-rubric.json`) and 200 reviews (`audit/skill-reviews.json`) bound to SHA-256 hashes of every reviewed file, with `e2 validate skill-reviews` and `e2 quality-report`. Reviews are internal and AI-assisted, not expert sign-off. Defects the reviews found were fixed, including eight generic skill triggers and three oversize `SKILL.md` files.
 - External audits: every covered-by-existing decision now compares content and cites resolving E2 section anchors; per-audit inspection stages and nested licence files are recorded. `evidence/external-discovery.json` lists 16 repositories found but not inspected.
 - Freshness: 404 source records classified by risk, volatility, version sensitivity and legal significance with capped review intervals; `e2 impact --source <id>` lists every dependent claim, skill, reference, workflow, evaluation, sector, jurisdiction and principle.

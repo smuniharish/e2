@@ -45,27 +45,20 @@
       "capability": "Clarifies goals and alternatives before design, then records an approved approach.",
       "depth": "content",
       "e2_skills": [
-        "engineering-decisions",
-        "business-analysis"
+        "engineering-decisions"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A practical discover-options, recommend-tradeoffs, and approval checkpoint for ambiguous or nontrivial work.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A practical discover-options, recommend-tradeoffs, and approval checkpoint for ambiguous or nontrivial work.",
-      "e2_references": [],
-      "evidence": "Read full body: First, Look Before You Ask, First Message, Conversation, Play It Back, Size the Work, Written Design, Hard-Gate, Red Flags; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Ambiguous work benefits from options and an approval checkpoint before building.",
-      "acceptance_criteria": [
-        "engineering-decisions adds a discover-options and recommend-trade-offs checkpoint",
-        "Work proceeds only after approval",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added a Should to Core practices: for ambiguous or non-trivial work, stop at a checkpoint, present two or three options with trade-offs, recommend one with the reason, proceed only after the decision owner approves, and record the approval.",
+      "e2_references": [
+        "skills/engineering-decisions/SKILL.md",
+        "skills/engineering-decisions/references/decision-tools.md"
       ],
-      "dependencies": [
-        "engineering-decisions",
+      "evidence": "Read full body: First, Look Before You Ask, First Message, Conversation, Play It Back, Size the Work, Written Design, Hard-Gate, Red Flags; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Consistent with existing engineering-decisions sources (nygard-adr, klein-premortem); no new source needed.",
+      "related_e2_skills": [
         "business-analysis"
-      ],
-      "owner_role": "Engineering lead"
+      ]
     },
     {
       "path": "skills/diagnosing-superpowers/SKILL.md",
@@ -110,27 +103,20 @@
       "capability": "Executes implementation plans through isolated tasks, test cycles, a progress ledger, and final review.",
       "depth": "content",
       "e2_skills": [
-        "engineering-foundations",
-        "testing-engineering"
+        "engineering-foundations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Resumable per-task ledger, explicit rulings on plan conflicts, expected-output checks, and whole-branch review.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Resumable per-task ledger, explicit rulings on plan conflicts, expected-output checks, and whole-branch review.",
-      "e2_references": [],
-      "evidence": "Read full body: Overview, When to Use, Process, Setup, Task Loop, Final Review, Finish; E2 check: skills/README.md catalogue only",
-      "priority": "P2",
-      "why_it_matters": "Resumable plan execution reduces lost work in long agent tasks.",
-      "acceptance_criteria": [
-        "engineering-foundations adds a per-task ledger and plan-conflict rulings",
-        "Whole-branch review follows execution",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Per-task execution ledger, plan-conflict rulings and whole-branch review (sections 3 and 5). E2 recommendation.",
+      "e2_references": [
+        "skills/engineering-foundations/references/plans-and-execution.md",
+        "skills/engineering-foundations/SKILL.md"
       ],
-      "dependencies": [
-        "engineering-foundations",
+      "evidence": "Read full body: Overview, When to Use, Process, Setup, Task Loop, Final Review, Finish; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: ['google-engineering-practices']",
+      "related_e2_skills": [
         "testing-engineering"
-      ],
-      "owner_role": "Engineering lead"
+      ]
     },
     {
       "path": "skills/finishing-a-development-branch/SKILL.md",
@@ -138,27 +124,20 @@
       "capability": "Verifies branch state and gives the user explicit choices for integration and cleanup.",
       "depth": "content",
       "e2_skills": [
-        "devops-delivery",
-        "release-engineering"
+        "devops-delivery"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A safe finish workflow that distinguishes merge, pull request, preservation, and destructive discard, including untracked-file safeguards.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A safe finish workflow that distinguishes merge, pull request, preservation, and destructive discard, including untracked-file safeguards.",
-      "e2_references": [],
-      "evidence": "Read full body: Verify Tests, Detect Environment, Determine Base, Present Options, Execute Choice, Cleanup Workspace, Quick Reference; E2 check: skills/README.md catalogue only",
-      "priority": "P2",
-      "why_it_matters": "Destructive branch cleanup can lose untracked work.",
-      "acceptance_criteria": [
-        "devops-delivery adds a finish workflow distinguishing merge, pull request, preserve and discard",
-        "Untracked files are protected before any discard",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "CI gate diagnosis (four failure classes with base-branch proof), CI-owned command taxonomy, branch finish outcomes with git clean -n safeguard, worktree checks and fallback.",
+      "e2_references": [
+        "skills/devops-delivery/references/ci-diagnosis-and-branch-hygiene.md",
+        "skills/devops-delivery/SKILL.md"
       ],
-      "dependencies": [
-        "devops-delivery",
+      "evidence": "Read full body: Verify Tests, Detect Environment, Determine Base, Present Options, Execute Choice, Cleanup Workspace, Quick Reference; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read git-worktree and git-clean documentation and Luo et al. 2014 on flaky tests.",
+      "related_e2_skills": [
         "release-engineering"
-      ],
-      "owner_role": "Engineering lead"
+      ]
     },
     {
       "path": "skills/receiving-code-review/SKILL.md",
@@ -181,27 +160,20 @@
       "capability": "Requests scoped independent code review and prioritizes findings before integration.",
       "depth": "content",
       "e2_skills": [
-        "code-review",
-        "multi-agent-coordination"
+        "code-review"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A standardized, isolated reviewer prompt and explicit review gates for substantial changes.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A standardized, isolated reviewer prompt and explicit review gates for substantial changes.",
-      "e2_references": [],
-      "evidence": "Read full body: When to Request Review, How to Request, Common Rationalizations, Red Flags; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Isolated reviewer prompts give more independent review.",
-      "acceptance_criteria": [
-        "code-review adds a standard isolated reviewer brief",
-        "Review gates for substantial changes are defined",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Section 11: isolated reviewer brief and review gates for substantial changes.",
+      "e2_references": [
+        "skills/code-review/references/reviewer-checklist.md",
+        "skills/code-review/SKILL.md"
       ],
-      "dependencies": [
-        "code-review",
+      "evidence": "Read full body: When to Request Review, How to Request, Common Rationalizations, Red Flags; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: ['google-engineering-practices']",
+      "related_e2_skills": [
         "multi-agent-coordination"
-      ],
-      "owner_role": "Engineering lead"
+      ]
     },
     {
       "path": "skills/subagent-driven-development/SKILL.md",
@@ -213,21 +185,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A defined task brief, isolated change review, fix loop, and resumable progress record for agent-driven execution.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A defined task brief, isolated change review, fix loop, and resumable progress record for agent-driven execution.",
-      "e2_references": [],
-      "evidence": "Read full body: Process, Setup, Model Selection, Task Loop, Final Review, Common Rationalizations; E2 check: skills/README.md catalogue only",
-      "priority": "P2",
-      "why_it_matters": "Agent-driven execution needs defined briefs and review loops.",
-      "acceptance_criteria": [
-        "multi-agent-coordination adds a task brief, isolated review and fix loop",
-        "Progress is recorded so work can resume",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Task brief (existing contract), isolated review and capped fix loop, resumable progress record.",
+      "e2_references": [
+        "skills/multi-agent-coordination/references/decomposition-and-handoffs.md",
+        "skills/multi-agent-coordination/SKILL.md"
       ],
-      "dependencies": [
-        "multi-agent-coordination"
-      ],
-      "owner_role": "Agent platform lead"
+      "evidence": "Read full body: Process, Setup, Model Selection, Task Loop, Final Review, Common Rationalizations; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: E2 recommendation"
     },
     {
       "path": "skills/systematic-debugging/SKILL.md",
@@ -262,21 +226,19 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A concrete red-green-refactor loop that confirms a test fails for the intended reason before implementation.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A concrete red-green-refactor loop that confirms a test fails for the intended reason before implementation.",
-      "e2_references": [],
-      "evidence": "Read full body: When to Use, Iron Law, Red-Green-Refactor, Good Tests, Rationalizations, Verification Checklist, Debugging Integration; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Confirming a test fails for the right reason prevents false confidence.",
-      "acceptance_criteria": [
-        "testing-engineering adds a red-green-refactor loop",
-        "The loop requires a failing test for the intended reason before implementation",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "covered-by-existing",
+      "rationale": "Red-green-refactor with 'see it fail for the expected reason' is in Core practices, the TDD cycle example and the verification checklist ('observed failing for the intended reason'); TDD details in test-techniques §2.",
+      "e2_references": [
+        "skills/testing-engineering/SKILL.md",
+        "skills/testing-engineering/references/test-techniques.md"
       ],
-      "dependencies": [
-        "testing-engineering"
-      ],
-      "owner_role": "Quality engineering lead"
+      "evidence": "Read full body: When to Use, Iron Law, Red-Green-Refactor, Good Tests, Rationalizations, Verification Checklist, Debugging Integration; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Grep of testing-engineering SKILL.md lines 92, 100 and 164 and test-techniques.md §2.",
+      "e2_sections": [
+        "skills/testing-engineering/SKILL.md#Core practices",
+        "skills/testing-engineering/SKILL.md#TDD cycle (example)",
+        "skills/testing-engineering/SKILL.md#Verification and acceptance",
+        "skills/testing-engineering/references/test-techniques.md#2. TDD details"
+      ]
     },
     {
       "path": "skills/using-git-worktrees/SKILL.md",
@@ -288,21 +250,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Checking for existing worktree or submodule state, ignored worktree directories, clean baseline, and safe fallback behavior.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Checking for existing worktree or submodule state, ignored worktree directories, clean baseline, and safe fallback behavior.",
-      "e2_references": [],
-      "evidence": "Read full body: Detect Existing Isolation, Create Isolated Workspace, Project Setup, Verify Clean Baseline, Quick Reference; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Worktree misuse causes lost or polluted work.",
-      "acceptance_criteria": [
-        "devops-delivery adds worktree checks for existing state, ignored directories and a clean baseline",
-        "A safe fallback is defined",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "CI gate diagnosis (four failure classes with base-branch proof), CI-owned command taxonomy, branch finish outcomes with git clean -n safeguard, worktree checks and fallback.",
+      "e2_references": [
+        "skills/devops-delivery/references/ci-diagnosis-and-branch-hygiene.md",
+        "skills/devops-delivery/SKILL.md"
       ],
-      "dependencies": [
-        "devops-delivery"
-      ],
-      "owner_role": "Developer experience lead"
+      "evidence": "Read full body: Detect Existing Isolation, Create Isolated Workspace, Project Setup, Verify Clean Baseline, Quick Reference; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read git-worktree and git-clean documentation and Luo et al. 2014 on flaky tests."
     },
     {
       "path": "skills/using-superpowers/SKILL.md",
@@ -348,27 +302,20 @@
       "capability": "Produces task-sized implementation plans with file boundaries, tests, interfaces, and handoff choices.",
       "depth": "content",
       "e2_skills": [
-        "engineering-foundations",
-        "project-program-management"
+        "engineering-foundations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A plan format that binds each task to concrete files, interfaces, test evidence, review risks, and execution handoff.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A plan format that binds each task to concrete files, interfaces, test evidence, review risks, and execution handoff.",
-      "e2_references": [],
-      "evidence": "Read full body: Scope Check, File Structure, Task Right-Sizing, Step Granularity, Plan Header, Task Structure, Self-Review, Execution Handoff; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "Plans bound to files and tests are executable and reviewable.",
-      "acceptance_criteria": [
-        "engineering-foundations adds a plan format binding tasks to files, interfaces and test evidence",
-        "Plans include review risks and handoff",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Plan format binding tasks to files, interfaces and test evidence, with review risks and handoff (section 2). E2 recommendation.",
+      "e2_references": [
+        "skills/engineering-foundations/references/plans-and-execution.md",
+        "skills/engineering-foundations/SKILL.md"
       ],
-      "dependencies": [
-        "engineering-foundations",
+      "evidence": "Read full body: Scope Check, File Structure, Task Right-Sizing, Step Granularity, Plan Header, Task Structure, Self-Review, Execution Handoff; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: ['google-engineering-practices']",
+      "related_e2_skills": [
         "project-program-management"
-      ],
-      "owner_role": "Engineering lead"
+      ]
     },
     {
       "path": "skills/writing-skills/SKILL.md",

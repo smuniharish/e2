@@ -118,7 +118,7 @@ Recovery and approvals:
 Dependency decision record with capability, alternatives, versions, license, provenance, risks, tests and maintenance owner; for updates, a change summary with changelog notes and test evidence; for advisories, an impact assessment and remediation or exception record.
 
 ## Reference files
-- [Lockfile, updates, vulnerabilities and licences](references/lockfile-updates-vulnerabilities-licences.md) - lockfile hygiene per ecosystem, update policy tiers, vulnerability response procedure, licence policy and checks, and pruning.
+- [Lockfile, updates, vulnerabilities and licences](references/lockfile-updates-vulnerabilities-licences.md) - lockfile hygiene per ecosystem, update policy tiers, vulnerability response procedure, licence policy and checks, pruning, package existence checks, mirror lockfile integrity and locating affected copies.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

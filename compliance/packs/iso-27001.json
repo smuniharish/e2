@@ -1,0 +1,302 @@
+{
+  "schema_version": 1,
+  "framework": "iso-27001",
+  "title": "ISO/IEC 27001:2022 engineering pack",
+  "status_note": "Clause and Annex A numbers are cited from prior knowledge of the 2022 edition because iso.org was inaccessible (403); verify against a licensed copy. Annex A controls are applied only as selected in the Statement of Applicability.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Is ISO/IEC 27001 certification required or planned?",
+    "What is the ISMS scope?",
+    "Which Annex A controls are included or excluded in the SoA and why?"
+  ],
+  "requirements": [
+    {
+      "id": "ISO27001-4",
+      "name": "Context, interested parties and ISMS scope (incl. climate amendment)",
+      "provision": "Clauses 4.1-4.4; Amd 1:2024",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "ISMS conformity is claimed"
+      ],
+      "not_applicable_when": [
+        "no ISMS conformity claim"
+      ],
+      "obligation": "Determine internal and external issues (including whether climate change is relevant, per Amd 1), interested-party requirements and a documented ISMS scope with interfaces.",
+      "engineering_controls": [
+        {
+          "control": "Documented scope statement listing systems, locations and dependencies on external services",
+          "rules": [],
+          "verification": "Compare scope with asset inventory",
+          "evidence": "Scope document, asset inventory"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "sustainability-esg"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-6-1",
+      "name": "Risk assessment, risk treatment and Statement of Applicability",
+      "provision": "Clauses 6.1.2, 6.1.3, 8.2, 8.3",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "ISMS conformity is claimed"
+      ],
+      "not_applicable_when": [
+        "no ISMS conformity claim"
+      ],
+      "obligation": "Run a repeatable risk assessment, choose treatments, compare necessary controls with Annex A, and justify inclusions and exclusions in a Statement of Applicability.",
+      "engineering_controls": [
+        {
+          "control": "Risk register linked to controls and owners; SoA generated from it",
+          "rules": [],
+          "verification": "Internal audit trace from risk to control to evidence",
+          "evidence": "Risk register, SoA, treatment plan"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "threat-modeling"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-9-10",
+      "name": "Performance evaluation and improvement",
+      "provision": "Clauses 9.1-9.3, 10.1-10.2",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "ISMS conformity is claimed"
+      ],
+      "not_applicable_when": [
+        "no ISMS conformity claim"
+      ],
+      "obligation": "Monitor and measure the ISMS, run internal audits and management reviews, and correct nonconformities with root-cause action.",
+      "engineering_controls": [
+        {
+          "control": "Defined security metrics, audit programme and corrective-action tracker",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Inspect audit and review records",
+          "evidence": "Audit reports, management review minutes, CAPA log"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "internal-audit",
+        "root-cause-analysis"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-A5-ACCESS",
+      "name": "Access control and identity",
+      "provision": "Annex A 5.15-5.18, 8.2, 8.5",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "control selected in SoA"
+      ],
+      "not_applicable_when": [
+        "excluded with justification in SoA"
+      ],
+      "obligation": "Control access on business need, manage identities and authentication information, and restrict privileged access.",
+      "engineering_controls": [
+        {
+          "control": "Central IdP, MFA, least-privilege roles and periodic access reviews",
+          "rules": [
+            "ENG-SEC-008",
+            "ENG-SEC-003"
+          ],
+          "verification": "Sample review completion and removals",
+          "evidence": "Access review records"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "identity-access-management"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-A5-23",
+      "name": "Information security for cloud services",
+      "provision": "Annex A 5.23",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "cloud services are used"
+      ],
+      "not_applicable_when": [
+        "no cloud services (justify in SoA)"
+      ],
+      "obligation": "Establish processes to acquire, use, manage and exit cloud services according to security requirements.",
+      "engineering_controls": [
+        {
+          "control": "Cloud service register with shared-responsibility mapping and exit plan",
+          "rules": [],
+          "verification": "Review register against billing/accounts",
+          "evidence": "Cloud register, responsibility matrix"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "cloud-security",
+        "vendor-management"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-A8-OPS",
+      "name": "Vulnerability, configuration, logging and monitoring",
+      "provision": "Annex A 8.8, 8.9, 8.15, 8.16",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "controls selected in SoA"
+      ],
+      "not_applicable_when": [
+        "excluded with justification in SoA"
+      ],
+      "obligation": "Manage technical vulnerabilities, keep secure configuration baselines, log relevant events and monitor for anomalous behaviour.",
+      "engineering_controls": [
+        {
+          "control": "Configuration as code with drift detection; scanning with SLA-tracked remediation",
+          "rules": [
+            "ENG-SEC-026",
+            "ENG-SEC-024",
+            "ENG-SEC-037"
+          ],
+          "verification": "Drift report and SLA metrics",
+          "evidence": "IaC repo, drift and scan reports"
+        },
+        {
+          "control": "Central logging and alerting",
+          "rules": [
+            "ENG-RL-012",
+            "ENG-SEC-027",
+            "ENG-RL-016"
+          ],
+          "verification": "Alert test",
+          "evidence": "SIEM configuration"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "vulnerability-management",
+        "infrastructure-as-code",
+        "observability-engineering"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-A8-DATA",
+      "name": "Data protection controls: deletion, masking, leakage prevention, cryptography",
+      "provision": "Annex A 8.10, 8.11, 8.12, 8.24",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "controls selected in SoA"
+      ],
+      "not_applicable_when": [
+        "excluded with justification in SoA"
+      ],
+      "obligation": "Delete information when no longer required, mask data where policy requires, prevent data leakage and use cryptography under defined rules including key management.",
+      "engineering_controls": [
+        {
+          "control": "Retention-driven deletion jobs, masked non-production data, DLP on egress channels, managed keys",
+          "rules": [
+            "ENG-TV-017",
+            "ENG-SEC-013",
+            "ENG-SEC-040"
+          ],
+          "verification": "Test deletion; inspect non-prod datasets",
+          "evidence": "Deletion logs, masking config, KMS policy"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "privacy-engineering",
+        "cryptography-engineering"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "ISO27001-A8-SDLC",
+      "name": "Secure development lifecycle",
+      "provision": "Annex A 8.25-8.29, 8.31, 8.32",
+      "status": "in-force",
+      "effective_date": "2022-10-25",
+      "applies_when": [
+        "the organisation develops or changes software"
+      ],
+      "not_applicable_when": [
+        "no development in scope"
+      ],
+      "obligation": "Apply secure development rules, security requirements, secure architecture, secure coding, security testing, environment separation and change management.",
+      "engineering_controls": [
+        {
+          "control": "Secure coding standard enforced with review and SAST/DAST in CI; separate dev/test/prod with controlled promotion",
+          "rules": [
+            "ENG-SEC-037"
+          ],
+          "verification": "Sample releases for test evidence",
+          "evidence": "CI reports, change records"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "secure-code-review",
+        "security-testing",
+        "release-engineering"
+      ],
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    }
+  ]
+}

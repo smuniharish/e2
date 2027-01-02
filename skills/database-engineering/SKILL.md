@@ -133,6 +133,7 @@ Data model, access-pattern analysis, query plans, migration/rollback plan, backu
 - [Transactions, indexing and query plans](references/transactions-indexing-query-plans.md): isolation anomalies and levels across engines, concurrency techniques, locking and deadlocks, indexing theory, plan reading and slow-query diagnosis.
 - [Migrations, recovery and scaling](references/migrations-recovery-scaling.md): expand/contract migrations, backup and PITR, replication and failover, sharding strategies and store selection.
 - [Key-value, cache and vector stores](references/key-value-cache-and-vector-stores.md): Redis-style data structures, TTL and eviction, persistence, caching patterns, stampede protection, ANN indexes, recall measurement, filtering and pgvector usage.
+- [Data fixes, engine migration and impact analysis](references/data-fixes-engine-migration-impact.md): guarded data-fix procedure, cross-engine semantic screening with an Oracle-to-PostgreSQL example, and pre-change dependency tracing.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

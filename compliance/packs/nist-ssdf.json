@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "framework": "nist-ssdf",
+  "title": "NIST SSDF (SP 800-218 v1.1) engineering pack",
+  "status_note": "Voluntary practices; v1.2 (SP 800-218 Rev. 1) was still an initial public draft on the verification date. Federal mandatory attestation was rescinded by OMB M-26-05; agencies may still require it by contract.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Do we develop or maintain software?",
+    "Do any customers (federal or otherwise) contractually require SSDF attestation or SBOMs?"
+  ],
+  "requirements": [
+    {
+      "id": "SSDF-PO",
+      "name": "Prepare the organisation",
+      "provision": "PO.1-PO.5 (incl. PO.1.2, PO.5)",
+      "status": "guidance-only",
+      "effective_date": "2022-02-03",
+      "applies_when": [
+        "organisation develops software"
+      ],
+      "not_applicable_when": [
+        "no software development"
+      ],
+      "obligation": "Define security requirements for software and the development infrastructure, assign roles and training, use supporting toolchains, define security check criteria, and keep development environments secure.",
+      "engineering_controls": [
+        {
+          "control": "Documented secure development policy with security requirements per product; hardened, access-controlled build and dev environments",
+          "rules": [
+            "ENG-SEC-001",
+            "ENG-SEC-025"
+          ],
+          "verification": "Review of environment access and requirement traceability",
+          "evidence": "Policy, requirement records, environment access reviews"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "software-supply-chain-security",
+        "devops-delivery"
+      ],
+      "sources": [
+        "nist-ssdf"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SSDF-PS",
+      "name": "Protect the software",
+      "provision": "PS.1-PS.3 (incl. PS.3.2 provenance)",
+      "status": "guidance-only",
+      "effective_date": "2022-02-03",
+      "applies_when": [
+        "organisation develops software"
+      ],
+      "not_applicable_when": [
+        "no software development"
+      ],
+      "obligation": "Protect all code from unauthorised access and tampering, provide a way to verify release integrity, and archive releases with provenance data for their components.",
+      "engineering_controls": [
+        {
+          "control": "Protected branches, signed commits/artefacts and build provenance (e.g. SLSA-style attestations); SBOM per release",
+          "rules": [
+            "ENG-SEC-025"
+          ],
+          "verification": "Verify signatures and provenance in deployment",
+          "evidence": "Signatures, provenance attestations, SBOMs"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "software-supply-chain-security",
+        "release-engineering",
+        "dependency-engineering"
+      ],
+      "sources": [
+        "nist-ssdf"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SSDF-PW",
+      "name": "Produce well-secured software",
+      "provision": "PW.1-PW.9 (incl. PW.1.2)",
+      "status": "guidance-only",
+      "effective_date": "2022-02-03",
+      "applies_when": [
+        "organisation develops software"
+      ],
+      "not_applicable_when": [
+        "no software development"
+      ],
+      "obligation": "Design to meet security requirements and track risks and design decisions, reuse well-secured components, follow secure coding, configure build tools securely, review and analyse code, test executables, and ship secure defaults.",
+      "engineering_controls": [
+        {
+          "control": "Threat model for significant designs; SAST, dependency and secret scanning in CI; security tests and secure default configuration",
+          "rules": [
+            "ENG-SEC-006",
+            "ENG-SEC-037",
+            "ENG-SEC-002",
+            "ENG-TV-011"
+          ],
+          "verification": "CI gate results and design review records",
+          "evidence": "Threat models, CI reports, default config tests"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "software-supply-chain-security",
+        "threat-modeling",
+        "secure-code-review",
+        "security-testing"
+      ],
+      "sources": [
+        "nist-ssdf"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SSDF-RV",
+      "name": "Respond to vulnerabilities",
+      "provision": "RV.1-RV.3",
+      "status": "guidance-only",
+      "effective_date": "2022-02-03",
+      "applies_when": [
+        "organisation develops or maintains released software"
+      ],
+      "not_applicable_when": [
+        "no released software"
+      ],
+      "obligation": "Identify and confirm vulnerabilities continuously, assess and remediate them with risk-based priority, and analyse root causes to prevent recurrence.",
+      "engineering_controls": [
+        {
+          "control": "Published vulnerability disclosure policy and intake; SLA-based remediation; root-cause reviews feeding back into PW practices",
+          "rules": [
+            "ENG-SEC-024",
+            "ENG-SEC-037"
+          ],
+          "verification": "Sample vulnerability tickets",
+          "evidence": "VDP, tickets, RCA records"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "software-supply-chain-security",
+        "vulnerability-management",
+        "root-cause-analysis"
+      ],
+      "sources": [
+        "nist-ssdf"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SSDF-FED",
+      "name": "US federal buyer attestation and SBOM requests",
+      "provision": "OMB M-26-05 (rescinds M-22-18/M-23-16); CISA attestation form",
+      "status": "guidance-only",
+      "effective_date": "2026-01-23",
+      "applies_when": [
+        "selling software to US federal agencies"
+      ],
+      "not_applicable_when": [
+        "no US federal customers"
+      ],
+      "obligation": "Government-wide mandatory attestation is rescinded; individual agencies may still require the CISA attestation form, SBOMs (runtime SBOM for cloud platforms) or other assurance by contract, so be ready to supply evidence mapped to SSDF.",
+      "engineering_controls": [
+        {
+          "control": "Keep an SSDF practice-to-evidence map and produce SBOMs on request",
+          "rules": [
+            "ENG-SEC-025"
+          ],
+          "verification": "Dry-run an attestation against the map",
+          "evidence": "Evidence map, sample SBOM"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "software-supply-chain-security",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "omb-m-26-05",
+        "cisa-secure-software-attestation-form",
+        "nist-ssdf"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    }
+  ]
+}

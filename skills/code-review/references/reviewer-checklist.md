@@ -92,3 +92,32 @@ Work top-down. Stop and send early feedback if a design-level problem would inva
 - Approve with comments: only minor items remain and the author is trusted to address them, or they are optional.
 - Request changes: a defect, security issue, missing required tests, or complexity that worsens code health.
 - State explicitly what you did not review and who should.
+
+## 10. Review snapshot, scope and coverage
+- Pin the review to an immutable snapshot: the base and head commit hashes (or the patch digest). If the author pushes again, the review applies only to the snapshot it names; re-review the delta before approving the new head.
+- Declare scope before starting: files and commits reviewed, review vectors in scope, and anything excluded (generated files, vendored code, lockfiles, binary assets).
+- Non-functional vectors (performance, accessibility, localisation, licensing, deep security) are reviewed only when requested or triggered by the change, and each one is declared as in or out of scope. Silence about a vector means it was not reviewed, never that it passed.
+- The report ends with coverage limitations: what was not read, not run or not verifiable, and who should cover it.
+
+## 11. Isolated reviewer brief and review gates
+A reviewer (human or agent) who did not write the change gets a standard brief and nothing else from the authoring session:
+1. Snapshot (base and head hashes) and how to obtain the diff.
+2. Intent: the issue or requirement and the acceptance criteria.
+3. Constraints: compatibility, security, performance and policy rules that apply.
+4. Evidence the author ran (commands and results), marked as claims to verify.
+5. Vectors in scope and the expected output format (findings by severity, coverage limitations, decision).
+
+Leaving out the author's reasoning lets the reviewer test whether the change stands on its own. Gate substantial changes on this independent review before merge: changes to security boundaries, authentication or authorisation, data migrations, public interfaces, concurrency, build or release configuration, or any change above the team's size threshold. Changes that match the legal review triggers in `governance-risk-compliance` (AI risk and legal review triggers reference), such as a new purpose for personal data, tracking SDKs, a new AI provider, automated decisions about people, or changes to pricing and cancellation flows, also need the named legal or privacy reviewer before merge.
+
+## 12. Patch risk rating
+Rate three things separately, then combine them; a single "risk: medium" hides which one drives it.
+
+| Dimension | Question | Scale |
+|---|---|---|
+| Impact | If this change is wrong, what breaks and for whom (data loss, security exposure, outage, cosmetic)? | High / medium / low |
+| Likelihood | How likely is a defect, given size, novelty, complexity and how well the semantics are understood? | High / medium / low |
+| Test protection | Would existing or added tests fail if the change were wrong in the ways that matter? | Strong / partial / none |
+
+Before rating, trace semantic effects outward: find the callers of every changed function, type or configuration key, including reflection, serialisation, templates and other repositories, and check whether their assumptions (nullability, ordering, error types, units, side effects) still hold.
+
+In the report, separate confirmed defects (observed in code or by a failing test, with the location) from evidence gaps (something that could not be confirmed either way: untested path, unavailable environment, unread caller). Gaps are actions for the author or an owner, not defects, and they lower confidence in the rating.

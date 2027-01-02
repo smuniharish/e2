@@ -93,3 +93,20 @@ Survey caution: post-contact surveys suffer non-response and selection bias; com
 5. Complaints: new, overdue, themes.
 6. Knowledge: articles created, flagged, fixed; self-service success.
 7. Corrective actions: owner, due date, status; new actions agreed.
+
+## 8. Omnichannel identity and channel switching
+
+**Identity resolution.** Link contacts to one customer record with a primary key (account id or verified email) and secondary keys (phone, order number, device id, verified social account). Treat unverified social handles and display names as unverified: link tentatively, and never disclose account details or make changes until the person is verified through an approved method. Record which key matched and how confidently.
+
+**One case per issue.** When the same issue arrives through several channels, merge the contacts into one case with a single history (transcripts, attachments, actions) visible to every agent, so the customer never has to explain again.
+
+**Channel-switch protocol.** Move a conversation when:
+- personal or account data would otherwise be shared on a public channel (move public social to private messaging or a secure channel);
+- the issue needs more back-and-forth or diagnosis than the channel supports;
+- documents, identity verification or payments must be exchanged securely.
+
+Explain why ("so we can look at your account securely"), give the exact next step, carry the case reference and context over, and close the loop in the original public thread where appropriate without personal data.
+
+**Channel rollout.** Launch a new channel only when it has trained staff for its hours, a per-channel response and resolution target, routing into the same case system, knowledge content suitable for it, and reporting in place. Pilot with a subset of customers or hours first.
+
+**Monitor** per channel and across channels: channel-switch rate (cases that moved channel, and why), repeat-contact rate for the same issue within a set period, first-contact resolution and satisfaction. A rising switch or repeat-contact rate shows a channel failing at its job. Map channel changes into the journey maps owned by `customer-experience`.

@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "framework": "iso-27701",
+  "title": "ISO/IEC 27701:2025 engineering pack",
+  "status_note": "2025 edition is standalone. Detailed Annex A control numbering for the 2025 edition was not verified (standard not accessed), so entries reference control sets at clause level. Conformity does not establish legal compliance.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Do we process PII, and as controller, processor or both for each activity?",
+    "Is PIMS certification required, and do we hold a 2019-edition certificate needing transition?",
+    "Which privacy laws apply (handled separately by law-specific packs)?"
+  ],
+  "requirements": [
+    {
+      "id": "ISO27701-PIMS",
+      "name": "Establish a standalone PIMS",
+      "provision": "Clauses 4-10 (2025 edition)",
+      "status": "in-force",
+      "effective_date": "2025-10-14",
+      "applies_when": [
+        "PIMS conformity is claimed"
+      ],
+      "not_applicable_when": [
+        "no PIMS conformity claim"
+      ],
+      "obligation": "Define PIMS context and scope, leadership, privacy roles, resources, competence and awareness, operational control across the PII lifecycle, evaluation and improvement, without depending on a 27001 ISMS.",
+      "engineering_controls": [
+        {
+          "control": "PIMS scope listing processing activities and role (controller/processor) for each",
+          "rules": [],
+          "verification": "Compare with processing inventory",
+          "evidence": "PIMS scope, role register"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "iso-iec-27701-2025",
+        "bsi-iso-27701-2025-summary"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "ISO27701-RISK",
+      "name": "Privacy risk assessment and treatment",
+      "provision": "Clauses 6 and 8 (2025 edition)",
+      "status": "in-force",
+      "effective_date": "2025-10-14",
+      "applies_when": [
+        "PIMS conformity is claimed"
+      ],
+      "not_applicable_when": [
+        "no PIMS conformity claim"
+      ],
+      "obligation": "Assess and treat risks to PII principals as well as to the organisation, select controls from Annex A and record applicability.",
+      "engineering_controls": [
+        {
+          "control": "Privacy impact assessment triggered by new or changed processing in the delivery workflow",
+          "rules": [],
+          "verification": "Sample releases for PIA completion",
+          "evidence": "PIA records, control applicability statement"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "threat-modeling"
+      ],
+      "sources": [
+        "iso-iec-27701-2025",
+        "bsi-iso-27701-2025-summary"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "ISO27701-CTRL",
+      "name": "Controller controls",
+      "provision": "Annex A controller control set; Annex B guidance (2025 numbering not verified)",
+      "status": "in-force",
+      "effective_date": "2025-10-14",
+      "applies_when": [
+        "organisation acts as PII controller"
+      ],
+      "not_applicable_when": [
+        "organisation acts only as processor"
+      ],
+      "obligation": "Cover lawful basis identification, purpose limitation, records of processing, notices, consent handling, data subject requests, minimisation, retention and disposal, and transfer records.",
+      "engineering_controls": [
+        {
+          "control": "Processing inventory with purpose and legal basis; automated DSAR workflow with identity verification and deadlines",
+          "rules": [
+            "ENG-SEC-008"
+          ],
+          "verification": "DSAR test cases end to end",
+          "evidence": "Inventory, DSAR logs"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "iso-iec-27701-2025",
+        "bsi-iso-27701-2025-summary"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "ISO27701-PROC",
+      "name": "Processor controls",
+      "provision": "Annex A processor control set; Annex B guidance (2025 numbering not verified)",
+      "status": "in-force",
+      "effective_date": "2025-10-14",
+      "applies_when": [
+        "organisation acts as PII processor"
+      ],
+      "not_applicable_when": [
+        "organisation acts only as controller"
+      ],
+      "obligation": "Process PII only on documented customer instructions, support customer obligations, control subprocessors, and return or delete PII at contract end.",
+      "engineering_controls": [
+        {
+          "control": "Tenant-scoped data handling with contract-driven deletion and subprocessor register",
+          "rules": [
+            "ENG-SEC-009",
+            "ENG-SEC-040"
+          ],
+          "verification": "Test deletion at tenant off-boarding",
+          "evidence": "Deletion certificates, subprocessor list"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "vendor-management",
+        "legal-contract-management"
+      ],
+      "sources": [
+        "iso-iec-27701-2025",
+        "bsi-iso-27701-2025-summary"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    }
+  ]
+}

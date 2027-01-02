@@ -114,3 +114,17 @@ Python note: `--extra-index-url` lets pip choose the highest version across inde
 | Integrity | SHA pinning, OIDC federation, SBOM per artifact, signed images |
 | Provenance | Platform-generated signed provenance, deploy-time verification |
 | Hardened | Admission enforcement, ephemeral isolated runners, hermetic builds, reproducible builds for key artifacts, two-person release |
+
+## 8. Supply chain posture assessment
+Assess each release artifact and report a status per row with evidence.
+
+| Area | Evidence required | Fails when |
+|---|---|---|
+| SBOM | SPDX or CycloneDX document generated from the shipped artifact, with the minimum fields per component (supplier, name, version, other unique identifiers such as purl, dependency relationship, SBOM author and timestamp) | Missing, generated from source manifests only, or components lack versions or identifiers |
+| Provenance | Signed provenance from the build platform naming the source revision, builder and entry point; SLSA build level stated | Unsigned, self-asserted by build steps, or not verified at deploy |
+| Signing | Artifact signed by digest; verification policy pins the expected identity and issuer | Signature present but never verified |
+| Vulnerability status | Each known vulnerability in SBOM components has a VEX-style status: not affected (with justification), affected (with action), fixed, or under investigation | A finding is suppressed without a recorded status |
+| Reachability | For not-affected claims, evidence that the vulnerable code is absent, not in the execution path, or not controllable by an attacker | Claim rests on assumption |
+
+- **Should:** Fail closed on uncertain exploitability: when reachability or applicability cannot be shown, treat the component as affected (or under investigation with a deadline) for gating and prioritisation, never as not affected.
+- **Should:** Re-assess when the SBOM changes, when a new advisory lands for a listed component and before each release.

@@ -55,6 +55,9 @@ Identify the audience, what they need to do after reading, the channel and the e
 ## Expected output
 Revised text plus a short change note listing what was clarified, what was removed as unsupported and any statements that still need an owner to confirm.
 
+## Reference files
+- [Documentation craft](references/documentation-craft.md) - co-authoring and reader testing, no request narration, safe example values, documentation types and Markdown conventions.
+
 ## Interaction with other skills
 Pair with `content-marketing` or `corporate-communications` when the text has a persuasive goal, with `knowledge-management` for documentation lifecycle, and with `accessibility-engineering` for readability obligations. When style and accuracy conflict, accuracy and the owning domain skill win.
 

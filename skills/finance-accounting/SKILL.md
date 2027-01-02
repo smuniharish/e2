@@ -70,7 +70,7 @@ Never invent entries, alter records to meet targets or present definitive tax, l
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
 - **Must:** Identify compliance obligations, assign accountability, implement controls, monitor effectiveness and act on non-compliance.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Design controls so that control environment, risk assessment, control activities, information and communication, and monitoring are all present, functioning and working together, with fraud risk assessed explicitly and deficiencies reported promptly to those able to correct them.

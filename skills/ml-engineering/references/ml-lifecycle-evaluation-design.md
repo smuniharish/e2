@@ -118,3 +118,14 @@ Also mirror the data pipeline: if production features come from a nightly snapsh
 - One-off manual deployment without registry entry.
 - Monitoring only service uptime, not model behavior.
 - Retraining on a schedule with automatic promotion and no gates.
+
+## 9. Evaluation harness integrity
+
+A broken harness can report gains that do not exist. Before trusting any comparison:
+
+- **Null and positive controls.** **Should:** Score a null model (constant prediction, shuffled labels or random ranking) and a positive control (a known-good model, or the labels themselves where meaningful) on every harness change. The null must land near chance and the positive control near its known score; if either does not, the harness is wrong, not the model.
+- **Reproduce before improving.** **Should:** Reproduce the published or previously recorded baseline on your harness, data snapshot and seeds before claiming an improvement over it; report the reproduced figure next to the original and explain any gap. Without this, a "gain" may only be a difference in preprocessing, splits or metric code.
+- **Prove each new check can fail.** When adding a leakage test, data validation rule or metric assertion, run it once on deliberately broken input (duplicated rows across splits, a target-derived feature, a shifted timestamp) and confirm it fails; keep that case as a test.
+- **Log held-out access.** Record every read of the locked test or held-out set (who, when, which model, which code commit). More than one scored read per model selection round is a finding to explain, because repeated looks turn the test set into a validation set.
+- **Leakage taxonomy check.** Go through the common leakage types before reporting: no separation between training and test data, preprocessing fitted on all data, duplicates across splits, features unavailable at prediction time, temporal leakage, and non-independence between training and test units (same patient, user or site). Record the answer for each in the evaluation report.
+- **Report for reproduction.** Record data snapshot, code commit, environment, seeds, number of runs and the spread across runs, and hyperparameter search ranges, so another person can obtain similar results.

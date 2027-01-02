@@ -124,3 +124,25 @@ Confusion matrix at threshold: TP, FP, FN, TN
 Slices: table of support, prevalence, metric
 Known limitations: populations out of scope, label delay, leakage checks status
 ```
+
+## 9. Fairness assessment for decisions about people
+Use when predictions feed decisions in credit, employment, housing, insurance, education, health or public services. Legal review decides which attributes may be collected and which tests are required.
+
+1. **Attributes and proxies**: list protected attributes relevant in the jurisdiction and where they are lawfully available for testing. Screen features for proxies (postcode, first name, school, device, commute distance): measure how well each feature, and the feature set, predicts the attribute. Excluding the attribute does not remove its information.
+2. **Group metrics**: report per group the selection rate, true-positive rate, false-positive rate, precision and calibration, with confidence intervals. Statistical parity compares selection rates; equalised odds compares error rates; predictive parity and calibration within groups compare the meaning of a score.
+3. **Trade-offs**: when base rates differ between groups, a score cannot in general be calibrated within each group and also equalise both false-positive and false-negative rates (proved by Kleinberg, Mullainathan and Raghavan). Choose the criterion with the decision owner and affected-party input, record why, and report the others rather than hiding them.
+4. **Counterfactual perturbation tests**: change only the protected attribute, or a known proxy, in otherwise identical records and measure the change in score and decision. Treat this as a screening test; a causal model is needed to claim counterfactual fairness, because other features may be downstream of the attribute.
+5. **Explanation and contestability**: for each adverse decision, produce the principal reasons from the factors the model actually used, a route for the person to correct data or request human review, and a log entry. In US credit, adverse-action notices must state specific principal reasons even when the model is complex.
+6. **Decision record**: attributes and data sources, metrics and intervals, chosen criterion and rationale, mitigations tried, residual disparities, reviewer sign-off and the monitoring threshold that reopens the review.
+
+## 10. Scorecard feature screening (credit and similar binary risk models)
+For a binned feature with bins *i*, let *g_i* and *b_i* be the shares of all goods and all bads in bin *i*.
+
+- Weight of evidence: WoE_i = ln(g_i / b_i). Bins should be monotone in WoE where the business logic expects it, with enough events per bin (commonly at least 5% of records); merge sparse bins.
+- Information value: IV = Σ (g_i − b_i) × WoE_i. Common rules of thumb read below 0.02 as unpredictive and above 0.5 as suspiciously strong (check for leakage).
+- Population stability index, comparing a reference distribution *r_i* with a current one *c_i* over the same bins: PSI = Σ (c_i − r_i) × ln(c_i / r_i). Common practice treats below 0.1 as stable and above 0.25 as a material shift that needs investigation. Compute per feature and for the score, by segment and by month.
+
+Validation design:
+- **Should:** Hold out an out-of-time sample (the most recent periods, never used for binning, selection or tuning) and, where the model will be used across branches, products or partner organisations, an out-of-organisation sample; report discrimination (AUC or Gini) and calibration on each.
+- **Should:** Remove features whose permutation importance on the holdout is indistinguishable from a shuffled-noise control feature.
+- **Should:** Document the model for independent validation (purpose, data, assumptions, limitations, ongoing monitoring) and run the fairness assessment in section 9 before use; adverse-action reasons must map to the scorecard's actual characteristics.

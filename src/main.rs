@@ -2,6 +2,7 @@
 mod checks;
 mod export;
 mod governance;
+mod knowledge;
 mod links;
 mod principles;
 mod score;
@@ -118,6 +119,9 @@ enum Check {
     Audit,
     Principles,
     SkillReviews,
+    Rules,
+    Compliance,
+    Languages,
     Docs,
 }
 
@@ -187,6 +191,9 @@ fn run_check(root: &Path, check: Check) -> bool {
         Check::Audit => governance::audit(root),
         Check::Principles => principles::run(root),
         Check::SkillReviews => governance::skill_reviews(root),
+        Check::Rules => knowledge::rules(root),
+        Check::Compliance => knowledge::compliance(root),
+        Check::Languages => knowledge::languages(root),
         Check::Docs => governance::docs(root),
     }
 }

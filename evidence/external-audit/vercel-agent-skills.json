@@ -104,27 +104,20 @@
       "capability": "Implements React view transitions for page navigation, shared elements, and state changes.",
       "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "accessibility-engineering"
+        "frontend-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "React-specific view-transition lifecycle, placement, type mapping, shared elements, fallbacks, and reduced-motion handling.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: React-specific view-transition lifecycle, placement, type mapping, shared elements, fallbacks, and reduced-motion handling.",
-      "e2_references": [],
-      "evidence": "Read full body: When to Animate, Availability, Implementation Workflow, Core Concepts, Shared Elements, Common Patterns, Accessibility; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "View transitions affect usability and motion sensitivity.",
-      "acceptance_criteria": [
-        "frontend-engineering adds view-transition lifecycle and fallback guidance",
-        "Reduced-motion handling is required",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "View-transition lifecycle and fallback guidance with required reduced-motion handling; TypeScript helper type-checked with tsc --strict (lib dom).",
+      "e2_references": [
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md",
+        "skills/frontend-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "frontend-engineering",
+      "evidence": "Read full body: When to Animate, Availability, Implementation Workflow, Core Concepts, Shared Elements, Common Patterns, Accessibility; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read MDN View Transition API and Document.startViewTransition, react.dev ViewTransition. visual-design-and-fidelity.md section 5 'View transitions' and section 4 reduced-motion CSS.",
+      "related_e2_skills": [
         "accessibility-engineering"
-      ],
-      "owner_role": "Frontend lead"
+      ]
     },
     {
       "path": "skills/vercel-cli-with-tokens/SKILL.md",
@@ -170,22 +163,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "A repeatable checklist-based review with concise file-and-line findings and a pinned source version.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: A repeatable checklist-based review with concise file-and-line findings and a pinned source version.",
-      "e2_references": [],
-      "evidence": "Read full body: How It Works, Guidelines Source, Updating the Guidelines, Usage; E2 check: skills/README.md catalogue only",
-      "priority": "P3",
-      "why_it_matters": "A repeatable checklist review gives consistent UI findings.",
-      "acceptance_criteria": [
-        "accessibility-engineering or frontend-engineering adds a checklist-based UI review",
-        "Findings cite file and line with a pinned source version",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Caption QA parameters and linter, evaluation coverage matrix with sampling and evidence tiers, and pinned-version checklist review with file:line findings.",
+      "e2_references": [
+        "skills/accessibility-engineering/references/captions-evaluation-evidence-and-checklist-review.md",
+        "skills/accessibility-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "accessibility-engineering",
-        "frontend-engineering"
-      ],
-      "owner_role": "Frontend lead"
+      "evidence": "Read full body: How It Works, Guidelines Source, Updating the Guidelines, Usage; E2 check: skills/README.md catalogue only; Integration review 2027-01-02: Read BBC Subtitle Guidelines and W3C WCAG-EM 2.0."
     },
     {
       "path": "skills/writing-guidelines/SKILL.md",

@@ -119,3 +119,49 @@ Acceptance rule: the AE accepts or returns within the agreed service level, with
 | Data-provenance sample pass rate | Compliance | Fix source or stop use |
 
 Freshness: legal requirements, platform terms and data-vendor licences change; review quarterly; last reviewed 2026-12.
+
+## 8. Personalisation tiers
+Match the research effort to the account's value; never invent personalisation.
+
+| Tier | Accounts | Research per contact | What the message uses |
+|---|---|---|---|
+| 1. Account-specific | Top target accounts | 15-30 minutes | A specific trigger at the account and the person's role in it, verified from a public or licensed source |
+| 2. Segment-specific | Accounts sharing an industry, size and trigger | 3-5 minutes to confirm fit | Segment problem hypothesis and segment proof point; one verified detail about the account |
+| 3. Role-specific | Broader ICP list | Fit check only | Role-level problem and proof point; no pretended personal detail |
+
+Record the source of every personal detail used. Fabricated or inferred-as-fact detail ("I saw you are struggling with...") is a misleading claim.
+
+## 9. Sending operations for email
+These are deliverability and mailbox-provider requirements; the legal rules and suppression handling are in the SKILL.md rules and section 6 and are not repeated here.
+- Authenticate every sending domain with SPF and DKIM, publish a DMARC policy, and align the visible From domain with one of them. High-volume senders to major mailbox providers must have all three.
+- Send outreach from a separate subdomain or domain so that problems do not damage the main corporate domain's reputation; it still identifies the company truthfully.
+- Include one-click unsubscribe (list-unsubscribe headers) in marketing mail, plus the visible opt-out, and process requests within two days.
+- Keep user-reported spam rates well below 0.1% and never let them reach 0.3%; monitor with the mailbox providers' postmaster tools.
+- Ramp new domains and mailboxes gradually; set per-mailbox daily limits; spread sends over working hours in the recipient's time zone.
+- Verify addresses before first send and remove hard bounces immediately; pause a sequence when bounce or complaint rates rise.
+- Keep valid forward and reverse DNS and TLS for sending servers, and keep formatting to standard message formats.
+
+## 10. Follow-up by scenario
+Every follow-up adds something new, and every sequence obeys the stop conditions: reply of any kind, opt-out, bounce, departure notice, complaint, or the contact's company becoming a customer or open opportunity owned by someone else.
+
+| Scenario | Timing | Content | Ends when |
+|---|---|---|---|
+| No reply to first touch | 3-4 touches over 2-4 weeks | New insight, resource or question each time; final message says it is the last | Stop conditions, or last touch sent |
+| Opened or clicked but no reply | Do not treat opens as intent (privacy features inflate them) | Same as no reply; do not mention tracking | As above |
+| Positive reply, no meeting booked | Within one working day, then once after 3-5 days | Two specific time options and a short agenda | Meeting booked or the person declines |
+| Meeting no-show | Same day, then once after a week | Neutral reschedule offer | Rebooked or no response to the second |
+| Meeting held, next step agreed | Within one working day | Recap: problem, agreed next step, owner and date | Handoff accepted by account executive |
+| "Not now" with a timing | At the stated time, with consent to recontact recorded | Reference the earlier conversation and what has changed | Engaged or declined again |
+| Referred to a colleague | Once to the referred person, naming the referrer only with permission | Context of the referral | Reply or stop conditions |
+
+## 11. Call types and agendas
+Each call has a written success criterion and ends with a documented next step (date, owner, action) or a documented disqualification reason in the CRM.
+
+| Call type | Success criterion | Minute budget |
+|---|---|---|
+| Cold call (first contact, about 5 min) | Permission to continue, one problem confirmed or ruled out, meeting booked or clear no | 0:30 identity and reason; 1:00 permission question; 2:00 problem question; 1:00 ask for meeting; 0:30 confirm next step |
+| Discovery (about 30 min) | Problem, impact, stakeholders and timing understood well enough to qualify | 2 agenda and time check; 18 problem and impact questions; 5 current process and stakeholders; 3 qualification summary read back; 2 next step |
+| Qualification follow-up (about 15 min) | Open qualification gaps closed | 2 recap; 8 gaps; 5 next step and handoff |
+| Handoff introduction (about 20 min) | Account executive accepted; buyer agrees to next meeting | 3 introductions and recap; 12 buyer confirms problem and priorities; 5 agreed next step |
+
+Calls follow the same jurisdiction rules as other channels (do-not-call registers, consent for automated calls, recording notices). If the person asks not to be called again, add them to suppression during the call.

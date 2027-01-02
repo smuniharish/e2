@@ -66,7 +66,7 @@ Covers stakeholder identification, elicitation, analysis, specification, validat
 
 ## Core practices
 - **Must:** Write each requirement as a single, necessary, unambiguous, feasible and verifiable statement with a unique identifier, and maintain bidirectional traceability from stakeholder needs to verification.
-- **Must:** Consider every product quality characteristic in ISO/IEC 25010:2023 (functional suitability, performance efficiency, compatibility, interaction capability, reliability, security, maintainability, flexibility and safety), and specify measurable quality requirements with targets for each one relevant to the context, recording why the others were excluded.
+- **Must:** Consider every one of the nine product quality characteristics in ISO/IEC 25010:2023 (including functional suitability, performance efficiency, compatibility, interaction capability, security, flexibility and safety), and specify measurable quality requirements with targets for each one relevant to the context, recording why the others were excluded.
 - **Should:** Plan elicitation by stakeholder and information type, confirm elicitation results with the sources, and analyse needs before deriving solution requirements.
 - **Should:** Express key quality requirements as scenarios with stimulus, environment, response and measurable response measure, and prioritise them with stakeholders.
 - **Consider:** Use constrained sentence patterns for ubiquitous, state-driven, event-driven, optional-feature and unwanted-behaviour requirements to reduce ambiguity.
@@ -125,6 +125,7 @@ Requirements package: scope and goals, stakeholder map, elicitation record, requ
 ## Related skills
 - `specification-driven-development` - executable specifications and agent-ready plans built from these requirements.
 - `business-analysis` - business needs, processes and stakeholder analysis.
+- `business-analysis` - outcome and proposal-evidence trace and qualitative project risk register in [Requirements quality and traceability](../business-analysis/references/requirements-quality-and-traceability.md) sections 7-8.
 - `product-discovery` - validating that the problem and solution are worth pursuing.
 - `architecture-engineering` - architecture driven by quality-attribute scenarios.
 - `testing-engineering` - test design from acceptance criteria.
@@ -133,7 +134,7 @@ Requirements package: scope and goals, stakeholder map, elicitation record, requ
 When recommendations conflict, use `engineering-decisions` and document the trade-off.
 
 ## Reference files
-- [Requirement templates](references/requirements-templates.md) - structured patterns with examples, attribute set, quality checklist, quantified quality requirement template, acceptance-criteria guidance, traceability matrix and a runnable requirement checker.
+- [Requirement templates](references/requirements-templates.md) - structured patterns with examples, attribute set, quality checklist, quantified quality requirement template, acceptance-criteria guidance, traceability matrix, a runnable requirement checker and an issue template with reproduction, expected versus actual and impact.
 - [Elicitation and validation](references/elicitation-and-validation.md) - stakeholder mapping, technique selection, interview and workshop guides, prioritisation methods, validation reviews and change control.
 
 ## Agent conduct and safety

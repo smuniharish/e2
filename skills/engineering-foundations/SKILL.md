@@ -50,6 +50,15 @@ Before applying this skill, inspect the existing repository, system boundary, ap
 ## Expected output
 Concise task plan, implementation, verification record and transparent completion summary.
 
+## Reference files
+- [Plans, execution ledgers and phase gates](references/plans-and-execution.md) - phase ceiling and approval gates, a plan format binding tasks to files, interfaces and test evidence, a resumable execution ledger, status versus verdict and whole-branch review.
+- [Shell scripting practice](references/shell-scripting.md) - quoting across shells, fail-fast modes and their caveats, object versus text pipelines, portability, linting and dry-run previews for destructive scripts.
+
+## Shared engineering registries
+- [Engineering rules](../../principles/engineering-rules.json) - authoritative clean-code, design, correctness, performance, reliability, testing, documentation, security and minimum-sufficient-implementation rules, each with applicability, inapplicability, misapplication and verification; waivers only through [rule exceptions](../../principles/rule-exceptions.json).
+- [Minimum sufficient implementation policy](../../principles/policies/minimum-sufficient-implementation.md) - the 13-step decision order and rejection conditions for every implementation recommendation.
+- [Compliance frameworks](../../compliance/README.md) and [language registry](../../languages/README.md) - applicability-driven regulatory packs and language maturity (parser support is not expertise).
+
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.
 

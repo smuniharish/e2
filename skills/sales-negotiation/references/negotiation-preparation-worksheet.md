@@ -132,3 +132,19 @@ Use your organisation's own cost of capital and check whether payment timing aff
 - [ ] Retrospective notes record which trades created value.
 
 Freshness: approval thresholds, cost of capital and legal requirements are organisation- and jurisdiction-specific; confirm current values; last reviewed 2026-12.
+
+## 10. Proposal document structure
+A written proposal turns the agreed position into something the buyer can circulate internally. Keep it consistent with what was said in the room.
+
+1. Summary: the buyer's problem in their words, the proposed outcome and the decision requested, on one page.
+2. Current situation and success measures agreed in discovery, with baselines.
+3. Proposed solution and scope: what is included, what is excluded, assumptions and dependencies on the buyer.
+4. Implementation plan: phases, milestones, roles on both sides, acceptance criteria.
+5. Evidence: relevant references or results you are permitted to share, labelled as examples, not guarantees.
+6. Commercials: options (MESO packages from section 5) with price, term, payment timing and what changes between options.
+7. Terms summary: key contractual positions and deviations from standard terms.
+8. Risks and mitigations on both sides.
+9. Validity date and next steps with named owners and dates.
+
+- **Should:** Route pricing exceptions, non-standard terms, liability, indemnity, data-protection and service-level commitments through `legal-contract-management` (and finance for pricing authority) before the proposal is sent, and record the approval.
+- **Should:** Check that every commitment in the proposal can be delivered and matches the draft contract; a proposal that contradicts the contract invites dispute.

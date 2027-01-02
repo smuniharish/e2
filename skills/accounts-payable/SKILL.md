@@ -56,7 +56,7 @@ Use the simplest process that meets control and service outcomes. Human approval
 
 ## Core practices
 - **Must:** Financial information must be relevant and faithfully represented - complete, neutral and free from error - with comparability, verifiability, timeliness and understandability.
-- **Must:** No change to practice text; register IFRS 18 and IAS 8 and re-verify the claim against them.
+- **Must:** Apply the accounting standards and disclosures that are applicable in the reporting jurisdiction, and document judgements and estimates.
 - **Should:** Place the work in its end-to-end business process so inputs, handoffs, owners and outputs to neighbouring processes are explicit.
 - **Should:** Assess fraud risk explicitly in procure-to-pay and deploy preventive controls (master-data verification, matching, segregation, dual payment release) supported by detective monitoring, with deficiencies reported promptly.
 - **Consider:** Break business work into concrete, repeatable procedures with named inputs, approvals, controls and outputs that a person or agent can execute.

@@ -1,0 +1,747 @@
+{
+  "schema_version": 1,
+  "description": "Regulatory, contractual, certification and voluntary frameworks E2 can map to engineering controls. instrument_type and binding distinguish law from standards and contracts; nothing here is legal advice or a compliance determination.",
+  "frameworks": [
+    {
+      "id": "gdpr",
+      "name": "General Data Protection Regulation (Regulation (EU) 2016/679)",
+      "instrument_type": "regulation",
+      "issuer": "European Parliament and Council of the European Union",
+      "jurisdictions": [
+        "european-union"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "Entered into force 20 days after OJ publication (OJ L 119, 4.5.2016) and applies from 25 May 2018 (Art. 99). EUR-Lex on 2027-01-02 shows 'In force' with the current consolidated version dated 04/05/2016. An Omnibus IV amending regulation reportedly adopted by the Council on 11 Dec 2026 (affecting Art. 30(5)) and the Digital Omnibus proposal COM(2025) 837 were not verified from primary text. Also applies in EEA EFTA states via the EEA Agreement (not verified here).",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "processing of personal data by a controller or processor established in the EU, in the context of that establishment",
+        "non-EU controller or processor offering goods or services to, or monitoring the behaviour of, people in the EU",
+        "automated processing or structured filing systems"
+      ],
+      "not_applicable_when": [
+        "purely personal or household activity by a natural person",
+        "criminal-law enforcement by competent authorities (Directive (EU) 2016/680 regime)",
+        "no EU establishment and no targeting or monitoring of people in the EU",
+        "data genuinely anonymised"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/gdpr.json",
+      "sources": [
+        "gdpr-regulation",
+        "edpb-guidelines"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "uk-gdpr",
+      "name": "UK General Data Protection Regulation (retained Regulation (EU) 2016/679 as amended)",
+      "instrument_type": "law",
+      "issuer": "UK Parliament (retained EU law as amended by UK legislation)",
+      "jurisdictions": [
+        "united-kingdom"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "In force and amended by the Data (Use and Access) Act 2025; DSIT reports most Part 5 amendments commenced 5 Feb 2026. legislation.gov.uk unavailable on 2027-01-02 so the consolidated text was not re-read.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "controller or processor established in the UK, processing in the context of that establishment",
+        "non-UK controller or processor offering goods or services to, or monitoring the behaviour of, people in the UK"
+      ],
+      "not_applicable_when": [
+        "purely personal or household activity",
+        "law enforcement processing by competent authorities (DPA 2018 Part 3) and intelligence services processing (Part 4)",
+        "no UK establishment and no targeting or monitoring of people in the UK"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/uk-gdpr.json",
+      "sources": [
+        "uk-gdpr",
+        "uk-dpa-2018",
+        "uk-duaa-2025",
+        "dsit-duaa-factsheet-uk-gdpr",
+        "ico-international-transfers-guidance"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "uk-dpa-2018",
+      "name": "Data Protection Act 2018",
+      "instrument_type": "law",
+      "issuer": "UK Parliament",
+      "jurisdictions": [
+        "united-kingdom"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "Supplements the UK GDPR (exemptions, Schedule 1 conditions, regulator powers) and contains the law enforcement (Part 3) and intelligence services (Part 4) regimes; amended by DUAA 2025 including new s.164A complaints duty. Text not re-read on 2027-01-02 (legislation.gov.uk unavailable); status taken from DSIT and ICO material.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "UK GDPR applies (DPA 2018 supplies conditions and exemptions)",
+        "law enforcement processing by competent authorities",
+        "intelligence services processing"
+      ],
+      "not_applicable_when": [
+        "no processing within UK data protection scope"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "sources": [
+        "uk-dpa-2018",
+        "dsit-duaa-factsheet-uk-gdpr"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "uk-duaa-2025",
+      "name": "Data (Use and Access) Act 2025",
+      "instrument_type": "law",
+      "issuer": "UK Parliament",
+      "jurisdictions": [
+        "united-kingdom"
+      ],
+      "binding": "legally-binding",
+      "status": "partially-commenced",
+      "status_detail": "Royal Assent 19 June 2025 (c. 18). Per DSIT (page updated 18 Dec 2026): Commencement No. 1 from 20 Aug 2025; most Part 5 data-protection changes commenced 5 Feb 2026 (Commencement No. 6); Art. 17(1)(g) from 31 Mar 2026; Information Commission replaces the Information Commissioner from 30 Sep 2026 (Commencement No. 9); s.45 information gateway by Commencement No. 11. Complaints duty (s.103) reported in force 19 Jun 2026 but not verified. Whether every provision is commenced is unknown. Its data-protection amendments are reflected in the uk-gdpr pack.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "UK GDPR, DPA 2018 or PECR processing affected by amended provisions",
+        "smart data schemes, digital verification services or other DUAA Parts relevant to the project"
+      ],
+      "not_applicable_when": [
+        "no UK data protection, smart data, digital verification or other DUAA-regulated activity"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "sources": [
+        "uk-duaa-2025",
+        "dsit-duaa-commencement",
+        "dsit-duaa-factsheet-uk-gdpr"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "india-dpdp-act-2023",
+      "name": "Digital Personal Data Protection Act, 2023 (Act 22 of 2023)",
+      "instrument_type": "law",
+      "issuer": "Parliament of India",
+      "jurisdictions": [
+        "india"
+      ],
+      "binding": "legally-binding",
+      "status": "partially-commenced",
+      "status_detail": "Assent 11 Aug 2023. G.S.R. 843(E) of 13 Nov 2025: ss.1(2), 2, 18-26, 35, 38-43, 44(1), 44(3) in force on publication; s.6(9) and s.27(1)(d) one year after publication (computed 13 Nov 2026); ss.3-5, 6(1)-(8),(10), 7-17, 27 (rest), 28-34, 36, 37 and 44(2) eighteen months after publication (computed 13 May 2027, not yet in force on 2027-01-02). Later amendments not checked beyond sources read.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Processing digital personal data in India",
+        "Processing outside India connected with offering goods or services to Data Principals in India"
+      ],
+      "not_applicable_when": [
+        "Personal or domestic processing by an individual",
+        "Data made publicly available by the principal or under a legal obligation"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/india-dpdp.json",
+      "sources": [
+        "india-dpdp-act-2023",
+        "india-dpdp-commencement-gsr-843e",
+        "india-dpb-establishment-gsr-844e"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "india-dpdp-rules-2025",
+      "name": "Digital Personal Data Protection Rules, 2025 (G.S.R. 846(E))",
+      "instrument_type": "subordinate-rules",
+      "issuer": "Ministry of Electronics and Information Technology",
+      "jurisdictions": [
+        "india"
+      ],
+      "binding": "legally-binding",
+      "status": "partially-commenced",
+      "status_detail": "Published 13 Nov 2025. Rules 1, 2, 17-21 in force on publication; rule 4 one year after (computed 13 Nov 2026); rules 3, 5-16, 22, 23 eighteen months after (computed 13 May 2027). Covered in the india-dpdp pack.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Act provisions the rule implements apply"
+      ],
+      "not_applicable_when": [
+        "Corresponding Act provision does not apply or is exempted"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/india-dpdp.json",
+      "sources": [
+        "india-dpdp-rules-2025",
+        "india-dpdp-commencement-gsr-843e",
+        "pib-dpdp-rules-2025"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "india-cert-in-directions-2022",
+      "name": "CERT-In Directions under section 70B(6) of the IT Act, 2000 (No. 20(3)/2022-CERT-In)",
+      "instrument_type": "regulator-direction",
+      "issuer": "Indian Computer Emergency Response Team (CERT-In), MeitY",
+      "jurisdictions": [
+        "india"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "Issued 28 Apr 2022, effective 60 days later (computed 27 Jun 2022); for MSMEs and validation items (v)(a),(f) effective 25 Sep 2022 per the 27 Jun 2022 extension. No later amendment found on pages read.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Service providers, intermediaries, data centres, body corporates and government organisations with ICT systems, including foreign entities serving India per FAQs"
+      ],
+      "not_applicable_when": [
+        "Individuals in a personal capacity"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/india-cert-in-directions.json",
+      "sources": [
+        "cert-in-directions-2022",
+        "cert-in-directions-extension-2022",
+        "cert-in-directions-faq-2022"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "india-it-act-43a-spdi",
+      "name": "IT Act 2000 s.43A and the SPDI Rules, 2011",
+      "instrument_type": "law",
+      "issuer": "Parliament of India / Central Government",
+      "jurisdictions": [
+        "india"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "DPDP Act s.44(2) omits s.43A and s.87(2)(ob) but commences 18 months after 13 Nov 2025 (computed 13 May 2027). SPDI Rules text and their post-omission status were not read; unverified.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Body corporate possessing, dealing with or handling sensitive personal data or information in a computer resource"
+      ],
+      "not_applicable_when": [
+        "After s.44(2) commences (subject to counsel on transitional effect)"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "sources": [
+        "india-dpdp-act-2023",
+        "india-dpdp-commencement-gsr-843e"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "ccpa-cpra",
+      "name": "California Consumer Privacy Act as amended by the California Privacy Rights Act",
+      "instrument_type": "law",
+      "issuer": "State of California (Legislature and voters, Prop. 24); regulations by the California Privacy Protection Agency (CalPrivacy)",
+      "jurisdictions": [
+        "united-states"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "CPRA amendments operative 2023-01-01. Regulations on cybersecurity audits, risk assessments and ADMT approved by OAL 2025-09-22, effective 2026-01-01, with ADMT compliance by 2027-01-01, risk assessments for existing processing by 2027-12-31 and audit reports phased 2028-04-01 to 2030-04-01. Revenue threshold $28,488,750 from 2027-01-01. OOPS and data broker/DROP audit amendments are proposed only.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "For-profit entity doing business in California that determines purposes and means of processing consumers' personal information and exceeds the adjusted revenue threshold, or buys/sells/shares PI of 100,000+ consumers or households, or derives 50%+ revenue from selling/sharing PI",
+        "Service provider, contractor or third party receiving PI from such a business (contractual and certain direct obligations)"
+      ],
+      "not_applicable_when": [
+        "Non-profit or government entity not meeting the definition",
+        "Entity below all thresholds and not controlled by or in a qualifying joint venture with a business",
+        "Data within a statutory exemption (e.g. HIPAA PHI), subject to counsel review"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/ccpa-cpra.json",
+      "sources": [
+        "ccpa-statute",
+        "ccpa-regulations",
+        "ccpa-monetary-thresholds",
+        "cppa-ccpa-updates-2025-package"
+      ],
+      "legal_review_required": true,
+      "sub_jurisdiction": "California"
+    },
+    {
+      "id": "hipaa",
+      "name": "HIPAA Administrative Simplification: Privacy, Security and Breach Notification Rules",
+      "instrument_type": "regulation",
+      "issuer": "US Department of Health and Human Services (Office for Civil Rights)",
+      "jurisdictions": [
+        "united-states"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "45 CFR Parts 160 and 164 in force. Security Rule technical/physical safeguards last amended 2013 per eCFR. Security Rule NPRM published 2025-01-06 (RIN 0945-AA22) remains proposed. Privacy Rule modifications final rule published 2026-11-19, effective 2027-01-19 (compliance date not verified). eCFR 164.502 still shows 2024 reproductive-health provisions; their current legal effect was not verified.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Covered entity: health plan, health care clearinghouse, or provider conducting standard electronic transactions",
+        "Business associate or subcontractor handling PHI on a covered entity's behalf"
+      ],
+      "not_applicable_when": [
+        "Consumer health apps or wellness services with no covered-entity relationship (other laws may apply)",
+        "De-identified data meeting 164.514(b)",
+        "Employment records held by a covered entity in its role as employer"
+      ],
+      "sectors": [
+        "healthcare",
+        "health-insurance"
+      ],
+      "pack": "compliance/packs/hipaa.json",
+      "sources": [
+        "hipaa-45-cfr-164",
+        "hhs-hipaa-security-nprm-2025",
+        "hhs-hipaa-privacy-rule-2026-final"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "eu-ai-act",
+      "name": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689)",
+      "instrument_type": "regulation",
+      "issuer": "European Parliament and Council of the European Union",
+      "jurisdictions": [
+        "european-union"
+      ],
+      "binding": "legally-binding",
+      "status": "partially-commenced",
+      "status_detail": "In force 2024-08-01; prohibitions and AI literacy 2025-02-02; GPAI and governance 2025-08-02; general application and Art. 50 2026-08-02; new Omnibus prohibitions 2026-12-02; Annex III high-risk 2027-12-02; Annex I high-risk 2028-08-02. Amended by the AI Omnibus (OJ L 2026/1744), in force 2026-07-27.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Provider placing AI systems or GPAI models on the EU market or putting them into service in the EU, wherever established",
+        "Deployer established or located in the EU",
+        "Third-country provider or deployer whose AI output is used in the EU"
+      ],
+      "not_applicable_when": [
+        "Exclusively military, defence or national security purposes",
+        "Scientific research and development before placing on market (as defined)",
+        "Purely personal non-professional use by natural persons"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/eu-ai-act.json",
+      "sources": [
+        "eu-ai-act-regulation",
+        "eu-ai-omnibus-regulation",
+        "eu-ai-act-service-desk"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "eu-accessibility-act",
+      "name": "European Accessibility Act (Directive (EU) 2019/882)",
+      "instrument_type": "law",
+      "issuer": "European Parliament and Council of the European Union; transposed by Member States",
+      "jurisdictions": [
+        "european-union"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "Applies from 2025-06-28 via national transposing laws (per AccessibleEU). Transitional provisions for existing contracts and products and the microenterprise exemption were not verified from the Directive text because EUR-Lex could not be fetched.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Manufacturers, importers and distributors of covered products and providers of covered services in the EU market"
+      ],
+      "not_applicable_when": [
+        "Products and services outside the Directive's enumerated scope",
+        "Cases covered by documented disproportionate burden or fundamental alteration under national law"
+      ],
+      "sectors": [
+        "e-commerce",
+        "banking",
+        "telecommunications",
+        "transport",
+        "publishing",
+        "consumer-electronics"
+      ],
+      "pack": "compliance/packs/accessibility-law.json",
+      "sources": [
+        "eu-accessibility-act-directive",
+        "accessibleeu-eaa-news"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "ada-title-ii-web-rule",
+      "name": "ADA Title II regulation on web content and mobile app accessibility (28 CFR 35 Subpart H)",
+      "instrument_type": "regulation",
+      "issuer": "US Department of Justice",
+      "jurisdictions": [
+        "united-states"
+      ],
+      "binding": "legally-binding",
+      "status": "enacted-not-commenced",
+      "status_detail": "Final rule 2024-04-24 (effective 2024-06-24). Interim final rule 2026-04-20 extended compliance dates to 2027-04-26 (population 50,000+) and 2028-04-26 (smaller entities and special districts). Technical standard: WCAG 2.1 Level A and AA, incorporated by reference.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "State and local government entities, including special districts, and services they provide through contractors"
+      ],
+      "not_applicable_when": [
+        "Private businesses (ADA Title III)",
+        "Federal agencies (Section 508)",
+        "Content within 28 CFR 35.201 exceptions"
+      ],
+      "sectors": [
+        "public-sector",
+        "education",
+        "healthcare",
+        "transport"
+      ],
+      "pack": "compliance/packs/accessibility-law.json",
+      "sources": [
+        "ada-title-ii-web-rule",
+        "wcag21"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "section-508",
+      "name": "Section 508 of the Rehabilitation Act and Revised 508 Standards (36 CFR 1194)",
+      "instrument_type": "regulation",
+      "issuer": "US Access Board; implemented in federal procurement",
+      "jurisdictions": [
+        "united-states"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "Revised 508 Standards final rule 2017-01-18 (correction 2018-01-22); existing ICT is defined by reference to 2018-01-18. Technical standard for electronic content and software: WCAG 2.0 Level A and AA.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "US federal agencies developing, procuring, maintaining or using ICT",
+        "Vendors via federal contract requirements"
+      ],
+      "not_applicable_when": [
+        "ICT acquired by a contractor incidental to a contract",
+        "Non-federal entities without a federal contract requirement"
+      ],
+      "sectors": [
+        "public-sector",
+        "government-contracting"
+      ],
+      "pack": "compliance/packs/accessibility-law.json",
+      "sources": [
+        "section-508-revised-standards",
+        "wcag20"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "india-rpwd-act",
+      "name": "Rights of Persons with Disabilities Act, 2016 and RPwD Rules, 2017",
+      "instrument_type": "law",
+      "issuer": "Parliament of India; rules by the Ministry of Social Justice and Empowerment (DEPwD)",
+      "jurisdictions": [
+        "india"
+      ],
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "Act dated 2016-12-28; DEPwD lists a commencement notification dated 2017-04-19 (its label also mentions 19 August 2017; date inconsistency not resolved). Rules notified 2017-06-15. Later Rule 15 amendments on ICT standards (reported as IS 17802, with a 2026 draft amendment) were not verified from an official source.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Government and private establishments and service providers offering services to the public in India"
+      ],
+      "not_applicable_when": [
+        "Services not offered to the public in India"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/accessibility-law.json",
+      "sources": [
+        "india-rpwd-act-2016"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "india-gigw",
+      "name": "Guidelines for Indian Government Websites and Apps (GIGW) 3.0",
+      "instrument_type": "policy-mandate",
+      "issuer": "National Informatics Centre, with STQC and CERT-In (MeitY)",
+      "jurisdictions": [
+        "india"
+      ],
+      "binding": "binding-by-policy",
+      "status": "in-force",
+      "status_detail": "Government guidance included in the Central Secretariat Manual of Office Procedure, mandatory for government departments; 'MUST' items are mandatory for conformity; targets WCAG 2.1 AA. Manual 3.0 PDF revised upload dated 2026-07. Binding on vendors only through government contracts.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Indian government websites, portals and apps and vendors building them"
+      ],
+      "not_applicable_when": [
+        "Private-sector services without government engagement"
+      ],
+      "sectors": [
+        "public-sector"
+      ],
+      "pack": "compliance/packs/accessibility-law.json",
+      "sources": [
+        "india-gigw-3"
+      ],
+      "legal_review_required": false
+    },
+    {
+      "id": "en-301-549",
+      "name": "ETSI EN 301 549 Accessibility requirements for ICT products and services",
+      "instrument_type": "standard",
+      "issuer": "ETSI / CEN / CENELEC",
+      "jurisdictions": [
+        "european-union"
+      ],
+      "binding": "voluntary",
+      "status": "in-force",
+      "status_detail": "Voluntary European standard; V3.2.1 (2021) is widely referenced; ETSI deliver directory lists V4.1.1 as published (_60) in September 2026. Whether and which version is cited in the Official Journal as harmonised for the EAA was not verified. Legal effect comes only through the law that references it.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "Used as the technical baseline to demonstrate conformity with EU accessibility law or public procurement requirements"
+      ],
+      "not_applicable_when": [
+        "Used as if it were itself a legal obligation"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "sources": [
+        "etsi-en-301-549"
+      ],
+      "legal_review_required": false
+    },
+    {
+      "id": "pci-dss",
+      "name": "Payment Card Industry Data Security Standard (PCI DSS) v4.0.1",
+      "instrument_type": "contractual-standard",
+      "issuer": "PCI Security Standards Council (PCI SSC)",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "binding-by-contract",
+      "status": "in-force",
+      "status_detail": "v4.0.1 (limited revision, June 2024, no added or deleted requirements) is the only active version since v4.0 retired on 31 Dec 2024. The 51 future-dated v4.0 requirements (of 64 new) became effective 31 Mar 2025. PCI SSC itself sets no compliance obligations: payment brands, acquirers and payment facilitators (compliance enforcing entities) decide who must validate and how (ROC vs SAQ type). A next version is being developed (RFC mid-2026 reported by secondary sources; not verified from PCI SSC).",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the entity stores, processes or transmits cardholder data or sensitive authentication data",
+        "the entity's systems or people can affect the security of a cardholder data environment (CDE), e.g. a merchant web page that embeds or redirects to a third-party payment form, or a service provider managing CDE components",
+        "a merchant agreement, acquirer or payment brand requires PCI DSS validation"
+      ],
+      "not_applicable_when": [
+        "the organisation never accepts card payments and provides no service affecting another entity's CDE",
+        "payments are taken only through a third party and the organisation's systems cannot affect the security of that payment flow (validate with the acquirer; a website that redirects or iframes a payment page is still in scope for SAQ A-level obligations)"
+      ],
+      "sectors": [
+        "payments",
+        "retail",
+        "e-commerce",
+        "saas",
+        "hospitality",
+        "*"
+      ],
+      "pack": "compliance/packs/pci-dss.json",
+      "sources": [
+        "pci-dss-v4-0-1",
+        "pci-ssc-v4-0-1-announcement",
+        "pci-ssc-saq-a-2025-update",
+        "pci-ssc-saq-v4-changes"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "soc2",
+      "name": "SOC 2 examination using the AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+      "instrument_type": "attestation-framework",
+      "issuer": "AICPA Assurance Services Executive Committee (ASEC)",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "attestation-scheme",
+      "status": "in-force",
+      "status_detail": "SOC 2 is an attestation examination performed by a licensed CPA firm that yields a restricted-use report with an auditor opinion; it is not a certification and there is no 'SOC 2 certified' status. Criteria in force: 2017 TSC with revised points of focus (2022). ASEC published exposure drafts of proposed 2027 SOC 2 TSC and Description Criteria on 16 Nov 2026; not final as of the verification date. Instrument_type 'standard' is the closest schema value: the TSC are criteria for an attestation engagement, not a certification scheme.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the organisation provides a service whose controls affect customers' security, availability, processing integrity, confidentiality or privacy, and customers or contracts ask for a SOC 2 report",
+        "the organisation relies on a vendor and must assess that vendor's SOC 2 report, including complementary user entity controls"
+      ],
+      "not_applicable_when": [
+        "no customer, contract or governance decision calls for a SOC 2 report (it is never legally mandatory in itself)",
+        "the need is reporting on controls relevant to user entities' financial reporting (that is SOC 1, not SOC 2)"
+      ],
+      "sectors": [
+        "saas",
+        "cloud",
+        "managed-services",
+        "fintech",
+        "*"
+      ],
+      "pack": "compliance/packs/soc2.json",
+      "sources": [
+        "aicpa-tsc-2017-rev-2022",
+        "aicpa-soc-suite",
+        "aicpa-soc2-2027-exposure-draft"
+      ],
+      "legal_review_required": false
+    },
+    {
+      "id": "iso-27001",
+      "name": "ISO/IEC 27001:2022 Information security management systems - Requirements (incl. Amd 1:2024)",
+      "instrument_type": "certification-framework",
+      "issuer": "ISO/IEC JTC 1/SC 27",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "certification-scheme",
+      "status": "in-force",
+      "status_detail": "Edition 3 published 2022-10-25 (IEC webstore). Amendment 1:2024 'Climate action changes' adds consideration of whether climate change is a relevant issue/interested-party requirement in the context clauses. Clauses 4-10 cannot be excluded when claiming conformity; Annex A controls are selected via risk treatment and justified in a Statement of Applicability. Certification is by accredited certification bodies; ISO does not certify. iso.org returned 403; facts are from the IEC webstore catalogue page; the 93-control / four-theme Annex A structure is from secondary summaries only.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the organisation seeks or maintains ISO/IEC 27001 certification, or a customer/contract/tender requires it",
+        "the organisation chooses an ISMS as its information-security governance backbone"
+      ],
+      "not_applicable_when": [
+        "no certification, contractual or governance decision requires an ISMS (adopting controls informally does not create conformity claims)",
+        "the need is product-level security evaluation (e.g. Common Criteria) rather than an organisational management system"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/iso-27001.json",
+      "sources": [
+        "iso-iec-27001-2022"
+      ],
+      "legal_review_required": false
+    },
+    {
+      "id": "iso-27701",
+      "name": "ISO/IEC 27701:2025 Privacy information management systems - Requirements and guidance",
+      "instrument_type": "certification-framework",
+      "issuer": "ISO/IEC JTC 1/SC 27",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "certification-scheme",
+      "status": "in-force",
+      "status_detail": "Edition 2 published 2025-10-14 (IEC webstore) and replaces the 2019 edition. It is now a standalone management-system standard: a PIMS no longer has to be built as an extension of an ISO/IEC 27001 ISMS, and certification no longer requires 27001 (BSI summaries). Transition arrangements for 2019-edition certificates depend on IAF/accreditation decisions not verified here. Conformity with 27701 is not evidence of compliance with GDPR or any privacy law.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the organisation acts as a PII controller or processor and seeks PIMS certification or a customer requires it",
+        "the organisation wants a management-system structure for privacy accountability"
+      ],
+      "not_applicable_when": [
+        "the organisation processes no personally identifiable information",
+        "no certification or contractual need exists and privacy obligations are met directly from applicable law (the law still applies either way)"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/iso-27701.json",
+      "sources": [
+        "iso-iec-27701-2025",
+        "bsi-iso-27701-2025-summary"
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "nist-csf",
+      "name": "NIST Cybersecurity Framework (CSF) 2.0",
+      "instrument_type": "voluntary-framework",
+      "issuer": "NIST (US Department of Commerce)",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "voluntary",
+      "status": "in-force",
+      "status_detail": "CSF 2.0 published 26 Feb 2024 as NIST CSWP 29; first major update since 2014; scope widened from critical infrastructure to all organisations and a Govern function added (six functions: Govern, Identify, Protect, Detect, Respond, Recover). Describes outcomes, not how to achieve them; no certification exists. 'in-force' here means current edition, not a legal obligation; it can become binding only if a contract, regulator or sector rule adopts it.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the organisation needs a common outcome taxonomy to assess, prioritise and communicate cybersecurity risk management",
+        "a customer, regulator or contract asks for a CSF profile or mapping"
+      ],
+      "not_applicable_when": [
+        "a prescriptive control catalogue or certifiable requirement set is what is actually required (use the mandated standard; CSF can still map to it)"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/nist-csf.json",
+      "sources": [
+        "nist-csf-2"
+      ],
+      "legal_review_required": false
+    },
+    {
+      "id": "nist-ssdf",
+      "name": "NIST SP 800-218 Secure Software Development Framework (SSDF) v1.1",
+      "instrument_type": "voluntary-framework",
+      "issuer": "NIST",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "voluntary",
+      "status": "in-force",
+      "status_detail": "SP 800-218 v1.1 final (Feb 2022) is current. SP 800-218 Rev. 1 (SSDF v1.2) initial public draft published 17 Dec 2025, comments closed 30 Jan 2026; no final Rev. 1 found (csrc r1/final 404 on 2027-01-02). SP 800-218A (GenAI community profile) is final. US federal attestation: OMB M-22-18 and M-23-16 required SSDF-based attestation via the CISA form, but OMB M-26-05 (23 Jan 2026) rescinded both; agencies may still choose to use the attestation form or demand SBOMs contractually, and CISA's attestation page is archived. SSDF is binding only where a contract imposes it.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the organisation produces or maintains software (including internal, SaaS, firmware or AI model code)",
+        "a customer contract or agency procurement asks for SSDF-aligned attestation, artefacts or an SBOM"
+      ],
+      "not_applicable_when": [
+        "the organisation only consumes software and develops none (acquirer-side use is still possible for supplier assessment)"
+      ],
+      "sectors": [
+        "software",
+        "*"
+      ],
+      "pack": "compliance/packs/nist-ssdf.json",
+      "sources": [
+        "nist-ssdf",
+        "nist-ssdf-1-2-draft",
+        "omb-m-26-05",
+        "cisa-secure-software-attestation-form"
+      ],
+      "legal_review_required": false
+    },
+    {
+      "id": "wcag",
+      "name": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "instrument_type": "standard",
+      "issuer": "W3C (Accessibility Guidelines Working Group)",
+      "jurisdictions": [
+        "international"
+      ],
+      "binding": "voluntary",
+      "status": "in-force",
+      "status_detail": "W3C Recommendation 5 Oct 2023, updated 12 Dec 2024 (definition and editorial changes). Adds 9 success criteria over 2.1 and marks 4.1.1 Parsing obsolete; 2.2-conformant content also conforms to 2.0 and 2.1. ISO/IEC 40500:2025 (approved Oct 2025 via JTC 1 PAS) is the Oct 2023 version of WCAG 2.2; the earlier ISO/IEC 40500:2012 was WCAG 2.0. WCAG is a technical standard, not a law: binding force comes from laws, regulations, procurement rules or contracts that reference a specific version and level (e.g. EN 301 549 for the European Accessibility Act). W3C does not plan a WCAG 2.3; WCAG 3 is years away.",
+      "status_verified_on": "2027-01-02",
+      "applies_when": [
+        "the product includes web content or web applications (and, via WCAG2ICT, non-web documents and software where a policy applies it)",
+        "a law, public-sector rule, procurement requirement or contract references WCAG (typically level AA)"
+      ],
+      "not_applicable_when": [
+        "there is no user-facing digital content (e.g. a headless batch service with no UI or generated documents)"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "pack": "compliance/packs/wcag.json",
+      "sources": [
+        "wcag22",
+        "w3c-wcag2-overview",
+        "w3c-wcag22-iso-40500"
+      ],
+      "legal_review_required": true
+    }
+  ]
+}

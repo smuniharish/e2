@@ -82,7 +82,7 @@ Capacity unit sizes: one RCU is one strongly consistent read per second of up to
 - **MRSC** (multi-Region strong consistency): exactly three regions (three replicas, or two replicas plus a witness). Strongly consistent reads return the latest write from any replica, with RPO 0.
   - Writes are slower, and concurrent conflicting writes fail with `ReplicatedWriteConflictException`.
   - MRSC does not support TTL, LSIs or transactions. GSI reads remain eventually consistent.
-  - The mode is chosen at creation and cannot be changed in place.
+  - An existing single-Region table, empty or holding data, can be converted to MRSC with `UpdateTable` (`MultiRegionConsistency=STRONG`). An MREC global table cannot be converted to MRSC, or back, directly.
 - Avoid MREC conflicts by giving each item a home region for writes, or by using attributes that merge safely (separate per-region counters summed on read).
 - The service level agreement for global tables is higher than for single-region tables (99.999% at review time). Verify the current SLA wording before quoting it.
 

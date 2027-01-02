@@ -183,7 +183,7 @@ Further detail: [Study design and validity](references/study-design-and-validity
 - `privacy-engineering` - consent, minimisation and de-identification controls.
 
 ## Reference files
-- [Study design and validity](references/study-design-and-validity.md) - validity threat catalogue with mitigations, sampling procedures, measurement reliability, literature review protocol and evidence appraisal.
+- [Study design and validity](references/study-design-and-validity.md) - validity threat catalogue with mitigations, sampling procedures, measurement reliability, literature review protocol, evidence appraisal and claim-evidence maps.
 - [Reproducibility, ethics and reporting](references/reproducibility-ethics-reporting.md) - pre-registration content, computational reproducibility package, consent and data handling, limitation reporting and AI experiment specifics.
 
 ## Agent conduct and safety

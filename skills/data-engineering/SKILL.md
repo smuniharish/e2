@@ -115,6 +115,7 @@ Data flow and ownership map, contracts, quality rules, lineage, retention/access
 ## Reference files
 - [Ingestion, processing and governance](references/ingestion-and-processing.md): ingestion patterns, batch versus streaming and ETL versus ELT selection, distributed processing (partitioning, shuffles, skew), governance and lineage controls.
 - [Orchestration and backfills](references/orchestration-and-backfills.md): DAG design, idempotent task patterns, retry policy, backfill procedure, pipeline testing and runbooks.
+- [Migration, web collection and query cost guards](references/migration-web-collection-and-cost-guards.md): big-bang versus phased migration, historical versus open-item data, cutover and rollback triggers; robots-aware third-party web collection; dry-run estimates and byte caps.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

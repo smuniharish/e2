@@ -21,7 +21,13 @@
       "relevance": "high",
       "relevance_reason": "Deepest public security-audit skill set; directly informs secure-code-review, security-testing and agent-security skills. CC-BY-SA-4.0 share-alike means concepts only, no text reuse.",
       "recommended_next_step": "Per-file inspection record at recorded commit; licence flagged for human review (CC-BY-SA-4.0 share-alike).",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "CC-BY-SA-4.0 (verbatim Creative Commons legal code)",
+        "risk": "medium",
+        "note": "Share-alike applies to adapted material (text/expression), not ideas. E2 must not paraphrase closely or translate structure/text; if any expression were adapted, E2 content would need attribution and CC-BY-SA licensing. Concepts-only independent authoring is acceptable; flag for human review before inspection. Not yet inspected, so no E2 record is informed."
+      }
     },
     {
       "repository": "anthropics/knowledge-work-plugins",
@@ -64,7 +70,13 @@
       "relevance": "high",
       "relevance_reason": "Broad cross-functional coverage matching E2 business/product/people/finance skill domains; Apache-2.0 root with per-skill licences.",
       "recommended_next_step": "Per-file inspection of the first-party function folders (exclude partner-built initially); record nested licences.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "Apache-2.0 (terms verbatim; appendix filled) followed by stray non-licence text appended after the boilerplate ('Syntax-file, code seperations, code vault ... input()')",
+        "risk": "low",
+        "note": "Terms are standard Apache-2.0; the trailing garbage text grants/restricts nothing but is an anomaly worth noting. 23 nested licence files were recorded by discovery and were NOT fetched here (root licence only per scope); some partner-built plugins may carry different terms ? check them before inspection. Not yet inspected."
+      }
     },
     {
       "repository": "anthropics/claude-for-legal",
@@ -108,7 +120,13 @@
       "relevance": "medium",
       "relevance_reason": "Informs E2 finance skills (analysis, controls); partner-built folders carry separate licences that need care.",
       "recommended_next_step": "Inspect vertical-plugins/financial-analysis and agent-plugins; exclude partner-built until licences are reviewed.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "Apache-2.0 (verbatim, unfilled appendix)",
+        "risk": "low",
+        "note": "Permissive; concepts-only use needs no attribution. 5 nested licence files recorded by discovery not fetched here; check before inspection. Not yet inspected."
+      }
     },
     {
       "repository": "anthropics/claude-plugins-official",
@@ -178,7 +196,13 @@
       "relevance": "high",
       "relevance_reason": "Canonical plugin/skill packaging conventions and a security plugin relevant to E2 agent-engineering and secure-code-review; 50 nested licences require per-plugin treatment.",
       "recommended_next_step": "Per-plugin licence inventory, then inspect plugin-dev, claude-security and claude-md-management.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "Apache-2.0 (verbatim, unfilled appendix)",
+        "risk": "low",
+        "note": "Permissive root, but 50 nested licence files recorded by discovery (third-party/partner plugins) were not fetched here; some may be proprietary (cf. Anthropic document-skills and Figma terms found in audited repos). Check nested licences before inspection."
+      }
     },
     {
       "repository": "anthropics/defending-code-reference-harness",
@@ -197,7 +221,13 @@
       "relevance": "high",
       "relevance_reason": "Directly maps to E2 security-threat-model, security-testing and agent-engineering; root LICENSE.md is not SPDX-recognised.",
       "recommended_next_step": "Human licence review of LICENSE.md before any inspection; then inspect .claude/skills.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "Modified Apache-2.0 text (GitHub reports NOASSERTION): sections 4(d) ('add Your own attribution notices' -> 'reproduce additional attribution notices') and 9 (indemnity clause rewritten to 'agree to defend and incur any liability ... on behalf of such Contributor') differ from the canonical text; appendix Copyright 2026 Anthropic PBC",
+        "risk": "medium",
+        "note": "Not SPDX-exact. The altered clauses concern redistribution and warranty/indemnity offers, which E2 does not undertake, and no reproduction is planned, so practical impact is likely nil; but the modified section 9 could impose broader liability on anyone who offers warranty for redistributed work. Flag for human review. Not yet inspected."
+      }
     },
     {
       "repository": "openai/codex",
@@ -225,7 +255,13 @@
       "relevance": "medium",
       "relevance_reason": "Authoritative for AGENTS.md semantics and Codex skill packaging that E2 targets; most of the repo is CLI code, not knowledge.",
       "recommended_next_step": "Inspect only AGENTS.md files and codex-rs/skills sample skills (each with own licence file).",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "Apache-2.0 (verbatim; Copyright 2025 OpenAI)",
+        "risk": "low",
+        "note": "Permissive; concepts-only use needs no attribution. 8 nested licence files recorded by discovery not fetched here. Not yet inspected."
+      }
     },
     {
       "repository": "hashicorp/agent-skills",
@@ -244,7 +280,13 @@
       "relevance": "medium",
       "relevance_reason": "Infrastructure-as-code quality guidance for E2 infrastructure/platform skills; MPL-2.0 file-level copyleft means concepts only.",
       "recommended_next_step": "Inspect plugins/terraform skills; record MPL-2.0 treatment.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "MPL-2.0",
+        "risk": "low",
+        "note": "File-level weak copyleft applies only if MPL-covered files are copied/modified and distributed; independent authoring from ideas is unaffected. Not yet inspected."
+      }
     },
     {
       "repository": "getsentry/skills",
@@ -266,7 +308,13 @@
       "relevance": "high",
       "relevance_reason": "Practitioner engineering workflows (code/security review, AGENTS.md authoring) overlapping E2 engineering skills; two skills carry own LICENSE.",
       "recommended_next_step": "Per-file inspection; note nested licences in skills/security-review and skills/django-perf-review.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "Apache-2.0 (one-word wording variant; Copyright 2025 Functional Software, Inc. dba Sentry)",
+        "risk": "low",
+        "note": "Permissive; concepts-only use needs no attribution. 2 nested licence files recorded by discovery not fetched here. Not yet inspected."
+      }
     },
     {
       "repository": "huggingface/skills",
@@ -323,7 +371,13 @@
       "relevance": "high",
       "relevance_reason": "Risk taxonomy specifically for agent skills, directly relevant to E2's own skill-security posture; contains no skill files.",
       "recommended_next_step": "Add as a candidate authoritative source; confirm licence (LICENSE.md, NOASSERTION) and maturity before citing.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "CC-BY-SA-4.0 (by reference: short LICENSE.md stating the work and contributions are licensed CC BY-SA 4.0 under the OWASP licensing model; full legal code not included; hence GitHub NOASSERTION)",
+        "risk": "medium",
+        "note": "Same share-alike consequence as other CC-BY-SA-4.0 sources: ideas and the risk taxonomy may inform independent authoring; do not adapt text or tables; cite OWASP if referenced. Flag for human review. Not yet inspected."
+      }
     },
     {
       "repository": "OWASP/AISVS",
@@ -342,7 +396,13 @@
       "relevance": "high",
       "relevance_reason": "Verification-standard source for E2 AI/agent security skills, complementing the audited OWASP LLM Top 10.",
       "recommended_next_step": "Propose as an authoritative source pinned to a released version; CC-BY-SA-4.0 so cite identifiers only.",
-      "state": "discovered-not-inspected"
+      "state": "discovered-not-inspected",
+      "licence_preliminary_assessment": {
+        "date": "2027-01-02",
+        "licence": "CC-BY-SA-4.0 (verbatim Creative Commons legal code)",
+        "risk": "medium",
+        "note": "Verification requirement text is expression under share-alike; E2 may cite requirement IDs and paraphrase concepts independently, but must not reproduce or closely adapt requirement wording/tables. Flag for human review. Not yet inspected."
+      }
     },
     {
       "repository": "addyosmani/agent-skills",

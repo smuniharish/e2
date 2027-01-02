@@ -88,3 +88,23 @@ Phrases that signal a missing evidence base and should be challenged: "not a cul
 - Track 6- and 12-month performance, retention and time-to-proficiency of hires against selection scores where data volumes allow.
 - Low or negative relationship between a stage score and outcomes suggests the stage is not measuring the job; redesign it.
 - Keep such analyses aggregated and access-controlled.
+
+## 9. Job advert structure and language check
+Write the advert from the job analysis in section 1; every requirement in it should trace to an essential requirement there.
+
+Structure:
+1. Job title in plain, searchable words (no internal grades or jargon) and the team.
+2. Summary: purpose of the role and why it matters, in two or three sentences.
+3. Responsibilities: five to eight outcome-focused items.
+4. Essential requirements: only those that are truly needed on day one, stated as capabilities, with equivalent experience accepted in place of formal qualifications wherever the job analysis allows.
+5. Desirable requirements, clearly labelled as optional.
+6. Pay range, location and working pattern (on-site, hybrid, remote; hours; travel) and any legal right-to-work requirement.
+7. Benefits and development.
+8. Selection process and timeline: the stages, what each assesses, and how to request adjustments.
+9. Inclusion statement and contact for adjustments; closing date.
+
+Language check before publishing:
+- **Must:** Remove any wording that states or implies a preference or limitation based on a protected characteristic (for example age-coded phrases such as "recent graduate" or "digital native", gendered terms, nationality or native-speaker requirements, physical requirements not needed for the job), unless a specific legal exception applies and is documented.
+- **Should:** Review for gender-coded wording; adverts heavy in stereotypically masculine terms (for example "dominant", "competitive", "ninja") have been found to reduce how appealing the role seems to women and their sense of belonging. Prefer neutral descriptions of the work.
+- **Should:** Check that essential requirements do not exclude groups disproportionately without being job-related (for example years of experience as a proxy for skill, degree requirements for work that does not need them) and that the advert is readable and available in accessible formats.
+- Record the check and any changes with the advert version.

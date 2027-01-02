@@ -33,6 +33,25 @@ Each item records: id, slice, input (and context such as retrieved documents or 
 - Record licences and permissions for every source.
 - Restrict access to held-out items; prompt authors should not browse them.
 
+### 1.6 Dataset contract
+Agree a short contract with the product owner before building items, so the set measures the population the decision is about:
+
+| Field | Content |
+| --- | --- |
+| Decision | The release or comparison the set will inform |
+| Target population | Users, intents, languages, channels, document types and input conditions in scope, with their expected share in production |
+| Required coverage | Every population segment that must have items, with a minimum count per segment large enough for its interval to be useful (see [Evaluation statistics](eval-statistics.md)) |
+| Known untested groups | Segments in scope that the set cannot yet cover (no data, no consent, no expert), listed explicitly so results are not read as covering them |
+| Distribution rule | Whether headline metrics use production-weighted sampling or stratified sampling with reweighting, and which slices are reported separately rather than averaged in |
+| Exclusions | What is out of scope and why |
+| Item schema and checks | The fields in section 1.3 and the checks or graders applied |
+| Ownership and refresh | Owner, refresh cadence and the trigger for an unscheduled refresh (new market, new feature, drift alert) |
+
+Report results against the contract: coverage achieved per segment, segments below their minimum count, and the untested groups, next to the scores.
+
+### 1.7 User sample review
+**Should:** Before the set is used for a decision, have the product owner or domain users review a random sample of items drawn from each segment (for example 20 to 50 items in total), and confirm that the inputs look like real use and that the expected outputs or acceptance criteria are right. Record who reviewed, the sample size, the items rejected and the changes made. Repeat the review after a large refresh and whenever the contract changes.
+
 ## 2. Programmatic checks catalogue
 - Schema: parse JSON, validate against JSON Schema, check enumerations and required fields.
 - Field equality with normalisation: trim, case-fold, unicode normalisation, numeric tolerance, date parsing.

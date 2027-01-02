@@ -68,5 +68,11 @@
     "us-uniform-guidelines-selection",
     "fasb-asu-2014-09"
   ],
-  "mapping_note": "related_skills route jurisdiction-specific work to E2 skills; registry_sources are registered official sources for discovery. Neither establishes applicability, which must be determined from current official text with qualified professionals."
+  "mapping_note": "related_skills route jurisdiction-specific work to E2 skills; registry_sources are registered official sources for discovery. Neither establishes applicability, which must be determined from current official text with qualified professionals.",
+  "compliance_frameworks": [
+    "ccpa-cpra",
+    "hipaa",
+    "ada-title-ii-web-rule",
+    "section-508"
+  ]
 }

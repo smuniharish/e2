@@ -110,9 +110,9 @@ sources:
     type: security_standard
     evidence: E1
     domains: [security, web, api, testing]
-    url: https://owasp.org/www-project-application-security-verification-standard/
+    url: https://asvs.owasp.org/
     redistribution: link_only
-    caveat: Pin the exact version used for assessments.
+    caveat: Current stable release is ASVS 5.0.0 (published 30 May 2025, per asvs.owasp.org); 4.0.3 requirement IDs differ, so pin the exact version used for assessments.
   - id: owasp-samm
     title: OWASP Software Assurance Maturity Model
     publisher: OWASP
@@ -130,7 +130,7 @@ sources:
     domains: [security, web]
     url: https://owasp.org/www-project-top-ten/
     redistribution: link_only
-    caveat: Awareness list; not a complete verification standard.
+    caveat: Awareness list; not a complete verification standard. The 2025 edition is recorded separately as owasp-top10-2025; cite the edition you rely on.
   - id: owasp-llm-top10
     title: OWASP Top 10 for LLM Applications
     publisher: OWASP GenAI Security Project
@@ -394,11 +394,11 @@ sources:
     caveat: Book content is copyrighted; reference concepts, do not reproduce text.
   - id: liskov-substitution
     title: Data Abstraction and Hierarchy
-    publisher: Barbara Liskov and Stephen Zilles
+    publisher: Barbara Liskov (OOPSLA '87 keynote, ACM)
     type: foundational_research
     evidence: E3
     domains: [software-design, programming-languages]
-    url: https://dl.acm.org/doi/10.1145/800237.800240
+    url: https://doi.org/10.1145/62138.62141
     redistribution: link_only
     caveat: Foundational research; apply concepts to the language and type system in use.
   - id: ousterhout-software-design
@@ -470,9 +470,9 @@ sources:
     type: security_framework
     evidence: E2
     domains: [supply-chain, release-engineering]
-    url: https://slsa.dev/
+    url: https://slsa.dev/spec/v1.2/
     redistribution: link_only
-    caveat: Levels and requirements evolve; do not claim a level without satisfying its requirements.
+    caveat: Specification v1.2 (approved; adds the Source Track alongside the Build Track). Levels and requirements evolve; do not claim a level without satisfying its requirements.
   - id: sigstore
     title: Sigstore
     publisher: OpenSSF
@@ -861,8 +861,8 @@ sources:
     redistribution: link_only
     caveat: "Six Sigma is a method family; use statistical tools only where data, process stability and economics justify them."
   - id: erphq-mit-skills
-    title: "ERP•AI Skills Library"
-    publisher: "ERP•AI / erphq"
+    title: "ERPâ€¢AI Skills Library"
+    publisher: "ERPâ€¢AI / erphq"
     type: public_repository
     evidence: E4
     domains: [business-operations, finance, hr, sales, support, supply-chain]
@@ -916,7 +916,7 @@ sources:
     caveat: "U.S. issuer and filing context only; other jurisdictions have different disclosure regimes."
   - id: business-bench
     title: "Business Bench: benchmark of configured AI systems delivering business work"
-    publisher: "ERP•AI / erphq contributors"
+    publisher: "ERPâ€¢AI / erphq contributors"
     type: agent_benchmark
     evidence: E3
     domains: [business-work, agent-evaluation, accounting, customer-operations, process-execution]
@@ -960,7 +960,7 @@ sources:
     redistribution: link_only
     caveat: A notation and abstraction set, not a standard; use the levels that help the reader.
   - id: diataxis
-    title: "Diátaxis: a systematic approach to technical documentation"
+    title: "DiÃ¡taxis: a systematic approach to technical documentation"
     publisher: Daniele Procida
     type: practitioner_framework
     evidence: E4
@@ -2265,7 +2265,7 @@ sources:
     redistribution: link_only
     caveat: "Paywalled single-firm structural study reviewed through its abstract only, so its findings on bonuses and pacing may not generalise."
   - id: iso-10002
-    title: "ISO 10002:2018 Quality management — Customer satisfaction — Guidelines for complaints handling in organizations"
+    title: "ISO 10002:2018 Quality management â€” Customer satisfaction â€” Guidelines for complaints handling in organizations"
     publisher: "International Organization for Standardization"
     type: international_guideline
     evidence: E2
@@ -3641,3 +3641,3198 @@ sources:
     url: https://nodejs.org/api/async_context.html
     redistribution: link_only
     caveat: "Vendor documentation changes with releases; verify the current version before relying on it."
+  - id: dtcg-design-tokens-format
+    title: "Design Tokens Format Module 2025.10"
+    publisher: "W3C Design Tokens Community Group"
+    type: community_standard
+    evidence: E1
+    domains: [design, human-factors]
+    url: https://www.designtokens.org/TR/2025.10/format/
+    redistribution: link_only
+    caveat: "Community group report, not a W3C Recommendation; tool support varies."
+  - id: microsoft-open-xml-presentationml
+    title: "Structure of a PresentationML document (Open XML SDK)"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [documents, human-factors]
+    url: https://learn.microsoft.com/en-us/office/open-xml/presentation/structure-of-a-presentationml-document
+    redistribution: link_only
+    caveat: "Vendor SDK documentation; the normative format is ECMA-376, which was not read."
+  - id: us-rosca-15-usc-8403
+    title: "Restore Online Shoppers' Confidence Act, 15 U.S.C. 8403 (negative option marketing on the Internet)"
+    publisher: "United States Congress (via Cornell LII)"
+    type: legislation
+    evidence: E1
+    domains: [consumer-protection, customer-success]
+    url: https://www.law.cornell.edu/uscode/text/15/8403
+    redistribution: link_only
+    caveat: "US federal law only; state automatic-renewal laws and other jurisdictions differ; legal review required."
+  - id: eeoc-prohibited-practices
+    title: "Prohibited Employment Policies/Practices"
+    publisher: "US Equal Employment Opportunity Commission"
+    type: regulatory_information
+    evidence: E1
+    domains: [employment, talent-acquisition]
+    url: https://www.eeoc.gov/prohibited-employment-policiespractices
+    redistribution: link_only
+    caveat: "US federal guidance; state and other-country rules differ."
+  - id: gaucher-2011-gendered-wording
+    title: "Gaucher, Friesen and Kay (2011), Evidence that gendered wording in job advertisements exists and sustains gender inequality, Journal of Personality and Social Psychology 101(1)"
+    publisher: "American Psychological Association"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [employment, talent-acquisition]
+    url: https://doi.org/10.1037/a0022530
+    redistribution: link_only
+    caveat: "Experimental and archival studies in North American samples; effect sizes vary by context."
+  - id: epa-qa-g6-sop-guidance
+    title: "Guidance for Preparing Standard Operating Procedures (EPA QA/G-6)"
+    publisher: "US Environmental Protection Agency"
+    type: government_guidance
+    evidence: E2
+    domains: [operations, quality]
+    url: https://www.epa.gov/sites/default/files/2015-06/documents/g6-final.pdf
+    redistribution: link_only
+    caveat: "Written for environmental data operations; the testing and review practices generalise."
+  - id: temporal-workflow-versioning-docs
+    title: "Temporal documentation: Workflow Definition and versioning"
+    publisher: "Temporal Technologies"
+    type: product_documentation
+    evidence: E2
+    domains: [workflow, operations]
+    url: https://docs.temporal.io/workflow-definition
+    redistribution: link_only
+    caveat: "Vendor-specific; used only to illustrate deterministic versioning of code-defined durable workflows."
+  - id: camunda-process-instance-migration
+    title: "Camunda documentation: Process instance migration"
+    publisher: "Camunda"
+    type: product_documentation
+    evidence: E2
+    domains: [workflow, operations]
+    url: https://docs.camunda.io/docs/components/concepts/process-instance-migration/
+    redistribution: link_only
+    caveat: "Vendor-specific; used only to illustrate migrating running instances with an explicit mapping."
+  - id: ifrs-10-consolidated-financial-statements
+    title: "IFRS 10 Consolidated Financial Statements"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-10-consolidated-financial-statements/
+    redistribution: link_only
+    caveat: "Summary page read; full standard text requires registration; US GAAP differs."
+  - id: ias-21-foreign-exchange
+    title: "IAS 21 The Effects of Changes in Foreign Exchange Rates"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-21-the-effects-of-changes-in-foreign-exchange-rates/
+    redistribution: link_only
+    caveat: "Summary page read; US GAAP differs."
+  - id: ias-16-property-plant-equipment
+    title: "IAS 16 Property, Plant and Equipment"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-16-property-plant-and-equipment/
+    redistribution: link_only
+    caveat: "Summary page read; US GAAP and tax rules differ."
+  - id: ias-36-impairment-of-assets
+    title: "IAS 36 Impairment of Assets"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-36-impairment-of-assets/
+    redistribution: link_only
+    caveat: "Summary page read; US GAAP differs."
+  - id: ifrs-16-leases
+    title: "IFRS 16 Leases"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-16-leases/
+    redistribution: link_only
+    caveat: "Summary page read; US GAAP lessee model differs."
+  - id: ias-28-associates-joint-ventures
+    title: "IAS 28 Investments in Associates and Joint Ventures"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ias-28-investments-in-associates-and-joint-ventures/
+    redistribution: link_only
+    caveat: "Summary page read."
+  - id: ifrs-11-joint-arrangements
+    title: "IFRS 11 Joint Arrangements"
+    publisher: "IFRS Foundation"
+    type: financial_reporting_framework
+    evidence: E1
+    domains: [accounting]
+    url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-11-joint-arrangements/
+    redistribution: link_only
+    caveat: "Summary page read."
+  - id: dol-cobra-employer-guide
+    title: "An Employer's Guide to Group Health Continuation Coverage Under COBRA"
+    publisher: "US Department of Labor, EBSA"
+    type: government_guidance
+    evidence: E2
+    domains: [benefits, payroll]
+    url: https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/publications/an-employers-guide-to-group-health-continuation-coverage-under-cobra.pdf
+    redistribution: link_only
+    caveat: "US federal only; state continuation laws differ; dol.gov blocks some automated clients."
+  - id: irs-aca-employer-shared-responsibility
+    title: "Employer Shared Responsibility Provisions"
+    publisher: "US Internal Revenue Service"
+    type: regulatory_information
+    evidence: E1
+    domains: [benefits, payroll, tax]
+    url: https://www.irs.gov/affordable-care-act/employers/employer-shared-responsibility-provisions
+    redistribution: link_only
+    caveat: "US federal; affordability percentage and penalty amounts are indexed yearly."
+  - id: dol-form-5500
+    title: "Form 5500 Series"
+    publisher: "US Department of Labor, EBSA"
+    type: regulatory_information
+    evidence: E1
+    domains: [benefits]
+    url: https://www.dol.gov/agencies/ebsa/employers-and-advisers/plan-administration-and-compliance/reporting-and-filing/form-5500
+    redistribution: link_only
+    caveat: "US federal; exemptions and deadlines to be confirmed each year."
+  - id: irs-401k-adp-acp-fix-it
+    title: "401(k) Plan Fix-It Guide: The plan failed the 401(k) ADP and ACP nondiscrimination tests"
+    publisher: "US Internal Revenue Service"
+    type: government_guidance
+    evidence: E2
+    domains: [benefits, retirement]
+    url: https://www.irs.gov/retirement-plans/401k-plan-fix-it-guide-the-plan-failed-the-401k-adp-and-acp-nondiscrimination-tests
+    redistribution: link_only
+    caveat: "US federal; correction deadlines and methods to be confirmed with the plan's adviser."
+  - id: splink-fellegi-sunter-guide
+    title: "Splink topic guide: The Fellegi-Sunter model"
+    publisher: "UK Ministry of Justice Analytical Services"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [data-quality, entity-resolution]
+    url: https://moj-analytical-services.github.io/splink/topic_guides/theory/fellegi_sunter.html
+    redistribution: link_only
+    caveat: "Tool documentation explaining the probabilistic linkage model; thresholds must be set from local labelled data."
+  - id: cfa-standard-iia-mnpi
+    title: "CFA Institute Standard of Professional Conduct II(A) Material Nonpublic Information (guidance)"
+    publisher: "CFA Institute"
+    type: professional_guidance
+    evidence: E2
+    domains: [investment-research, ethics]
+    url: https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-ii-a
+    redistribution: link_only
+    caveat: "Binding on CFA members and candidates; legal insider-dealing rules vary by jurisdiction."
+  - id: sec-how-to-read-10k
+    title: "How to Read a 10-K"
+    publisher: "US Securities and Exchange Commission"
+    type: government_guidance
+    evidence: E2
+    domains: [investment-research, financial-reporting]
+    url: https://www.sec.gov/files/reada10k.pdf
+    redistribution: link_only
+    caveat: "Investor bulletin; US filings only."
+  - id: sec-beginners-guide-financial-statements
+    title: "Beginners' Guide to Financial Statements"
+    publisher: "US Securities and Exchange Commission"
+    type: government_guidance
+    evidence: E2
+    domains: [investment-research, financial-reporting]
+    url: https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements
+    redistribution: link_only
+    caveat: "Introductory guidance; sec.gov blocks some automated clients."
+  - id: kleinberg-2016-fairness-tradeoffs
+    title: "Kleinberg, Mullainathan and Raghavan (2016), Inherent Trade-Offs in the Fair Determination of Risk Scores"
+    publisher: "arXiv / ITCS 2017"
+    type: peer_reviewed_or_preprint_paper
+    evidence: E2
+    domains: [machine-learning, fairness]
+    url: https://arxiv.org/abs/1609.05807
+    redistribution: link_only
+    caveat: "Theoretical impossibility result; exceptions for perfect prediction or equal base rates."
+  - id: kusner-2017-counterfactual-fairness
+    title: "Kusner, Loftus, Russell and Silva (2017), Counterfactual Fairness"
+    publisher: "arXiv / NeurIPS 2017"
+    type: peer_reviewed_or_preprint_paper
+    evidence: E2
+    domains: [machine-learning, fairness]
+    url: https://arxiv.org/abs/1703.06856
+    redistribution: link_only
+    caveat: "Requires a causal model; attribute-flip tests are only a screening approximation."
+  - id: nist-sp-1270-ai-bias
+    title: "NIST SP 1270 Towards a Standard for Identifying and Managing Bias in Artificial Intelligence"
+    publisher: "US National Institute of Standards and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [machine-learning, fairness, ai-governance]
+    url: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf
+    redistribution: link_only
+    caveat: "Voluntary guidance."
+  - id: cfpb-circular-2022-03
+    title: "CFPB Circular 2022-03: Adverse action notification requirements in connection with credit decisions based on complex algorithms"
+    publisher: "US Consumer Financial Protection Bureau"
+    type: regulatory_information
+    evidence: E1
+    domains: [credit, machine-learning, consumer-protection]
+    url: https://www.consumerfinance.gov/compliance/circulars/circular-2022-03-adverse-action-notification-requirements-in-connection-with-credit-decisions-based-on-complex-algorithms/
+    redistribution: link_only
+    caveat: "US consumer credit only; CFPB guidance status can change."
+  - id: gnu-bash-manual
+    title: "GNU Bash Reference Manual (The Set Builtin)"
+    publisher: "GNU Project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [shell, engineering]
+    url: https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html
+    redistribution: link_only
+    caveat: "Bash-specific; POSIX sh and other shells differ."
+  - id: microsoft-powershell-docs
+    title: "PowerShell documentation: about_Quoting_Rules, about_Preference_Variables, about_Pipelines, ShouldProcess"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [shell, engineering]
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_quoting_rules
+    redistribution: link_only
+    caveat: "Behaviour differs between Windows PowerShell 5.1 and PowerShell 7."
+  - id: shellcheck-wiki
+    title: "ShellCheck wiki (SC2086 and related checks)"
+    publisher: "ShellCheck project"
+    type: security_tooling
+    evidence: E2
+    domains: [shell, engineering]
+    url: https://www.shellcheck.net/wiki/SC2086
+    redistribution: link_only
+    caveat: "Lint tool documentation."
+  - id: eu-ai-act-commission-overview
+    title: "AI Act: regulatory framework for AI (Commission overview)"
+    publisher: "European Commission"
+    type: government_guidance
+    evidence: E2
+    domains: [ai-governance, legal]
+    url: https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai
+    redistribution: link_only
+    caveat: "Commission summary, not the legal text (eur-lex was not readable); application dates have been amended and must be rechecked."
+  - id: edpb-guidelines-9-2022-breach
+    title: "EDPB Guidelines 9/2022 on personal data breach notification under GDPR, version 2.0"
+    publisher: "European Data Protection Board"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [privacy, incident-response]
+    url: https://www.edpb.europa.eu/system/files/2023-04/edpb_guidelines_202209_personal_data_breach_notification_v2.0_en.pdf
+    redistribution: link_only
+    caveat: "EU/EEA GDPR only; not legal advice."
+  - id: wp248-dpia-guidelines
+    title: "Article 29 Working Party Guidelines on Data Protection Impact Assessment (WP248 rev.01), endorsed by the EDPB"
+    publisher: "Article 29 Working Party / EDPB"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [privacy]
+    url: https://ec.europa.eu/newsroom/article29/redirection/document/47711
+    redistribution: link_only
+    caveat: "EU/EEA GDPR; national supervisory authority lists also apply."
+  - id: openvex-spec
+    title: "OpenVEX Specification v0.2.0"
+    publisher: "OpenVEX project (OpenSSF)"
+    type: open_specification
+    evidence: E1
+    domains: [vulnerability-management, supply-chain]
+    url: https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md
+    redistribution: link_only
+    caveat: "Specification still pre-1.0; field names may change."
+  - id: cisa-vex-minimum-requirements
+    title: "Minimum Requirements for Vulnerability Exploitability eXchange (VEX)"
+    publisher: "US Cybersecurity and Infrastructure Security Agency"
+    type: government_guidance
+    evidence: E2
+    domains: [vulnerability-management, supply-chain]
+    url: https://www.cisa.gov/sites/default/files/2023-04/minimum-requirements-for-vex-508c.pdf
+    redistribution: link_only
+    caveat: "Format-neutral US guidance."
+  - id: ntia-sbom-minimum-elements
+    title: "The Minimum Elements for a Software Bill of Materials (SBOM)"
+    publisher: "US National Telecommunications and Information Administration"
+    type: government_guidance
+    evidence: E2
+    domains: [supply-chain]
+    url: https://www.ntia.doc.gov/files/ntia/publications/sbom_minimum_elements_report.pdf
+    redistribution: link_only
+    caveat: "2021 baseline; later CISA updates may add elements."
+  - id: bird-2011-dont-touch-my-code
+    title: "Bird, Nagappan, Murphy, Gall and Devanbu (2011), Don't Touch My Code! Examining the Effects of Ownership on Software Quality, ESEC/FSE 2011"
+    publisher: "ACM / Microsoft Research"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://www.microsoft.com/en-us/research/publication/dont-touch-my-code-examining-the-effects-of-ownership-on-software-quality/
+    redistribution: link_only
+    caveat: "Study of Windows Vista and Windows 7; replication in other settings has shown mixed strength."
+  - id: graphviz-layout-docs
+    title: "Graphviz layout engines documentation"
+    publisher: "Graphviz project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [visualisation, algorithms]
+    url: https://graphviz.org/docs/layouts/
+    redistribution: link_only
+    caveat: "Tool documentation; used to map graph families to layout engines."
+  - id: github-security-policy-docs
+    title: "Adding a security policy to your repository"
+    publisher: "GitHub"
+    type: product_documentation
+    evidence: E2
+    domains: [security, vulnerability-management]
+    url: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository
+    redistribution: link_only
+    caveat: "Host-specific convention for SECURITY.md."
+  - id: azure-iot-docs
+    title: "Azure IoT documentation: Device Provisioning Service, IoT Edge offline capabilities, Device Update for IoT Hub"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [iot, cloud]
+    url: https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps
+    redistribution: link_only
+    caveat: "Vendor-specific; services and limits change; Device Update and IoT Edge pages also read."
+  - id: graphql-specification
+    title: "GraphQL Specification"
+    publisher: "GraphQL Foundation"
+    type: open_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://spec.graphql.org/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: graphql-org-learn
+    title: "GraphQL Learn: best practices (security, pagination, schema design, performance, authorization)"
+    publisher: "GraphQL Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://graphql.org/learn/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: grpc-docs
+    title: "gRPC documentation guides (status codes, deadlines, retry, service config, health checking, reflection, load balancing, error handling)"
+    publisher: "gRPC Authors / CNCF"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://grpc.io/docs/guides/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: protobuf-docs
+    title: "Protocol Buffers documentation (proto3 guide, field presence, best practices)"
+    publisher: "Google"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://protobuf.dev/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: buf-docs
+    title: "Buf breaking change detection"
+    publisher: "Buf Technologies"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://buf.build/docs/breaking/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: owasp-agentic-top10-2026
+    title: "OWASP Top 10 for Agentic Applications 2026"
+    publisher: "OWASP GenAI Security Project"
+    type: security_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: agents-md
+    title: "AGENTS.md open format"
+    publisher: "AGENTS.md contributors"
+    type: community_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://agents.md/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: anthropic-skill-authoring-best-practices
+    title: "Agent Skills best practices"
+    publisher: "Anthropic"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: ethayarajh-2019-contextual
+    title: "How Contextual are Contextualized Word Representations?"
+    publisher: "ACL (EMNLP-IJCNLP 2019)"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://aclanthology.org/D19-1006/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: mu-viswanath-all-but-the-top
+    title: "All-but-the-Top: Simple and Effective Postprocessing for Word Representations"
+    publisher: "arXiv (ICLR 2018)"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://arxiv.org/abs/1702.01417
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: kornblith-2019-cka
+    title: "Similarity of Neural Network Representations Revisited"
+    publisher: "arXiv (ICML 2019)"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://arxiv.org/abs/1905.00414
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: edge-2024-graphrag
+    title: "From Local to Global: A Graph RAG Approach to Query-Focused Summarization"
+    publisher: "arXiv"
+    type: peer_reviewed_or_preprint_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://arxiv.org/abs/2404.16130
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: iso-annex-sl-harmonized-structure
+    title: "ISO/IEC Directives Part 1, Consolidated ISO Supplement - Annex SL Appendix 2: Harmonized structure for management system standards"
+    publisher: "International Organization for Standardization (hosted by the Portuguese Quality Institute, IPQ)"
+    type: international_standard
+    evidence: E1
+    domains: [management-systems, quality, service-management, governance]
+    url: https://storagewebsiteipq.blob.core.windows.net/website/2021-05_Annex_SL_Appendix_2.pdf
+    redistribution: link_only
+    caveat: "Common text that discipline standards adopt and may extend; the 2021 harmonized structure succeeds the high level structure used by ISO 9001:2015, ISO/IEC 20000-1:2018 and ISO 45001:2018, so individual standards' wording can differ. Hosted copy on a national standards body's site."
+  - id: hse-comah-control-systems
+    title: "HSE COMAH technical measures: Control systems"
+    publisher: "UK Health and Safety Executive"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [functional-safety, process-safety, safety-critical-engineering]
+    url: https://www.hse.gov.uk/comah/sragtech/techmeascontsyst.htm
+    redistribution: link_only
+    caveat: "Regulator summary for COMAH sites in Great Britain; its status notes on IEC 61508 parts are dated. Not a substitute for the standard text."
+  - id: hse-indg368-using-contractors
+    title: "Using contractors: A brief guide (INDG368rev1)"
+    publisher: "UK Health and Safety Executive"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [occupational-safety, contractor-management, procurement]
+    url: https://www.hse.gov.uk/pubns/indg368.pdf
+    redistribution: link_only
+    caveat: "Guidance for Great Britain law, published 2013; it references CDM 2007, since replaced. Other jurisdictions impose different duties."
+  - id: faa-ac-20-115d
+    title: "FAA Advisory Circular 20-115D: Airborne Software Development Assurance Using EUROCAE ED-12( ) and RTCA DO-178( )"
+    publisher: "US Federal Aviation Administration"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [safety-critical-engineering, aviation, software-assurance]
+    url: https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_20-115D.pdf
+    redistribution: link_only
+    caveat: "Advisory circular: an acceptable, not mandatory, means of compliance for US type certification and TSO authorization; does not reproduce DO-178C objectives."
+  - id: sis-iso-iec-14882-2024
+    title: "SIS catalogue entry: ISO/IEC 14882:2024 Programming languages - C++"
+    publisher: "Swedish Institute for Standards (SIS)"
+    type: standards_overview
+    evidence: E1
+    domains: [programming-languages, cpp]
+    url: https://www.sis.se/en/produkter/information-technology-office-machines/languages-used-in-information-technology/isoiec-148822024/
+    redistribution: link_only
+    caveat: "National standards body catalogue listing (edition, dates, scope); the standard text itself is paywalled."
+  - id: rfc-9309-robots-exclusion
+    title: "RFC 9309 Robots Exclusion Protocol"
+    publisher: "IETF"
+    type: technical_specification
+    evidence: E1
+    domains: [data-engineering, web]
+    url: https://www.rfc-editor.org/rfc/rfc9309.html
+    redistribution: link_only
+    caveat: "Defines crawler behaviour for robots.txt; explicitly not a form of access authorization."
+  - id: owasp-top10-2025
+    title: "OWASP Top 10:2025"
+    publisher: "OWASP Foundation"
+    type: awareness_document
+    evidence: E2
+    domains: [security, web]
+    url: https://top10.owasp.org/2025/
+    redistribution: link_only
+    caveat: "Awareness ranking of risk categories, not a complete standard; use ASVS for verification requirements."
+  - id: mdn-postmessage
+    title: "Window: postMessage() method (security concerns)"
+    publisher: "MDN Web Docs (Mozilla)"
+    type: product_documentation
+    evidence: E2
+    domains: [web, security]
+    url: https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage
+    redistribution: link_only
+    caveat: "Browser API reference; behaviour per current browser implementations."
+  - id: standard-webhooks-spec
+    title: "Standard Webhooks specification v1.0.0"
+    publisher: "Standard Webhooks (community project)"
+    type: community_standard
+    evidence: E1
+    domains: [api, security]
+    url: https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md
+    redistribution: link_only
+    caveat: "Community specification adopted by several providers; individual providers may use different header names."
+  - id: posix-2024-stdio
+    title: "POSIX.1-2024 stdin, stdout, stderr - standard I/O streams"
+    publisher: "The Open Group / IEEE"
+    type: technical_standards
+    evidence: E1
+    domains: [operating-systems]
+    url: https://pubs.opengroup.org/onlinepubs/9799919799/functions/stdin.html
+    redistribution: link_only
+    caveat: "Buffering defaults can be changed by implementations and programs within the standard's limits."
+  - id: google-bigquery-cost-controls
+    title: "BigQuery: Estimate and control costs"
+    publisher: "Google Cloud"
+    type: product_documentation
+    evidence: E2
+    domains: [data-engineering, cloud]
+    url: https://docs.cloud.google.com/bigquery/docs/best-practices-costs
+    redistribution: link_only
+    caveat: "Product-specific pricing behaviour; other warehouses have different guards."
+  - id: git-scm-docs
+    title: "Git reference documentation (git-worktree, git-clean)"
+    publisher: "Git project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [devops, version-control]
+    url: https://git-scm.com/docs
+    redistribution: link_only
+    caveat: "Behaviour per Git version."
+  - id: luo-flaky-tests-2014
+    title: "An empirical analysis of flaky tests (FSE 2014), DOI 10.1145/2635868.2635920"
+    publisher: "Luo, Hariri, Eloussi, Marinov / ACM"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [testing, devops]
+    url: https://doi.org/10.1145/2635868.2635920
+    redistribution: link_only
+    caveat: "Studied open-source Apache projects; cause proportions may differ elsewhere."
+  - id: govuk-managing-legacy-technology
+    title: "Managing legacy technology"
+    publisher: "Government Digital Service (UK)"
+    type: government_guidance
+    evidence: E2
+    domains: [data-engineering, architecture]
+    url: https://www.gov.uk/guidance/managing-legacy-technology
+    redistribution: link_only
+    caveat: "Written for UK public sector; principles transfer."
+  - id: pineau-reproducibility-2021
+    title: "Improving reproducibility in machine learning research (NeurIPS 2019 reproducibility program), JMLR 22(164)"
+    publisher: "Pineau et al. / JMLR"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [ml]
+    url: https://jmlr.org/papers/v22/20-303.html
+    redistribution: link_only
+    caveat: "Reports one conference programme."
+  - id: kapoor-narayanan-leakage
+    title: "Leakage and the reproducibility crisis in ML-based science (arXiv:2207.07048)"
+    publisher: "Kapoor and Narayanan"
+    type: peer_reviewed_or_preprint_paper
+    evidence: E2
+    domains: [ml]
+    url: https://arxiv.org/abs/2207.07048
+    redistribution: link_only
+    caveat: "Survey of 17 fields; read the arXiv version (journal version in Patterns, 2023)."
+  - id: bbc-subtitle-guidelines
+    title: "BBC Subtitle Guidelines"
+    publisher: "BBC"
+    type: industry_guidance
+    evidence: E2
+    domains: [accessibility, media]
+    url: https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/
+    redistribution: link_only
+    caveat: "Broadcaster house guidance; numeric limits are BBC defaults."
+  - id: w3c-wcag-em-2
+    title: "Website Accessibility Conformance Evaluation Methodology (WCAG-EM) 2.0"
+    publisher: "W3C WAI"
+    type: international_guideline
+    evidence: E1
+    domains: [accessibility]
+    url: https://www.w3.org/TR/WCAG-EM/
+    redistribution: link_only
+    caveat: "W3C Group Note (methodology), not a normative conformance standard itself."
+  - id: google-shell-style-guide
+    title: "Google Shell Style Guide"
+    publisher: "Google"
+    type: engineering_guidelines
+    evidence: E2
+    domains: [engineering, shell]
+    url: https://google.github.io/styleguide/shellguide.html
+    redistribution: link_only
+    caveat: "Company style guide; conventions are choices."
+  - id: gnu-coreutils-mktemp
+    title: "GNU coreutils: mktemp invocation"
+    publisher: "GNU Project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [shell]
+    url: https://www.gnu.org/software/coreutils/manual/html_node/mktemp-invocation.html
+    redistribution: link_only
+    caveat: "GNU implementation; BSD options differ."
+  - id: eslint-configure-rules
+    title: "ESLint: Configure Rules (disable comments, unused directives)"
+    publisher: "OpenJS Foundation / ESLint"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, javascript]
+    url: https://eslint.org/docs/latest/use/configure/rules
+    redistribution: link_only
+    caveat: "ESLint-specific; used as an example of tool directives."
+  - id: systemd-unit-man
+    title: "systemd.unit(5)"
+    publisher: "systemd project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [linux, operations]
+    url: https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html
+    redistribution: link_only
+    caveat: "Behaviour per systemd version."
+  - id: centos-eol
+    title: "CentOS end of life information"
+    publisher: "CentOS Project"
+    type: product_documentation
+    evidence: E2
+    domains: [linux, operations]
+    url: https://www.centos.org/centos-linux-eol/
+    redistribution: link_only
+    caveat: "Dates specific to CentOS Linux releases."
+  - id: debian-apt-preferences
+    title: "apt_preferences(5)"
+    publisher: "Debian"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [linux, operations]
+    url: https://manpages.debian.org/stable/apt/apt_preferences.5.en.html
+    redistribution: link_only
+    caveat: "Debian/APT-specific."
+  - id: fedora-selinux-troubleshooting
+    title: "Fedora Quick Docs: Troubleshooting SELinux"
+    publisher: "Fedora Project"
+    type: product_documentation
+    evidence: E2
+    domains: [linux, security]
+    url: https://docs.fedoraproject.org/en-US/quick-docs/selinux-troubleshooting/
+    redistribution: link_only
+    caveat: "Fedora-specific tooling."
+  - id: ubuntu-apparmor
+    title: "Ubuntu Server documentation: AppArmor"
+    publisher: "Canonical"
+    type: product_documentation
+    evidence: E2
+    domains: [linux, security]
+    url: https://documentation.ubuntu.com/server/how-to/security/apparmor/
+    redistribution: link_only
+    caveat: "Ubuntu-specific tooling."
+  - id: nist-sp-800-123
+    title: "NIST SP 800-123 Guide to General Server Security"
+    publisher: "NIST"
+    type: government_guidance
+    evidence: E2
+    domains: [security, operations]
+    url: https://csrc.nist.gov/pubs/sp/800/123/final
+    redistribution: link_only
+    caveat: "Published 2008; only the landing page and abstract were read."
+  - id: icsa-minute-taking-2017
+    title: "Minute taking: guidance note (April 2017)"
+    publisher: "ICSA: The Governance Institute (now CGIUKI)"
+    type: professional_guidance
+    evidence: E2
+    domains: [governance, project-management]
+    url: https://www.cgi.org.uk/media/mpjeexxj/minute-taking.pdf
+    redistribution: link_only
+    caveat: "Written for UK board and committee minutes; principles transfer to project forums."
+  - id: nasa-schedule-management-handbook
+    title: "NASA Schedule Management Handbook (2024 update)"
+    publisher: "NASA"
+    type: engineering_handbook
+    evidence: E2
+    domains: [project-management]
+    url: https://www.nasa.gov/wp-content/uploads/2024/09/schedule-management-handbook-20240315-update.pdf
+    redistribution: link_only
+    caveat: "Written for NASA programmes and projects."
+  - id: first-cvss-user-guides
+    title: "CVSS v4.0 and v3.1 User Guides (Vulnerability Chaining)"
+    publisher: "FIRST"
+    type: industry_standard
+    evidence: E1
+    domains: [security]
+    url: https://www.first.org/cvss/v4-0/user-guide
+    redistribution: link_only
+    caveat: "Chaining guidance is explicitly not a formal metric."
+  - id: icaew-financial-modelling-code
+    title: "Financial Modelling Code"
+    publisher: "ICAEW"
+    type: professional_guidance
+    evidence: E2
+    domains: [finance]
+    url: https://www.icaew.com/-/media/corporate/files/technical/technology/excel/financial-modelling-code.ashx
+    redistribution: link_only
+    caveat: "Principles-based; not a compliance checklist."
+  - id: cfa-standard-ii-a
+    title: "CFA Institute Standards of Practice Handbook: Standard II(A) Material Nonpublic Information"
+    publisher: "CFA Institute"
+    type: professional_standard_setter
+    evidence: E1
+    domains: [finance, investor-relations]
+    url: https://www.cfainstitute.org/standards/professionals/code-ethics-standards/standards-of-practice-ii-a
+    redistribution: link_only
+    caveat: "Binding on CFA members and candidates; law and firm policy may be stricter."
+  - id: sec-edgar-apis
+    title: "EDGAR Application Programming Interfaces"
+    publisher: "U.S. SEC"
+    type: regulatory_information
+    evidence: E1
+    domains: [finance]
+    url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    redistribution: link_only
+    caveat: "US filings only; frames API returns the last-filed fact per period."
+  - id: ecma-376
+    title: "ECMA-376 Office Open XML file formats"
+    publisher: "Ecma International"
+    type: international_standard
+    evidence: E1
+    domains: [documents]
+    url: https://ecma-international.org/publications-and-standards/standards/ecma-376/
+    redistribution: link_only
+    caveat: "Only the standard's landing page and part structure were read."
+  - id: iso-32000-2-pdf
+    title: "ISO 32000-2:2020 (PDF 2.0)"
+    publisher: "PDF Association / ISO"
+    type: international_standard
+    evidence: E1
+    domains: [documents]
+    url: https://pdfa.org/resource/iso-32000-2/
+    redistribution: link_only
+    caveat: "Only the PDF Association resource page was read."
+  - id: iso-14289-pdfua
+    title: "ISO 14289-1 PDF/UA-1"
+    publisher: "PDF Association / ISO"
+    type: international_standard
+    evidence: E1
+    domains: [documents, accessibility]
+    url: https://pdfa.org/resource/iso-14289-pdfua/
+    redistribution: link_only
+    caveat: "Only the PDF Association resource page was read."
+  - id: w3c-wcag22-techniques
+    title: "Techniques for WCAG 2.2 (PDF techniques)"
+    publisher: "W3C WAI"
+    type: web_standard
+    evidence: E1
+    domains: [accessibility, documents]
+    url: https://www.w3.org/WAI/WCAG22/Techniques/
+    redistribution: link_only
+    caveat: "Techniques are informative, not required."
+  - id: govuk-style-guide
+    title: "GOV.UK style guide A to Z"
+    publisher: "Government Digital Service (UK)"
+    type: government_guidance
+    evidence: E2
+    domains: [communications, writing]
+    url: https://www.gov.uk/guidance/style-guide/a-to-z
+    redistribution: link_only
+    caveat: "House style for GOV.UK."
+  - id: samaritans-online-safety-guidelines
+    title: "Samaritans online safety guidelines for sites and platforms"
+    publisher: "Samaritans"
+    type: industry_guidance
+    evidence: E2
+    domains: [communications, safety]
+    url: https://www.samaritans.org/about-samaritans/research-policy/internet-suicide/guidelines-tech-industry/
+    redistribution: link_only
+    caveat: "Only the index page was read; UK charity guidance."
+  - id: rfc-7208-spf
+    title: "RFC 7208 Sender Policy Framework (SPF)"
+    publisher: "IETF"
+    type: technical_specification
+    evidence: E1
+    domains: [email, marketing]
+    url: https://www.rfc-editor.org/rfc/rfc7208.html
+    redistribution: link_only
+    caveat: "Proposed Standard."
+  - id: rfc-8058-one-click-unsubscribe
+    title: "RFC 8058 Signaling One-Click Functionality for List Email Headers"
+    publisher: "IETF"
+    type: technical_specification
+    evidence: E1
+    domains: [email, marketing]
+    url: https://www.rfc-editor.org/rfc/rfc8058.html
+    redistribution: link_only
+    caveat: "Proposed Standard."
+  - id: google-ads-rsa-docs
+    title: "About responsive search ads"
+    publisher: "Google Ads Help"
+    type: product_documentation
+    evidence: E2
+    domains: [marketing]
+    url: https://support.google.com/google-ads/answer/7684791
+    redistribution: link_only
+    caveat: "Limits change; Google Ads only."
+  - id: google-ads-personalized-advertising-policy
+    title: "Personalized advertising policy"
+    publisher: "Google Ads policies"
+    type: product_documentation
+    evidence: E2
+    domains: [marketing]
+    url: https://support.google.com/adspolicy/answer/143465
+    redistribution: link_only
+    caveat: "Google Ads only; other platforms have their own policies."
+  - id: meta-capi-deduplication
+    title: "Conversions API: handling duplicate Pixel and Conversions API events"
+    publisher: "Meta for Developers"
+    type: product_documentation
+    evidence: E2
+    domains: [marketing, analytics]
+    url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events/
+    redistribution: link_only
+    caveat: "Meta only."
+  - id: google-ads-enhanced-conversions-api
+    title: "Google Ads API: enhanced conversions for web (normalise and hash)"
+    publisher: "Google for Developers"
+    type: product_documentation
+    evidence: E2
+    domains: [marketing, analytics]
+    url: https://developers.google.com/google-ads/api/docs/conversions/enhanced-conversions/web
+    redistribution: link_only
+    caveat: "Google Ads only."
+  - id: uk-cap-code
+    title: "UK Code of Non-broadcast Advertising and Direct & Promotional Marketing (CAP Code), sections 2 and 3"
+    publisher: "Committee of Advertising Practice / ASA"
+    type: industry_standard
+    evidence: E1
+    domains: [marketing, legal]
+    url: https://www.asa.org.uk/type/non_broadcast/code_section/03.html
+    redistribution: link_only
+    caveat: "UK self-regulatory code; used as an example of substantiation, comparison and recognisability rules."
+  - id: hohpe-eip
+    title: "Enterprise Integration Patterns"
+    publisher: "Gregor Hohpe and Bobby Woolf"
+    type: practitioner_book
+    evidence: E2
+    domains: [engineering]
+    url: https://www.enterpriseintegrationpatterns.com/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: arc42-docs
+    title: "arc42 architecture documentation template and docs"
+    publisher: "arc42"
+    type: architecture_method
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.arc42.org/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-rework-okrs
+    title: "Guide: Set goals with OKRs"
+    publisher: "Google re:Work"
+    type: practitioner_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://rework.withgoogle.com/guides/set-goals-with-okrs/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: ecb-transmission-mechanism
+    title: "Transmission mechanism of monetary policy"
+    publisher: "European Central Bank"
+    type: intergovernmental_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://www.ecb.europa.eu/mopo/intro/transmission/html/index.en.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: ftc-16-cfr-465
+    title: "16 CFR Part 465 - Use of Consumer Reviews and Testimonials"
+    publisher: "U.S. Federal Trade Commission (eCFR)"
+    type: legislation
+    evidence: E1
+    domains: [engineering]
+    url: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: ftc-16-cfr-255
+    title: "16 CFR Part 255 - Guides Concerning the Use of Endorsements and Testimonials in Advertising"
+    publisher: "U.S. Federal Trade Commission (eCFR)"
+    type: regulatory_information
+    evidence: E1
+    domains: [engineering]
+    url: https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-255
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-helpful-content
+    title: "Creating helpful, reliable, people-first content"
+    publisher: "Google Search Central"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: ebu-r128
+    title: "EBU R 128 Loudness normalisation and permitted maximum level of audio signals"
+    publisher: "European Broadcasting Union"
+    type: industry_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://tech.ebu.ch/publications/r128
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: w3c-wai-media-transcripts
+    title: "Making Audio and Video Media Accessible: Transcripts and Captions"
+    publisher: "W3C Web Accessibility Initiative"
+    type: web_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://www.w3.org/WAI/media/av/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: oconnor-joffe-2020-icr
+    title: "Intercoder Reliability in Qualitative Research: Debates and Practical Guidelines (International Journal of Qualitative Methods, 2020)"
+    publisher: "O'Connor and Joffe, SAGE"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://journals.sagepub.com/doi/10.1177/1609406919899220
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: oracle-sql-reference
+    title: "Oracle Database SQL Language Reference 19c (Nulls; DECODE)"
+    publisher: "Oracle"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: sqlserver-expression-dependencies
+    title: "sys.sql_expression_dependencies (Transact-SQL)"
+    publisher: "Microsoft Learn"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-sql-expression-dependencies-transact-sql
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: spracklen-2024-package-hallucinations
+    title: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs"
+    publisher: "Spracklen et al. (arXiv, USENIX Security 2025)"
+    type: peer_reviewed_or_preprint_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://arxiv.org/abs/2406.10279
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: npm-package-lock-docs
+    title: "package-lock.json"
+    publisher: "npm, Inc."
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.npmjs.com/cli/configuring-npm/package-lock-json
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: osv-schema
+    title: "Open Source Vulnerability format"
+    publisher: "OpenSSF"
+    type: open_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://ossf.github.io/osv-schema/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: debian-security-faq
+    title: "Debian security FAQ"
+    publisher: "Debian Project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.debian.org/security/faq
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: markdownlint-rules
+    title: "markdownlint rules"
+    publisher: "David Anson / markdownlint"
+    type: public_repository
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: commonmark-spec
+    title: "CommonMark Spec"
+    publisher: "CommonMark"
+    type: open_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://spec.commonmark.org/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: conventional-commits
+    title: "Conventional Commits 1.0.0"
+    publisher: "Conventional Commits"
+    type: technical_conventions
+    evidence: E1
+    domains: [engineering]
+    url: https://www.conventionalcommits.org/en/v1.0.0/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: git-docs
+    title: "Git reference documentation (git-check-ref-format, git-worktree, SubmittingPatches)"
+    publisher: "Git project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://git-scm.com/docs
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: wicg-long-tasks
+    title: "Long Tasks API"
+    publisher: "W3C Web Performance Working Group / WICG"
+    type: web_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://w3c.github.io/longtasks/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: posix-utility-conventions
+    title: "POSIX.1-2024 Base Definitions, Chapter 12 Utility Conventions"
+    publisher: "The Open Group / IEEE"
+    type: technical_standards
+    evidence: E1
+    domains: [engineering]
+    url: https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/V1_chap12.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: gnu-coding-standards-cli
+    title: "GNU Coding Standards: Standards for Command Line Interfaces"
+    publisher: "Free Software Foundation"
+    type: engineering_guidelines
+    evidence: E2
+    domains: [engineering]
+    url: https://www.gnu.org/prep/standards/html_node/Command_002dLine-Interfaces.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: cwe-214
+    title: "CWE-214: Invocation of Process Using Visible Sensitive Information"
+    publisher: "MITRE"
+    type: security_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://cwe.mitre.org/data/definitions/214.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: clig-dev
+    title: "Command Line Interface Guidelines"
+    publisher: "clig.dev contributors"
+    type: community_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://clig.dev/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: miake-lye-2016-evidence-maps
+    title: "What is an evidence map? A systematic review of published evidence maps (Systematic Reviews, 2016)"
+    publisher: "Miake-Lye et al., BioMed Central"
+    type: peer_reviewed_paper
+    evidence: E2
+    domains: [engineering]
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5086036/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: niosh-hierarchy-of-controls
+    title: "Hierarchy of Controls"
+    publisher: "U.S. NIOSH"
+    type: government_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://www.cdc.gov/niosh/hierarchy-of-controls/about/index.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: asq-mistake-proofing
+    title: "What is Mistake Proofing?"
+    publisher: "ASQ"
+    type: professional_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://asq.org/quality-resources/mistake-proofing
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: mdn-web-docs
+    title: "MDN Web Docs (Anatomy of a video game; webglcontextlost; WEBGL_lose_context; Pointer Lock API)"
+    publisher: "Mozilla"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.mozilla.org/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: llmstxt-proposal
+    title: "The /llms.txt file proposal"
+    publisher: "Jeremy Howard / Answer.AI"
+    type: community_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://llmstxt.org/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: spdx-license-expressions
+    title: "SPDX Specification 3.0.1 - SPDX License Expressions"
+    publisher: "Linux Foundation SPDX"
+    type: open_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: cc-by-sa-4-legalcode
+    title: "Creative Commons Attribution-ShareAlike 4.0 International legal code"
+    publisher: "Creative Commons"
+    type: legislation
+    evidence: E1
+    domains: [engineering]
+    url: https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: w3c-i18n-localization
+    title: "Localization vs. Internationalization"
+    publisher: "W3C Internationalization"
+    type: web_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://www.w3.org/International/questions/qa-i18n
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: apple-app-review-guidelines
+    title: "App Review Guidelines"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.apple.com/app-store/review/guidelines/
+    redistribution: link_only
+    caveat: "Policy changes without versioning; re-read before each submission."
+  - id: apple-privacy-manifest
+    title: "Privacy manifest files and required reason APIs"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, privacy]
+    url: https://developer.apple.com/documentation/bundleresources/privacy-manifest-files
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: apple-hig
+    title: "Human Interface Guidelines (Accessibility, Writing)"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, design]
+    url: https://developer.apple.com/design/human-interface-guidelines/
+    redistribution: link_only
+    caveat: "Design guidance for Apple platforms; advisory elsewhere."
+  - id: android-target-sdk-requirements
+    title: "Meet Google Play's target API level requirement"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.android.com/google/play/requirements/target-sdk
+    redistribution: link_only
+    caveat: "Deadlines move annually; check the current requirement."
+  - id: android-runtime-permissions
+    title: "Request runtime permissions"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, privacy]
+    url: https://developer.android.com/training/permissions/requesting
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: android-app-architecture
+    title: "Guide to app architecture"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.android.com/topic/architecture
+    redistribution: link_only
+    caveat: "Recommended architecture; advisory."
+  - id: android-accessibility
+    title: "Make apps more accessible"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, accessibility]
+    url: https://developer.android.com/guide/topics/ui/accessibility/apps
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: icu-messageformat-guide
+    title: "ICU User Guide: Formatting Messages"
+    publisher: "Unicode Consortium"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://unicode-org.github.io/icu/userguide/format_parse/messages/
+    redistribution: link_only
+    caveat: "MessageFormat 2 is evolving; guidance targets MessageFormat 1 syntax."
+  - id: unicode-cldr-plural-rules
+    title: "CLDR Plural Rules"
+    publisher: "Unicode Consortium"
+    type: technical_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://cldr.unicode.org/index/cldr-spec/plural-rules
+    redistribution: link_only
+    caveat: "Plural categories per locale change with CLDR releases."
+  - id: w3c-i18n-articles
+    title: "W3C Internationalization articles (dir, inline bidi, text size, encodings, language tags)"
+    publisher: "W3C"
+    type: web_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://www.w3.org/International/
+    redistribution: link_only
+    caveat: "Articles are W3C i18n guidance, not Recommendations."
+  - id: mdn-intl
+    title: "MDN: Intl (PluralRules, Collator, DateTimeFormat)"
+    publisher: "Mozilla"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl
+    redistribution: link_only
+    caveat: "Check compatibility tables for target browsers."
+  - id: mdn-view-transitions
+    title: "MDN: View Transition API and Document.startViewTransition"
+    publisher: "Mozilla"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+    redistribution: link_only
+    caveat: "Cross-document transitions have narrower support."
+  - id: mdn-scheduler-yield
+    title: "MDN: Scheduler.yield()"
+    publisher: "Mozilla"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield
+    redistribution: link_only
+    caveat: "Not Baseline; feature-detect."
+  - id: web-dev-optimize-lcp
+    title: "Optimize Largest Contentful Paint"
+    publisher: "Google (web.dev)"
+    type: engineering_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://web.dev/articles/optimize-lcp
+    redistribution: link_only
+    caveat: "Chrome-team guidance; CrUX field data covers Chrome users only."
+  - id: react-viewtransition
+    title: "React reference: <ViewTransition>"
+    publisher: "Meta (React team)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://react.dev/reference/react/ViewTransition
+    redistribution: link_only
+    caveat: "Availability depends on React release channel; confirm in the installed version."
+  - id: playwright-visual-comparisons
+    title: "Playwright: Visual comparisons"
+    publisher: "Microsoft (Playwright)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://playwright.dev/docs/test-snapshots
+    redistribution: link_only
+    caveat: "Screenshots vary by OS, browser and fonts; generate baselines in CI."
+  - id: wcag22-understanding-2-3-3
+    title: "Understanding SC 2.3.3 Animation from Interactions"
+    publisher: "W3C WAI"
+    type: web_standard
+    evidence: E1
+    domains: [engineering, accessibility]
+    url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+    redistribution: link_only
+    caveat: "Level AAA; Understanding documents are informative."
+  - id: vue-guide-watchers-computed-security
+    title: "Vue guide: Watchers, Computed Properties, Security"
+    publisher: "Vue.js"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://vuejs.org/guide/essentials/watchers.html
+    redistribution: link_only
+    caveat: "Also https://vuejs.org/guide/essentials/computed.html and https://vuejs.org/guide/best-practices/security.html."
+  - id: iana-tz-database
+    title: "IANA Time Zone Database"
+    publisher: "IANA"
+    type: technical_standards
+    evidence: E1
+    domains: [engineering]
+    url: https://www.iana.org/time-zones
+    redistribution: link_only
+    caveat: "Updated several times a year; keep runtime tzdata current."
+  - id: rfc-9557
+    title: "RFC 9557 Date and Time on the Internet: Timestamps with Additional Information"
+    publisher: "IETF"
+    type: technical_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://www.rfc-editor.org/rfc/rfc9557.html
+    redistribution: link_only
+    caveat: "Suffix support varies by library."
+  - id: ms-learn-aspnetcore-razor-pages
+    title: "Razor Pages architecture and concepts in ASP.NET Core"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/razor-pages/
+    redistribution: link_only
+    caveat: "Also the Razor Pages EF Core CRUD tutorial on overposting."
+  - id: ms-learn-aspnetcore-antiforgery
+    title: "Prevent Cross-Site Request Forgery attacks in ASP.NET Core"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, security]
+    url: https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery
+    redistribution: link_only
+    caveat: "Behaviour differs between .NET 10 and 11."
+  - id: ms-learn-aspnetcore-choose-web-ui
+    title: "Choose an ASP.NET Core web UI"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/tutorials/choose-web-ui
+    redistribution: link_only
+    caveat: "Vendor recommendation for its own stack."
+  - id: ms-learn-aspnetcore-migrate-10-to-11
+    title: "Migrate from ASP.NET Core in .NET 10 to .NET 11"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/aspnet/core/migration/100-to-110
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: ms-learn-ef-core-tracking
+    title: "EF Core: tracking versus no-tracking queries and efficient querying"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/ef/core/querying/tracking
+    redistribution: link_only
+    caveat: "Also https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying."
+  - id: ms-learn-csharp-xmldoc
+    title: "C# XML documentation comments and recommended tags"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/xmldoc/recommended-tags
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: ms-learn-csharp-language-versioning
+    title: "C# language versioning"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/language-versioning
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: ms-learn-wpf-performance-threading
+    title: "WPF: optimizing control performance and threading model"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/optimizing-performance-controls
+    redistribution: link_only
+    caveat: "Also https://learn.microsoft.com/en-us/dotnet/desktop/wpf/advanced/threading-model."
+  - id: ms-learn-windows-app-packaging
+    title: "Windows app packaging and deployment overview"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/
+    redistribution: link_only
+    caveat: "Also https://learn.microsoft.com/en-us/windows/apps/design/layout/layouts-with-xaml for AdaptiveTrigger."
+  - id: ms-learn-maui-compiled-bindings-whats-new
+    title: "MAUI compiled bindings and what's new (.NET 9, 10, 11)"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/maui/fundamentals/data-binding/compiled-bindings
+    redistribution: link_only
+    caveat: "Deprecations per release: https://learn.microsoft.com/en-us/dotnet/maui/whats-new/dotnet-10."
+  - id: communitytoolkit-mvvm-docs
+    title: "CommunityToolkit.Mvvm documentation"
+    publisher: "Microsoft / .NET Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/communitytoolkit/mvvm/
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: junit-user-guide
+    title: "JUnit User Guide: Assertions"
+    publisher: "JUnit team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.junit.org/current/writing-tests/assertions.html
+    redistribution: link_only
+    caveat: "JUnit 6 current; Jupiter API largely unchanged from JUnit 5."
+  - id: maven-lifecycle
+    title: "Introduction to the Build Lifecycle"
+    publisher: "Apache Software Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: spring-framework-di
+    title: "Spring Framework reference: Dependency Injection"
+    publisher: "Broadcom (Spring)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html
+    redistribution: link_only
+    caveat: "Vendor documentation changes with releases; verify against the current version."
+  - id: javadoc-doc-comment-spec
+    title: "Documentation Comment Specification for the Standard Doclet"
+    publisher: "Oracle"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.oracle.com/en/java/javase/25/docs/specs/javadoc/doc-comment-spec.html
+    redistribution: link_only
+    caveat: "Also the javadoc tool man page for -Xdoclint."
+  - id: python-pep-257
+    title: "PEP 257 Docstring Conventions"
+    publisher: "Python Software Foundation"
+    type: technical_conventions
+    evidence: E1
+    domains: [engineering]
+    url: https://peps.python.org/pep-0257/
+    redistribution: link_only
+    caveat: "Informational PEP; field style is a project choice."
+  - id: jupyter-nbclient-nbconvert
+    title: "nbclient and nbconvert notebook execution documentation"
+    publisher: "Project Jupyter"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, data]
+    url: https://nbclient.readthedocs.io/en/latest/client.html
+    redistribution: link_only
+    caveat: "Also https://nbconvert.readthedocs.io/en/latest/execute_api.html and the nbformat format description."
+  - id: vllm-features-docs
+    title: "vLLM features compatibility matrix"
+    publisher: "vLLM project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.vllm.ai/en/stable/features/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: sglang-docs
+    title: "SGLang documentation"
+    publisher: "SGLang project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.sglang.io/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: hf-tgi-docs
+    title: "Text Generation Inference documentation"
+    publisher: "Hugging Face"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://huggingface.co/docs/text-generation-inference/index
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: nvidia-tensorrt-llm-docs
+    title: "TensorRT-LLM overview"
+    publisher: "NVIDIA"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nvidia.github.io/TensorRT-LLM/overview.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: nvidia-triton-docs
+    title: "Triton Inference Server user guide"
+    publisher: "NVIDIA"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/index.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: llama-cpp-server-readme
+    title: "llama.cpp server README"
+    publisher: "ggml-org"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: onnxruntime-genai-docs
+    title: "ONNX Runtime generate() API"
+    publisher: "Microsoft / ONNX Runtime"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://onnxruntime.ai/docs/genai/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: ollama-repo
+    title: "Ollama repository"
+    publisher: "Ollama"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/ollama/ollama
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: torchvision-v0-17-release
+    title: "torchvision v0.17.0 release notes"
+    publisher: "PyTorch"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://github.com/pytorch/vision/releases/tag/v0.17.0
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: numpy-docs
+    title: "NumPy documentation"
+    publisher: "NumPy"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://numpy.org/doc/stable/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-common-crawlers
+    title: "Google common crawlers"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-extended-docs
+    title: "Google-Extended"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.google.com/crawling/docs/google-extended
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-title-link-docs
+    title: "Influencing title links in Google Search"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.google.com/search/docs/appearance/title-link
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-spam-policies
+    title: "Spam policies for Google web search"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.google.com/search/docs/essentials/spam-policies
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-ai-features-guide
+    title: "AI features and your website"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-business-profile-guidelines
+    title: "Guidelines for representing your business on Google"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://support.google.com/business/answer/3038177
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-local-ranking
+    title: "Tips to improve your local ranking on Google"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://support.google.com/business/answer/7091
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: google-maps-contribution-policy
+    title: "Maps user-generated content policy: fake engagement"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://support.google.com/contributionpolicy/answer/7400114
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: openai-crawlers
+    title: "Overview of OpenAI crawlers"
+    publisher: "OpenAI"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developers.openai.com/api/docs/bots
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: encode-atac-seq-standards
+    title: "ENCODE ATAC-seq data standards"
+    publisher: "ENCODE Consortium"
+    type: professional_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://www.encodeproject.org/atac-seq/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: encode-tf-chip-seq-standards
+    title: "ENCODE TF ChIP-seq data standards"
+    publisher: "ENCODE Consortium"
+    type: professional_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://www.encodeproject.org/chip-seq/transcription_factor/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: fastqc-docs
+    title: "FastQC help: duplicate sequences module"
+    publisher: "Babraham Bioinformatics"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/8%20Duplicate%20Sequences.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: osca-quality-control
+    title: "OSCA: Quality control"
+    publisher: "Bioconductor"
+    type: professional_guidance
+    evidence: E2
+    domains: [engineering]
+    url: https://bioconductor.org/books/release/scrapbook/quality-control.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: gatk-mutect2-docs
+    title: "GATK Mutect2 documentation"
+    publisher: "Broad Institute"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://gatk.broadinstitute.org/hc/en-us/articles/360037593851-Mutect2
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: deseq2-vignette
+    title: "DESeq2 vignette (1.54.2)"
+    publisher: "Bioconductor"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: dada2-tutorial
+    title: "DADA2 pipeline tutorial (1.16)"
+    publisher: "DADA2 project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://benjjneb.github.io/dada2/tutorial.html
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: martin-principles-of-ood
+    title: "The Principles of OOD"
+    publisher: "Robert C. Martin"
+    type: practitioner_guidance
+    evidence: E2
+    domains: [software-design, clean-code]
+    url: https://web.archive.org/web/2023/http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod
+    redistribution: link_only
+    caveat: "Practitioner heuristics summarised by their author; not empirical evidence and easy to over-apply."
+  - id: fowler-yagni
+    title: "Yagni"
+    publisher: "Martin Fowler"
+    type: practitioner_guidance
+    evidence: E2
+    domains: [software-design, simplicity]
+    url: https://martinfowler.com/bliki/Yagni.html
+    redistribution: link_only
+    caveat: "Applies to presumptive features, explicitly not to effort that makes software easier to change."
+  - id: fowler-beck-design-rules
+    title: "Beck Design Rules"
+    publisher: "Martin Fowler"
+    type: practitioner_guidance
+    evidence: E2
+    domains: [software-design, simplicity, clean-code]
+    url: https://martinfowler.com/bliki/BeckDesignRules.html
+    redistribution: link_only
+    caveat: "Secondary summary of Kent Beck's simple design rules; priority order is a heuristic."
+  - id: metz-wrong-abstraction
+    title: "The Wrong Abstraction"
+    publisher: "Sandi Metz"
+    type: practitioner_guidance
+    evidence: E2
+    domains: [software-design, refactoring]
+    url: https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
+    redistribution: link_only
+    caveat: "Opinion essay from practitioner experience; not empirical research."
+  - id: lieberherr-law-of-demeter
+    title: "Law of Demeter: general formulation"
+    publisher: "Northeastern University (Karl Lieberherr, Demeter project)"
+    type: academic_reference
+    evidence: E2
+    domains: [software-design]
+    url: https://www2.ccs.neu.edu/research/demeter/demeter-method/LawOfDemeter/general-formulation.html
+    redistribution: link_only
+    caveat: "Research-group page; the definition of closely related units is intentionally left open."
+  - id: mitre-cwe
+    title: "Common Weakness Enumeration (CWE)"
+    publisher: "MITRE"
+    type: knowledge_base
+    evidence: E2
+    domains: [security, correctness]
+    url: https://cwe.mitre.org/
+    redistribution: link_only
+    caveat: "Taxonomy of weakness types; does not by itself prescribe controls for a given system."
+  - id: cppreference
+    title: "cppreference.com C and C++ reference"
+    publisher: "cppreference.com community"
+    type: knowledge_base
+    evidence: E2
+    domains: [cpp, c, programming-languages]
+    url: https://en.cppreference.com/
+    redistribution: link_only
+    caveat: "Community-maintained reference, not the normative ISO standard; confirm edge cases against WG21/WG14 texts."
+  - id: aws-builders-library-timeouts-retries
+    title: "Timeouts, retries, and backoff with jitter"
+    publisher: "Amazon Web Services (Amazon Builders' Library)"
+    type: production_practice
+    evidence: E2
+    domains: [reliability, distributed-systems]
+    url: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+    redistribution: link_only
+    caveat: "Practitioner account of one operator's practice; the URL now redirects to builder.aws.com and should be re-checked for stability."
+  - id: azure-circuit-breaker-pattern
+    title: "Circuit Breaker pattern (Azure Architecture Center)"
+    publisher: "Microsoft"
+    type: engineering_guidance
+    evidence: E2
+    domains: [reliability, cloud, architecture]
+    url: https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker
+    redistribution: link_only
+    caveat: "Vendor pattern guidance written for Azure workloads; the pattern is general but implementation advice is platform-flavoured."
+  - id: oss-fuzz-docs
+    title: "OSS-Fuzz documentation"
+    publisher: "Google / OpenSSF"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [security, testing, fuzzing]
+    url: https://google.github.io/oss-fuzz/
+    redistribution: link_only
+    caveat: "Documents a specific continuous-fuzzing service for open-source projects; closed-source projects need ClusterFuzzLite or other engines."
+  - id: pact-docs
+    title: "Pact documentation (contract testing)"
+    publisher: "Pact Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [testing, api, integration]
+    url: https://docs.pact.io/
+    redistribution: link_only
+    caveat: "Tool-specific documentation for consumer-driven contract testing; other approaches (schema compatibility checks) may fit better for unknown consumers."
+  - id: pitest-docs
+    title: "PIT mutation testing"
+    publisher: "PIT project (Henry Coles)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [testing, java, quality]
+    url: https://pitest.org/
+    redistribution: link_only
+    caveat: "JVM-specific tool documentation; used here for the general explanation of mutation testing versus line coverage."
+  - id: cwe-top25-2026
+    title: "2026 CWE Top 25 Most Dangerous Software Weaknesses"
+    publisher: "MITRE"
+    type: knowledge_base
+    evidence: E2
+    domains: [security, application-security]
+    url: https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html
+    redistribution: link_only
+    caveat: "Ranking derived from a CVE dataset and, from 2026, exploit-related metrics; a prevalence ranking is not a complete list of weaknesses to prevent."
+  - id: cisa-secure-by-design
+    title: "Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software"
+    publisher: "CISA and international partner agencies"
+    type: government_guidance
+    evidence: E2
+    domains: [security, software-lifecycle]
+    url: https://www.cisa.gov/resources-tools/resources/secure-by-design
+    redistribution: link_only
+    caveat: "Voluntary joint guidance (revision dated 25 October 2023) aimed at software manufacturers; not a regulation."
+  - id: nist-sp-800-207
+    title: "NIST SP 800-207 Zero Trust Architecture"
+    publisher: "NIST"
+    type: government_framework
+    evidence: E2
+    domains: [security, architecture]
+    url: https://csrc.nist.gov/pubs/sp/800/207/final
+    redistribution: link_only
+    caveat: "Published August 2020; describes architecture concepts and deployment models, not a product or conformance test."
+  - id: nist-ssdf-1-2-draft
+    title: "NIST SP 800-218 Rev. 1 (Initial Public Draft) SSDF Version 1.2"
+    publisher: "NIST"
+    type: government_framework
+    evidence: E2
+    domains: [security, software-lifecycle, supply-chain]
+    url: https://csrc.nist.gov/pubs/sp/800/218/r1/ipd
+    redistribution: link_only
+    caveat: "Draft published 17 December 2025, comments closed 30 January 2026; SP 800-218 v1.1 remains the final version until NIST publishes a final revision."
+  - id: owasp-cs-threat-modeling
+    title: "OWASP Threat Modeling Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Process guidance; depth and method must be adapted to the system's risk."
+  - id: owasp-cs-attack-surface
+    title: "OWASP Attack Surface Analysis Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Attack_Surface_Analysis_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Focuses on external application attack surface; insider and operator attack paths need separate analysis."
+  - id: owasp-cs-secure-product-design
+    title: "OWASP Secure Product Design Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, architecture]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Secure_Product_Design_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "High-level principles; does not define verifiable requirements."
+  - id: owasp-cs-authentication
+    title: "OWASP Authentication Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, identity]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Community guidance; authenticator assurance levels come from NIST SP 800-63-4 or local policy."
+  - id: owasp-cs-authorization
+    title: "OWASP Authorization Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, identity]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Model-agnostic guidance; the authorization model itself must come from the domain."
+  - id: owasp-cs-session-management
+    title: "OWASP Session Management Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, identity]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Written for web sessions; token-based and native-app sessions need platform-specific checks."
+  - id: owasp-cs-secrets-management
+    title: "OWASP Secrets Management Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Tool-neutral guidance; rotation and availability designs depend on the chosen secret store."
+  - id: owasp-cs-cryptographic-storage
+    title: "OWASP Cryptographic Storage Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, cryptography]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Algorithm recommendations age; confirm against current NIST or national guidance."
+  - id: owasp-cs-input-validation
+    title: "OWASP Input Validation Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Validation reduces but does not replace parameterization, encoding and authorization."
+  - id: owasp-cs-sql-injection
+    title: "OWASP SQL Injection Prevention Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security, databases]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Driver- and ORM-specific APIs must be checked for their actual binding behaviour."
+  - id: owasp-cs-os-command-injection
+    title: "OWASP OS Command Injection Defense Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Shell semantics differ between operating systems; examples are illustrative."
+  - id: owasp-cs-ldap-injection
+    title: "OWASP LDAP Injection Prevention Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security, identity]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/LDAP_Injection_Prevention_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Escaping rules differ for distinguished names and search filters; use the directory library's encoder."
+  - id: owasp-cs-deserialization
+    title: "OWASP Deserialization Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Language sections vary in currency; confirm against current runtime documentation."
+  - id: owasp-cs-ssrf
+    title: "OWASP Server-Side Request Forgery Prevention Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security, cloud]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Network-layer controls depend on the hosting platform."
+  - id: owasp-cs-csrf
+    title: "OWASP Cross-Site Request Forgery Prevention Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security, web]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Browser behaviour (SameSite defaults, Fetch Metadata support) changes; confirm against target browsers and framework versions."
+  - id: owasp-cs-xss
+    title: "OWASP Cross Site Scripting Prevention Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security, web]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Framework-specific escape hatches change between framework versions."
+  - id: owasp-cs-logging
+    title: "OWASP Logging Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, observability]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Event selection must be adapted to the application's threats and applicable retention law."
+  - id: owasp-cs-error-handling
+    title: "OWASP Error Handling Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, application-security]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Examples use HTTP APIs; non-HTTP interfaces need equivalent separation of caller and log detail."
+  - id: owasp-cs-denial-of-service
+    title: "OWASP Denial of Service Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, reliability]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Methodology-level guidance; capacity numbers must come from measurement."
+  - id: owasp-cs-rest
+    title: "OWASP REST Security Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, api]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Specific to REST over HTTP; GraphQL and gRPC need their own checks."
+  - id: owasp-cs-supply-chain
+    title: "OWASP Software Supply Chain Security Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, supply-chain]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Software_Supply_Chain_Security_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Developer-oriented overview; build integrity levels are defined by SLSA."
+  - id: owasp-cs-docker
+    title: "OWASP Docker Security Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, containers]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Docker-specific flags; other runtimes need equivalent controls."
+  - id: owasp-cs-kubernetes
+    title: "OWASP Kubernetes Security Cheat Sheet"
+    publisher: "OWASP Foundation"
+    type: security_guidance
+    evidence: E2
+    domains: [security, containers, kubernetes]
+    url: https://cheatsheetseries.owasp.org/cheatsheets/Kubernetes_Security_Cheat_Sheet.html
+    redistribution: link_only
+    caveat: "Kubernetes features and defaults change per minor release; confirm against the cluster version."
+  - id: edpb-guidelines
+    title: "EDPB guidelines, recommendations and best practices"
+    publisher: "European Data Protection Board"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [privacy, data-protection]
+    url: https://www.edpb.europa.eu/our-work-tools/general-guidance/guidelines-recommendations-best-practices_en
+    redistribution: link_only
+    caveat: "Regulator guidance interpreting GDPR, not law; some items are consultation versions, so check adoption status per guideline."
+  - id: eu-scc-decision-2021-914
+    title: "Commission Implementing Decision (EU) 2021/914 on standard contractual clauses for transfers to third countries"
+    publisher: "European Commission"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection, international-transfers]
+    url: https://eur-lex.europa.eu/eli/dec_impl/2021/914/oj
+    redistribution: link_only
+    caveat: "Shown as in force on EUR-Lex; the clauses still require a transfer impact assessment and do not cover UK restricted transfers alone."
+  - id: uk-gdpr
+    title: "UK General Data Protection Regulation (retained Regulation (EU) 2016/679)"
+    publisher: "The National Archives (legislation.gov.uk)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection]
+    url: https://www.legislation.gov.uk/eur/2016/679/contents
+    redistribution: link_only
+    caveat: "Site returned 503 on 2027-01-02; confirm the current consolidated text and outstanding amendments before relying on it."
+  - id: uk-dpa-2018
+    title: "Data Protection Act 2018"
+    publisher: "The National Archives (legislation.gov.uk)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection]
+    url: https://www.legislation.gov.uk/ukpga/2018/12/contents
+    redistribution: link_only
+    caveat: "Site returned 503 on 2027-01-02; consolidated text may lag recent amendments."
+  - id: uk-duaa-2025
+    title: "Data (Use and Access) Act 2025"
+    publisher: "The National Archives (legislation.gov.uk)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection, data-sharing]
+    url: https://www.legislation.gov.uk/ukpga/2025/18/contents
+    redistribution: link_only
+    caveat: "Commenced in stages by regulations; check provision-level commencement. Site returned 503 on 2027-01-02."
+  - id: dsit-duaa-commencement
+    title: "Data Use and Access Act 2025: plans for commencement"
+    publisher: "Department for Science, Innovation and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [privacy, data-protection]
+    url: https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement
+    redistribution: link_only
+    caveat: "Government summary of commencement regulations, not the regulations themselves; not a complete provision list."
+  - id: dsit-duaa-factsheet-uk-gdpr
+    title: "Data (Use and Access) Act factsheet: UK GDPR and DPA"
+    publisher: "Department for Science, Innovation and Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [privacy, data-protection]
+    url: https://www.gov.uk/government/publications/data-use-and-access-act-2025-factsheets/data-use-and-access-act-factsheet-uk-gdpr-and-dpa
+    redistribution: link_only
+    caveat: "Self-described reference summary published June 2025, not regulatory guidance or legal text."
+  - id: ico-international-transfers-guidance
+    title: "ICO guidance: International transfers"
+    publisher: "Information Commissioner's Office"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [privacy, data-protection, international-transfers]
+    url: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/
+    redistribution: link_only
+    caveat: "Regulator guidance, not law; the regulator became the Information Commission from 30 Sep 2026 per DSIT."
+  - id: ico-data-protection-complaints-guidance
+    title: "ICO guidance: How to deal with data protection complaints"
+    publisher: "Information Commissioner's Office"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [privacy, data-protection, customer-operations]
+    url: https://ico.org.uk/for-organisations/how-to-deal-with-data-protection-complaints/
+    redistribution: link_only
+    caveat: "Regulator guidance on the DUAA complaints duty; confirm commencement in legislation."
+  - id: india-dpdp-act-2023
+    title: "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
+    publisher: "Government of India, Ministry of Law and Justice (Gazette of India)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, security, legal]
+    url: https://egazette.gov.in/WriteReadData/2023/248045.pdf
+    redistribution: link_only
+    caveat: "Enacted text as published 11 Aug 2023; commencement is phased by G.S.R. 843(E)."
+  - id: india-dpdp-commencement-gsr-843e
+    title: "G.S.R. 843(E): DPDP Act commencement notification"
+    publisher: "Ministry of Electronics and Information Technology (Gazette of India)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, security, legal]
+    url: https://egazette.gov.in/WriteReadData/2025/267647.pdf
+    redistribution: link_only
+    caveat: "Sets staged commencement dates relative to 13 Nov 2025; computed calendar dates should be confirmed."
+  - id: india-dpb-establishment-gsr-844e
+    title: "G.S.R. 844(E): Establishment of the Data Protection Board of India"
+    publisher: "Ministry of Electronics and Information Technology (Gazette of India)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, security, legal]
+    url: https://egazette.gov.in/WriteReadData/2025/267648.pdf
+    redistribution: link_only
+    caveat: "Establishes the Board; does not show member appointments."
+  - id: india-dpdp-rules-2025
+    title: "Digital Personal Data Protection Rules, 2025 (G.S.R. 846(E))"
+    publisher: "Ministry of Electronics and Information Technology (Gazette of India)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, security, legal]
+    url: https://egazette.gov.in/WriteReadData/2025/267650.pdf
+    redistribution: link_only
+    caveat: "Bilingual gazette copy; most rules commence 18 months after publication."
+  - id: pib-dpdp-rules-2025
+    title: "PIB release: DPDP Rules 2025 notified"
+    publisher: "Press Information Bureau, Government of India"
+    type: government_guidance
+    evidence: E2
+    domains: [privacy, security, legal]
+    url: https://pib.gov.in/PressReleasePage.aspx?PRID=2190014
+    redistribution: link_only
+    caveat: "Non-binding summary; rely on the gazette text."
+  - id: cert-in-directions-2022
+    title: "CERT-In Directions under sub-section (6) of section 70B of the IT Act, 2000 (28 Apr 2022)"
+    publisher: "CERT-In, Ministry of Electronics and Information Technology"
+    type: regulatory_information
+    evidence: E1
+    domains: [privacy, security, legal]
+    url: https://www.cert-in.org.in/PDF/CERT-In_Directions_70B_28.04.2022.pdf
+    redistribution: link_only
+    caveat: "Binding directions; penalty described under s.70B(7)."
+  - id: cert-in-directions-extension-2022
+    title: "CERT-In: Extension of timelines for MSMEs and validation requirements (27 Jun 2022)"
+    publisher: "CERT-In, Ministry of Electronics and Information Technology"
+    type: regulatory_information
+    evidence: E1
+    domains: [privacy, security, legal]
+    url: https://www.cert-in.org.in/PDF/CERT-In_directions_extension_MSMEs_and_validation_27.06.2022.pdf
+    redistribution: link_only
+    caveat: "Extension to 25 Sep 2022 only for MSMEs and items (v)(a),(f)."
+  - id: cert-in-directions-faq-2022
+    title: "FAQs on Cyber Security Directions of 28 April 2022"
+    publisher: "CERT-In, Ministry of Electronics and Information Technology"
+    type: government_guidance
+    evidence: E2
+    domains: [privacy, security, legal]
+    url: https://www.cert-in.org.in/PDF/FAQs_on_CyberSecurityDirections_May2022.pdf
+    redistribution: link_only
+    caveat: "Explanatory and non-binding; Q35 on log location is in tension with the direction text."
+  - id: ccpa-statute
+    title: "California Consumer Privacy Act of 2018 (Civ. Code 1798.100-1798.199.100), as amended"
+    publisher: "California Legislative Information"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection]
+    url: https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?division=3.&part=4.&lawCode=CIV&title=1.81.5
+    redistribution: link_only
+    caveat: "Statute text is amended frequently; check section history and pair with CalPrivacy regulations."
+  - id: ccpa-regulations
+    title: "CCPA Regulations (Cal. Code Regs. tit. 11, div. 6), current"
+    publisher: "California Privacy Protection Agency (CalPrivacy)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection, security]
+    url: https://cppa.ca.gov/regulations/
+    redistribution: link_only
+    caveat: "Subordinate regulations with phased compliance dates; proposed amendments on the same page are not in effect."
+  - id: cppa-ccpa-updates-2025-package
+    title: "CCPA Updates, Cybersecurity Audits, Risk Assessments, ADMT and Insurance Regulations - rulemaking record"
+    publisher: "California Privacy Protection Agency"
+    type: regulatory_information
+    evidence: E1
+    domains: [privacy, security, ai-governance]
+    url: https://cppa.ca.gov/regulations/ccpa_updates.html
+    redistribution: link_only
+    caveat: "Rulemaking record; binding text is the approved regulation as codified."
+  - id: ccpa-monetary-thresholds
+    title: "Updated Monetary Thresholds in CCPA (effective 2027-01-01)"
+    publisher: "California Privacy Protection Agency"
+    type: regulatory_information
+    evidence: E1
+    domains: [privacy]
+    url: https://cppa.ca.gov/regulations/cpi_adjustment.html
+    redistribution: link_only
+    caveat: "Thresholds are CPI-adjusted every odd-numbered year; recheck after each adjustment."
+  - id: cppa-oops-proposed-regulations
+    title: "Proposed Opt-out Preference Signals (OOPS) regulations"
+    publisher: "California Privacy Protection Agency"
+    type: regulatory_information
+    evidence: E1
+    domains: [privacy, web]
+    url: https://cppa.ca.gov/regulations/oops.html
+    redistribution: link_only
+    caveat: "Proposed rules in formal comment period; not in effect."
+  - id: hipaa-45-cfr-164
+    title: "45 CFR Part 164 - Security and Privacy (current eCFR)"
+    publisher: "US Office of the Federal Register / HHS"
+    type: legislation
+    evidence: E1
+    domains: [privacy, security, healthcare]
+    url: https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164
+    redistribution: link_only
+    caveat: "eCFR is an editorial compilation; the Federal Register and official CFR are authoritative, and pending amendments are only cross-referenced."
+  - id: hhs-hipaa-security-nprm-2025
+    title: "HIPAA Security Rule To Strengthen the Cybersecurity of Electronic Protected Health Information (NPRM)"
+    publisher: "US Department of Health and Human Services, Federal Register"
+    type: regulatory_information
+    evidence: E1
+    domains: [security, healthcare]
+    url: https://www.federalregister.gov/documents/2025/01/06/2024-30983/hipaa-security-rule-to-strengthen-the-cybersecurity-of-electronic-protected-health-information
+    redistribution: link_only
+    caveat: "Proposed rule only; not in effect as of 2027-01-02."
+  - id: hhs-hipaa-privacy-rule-2026-final
+    title: "HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens (final rule)"
+    publisher: "US Department of Health and Human Services, Federal Register"
+    type: legislation
+    evidence: E1
+    domains: [privacy, healthcare]
+    url: https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce
+    redistribution: link_only
+    caveat: "Effective 2027-01-19; compliance date and provision-level changes need review."
+  - id: eu-ai-act-regulation
+    title: "Regulation (EU) 2024/1689 (Artificial Intelligence Act)"
+    publisher: "European Union (EUR-Lex)"
+    type: legislation
+    evidence: E1
+    domains: [ai-governance, product-safety, fundamental-rights]
+    url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
+    redistribution: link_only
+    caveat: "Amended by the 2026 AI Omnibus; use the consolidated version and Commission guidelines."
+  - id: eu-ai-omnibus-regulation
+    title: "Digital Omnibus on AI - regulation amending Regulation (EU) 2024/1689 (OJ L 2026/1744)"
+    publisher: "European Union (EUR-Lex)"
+    type: legislation
+    evidence: E1
+    domains: [ai-governance]
+    url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744
+    redistribution: link_only
+    caveat: "Identified via Commission pages; EUR-Lex text itself was not fetched in this review."
+  - id: eu-ai-act-service-desk
+    title: "AI Act Service Desk / Single Information Platform (consolidated text, timeline, FAQs)"
+    publisher: "European Commission"
+    type: government_guidance
+    evidence: E2
+    domains: [ai-governance]
+    url: https://ai-act-service-desk.ec.europa.eu/en
+    redistribution: link_only
+    caveat: "Official Commission presentation of the consolidated text; summaries are stated to be non-binding."
+  - id: eu-accessibility-act-directive
+    title: "Directive (EU) 2019/882 on accessibility requirements for products and services (European Accessibility Act)"
+    publisher: "European Union (EUR-Lex)"
+    type: legislation
+    evidence: E1
+    domains: [accessibility, product-compliance]
+    url: https://eur-lex.europa.eu/eli/dir/2019/882/oj/eng
+    redistribution: link_only
+    caveat: "Directive applies through national transposing laws, which differ in detail; EUR-Lex could not be fetched in this review."
+  - id: accessibleeu-eaa-news
+    title: "AccessibleEU: The European Accessibility Act comes into effect in June 2025"
+    publisher: "AccessibleEU (European Commission)"
+    type: government_guidance
+    evidence: E2
+    domains: [accessibility]
+    url: https://accessible-eu-centre.ec.europa.eu/content-corner/news/eaa-comes-effect-june-2025-are-you-ready-2025-01-31_en
+    redistribution: link_only
+    caveat: "Explanatory news item, not the legal text."
+  - id: etsi-en-301-549
+    title: "ETSI EN 301 549 Accessibility requirements for ICT products and services"
+    publisher: "ETSI / CEN / CENELEC"
+    type: international_standard
+    evidence: E1
+    domains: [accessibility]
+    url: https://www.etsi.org/deliver/etsi_en/301500_301599/301549/
+    redistribution: link_only
+    caveat: "European standard, voluntary unless referenced by law; confirm which version is harmonised for a given directive."
+  - id: ada-title-ii-web-rule
+    title: "28 CFR 35.200 - ADA Title II requirements for web and mobile accessibility"
+    publisher: "US Department of Justice / eCFR"
+    type: legislation
+    evidence: E1
+    domains: [accessibility, public-sector]
+    url: https://www.ecfr.gov/current/title-28/chapter-I/part-35/subpart-H/section-35.200
+    redistribution: link_only
+    caveat: "Compliance dates were extended by a 2026 interim final rule open for comment; recheck for further changes."
+  - id: section-508-revised-standards
+    title: "Revised Section 508 Standards and Section 255 Guidelines (36 CFR 1194)"
+    publisher: "US Access Board"
+    type: legislation
+    evidence: E1
+    domains: [accessibility, public-sector]
+    url: https://www.access-board.gov/ict/
+    redistribution: link_only
+    caveat: "References WCAG 2.0, not later versions; agencies may set additional policy."
+  - id: india-rpwd-act-2016
+    title: "Rights of Persons with Disabilities Act, 2016 and Rules"
+    publisher: "Department of Empowerment of Persons with Disabilities, Government of India"
+    type: legislation
+    evidence: E1
+    domains: [accessibility, disability-rights]
+    url: https://depwd.gov.in/en/acts/
+    redistribution: link_only
+    caveat: "Accessibility standards are set by rules under s.40 that have been amended; verify the current Rule 15 text."
+  - id: india-gigw-3
+    title: "Guidelines for Indian Government Websites and Apps (GIGW) 3.0"
+    publisher: "National Informatics Centre, MeitY"
+    type: government_guidance
+    evidence: E2
+    domains: [accessibility, web, public-sector]
+    url: https://guidelines.india.gov.in/
+    redistribution: link_only
+    caveat: "Mandatory for government departments via office procedure, not statute; binds vendors through contract."
+  - id: wcag21
+    title: "Web Content Accessibility Guidelines 2.1"
+    publisher: "W3C"
+    type: web_standard
+    evidence: E1
+    domains: [accessibility, web]
+    url: https://www.w3.org/TR/2018/REC-WCAG21-20180605/
+    redistribution: link_only
+    caveat: "Technical standard referenced by laws such as 28 CFR 35.200; not itself law. URL taken from the eCFR incorporation by reference, page not fetched."
+  - id: wcag20
+    title: "Web Content Accessibility Guidelines 2.0"
+    publisher: "W3C"
+    type: web_standard
+    evidence: E1
+    domains: [accessibility, web]
+    url: https://www.w3.org/TR/WCAG20/
+    redistribution: link_only
+    caveat: "Referenced by the Revised 508 Standards; superseded in practice by 2.1/2.2 but still the legal baseline there. Page not fetched in this review."
+  - id: pci-dss-v4-0-1
+    title: "PCI DSS v4.0.1 (PCI SSC Document Library)"
+    publisher: "PCI Security Standards Council"
+    type: industry_standard
+    evidence: E1
+    domains: [security, payments]
+    url: https://www.pcisecuritystandards.org/document_library/
+    redistribution: link_only
+    caveat: "The standard PDF is licence-gated (403 to automated fetch); obligations arise via card brand and acquirer agreements, not PCI SSC."
+  - id: pci-ssc-v4-0-1-announcement
+    title: "Just Published: PCI DSS v4.0.1"
+    publisher: "PCI Security Standards Council"
+    type: industry_guidance
+    evidence: E2
+    domains: [security, payments]
+    url: https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1
+    redistribution: link_only
+    caveat: "Summarises changes and dates; the standard itself is authoritative."
+  - id: pci-ssc-saq-a-2025-update
+    title: "Important Updates Announced for Merchants Validating to SAQ A"
+    publisher: "PCI Security Standards Council"
+    type: industry_guidance
+    evidence: E2
+    domains: [security, payments, e-commerce]
+    url: https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a
+    redistribution: link_only
+    caveat: "Changes SAQ A reporting only; underlying DSS requirements 6.4.3 and 11.6.1 remain."
+  - id: pci-ssc-saq-v4-changes
+    title: "PCI DSS v4: What's New with Self-Assessment Questionnaires"
+    publisher: "PCI Security Standards Council"
+    type: industry_guidance
+    evidence: E2
+    domains: [security, payments]
+    url: https://blog.pcisecuritystandards.org/pci-dss-v4-whats-new-with-self-assessment-questionnaires
+    redistribution: link_only
+    caveat: "Pre-dates the Jan 2025 SAQ A revision that removed 6.4.3/11.6.1 from SAQ A."
+  - id: pci-ssc-ecommerce-guidance
+    title: "New Guidance Coming for E-commerce Security Requirements in PCI DSS v4.x"
+    publisher: "PCI Security Standards Council"
+    type: industry_guidance
+    evidence: E2
+    domains: [security, payments, e-commerce]
+    url: https://blog.pcisecuritystandards.org/new-guidance-coming-for-e-commerce-security-requirements-in-pci-dss-v-4-x
+    redistribution: link_only
+    caveat: "Announcement of guidance on 6.4.3/11.6.1, not the guidance itself."
+  - id: pci-ssc-scoping-guidance
+    title: "PCI DSS Scoping and Segmentation Guidance for Modern Network Architectures (announcement)"
+    publisher: "PCI Security Standards Council"
+    type: industry_guidance
+    evidence: E2
+    domains: [security, payments, networking]
+    url: https://blog.pcisecuritystandards.org/new-information-supplement-pci-dss-scoping-and-segmentation-guidance-for-modern-network-architectures
+    redistribution: link_only
+    caveat: "Information supplement is supplemental and does not replace the standard."
+  - id: aicpa-tsc-2017-rev-2022
+    title: "2017 Trust Services Criteria (With Revised Points of Focus - 2022)"
+    publisher: "AICPA & CIMA (ASEC)"
+    type: industry_standard
+    evidence: E1
+    domains: [security, assurance, privacy]
+    url: https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022
+    redistribution: link_only
+    caveat: "Criteria for attestation engagements; a SOC 2 report is an opinion, not a certification; proposed 2027 revision exposed Nov 2026."
+  - id: aicpa-soc-suite
+    title: "System and Organization Controls: SOC Suite of Services"
+    publisher: "AICPA & CIMA"
+    type: professional_standard_setter
+    evidence: E1
+    domains: [assurance, security]
+    url: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services
+    redistribution: link_only
+    caveat: "Landing page; Type 1/Type 2 definitions live in the paid AICPA SOC 2 guide."
+  - id: aicpa-soc2-2027-exposure-draft
+    title: "AICPA Exposure Drafts: Proposed 2027 SOC 2 Trust Services Criteria and Description Criteria"
+    publisher: "AICPA & CIMA (ASEC)"
+    type: industry_standard
+    evidence: E1
+    domains: [assurance, security]
+    url: https://www.aicpa-cima.com/resources/download/aicpa-exposure-drafts-proposed-2027-soc-2-trust-services-criteria-and-description-criteria
+    redistribution: link_only
+    caveat: "Exposure draft only (Nov 2026); not effective criteria."
+  - id: iso-iec-27001-2022
+    title: "ISO/IEC 27001:2022 Information security management systems - Requirements (IEC Webstore catalogue entry)"
+    publisher: "ISO/IEC JTC 1/SC 27 (via IEC Webstore)"
+    type: international_standard
+    evidence: E1
+    domains: [security, governance]
+    url: https://webstore.iec.ch/en/publication/79694
+    redistribution: link_only
+    caveat: "Catalogue page only; iso.org returned 403; obtain the licensed standard for requirements; Amd 1:2024 applies."
+  - id: iso-iec-27701-2025
+    title: "ISO/IEC 27701:2025 Privacy information management systems - Requirements and guidance (IEC Webstore catalogue entry)"
+    publisher: "ISO/IEC JTC 1/SC 27 (via IEC Webstore)"
+    type: international_standard
+    evidence: E1
+    domains: [privacy, governance]
+    url: https://webstore.iec.ch/en/publication/110123
+    redistribution: link_only
+    caveat: "Catalogue page only; conformity is not legal compliance."
+  - id: bsi-iso-27701-2025-summary
+    title: "ISO/IEC 27701:2025 - Key Changes and Guidance"
+    publisher: "BSI"
+    type: standards_overview
+    evidence: E1
+    domains: [privacy, governance]
+    url: https://fcms.bsigroup.com/en-US/products-and-services/standards-services/iso-iec-27701-key-changes-and-guidance/
+    redistribution: link_only
+    caveat: "Secondary summary by a national standards body and certification body with a commercial interest; not the standard."
+  - id: nist-csf-2
+    title: "The NIST Cybersecurity Framework (CSF) 2.0 (NIST CSWP 29)"
+    publisher: "NIST"
+    type: government_framework
+    evidence: E2
+    domains: [security, governance, risk]
+    url: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final
+    redistribution: link_only
+    caveat: "Voluntary outcomes taxonomy; does not prescribe controls."
+  - id: omb-m-26-05
+    title: "OMB M-26-05 Adopting a Risk-based Approach to Software and Hardware Security"
+    publisher: "US Office of Management and Budget"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [security, supply-chain, procurement]
+    url: https://www.whitehouse.gov/wp-content/uploads/2026/01/M-26-05-Adopting-a-Risk-based-Approach-to-Software-and-Hardware-Security.pdf
+    redistribution: link_only
+    caveat: "Binds US federal agencies, not vendors directly; vendor obligations arise through agency contracts."
+  - id: cisa-secure-software-attestation-form
+    title: "Secure Software Development Attestation Form (archived page)"
+    publisher: "CISA"
+    type: government_guidance
+    evidence: E2
+    domains: [security, supply-chain]
+    url: https://www.cisa.gov/secure-software-attestation-form
+    redistribution: link_only
+    caveat: "Page is archived; government-wide use is optional after OMB M-26-05."
+  - id: w3c-wcag2-overview
+    title: "WCAG 2 Overview"
+    publisher: "W3C WAI"
+    type: web_standard
+    evidence: E1
+    domains: [accessibility, web]
+    url: https://www.w3.org/WAI/standards-guidelines/wcag/
+    redistribution: link_only
+    caveat: "Informative overview; the WCAG Recommendation is normative."
+  - id: w3c-wcag22-iso-40500
+    title: "W3C WCAG 2.2 approved as ISO/IEC 40500:2025 (press release)"
+    publisher: "W3C"
+    type: web_standard
+    evidence: E1
+    domains: [accessibility, web]
+    url: https://www.w3.org/press-releases/2025/wcag22-iso-pas/
+    redistribution: link_only
+    caveat: "ISO/IEC 40500:2025 corresponds to the Oct 2023 WCAG 2.2 text, not the Dec 2024 update."
+  - id: tree-sitter-language-pack
+    title: "tree-sitter-language-pack (grammar inventory sources/language_definitions.json)"
+    publisher: "Kreuzberg, Inc. (xberg-io)"
+    type: public_repository
+    evidence: E2
+    domains: [software-engineering, developer-tooling]
+    url: https://github.com/xberg-io/tree-sitter-language-pack/tree/6d371e749f65d9cc48493cdb8f7bbd70622de055
+    redistribution: link_only
+    caveat: "Fast-moving pack; grammar set, revisions and per-grammar licences change between commits, so cite the pinned SHA."
+  - id: github-linguist-languages
+    title: "GitHub Linguist languages.yml"
+    publisher: "GitHub"
+    type: public_repository
+    evidence: E2
+    domains: [software-engineering, developer-tooling]
+    url: https://github.com/github-linguist/linguist/blob/ebda35ed17a8c60935e25f0a9845507b1417e479/lib/linguist/languages.yml
+    redistribution: link_only
+    caveat: "Extension and filename lists serve GitHub's language detection and include ambiguous extensions shared by several languages."
+  - id: mdn-javascript
+    title: "MDN JavaScript documentation"
+    publisher: "Mozilla"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.mozilla.org/en-US/docs/Web/JavaScript
+    redistribution: link_only
+    caveat: "Community-maintained reference; the normative specification is ECMA-262."
+  - id: mdn-css
+    title: "MDN CSS documentation"
+    publisher: "Mozilla"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS
+    redistribution: link_only
+    caveat: "Reference documentation; normative definitions are in W3C CSS specifications."
+  - id: whatwg-html
+    title: "HTML Living Standard"
+    publisher: "WHATWG"
+    type: web_standard
+    evidence: E1
+    domains: [engineering]
+    url: https://html.spec.whatwg.org/multipage/
+    redistribution: link_only
+    caveat: "Living standard that changes continuously; browser support varies."
+  - id: typescript-handbook
+    title: "TypeScript documentation"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.typescriptlang.org/docs/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: csharp-guide
+    title: "C# guide"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/csharp/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: fsharp-docs
+    title: "F# documentation"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/dotnet/fsharp/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: swift-docs
+    title: "Swift documentation"
+    publisher: "Swift project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.swift.org/documentation/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: apple-objc-guide
+    title: "Programming with Objective-C"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ProgrammingWithObjectiveC/Introduction/Introduction.html
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: ruby-docs
+    title: "Ruby documentation"
+    publisher: "Ruby project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.ruby-lang.org/en/documentation/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: php-manual
+    title: "PHP manual"
+    publisher: "The PHP Group"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.php.net/manual/en/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: perldoc
+    title: "Perl documentation"
+    publisher: "Perl project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://perldoc.perl.org/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: lua-docs
+    title: "Lua documentation"
+    publisher: "Lua.org, PUC-Rio"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.lua.org/docs.html
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: dart-docs
+    title: "Dart documentation"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://dart.dev/docs
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: elixir-docs
+    title: "Elixir documentation"
+    publisher: "Elixir team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://hexdocs.pm/elixir/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: erlang-docs
+    title: "Erlang/OTP documentation"
+    publisher: "Erlang/OTP team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.erlang.org/docs
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: haskell-docs
+    title: "Haskell documentation"
+    publisher: "haskell.org"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.haskell.org/documentation/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: ocaml-docs
+    title: "OCaml documentation"
+    publisher: "OCaml.org"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://ocaml.org/docs
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: clojure-reference
+    title: "Clojure reference"
+    publisher: "Clojure core team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://clojure.org/reference/reader
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: groovy-docs
+    title: "Apache Groovy documentation"
+    publisher: "Apache Software Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://groovy-lang.org/documentation.html
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: scala-docs
+    title: "Scala documentation"
+    publisher: "Scala Center / EPFL"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.scala-lang.org/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: zig-docs
+    title: "Zig language reference"
+    publisher: "Zig Software Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://ziglang.org/documentation/master/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: nim-docs
+    title: "Nim documentation"
+    publisher: "Nim project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nim-lang.org/documentation.html
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: crystal-reference
+    title: "Crystal language reference"
+    publisher: "Crystal project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://crystal-lang.org/reference/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: dlang-spec
+    title: "D language specification"
+    publisher: "D Language Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://dlang.org/spec/spec.html
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: julia-docs
+    title: "Julia documentation"
+    publisher: "Julia project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.julialang.org/en/v1/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: zsh-docs
+    title: "Zsh documentation"
+    publisher: "Zsh project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://zsh.sourceforge.io/Doc/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: fish-docs
+    title: "fish shell documentation"
+    publisher: "fish-shell project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://fishshell.com/docs/current/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: powershell-docs
+    title: "PowerShell documentation"
+    publisher: "Microsoft"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://learn.microsoft.com/en-us/powershell/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: gawk-manual
+    title: "GAWK: Effective AWK Programming"
+    publisher: "Free Software Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.gnu.org/software/gawk/manual/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: tcl-manual
+    title: "Tcl/Tk manual pages"
+    publisher: "Tcl Core Team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.tcl-lang.org/man/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: sass-docs
+    title: "Sass documentation"
+    publisher: "Sass team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://sass-lang.com/documentation/
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: vue-guide
+    title: "Vue.js guide"
+    publisher: "Vue team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://vuejs.org/guide/introduction.html
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: svelte-docs
+    title: "Svelte documentation"
+    publisher: "Svelte team"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://svelte.dev/docs
+    redistribution: link_only
+    caveat: "Official language documentation; version-specific behaviour must be checked against the version in use."
+  - id: yaml-spec-1-2-2
+    title: "YAML Ain't Markup Language revision 1.2.2"
+    publisher: "YAML Language Development Team"
+    type: open_specification
+    evidence: E1
+    domains: [configuration, data-formats]
+    url: https://yaml.org/spec/1.2.2/
+    redistribution: link_only
+    caveat: "Many widely used parsers still implement YAML 1.1 resolution rules, so behaviour differs from this specification."
+  - id: rfc-8259-json
+    title: "RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format"
+    publisher: "IETF"
+    type: open_specification
+    evidence: E1
+    domains: [data-formats, api]
+    url: https://www.rfc-editor.org/rfc/rfc8259
+    redistribution: link_only
+    caveat: "Leaves duplicate names and number precision partly to implementations; consult I-JSON (RFC 7493) for interoperability limits."
+  - id: toml-spec
+    title: "TOML specification (v1.0.0 and v1.1.0)"
+    publisher: "TOML project"
+    type: open_specification
+    evidence: E1
+    domains: [configuration]
+    url: https://toml.io/en/v1.1.0
+    redistribution: link_only
+    caveat: "Parsers may implement 1.0.0 rather than 1.1.0; check the library's declared version."
+  - id: w3c-xml-1-0
+    title: "Extensible Markup Language (XML) 1.0 (Fifth Edition)"
+    publisher: "W3C"
+    type: web_standard
+    evidence: E1
+    domains: [data-formats, security]
+    url: https://www.w3.org/TR/xml/
+    redistribution: link_only
+    caveat: "Defines the format, not secure parser configuration; XXE and entity-expansion defences are parser-specific."
+  - id: graphql-spec
+    title: "GraphQL Specification"
+    publisher: "GraphQL Foundation"
+    type: open_specification
+    evidence: E1
+    domains: [api]
+    url: https://spec.graphql.org/
+    redistribution: link_only
+    caveat: "Several editions are published; server and client libraries may lag the newest edition."
+  - id: json-schema-spec
+    title: "JSON Schema Specification (Draft 2020-12)"
+    publisher: "JSON Schema organisation"
+    type: open_specification
+    evidence: E1
+    domains: [api, data-formats]
+    url: https://json-schema.org/specification
+    redistribution: link_only
+    caveat: "Validators differ in draft support and in whether format is asserted."
+  - id: smt-lib-standard
+    title: "The SMT-LIB Standard (Versions 2.6 and 2.7)"
+    publisher: "SMT-LIB initiative"
+    type: open_specification
+    evidence: E1
+    domains: [formal-methods]
+    url: https://smt-lib.org/language.shtml
+    redistribution: link_only
+    caveat: "Solver support for the newest version and for non-standard extensions varies."
+  - id: rocq-prover-docs
+    title: "Rocq Prover documentation"
+    publisher: "Rocq team (Inria and contributors)"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [formal-methods]
+    url: https://rocq-prover.org/docs
+    redistribution: link_only
+    caveat: "The prover was renamed from Coq; older material and tools use Coq names."
+  - id: lean-docs
+    title: "Lean documentation"
+    publisher: "Lean FRO"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [formal-methods]
+    url: https://lean-lang.org/documentation/
+    redistribution: link_only
+    caveat: "Fast release cadence; check documentation against the pinned toolchain."
+  - id: ieee-1800-systemverilog
+    title: "IEEE 1800-2023 SystemVerilog standard (landing page)"
+    publisher: "IEEE Standards Association"
+    type: international_standard
+    evidence: E1
+    domains: [hardware]
+    url: https://standards.ieee.org/ieee/1800/7743/
+    redistribution: link_only
+    caveat: "Standard text is access-controlled; tool support for each feature varies."
+  - id: ieee-1076-vhdl
+    title: "IEEE 1076-2019 VHDL standard (landing page)"
+    publisher: "IEEE Standards Association"
+    type: international_standard
+    evidence: E1
+    domains: [hardware]
+    url: https://standards.ieee.org/ieee/1076/5179/
+    redistribution: link_only
+    caveat: "Standard text is access-controlled; simulator and synthesis support for VHDL-2019 features varies."
+  - id: opa-rego-docs
+    title: "Open Policy Agent policy language documentation"
+    publisher: "Open Policy Agent project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [security, policy-as-code]
+    url: https://www.openpolicyagent.org/docs/latest/policy-language/
+    redistribution: link_only
+    caveat: "OPA 1.0 changed default Rego syntax; check which version a policy targets."
+  - id: dockerfile-reference
+    title: "Dockerfile reference"
+    publisher: "Docker Inc."
+    type: official_tool_documentation
+    evidence: E2
+    domains: [containers]
+    url: https://docs.docker.com/reference/dockerfile/
+    redistribution: link_only
+    caveat: "Covered by the existing docker-docs entry at a broader URL; propose only if per-page granularity is wanted."
+  - id: flask-docs
+    title: "Flask documentation (stable)"
+    publisher: "Pallets"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://flask.palletsprojects.com/en/stable/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: flask-changelog
+    title: "Flask changes"
+    publisher: "Pallets"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://flask.palletsprojects.com/en/stable/changes/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: werkzeug-docs
+    title: "Werkzeug documentation: ProxyFix"
+    publisher: "Pallets"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://werkzeug.palletsprojects.com/en/stable/middleware/proxy_fix/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: flask-sqlalchemy-docs
+    title: "Flask-SQLAlchemy documentation"
+    publisher: "Pallets"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://flask-sqlalchemy.palletsprojects.com/en/stable/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: flask-wtf-docs
+    title: "Flask-WTF CSRF protection"
+    publisher: "Flask-WTF project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://flask-wtf.readthedocs.io/en/latest/csrf/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: flask-login-docs
+    title: "Flask-Login documentation"
+    publisher: "Flask-Login project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://flask-login.readthedocs.io/en/latest/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: quart-docs
+    title: "Quart documentation"
+    publisher: "Pallets"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://quart.palletsprojects.com/en/latest/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: litestar-docs
+    title: "Litestar documentation (v2)"
+    publisher: "Litestar organization"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://docs.litestar.dev/2/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: starlette-docs
+    title: "Starlette documentation"
+    publisher: "Starlette project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://starlette.dev/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: falcon-docs
+    title: "Falcon documentation"
+    publisher: "Falcon project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://falcon.readthedocs.io/en/stable/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: sanic-docs
+    title: "Sanic documentation"
+    publisher: "Sanic Community Organization"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://sanic.dev/en/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: tornado-docs
+    title: "Tornado documentation"
+    publisher: "Tornado project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://www.tornadoweb.org/en/stable/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: pyramid-docs
+    title: "Pyramid documentation"
+    publisher: "Pylons Project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://docs.pylonsproject.org/projects/pyramid/en/latest/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: bottle-docs
+    title: "Bottle documentation"
+    publisher: "Bottle project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://bottlepy.org/docs/dev/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: cherrypy-docs
+    title: "CherryPy documentation"
+    publisher: "CherryPy project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://docs.cherrypy.dev/en/latest/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: aiohttp-docs
+    title: "aiohttp documentation"
+    publisher: "aio-libs"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://docs.aiohttp.org/en/stable/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: drf-docs
+    title: "Django REST framework documentation"
+    publisher: "Encode"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering, security]
+    url: https://www.django-rest-framework.org/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: django-ninja-docs
+    title: "Django Ninja documentation"
+    publisher: "Django Ninja project"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://django-ninja.dev/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: connexion-docs
+    title: "Connexion documentation"
+    publisher: "spec-first organization"
+    type: product_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://connexion.readthedocs.io/en/latest/
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."
+  - id: pypi-json-api
+    title: "PyPI JSON API (per-package metadata)"
+    publisher: "Python Software Foundation"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [software-engineering]
+    url: https://pypi.org/pypi/<name>/json
+    redistribution: link_only
+    caveat: "Verify the current version and applicability before relying on it."

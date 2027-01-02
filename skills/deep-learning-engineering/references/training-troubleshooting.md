@@ -9,6 +9,12 @@ Diagnose from evidence. Change one thing at a time, rerun the smallest experimen
 4. Log per-step loss, learning rate, global gradient norm, GradScaler scale, and per-layer gradient norms when gradients misbehave.
 5. Only then change architecture, optimiser or scale.
 
+## Rules of thumb
+Verify each per project:
+- Validation loss rising while training loss falls for several evaluations: overfitting; add regularisation or data, or stop early.
+- GPU utilisation persistently well below saturation while the data-loading stage dominates profiles: data-bound; fix the input pipeline before touching the model.
+- Gradient-norm spikes several orders of magnitude above the running median: clip (global norm, typically 1.0 for transformers) and investigate data or LR.
+
 ## Loss is NaN or inf
 | Evidence | Likely cause | Fix |
 |---|---|---|

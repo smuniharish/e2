@@ -84,3 +84,30 @@ Review reasons quarterly with product, sales and support; check whether sales qu
 
 ## 8. Expansion qualification
 Propose expansion only when at least one holds: the customer is hitting entitlement limits; a new objective fits another product; adoption of the current scope is strong and the sponsor sees value. Record the customer's need in their words and the expected outcome; hand commercial work to `account-management`.
+
+## 9. Cancellation save plays
+When a customer asks to cancel or not renew, first process what they asked for, then ask once whether they would like to hear an alternative. The save conversation is an offer, never a gate.
+
+### Reason-to-play matrix
+| Stated reason | Diagnostic question | Save play | Do not offer when |
+|---|---|---|---|
+| Not getting value / low usage | Which outcome did you expect that has not happened? | Re-onboarding session against the original success plan; named use case with a 30-day check | The product cannot deliver the outcome; say so |
+| Price or budget cut | Is this a budget freeze, a cost cut or a value judgement? | Right-size plan or seats; switch billing term; pause option | The issue is value, not price (discounting only delays churn) |
+| Missing feature | What would the feature let you do? | Workaround or integration; honest roadmap status with no date promise unless committed | The roadmap item is not committed |
+| Product problems or support failures | Which incidents or tickets? | Escalate to owner; fix plan with dates; service credit where the contract provides | Root cause is unresolved and no date can be given |
+| Switching to a competitor | What does the alternative do better for you? | Gap review with product; migration help if staying is not in their interest | Always record the reason even if no play is offered |
+| Business closed, merged or project ended | Is there a successor team or entity? | Transfer or pause; offboarding help and data export | Never push a save |
+
+### Concession ladder
+Climb one step at a time and only as far as the reason justifies; each step has an approval level and a reason code.
+1. Fix and enablement (no commercial change): re-onboarding, configuration, training.
+2. Plan change: downgrade, fewer seats, different term, pause.
+3. Time-limited credit or discount with an end date and the reason recorded; approved by the account owner.
+4. Exceptional terms (extended discount, custom contract): approved by the commercial lead with finance.
+
+Rules:
+- **Must:** Provide a simple mechanism to stop recurring charges, process the cancellation when the customer repeats the request or declines the alternative, and never make cancellation conditional on hearing or accepting a save offer.
+- **Should:** Keep cancellation at least as easy as sign-up, through the same channel where practical.
+- **Should:** Disclose the full terms of any retention offer, including when a discount ends and the price that follows, and get the customer's express agreement before any change to recurring charges.
+- **Should:** Measure saves by retention after the offer ends (for example 90 days after the discount expires), not at the moment of the save, and compare against a holdout where ethical; unfocused offers can raise churn among customers who were not going to leave.
+- Follow the ethics note in [Health scoring and retention maths](health-scoring-and-retention-maths.md) and confirm jurisdiction-specific cancellation and automatic-renewal rules with legal counsel.

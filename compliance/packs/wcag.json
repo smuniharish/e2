@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "framework": "wcag",
+  "title": "WCAG 2.2 engineering pack",
+  "status_note": "Success criterion numbers and levels from WCAG 2.2 (W3C Recommendation, Oct 2023, updated Dec 2024); wording is E2's. Legal obligation depends on jurisdiction and the version/level the law or contract cites; older laws may cite WCAG 2.0 or 2.1, which 2.2 conformance also satisfies.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Which laws, procurement rules or contracts apply to our digital products, and which WCAG version and level do they cite?",
+    "Which pages and complete processes are in the conformance scope?",
+    "Do non-web documents or apps fall under a policy applying WCAG via WCAG2ICT?"
+  ],
+  "requirements": [
+    {
+      "id": "WCAG-CONF",
+      "name": "Conformance target and claims",
+      "provision": "Conformance section (levels A/AA/AAA, full pages, complete processes)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "any WCAG conformance target is set"
+      ],
+      "not_applicable_when": [
+        "no WCAG target"
+      ],
+      "obligation": "Conformance is per full page and complete process at a chosen level (AA is the usual legal/procurement target); it is not met by partial pages or by following techniques alone. Record the exact version and level that the governing law or contract references.",
+      "engineering_controls": [
+        {
+          "control": "Record target version/level and its legal or contractual basis; include accessibility acceptance criteria in definitions of done",
+          "rules": [],
+          "verification": "Audit against target with automated plus manual and assistive-technology testing",
+          "evidence": "Accessibility conformance report / audit"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "quality-engineering"
+      ],
+      "sources": [
+        "wcag22",
+        "w3c-wcag2-overview"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "WCAG-1-1-1",
+      "name": "Text alternatives",
+      "provision": "SC 1.1.1 (A)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Provide text alternatives for meaningful non-text content and hide decorative content from assistive technology.",
+      "engineering_controls": [
+        {
+          "control": "Lint for missing alt; content review of alt quality",
+          "rules": [],
+          "verification": "Automated check plus manual review",
+          "evidence": "Lint output, review log"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-1-3-1",
+      "name": "Info and relationships",
+      "provision": "SC 1.3.1 (A)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Expose structure (headings, lists, labels, tables) programmatically, not just visually.",
+      "engineering_controls": [
+        {
+          "control": "Semantic HTML components with labelled form controls",
+          "rules": [],
+          "verification": "Accessibility tree inspection",
+          "evidence": "Component test results"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-1-4-3",
+      "name": "Contrast (minimum)",
+      "provision": "SC 1.4.3 (AA); 1.4.11 (AA)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Meet minimum contrast for text and for essential UI component and graphic boundaries.",
+      "engineering_controls": [
+        {
+          "control": "Design tokens validated for contrast",
+          "rules": [],
+          "verification": "Automated contrast checks in CI",
+          "evidence": "Token contrast report"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-1-4-10",
+      "name": "Reflow and resize",
+      "provision": "SC 1.4.4, 1.4.10 (AA)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Content works when zoomed and reflowed to narrow widths without two-dimensional scrolling for most content.",
+      "engineering_controls": [
+        {
+          "control": "Responsive layouts tested at 320 CSS px width and 200% zoom",
+          "rules": [],
+          "verification": "Visual regression at breakpoints",
+          "evidence": "Screenshots"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-2-1-1",
+      "name": "Keyboard operable",
+      "provision": "SC 2.1.1, 2.1.2 (A); 2.4.3 (A)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "All functionality works by keyboard without traps and with a logical focus order.",
+      "engineering_controls": [
+        {
+          "control": "Keyboard-only end-to-end tests on critical journeys",
+          "rules": [],
+          "verification": "Scripted keyboard E2E",
+          "evidence": "E2E results"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-2-4-7-11",
+      "name": "Focus visible and not obscured",
+      "provision": "SC 2.4.7 (AA), 2.4.11 (AA, new in 2.2)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Keyboard focus is visible and the focused component is not entirely hidden by author content such as sticky headers or footers.",
+      "engineering_controls": [
+        {
+          "control": "Global focus styles; scroll-padding for sticky elements",
+          "rules": [],
+          "verification": "Keyboard walkthrough with sticky UI",
+          "evidence": "Test notes"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-2-5-7-8",
+      "name": "Dragging alternatives and target size",
+      "provision": "SC 2.5.7 (AA), 2.5.8 (AA, new in 2.2)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Provide a single-pointer alternative to dragging and make targets at least the minimum size or adequately spaced, subject to listed exceptions.",
+      "engineering_controls": [
+        {
+          "control": "Component library enforces minimum target sizing and non-drag alternatives",
+          "rules": [],
+          "verification": "Automated target-size checks plus review",
+          "evidence": "Component test results"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-3-3-7-8",
+      "name": "Redundant entry and accessible authentication",
+      "provision": "SC 3.3.7 (A), 3.3.8 (AA, new in 2.2)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher",
+        "login or multi-step forms"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Do not make users re-enter information already provided in the same process, and do not require a cognitive function test (e.g. memorising or transcribing) to log in unless an alternative or assist mechanism exists.",
+      "engineering_controls": [
+        {
+          "control": "Allow paste and password managers; offer passkeys or email links; auto-populate prior answers",
+          "rules": [],
+          "verification": "Test login with password manager and paste",
+          "evidence": "Test record"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-3-2-6",
+      "name": "Consistent help",
+      "provision": "SC 3.2.6 (A, new in 2.2)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher",
+        "pages provide help mechanisms"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Where help mechanisms exist across pages, keep them in the same relative order.",
+      "engineering_controls": [
+        {
+          "control": "Shared layout component for help links",
+          "rules": [],
+          "verification": "Visual review across templates",
+          "evidence": "Review record"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "WCAG-4-1-2",
+      "name": "Name, role, value",
+      "provision": "SC 4.1.2 (A); 4.1.3 (AA)",
+      "status": "in-force",
+      "effective_date": "2023-10-05",
+      "applies_when": [
+        "web content in scope of a WCAG conformance target at this level or higher"
+      ],
+      "not_applicable_when": [
+        "conformance target excludes this level",
+        "no user-facing content of this type"
+      ],
+      "obligation": "Custom controls expose name, role, state and value to assistive technology, and status messages are announced without moving focus.",
+      "engineering_controls": [
+        {
+          "control": "Prefer native elements; correct ARIA for custom widgets and live regions",
+          "rules": [
+            "ENG-SEC-041"
+          ],
+          "verification": "Screen reader testing on key flows",
+          "evidence": "AT test notes"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "wcag22"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    }
+  ]
+}

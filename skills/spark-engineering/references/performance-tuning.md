@@ -99,3 +99,35 @@ Job: daily join of 2 TB `events` with 400 MB `accounts`, then aggregate by `acco
 2. Key frequency: `account_id = 0` (anonymous) holds 22 percent of events.
 3. Changes: filter `account_id = 0` into a separate path that needs no join; hint `BROADCAST(accounts)` after confirming executor headroom for the 400 MB table; raise `spark.sql.adaptive.advisoryPartitionSizeInBytes` to 128 MB.
 4. Result: join stage max task 70 seconds; runtime 22 minutes; spill eliminated; cost per run reduced roughly in proportion to runtime. Record these metrics with the change.
+
+## 11. Baseline settings and salting snippets
+Settings to review against the running version rather than copy (Spark 4.x names; defaults confirmed against the 4.3 SQL performance tuning page):
+```properties
+spark.sql.adaptive.enabled=true                         # default since 3.2
+spark.sql.adaptive.coalescePartitions.enabled=true
+spark.sql.adaptive.advisoryPartitionSizeInBytes=64m     # default; raise for large jobs
+spark.sql.adaptive.skewJoin.enabled=true                # factor 5.0, threshold 256 MB by default
+spark.sql.shuffle.partitions=200                        # initial count; AQE coalesces it
+spark.sql.files.maxPartitionBytes=128m
+spark.sql.autoBroadcastJoinThreshold=10m                # -1 disables automatic broadcast
+```
+
+Two-phase salted aggregation when AQE skew handling does not apply (it only splits sort-merge join partitions):
+```python
+salted = events.withColumn("salt", (F.rand() * 16).cast("int"))
+partial = salted.groupBy("key", "salt").agg(F.sum("v").alias("v"))
+result = partial.groupBy("key").agg(F.sum("v").alias("v"))
+```
+
+Salting versus AQE: prefer AQE skew join for sort-merge joins because it needs no code change and adapts to each run; salt only when the skew sits in an aggregation, window or non-sort-merge join, or when AQE demonstrably did not split the partition (check the SQL tab). Salting multiplies the other side of a join by the salt count and adds a second aggregation, so choose the smallest salt that brings the slowest task near the median, and remove it when the data no longer needs it.
+
+## 12. Packaging, inputs and correctness safeguards
+- **Should:** Build application artefacts with Spark and Hadoop marked as `provided` dependencies, because the cluster manager supplies them at run time; bundling them risks version clashes with the cluster.
+- **Should:** Leave `master` and deployment settings out of application code and supply them through `spark-submit` or the platform job definition, so the same artefact runs locally, in test and on the cluster.
+- **Should:** Supply an explicit schema (`StructType` or a DDL string) when reading JSON, CSV or other semi-structured input in production. Schema inference costs an extra pass over the data and silently changes column types when a new file differs; with an explicit schema, choose the parse mode (`PERMISSIVE` with a corrupt-record column, `DROPMALFORMED` or `FAILFAST`) deliberately and count rejected records.
+- **Broadcast thresholds and Cartesian products:** `spark.sql.autoBroadcastJoinThreshold` (10 MB) governs automatic broadcast and `-1` disables it; a `BROADCAST` hint overrides the threshold, so size the hinted side first. A join without an equi-join key becomes a nested-loop or Cartesian plan; treat `CartesianProduct` or `BroadcastNestedLoopJoin` in the plan as a defect unless the cross join is intended, and write intended ones with an explicit `crossJoin` and a comment on the expected row count.
+- **Never collapse large data to one partition:** `coalesce(1)` or `repartition(1)` funnels the whole dataset through one task (and `coalesce(1)` can also shrink the upstream stage to one task). Write many files and compact at the table layer, or reduce to a small aggregate before producing a single file.
+- **Accumulators are not exact counters:** Spark applies accumulator updates made inside actions once per task, but updates made inside transformations can be applied again when a task or stage is re-executed. Do not use accumulators for exact error or record counts; count with a DataFrame aggregation written to output, and use accumulators only for approximate diagnostics.
+- **Inspect the physical plan before expensive runs:** run `explain("formatted")` on the final DataFrame and check scan pushdown, join strategies, exchange count and any Python UDF boundary before launching a run over production-sized data.
+- **Dynamic allocation:** it is off by default and needs either the external shuffle service (`spark.shuffle.service.enabled`) or shuffle tracking (`spark.dynamicAllocation.shuffleTracking.enabled`) so executors can be removed without losing shuffle files. Set minimum, initial and maximum executors from measured demand and the cluster's fair share.
+- **Bounded backlog runs:** use `Trigger.AvailableNow` for "process what is there, then stop" jobs; `Trigger.Once` has been deprecated since 3.4 and processes the whole backlog in a single batch.

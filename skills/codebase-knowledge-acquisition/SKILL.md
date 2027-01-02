@@ -64,6 +64,9 @@ Collect the repository root, the task or question driving the exploration, avail
 ## Expected output
 A codebase map with purpose, structure, entry points, one or more traced flows, evidence-backed conventions, verified commands, risks, and a list of open questions and unverified areas.
 
+## Reference files
+- [Onboarding guides and agent files](references/onboarding-guides-and-agent-files.md) - audience-specific onboarding guides and safe authoring of agent instruction files.
+
 ## Interaction with other skills
 Run before `refactoring`, `code-review`, `architecture-engineering` or `testing-engineering` work on unfamiliar code. Hand the map to `knowledge-management` when it should be maintained as team documentation, and use `humanized-writing` to keep it readable.
 

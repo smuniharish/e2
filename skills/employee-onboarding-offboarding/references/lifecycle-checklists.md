@@ -83,3 +83,21 @@ Probation rules (length, extension, notice) are contractual and jurisdiction-spe
 | Leavers disabled within target | 100% |
 | Final pay errors per 100 leavers | Downward trend, root causes fixed |
 | Assets recovered | 100% or written off with approval |
+
+## 9. Ramp plan design
+
+1. **Define "fully productive" in one sentence** for the role (for example, "handles the standard support queue at the team's quality bar without daily help"). Every milestone leads towards it.
+2. **Write milestones someone else can verify:** an observable output or behaviour with a date ("closed five tickets from the standard queue with passed quality review by day 30"), not "understands the product".
+3. **Shape the ramp by role type:**
+
+| Role type | Ramp shape |
+|---|---|
+| Individual contributor (technical) | Environment working in week 1; first small real change shipped early; growing scope by day 60 |
+| Sales and quota roles | Learning and shadowing, then partial quota; set ramp targets from the team's historical time to first deal, not from a full quota |
+| People leaders | Listening tour with named stakeholders and a written summary of what was heard before proposing changes |
+| Operations and service roles | Supervised work on real cases with a quality check, then independent work on a defined case mix |
+
+4. **Cap first-week load:** limit scheduled sessions and leave unstructured time for setup, reading and questions.
+5. **Give an early first real contribution** that is small, useful and visible.
+6. **Recovery trigger at the mid-point:** if milestones are missed at the day 30 or 45 review, agree a written recovery plan (cause, support, revised dates) then, rather than surfacing the gap at the final review.
+7. **Pulse surveys** at week 1, day 30, day 60 and day 90 with the same core questions (clarity of expectations, access to tools, relationship with manager and buddy, confidence) so trends are comparable; report themes only at a group size that protects anonymity, and act on results in the owner's next review.

@@ -83,8 +83,9 @@ A concise coordination decision; rationale for one-agent or multi-agent executio
 
 ## Reference files
 
-- [Decomposition, ownership and handoffs](references/decomposition-and-handoffs.md) - parallelisation decision table, decomposition methods, file ownership tables, task contract and handoff report templates, verification of subagent output and when not to parallelise.
+- [Decomposition, ownership and handoffs](references/decomposition-and-handoffs.md) - parallelisation decision table, decomposition methods, file ownership tables, task contract and handoff report templates, verification of subagent output, the isolated review and fix loop, a resumable progress record and when not to parallelise.
 - [A2A agent interoperability](references/a2a-agent-interoperability.md) - when to use the Agent2Agent protocol, core concepts, relationship to MCP, trust boundaries, failure modes and verification.
+- Related: [Plans and execution](../engineering-foundations/references/plans-and-execution.md) - phase ceiling and approval gates, and status versus verdict when reporting delegated work; [VEX statements, advisories and code ownership](../vulnerability-management/references/vex-advisories-ownership.md) section 3 - competing candidate fixes with blind review.
 
 ## Interaction with other skills
 

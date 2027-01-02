@@ -168,3 +168,9 @@ The row-value comparison matches the index order because both sort keys descend 
 ## Outbox relay
 
 Transactional outbox relay: concurrent relays claim unpublished rows with `FOR UPDATE SKIP LOCKED` (PostgreSQL 9.5+), publish, then set `published_at` in the same transaction. Consumers must still deduplicate: a crash after publish and before commit republishes.
+
+## Idempotency mechanism choice
+
+- Create with a client-supplied identifier (PUT /orders/{client_id}) or a unique business key -> rely on a unique constraint and return the existing resource on conflict.
+- POST with side effects (payment, email) -> idempotency key table storing a request fingerprint and the final response; reject reuse of a key with a different payload (HTTP 409 or 422, per your API convention).
+- Consumer handlers -> processed-message table keyed by message ID, or conditional writes (`UPDATE ... WHERE version = $n`).

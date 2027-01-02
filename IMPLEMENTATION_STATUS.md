@@ -11,13 +11,13 @@ Generated from repository contents by `e2 counts --write` and checked by `e2 val
 |---|---:|
 | Skills | 200 |
 | Specialist technology skills | 18 |
-| Skill reference files | 334 |
-| Evaluation scenarios | 659 |
-| Registered sources | 404 |
+| Skill reference files | 405 |
+| Evaluation scenarios | 698 |
+| Registered sources | 759 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
 | External per-file audit records | 3107 |
-| Evidence claims | 259 |
+| Evidence claims | 264 |
 | Process playbooks | 20 |
 | Workflow specifications | 20 |
 | Sector packs | 15 |
@@ -62,14 +62,14 @@ Status vocabulary: **implemented** (in the repository), **structurally validated
 | Eleven specialist skills: Java/Kotlin, Go, C/C++, C#/.NET, GCP, MongoDB, MySQL, Redis, Cassandra/DynamoDB, Kafka, Spark; Flink as a stream-processing reference | Implemented and structurally validated. Written by AI agents against official documentation; not independently reviewed. The version-sensitive facts flagged during authoring were verified against official documentation or upstream source tags and recorded as claims CLM-056 to CLM-064 (GAP-028); CLM-007 still awaits verification because iso.org blocks automated access |
 | Four references from the external audit: MCP tool servers, agent change hygiene, browser QA evidence, security finding contract | Implemented, structurally validated; not independently reviewed |
 | Per-file external audit of 14 skill repositories at recorded commits, with decisions, licence observations and a generated coverage matrix | Implemented, structurally validated. All 14 sources record every skill-like file (3,107 records, none pending). Depth varies: 887 records compared the full body with E2, 2,219 were triaged from frontmatter, description and headings, and 1 from a listing. Every covered-by-existing decision (501) is content-depth and cites resolving E2 section anchors. Each audit records ten inspection stages derived from its records; scripts and assets were not inspected and no audit has independent verification. Nested licence files were found in 9 repositories and flagged for human review. 288 capabilities are deferred-roadmap (GAP-031). 16 further repositories are recorded in `evidence/external-discovery.json` as discovered, not inspected |
-| Claim-level evidence (`evidence/claims.jsonl`) and evidence classes (`evidence/source-types.json`) | Implemented, structurally validated, tested. 259 claims; every `**Must:**` practice in every skill is traced to a claim (195 practice claims) and the validator fails on an untraced Must. 215 claims are verified with a recorded basis (AI-assisted reading of the cited source, not independent review); 42 await verification, mostly ISO/IEC texts that could not be read (GAP-043). 30 overstated Musts were reworded to match what their sources support |
-| Source lifecycle and freshness (`evidence/source-freshness.json`, `e2 check-freshness`, `e2 impact`) | Implemented, structurally validated, tested. 404 records, each classified by risk, volatility, version sensitivity and legal significance with a capped review interval. The local network check probed 338 sources: 2 changed (github-awesome-copilot, pcaob-as-2315), 19 unchanged, 198 reached without comparable version metadata, and 119 were unreachable because of TLS interception in the maintainer environment (GAP-044) |
+| Claim-level evidence (`evidence/claims.jsonl`) and evidence classes (`evidence/source-types.json`) | Implemented, structurally validated, tested. 264 claims (262 verified, 1 conflicting, 1 superseded); every `**Must:**` practice in every skill is traced to a claim (195 practice claims) and the validator fails on an untraced Must. 215 claims are verified with a recorded basis (AI-assisted reading of the cited source, not independent review); 42 await verification, mostly ISO/IEC texts that could not be read (GAP-043). 30 overstated Musts were reworded to match what their sources support |
+| Source lifecycle and freshness (`evidence/source-freshness.json`, `e2 check-freshness`, `e2 impact`) | Implemented, structurally validated, tested. 759 records, each classified by risk, volatility, version sensitivity and legal significance with a capped review interval. The local network check probed 338 sources: 2 changed (github-awesome-copilot, pcaob-as-2315), 19 unchanged, 198 reached without comparable version metadata, and 119 were unreachable because of TLS interception in the maintainer environment (GAP-044) |
 | Evaluation maturity, run metadata and hard-gate verdicts in `e2 score` | Implemented, tested. No controlled evaluation has been run |
 | Expert review governance (`evidence/expert-reviews.json`) | Implemented, structurally validated, tested. 13 domains including cybersecurity, banking and insurance. **No independent expert review has been performed** (GAP-045) |
 | Principles (`principles/`, `principles/index.json`) | 26 principles rewritten to a common A?N structure with governance metadata and 78 principle scenarios. Implemented, structurally validated, tested; not independently reviewed |
-| Skill content reviews (`audit/skill-reviews.json`, rubric `audit/skill-quality-rubric.json`) | 200 reviews against 18 dimensions, bound to SHA-256 hashes of every reviewed file so any later edit makes a review stale. 29 accepted, 171 accepted with limitations. All are internal AI-assisted reviews, not expert sign-off. `e2 quality-report` summarises the evidence per skill |
+| Skill content reviews (`audit/skill-reviews.json`, rubric `audit/skill-quality-rubric.json`) | 200 reviews against 18 dimensions, bound to SHA-256 hashes of every reviewed file so any later edit makes a review stale. 28 accepted, 172 accepted with limitations. All are internal AI-assisted reviews, not expert sign-off. The January 2027 re-review also restored eight Core-practices Must lines (CLM-068, CLM-076) that an earlier review note had overwritten. `e2 quality-report` summarises the evidence per skill |
 | Workflow semantics (`playbooks/semantics/`, schema v2) | Process-specific owners, completion criteria, failure actions, transitions and risk-tiered gates for all 20 processes; instance validation covers skipped branches and high-risk not-applicable gates. Implemented, structurally validated, tested |
-| Evaluation categories | 659 scenarios; adversarial, recovery and multi-step categories added, with adversarial scenarios required for six security skills. Scenarios are not executed |
+| Evaluation categories | 698 scenarios; adversarial, recovery and multi-step categories added, with adversarial scenarios required for six security skills. Scenarios are not executed |
 | CI hardening | Validation on Ubuntu and Windows, `cargo deny` (advisories, licences, bans, sources) and checksum-verified gitleaks secret scanning |
 | Sector and jurisdiction mappings to skills, playbooks and registry sources | Implemented, structurally validated |
 | Playbook-to-workflow drift detection, completion-record and handoff validation | Implemented, structurally validated, tested |
@@ -77,6 +77,11 @@ Status vocabulary: **implemented** (in the repository), **structurally validated
 | 20 KB `SKILL.md` limit | Implemented, structurally validated, tested |
 | Generated inventory counts | Implemented, structurally validated, tested |
 | Gap register (`audit/gap-register.json`) and technology roadmap (`audit/technology-coverage.json`) | Implemented, structurally validated |
+| Engineering rules registry (`principles/engineering-rules.json`, 160 rules) with applicability levels, exceptions and the minimum-sufficient-implementation policy | Implemented, structurally validated, tested. Rules are internally authored from cited sources; not independently reviewed |
+| Compliance layer (`compliance/`, 24 frameworks, 15 packs, 210 requirements) | Implemented, structurally validated, tested. 137 requirements are flagged for legal review and **no legal review has been performed**; 139 of 346 engineering controls have no engineering-rule mapping (mostly legal records and accessibility criteria). Some primary sources were unreachable during authoring (PCI DSS PDF, EUR-Lex, legislation.gov.uk, iso.org) and DPDP commencement dates are derived from the notified Rules. Not legal advice or certification |
+| Language registry (`languages/registry.json`, 594 languages) | Implemented, structurally validated, tested. Computed maturity: 499 parsed, 55 profiled, 27 tool-aware, 5 specialist, 8 evaluated. 21 grammar licences need human review; hardware description and long-tail languages have no specialist skills |
+| Python web-framework ecosystem (16 frameworks, Flask implementation reference) | Implemented, structurally validated; reviewed internally only |
+| Exports of the rules, compliance and language registries | Not implemented: exporters ship skills and the selection guide only (GAP-055) |
 | Host discovery and behaviour on Copilot, Claude Code and Codex | Not completed: export paths are tested, host behaviour is not |
 
 ## Verified locally

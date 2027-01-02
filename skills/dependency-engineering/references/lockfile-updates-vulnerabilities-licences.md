@@ -75,3 +75,40 @@ Procedure:
 - Flag packages with no release in a long period, archived repositories, single maintainer with recent ownership transfer, or deprecated notices.
 - For each flagged package: keep (with rationale), replace, vendor with ownership, or remove.
 - Track runtime and framework end-of-life dates and plan upgrades before they lapse.
+
+## 6. Verify a package exists before adding it
+
+Names suggested by AI assistants, forum answers or memory may not exist, or may belong to an unrelated or malicious publisher who registered a commonly suggested name. Research on code-generating models has found non-existent package names in a material share of suggestions, with higher rates for some model families.
+
+1. **Look the name up in the official registry** for the ecosystem (not a search engine or a mirror): confirm it exists, the exact spelling and scope, the publisher or organisation, the source repository link, the first publish date, the release history and download or dependent counts.
+2. **Check the fit:** the repository is real and active, the README describes the capability you need, and the maintainers match the project you expected.
+3. **Be suspicious of** very new packages, a single recent release, a name one character from a popular package, a repository link that is missing or points elsewhere, and install scripts.
+4. **A "package not found" error is a signal to re-check the name at its source** (official docs of the library you meant, the registry), never to try spelling variants until one installs: a variant that installs may be the squatted one.
+5. **Record** the verified name, publisher and version in the change description.
+
+**Should:** apply these checks to every dependency proposed by an automated assistant before it reaches a lockfile.
+
+## 7. Mirrors, proxies and lockfile integrity
+
+Resolving through an internal mirror or caching proxy can write the mirror's URLs into the lockfile (for npm, the `resolved` field records the tarball location, and non-default registries are written as full URLs), and some mirrors serve metadata with weaker or missing integrity hashes (for npm, `integrity` holds a Subresource Integrity string such as `sha512-...`; older entries may be `sha1-...`). The result breaks installs outside the network and weakens tamper detection.
+
+Failure mode to check in review and CI:
+
+1. **Private hosts in the lockfile:** search lockfiles for URLs whose host is not the canonical public registry (or the approved private registry for internal packages).
+2. **Weakened hashes:** flag entries whose integrity value is missing or uses only a weaker algorithm where a stronger one was previously recorded.
+3. **Unexpected churn:** a lockfile diff that changes `resolved` hosts or integrity values without version changes is a mirror side-effect; reject it.
+
+**Should:** regenerate lockfiles against the canonical registry (or the one approved registry per package scope), and let mirrors serve frozen installs from the committed lockfile (for example `npm ci`, `pip install --require-hashes`, `cargo build --locked`) rather than re-resolving.
+
+## 8. Locating every affected copy
+
+When an advisory names a package, the response in section 3 needs a complete inventory of exposure.
+
+1. **Find every copy:** direct dependencies; transitive ones (from the lockfile or resolved dependency tree, not the manifest); vendored or copied source; bundled copies inside other packages; platform- or architecture-specific variants (optional or native packages selected per operating system); container base images and operating-system packages; build tools and CI images.
+2. **Compare against the advisory's affected ranges** (for example OSV `introduced`, `fixed` and `last_affected` events or explicit version lists, and its aliases such as CVE IDs), per ecosystem.
+3. **Account for distributor backports:** Linux distributions and vendors often fix a vulnerability without changing the upstream version number. Compare against the distributor's own advisory and fixed package version, not the upstream version.
+4. **Check reachability** only after presence is established, and record it as a separate judgement.
+5. **Separate repository evidence from deployed status.** What the checkout or lockfile contains is not what is running; confirm deployed versions from SBOMs of the released artefacts, image digests, package inventories or runtime queries, and report both.
+
+| Copy | Location | Version | In affected range? | Backport? | Evidence type (repository / build artefact / deployed) | Action |
+|---|---|---|---|---|---|---|

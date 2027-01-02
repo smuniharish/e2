@@ -120,3 +120,32 @@ Benchmarks, vendor reports and blog posts are evidence too; apply the same check
 - Thematic analysis moves from codes to themes with traceable supporting excerpts.
 - Report reflexivity: who the researchers are and how their position could influence interpretation.
 - In mixed methods, decide the integration point (design, data collection, analysis or interpretation) and show how strands confirm, expand or contradict each other.
+
+## 7. Claim-evidence maps
+
+A claim-evidence map lays out what is known about one question: the position being tested, the evidence for and against it, and the gaps. Evidence mapping has no single standard method, so state the method used (search scope, inclusion rules, how evidence was rated) in the map itself.
+
+### Structure
+
+1. **Position:** one falsifiable statement ("Feature X reduces onboarding time for small teams"), with the population, outcome and time frame. State what evidence would refute it.
+2. **Nodes:** sub-claims and evidence items. Each evidence item records the source, a bounded locator (page, section, table, figure, timestamp or line range), the source date and access date, a short excerpt or paraphrase, the study type and a quality rating from the appraisal checklist (section 5).
+3. **Typed edges** from evidence to claim, one type per edge:
+
+| Edge type | Meaning |
+|---|---|
+| supports | The evidence makes the claim more likely |
+| contradicts | The evidence makes the claim less likely |
+| qualifies | The evidence limits the claim's scope (population, conditions) |
+| depends-on | The claim holds only if another claim holds |
+| duplicates | Evidence derived from the same underlying data as another item |
+
+4. **Counterevidence section (required):** every contradicting or qualifying item, with its strength, even when the position survives.
+5. **Unknowns section (required):** questions with no or weak evidence, and what study would resolve them.
+
+### Integrity checks
+
+- Every claim has at least one incoming evidence edge or is listed as unknown.
+- Every edge cites an evidence item with a locator and date; no orphan evidence.
+- Items sharing underlying data are linked with `duplicates` and counted once when weighing support.
+- The conclusion's strength matches the weight and quality of supporting evidence after counterevidence, not the count of sources.
+- The map is dated and re-checked when new evidence appears.

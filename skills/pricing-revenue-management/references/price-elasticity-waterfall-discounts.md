@@ -105,3 +105,42 @@ Rules: measure discount on pocket price, not invoice; approvals expire with the 
 - Dominant firms face extra limits (predatory pricing, loyalty rebates, discrimination).
 - Consumer pricing rules commonly require total price display including mandatory fees, truthful reference prices for "was" claims, and clear subscription renewal terms.
 - Algorithmic or personalised pricing needs fairness, transparency and data-protection review.
+
+## 10. Strategy steps before setting prices
+
+1. **Confirm billing capability** first: which charge units, tiers, proration, usage metering, credits and invoicing the billing system supports, and the cost of changing it.
+2. **Score candidate charge units** (per user, per usage unit, per outcome, flat) 1-5 on: scales with value received, bill predictability for the buyer, meterability (measurable, auditable, disputable), and resistance to gaming (sharing logins, batching usage). Pick the highest total that billing can support.
+3. **Trial, freemium or paid pilot:**
+
+| Option | Fits when | Watch |
+|---|---|---|
+| Free trial (time-limited) | Value is visible within the trial period | Activation during the trial |
+| Freemium | Large audience, low marginal cost, network or viral effects | Free tier cost and conversion; moving features out of free later is hard to reverse |
+| Paid pilot | Complex, high-value sale needing set-up | Clear success criteria and conversion terms |
+
+4. **Usage pricing structure:** a committed tier (included allowance at a predictable price) plus clearly priced overage; give customers usage visibility and alerts before overage.
+5. **Discounts always trade for something** (term, volume, prepayment, reference) and **expire**; see section 5.
+6. **Stagger changes:** change price or packaging one at a time, by segment or cohort, so effects can be separated.
+7. **Revisit trigger:** name one metric (for example win rate against a competitor, gross margin or expansion rate) and the threshold that reopens the pricing decision.
+
+## 11. Price changes and grandfathering
+
+Price changes follow the notice, contract and legal rules in sections 7 and 9.
+
+| Customer situation | Options |
+|---|---|
+| Contract with price protection | Honour it to term; apply the new price at renewal with the contractual notice |
+| Long-standing, price-sensitive, low cost to serve | Time-boxed legacy plan, with an end date stated at the start |
+| Strategic accounts | Negotiated transition with a give-get |
+| New customers | New price from the effective date |
+
+Notices are in plain language: old price, new price, effective date, reason, what the customer can do (including cancelling where applicable), and at most one retention offer.
+
+## 12. Usage and outcome pricing for AI products
+
+AI features often have variable inference cost per request.
+
+1. **Model unit cost** per charge unit (cost per request, per task, per outcome) at median and high percentiles of usage, including retries and failed attempts.
+2. **Guardrails:** minimum gross margin per unit at the high-cost percentile; included allowances and rate limits; overage priced above high-percentile cost; contractual rights to adjust price for material provider cost changes.
+3. **Outcome pricing** needs an agreed, auditable definition of the outcome, attribution rules, a dispute process and a floor fee for cost recovery.
+4. **Monitor** cost per unit and margin by customer monthly; alert when a customer's cost-to-revenue ratio crosses the threshold.

@@ -127,3 +127,20 @@ Each item shows: problem or opportunity, target segment, outcome metric, confide
 5. Communication plan: in-product notice, documentation, direct contact for heavy users.
 6. Staged switch-off with monitoring and a reversal window.
 7. Code, data and infrastructure removed after the reversal window; retention rules applied.
+
+## 9. Backlog audit
+
+Aging backlogs accumulate items that are already done, overtaken or duplicated. Audit them periodically (for example, items untouched for two or more planning cycles) against evidence of delivered work.
+
+| Disposition | Meaning | Evidence required |
+|---|---|---|
+| Done | The outcome exists in the product | link to the release note, merged change, shipped feature or closed work item, plus a check that it meets the item's intent |
+| Superseded | A different decision or item replaced it, or the goal changed | link to the replacing item, decision record or changed goal |
+| Duplicate | Another open item covers the same need | link to the surviving item; merge useful detail into it |
+| Still needed | The need remains and nothing delivers it | current evidence of the need (customer requests, metrics, commitments) and its fit with the product goal |
+| Uncertain | Evidence is missing or conflicting | what was checked and what is missing; route to the item's owner or requester |
+
+- Each disposition cites its evidence; an item without evidence is `Uncertain`, never `Done` by assumption.
+- The audit is advisory. **Should:** no item is closed, merged or deleted without a decision by the product owner (or delegated backlog owner); record who decided and when.
+- Notify requesters when their item is closed as superseded or duplicate, with the link.
+- Re-order the surviving items afterwards; an audit that only shrinks the list without re-ordering has not refined it.

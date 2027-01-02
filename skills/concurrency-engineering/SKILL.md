@@ -82,66 +82,7 @@ Overflow policy: reject fast (HTTP 429/503 or an error) when callers can retry e
 
 ## Implementation patterns
 
-Check-then-act fixed with a single atomic operation (Go):
-```go
-// Racy: two goroutines can both see "absent" and both insert.
-// Fixed: LoadOrStore performs check and insert atomically.
-actual, loaded := cache.LoadOrStore(key, newValue) // cache is a sync.Map
-if loaded {
-    newValue = actual.(*Entry)
-}
-```
-
-Condition variable with predicate loop and timeout (Python):
-```python
-import threading
-
-class BoundedBuffer:
-    def __init__(self, capacity: int):
-        self._items, self._cap = [], capacity
-        self._cv = threading.Condition()
-
-    def put(self, item, timeout: float) -> bool:
-        with self._cv:
-            if not self._cv.wait_for(lambda: len(self._items) < self._cap, timeout):
-                return False  # caller decides: retry, shed, or surface backpressure
-            self._items.append(item)
-            self._cv.notify_all()
-            return True
-```
-
-Offloading blocking work from an event loop and bounding concurrency (Python asyncio):
-```python
-import asyncio
-
-sem = asyncio.Semaphore(32)  # cap in-flight downstream calls
-
-async def handle(req):
-    async with sem:
-        async with asyncio.timeout(2.0):          # Python 3.11+
-            data = await fetch_async(req)
-    return await asyncio.to_thread(cpu_heavy_transform, data)  # keep loop responsive
-```
-
-Lock ordering by stable ID to prevent deadlock (Rust):
-```rust
-fn transfer(a: &Account, b: &Account, amount: u64) -> Result<(), TransferError> {
-    if a.id == b.id { return Err(TransferError::SameAccount); } // same mutex twice would deadlock
-    let (first, second) = if a.id < b.id { (a, b) } else { (b, a) };
-    let mut g1 = first.state.lock().unwrap();
-    let mut g2 = second.state.lock().unwrap();
-    // debit/credit g1 and g2 according to which one is `a`
-    Ok(())
-}
-```
-
-Bounded worker pool with explicit rejection (Java):
-```java
-var pool = new ThreadPoolExecutor(
-    8, 8, 0L, TimeUnit.MILLISECONDS,
-    new ArrayBlockingQueue<>(1000),                 // bounded queue
-    new ThreadPoolExecutor.AbortPolicy());          // throws RejectedExecutionException
-```
+Worked code for check-then-act with one atomic operation (Go), a condition variable with predicate loop and timeout (Python), offloading blocking work and bounding concurrency on an event loop (Python asyncio), lock ordering by stable ID (Rust) and a bounded worker pool with explicit rejection (Java) is in [Primitives and patterns](references/primitives-and-patterns.md#8-implementation-patterns).
 
 More patterns, sanitizer commands and a review checklist are in the reference files.
 

@@ -177,6 +177,7 @@ Escalate immediately on discovery of live secrets, evidence of compromise or Cri
 - `secure-code-review` - manual confirmation of findings.
 - `web-application-security`, `api-security`, `identity-access-management` - expected behaviour to test.
 - `vulnerability-management` - tracking, SLAs and disclosure.
+- `security-engineering` - scan scope and report, finding record and fix verification in [Security findings workflow](../security-engineering/references/security-findings-workflow.md) sections 2, 3 and 7.
 - `software-supply-chain-security` - dependency provenance and SBOMs.
 - `llm-agent-security` - adversarial testing of AI features.
 

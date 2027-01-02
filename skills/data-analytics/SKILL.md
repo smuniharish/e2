@@ -90,6 +90,8 @@ FROM ranked WHERE rn = 1 AND NOT is_test
 GROUP BY 1 ORDER BY 1;
 ```
 
+Dashboards and recurring reports: choose report versus dashboard, lay out health strip, trends and drivers, and keep a tile register mapping every tile to a decision, owner, thresholds and first-response action; recurring reports use a frozen, versioned template with definitions, change notes, prior-action follow-up and confirmed/likely/investigating cause labels. See [Dashboards, recurring reports and self-service BI](references/dashboards-and-reporting.md) for layout, drill-down, row- and field-level security, certified versus ad-hoc governance, refresh and live-display states. Cohort work separates voluntary from involuntary churn and states definitions and cohort sizes ([Cohort retention and churn analysis](references/cohort-retention-analysis.md)). Before publishing charts, maps or notebooks, run the checks in [Visual critique, maps and notebooks](references/visual-critique-maps-notebooks.md).
+
 Analysis brief structure: question and decision; answer in one sentence with confidence; key evidence (2-4 charts); definitions; method; caveats and alternative explanations; recommended action and owner; follow-up measurement.
 
 ## Verification and acceptance
@@ -150,3 +152,6 @@ Use this skill with only the other disciplines that materially affect the task. 
 - [ ] Limitations and unperformed checks are stated honestly.
 - [ ] Metric definitions written and versioned; grain and row counts verified.
 - [ ] Confounding, mix shift and multiplicity considered before conclusions.
+- [Dashboards, recurring reports and self-service BI](references/dashboards-and-reporting.md) - report versus dashboard choice, layout and tile register, thresholds, drill-down, recurring-report pattern, row- and field-level security testing, certified versus ad-hoc governance, distribution and refresh, live-display states.
+- [Cohort retention and churn analysis](references/cohort-retention-analysis.md) - definitions, classic/unbounded/range retention, voluntary versus involuntary churn, curve shapes, column-down reading, LTV and activation correlates, schema checks, symptom-to-lever matrix.
+- [Visual critique, maps and notebooks](references/visual-critique-maps-notebooks.md) - chart critique checklist with static-render test, map-or-not and choropleth rules, map ledger, notebook reproducibility and structure.

@@ -1,0 +1,561 @@
+{
+  "schema_version": 1,
+  "framework": "hipaa",
+  "title": "HIPAA Privacy, Security and Breach Notification Rules (45 CFR Parts 160 and 164)",
+  "status_note": "eCFR current text read 2027-01-02: Security Rule sections 164.306-164.314 last amended 2013. Security Rule NPRM (2025-01-06) remains proposed. A Privacy Rule final rule published 2026-11-19 is effective 2027-01-19; its compliance date was not verified.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Is the organisation a health plan, health care clearinghouse, or health care provider that transmits health information electronically in standard transactions?",
+    "Does it create, receive, maintain or transmit PHI on behalf of a covered entity or another business associate?",
+    "Is there a signed BAA for every PHI flow to vendors, including cloud, logging and AI services?",
+    "Is the data de-identified under 164.514(b), or could it be re-identified?",
+    "Which addressable specifications have documented decisions under 164.306(d)?"
+  ],
+  "requirements": [
+    {
+      "id": "HIPAA-164.308-a1",
+      "name": "Risk analysis and risk management",
+      "provision": "45 CFR 164.308(a)(1)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Perform an accurate and thorough assessment of risks to ePHI confidentiality, integrity and availability (Required), reduce risks to a reasonable level (Required), apply sanctions (Required) and regularly review system activity records (Required).",
+      "engineering_controls": [
+        {
+          "control": "Maintain an ePHI system and data-flow inventory and a risk register with likelihood, impact, owner and treatment per system",
+          "rules": [
+            "ENG-SEC-006",
+            "ENG-DM-002"
+          ],
+          "verification": "Annual and change-triggered risk analysis; threat model for new ePHI flows",
+          "evidence": "Risk analysis report, threat models and risk register"
+        },
+        {
+          "control": "Review audit logs, access reports and security incident reports on a defined schedule with alerting on anomalies",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-RL-016"
+          ],
+          "verification": "Sample reviews in internal audit",
+          "evidence": "Review sign-offs and alert tickets"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "threat-modeling",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.306-d",
+      "name": "Required versus addressable implementation specifications",
+      "provision": "45 CFR 164.306(b), (d), (e)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Required specifications must be implemented. Addressable ones must be assessed; implement if reasonable and appropriate, otherwise document why and implement an equivalent alternative where reasonable. Measures must be reviewed and updated as needed.",
+      "engineering_controls": [
+        {
+          "control": "Keep a decision record per addressable specification (e.g. encryption, automatic logoff) with rationale, alternative measure and review date; treat 'addressable' as not optional",
+          "rules": [
+            "ENG-DM-003"
+          ],
+          "verification": "Inspection that every addressable item has a current decision record",
+          "evidence": "Addressable-specification decision log"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "governance-risk-compliance",
+        "document-record-management"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.308-a3a4",
+      "name": "Workforce security and information access management",
+      "provision": "45 CFR 164.308(a)(3)-(a)(4); 164.312(a)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Grant ePHI access only as authorised; unique user IDs and emergency access procedures are Required; authorisation, clearance, termination, access establishment/modification, automatic logoff and encryption are Addressable.",
+      "engineering_controls": [
+        {
+          "control": "Role-based access to ePHI with unique identities, joiner/mover/leaver automation from HR source of truth, and periodic access recertification",
+          "rules": [
+            "ENG-SEC-003",
+            "ENG-SEC-008"
+          ],
+          "verification": "Access review campaign; test that deprovisioning removes access within the defined SLA",
+          "evidence": "Recertification records and deprovisioning logs"
+        },
+        {
+          "control": "Break-glass emergency access with alerting and after-the-fact review",
+          "rules": [
+            "ENG-SEC-027"
+          ],
+          "verification": "Exercise break-glass in a drill and verify alert and review",
+          "evidence": "Drill record"
+        },
+        {
+          "control": "Session timeout and encryption of ePHI at rest, or documented equivalent per 164.306(d)",
+          "rules": [
+            "ENG-SEC-010",
+            "ENG-SEC-034"
+          ],
+          "verification": "Configuration inspection",
+          "evidence": "Configuration baseline and decision log"
+        }
+      ],
+      "skills": [
+        "identity-access-management",
+        "security-engineering"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.312-b",
+      "name": "Audit controls",
+      "provision": "45 CFR 164.312(b)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Implement mechanisms that record and examine activity in systems containing or using ePHI.",
+      "engineering_controls": [
+        {
+          "control": "Log read, write, export and admin actions on ePHI with user, patient/record reference, timestamp and source, to tamper-evident storage; exclude ePHI content from logs",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-RL-012",
+            "ENG-SEC-041"
+          ],
+          "verification": "Test that each ePHI access path emits an audit event; log scanning for PHI leakage",
+          "evidence": "Audit log samples and test results"
+        }
+      ],
+      "skills": [
+        "observability-engineering",
+        "security-engineering"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.312-cde",
+      "name": "Integrity, person or entity authentication, transmission security",
+      "provision": "45 CFR 164.312(c)-(e)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Protect ePHI from improper alteration (integrity mechanisms Addressable), verify identity of anyone accessing ePHI, and guard ePHI in transit (integrity controls and encryption Addressable).",
+      "engineering_controls": [
+        {
+          "control": "TLS for all ePHI transport including internal service calls; checksums or signatures for stored ePHI where alteration risk is material",
+          "rules": [
+            "ENG-SEC-038",
+            "ENG-SEC-012"
+          ],
+          "verification": "TLS configuration scan; integrity verification tests",
+          "evidence": "Scan output and test results"
+        },
+        {
+          "control": "MFA for workforce access to ePHI systems and mutual authentication for service-to-service calls",
+          "rules": [
+            "ENG-SEC-008",
+            "ENG-SEC-005"
+          ],
+          "verification": "Authentication configuration review",
+          "evidence": "IAM policy export"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "identity-access-management",
+        "api-security"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.308-a6",
+      "name": "Security incident procedures",
+      "provision": "45 CFR 164.308(a)(6)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Identify and respond to suspected or known security incidents, mitigate harmful effects where practicable, and document incidents and outcomes (Required).",
+      "engineering_controls": [
+        {
+          "control": "Incident runbooks with PHI-specific triage that feeds the breach risk assessment under Subpart D",
+          "rules": [
+            "ENG-DM-005"
+          ],
+          "verification": "Tabletop exercise at least annually",
+          "evidence": "Exercise report and incident records"
+        }
+      ],
+      "skills": [
+        "security-incident-response",
+        "incident-management"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164",
+        "nist-sp-800-61r3"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.308-a7",
+      "name": "Contingency plan",
+      "provision": "45 CFR 164.308(a)(7)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Data backup, disaster recovery and emergency mode operation plans are Required; testing/revision and criticality analysis are Addressable.",
+      "engineering_controls": [
+        {
+          "control": "Automated backups of ePHI stores with restore tests to verify exact retrievable copies; documented RTO/RPO per application criticality",
+          "rules": [
+            "ENG-RL-010"
+          ],
+          "verification": "Scheduled restore drills compare restored data checksums",
+          "evidence": "Restore test reports"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "cloud-security"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.310",
+      "name": "Physical safeguards including device and media disposal",
+      "provision": "45 CFR 164.310",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Limit physical access to facilities and workstations; disposal and media re-use sanitisation are Required; facility, accountability and pre-move backup specifications are Addressable. For cloud hosting, physical controls are largely inherited and must be confirmed in the BAA and provider assurance.",
+      "engineering_controls": [
+        {
+          "control": "Media sanitisation procedure aligned to recognised guidance before disposal or re-use, with certificates of destruction",
+          "rules": [],
+          "verification": "Sample disposal records",
+          "evidence": "Sanitisation certificates"
+        },
+        {
+          "control": "Full-disk encryption and MDM on endpoints that can access ePHI",
+          "rules": [],
+          "verification": "MDM compliance report",
+          "evidence": "Endpoint compliance export"
+        }
+      ],
+      "skills": [
+        "security-engineering",
+        "cloud-security"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164",
+        "nist-sp-800-88"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-BAA",
+      "name": "Business associate agreements",
+      "provision": "45 CFR 164.308(b), 164.314(a), 164.502(e), 164.504(e)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "A covered entity or business associate lets a vendor or subcontractor create, receive, maintain or transmit PHI on its behalf"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)"
+      ],
+      "obligation": "Obtain satisfactory written assurances: the business associate must comply with the Security Rule, flow obligations down to subcontractors, and report security incidents including breaches.",
+      "engineering_controls": [
+        {
+          "control": "Block provisioning of PHI to any vendor (SaaS, cloud, logging, AI/LLM API) without a signed BAA recorded in the vendor register",
+          "rules": [],
+          "verification": "Architecture review gate and egress review for PHI-bearing data flows",
+          "evidence": "Vendor register with BAA references"
+        },
+        {
+          "control": "Ensure telemetry, error tracking and analytics pipelines either exclude PHI or are covered by a BAA",
+          "rules": [
+            "ENG-RL-012"
+          ],
+          "verification": "Data-flow scan of observability payloads for PHI",
+          "evidence": "Scan results"
+        }
+      ],
+      "skills": [
+        "vendor-management",
+        "legal-contract-management",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.502-b",
+      "name": "Minimum necessary",
+      "provision": "45 CFR 164.502(b), 164.514(d)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)",
+        "Disclosures to a provider for treatment and other exceptions in 164.502(b)(2)"
+      ],
+      "obligation": "Make reasonable efforts to limit PHI used, disclosed or requested to the minimum necessary for the purpose.",
+      "engineering_controls": [
+        {
+          "control": "Role- and purpose-scoped views/APIs returning only required PHI fields; default-deny on bulk exports",
+          "rules": [
+            "ENG-SEC-009",
+            "ENG-SEC-003",
+            "ENG-CR-010",
+            "ENG-SEC-041"
+          ],
+          "verification": "Review API responses per role against a field matrix",
+          "evidence": "Field-access matrix and API contract tests"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "api-security",
+        "data-engineering"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-BREACH",
+      "name": "Breach notification",
+      "provision": "45 CFR 164.400-414",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "The organisation is a covered entity or business associate that creates, receives, maintains or transmits electronic PHI"
+      ],
+      "not_applicable_when": [
+        "The organisation is neither a covered entity (health plan, clearinghouse, or provider transmitting standard electronic transactions) nor a business associate of one",
+        "Data is de-identified under 164.514(b)",
+        "PHI was secured (e.g. encrypted per HHS guidance) so it is not 'unsecured PHI'"
+      ],
+      "obligation": "Covered entities notify affected individuals without unreasonable delay and no later than 60 calendar days after discovery; notify HHS contemporaneously for breaches of 500+ individuals or in an annual log submission within 60 days after year end for smaller breaches; business associates notify the covered entity within the same 60-day outer limit with affected individuals' identities.",
+      "engineering_controls": [
+        {
+          "control": "Record discovery timestamp (first day known or reasonably knowable) and drive a 60-day countdown with escalation",
+          "rules": [],
+          "verification": "Incident tooling test of deadline calculation",
+          "evidence": "Incident timeline"
+        },
+        {
+          "control": "Be able to determine affected individuals from audit logs and data lineage",
+          "rules": [
+            "ENG-SEC-027"
+          ],
+          "verification": "Drill: reconstruct affected set for a simulated compromised credential",
+          "evidence": "Drill report"
+        },
+        {
+          "control": "Maintain the sub-500 breach log for annual HHS submission",
+          "rules": [],
+          "verification": "Year-end review",
+          "evidence": "Breach log"
+        }
+      ],
+      "skills": [
+        "security-incident-response",
+        "privacy-engineering",
+        "observability-engineering"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-164.514",
+      "name": "De-identification",
+      "provision": "45 CFR 164.514(a)-(b)",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Data derived from PHI is to be used outside HIPAA constraints (analytics, ML training, sharing)"
+      ],
+      "not_applicable_when": [
+        "Data remains PHI and is handled under the Privacy and Security Rules"
+      ],
+      "obligation": "Information is not individually identifiable only via expert determination (documented very small re-identification risk) or safe harbor removal of the listed identifiers with no actual knowledge of re-identifiability.",
+      "engineering_controls": [
+        {
+          "control": "Implement de-identification pipelines that remove or generalise all safe-harbor identifiers (including dates except year, small-population ZIP3, device IDs, URLs, IPs, biometrics, images) or retain an expert determination report",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Automated scanner on output datasets; re-identification review for expert method",
+          "evidence": "Pipeline test results or expert determination report"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "ml-engineering"
+      ],
+      "sources": [
+        "hipaa-45-cfr-164"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-PRIVACY-2026",
+      "name": "Privacy Rule modifications (care coordination and individual engagement)",
+      "provision": "Final rule 91 FR 74964 (2026-11-19)",
+      "status": "pending",
+      "effective_date": "2027-01-19",
+      "applies_when": [
+        "A covered entity or business associate subject to the Privacy Rule"
+      ],
+      "not_applicable_when": [
+        "Entities outside HIPAA"
+      ],
+      "obligation": "HHS finalised Privacy Rule changes aimed at individual access and care coordination, effective 2027-01-19. The compliance date and specific provision changes were not read in this review.",
+      "engineering_controls": [
+        {
+          "control": "Have counsel map the final rule's changed provisions and compliance date to access-request, disclosure and notice workflows before changing systems",
+          "rules": [],
+          "verification": "Legal gap analysis reviewed by the privacy officer",
+          "evidence": "Gap analysis and change plan"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "hhs-hipaa-privacy-rule-2026-final"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "HIPAA-SECURITY-NPRM-2025",
+      "name": "Proposed Security Rule update (not final)",
+      "provision": "NPRM 2024-30983 (published 2025-01-06), RIN 0945-AA22",
+      "status": "pending",
+      "effective_date": "unknown",
+      "applies_when": [
+        "An organisation wants to anticipate possible Security Rule changes"
+      ],
+      "not_applicable_when": [
+        "Any claim that the proposed requirements are in force"
+      ],
+      "obligation": "HHS proposed strengthening the Security Rule in January 2025. As of 2027-01-02 the Federal Register lists only the proposed rule under this RIN and the eCFR text of 164.308-164.312 still shows 2013 amendments, so the proposal is not in effect.",
+      "engineering_controls": [
+        {
+          "control": "Monitor the rulemaking; treat proposed controls as optional hardening rather than legal requirements",
+          "rules": [],
+          "verification": "Regulatory watch review",
+          "evidence": "Watch log"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering"
+      ],
+      "sources": [
+        "hhs-hipaa-security-nprm-2025"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    }
+  ]
+}

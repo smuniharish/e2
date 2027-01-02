@@ -95,6 +95,7 @@ ICP and buying-group definitions, lifecycle and SLA document, funnel model with 
 ## Related skills
 - `digital-marketing` - channel execution and experiments.
 - `content-marketing` - offers and nurture assets.
+- `content-marketing` - webinar run-of-show in [Production workflows](../content-marketing/references/production-workflows.md) section 8; feed registration and attendance into the engagement component of lead scoring.
 - `marketing-operations` - CRM fields, tracking, consent and data quality.
 - `revenue-operations` - shared funnel definitions and reporting.
 - `sales-development` - outbound and inbound qualification.

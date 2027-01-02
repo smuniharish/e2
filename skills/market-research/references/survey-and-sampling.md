@@ -141,6 +141,28 @@ Pre-write each rule, apply it consistently and report counts removed:
 
 Note-taking: separate observation (what they said or did) from interpretation; tag each note with anonymised participant ID, segment and timestamp so synthesis stays traceable.
 
+## 8. Design choice rules
+- **Probability or non-probability sample?** Use a probability sample when a published population estimate, regulatory submission or high-stakes forecast depends on the number. A non-probability panel is acceptable for directional reads, concept screening and within-sample comparisons if you disclose it, use quotas or matching on variables related to the outcome, and avoid classical margins of error.
+- **How many interviews?** Stop when new interviews in each key segment stop yielding new codes for the decision questions (saturation), not at a fixed count; plan for at least several per segment and record the saturation evidence.
+- **How precise must a survey be?** Size on the smallest subgroup you must report. About 385 completes give roughly plus or minus 5 percentage points at 95 percent confidence for a proportion near 50 percent under simple random sampling; weighting and clustering reduce effective precision.
+- **Top-down vs bottom-up sizing:** bottom-up is required for operating plans and sales capacity; top-down is a sanity check. If the two differ by more than a factor of about two, find the definitional or assumption gap before presenting either.
+
+Formulas:
+- Sample size for a proportion: n0 = z^2 p(1 - p) / e^2 (z = 1.96, p = 0.5, e = 0.05 gives 385); finite population correction n = n0 / (1 + (n0 - 1) / N) gives 323 for N = 2,000.
+- Effective sample size after weighting: n_eff = (sum w)^2 / sum(w^2); report it beside the unweighted base.
+- Bottom-up SOM = min(demand-constrained wins, capacity-constrained wins) accumulated over the period net of churn, never SAM times an arbitrary share.
+
+## 9. Common failure modes
+- **Leading or hypothetical questions** -> inflated demand. Fix: ask about past behaviour and actual spend; use trade-off methods for preference.
+- **Convenience sample presented as representative** -> wrong prevalence. Fix: disclose selection, compare against benchmarks, weight cautiously or re-field on a better frame.
+- **Ambiguous "response rate"** -> unverifiable quality. Fix: disposition table plus named outcome rate.
+- **TAM equals everyone with the problem times list price** -> inflated opportunity. Fix: restrict to served category, realistic price, reachable channels; show SAM and SOM separately.
+- **Double counting** across segments, channels or geographies. Fix: mutually exclusive segment tree and one unit of count.
+- **Users confused with buyers** -> wrong segment sizing and messaging. Fix: map the buying unit and budget holder.
+- **Ignoring substitutes and non-consumption** -> overstated share. Fix: include spreadsheets, agencies, in-house tools and doing nothing.
+- **Survey fraud and bots** in online panels. Fix: pre-registered quality rules, open-end review, device and speed checks, report removals.
+- **Percentages without bases** or stale undated sources. Fix: always show n, flag bases below about 30 and date every source.
+
 ## Recovery when research goes wrong
 
 - **Incidence or completes far below plan mid-field**: pause, check the screener and the frame before buying more sample; widening quotas or switching to a cheaper panel changes the population, so record it and get the decision owner's agreement before continuing.

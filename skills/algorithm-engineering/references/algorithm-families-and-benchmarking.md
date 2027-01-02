@@ -161,3 +161,23 @@ Benchmark traps:
 - Results not consumed, letting the compiler delete the work.
 - Comparing variants that return different results.
 - Machine noise from other processes, thermal throttling or frequency scaling.
+
+## 6. Graph layout selection
+Classify the graph before choosing a layout algorithm; the family determines what a readable drawing can show.
+
+| Graph family | Approach | Tool examples |
+|---|---|---|
+| Rooted tree or hierarchy | Tidy tree (layered, parent centred over children) or radial tree for wide shallow trees | Graphviz `dot`, `twopi` |
+| Directed acyclic graph, flows, dependencies | Layered (Sugiyama-style): remove cycles, assign layers, reduce crossings, assign coordinates; orthogonal or spline edge routing | `dot` |
+| General undirected network | Stress majorisation or force-directed placement; scalable force-directed variants for thousands of nodes | `neato`, `fdp`, `sfdp` |
+| Cycles, rings, small symmetric graphs | Circular | `circo` |
+| Clustered or nested graphs | Cluster packing or treemap of clusters | `osage`, `patchwork` |
+
+Readability review checks (state which were measured):
+- Edge crossings minimised; count them when comparing layouts.
+- No node-node or node-label overlap; run an overlap-removal pass after placement.
+- Edge direction consistent in layered layouts (for example top to bottom).
+- Stability under edits: adding or removing a node moves few others. Seed force layouts, reuse previous positions as the starting point, or pin anchor nodes.
+- Labels legible at the target output size.
+
+Large graphs: do not render everything. Filter to the question being asked (neighbourhood of a node, path between two nodes, top-k by weight), aggregate into clusters that expand on demand, or show a summary (adjacency matrix, degree distribution). As a rough guide, node-link drawings become hard to read beyond a few hundred visible nodes; measure with the actual data and viewers.

@@ -164,9 +164,10 @@ Escalate breaking changes to widely used interfaces, irreversible migrations, re
 A release plan or record containing: version and compatibility statement, artefact digests, SBOM and provenance references, signature verification evidence, reproducibility result, release notes, readiness decision, rollout stages with thresholds, rollback trigger and tested procedure, and post-release follow-ups.
 
 ## Reference files
-- [Versioning and branching](references/versioning-and-branching.md) - semantic and calendar versioning rules with an executed precedence check, branching models, hotfix and backport flow, changelogs and deprecation.
-- [Build integrity and signing](references/build-integrity-and-signing.md) - reproducible and hermetic builds, provenance levels, keyless signing and verification, promotion by digest.
+- [Versioning and branching](references/versioning-and-branching.md) - semantic and calendar versioning rules with an executed precedence check, branching models, hotfix and backport flow, changelogs, deprecation, commit and branch conventions and branch completion.
+- [Build integrity and signing](references/build-integrity-and-signing.md) - reproducible and hermetic builds, provenance levels, keyless signing and verification, promotion by digest, distribution content audit.
 - [Progressive delivery and rollback](references/progressive-delivery-and-rollback.md) - canary design and analysis, blue/green, rings, feature flags, database changes, rollback drills and readiness review.
+- Related: [AI risk and legal review triggers](../governance-risk-compliance/references/ai-risk-and-legal-review-triggers.md) section 1 - changes in a release that need legal review before shipping.
 
 ## Interaction with other skills
 Use this skill alongside only the other disciplines that materially affect the task. In particular, reconcile its recommendations with requirements, security, reliability, privacy, performance, maintainability and operational constraints. When recommendations conflict, use `engineering-decisions` and document the tradeoff; do not silently optimize one quality attribute by violating a hard constraint in another.

@@ -134,6 +134,7 @@ Quality plan or report: selected characteristics with measurable requirements, r
 ## Reference files
 - [Defect taxonomy and escape analysis](references/defect-taxonomy-and-escape-analysis.md) - orthogonal defect attributes, reading distributions, an executed phase-containment calculation, escape analysis procedure and cost of quality.
 - [Quality metrics and their pitfalls](references/quality-metrics-and-pitfalls.md) - metric catalogue with definitions, failure modes and safer alternatives; test strategy across levels; quality gates.
+- [Completion-claim audit](references/completion-claim-audit.md) - false-green patterns (steps that cannot fail, skipped suites, self-mocking tests, silent fallbacks), per-outcome evidence grading and reporting with counts and denominators.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

@@ -78,46 +78,7 @@ Metric selection:
 - **Consider:** Monitor for training-serving skew by logging the exact features the model saw in production, prefer a simple working pipeline before sophisticated models, and treat label quality as a first-class engineering problem.
 
 ## Implementation patterns
-Fine-tuning a torchvision backbone with its matching transforms (the `weights=` enum API needs torchvision 0.13 or later and `transforms.v2` is stable from 0.16; verify against the installed version):
-```python
-import torch
-from torch import nn
-from torchvision.models import resnet50, ResNet50_Weights
-
-weights = ResNet50_Weights.DEFAULT
-model = resnet50(weights=weights)
-eval_tf = weights.transforms()          # resize, crop, scale and normalise as in pretraining
-model.fc = nn.Linear(model.fc.in_features, num_classes)
-
-for p in model.parameters():            # linear probe first
-    p.requires_grad = False
-for p in model.fc.parameters():
-    p.requires_grad = True
-
-# later, full fine-tune with discriminative learning rates
-for p in model.parameters():
-    p.requires_grad = True
-optimizer = torch.optim.AdamW([
-    {"params": [p for n, p in model.named_parameters() if not n.startswith("fc.")], "lr": 1e-4},
-    {"params": model.fc.parameters(), "lr": 1e-3},
-], weight_decay=0.05)
-```
-
-Training augmentation that keeps boxes consistent (torchvision transforms v2):
-```python
-import torch
-from torchvision.transforms import v2
-
-train_tf = v2.Compose([
-    v2.ToImage(),
-    v2.RandomPhotometricDistort(p=0.5),
-    v2.RandomHorizontalFlip(p=0.5),      # remove for text or left/right-specific classes
-    v2.RandomResizedCrop(size=(640, 640), scale=(0.5, 1.0), antialias=True),
-    v2.SanitizeBoundingBoxes(),          # drop boxes that became degenerate
-    v2.ToDtype(torch.float32, scale=True),
-])
-# pass targets as tv_tensors.BoundingBoxes(format="XYXY", canvas_size=(H, W)) so they are transformed too
-```
+Fine-tuning code for a torchvision backbone with its bundled transforms (linear probe, then discriminative learning rates) and a transforms v2 training pipeline that moves boxes with the image are in [vision data and deployment](references/cv-data-and-deployment.md#fine-tuning-and-augmentation-code). The `weights=` enum API needs torchvision 0.13 or later and `transforms.v2` is stable from 0.17; verify against the installed version.
 
 Loading images safely and consistently:
 ```python
@@ -152,12 +113,7 @@ Mask IoU/Dice code, box IoU and NMS helpers, and class-balanced sampling are in 
 - Thresholds tuned on the test set -> optimistic reported metrics.
 
 ## Troubleshooting
-- Good validation, poor production: compare production input statistics (brightness histogram, resolution, aspect ratio, compression level, channel means) with training; sample and inspect production images; check preprocessing parity.
-- Detector misses small objects: check anchor or stride suitability, input resolution, tiling for large frames, and AP for small objects.
-- Many duplicate boxes: NMS threshold too high, or class-agnostic NMS needed.
-- Segmentation boundaries blurry: loss dominated by interior pixels; add Dice or boundary-aware loss, check mask resizing uses nearest-neighbour interpolation.
-- Fine-tuning makes things worse than a linear probe: learning rate too high for the backbone, BatchNorm statistics disrupted by small batches; lower backbone LR or freeze BatchNorm.
-See [vision metrics and evaluation](references/cv-metrics-and-evaluation.md) and [vision data and deployment](references/cv-data-and-deployment.md).
+Symptom checks for good-validation-poor-production gaps, missed small objects, duplicate boxes, blurry segmentation boundaries and fine-tuning that underperforms a linear probe are in [vision data and deployment](references/cv-data-and-deployment.md#troubleshooting); metric pitfalls are in [vision metrics and evaluation](references/cv-metrics-and-evaluation.md).
 
 ## Security, reliability and performance
 - Images may contain faces, licence plates, documents, location metadata (EXIF GPS) and screens; strip metadata, minimise retention and restrict access to raw imagery.

@@ -1,0 +1,365 @@
+{
+  "schema_version": 1,
+  "framework": "soc2",
+  "title": "SOC 2 (2017 TSC, revised points of focus 2022) engineering pack",
+  "status_note": "Criteria references are to the 2017 TSC; the control wording is E2's. A SOC 2 report is an auditor's attestation opinion, not a certification. Proposed 2027 TSC were exposed for comment in Nov 2026 and may change criteria.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Do customers or contracts require a SOC 2 report, and Type 1 or Type 2?",
+    "Which categories beyond Security are in scope?",
+    "Which subservice organisations are carved out or included, and which complementary user entity controls do we rely on?"
+  ],
+  "requirements": [
+    {
+      "id": "SOC2-SCOPE",
+      "name": "Define system boundary, service commitments and report type",
+      "provision": "SOC 2 description criteria (DC 200); TSC category selection",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "a SOC 2 examination is planned"
+      ],
+      "not_applicable_when": [
+        "no SOC 2 report is sought"
+      ],
+      "obligation": "Management describes the system, its commitments and system requirements, chooses categories (Security always; Availability, Processing Integrity, Confidentiality, Privacy optional) and whether the report covers design at a point in time (Type 1) or design and operating effectiveness over a period (Type 2).",
+      "engineering_controls": [
+        {
+          "control": "Produce a system description with boundaries, subservice organisations and complementary user entity controls",
+          "rules": [],
+          "verification": "Walk-through with service auditor",
+          "evidence": "System description draft, CUEC list"
+        },
+        {
+          "control": "Map each control to criteria and owners in a control matrix",
+          "rules": [],
+          "verification": "Gap assessment",
+          "evidence": "Control matrix"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022",
+        "aicpa-soc-suite"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-CC3",
+      "name": "Risk assessment including fraud and change",
+      "provision": "CC3.1-CC3.4",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Security category (always)"
+      ],
+      "not_applicable_when": [
+        "no SOC 2 examination"
+      ],
+      "obligation": "Specify objectives, identify and analyse risks (including fraud and significant changes) and decide responses.",
+      "engineering_controls": [
+        {
+          "control": "Maintain a risk register reviewed at least annually and on significant change",
+          "rules": [],
+          "verification": "Inspect review dates and risk treatment decisions",
+          "evidence": "Risk register, review minutes"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "threat-modeling"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-CC6",
+      "name": "Logical and physical access controls",
+      "provision": "CC6.1-CC6.8",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Security category (always)"
+      ],
+      "not_applicable_when": [
+        "no SOC 2 examination"
+      ],
+      "obligation": "Restrict access to authorised users by least privilege, provision and deprovision promptly, protect boundaries and data in transmission, and prevent or detect malicious software.",
+      "engineering_controls": [
+        {
+          "control": "SSO with MFA, role-based access and automated joiner/mover/leaver",
+          "rules": [
+            "ENG-SEC-008",
+            "ENG-SEC-003"
+          ],
+          "verification": "Sample terminations vs access removal times",
+          "evidence": "IdP logs, access review records"
+        },
+        {
+          "control": "Encrypt data in transit and at rest; restrict network ingress",
+          "rules": [
+            "ENG-SEC-038",
+            "ENG-SEC-034",
+            "ENG-SEC-041"
+          ],
+          "verification": "Configuration scans",
+          "evidence": "Scan results, IaC policies"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "identity-access-management",
+        "cloud-security"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-CC7",
+      "name": "System operations: monitoring, incident detection and response",
+      "provision": "CC7.1-CC7.5",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Security category (always)"
+      ],
+      "not_applicable_when": [
+        "no SOC 2 examination"
+      ],
+      "obligation": "Detect configuration changes and vulnerabilities, monitor for anomalies, evaluate security events, respond to incidents and recover.",
+      "engineering_controls": [
+        {
+          "control": "Vulnerability scanning and alerting on anomalous activity with triage SLAs",
+          "rules": [
+            "ENG-SEC-037",
+            "ENG-SEC-027",
+            "ENG-RL-016"
+          ],
+          "verification": "Sample alerts to closure",
+          "evidence": "Alert tickets, scan reports"
+        },
+        {
+          "control": "Incident response plan with post-incident reviews",
+          "rules": [
+            "ENG-DM-005"
+          ],
+          "verification": "Inspect incident records over the period",
+          "evidence": "Incident reports, postmortems"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "security-incident-response",
+        "observability-engineering",
+        "vulnerability-management"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-CC8",
+      "name": "Change management",
+      "provision": "CC8.1",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Security category (always)"
+      ],
+      "not_applicable_when": [
+        "no SOC 2 examination"
+      ],
+      "obligation": "Authorise, design, test, approve and implement changes to infrastructure, data, software and procedures in a controlled way.",
+      "engineering_controls": [
+        {
+          "control": "Branch protection requiring peer review and passing CI before merge; deployment only via pipeline",
+          "rules": [
+            "ENG-SEC-025"
+          ],
+          "verification": "Sample merged changes for approval and test evidence",
+          "evidence": "PR history, pipeline logs"
+        },
+        {
+          "control": "Emergency change path with retrospective approval",
+          "rules": [],
+          "verification": "Sample emergency changes",
+          "evidence": "Change records"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "release-engineering",
+        "devops-delivery"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-CC9",
+      "name": "Vendor and business-disruption risk mitigation",
+      "provision": "CC9.1-CC9.2",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Security category (always)"
+      ],
+      "not_applicable_when": [
+        "no SOC 2 examination"
+      ],
+      "obligation": "Identify and mitigate risks from business disruption and from vendors and business partners.",
+      "engineering_controls": [
+        {
+          "control": "Vendor inventory with risk tiering and periodic review of vendor assurance reports",
+          "rules": [],
+          "verification": "Inspect reviews for critical vendors",
+          "evidence": "Vendor register, reviewed SOC reports"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "vendor-management",
+        "business-continuity"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-A1",
+      "name": "Availability",
+      "provision": "A1.1-A1.3",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Availability category selected"
+      ],
+      "not_applicable_when": [
+        "Availability not in scope of the report"
+      ],
+      "obligation": "Manage capacity, protect against environmental threats, back up data and test recovery to meet availability commitments.",
+      "engineering_controls": [
+        {
+          "control": "Capacity monitoring, automated backups and periodic restore tests",
+          "rules": [
+            "ENG-RL-010",
+            "ENG-RL-013"
+          ],
+          "verification": "Restore test against RTO/RPO",
+          "evidence": "Restore test reports, capacity dashboards"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "disaster-recovery-engineering",
+        "reliability-engineering"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-C1-PI1",
+      "name": "Confidentiality and processing integrity",
+      "provision": "C1.1-C1.2; PI1.1-PI1.5",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Confidentiality and/or Processing Integrity category selected"
+      ],
+      "not_applicable_when": [
+        "categories not in scope"
+      ],
+      "obligation": "Identify and protect confidential information and dispose of it when retention ends; ensure processing inputs, processing and outputs are complete, valid, accurate and timely.",
+      "engineering_controls": [
+        {
+          "control": "Data classification with retention and verified deletion jobs",
+          "rules": [
+            "ENG-SEC-040"
+          ],
+          "verification": "Sample deletion evidence",
+          "evidence": "Classification policy, deletion logs"
+        },
+        {
+          "control": "Input validation and reconciliation checks on processing pipelines",
+          "rules": [
+            "ENG-CR-001",
+            "ENG-RL-007"
+          ],
+          "verification": "Reconciliation reports review",
+          "evidence": "Reconciliation outputs"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "data-quality-engineering",
+        "document-record-management"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "SOC2-P",
+      "name": "Privacy",
+      "provision": "P1-P8",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Privacy category selected"
+      ],
+      "not_applicable_when": [
+        "Privacy not in scope (privacy law obligations still apply independently)"
+      ],
+      "obligation": "Address notice, choice and consent, collection, use and retention, access, disclosure, quality and monitoring of personal information against commitments.",
+      "engineering_controls": [
+        {
+          "control": "Data inventory of personal information with purpose, retention and access paths",
+          "rules": [
+            "ENG-SEC-039",
+            "ENG-SEC-040"
+          ],
+          "verification": "Trace sample records",
+          "evidence": "Processing inventory"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "internal-audit",
+        "privacy-engineering"
+      ],
+      "sources": [
+        "aicpa-tsc-2017-rev-2022"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    }
+  ]
+}

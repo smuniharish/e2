@@ -138,6 +138,8 @@ Use specification, task analysis with critical tasks, use-error and control reco
 ## Reference files
 - [Task analysis and usability testing](references/task-analysis-and-usability-testing.md) - use specification, hierarchical and perception-cognition-action analysis, use-error classes and controls, evaluation methods, test planning, executed questionnaire and workload scoring, situation awareness and reporting.
 - [Alarm and error-tolerant design](references/alarm-and-error-tolerant-design.md) - alarm lifecycle, rationalisation, priority distribution, performance benchmarks with an executed alarm-log analysis, presentation rules, error-tolerant interface principles and automation oversight.
+- [Visual artefact design and QA](references/visual-artefact-qa.md) - composition checklist, render-and-inspect before delivery, slide narrative and safe presentation-file edits, theme tokens with preview and consent, evidence labels and accessible handoff.
+- Related: [Visual design and fidelity](../frontend-engineering/references/visual-design-and-fidelity.md) section 8 - review rubric for interface changes.
 
 ## Interaction with other skills
 Combine with requirements, architecture, safety, security, quality, testing, reliability, lifecycle and human-factors disciplines as relevant. Resolve conflicts using `engineering-decisions`; treat applicable safety and regulatory requirements as hard constraints.

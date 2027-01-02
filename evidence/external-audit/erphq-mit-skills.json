@@ -21,7 +21,7 @@
     "skill_like_files": 251,
     "skill_like_files_recorded": 251,
     "records": 251,
-    "content_depth_records": 189
+    "content_depth_records": 201
   },
   "status": "complete",
   "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
@@ -101,9 +101,9 @@
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling.",
       "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling. Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md (body read, gap confirmed). E2 mentions work orders only for internal asset maintenance and field service only in passing.",
+      "rationale": "Field service (dispatch models, appointment windows, van stock, first-time-fix) is a distinct operations domain; no standards-body or regulator source was found, and customer-support SKILL.md is near its size limit. Better owned by a field-service or facilities/operations skill. Requested from the lead.",
       "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md, whose body was read. Blob 639e0578b5d2 at the recorded commit.",
+      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md, whose body was read. Blob 639e0578b5d2 at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found.",
       "priority": "P2",
       "why_it_matters": "Organisations with on-site technicians need dispatch, appointment and parts discipline to hit first-time-fix and cost targets; E2 covers internal maintenance work orders only.",
       "acceptance_criteria": [
@@ -312,9 +312,9 @@
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling.",
       "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling. Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md (body read, gap confirmed). E2 mentions work orders only for internal asset maintenance and field service only in passing.",
+      "rationale": "Field service (dispatch models, appointment windows, van stock, first-time-fix) is a distinct operations domain; no standards-body or regulator source was found, and customer-support SKILL.md is near its size limit. Better owned by a field-service or facilities/operations skill. Requested from the lead.",
       "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md, whose body was read. Blob 33bb3bf9b91c at the recorded commit.",
+      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md, whose body was read. Blob 33bb3bf9b91c at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found.",
       "priority": "P2",
       "why_it_matters": "Organisations with on-site technicians need dispatch, appointment and parts discipline to hit first-time-fix and cost targets; E2 covers internal maintenance work orders only.",
       "acceptance_criteria": [
@@ -523,9 +523,9 @@
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling.",
       "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling. E2 mentions work orders only for internal asset maintenance and field service only in passing. Dispatch, scheduling and first-time-fix discipline is a distinct vendor-neutral service operation; named tools (ServiceTitan, Jobber) and ERP•AI templates are incidental.",
+      "rationale": "Field service (dispatch models, appointment windows, van stock, first-time-fix) is a distinct operations domain; no standards-body or regulator source was found, and customer-support SKILL.md is near its size limit. Better owned by a field-service or facilities/operations skill. Requested from the lead.",
       "e2_references": [],
-      "evidence": "Read full body: What This Process Does; With Agents; Key Decisions (work order types, dispatching model, scheduling windows, truck stock, mobile technology); Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks; Adding Complexity. E2 check: grep 'field service' (3 passing mentions), 'work order' (facilities-asset-management only), 'dispatch'; customer-support/SKILL.md. Blob c922de3fa91b at the recorded commit.",
+      "evidence": "Read full body: What This Process Does; With Agents; Key Decisions (work order types, dispatching model, scheduling windows, truck stock, mobile technology); Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks; Adding Complexity. E2 check: grep 'field service' (3 passing mentions), 'work order' (facilities-asset-management only), 'dispatch'; customer-support/SKILL.md. Blob c922de3fa91b at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found.",
       "priority": "P2",
       "why_it_matters": "Organisations with on-site technicians need dispatch, appointment and parts discipline to hit first-time-fix and cost targets; E2 covers internal maintenance work orders only.",
       "acceptance_criteria": [
@@ -579,37 +579,24 @@
       "capability": "Coordinating support across email, chat, voice, social and messaging with unified routing, conversation continuity and per-channel staffing.",
       "depth": "content",
       "e2_skills": [
-        "customer-support",
-        "customer-experience"
+        "customer-support"
       ],
       "existing_coverage": "Partial. customer-support defines channel trade-offs, per-priority and per-channel targets, routing attributes including channel and authenticated identity, and per-interval, per-channel staffing; customer-experience maps journeys across channels.",
       "missing_coverage": "E2 lacks cross-channel identity resolution and context stitching, a channel-switching protocol, phased channel rollout gated on staffing, and channel-switch-rate monitoring. Per-channel targets, routing attributes, concurrency staffing and channel trade-offs are covered.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection found that the external skill's defining capability - one continuous case history across email, chat, phone, social and messaging through identity resolution and context stitching, plus channel-switch rules - is absent in E2. customer-support covers channel trade-offs, routing attributes, per-channel targets and staffing, and customer-experience covers journeys, so the gap is a focused extension rather than a new skill. ERP template and product-module advice is vendor-specific and excluded.",
+      "decision": "integrated",
+      "rationale": "Added §8 omnichannel identity resolution (primary/secondary keys, unverified social handles), one case per issue, channel-switch protocol (PII on public social, complexity, documents) with no re-explaining, rollout gated on staffing and per-channel targets, channel-switch and repeat-contact monitoring, link to customer-experience journey maps. Vendor-neutral.",
       "e2_references": [
-        "skills/customer-support/SKILL.md",
         "skills/customer-support/references/support-model-design.md",
-        "skills/customer-support/references/staffing-and-queueing.md"
+        "skills/customer-support/SKILL.md"
       ],
-      "evidence": "Content inspection: read departments/customer-support/03-org-1k-plus/omnichannel/SKILL.md at eaa34a70a3bc; compared with customer-support/SKILL.md#Decision guidance; customer-support/references/support-model-design.md#2. Routing design; customer-support/references/staffing-and-queueing.md#7. Abandonment, retrials and blended work",
+      "evidence": "Content inspection: read departments/customer-support/03-org-1k-plus/omnichannel/SKILL.md at eaa34a70a3bc; compared with customer-support/SKILL.md#Decision guidance; customer-support/references/support-model-design.md#2. Routing design; customer-support/references/staffing-and-queueing.md#7. Abandonment, retrials and blended work; Integration review 2027-01-02: E2 practice recommendation consistent with existing support-model-design routing and complaint sections; no new external source. No Must added.",
       "e2_sections": [
         "skills/customer-support/SKILL.md#Decision guidance",
         "skills/customer-support/references/support-model-design.md#2. Routing design",
         "skills/customer-support/references/staffing-and-queueing.md#7. Abandonment, retrials and blended work"
       ],
-      "priority": "P3",
-      "why_it_matters": "Customers who switch channels and must repeat themselves generate repeat contacts and effort; E2 support guidance designs channels independently and would not prompt an agent to plan identity resolution, context continuity or channel-switch rules.",
-      "owner_role": "Customer support operations lead",
-      "acceptance_criteria": [
-        "customer-support references define cross-channel customer identity resolution (primary and secondary keys, unverified social handles) and linking of one issue across channels into a single case history",
-        "A channel-switch protocol states when to move a conversation (PII on public social, complexity, document exchange), how to explain it, and that the customer never re-explains the issue",
-        "Channel rollout guidance requires staffing and per-channel targets before a channel is launched, with channel-switch rate and repeat-contact rate as monitored metrics",
-        "Guidance stays vendor-neutral and links to customer-experience journey mapping"
-      ],
-      "dependencies": [
-        "customer-support",
-        "customer-experience",
-        "skills/customer-support/references/support-model-design.md#2. Routing design"
+      "related_e2_skills": [
+        "customer-experience"
       ]
     },
     {
@@ -772,64 +759,43 @@
       "path": "departments/finance-accounting/01-org-under-100/consolidation/SKILL.md",
       "name": "consolidation",
       "capability": "Producing group financial statements across legal entities: ownership structure, account mapping, intercompany elimination, currency translation, non-controlling interests and top-side entries.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "general-ledger-period-close",
-        "finance-accounting"
+        "general-ledger-period-close"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 covers intercompany matching and elimination but not consolidation method choice, translation of foreign subsidiaries, non-controlling interest, goodwill top-sides or ownership changes.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 covers intercompany matching and elimination but not consolidation method choice, translation of foreign subsidiaries, non-controlling interest, goodwill top-sides or ownership changes. Scale variant of departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md (body read, gap confirmed). general-ledger-period-close handles intercompany elimination and FX revaluation, yet translation, NCI and consolidation scope are absent.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md, whose body was read. Blob db66cd7c0f89 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Groups with several legal entities need consolidated statements; errors in scope, translation or non-controlling interests misstate group results.",
-      "acceptance_criteria": [
-        "Consolidation scope and method decision guide (subsidiary, associate, joint arrangement)",
-        "Group account mapping and consolidation calendar",
-        "Translation of foreign operations and currency translation reserve roll-forward",
-        "Non-controlling interest, goodwill and top-side entry controls",
-        "Ownership change and disposal procedures"
+      "decision": "integrated",
+      "rationale": "Consolidation scope and method guide, group mapping and calendar, foreign-operation translation with CTR roll-forward, NCI, goodwill and top-side controls, ownership change and disposal table (sections 1-5).",
+      "e2_references": [
+        "skills/general-ledger-period-close/references/consolidation-and-fixed-assets.md",
+        "skills/general-ledger-period-close/SKILL.md"
       ],
-      "dependencies": [
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#5. Intercompany procedure",
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#6. FX revaluation",
-        "departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Group financial reporting lead"
+      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md, whose body was read. Blob db66cd7c0f89 at the recorded commit.; Integration review 2027-01-02: ['ifrs-10-consolidated-financial-statements', 'ias-28-associates-joint-ventures', 'ifrs-11-joint-arrangements', 'ias-21-foreign-exchange', 'ifrs-3-business-combinations']; Lead content inspection 2027-01-02: full body (10679 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "finance-accounting"
+      ]
     },
     {
       "path": "departments/finance-accounting/01-org-under-100/fixed-assets/SKILL.md",
       "name": "fixed-assets",
       "capability": "Accounting for property, plant and equipment: capitalisation policy, asset register, depreciation methods, impairment, disposals, physical verification and lease accounting.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "general-ledger-period-close",
-        "finance-accounting"
+        "general-ledger-period-close"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on capitalisation thresholds, useful-life and method choice, book versus tax depreciation, impairment triggers, disposals, construction in progress, asset verification or right-of-use lease measurement.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on capitalisation thresholds, useful-life and method choice, book versus tax depreciation, impairment triggers, disposals, construction in progress, asset verification or right-of-use lease measurement. Scale variant of departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md (body read, gap confirmed). E2 only posts depreciation during close and lists leases and impairment as judgement items; facilities-asset-management covers physical maintenance, not accounting.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md, whose body was read. Blob 97969dccb2a7 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Fixed assets and leases are material balances in most ERPs; wrong capitalisation, lives or impairment misstate profit and tax.",
-      "acceptance_criteria": [
-        "Capitalisation threshold and asset class policy template",
-        "Useful life and depreciation method decision guide with book versus tax differences",
-        "Asset register, tagging and physical verification procedure",
-        "Impairment trigger review, disposals and construction-in-progress controls",
-        "Right-of-use lease measurement overview with adviser escalation"
+      "decision": "integrated",
+      "rationale": "Fixed-asset policy template, life and method guidance, book versus tax, register and verification, CIP, impairment indicators, disposals and lessee lease measurement with adviser escalation (section 6).",
+      "e2_references": [
+        "skills/general-ledger-period-close/references/consolidation-and-fixed-assets.md",
+        "skills/general-ledger-period-close/SKILL.md"
       ],
-      "dependencies": [
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#4. Accruals and deferrals",
-        "skills/tax-compliance/references/tax-provision-and-compliance-workpapers.md#3. Provision workpaper structure",
-        "skills/facilities-asset-management/references/lifecycle-cost-and-reliability-math.md#4. Repair-or-replace by equivalent annual cost",
-        "departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Fixed asset accounting lead"
+      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md, whose body was read. Blob 97969dccb2a7 at the recorded commit.; Integration review 2027-01-02: ['ias-16-property-plant-equipment', 'ias-36-impairment-of-assets', 'ifrs-16-leases', 'ias-12-income-taxes']; Lead content inspection 2027-01-02: full body (9862 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "finance-accounting"
+      ]
     },
     {
       "path": "departments/finance-accounting/01-org-under-100/general-ledger/SKILL.md",
@@ -1060,64 +1026,43 @@
       "path": "departments/finance-accounting/02-org-100-to-1k/consolidation/SKILL.md",
       "name": "consolidation",
       "capability": "Producing group financial statements across legal entities: ownership structure, account mapping, intercompany elimination, currency translation, non-controlling interests and top-side entries.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "general-ledger-period-close",
-        "finance-accounting"
+        "general-ledger-period-close"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 covers intercompany matching and elimination but not consolidation method choice, translation of foreign subsidiaries, non-controlling interest, goodwill top-sides or ownership changes.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 covers intercompany matching and elimination but not consolidation method choice, translation of foreign subsidiaries, non-controlling interest, goodwill top-sides or ownership changes. Scale variant of departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md (body read, gap confirmed). general-ledger-period-close handles intercompany elimination and FX revaluation, yet translation, NCI and consolidation scope are absent.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md, whose body was read. Blob bfba76218fef at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Groups with several legal entities need consolidated statements; errors in scope, translation or non-controlling interests misstate group results.",
-      "acceptance_criteria": [
-        "Consolidation scope and method decision guide (subsidiary, associate, joint arrangement)",
-        "Group account mapping and consolidation calendar",
-        "Translation of foreign operations and currency translation reserve roll-forward",
-        "Non-controlling interest, goodwill and top-side entry controls",
-        "Ownership change and disposal procedures"
+      "decision": "integrated",
+      "rationale": "Consolidation scope and method guide, group mapping and calendar, foreign-operation translation with CTR roll-forward, NCI, goodwill and top-side controls, ownership change and disposal table (sections 1-5).",
+      "e2_references": [
+        "skills/general-ledger-period-close/references/consolidation-and-fixed-assets.md",
+        "skills/general-ledger-period-close/SKILL.md"
       ],
-      "dependencies": [
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#5. Intercompany procedure",
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#6. FX revaluation",
-        "departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Group financial reporting lead"
+      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/consolidation/SKILL.md, whose body was read. Blob bfba76218fef at the recorded commit.; Integration review 2027-01-02: ['ifrs-10-consolidated-financial-statements', 'ias-28-associates-joint-ventures', 'ifrs-11-joint-arrangements', 'ias-21-foreign-exchange', 'ifrs-3-business-combinations']; Lead content inspection 2027-01-02: full body (11868 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "finance-accounting"
+      ]
     },
     {
       "path": "departments/finance-accounting/02-org-100-to-1k/fixed-assets/SKILL.md",
       "name": "fixed-assets",
       "capability": "Accounting for property, plant and equipment: capitalisation policy, asset register, depreciation methods, impairment, disposals, physical verification and lease accounting.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "general-ledger-period-close",
-        "finance-accounting"
+        "general-ledger-period-close"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on capitalisation thresholds, useful-life and method choice, book versus tax depreciation, impairment triggers, disposals, construction in progress, asset verification or right-of-use lease measurement.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on capitalisation thresholds, useful-life and method choice, book versus tax depreciation, impairment triggers, disposals, construction in progress, asset verification or right-of-use lease measurement. Scale variant of departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md (body read, gap confirmed). E2 only posts depreciation during close and lists leases and impairment as judgement items; facilities-asset-management covers physical maintenance, not accounting.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md, whose body was read. Blob 069cff123e72 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Fixed assets and leases are material balances in most ERPs; wrong capitalisation, lives or impairment misstate profit and tax.",
-      "acceptance_criteria": [
-        "Capitalisation threshold and asset class policy template",
-        "Useful life and depreciation method decision guide with book versus tax differences",
-        "Asset register, tagging and physical verification procedure",
-        "Impairment trigger review, disposals and construction-in-progress controls",
-        "Right-of-use lease measurement overview with adviser escalation"
+      "decision": "integrated",
+      "rationale": "Fixed-asset policy template, life and method guidance, book versus tax, register and verification, CIP, impairment indicators, disposals and lessee lease measurement with adviser escalation (section 6).",
+      "e2_references": [
+        "skills/general-ledger-period-close/references/consolidation-and-fixed-assets.md",
+        "skills/general-ledger-period-close/SKILL.md"
       ],
-      "dependencies": [
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#4. Accruals and deferrals",
-        "skills/tax-compliance/references/tax-provision-and-compliance-workpapers.md#3. Provision workpaper structure",
-        "skills/facilities-asset-management/references/lifecycle-cost-and-reliability-math.md#4. Repair-or-replace by equivalent annual cost",
-        "departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Fixed asset accounting lead"
+      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md, whose body was read. Blob 069cff123e72 at the recorded commit.; Integration review 2027-01-02: ['ias-16-property-plant-equipment', 'ias-36-impairment-of-assets', 'ifrs-16-leases', 'ias-12-income-taxes']; Lead content inspection 2027-01-02: full body (11404 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "finance-accounting"
+      ]
     },
     {
       "path": "departments/finance-accounting/02-org-100-to-1k/general-ledger/SKILL.md",
@@ -1315,29 +1260,20 @@
       "capability": "Producing group financial statements across legal entities: ownership structure, account mapping, intercompany elimination, currency translation, non-controlling interests and top-side entries.",
       "depth": "content",
       "e2_skills": [
-        "general-ledger-period-close",
-        "finance-accounting"
+        "general-ledger-period-close"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 covers intercompany matching and elimination but not consolidation method choice, translation of foreign subsidiaries, non-controlling interest, goodwill top-sides or ownership changes.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: E2 covers intercompany matching and elimination but not consolidation method choice, translation of foreign subsidiaries, non-controlling interest, goodwill top-sides or ownership changes. general-ledger-period-close handles intercompany elimination and FX revaluation, yet translation, NCI and consolidation scope are absent. Framework-specific judgements (IFRS versus US GAAP) must go to qualified review, consistent with finance-accounting's issues-paper rule.",
-      "e2_references": [],
-      "evidence": "Read full body: What This Process Does; With Agents (entity hierarchy, COA mapping, intercompany elimination, currency translation, minority interest, top-side adjustments); Key Decisions; Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks. E2 check: grep 'consolidat', 'non-controlling' (corporate-development, investor-relations only), 'currency translation' (quoting-and-cpq only); general-ledger-period-close/SKILL.md and references/close-and-reconciliation-playbook.md. Blob 3eebfde1584f at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Groups with several legal entities need consolidated statements; errors in scope, translation or non-controlling interests misstate group results.",
-      "acceptance_criteria": [
-        "Consolidation scope and method decision guide (subsidiary, associate, joint arrangement)",
-        "Group account mapping and consolidation calendar",
-        "Translation of foreign operations and currency translation reserve roll-forward",
-        "Non-controlling interest, goodwill and top-side entry controls",
-        "Ownership change and disposal procedures"
+      "decision": "integrated",
+      "rationale": "Consolidation scope and method guide, group mapping and calendar, foreign-operation translation with CTR roll-forward, NCI, goodwill and top-side controls, ownership change and disposal table (sections 1-5).",
+      "e2_references": [
+        "skills/general-ledger-period-close/references/consolidation-and-fixed-assets.md",
+        "skills/general-ledger-period-close/SKILL.md"
       ],
-      "dependencies": [
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#5. Intercompany procedure",
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#6. FX revaluation"
-      ],
-      "owner_role": "Group financial reporting lead"
+      "evidence": "Read full body: What This Process Does; With Agents (entity hierarchy, COA mapping, intercompany elimination, currency translation, minority interest, top-side adjustments); Key Decisions; Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks. E2 check: grep 'consolidat', 'non-controlling' (corporate-development, investor-relations only), 'currency translation' (quoting-and-cpq only); general-ledger-period-close/SKILL.md and references/close-and-reconciliation-playbook.md. Blob 3eebfde1584f at the recorded commit.; Integration review 2027-01-02: ['ifrs-10-consolidated-financial-statements', 'ias-28-associates-joint-ventures', 'ifrs-11-joint-arrangements', 'ias-21-foreign-exchange', 'ifrs-3-business-combinations']",
+      "related_e2_skills": [
+        "finance-accounting"
+      ]
     },
     {
       "path": "departments/finance-accounting/03-org-1k-plus/fixed-assets/SKILL.md",
@@ -1345,30 +1281,20 @@
       "capability": "Accounting for property, plant and equipment: capitalisation policy, asset register, depreciation methods, impairment, disposals, physical verification and lease accounting.",
       "depth": "content",
       "e2_skills": [
-        "general-ledger-period-close",
-        "finance-accounting"
+        "general-ledger-period-close"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on capitalisation thresholds, useful-life and method choice, book versus tax depreciation, impairment triggers, disposals, construction in progress, asset verification or right-of-use lease measurement.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on capitalisation thresholds, useful-life and method choice, book versus tax depreciation, impairment triggers, disposals, construction in progress, asset verification or right-of-use lease measurement. E2 only posts depreciation during close and lists leases and impairment as judgement items; facilities-asset-management covers physical maintenance, not accounting. US tax specifics (MACRS, Section 179) need jurisdiction-aware qualified review before adoption.",
-      "e2_references": [],
-      "evidence": "Read full body: What This Process Does; With Agents; Key Decisions (capitalization threshold, depreciation methods, useful life, components, lease policy); Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks; Adding Complexity; By Industry. E2 check: grep 'depreciation' (close only), 'capitali[sz]', 'IFRS 16|ASC 842' (0 hits), 'impairment|right-of-use'; finance-accounting/SKILL.md line 65; general-ledger-period-close. Blob e1e82ad05b5f at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Fixed assets and leases are material balances in most ERPs; wrong capitalisation, lives or impairment misstate profit and tax.",
-      "acceptance_criteria": [
-        "Capitalisation threshold and asset class policy template",
-        "Useful life and depreciation method decision guide with book versus tax differences",
-        "Asset register, tagging and physical verification procedure",
-        "Impairment trigger review, disposals and construction-in-progress controls",
-        "Right-of-use lease measurement overview with adviser escalation"
+      "decision": "integrated",
+      "rationale": "Fixed-asset policy template, life and method guidance, book versus tax, register and verification, CIP, impairment indicators, disposals and lessee lease measurement with adviser escalation (section 6).",
+      "e2_references": [
+        "skills/general-ledger-period-close/references/consolidation-and-fixed-assets.md",
+        "skills/general-ledger-period-close/SKILL.md"
       ],
-      "dependencies": [
-        "skills/general-ledger-period-close/references/close-and-reconciliation-playbook.md#4. Accruals and deferrals",
-        "skills/tax-compliance/references/tax-provision-and-compliance-workpapers.md#3. Provision workpaper structure",
-        "skills/facilities-asset-management/references/lifecycle-cost-and-reliability-math.md#4. Repair-or-replace by equivalent annual cost"
-      ],
-      "owner_role": "Fixed asset accounting lead"
+      "evidence": "Read full body: What This Process Does; With Agents; Key Decisions (capitalization threshold, depreciation methods, useful life, components, lease policy); Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks; Adding Complexity; By Industry. E2 check: grep 'depreciation' (close only), 'capitali[sz]', 'IFRS 16|ASC 842' (0 hits), 'impairment|right-of-use'; finance-accounting/SKILL.md line 65; general-ledger-period-close. Blob e1e82ad05b5f at the recorded commit.; Integration review 2027-01-02: ['ias-16-property-plant-equipment', 'ias-36-impairment-of-assets', 'ifrs-16-leases', 'ias-12-income-taxes']",
+      "related_e2_skills": [
+        "finance-accounting"
+      ]
     },
     {
       "path": "departments/finance-accounting/03-org-1k-plus/general-ledger/SKILL.md",
@@ -1467,29 +1393,21 @@
       "capability": "US small-employer benefits administration: PEO versus broker choice, plan tiers, employer contribution, retirement match design, enrolment windows, life events, continuation coverage and statutory filings.",
       "depth": "content",
       "e2_skills": [
-        "payroll-benefits-operations",
-        "people-operations",
-        "employee-onboarding-offboarding"
+        "payroll-benefits-operations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 covers benefits administration generically (enrolment, life events, invoice-to-deduction reconciliation) but lacks a benefits design workflow: contribution strategy, eligibility waiting periods, retirement-plan testing avoidance designs, broker selection, and a jurisdiction compliance calendar for continuation-coverage notices and annual filings.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: E2 covers benefits administration generically (enrolment, life events, invoice-to-deduction reconciliation) but lacks a benefits design workflow: contribution strategy, eligibility waiting periods, retirement-plan testing avoidance designs, broker selection, and a jurisdiction compliance calendar for continuation-coverage notices and annual filings.",
-      "e2_references": [],
-      "evidence": "Read full body: What This Process Does, Start Here, Build (With Agents, Key Decisions, Common Mistakes), Maintain (Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep COBRA|ACA|1095|safe harbor|nondiscrimination|life event|open enrollment|carrier in skills/payroll-benefits-operations (only SKILL.md line 54 generic benefits step).",
-      "priority": "P3",
-      "why_it_matters": "Benefits are a large employment cost and carry statutory notice and filing duties; E2 covers administration but not benefits design or funding decisions.",
-      "acceptance_criteria": [
-        "Benefits design workflow: plan tiers, employer contribution strategy and eligibility waiting periods",
-        "Funding model decision guide (insured, level-funded, self-funded) with actuarial review trigger",
-        "Broker or adviser selection and review",
-        "Jurisdiction compliance calendar for continuation-coverage notices, affordability tests and annual filings, marked jurisdiction-specific"
+      "decision": "integrated",
+      "rationale": "Benefits design workflow (tiers, contribution strategy, eligibility, enrolment file testing), funding model table with actuarial review Should, broker selection and compensation disclosure, and a US compliance calendar explicitly marked jurisdiction-specific.",
+      "e2_references": [
+        "skills/payroll-benefits-operations/references/benefits-design-and-compliance.md",
+        "skills/payroll-benefits-operations/SKILL.md"
       ],
-      "dependencies": [
-        "skills/payroll-benefits-operations/SKILL.md#Workflow",
-        "skills/payroll-benefits-operations/references/gross-to-net-and-reconciliations.md#6. Benefit accruals at period end"
-      ],
-      "owner_role": "Benefits and total rewards lead"
+      "evidence": "Read full body: What This Process Does, Start Here, Build (With Agents, Key Decisions, Common Mistakes), Maintain (Rhythm, What to Watch, Exception Handling), Scale (Automation, Outgrow Tier), By Industry, ERP AI & Proto, Related. E2 check: grep COBRA|ACA|1095|safe harbor|nondiscrimination|life event|open enrollment|carrier in skills/payroll-benefits-operations (only SKILL.md line 54 generic benefits step).; Integration review 2027-01-02: ['dol-cobra-employer-guide', 'irs-aca-employer-shared-responsibility', 'dol-form-5500', 'irs-401k-adp-acp-fix-it']",
+      "related_e2_skills": [
+        "people-operations",
+        "employee-onboarding-offboarding"
+      ]
     },
     {
       "path": "departments/human-resources/01-org-under-100/leave-attendance/SKILL.md",
@@ -1720,29 +1638,20 @@
       "capability": "Administering health, retirement and spending-account benefits, open enrolment, life events, broker relations and benefits regulatory compliance.",
       "depth": "content",
       "e2_skills": [
-        "payroll-benefits-operations",
-        "people-operations"
+        "payroll-benefits-operations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 payroll-benefits-operations handles enrolment, life events, terminations and provider invoice reconciliation, but not plan design, funding model choice (self-funded, level-funded), broker management, retirement-plan testing or the US statutory filing and affordability regime.",
-      "decision": "deferred-roadmap",
-      "rationale": "Downgraded after content inspection: the external body is mainly benefits design and US regulatory compliance (funding model, contribution philosophy, ACA, ERISA filings, nondiscrimination testing), which E2 does not cover; only administration overlaps. Consistent with the deferred 01-tier benefits record.",
-      "e2_references": [],
-      "evidence": "Content inspection: read departments/human-resources/02-org-100-to-1k/benefits/SKILL.md at eaa34a70a3bc; compared with payroll-benefits-operations/SKILL.md#Workflow; payroll-benefits-operations/SKILL.md#Decision guidance",
-      "priority": "P3",
-      "why_it_matters": "Benefits are a large employment cost and carry statutory notice and filing duties; E2 covers administration but not benefits design or funding decisions.",
-      "acceptance_criteria": [
-        "Benefits design workflow: plan tiers, employer contribution strategy and eligibility waiting periods",
-        "Funding model decision guide (insured, level-funded, self-funded) with actuarial review trigger",
-        "Broker or adviser selection and review",
-        "Jurisdiction compliance calendar for continuation-coverage notices, affordability tests and annual filings, marked jurisdiction-specific"
+      "decision": "integrated",
+      "rationale": "Benefits design workflow (tiers, contribution strategy, eligibility, enrolment file testing), funding model table with actuarial review Should, broker selection and compensation disclosure, and a US compliance calendar explicitly marked jurisdiction-specific.",
+      "e2_references": [
+        "skills/payroll-benefits-operations/references/benefits-design-and-compliance.md",
+        "skills/payroll-benefits-operations/SKILL.md"
       ],
-      "dependencies": [
-        "skills/payroll-benefits-operations/SKILL.md#Workflow",
-        "skills/payroll-benefits-operations/references/gross-to-net-and-reconciliations.md#6. Benefit accruals at period end",
-        "departments/human-resources/01-org-under-100/benefits/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Benefits and total rewards lead"
+      "evidence": "Content inspection: read departments/human-resources/02-org-100-to-1k/benefits/SKILL.md at eaa34a70a3bc; compared with payroll-benefits-operations/SKILL.md#Workflow; payroll-benefits-operations/SKILL.md#Decision guidance; Integration review 2027-01-02: ['dol-cobra-employer-guide', 'irs-aca-employer-shared-responsibility', 'dol-form-5500', 'irs-401k-adp-acp-fix-it']",
+      "related_e2_skills": [
+        "people-operations"
+      ]
     },
     {
       "path": "departments/human-resources/02-org-100-to-1k/leave-attendance/SKILL.md",
@@ -1973,29 +1882,20 @@
       "capability": "Administering health, retirement and spending-account benefits, open enrolment, life events, broker relations and benefits regulatory compliance.",
       "depth": "content",
       "e2_skills": [
-        "payroll-benefits-operations",
-        "people-operations"
+        "payroll-benefits-operations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 payroll-benefits-operations handles enrolment, life events and provider invoice reconciliation, but not plan design, contribution strategy, eligibility rules design, carrier enrolment file testing, continuation-coverage notices, affordability tests or self-funding decisions.",
-      "decision": "deferred-roadmap",
-      "rationale": "Downgraded after content inspection: the external body centres on plan design, contribution and eligibility strategy and statutory compliance, which E2 does not cover; only administration overlaps. Consistent with the deferred 01-tier benefits record.",
-      "e2_references": [],
-      "evidence": "Content inspection: read departments/human-resources/03-org-1k-plus/benefits/SKILL.md at eaa34a70a3bc; compared with payroll-benefits-operations/SKILL.md#Workflow; payroll-benefits-operations/SKILL.md#Decision guidance",
-      "priority": "P3",
-      "why_it_matters": "Benefits are a large employment cost and carry statutory notice and filing duties; E2 covers administration but not benefits design or funding decisions.",
-      "acceptance_criteria": [
-        "Benefits design workflow: plan tiers, employer contribution strategy and eligibility waiting periods",
-        "Funding model decision guide (insured, level-funded, self-funded) with actuarial review trigger",
-        "Broker or adviser selection and review",
-        "Jurisdiction compliance calendar for continuation-coverage notices, affordability tests and annual filings, marked jurisdiction-specific"
+      "decision": "integrated",
+      "rationale": "Benefits design workflow (tiers, contribution strategy, eligibility, enrolment file testing), funding model table with actuarial review Should, broker selection and compensation disclosure, and a US compliance calendar explicitly marked jurisdiction-specific.",
+      "e2_references": [
+        "skills/payroll-benefits-operations/references/benefits-design-and-compliance.md",
+        "skills/payroll-benefits-operations/SKILL.md"
       ],
-      "dependencies": [
-        "skills/payroll-benefits-operations/SKILL.md#Workflow",
-        "skills/payroll-benefits-operations/references/gross-to-net-and-reconciliations.md#6. Benefit accruals at period end",
-        "departments/human-resources/01-org-under-100/benefits/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Benefits and total rewards lead"
+      "evidence": "Content inspection: read departments/human-resources/03-org-1k-plus/benefits/SKILL.md at eaa34a70a3bc; compared with payroll-benefits-operations/SKILL.md#Workflow; payroll-benefits-operations/SKILL.md#Decision guidance; Integration review 2027-01-02: ['dol-cobra-employer-guide', 'irs-aca-employer-shared-responsibility', 'dol-form-5500', 'irs-401k-adp-acp-fix-it']",
+      "related_e2_skills": [
+        "people-operations"
+      ]
     },
     {
       "path": "departments/human-resources/03-org-1k-plus/leave-attendance/SKILL.md",
@@ -2319,28 +2219,20 @@
       "depth": "content",
       "e2_skills": [
         "data-engineering",
-        "data-quality-engineering",
         "customer-onboarding"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on migration strategy (big-bang versus phased), source-to-target mapping specs, trial loads, record-count and balance reconciliation, cutover freeze or legacy archival.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on migration strategy (big-bang versus phased), source-to-target mapping specs, trial loads, record-count and balance reconciliation, cutover freeze or legacy archival. E2 touches migration only as a customer-onboarding step and in database schema changes. A vendor-neutral system-migration method with mapping, mock loads and sign-off reconciliation is absent; product import formats are incidental.",
-      "e2_references": [],
-      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'data migration' (customer-onboarding step 7 only), 'cutover', 'mock load|trial load' (0); data-engineering/SKILL.md; database-engineering migration refers to schema changes. Blob 8872babf5c96 at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "Data migration is a top cause of failed system go-lives; customer-onboarding covers a single-load procedure but not enterprise multi-wave migration strategy.",
-      "acceptance_criteria": [
-        "Big-bang versus phased and wave planning decision guide",
-        "Selection rules for historical versus open-item data",
-        "Cutover timeline and rollback-trigger template",
-        "Reuse and cross-reference the existing customer-onboarding data migration procedure rather than duplicate it"
+      "decision": "integrated",
+      "rationale": "§1 migration strategy (big-bang vs phased), historical vs open items, cutover table and rollback triggers, cross-referencing customer-onboarding §3 and document-record-management legal-hold-and-migration.md.",
+      "e2_references": [
+        "skills/data-engineering/references/migration-web-collection-and-cost-guards.md",
+        "skills/data-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/customer-onboarding/references/onboarding-plan-and-go-live-readiness.md#3. Data migration procedure",
-        "skills/document-record-management/references/legal-hold-and-migration.md#6. Migration planning"
-      ],
-      "owner_role": "Data migration lead"
+      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'data migration' (customer-onboarding step 7 only), 'cutover', 'mock load|trial load' (0); data-engineering/SKILL.md; database-engineering migration refers to schema changes. Blob 8872babf5c96 at the recorded commit.; Integration review 2027-01-02: Read GOV.UK 'Managing legacy technology' (migration strategies, iterative migration).",
+      "related_e2_skills": [
+        "data-quality-engineering"
+      ]
     },
     {
       "path": "departments/information-technology/01-org-under-100/data-modeling/SKILL.md",
@@ -2435,29 +2327,21 @@
       "capability": "Connecting business applications through APIs, webhooks, file transfer, EDI and integration platforms with mapping, error queues and monitoring.",
       "depth": "content",
       "e2_skills": [
-        "architecture-engineering",
-        "api-engineering",
-        "distributed-systems"
+        "architecture-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on enterprise application integration choices (point-to-point versus hub/iPaaS), EDI, canonical mapping between systems of record, or business-facing reconciliation of failed syncs.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on enterprise application integration choices (point-to-point versus hub/iPaaS), EDI, canonical mapping between systems of record, or business-facing reconciliation of failed syncs. E2 covers API design, messaging and idempotency at code level but not how an organisation selects and governs integrations between packaged systems. Specific connectors and the vendor's integration catalogue are incidental.",
-      "e2_references": [],
-      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'iPaaS' (0), 'EDI' (0), 'enterprise integration' (0), 'webhook' (api-engineering); architecture-engineering/SKILL.md; distributed-systems/SKILL.md. Blob 0feea4edfcca at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Business-system integrations fail silently and create reconciliation breaks between systems of record; E2 covers messaging mechanics but not enterprise integration choices.",
-      "acceptance_criteria": [
-        "Point-to-point versus hub or iPaaS decision guide",
-        "Canonical model and system-of-record mapping",
-        "Business-facing failed-sync reconciliation and replay procedure",
-        "EDI overview at vendor-neutral level"
+      "decision": "integrated",
+      "rationale": "Sections 1-4 of enterprise-integration-and-component-docs: point-to-point versus hub or iPaaS decision guide, canonical model and system-of-record table, business-facing failed-sync reconciliation and replay, vendor-neutral EDI overview. The three organisation-size variants share one section.",
+      "e2_references": [
+        "skills/architecture-engineering/references/enterprise-integration-and-component-docs.md",
+        "skills/architecture-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/distributed-systems/references/consistency-and-delivery.md#5. Sagas",
-        "skills/backend-engineering/references/request-lifecycle-and-jobs.md#Retry, backoff and dead-lettering"
-      ],
-      "owner_role": "Integration architect"
+      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'iPaaS' (0), 'EDI' (0), 'enterprise integration' (0), 'webhook' (api-engineering); architecture-engineering/SKILL.md; distributed-systems/SKILL.md. Blob 0feea4edfcca at the recorded commit.; Integration review 2027-01-02: Hohpe and Woolf Enterprise Integration Patterns site and RFC 4130 (AS2 with MDN receipts) read.",
+      "related_e2_skills": [
+        "api-engineering",
+        "distributed-systems"
+      ]
     },
     {
       "path": "departments/information-technology/01-org-under-100/localization-i18n/SKILL.md",
@@ -2465,26 +2349,21 @@
       "capability": "Adapting software for multiple languages and regions: string externalisation, locale formats, plurals, right-to-left layout, translation workflow and regional tax or legal variants.",
       "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "software-design",
-        "billing-invoicing"
+        "frontend-engineering"
       ],
       "existing_coverage": "none",
       "missing_coverage": "No E2 skill covers internationalisation engineering (message catalogues, ICU plurals, locale-aware formatting, RTL, pseudo-localisation) or translation workflow.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 skill covers internationalisation engineering (message catalogues, ICU plurals, locale-aware formatting, RTL, pseudo-localisation) or translation workflow. E2 mentions internationalisation only for hreflang SEO and pluralisation only for API naming. A vendor-neutral i18n/l10n engineering practice is missing; region-specific statutory content needs local expert review.",
-      "e2_references": [],
-      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'i18n' (0), 'internationali' (SEO only), 'plural' (API naming only), 'right-to-left|RTL' (0); frontend-engineering/SKILL.md. Blob e456013c7c2e at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Locale errors in dates, numbers, currencies and text break products and invoices in new markets; no E2 skill covers internationalisation engineering.",
-      "acceptance_criteria": [
-        "Message catalogue and ICU plural/gender guidance",
-        "Locale-aware formatting of dates, numbers and currency",
-        "RTL and pseudo-localisation testing",
-        "Translation workflow and string-freeze process"
+      "decision": "integrated",
+      "rationale": "All four criteria covered by the new internationalisation reference.",
+      "e2_references": [
+        "skills/frontend-engineering/references/internationalisation.md",
+        "skills/frontend-engineering/SKILL.md"
       ],
-      "dependencies": [],
-      "owner_role": "Internationalisation engineer"
+      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'i18n' (0), 'internationali' (SEO only), 'plural' (API naming only), 'right-to-left|RTL' (0); frontend-engineering/SKILL.md. Blob e456013c7c2e at the recorded commit.; Integration review 2027-01-02: Read ICU user guide (messages), CLDR plural rules, W3C i18n articles (html dir, inline bidi markup, text size, encodings, language tags) and MDN Intl/PluralRules/Collator/DateTimeFormat. internationalisation.md sections 1-11 cover encoding and BCP 47 locale ids, negotiation with fallback, ICU plural/select messages, Intl formatting of dates, numbers and currency, time zones, bidi and RTL with logical CSS properties, text expansion, pseudo-localisation, translation workflow with string freeze, automated catalogue checks (missing keys, placeholder integrity, plural categories) with a TypeScript sketch tested with tsx and tsc --strict, and a checklist.",
+      "related_e2_skills": [
+        "software-design",
+        "billing-invoicing"
+      ]
     },
     {
       "path": "departments/information-technology/01-org-under-100/master-data-management/SKILL.md",
@@ -2493,27 +2372,20 @@
       "depth": "content",
       "e2_skills": [
         "data-quality-engineering",
-        "data-modeling",
         "data-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on match/merge rules, survivorship, merge and unmerge, MDM architecture styles (registry, consolidation, hub) or stewardship workflow.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on match/merge rules, survivorship, merge and unmerge, MDM architecture styles (registry, consolidation, hub) or stewardship workflow. data-quality-engineering covers validation and duplicates and data-governance roles exist, but golden-record matching and survivorship methods are absent. MDM product names are incidental to the vendor-neutral practice.",
-      "e2_references": [],
-      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'master data' (passing mentions), 'golden record' (0), 'survivorship' (0), 'deduplicat' (data-quality-engineering); data-modeling/SKILL.md. Blob d98b1a7e2a56 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Duplicate and inconsistent master records propagate errors into every downstream process; E2 has data quality but no MDM operating model.",
-      "acceptance_criteria": [
-        "MDM hub style selection guide",
-        "Matching with review thresholds and per-field survivorship rules",
-        "Safe unmerge and data steward workflow",
-        "Reference data and cross-system key management"
+      "decision": "integrated",
+      "rationale": "Hub style selection, blocked probabilistic matching with two review thresholds, per-attribute survivorship with lineage, reversible merge and steward workflow, reference data and crosswalks (sections 1-5).",
+      "e2_references": [
+        "skills/data-quality-engineering/references/master-data-and-reconciliation.md",
+        "skills/data-quality-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/sales-operations/references/pipeline-stage-and-crm-standards.md#4. Duplicate management"
-      ],
-      "owner_role": "Data governance lead"
+      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'master data' (passing mentions), 'golden record' (0), 'survivorship' (0), 'deduplicat' (data-quality-engineering); data-modeling/SKILL.md. Blob d98b1a7e2a56 at the recorded commit.; Integration review 2027-01-02: ['splink-fellegi-sunter-guide']",
+      "related_e2_skills": [
+        "data-modeling"
+      ]
     },
     {
       "path": "departments/information-technology/01-org-under-100/observability/SKILL.md",
@@ -2593,40 +2465,25 @@
       "capability": "Designing operational and management reports and dashboards: metric definitions, filters, drill-downs, scheduling, access and performance.",
       "depth": "content",
       "e2_skills": [
-        "data-analytics",
-        "data-modeling",
-        "accessibility-engineering"
+        "data-analytics"
       ],
       "existing_coverage": "Partial. data-analytics covers KPI and metric definitions, chart choice and validation; data-modeling covers star schemas, SCD handling and a certified metrics layer; accessibility-engineering covers accessible charts.",
       "missing_coverage": "No E2 section covers dashboard or report design as such, report-level row/field security, certified versus ad-hoc self-service governance, scheduled distribution, or refresh and caching strategy. Metric definitions, chart choice, semantic/metrics layer and dimensional modelling are covered.",
-      "decision": "deferred-roadmap",
-      "rationale": "Content inspection found that E2 data-analytics treats dashboards only as an output and a failure mode ('dashboard without decision'); chart choice and metric definitions are strong, and data-modeling provides a certified metrics layer, but the external capability - designing, securing, distributing and governing business reports and dashboards - is not covered. Worked ERP report patterns (AP aging, inventory turnover) are examples rather than missing capability.",
+      "decision": "integrated",
+      "rationale": "Sections 1 (report vs dashboard guide), 2 (layout, comparison baselines, annotation of definition changes, drill-down), 4 (row/field restriction inherited from source, leak paths, Should: test as restricted users), 5 (certified vs ad-hoc governance tied to metrics layer with ownership, review and retirement), 6 (distribution, export controls, live vs extract vs materialised trade-offs with a verification step), 8 (accessibility links to accessibility-engineering).",
       "e2_references": [
         "skills/data-analytics/SKILL.md",
-        "skills/data-analytics/references/metric-definitions-and-validation.md",
-        "skills/data-modeling/references/lakehouse-and-elt-layering.md"
+        "skills/data-analytics/references/dashboards-and-reporting.md"
       ],
-      "evidence": "Content inspection: read departments/information-technology/01-org-under-100/reports-dashboards/SKILL.md at eaa34a70a3bc; compared with data-analytics/SKILL.md#Choosing a chart; data-analytics/references/metric-definitions-and-validation.md#1. Metric definition template; data-modeling/references/lakehouse-and-elt-layering.md#3. ELT layers",
+      "evidence": "Content inspection: read departments/information-technology/01-org-under-100/reports-dashboards/SKILL.md at eaa34a70a3bc; compared with data-analytics/SKILL.md#Choosing a chart; data-analytics/references/metric-definitions-and-validation.md#1. Metric definition template; data-modeling/references/lakehouse-and-elt-layering.md#3. ELT layers; Integration review 2027-01-02: Acceptance criteria met; tool-neutral.",
       "e2_sections": [
         "skills/data-analytics/SKILL.md#Choosing a chart",
         "skills/data-analytics/references/metric-definitions-and-validation.md#1. Metric definition template",
         "skills/data-modeling/references/lakehouse-and-elt-layering.md#3. ELT layers"
       ],
-      "priority": "P2",
-      "why_it_matters": "Operational reports and dashboards are how most business users consume data; without guidance on dashboard design, report security and certified versus ad-hoc reports, agents can ship dashboards that mislead, leak restricted rows or multiply conflicting numbers.",
-      "owner_role": "Data analytics lead",
-      "acceptance_criteria": [
-        "data-analytics (or a new reference) covers dashboard design principles: audience and decision per view, KPI hierarchy, layout, comparison baselines and annotation of definition changes",
-        "Report security guidance covers row- and field-level restriction inherited from source permissions and testing that restricted users cannot see excluded rows",
-        "Self-service governance distinguishes certified from ad-hoc reports with ownership, review and retirement rules tied to the metrics layer",
-        "Scheduled distribution, refresh and caching trade-offs (freshness versus load) are stated with a verification step",
-        "Chart accessibility links to accessibility-engineering rather than duplicating it"
-      ],
-      "dependencies": [
-        "data-analytics",
+      "related_e2_skills": [
         "data-modeling",
-        "accessibility-engineering",
-        "skills/data-modeling/references/lakehouse-and-elt-layering.md#3. ELT layers"
+        "accessibility-engineering"
       ]
     },
     {
@@ -2727,29 +2584,21 @@
       "capability": "Automating business processes with triggers, conditions, approval chains, notifications, escalation timers and versioned workflow definitions.",
       "depth": "content",
       "e2_skills": [
-        "business-operations",
-        "backend-engineering",
-        "distributed-systems"
+        "business-operations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on approval-chain design (delegation, thresholds, parallel approvals), business rule engines, or versioning workflows that are already in flight.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on approval-chain design (delegation, thresholds, parallel approvals), business rule engines, or versioning workflows that are already in flight. E2 has process improvement and durable-workflow engineering but no vendor-neutral method for designing and governing business approval workflows. Low-code builder specifics are incidental.",
-      "e2_references": [],
-      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'approval chain|approval workflow' (passing), 'rule engine' (0), 'workflow' (distributed-systems sagas); business-operations/SKILL.md. Blob 41bf61c6b4ca at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Approval workflows embed financial and access controls; poor design causes bottlenecks, bypassed approvals and broken in-flight instances on change.",
-      "acceptance_criteria": [
-        "Guidance on sequential versus parallel approvals, delegation and threshold routing",
-        "SLA timers and escalation design with notification-fatigue limits",
-        "Rule-versus-code decision criteria",
-        "Procedure for versioning workflows with running instances"
+      "decision": "integrated",
+      "rationale": "Approval routing patterns with delegation and thresholds, SLA timers with notification-fatigue limits, rules-versus-code table and versioning of running instances (sections 2-5).",
+      "e2_references": [
+        "skills/business-operations/references/sop-and-workflow-automation.md",
+        "skills/business-operations/SKILL.md"
       ],
-      "dependencies": [
-        "skills/distributed-systems/references/consistency-and-delivery.md#5. Sagas",
-        "skills/ticket-lifecycle/references/lifecycle-state-machine-and-clocks.md#3. Business-hours SLA clock"
-      ],
-      "owner_role": "Business process automation lead"
+      "evidence": "Read full body: process overview, agent roles, key decisions, common mistakes, dashboards and alerts, exception handling, routine tasks. E2 check: grep 'approval chain|approval workflow' (passing), 'rule engine' (0), 'workflow' (distributed-systems sagas); business-operations/SKILL.md. Blob 41bf61c6b4ca at the recorded commit.; Integration review 2027-01-02: ['isa-18-2-overview', 'coso-internal-control', 'temporal-workflow-versioning-docs', 'camunda-process-instance-migration']",
+      "related_e2_skills": [
+        "backend-engineering",
+        "distributed-systems"
+      ]
     },
     {
       "path": "departments/information-technology/02-org-100-to-1k/api-design/SKILL.md",
@@ -2849,7 +2698,7 @@
       "path": "departments/information-technology/02-org-100-to-1k/data-migration/SKILL.md",
       "name": "data-migration",
       "capability": "Moving data from legacy systems into a new platform: source profiling, field mapping, cleansing, trial loads, reconciliation, cutover and legacy archival.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "data-engineering",
         "data-quality-engineering",
@@ -2857,23 +2706,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on migration strategy (big-bang versus phased), source-to-target mapping specs, trial loads, record-count and balance reconciliation, cutover freeze or legacy archival.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on migration strategy (big-bang versus phased), source-to-target mapping specs, trial loads, record-count and balance reconciliation, cutover freeze or legacy archival. Duplicate of departments/information-technology/01-org-under-100/data-migration/SKILL.md; decided as the original. E2 touches migration only as a customer-onboarding step and in database schema changes.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/data-migration/SKILL.md, whose body was read. Blob 513c5ef60961 at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "Data migration is a top cause of failed system go-lives; customer-onboarding covers a single-load procedure but not enterprise multi-wave migration strategy.",
-      "acceptance_criteria": [
-        "Big-bang versus phased and wave planning decision guide",
-        "Selection rules for historical versus open-item data",
-        "Cutover timeline and rollback-trigger template",
-        "Reuse and cross-reference the existing customer-onboarding data migration procedure rather than duplicate it"
+      "decision": "integrated",
+      "rationale": "§1 migration strategy (big-bang vs phased), historical vs open items, cutover table and rollback triggers, cross-referencing customer-onboarding §3 and document-record-management legal-hold-and-migration.md.",
+      "e2_references": [
+        "skills/data-engineering/references/migration-web-collection-and-cost-guards.md",
+        "skills/data-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/customer-onboarding/references/onboarding-plan-and-go-live-readiness.md#3. Data migration procedure",
-        "skills/document-record-management/references/legal-hold-and-migration.md#6. Migration planning"
-      ],
-      "owner_role": "Data migration lead"
+      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/data-migration/SKILL.md, whose body was read. Blob 513c5ef60961 at the recorded commit.; Integration review 2027-01-02: Read GOV.UK 'Managing legacy technology' (migration strategies, iterative migration).; Lead content inspection 2027-01-02: full body (38150 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale."
     },
     {
       "path": "departments/information-technology/02-org-100-to-1k/data-modeling/SKILL.md",
@@ -2968,87 +2807,67 @@
       "path": "departments/information-technology/02-org-100-to-1k/integrations/SKILL.md",
       "name": "integrations",
       "capability": "Connecting business applications through APIs, webhooks, file transfer, EDI and integration platforms with mapping, error queues and monitoring.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "architecture-engineering",
-        "api-engineering",
-        "distributed-systems"
+        "architecture-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on enterprise application integration choices (point-to-point versus hub/iPaaS), EDI, canonical mapping between systems of record, or business-facing reconciliation of failed syncs.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on enterprise application integration choices (point-to-point versus hub/iPaaS), EDI, canonical mapping between systems of record, or business-facing reconciliation of failed syncs. Duplicate of departments/information-technology/01-org-under-100/integrations/SKILL.md; decided as the original. E2 covers API design, messaging and idempotency at code level but not how an organisation selects and governs integrations between packaged systems.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/integrations/SKILL.md, whose body was read. Blob 7e12d2508316 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Business-system integrations fail silently and create reconciliation breaks between systems of record; E2 covers messaging mechanics but not enterprise integration choices.",
-      "acceptance_criteria": [
-        "Point-to-point versus hub or iPaaS decision guide",
-        "Canonical model and system-of-record mapping",
-        "Business-facing failed-sync reconciliation and replay procedure",
-        "EDI overview at vendor-neutral level"
+      "decision": "integrated",
+      "rationale": "Sections 1-4 of enterprise-integration-and-component-docs: point-to-point versus hub or iPaaS decision guide, canonical model and system-of-record table, business-facing failed-sync reconciliation and replay, vendor-neutral EDI overview. The three organisation-size variants share one section.",
+      "e2_references": [
+        "skills/architecture-engineering/references/enterprise-integration-and-component-docs.md",
+        "skills/architecture-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/distributed-systems/references/consistency-and-delivery.md#5. Sagas",
-        "skills/backend-engineering/references/request-lifecycle-and-jobs.md#Retry, backoff and dead-lettering"
-      ],
-      "owner_role": "Integration architect"
+      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/integrations/SKILL.md, whose body was read. Blob 7e12d2508316 at the recorded commit.; Integration review 2027-01-02: Hohpe and Woolf Enterprise Integration Patterns site and RFC 4130 (AS2 with MDN receipts) read.; Lead content inspection 2027-01-02: full body (38971 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "api-engineering",
+        "distributed-systems"
+      ]
     },
     {
       "path": "departments/information-technology/02-org-100-to-1k/localization-i18n/SKILL.md",
       "name": "localization-i18n",
       "capability": "Adapting software for multiple languages and regions: string externalisation, locale formats, plurals, right-to-left layout, translation workflow and regional tax or legal variants.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "software-design",
-        "billing-invoicing"
+        "frontend-engineering"
       ],
       "existing_coverage": "none",
       "missing_coverage": "No E2 skill covers internationalisation engineering (message catalogues, ICU plurals, locale-aware formatting, RTL, pseudo-localisation) or translation workflow.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 skill covers internationalisation engineering (message catalogues, ICU plurals, locale-aware formatting, RTL, pseudo-localisation) or translation workflow. Duplicate of departments/information-technology/01-org-under-100/localization-i18n/SKILL.md; decided as the original. E2 mentions internationalisation only for hreflang SEO and pluralisation only for API naming.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/localization-i18n/SKILL.md, whose body was read. Blob 6179d81879e2 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Locale errors in dates, numbers, currencies and text break products and invoices in new markets; no E2 skill covers internationalisation engineering.",
-      "acceptance_criteria": [
-        "Message catalogue and ICU plural/gender guidance",
-        "Locale-aware formatting of dates, numbers and currency",
-        "RTL and pseudo-localisation testing",
-        "Translation workflow and string-freeze process"
+      "decision": "integrated",
+      "rationale": "Same capability as record 1 for a different organisation size; same reference covers it.",
+      "e2_references": [
+        "skills/frontend-engineering/references/internationalisation.md",
+        "skills/frontend-engineering/SKILL.md"
       ],
-      "dependencies": [],
-      "owner_role": "Internationalisation engineer"
+      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/localization-i18n/SKILL.md, whose body was read. Blob 6179d81879e2 at the recorded commit.; Integration review 2027-01-02: Read ICU user guide (messages), CLDR plural rules, W3C i18n articles (html dir, inline bidi markup, text size, encodings, language tags) and MDN Intl/PluralRules/Collator/DateTimeFormat. internationalisation.md sections 1-11 cover encoding and BCP 47 locale ids, negotiation with fallback, ICU plural/select messages, Intl formatting of dates, numbers and currency, time zones, bidi and RTL with logical CSS properties, text expansion, pseudo-localisation, translation workflow with string freeze, automated catalogue checks (missing keys, placeholder integrity, plural categories) with a TypeScript sketch tested with tsx and tsc --strict, and a checklist.; Lead content inspection 2027-01-02: full body (37810 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "software-design",
+        "billing-invoicing"
+      ]
     },
     {
       "path": "departments/information-technology/02-org-100-to-1k/master-data-management/SKILL.md",
       "name": "master-data-management",
       "capability": "Governing shared reference records such as customers, suppliers and products: golden records, matching, survivorship, stewardship and synchronisation across systems.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "data-quality-engineering",
-        "data-modeling",
         "data-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on match/merge rules, survivorship, merge and unmerge, MDM architecture styles (registry, consolidation, hub) or stewardship workflow.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on match/merge rules, survivorship, merge and unmerge, MDM architecture styles (registry, consolidation, hub) or stewardship workflow. Duplicate of departments/information-technology/01-org-under-100/master-data-management/SKILL.md; decided as the original. data-quality-engineering covers validation and duplicates and data-governance roles exist, but golden-record matching and survivorship methods are absent.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/master-data-management/SKILL.md, whose body was read. Blob 6cdbc959a7b4 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Duplicate and inconsistent master records propagate errors into every downstream process; E2 has data quality but no MDM operating model.",
-      "acceptance_criteria": [
-        "MDM hub style selection guide",
-        "Matching with review thresholds and per-field survivorship rules",
-        "Safe unmerge and data steward workflow",
-        "Reference data and cross-system key management"
+      "decision": "integrated",
+      "rationale": "Hub style selection, blocked probabilistic matching with two review thresholds, per-attribute survivorship with lineage, reversible merge and steward workflow, reference data and crosswalks (sections 1-5).",
+      "e2_references": [
+        "skills/data-quality-engineering/references/master-data-and-reconciliation.md",
+        "skills/data-quality-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/sales-operations/references/pipeline-stage-and-crm-standards.md#4. Duplicate management"
-      ],
-      "owner_role": "Data governance lead"
+      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/master-data-management/SKILL.md, whose body was read. Blob 6cdbc959a7b4 at the recorded commit.; Integration review 2027-01-02: ['splink-fellegi-sunter-guide']; Lead content inspection 2027-01-02: full body (33187 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "data-modeling"
+      ]
     },
     {
       "path": "departments/information-technology/02-org-100-to-1k/observability/SKILL.md",
@@ -3128,28 +2947,21 @@
       "capability": "Designing operational and management reports and dashboards: metric definitions, filters, drill-downs, scheduling, access and performance.",
       "depth": "content",
       "e2_skills": [
-        "data-analytics",
-        "data-modeling",
-        "accessibility-engineering"
+        "data-analytics"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "data-analytics covers metric definitions and chart choice, but not report versus dashboard design, drill-down navigation, row- and field-level report security, scheduled distribution, export controls or live-query versus materialised-view decisions for reporting.",
-      "decision": "deferred-roadmap",
-      "rationale": "Downgraded after content inspection for consistency with the 03-tier reports-dashboards roadmap record: the body (identical apart from size-tier scope) is a BI delivery playbook that E2 does not cover beyond metric definition and visual choice.",
-      "e2_references": [],
-      "evidence": "Content inspection: read departments/information-technology/02-org-100-to-1k/reports-dashboards/SKILL.md at eaa34a70a3bc; compared with data-analytics/references/metric-definitions-and-validation.md#6. Choosing a visual; data-analytics/SKILL.md#Decision guidance",
-      "priority": "P3",
-      "why_it_matters": "Self-service reporting without governance yields conflicting numbers and data exposure; data-analytics covers metrics and chart choice but not BI delivery.",
-      "acceptance_criteria": [
-        "Report versus dashboard decision guide",
-        "Dashboard layout and drill-down design",
-        "Row- and field-level restrictions on reports",
-        "Scheduled distribution and self-service BI governance"
+      "decision": "integrated",
+      "rationale": "Sections 1 (report vs dashboard guide), 2 (layout, comparison baselines, annotation of definition changes, drill-down), 4 (row/field restriction inherited from source, leak paths, Should: test as restricted users), 5 (certified vs ad-hoc governance tied to metrics layer with ownership, review and retirement), 6 (distribution, export controls, live vs extract vs materialised trade-offs with a verification step), 8 (accessibility links to accessibility-engineering).",
+      "e2_references": [
+        "skills/data-analytics/SKILL.md",
+        "skills/data-analytics/references/dashboards-and-reporting.md"
       ],
-      "dependencies": [
-        "skills/data-analytics/references/metric-definitions-and-validation.md#6. Choosing a visual"
-      ],
-      "owner_role": "BI lead"
+      "evidence": "Content inspection: read departments/information-technology/02-org-100-to-1k/reports-dashboards/SKILL.md at eaa34a70a3bc; compared with data-analytics/references/metric-definitions-and-validation.md#6. Choosing a visual; data-analytics/SKILL.md#Decision guidance; Integration review 2027-01-02: Acceptance criteria met; tool-neutral.",
+      "related_e2_skills": [
+        "data-modeling",
+        "accessibility-engineering"
+      ]
     },
     {
       "path": "departments/information-technology/02-org-100-to-1k/security-roles/SKILL.md",
@@ -3253,31 +3065,23 @@
       "path": "departments/information-technology/02-org-100-to-1k/workflow-automation/SKILL.md",
       "name": "workflow-automation",
       "capability": "Automating business processes with triggers, conditions, approval chains, notifications, escalation timers and versioned workflow definitions.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "business-operations",
-        "backend-engineering",
-        "distributed-systems"
+        "business-operations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on approval-chain design (delegation, thresholds, parallel approvals), business rule engines, or versioning workflows that are already in flight.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on approval-chain design (delegation, thresholds, parallel approvals), business rule engines, or versioning workflows that are already in flight. Duplicate of departments/information-technology/01-org-under-100/workflow-automation/SKILL.md; decided as the original. E2 has process improvement and durable-workflow engineering but no vendor-neutral method for designing and governing business approval workflows.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/workflow-automation/SKILL.md, whose body was read. Blob ec135c608afd at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Approval workflows embed financial and access controls; poor design causes bottlenecks, bypassed approvals and broken in-flight instances on change.",
-      "acceptance_criteria": [
-        "Guidance on sequential versus parallel approvals, delegation and threshold routing",
-        "SLA timers and escalation design with notification-fatigue limits",
-        "Rule-versus-code decision criteria",
-        "Procedure for versioning workflows with running instances"
+      "decision": "integrated",
+      "rationale": "Approval routing patterns with delegation and thresholds, SLA timers with notification-fatigue limits, rules-versus-code table and versioning of running instances (sections 2-5).",
+      "e2_references": [
+        "skills/business-operations/references/sop-and-workflow-automation.md",
+        "skills/business-operations/SKILL.md"
       ],
-      "dependencies": [
-        "skills/distributed-systems/references/consistency-and-delivery.md#5. Sagas",
-        "skills/ticket-lifecycle/references/lifecycle-state-machine-and-clocks.md#3. Business-hours SLA clock"
-      ],
-      "owner_role": "Business process automation lead"
+      "evidence": "Metadata only; body not read (batch cap). Duplicate of departments/information-technology/01-org-under-100/workflow-automation/SKILL.md, whose body was read. Blob ec135c608afd at the recorded commit.; Integration review 2027-01-02: ['isa-18-2-overview', 'coso-internal-control', 'temporal-workflow-versioning-docs', 'camunda-process-instance-migration']; Lead content inspection 2027-01-02: full body (34420 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "backend-engineering",
+        "distributed-systems"
+      ]
     },
     {
       "path": "departments/information-technology/03-org-1k-plus/api-design/SKILL.md",
@@ -3377,7 +3181,7 @@
       "path": "departments/information-technology/03-org-1k-plus/data-migration/SKILL.md",
       "name": "data-migration",
       "capability": "Moving data from legacy systems into a new platform: source profiling, field mapping, cleansing, trial loads, reconciliation, cutover and legacy archival.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "data-engineering",
         "data-quality-engineering",
@@ -3385,23 +3189,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on migration strategy (big-bang versus phased), source-to-target mapping specs, trial loads, record-count and balance reconciliation, cutover freeze or legacy archival.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on migration strategy (big-bang versus phased), source-to-target mapping specs, trial loads, record-count and balance reconciliation, cutover freeze or legacy archival. Near-duplicate of departments/information-technology/01-org-under-100/data-migration/SKILL.md; decided as the original. E2 touches migration only as a customer-onboarding step and in database schema changes.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Near-duplicate of departments/information-technology/01-org-under-100/data-migration/SKILL.md, whose body was read. Blob cbf7f992f310 at the recorded commit.",
-      "priority": "P1",
-      "why_it_matters": "Data migration is a top cause of failed system go-lives; customer-onboarding covers a single-load procedure but not enterprise multi-wave migration strategy.",
-      "acceptance_criteria": [
-        "Big-bang versus phased and wave planning decision guide",
-        "Selection rules for historical versus open-item data",
-        "Cutover timeline and rollback-trigger template",
-        "Reuse and cross-reference the existing customer-onboarding data migration procedure rather than duplicate it"
+      "decision": "integrated",
+      "rationale": "§1 migration strategy (big-bang vs phased), historical vs open items, cutover table and rollback triggers, cross-referencing customer-onboarding §3 and document-record-management legal-hold-and-migration.md.",
+      "e2_references": [
+        "skills/data-engineering/references/migration-web-collection-and-cost-guards.md",
+        "skills/data-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/customer-onboarding/references/onboarding-plan-and-go-live-readiness.md#3. Data migration procedure",
-        "skills/document-record-management/references/legal-hold-and-migration.md#6. Migration planning"
-      ],
-      "owner_role": "Data migration lead"
+      "evidence": "Metadata only; body not read (batch cap). Near-duplicate of departments/information-technology/01-org-under-100/data-migration/SKILL.md, whose body was read. Blob cbf7f992f310 at the recorded commit.; Integration review 2027-01-02: Read GOV.UK 'Managing legacy technology' (migration strategies, iterative migration).; Lead content inspection 2027-01-02: full body (37861 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale."
     },
     {
       "path": "departments/information-technology/03-org-1k-plus/data-modeling/SKILL.md",
@@ -3496,58 +3290,45 @@
       "path": "departments/information-technology/03-org-1k-plus/integrations/SKILL.md",
       "name": "integrations",
       "capability": "Connecting business applications through APIs, webhooks, file transfer, EDI and integration platforms with mapping, error queues and monitoring.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "architecture-engineering",
-        "api-engineering",
-        "distributed-systems"
+        "architecture-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on enterprise application integration choices (point-to-point versus hub/iPaaS), EDI, canonical mapping between systems of record, or business-facing reconciliation of failed syncs.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 guidance on enterprise application integration choices (point-to-point versus hub/iPaaS), EDI, canonical mapping between systems of record, or business-facing reconciliation of failed syncs. Near-duplicate of departments/information-technology/01-org-under-100/integrations/SKILL.md; decided as the original. E2 covers API design, messaging and idempotency at code level but not how an organisation selects and governs integrations between packaged systems.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Near-duplicate of departments/information-technology/01-org-under-100/integrations/SKILL.md, whose body was read. Blob 2042cfc60db0 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Business-system integrations fail silently and create reconciliation breaks between systems of record; E2 covers messaging mechanics but not enterprise integration choices.",
-      "acceptance_criteria": [
-        "Point-to-point versus hub or iPaaS decision guide",
-        "Canonical model and system-of-record mapping",
-        "Business-facing failed-sync reconciliation and replay procedure",
-        "EDI overview at vendor-neutral level"
+      "decision": "integrated",
+      "rationale": "Sections 1-4 of enterprise-integration-and-component-docs: point-to-point versus hub or iPaaS decision guide, canonical model and system-of-record table, business-facing failed-sync reconciliation and replay, vendor-neutral EDI overview. The three organisation-size variants share one section.",
+      "e2_references": [
+        "skills/architecture-engineering/references/enterprise-integration-and-component-docs.md",
+        "skills/architecture-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/distributed-systems/references/consistency-and-delivery.md#5. Sagas",
-        "skills/backend-engineering/references/request-lifecycle-and-jobs.md#Retry, backoff and dead-lettering"
-      ],
-      "owner_role": "Integration architect"
+      "evidence": "Metadata only; body not read (batch cap). Near-duplicate of departments/information-technology/01-org-under-100/integrations/SKILL.md, whose body was read. Blob 2042cfc60db0 at the recorded commit.; Integration review 2027-01-02: Hohpe and Woolf Enterprise Integration Patterns site and RFC 4130 (AS2 with MDN receipts) read.; Lead content inspection 2027-01-02: full body (38720 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "api-engineering",
+        "distributed-systems"
+      ]
     },
     {
       "path": "departments/information-technology/03-org-1k-plus/localization-i18n/SKILL.md",
       "name": "localization-i18n",
       "capability": "Adapting software for multiple languages and regions: string externalisation, locale formats, plurals, right-to-left layout, translation workflow and regional tax or legal variants.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
-        "frontend-engineering",
-        "software-design",
-        "billing-invoicing"
+        "frontend-engineering"
       ],
       "existing_coverage": "none",
       "missing_coverage": "No E2 skill covers internationalisation engineering (message catalogues, ICU plurals, locale-aware formatting, RTL, pseudo-localisation) or translation workflow.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: No E2 skill covers internationalisation engineering (message catalogues, ICU plurals, locale-aware formatting, RTL, pseudo-localisation) or translation workflow. Near-duplicate of departments/information-technology/01-org-under-100/localization-i18n/SKILL.md; decided as the original. E2 mentions internationalisation only for hreflang SEO and pluralisation only for API naming.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Near-duplicate of departments/information-technology/01-org-under-100/localization-i18n/SKILL.md, whose body was read. Blob 70b3fab2ee71 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Locale errors in dates, numbers, currencies and text break products and invoices in new markets; no E2 skill covers internationalisation engineering.",
-      "acceptance_criteria": [
-        "Message catalogue and ICU plural/gender guidance",
-        "Locale-aware formatting of dates, numbers and currency",
-        "RTL and pseudo-localisation testing",
-        "Translation workflow and string-freeze process"
+      "decision": "integrated",
+      "rationale": "Same capability as record 1; same reference covers it.",
+      "e2_references": [
+        "skills/frontend-engineering/references/internationalisation.md",
+        "skills/frontend-engineering/SKILL.md"
       ],
-      "dependencies": [],
-      "owner_role": "Internationalisation engineer"
+      "evidence": "Metadata only; body not read (batch cap). Near-duplicate of departments/information-technology/01-org-under-100/localization-i18n/SKILL.md, whose body was read. Blob 70b3fab2ee71 at the recorded commit.; Integration review 2027-01-02: Read ICU user guide (messages), CLDR plural rules, W3C i18n articles (html dir, inline bidi markup, text size, encodings, language tags) and MDN Intl/PluralRules/Collator/DateTimeFormat. internationalisation.md sections 1-11 cover encoding and BCP 47 locale ids, negotiation with fallback, ICU plural/select messages, Intl formatting of dates, numbers and currency, time zones, bidi and RTL with logical CSS properties, text expansion, pseudo-localisation, translation workflow with string freeze, automated catalogue checks (missing keys, placeholder integrity, plural categories) with a TypeScript sketch tested with tsx and tsc --strict, and a checklist.; Lead content inspection 2027-01-02: full body (37521 bytes) read via jsDelivr mirror at commit eaa34a70a3bc; headings and key concepts compared with the e2_references, which cover the capability described in the rationale.",
+      "related_e2_skills": [
+        "software-design",
+        "billing-invoicing"
+      ]
     },
     {
       "path": "departments/information-technology/03-org-1k-plus/master-data-management/SKILL.md",
@@ -3555,27 +3336,20 @@
       "capability": "Running an enterprise master data programme: shared entity domains, hub architecture choice, duplicate matching, field survivorship, merge reversal, stewardship and reference data.",
       "depth": "content",
       "e2_skills": [
-        "data-quality-engineering",
-        "data-modeling"
+        "data-quality-engineering"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "MDM hub styles (registry, consolidation, coexistence, centralized), blocked fuzzy matching with review thresholds, per-field survivorship, safe unmerge, steward workflows, reference-data and cross-system sync governance.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: MDM hub styles (registry, consolidation, coexistence, centralized), blocked fuzzy matching with review thresholds, per-field survivorship, safe unmerge, steward workflows, reference-data and cross-system sync governance. E2 only touches golden-record rules in marketing-operations and identifier matching in revenue-operations; no skill owns cross-domain master data programmes. ERP?AI module configuration is vendor-bound and should not be imported.",
-      "e2_references": [],
-      "evidence": "Read full body: Master Data Domains, MDM Architecture Styles, Golden Record Resolution (Duplicate Detection, Survivorship Rules, Merge and Unmerge), Data Quality Dimensions, Data Stewardship Program, Reference Data Management, Cross-System Synchronization, Decision Guide. E2 check: grep 'golden record' (marketing-operations/SKILL.md, data-quality-engineering/references/quality-checks-sql.md only), 'stewardship' (financial-planning-analysis only), 'unmerge' (0), 'reference data' (unrelated hits), 'survivorship' (statistical sense only). Blob 4f9743f17f77 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Duplicate and inconsistent master records propagate errors into every downstream process; E2 has data quality but no MDM operating model.",
-      "acceptance_criteria": [
-        "MDM hub style selection guide",
-        "Matching with review thresholds and per-field survivorship rules",
-        "Safe unmerge and data steward workflow",
-        "Reference data and cross-system key management"
+      "decision": "integrated",
+      "rationale": "Hub style selection, blocked probabilistic matching with two review thresholds, per-attribute survivorship with lineage, reversible merge and steward workflow, reference data and crosswalks (sections 1-5).",
+      "e2_references": [
+        "skills/data-quality-engineering/references/master-data-and-reconciliation.md",
+        "skills/data-quality-engineering/SKILL.md"
       ],
-      "dependencies": [
-        "skills/sales-operations/references/pipeline-stage-and-crm-standards.md#4. Duplicate management"
-      ],
-      "owner_role": "Data governance lead"
+      "evidence": "Read full body: Master Data Domains, MDM Architecture Styles, Golden Record Resolution (Duplicate Detection, Survivorship Rules, Merge and Unmerge), Data Quality Dimensions, Data Stewardship Program, Reference Data Management, Cross-System Synchronization, Decision Guide. E2 check: grep 'golden record' (marketing-operations/SKILL.md, data-quality-engineering/references/quality-checks-sql.md only), 'stewardship' (financial-planning-analysis only), 'unmerge' (0), 'reference data' (unrelated hits), 'survivorship' (statistical sense only). Blob 4f9743f17f77 at the recorded commit.; Integration review 2027-01-02: ['splink-fellegi-sunter-guide']",
+      "related_e2_skills": [
+        "data-modeling"
+      ]
     },
     {
       "path": "departments/information-technology/03-org-1k-plus/observability/SKILL.md",
@@ -3661,22 +3435,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Dashboard layout and chart-type selection, report-versus-dashboard choice, scheduled distribution, row and field restrictions on reports, drill-down design and governance of self-service BI.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Dashboard layout and chart-type selection, report-versus-dashboard choice, scheduled distribution, row and field restrictions on reports, drill-down design and governance of self-service BI. data-analytics owns KPI definitions and warns against decision-free dashboards but offers no visual design, chart choice, distribution or BI access governance guidance. Report-level security should cross-reference identity-access-management.",
-      "e2_references": [],
-      "evidence": "Read full body: KPI Design, Report Types, Data Architecture for Reporting, Dashboard Design Principles, Report Security, Configure Distribution, Choosing a Chart Type, Report vs. Dashboard, Self-Service BI Governance, Data Storytelling. E2 check: grep 'dashboard design', 'storytelling', 'self-service BI', 'semantic layer' (0 hits), 'chart type' (quality-process-improvement only), 'scheduled report' (unrelated); data-analytics/SKILL.md dashboard mentions. Blob 9c8c05d6969f at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Self-service reporting without governance yields conflicting numbers and data exposure; data-analytics covers metrics and chart choice but not BI delivery.",
-      "acceptance_criteria": [
-        "Report versus dashboard decision guide",
-        "Dashboard layout and drill-down design",
-        "Row- and field-level restrictions on reports",
-        "Scheduled distribution and self-service BI governance"
+      "decision": "integrated",
+      "rationale": "Sections 1 (report vs dashboard guide), 2 (layout, comparison baselines, annotation of definition changes, drill-down), 4 (row/field restriction inherited from source, leak paths, Should: test as restricted users), 5 (certified vs ad-hoc governance tied to metrics layer with ownership, review and retirement), 6 (distribution, export controls, live vs extract vs materialised trade-offs with a verification step), 8 (accessibility links to accessibility-engineering).",
+      "e2_references": [
+        "skills/data-analytics/SKILL.md",
+        "skills/data-analytics/references/dashboards-and-reporting.md"
       ],
-      "dependencies": [
-        "skills/data-analytics/references/metric-definitions-and-validation.md#6. Choosing a visual"
-      ],
-      "owner_role": "BI lead"
+      "evidence": "Read full body: KPI Design, Report Types, Data Architecture for Reporting, Dashboard Design Principles, Report Security, Configure Distribution, Choosing a Chart Type, Report vs. Dashboard, Self-Service BI Governance, Data Storytelling. E2 check: grep 'dashboard design', 'storytelling', 'self-service BI', 'semantic layer' (0 hits), 'chart type' (quality-process-improvement only), 'scheduled report' (unrelated); data-analytics/SKILL.md dashboard mentions. Blob 9c8c05d6969f at the recorded commit.; Integration review 2027-01-02: Acceptance criteria met; tool-neutral."
     },
     {
       "path": "departments/information-technology/03-org-1k-plus/security-roles/SKILL.md",
@@ -3771,24 +3536,20 @@
       "capability": "Designing automated business workflows: state models, triggers, approval chains, notifications, escalations, SLA timers, business rules, compensation, versioning and monitoring.",
       "depth": "content",
       "e2_skills": [
-        "business-operations",
-        "backend-engineering"
+        "business-operations"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "General approval and business-process automation design: sequential versus parallel approvals, rule versus code decisions, SLA timer and escalation design, notification fatigue, and versioning of in-flight workflow instances.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: General approval and business-process automation design: sequential versus parallel approvals, rule versus code decisions, SLA timer and escalation design, notification fatigue, and versioning of in-flight workflow instances. E2 has fragments (ticket-lifecycle state machine and clocks, distributed-systems sagas, backend jobs) but no owner for general workflow automation design. ERP?AI configuration steps are vendor-bound and should be stripped.",
-      "e2_references": [],
-      "evidence": "Read full body: State Machines, Trigger Types, Approval Chains, Notification Strategies, Escalation Rules, SLA Timers, Business Rule Engine, Saga Pattern, Workflow Versioning, Error Handling and Recovery, Sequential vs Parallel Approval, Purchase Order Approval. E2 check: grep 'workflow engine', 'workflow version', 'business process automation', 'low-code' (0 hits), 'rules engine' (quoting-and-cpq, ai-solution-selection only), 'state machine' (distributed-systems, agent-engineering); ticket-lifecycle catalogue entry. Blob e8b57594d985 at the recorded commit.",
-      "priority": "P2",
-      "why_it_matters": "Enterprise-scale workflow automation adds parallel approvals, SLA escalation and versioning risk across many processes.",
-      "acceptance_criteria": [
-        "Same acceptance criteria as the 02-tier workflow-automation record, plus guidance for multi-entity approval matrices"
+      "decision": "integrated",
+      "rationale": "As record 12 plus a multi-entity approval matrix (section 6).",
+      "e2_references": [
+        "skills/business-operations/references/sop-and-workflow-automation.md",
+        "skills/business-operations/SKILL.md"
       ],
-      "dependencies": [
-        "departments/information-technology/02-org-100-to-1k/workflow-automation/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Business process automation lead"
+      "evidence": "Read full body: State Machines, Trigger Types, Approval Chains, Notification Strategies, Escalation Rules, SLA Timers, Business Rule Engine, Saga Pattern, Workflow Versioning, Error Handling and Recovery, Sequential vs Parallel Approval, Purchase Order Approval. E2 check: grep 'workflow engine', 'workflow version', 'business process automation', 'low-code' (0 hits), 'rules engine' (quoting-and-cpq, ai-solution-selection only), 'state machine' (distributed-systems, agent-engineering); ticket-lifecycle catalogue entry. Blob e8b57594d985 at the recorded commit.; Integration review 2027-01-02: ['coso-internal-control', 'temporal-workflow-versioning-docs', 'camunda-process-instance-migration']",
+      "related_e2_skills": [
+        "backend-engineering"
+      ]
     },
     {
       "path": "departments/project-operations/01-org-under-100/billing/SKILL.md",
@@ -5527,27 +5288,22 @@
       "capability": "Opinionated early-stage founder playbook: idea filters, landing paying first customers through warm networks, sequencing first hires, investor narrative and deck, round timing, runway habits, pivot signals.",
       "depth": "content",
       "e2_skills": [
-        "entrepreneurship-fundraising",
-        "business-model-design",
-        "product-discovery",
-        "talent-acquisition"
+        "entrepreneurship-fundraising"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Founder operating cadence and decision hygiene (one primary metric, weekly rhythm, reversible versus irreversible decision speed), sequencing of the first hires by role type, explicit pivot-versus-persevere signals with keeping the core asset, and co-founder relationship maintenance.",
-      "decision": "deferred-roadmap",
-      "rationale": "Not yet integrated. Missing in E2: Founder operating cadence and decision hygiene (one primary metric, weekly rhythm, reversible versus irreversible decision speed), sequencing of the first hires by role type, explicit pivot-versus-persevere signals with keeping the core asset, and co-founder relationship maintenance.",
-      "e2_references": [],
-      "evidence": "Read full body: What This Skill Does, Pick What to Build (Filters 1-3), First Ten Customers, Hire the First Ten (#1-3, #4-7, #8-10, Common mistakes), Tell the Story (Three audiences, Pitch deck shape, Fundraising rhythm), Operating Discipline (One number, Weekly cadence, Burn discipline, Decision-making), Pivot vs Persevere, Common Founder Traps, Related. E2 check: grep runway|pivot|co-founder|first customers|pitch|deck|TAM|bottom-up|founder-led in entrepreneurship-fundraising (29 + cap-table ref 8), business-model-design (6), product-discovery (7).",
-      "priority": "P3",
-      "why_it_matters": "Founders face decision-cadence and first-hire sequencing choices that E2 entrepreneurship skills address only indirectly.",
-      "acceptance_criteria": [
-        "Founder weekly operating cadence with one primary metric",
-        "Reversible versus irreversible decision speed guidance",
-        "First-hire sequencing by role type",
-        "Pivot versus persevere decision criteria"
+      "decision": "integrated",
+      "rationale": "Sections 3-5 add a founder weekly cadence with one primary metric, decision speed by reversibility (cross-referenced to engineering-decisions and business-strategy), co-founder check-ins, first-hire sequencing by binding constraint and pre-set pivot-or-persevere criteria that keep the core asset.",
+      "e2_references": [
+        "skills/entrepreneurship-fundraising/references/plans-decks-founder-operations.md",
+        "skills/entrepreneurship-fundraising/SKILL.md"
       ],
-      "dependencies": [],
-      "owner_role": "Entrepreneurship content owner"
+      "evidence": "Read full body: What This Skill Does, Pick What to Build (Filters 1-3), First Ten Customers, Hire the First Ten (#1-3, #4-7, #8-10, Common mistakes), Tell the Story (Three audiences, Pitch deck shape, Fundraising rhythm), Operating Discipline (One number, Weekly cadence, Burn discipline, Decision-making), Pivot vs Persevere, Common Founder Traps, Related. E2 check: grep runway|pivot|co-founder|first customers|pitch|deck|TAM|bottom-up|founder-led in entrepreneurship-fundraising (29 + cap-table ref 8), business-model-design (6), product-discovery (7).; Integration review 2027-01-02: Reversibility is already grounded in engineering-decisions decision-tools and business-strategy; hypothesis-and-threshold method follows kohavi-online-controlled-experiments. The Bezos shareholder letter could not be read (404/403), so it is not relied on.",
+      "related_e2_skills": [
+        "business-model-design",
+        "product-discovery",
+        "talent-acquisition"
+      ]
     },
     {
       "path": "investment-research/core/buy-sell-recommendations/SKILL.md",
@@ -5611,27 +5367,20 @@
       "capability": "Extracting investment signal from a company's earnings call: prepared remarks, CFO review, analyst Q&A, guidance changes, management credibility and red flags.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "investor-relations"
+        "corporate-development"
       ],
       "existing_coverage": "none",
       "missing_coverage": "Outside-investor reading of earnings calls: guidance deltas, evasive answers, consistency with prior quarters and a structured quarterly note.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Outside-investor reading of earnings calls: guidance deltas, evasive answers, consistency with prior quarters and a structured quarterly note. No E2 skill covers outside-investor analysis of earnings communications; investor-relations is issuer-side and corporate-development is transaction-focused. Generalise beyond US practice and avoid tone-reading overconfidence.",
-      "e2_references": [],
-      "evidence": "Read full body: Call Structure, Signal Extraction by Call Section (Prepared Remarks, CFO Financial Review, Q&A, Closing Remarks), Extraction Workflow, Guidance Analysis, Management Dimensions, Red Flags, Output ? Quarterly Note. E2 check: grep 'earnings call', 'equity research' (0 hits), 'earnings' (corporate-development, unrelated others). Blob d9eba7e80e7c at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Outside-investor analysis of earnings calls is a distinct workflow from corporate investor relations.",
-      "acceptance_criteria": [
-        "Guidance-delta extraction method",
-        "Consistency check against prior quarters",
-        "Evasive-answer detection heuristics with caution on overinterpretation",
-        "Structured quarterly note template"
+      "decision": "integrated",
+      "rationale": "Guidance deltas, cross-quarter consistency, answer-quality heuristics with an explicit caution, quarterly note (section 5). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "investment-research/core/reading-10k-10q/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Investment research content owner"
+      "evidence": "Read full body: Call Structure, Signal Extraction by Call Section (Prepared Remarks, CFO Financial Review, Q&A, Closing Remarks), Extraction Workflow, Guidance Analysis, Management Dimensions, Red Flags, Output ? Quarterly Note. E2 check: grep 'earnings call', 'equity research' (0 hits), 'earnings' (corporate-development, unrelated others). Blob d9eba7e80e7c at the recorded commit.; Integration review 2027-01-02: ['sec-regulation-fd']",
+      "related_e2_skills": [
+        "investor-relations"
+      ]
     },
     {
       "path": "investment-research/core/equity-research-framework/SKILL.md",
@@ -5643,22 +5392,13 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Public-equity research workflow: variant perception, thesis and falsifiers, catalysts, bull/base/bear cases and a standard thesis document from an external-investor viewpoint.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Public-equity research workflow: variant perception, thesis and falsifiers, catalysts, bull/base/bear cases and a standard thesis document from an external-investor viewpoint. corporate-development has valuation and diligence for transactions but no public-equity research workflow or thesis document. The method is professionally relevant; any recommendation output needs suitability and disclosure caveats.",
-      "e2_references": [],
-      "evidence": "Read full body: The Framework (Business, Industry, Financials, Valuation, Risks), The Research Flow, What Good Looks Like, What Bad Looks Like, Common Mistakes, Output ? The Thesis Document. E2 check: grep 'equity research', 'financial statement analysis' (0 hits), 'investment thesis' (corporate-development/SKILL.md, M&A context only). Blob c2b4f1684784 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Public-equity research needs explicit thesis, falsifiers and catalysts; corporate-development covers buyer-side valuation only.",
-      "acceptance_criteria": [
-        "Variant perception and thesis with falsifiers",
-        "Catalyst calendar",
-        "Bull, base and bear cases linked to valuation",
-        "Standard thesis document template"
+      "decision": "integrated",
+      "rationale": "Thesis document with variant perception, falsifiers, bull/base/bear cases linked to valuation and catalysts (section 4). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [
-        "skills/corporate-development/references/valuation-diligence-integration.md#1. Discounted cash flow (income approach)"
-      ],
-      "owner_role": "Investment research content owner"
+      "evidence": "Read full body: The Framework (Business, Industry, Financials, Valuation, Risks), The Research Flow, What Good Looks Like, What Bad Looks Like, Common Mistakes, Output ? The Thesis Document. E2 check: grep 'equity research', 'financial statement analysis' (0 hits), 'investment thesis' (corporate-development/SKILL.md, M&A context only). Blob c2b4f1684784 at the recorded commit.; Integration review 2027-01-02: ['ivsc-international-valuation-standards']"
     },
     {
       "path": "investment-research/core/reading-10k-10q/SKILL.md",
@@ -5666,25 +5406,20 @@
       "capability": "Reading annual, quarterly, current-event and proxy filings to find material signals, footnote detail and accounting red flags.",
       "depth": "content",
       "e2_skills": [
-        "corporate-development",
-        "financial-planning-analysis"
+        "corporate-development"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Systematic analysis of published filings and annual reports: section prioritisation, period comparison, disclosure changes, revenue disaggregation and accounting red-flag checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Known gap, not yet integrated. Missing in E2: Systematic analysis of published filings and annual reports: section prioritisation, period comparison, disclosure changes, revenue disaggregation and accounting red-flag checks. E2 covers quality of earnings inside M&A diligence but not systematic external reading of company filings. The file is US SEC-specific; E2 should generalise to annual reports under IFRS and local regimes.",
-      "e2_references": [],
-      "evidence": "Read full body: What's in a 10-K (Must-read, Should-read, Can-skip sections), What's in a 10-Q, 8-K, Proxy (DEF 14A), Signal Extraction Techniques (Y/Y Comparison, What's Missing Read, Footnote Deep Dives), Red Flags, Output ? Research Notes. E2 check: grep '10-K', 'financial statement analysis' (0 hits), 'quality of earnings' (corporate-development only). Blob 506561b4758e at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Systematic reading of filings catches disclosure changes and accounting red flags that summaries miss.",
-      "acceptance_criteria": [
-        "Section prioritisation for annual and interim reports",
-        "Period-over-period and disclosure-change comparison",
-        "Revenue disaggregation analysis",
-        "Accounting red-flag checklist"
+      "decision": "integrated",
+      "rationale": "Annual and interim report reading order, period and disclosure comparison, revenue disaggregation, red-flag checklist (section 3). Presented as internal research for corporate development, with a Must on MNPI (claim proposed) and a non-advice label.",
+      "e2_references": [
+        "skills/corporate-development/references/investment-research.md",
+        "skills/corporate-development/SKILL.md"
       ],
-      "dependencies": [],
-      "owner_role": "Investment research content owner"
+      "evidence": "Read full body: What's in a 10-K (Must-read, Should-read, Can-skip sections), What's in a 10-Q, 8-K, Proxy (DEF 14A), Signal Extraction Techniques (Y/Y Comparison, What's Missing Read, Footnote Deep Dives), Red Flags, Output ? Research Notes. E2 check: grep '10-K', 'financial statement analysis' (0 hits), 'quality of earnings' (corporate-development only). Blob 506561b4758e at the recorded commit.; Integration review 2027-01-02: ['sec-how-to-read-10k', 'sec-beginners-guide-financial-statements', 'ifrs-15-revenue']",
+      "related_e2_skills": [
+        "financial-planning-analysis"
+      ]
     },
     {
       "path": "investment-research/core/valuation-dcf-comps/SKILL.md",

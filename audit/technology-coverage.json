@@ -423,16 +423,19 @@
     },
     {
       "area": "other",
-      "technology": "FastAPI and Django",
+      "technology": "Python web frameworks (Flask, Django, FastAPI, Litestar, Starlette, Quart, Falcon, Sanic, Tornado, Pyramid, Bottle, CherryPy, aiohttp, DRF, Django Ninja, Connexion)",
       "decision": "reference",
       "priority": "P1",
       "e2_skills": [
         "python-engineering"
       ],
       "e2_references": [
+        "skills/python-engineering/references/web-frameworks.md",
+        "skills/python-engineering/references/flask.md",
+        "skills/python-engineering/references/async-and-other-frameworks.md",
         "skills/python-engineering/references/fastapi-django.md"
       ],
-      "rationale": "The two dominant Python web frameworks carry framework-specific failure modes (threadpool and pool sizing, dependency scopes and max_concurrency, ORM N+1, migrations, async scope) and fast-moving version floors; a reference under python-engineering covers them without duplicating the language skill."
+      "rationale": "The Python web ecosystem spans WSGI and ASGI full-stack, micro, API and toolkit frameworks with different security defaults and deployment models. A classified registry (languages/ecosystems/python-web-frameworks.json) plus selection, Flask and per-framework references cover it without one skill per framework; no framework is declared a universal winner."
     },
     {
       "area": "other",
@@ -550,6 +553,43 @@
         "skills/typescript-engineering/references/nodejs-runtime.md"
       ],
       "rationale": "Event loop, backpressure, worker threads, module loading, LTS lifecycle and the permission model are runtime concerns beyond the TypeScript language guidance."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Language recognition and baseline profiles (Tree-sitter language pack)",
+      "decision": "reference",
+      "priority": "P1",
+      "e2_skills": [
+        "engineering-foundations"
+      ],
+      "e2_references": [
+        "languages/README.md"
+      ],
+      "rationale": "Recognising and parsing hundreds of languages needs a registry, not skills. The pinned grammar inventory and baseline profiles give recognition and first-level guidance while maturity levels prevent parser support being mistaken for expertise."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Hardware description languages (Verilog, SystemVerilog, VHDL, Chisel, Bluespec)",
+      "decision": "deferred",
+      "priority": "P2",
+      "e2_skills": [
+        "hardware-engineering"
+      ],
+      "e2_references": [],
+      "rationale": "Profiled in the language registry only. RTL design, simulation, synthesis, timing closure and formal equivalence form a distinct practice that hardware-engineering touches but does not cover at language level; a specialist skill needs HDL-practitioner review and evaluation scenarios before it is credible."
+    },
+    {
+      "area": "programming-languages",
+      "technology": "Long-tail general-purpose languages (Objective-C, Perl, Lua, Dart, Elixir, Erlang, Haskell, OCaml, Zig, Nim, Crystal, D, Julia) and shells (zsh, fish, AWK, Tcl)",
+      "decision": "deferred",
+      "priority": "P3",
+      "e2_skills": [
+        "engineering-foundations"
+      ],
+      "e2_references": [
+        "languages/README.md"
+      ],
+      "rationale": "Each has a baseline profile and toolchain record but no specialist skill. Specialist depth will be added where adoption, risk or user demand justify it and evaluation scenarios can be written; until then guidance is explicitly baseline."
     }
   ]
 }

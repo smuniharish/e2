@@ -169,23 +169,24 @@ fn jsonl(root: &Path, rel: &str, errors: &mut Vec<String>) -> Vec<Value> {
     out
 }
 
-/// `skill -> [source ids]` from `evidence/skill-source-map.yaml`.
+/// `skill -> [source ids]` from `evidence/skill-source-map.yaml`: the union of the core `map:`
+/// section and the `supporting:` section.
 pub fn source_map(root: &Path) -> BTreeMap<String, Vec<String>> {
     let line_re = Regex::new(r"^  ([a-z0-9-]+): \[(.*?)\]$").unwrap();
-    read(&root.join("evidence/skill-source-map.yaml"))
+    let mut map: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for c in read(&root.join("evidence/skill-source-map.yaml"))
         .unwrap_or_default()
         .lines()
         .filter_map(|l| line_re.captures(l))
-        .map(|c| {
-            let ids = c[2]
-                .split(',')
+    {
+        map.entry(c[1].to_string()).or_default().extend(
+            c[2].split(',')
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
-                .map(String::from)
-                .collect();
-            (c[1].to_string(), ids)
-        })
-        .collect()
+                .map(String::from),
+        );
+    }
+    map
 }
 
 fn skills_citing(root: &Path, source: &str) -> Vec<String> {
@@ -1481,6 +1482,18 @@ pub fn check_freshness(
     true
 }
 
+/// Drops the weak-validator prefix and content-encoding suffixes that CDNs add
+/// to the same representation, so compression alone does not read as a change.
+fn normalise_etag(v: &str) -> String {
+    let v = v.trim();
+    let v = v.strip_prefix("W/").unwrap_or(v).trim_matches('"');
+    let v = ["-gzip", "-br", "-zstd", "-deflate", ";gzip", ";br"]
+        .iter()
+        .find_map(|sfx| v.strip_suffix(sfx))
+        .unwrap_or(v);
+    v.to_string()
+}
+
 fn probe(kind: &str, url: &str, recorded: &str, timeout: f64) -> (&'static str, String, String) {
     if url.is_empty() {
         return ("unknown", String::new(), "no URL".into());
@@ -1522,8 +1535,13 @@ fn probe(kind: &str, url: &str, recorded: &str, timeout: f64) -> (&'static str, 
             }
         }
         "etag" | "last-modified" => {
+            // Same trust store as `check-sources`: the operating system's, not only bundled roots.
+            let tls = ureq::tls::TlsConfig::builder()
+                .root_certs(ureq::tls::RootCerts::PlatformVerifier)
+                .build();
             let agent = ureq::Agent::config_builder()
                 .timeout_global(Some(std::time::Duration::from_secs_f64(timeout)))
+                .tls_config(tls)
                 .http_status_as_error(false)
                 .build()
                 .new_agent();
@@ -1535,7 +1553,11 @@ fn probe(kind: &str, url: &str, recorded: &str, timeout: f64) -> (&'static str, 
                         "last-modified"
                     };
                     match resp.headers().get(header).and_then(|h| h.to_str().ok()) {
-                        Some(v) if v == recorded => {
+                        Some(v)
+                            if v == recorded
+                                || (kind == "etag"
+                                    && normalise_etag(v) == normalise_etag(recorded)) =>
+                        {
                             ("unchanged", v.into(), format!("{header} matches"))
                         }
                         Some(v) => (
@@ -2167,6 +2189,16 @@ mod tests {
         assert_eq!(days("2024-02-29"), Some(19_782));
         assert_eq!(days("1900-02-29"), None);
         assert_eq!(days("2000-02-29"), Some(11_016));
+    }
+
+    #[test]
+    fn etag_encoding_variants_are_equivalent() {
+        assert_eq!(
+            normalise_etag("W/\"6b2-98c\""),
+            normalise_etag("\"6b2-98c\"")
+        );
+        assert_eq!(normalise_etag("\"abc-gzip\""), normalise_etag("\"abc\""));
+        assert_ne!(normalise_etag("\"abc\""), normalise_etag("\"abd\""));
     }
 
     #[test]

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "framework": "eu-accessibility-act",
+  "title": "Digital accessibility laws and the technical standards they reference",
+  "status_note": "Laws and their referenced standards are different instruments: EAA (directive, via national law) -> EN 301 549 (European standard); ADA Title II rule 28 CFR 35.200 -> WCAG 2.1 AA; Section 508 Revised Standards -> WCAG 2.0 AA; India RPwD Act -> rules under s.40 (standard not verified) and GIGW 3.0 (government guidance) -> WCAG 2.1 AA. WCAG is a W3C web standard, not law. Verified 2027-01-02.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "In which jurisdictions are products or services offered, and to consumers, governments or federal agencies?",
+    "Is the entity a US state/local government, a federal agency, or a vendor to either?",
+    "Is the product or service within the EAA's enumerated categories, and which Member State laws apply?",
+    "Is the entity a microenterprise or able to document disproportionate burden or fundamental alteration?",
+    "Which WCAG version and level does each applicable law reference, and does one test plan satisfy all of them?",
+    "Is the entity an Indian government body or a vendor to one (GIGW), or a private service provider in India (RPwD rules)?"
+  ],
+  "requirements": [
+    {
+      "id": "EAA-2019-882",
+      "name": "European Accessibility Act: products and services",
+      "provision": "Directive (EU) 2019/882 (national transposing laws)",
+      "status": "in-force",
+      "effective_date": "2025-06-28",
+      "applies_when": [
+        "Economic operator places covered products (computers/OS, self-service terminals, smartphones, e-readers, TV equipment) on the EU market or provides covered services (e-commerce, consumer banking, e-books, electronic communications, audiovisual media access, passenger transport services) to EU consumers"
+      ],
+      "not_applicable_when": [
+        "Product or service is not in the Directive's scope",
+        "Microenterprise providing services (exemption reported but not verified here)",
+        "Disproportionate burden or fundamental alteration assessed and documented under national law"
+      ],
+      "obligation": "Covered products and services must meet the Directive's accessibility requirements as transposed into national law, applicable from 2025-06-28. The directive itself is the law; technical conformity is usually shown against European standards such as EN 301 549, which confer presumption of conformity only where cited in the Official Journal for this Directive (not verified here).",
+      "engineering_controls": [
+        {
+          "control": "Determine in-scope products/services per EU market and the transposing national law",
+          "rules": [],
+          "verification": "Legal scope assessment per country",
+          "evidence": "Scope memo"
+        },
+        {
+          "control": "Test digital services (web, mobile, documents) against the EN 301 549 version the applicable national law or harmonised-standard citation names (confirm its WCAG alignment per version); combine automated checks with manual and assistive-technology testing",
+          "rules": [],
+          "verification": "Accessibility test plan executed per release",
+          "evidence": "Test report and accessibility conformance report"
+        },
+        {
+          "control": "Publish required accessibility information for services and maintain a feedback channel",
+          "rules": [],
+          "verification": "Content review",
+          "evidence": "Published statement and feedback logs"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "mobile-engineering"
+      ],
+      "sources": [
+        "eu-accessibility-act-directive",
+        "accessibleeu-eaa-news",
+        "etsi-en-301-549"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "ADA-T2-35.200",
+      "name": "ADA Title II web and mobile app rule",
+      "provision": "28 CFR 35.200",
+      "status": "notified-not-commenced",
+      "effective_date": "2027-04-26",
+      "applies_when": [
+        "A US state or local government entity (or its contractor delivering its programmes) provides web content or mobile apps"
+      ],
+      "not_applicable_when": [
+        "Private businesses (Title III, no equivalent technical rule)",
+        "Content under the exceptions in 28 CFR 35.201 (not re-read here)",
+        "Demonstrated fundamental alteration or undue financial and administrative burden"
+      ],
+      "obligation": "Web content and mobile apps must conform to WCAG 2.1 Level A and AA from 2027-04-26 for entities with population 50,000+ (non-special-district), and from 2028-04-26 for smaller entities and special district governments, after the April 2026 interim final rule extended the original dates.",
+      "engineering_controls": [
+        {
+          "control": "Test against WCAG 2.1 A/AA (note WCAG 2.2 removed SC 4.1.1, so a 2.2 audit alone does not formally evidence 2.1 conformance)",
+          "rules": [],
+          "verification": "Automated scanning plus manual and screen-reader testing per release",
+          "evidence": "WCAG 2.1 audit report"
+        },
+        {
+          "control": "Add WCAG 2.1 AA acceptance criteria to vendor and contractor agreements for procured web/mobile content",
+          "rules": [],
+          "verification": "Procurement review",
+          "evidence": "Contract clauses and vendor ACRs"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "mobile-engineering",
+        "procurement"
+      ],
+      "sources": [
+        "ada-title-ii-web-rule",
+        "wcag21",
+        "wcag22"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": true
+    },
+    {
+      "id": "SEC508-E205-E207",
+      "name": "Section 508 Revised Standards",
+      "provision": "36 CFR 1194 App. A E205.4, E207.2; 29 U.S.C. 794d",
+      "status": "in-force",
+      "effective_date": "2018-01-18",
+      "applies_when": [
+        "A US federal agency develops, procures, maintains or uses ICT, or a vendor supplies ICT to a federal agency"
+      ],
+      "not_applicable_when": [
+        "ICT acquired by a contractor incidental to a contract (E202.4)",
+        "Documented undue burden or fundamental alteration (E202.6)",
+        "Best-meets procurement where conforming ICT is not commercially available (E202.7)"
+      ],
+      "obligation": "Public-facing and specified agency electronic content, software UI and platform content must conform to WCAG 2.0 Level A and AA (with stated exceptions for non-web documents and software); hardware and support documentation have separate chapters.",
+      "engineering_controls": [
+        {
+          "control": "Test against WCAG 2.0 A/AA with 508 word substitutions for non-web documents and software",
+          "rules": [],
+          "verification": "Accessibility test run per release",
+          "evidence": "Test report"
+        },
+        {
+          "control": "Publish an Accessibility Conformance Report for products sold to federal agencies",
+          "rules": [],
+          "verification": "Review ACR against test evidence",
+          "evidence": "ACR"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "procurement"
+      ],
+      "sources": [
+        "section-508-revised-standards",
+        "wcag20"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": true
+    },
+    {
+      "id": "IN-RPWD-S40-46",
+      "name": "India RPwD Act accessibility duties",
+      "provision": "Rights of Persons with Disabilities Act 2016, ss. 40, 42, 46, 89; RPwD Rules 2017 r. 15",
+      "status": "in-force",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Government or private service provider offering services, including digital services, to the public in India"
+      ],
+      "not_applicable_when": [
+        "Services not provided to the public in India"
+      ],
+      "obligation": "The Act directs the Central Government to set accessibility standards including for information and communications (s.40), requires accessible electronic media and content (s.42), and requires government and private service providers to comply with those rules within two years of notification (s.46); contravention of the Act or rules carries fines (s.89). The current text of Rule 15 and the referenced ICT standard (reported as IS 17802) were not verified from an official source here.",
+      "engineering_controls": [
+        {
+          "control": "Confirm the ICT accessibility standard currently referenced by Rule 15 before choosing a test baseline; until confirmed, test against WCAG 2.1 AA as a technical proxy",
+          "rules": [],
+          "verification": "Legal confirmation then accessibility audit",
+          "evidence": "Legal memo and audit report"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "india-rpwd-act-2016"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "IN-GIGW-3",
+      "name": "Guidelines for Indian Government Websites and Apps 3.0",
+      "provision": "GIGW 3.0 (NIC, MeitY)",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "Indian government body or its vendor builds a government website or app"
+      ],
+      "not_applicable_when": [
+        "Private-sector sites with no government engagement"
+      ],
+      "obligation": "GIGW is government guidance, made mandatory for government departments through the Central Secretariat Manual of Office Procedure; version 3.0 targets WCAG 2.1 Level AA and adds quality, cybersecurity and lifecycle requirements. 'MUST' items are mandatory for compliance and STQC offers certification.",
+      "engineering_controls": [
+        {
+          "control": "Use the GIGW compliance matrix for self-assessment and WCAG 2.1 AA testing; prepare for STQC evaluation where required by the client department",
+          "rules": [],
+          "verification": "Self-assessment against the compliance matrix",
+          "evidence": "Completed matrix and STQC certificate if obtained"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering"
+      ],
+      "sources": [
+        "india-gigw-3",
+        "wcag21"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    }
+  ],
+  "frameworks": [
+    "eu-accessibility-act",
+    "ada-title-ii-web-rule",
+    "section-508",
+    "india-rpwd-act",
+    "india-gigw"
+  ]
+}

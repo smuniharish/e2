@@ -71,7 +71,7 @@ Specifically: intended use and users, operating environment and modes, the certi
 
 ## Core practices
 - **Must:** Derive the required safety integrity from hazard analysis, and apply lifecycle activities and verification depth proportional to that integrity level.
-- **Must:** Classify hazards using the scheme of the applicable safety standard (for example severity, exposure and controllability under ISO 26262), and carry the resulting integrity requirements through design, verification and safety cases.
+- **Must:** Classify hazards using the scheme of the applicable safety standard (for example the hazard analysis and risk assessment that determines ASILs under ISO 26262), and carry the resulting integrity requirements through design, verification and safety cases.
 - **Must:** Match objectives to the software level, keep requirements-to-code-to-test traceability, and demonstrate structural coverage appropriate to that level.
 - **Should:** Model the system as a control structure and analyse unsafe control actions and their causal scenarios to find hazards that arise from interactions as well as from component failures.
 - **Should:** Present the safety argument as an explicit structure of claims, strategies, context, assumptions and evidence, so reviewers can find gaps and challenge reasoning.

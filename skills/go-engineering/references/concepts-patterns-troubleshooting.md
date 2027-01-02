@@ -89,6 +89,15 @@ func getJSON(ctx context.Context, url string, v any) error {
 }
 ```
 
+HTTP client rules behind that pattern:
+- Create an `http.Client` (and its `Transport`) once and share it; both are safe for concurrent use, and the transport caches connections. A client per request defeats keep-alive and leaks idle connections.
+- When `err == nil` the response always has a non-nil `Body`; close it on every path, and read it to EOF (bounded) if you want the connection reused. A non-2xx status is not an error.
+- A request body is a single-use stream. Retries and 307/308 redirects need `Request.GetBody`; `http.NewRequest` sets it for `*bytes.Buffer`, `*bytes.Reader` and `*strings.Reader`. For any other reader, set `GetBody` yourself or buffer the body before retrying, or the retry sends an empty body.
+- When streaming a multipart body through `io.Pipe`, write the parts sequentially from one goroutine and close the writer (with `CloseWithError` on failure); concurrent writes to one `multipart.Writer` corrupt the body.
+
+Creating or replacing files:
+- All files in one directory form one package (apart from a `_test` external test package). Before writing a new file, read the `package` clause of a sibling file and reuse it; write exactly one package clause per file. Then run `go vet ./...` and `go test ./...` for the affected packages; `go build` alone does not check test files.
+
 CI gate:
 ```text
 test -z "$(gofmt -l .)"

@@ -129,3 +129,33 @@ High exception counts in `dotnet-counters` cost CPU even when caught. Collect wi
 | Memory rising | `dotnet-counters` gen2/LOH/working set | GC dump diff, `gcroot` |
 | Process hang | `dotnet-dump` | `syncblk`, `clrstack -all`, `dumpasync` |
 | Frequent gen2 GCs | `dotnet-counters` gen2 count and LOH size | `gc-verbose` trace allocation stacks |
+
+## 6. Decision tables
+
+### Publish mode
+| Need | Choose | Trade-off |
+|---|---|---|
+| Simplest deployment, shared runtime image | Framework-dependent | Needs matching runtime; startup pays JIT cost |
+| Faster startup, full compatibility | ReadyToRun (`PublishReadyToRun`, RID-specific) | Larger output; still JITs hot methods to tier 1 |
+| Fastest startup, smallest memory, no JIT allowed | Native AOT (`PublishAot`) | Trimming and no run-time codegen; reflection-heavy libraries and MVC are not supported; peak throughput can be lower than JIT with Dynamic PGO |
+| No runtime on the host | Self-contained (`--self-contained`) | Patching requires rebuilding the app |
+
+### GC mode
+| Situation | Setting |
+|---|---|
+| ASP.NET Core service, many cores, throughput matters | Server GC (default for ASP.NET Core); DATAS on by default from .NET 9 keeps the heap proportional to live data |
+| Many small containers per node, footprint matters | Server GC with DATAS, or workstation GC (`<ServerGarbageCollection>false</ServerGarbageCollection>`) |
+| Maximum throughput, footprint irrelevant, regression seen with DATAS | Disable DATAS (`System.GC.DynamicAdaptationMode=0`) after measuring |
+| Explicit memory cap below the container default | `System.GC.HeapHardLimitPercent` or `HeapHardLimit` |
+| Desktop or tool | Workstation GC (the default outside ASP.NET Core) |
+
+### Async return types
+| Situation | Return |
+|---|---|
+| General async API | `Task`/`Task<T>` |
+| Hot path that usually completes synchronously, measured allocation cost | `ValueTask`/`ValueTask<T>`; consumers await it exactly once |
+| Streaming results | `IAsyncEnumerable<T>` with `[EnumeratorCancellation]` on the token parameter |
+| Fire-and-forget background work | A hosted service or `Channel<T>` consumer, not `async void` or an unobserved `Task` |
+
+### Test frameworks
+xUnit, NUnit and MSTest are all supported and maintained; pick the one the repository already uses. For ASP.NET Core, `Microsoft.AspNetCore.Mvc.Testing` provides `WebApplicationFactory<TEntryPoint>` for in-memory host tests; override services with `WithWebHostBuilder(b => b.ConfigureTestServices(...))`.

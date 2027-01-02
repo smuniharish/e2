@@ -194,7 +194,7 @@ for name, est in candidates.items():
 
 ## Reference files
 - [Leakage checklist](references/leakage-checklist.md): concrete checks and code for target, contamination, temporal and group leakage.
-- [Model evaluation metrics](references/model-evaluation-metrics.md): metric definitions, selection table, uncertainty estimation and reporting template.
+- [Model evaluation metrics](references/model-evaluation-metrics.md): metric definitions, selection table, uncertainty, reporting template, fairness assessment and scorecard WoE, IV and PSI screening.
 - [Pipeline code patterns](references/pipeline-code-patterns.md): nested CV, time-series gap, halving search, calibration, threshold tuning, interpretation and troubleshooting.
 
 ## Agent conduct and safety

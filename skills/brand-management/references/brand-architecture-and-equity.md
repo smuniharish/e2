@@ -100,3 +100,25 @@ Sensitivity (each varied alone): royalty 2 percent gives about 10.5 M and 4 perc
 | Audit | Periodic sample of touchpoints scored for consistency; issues fixed with owners |
 | Monitoring | Sentiment, complaints, counterfeit and misuse, domain and social impersonation |
 | Escalation | Thresholds for communications, legal and executive involvement |
+
+## 7. Messaging matrix and proof testing
+
+The message house (see `product-marketing`) states one umbrella promise and a few supporting pillars. The messaging matrix turns it into audience-specific messages without changing the promise.
+
+| Audience | Job or pain | Umbrella promise (unchanged) | Pillar used | Audience message | Proof point | Proof status | Owner |
+|---|---|---|---|---|---|---|---|
+| Finance buyer | Close takes too long | (same for every row) | Accuracy | Close two days sooner | Median close time across named customer cohort, method documented | Verified, dated | Product marketing |
+| End user | Repetitive data entry | (same) | Ease | Fewer manual steps per invoice | Task study with n users | Pending - do not publish | Research |
+
+Rules:
+
+1. One row per audience and pillar; the promise column never varies. A row that needs a different promise signals a positioning problem, not a messaging one.
+2. Every message names at least one proof point. Proof is evidence the organisation holds before the claim is made: measured data with method, third-party results, verifiable customer outcomes used with permission, or product facts.
+3. Proof status is one of verified (with date and source file), pending or rejected. Only verified rows go into live assets.
+4. Where a result is not what most customers achieve, the asset states what customers can generally expect; an exceptional customer result is not presented as typical.
+5. Quoted customer words are exact; edits may shorten but must not change meaning.
+6. Re-test proof when the product, price, audience or market changes, and at least at each brand tracker cycle.
+
+**Should:** test each audience message with members of that audience for comprehension and credibility before scaling spend, and record what was changed as a result.
+
+**Should:** keep the matrix with the voice guidelines so copywriters, sales and support draw from the same approved rows.

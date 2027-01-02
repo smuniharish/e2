@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "framework": "nist-csf",
+  "title": "NIST CSF 2.0 engineering pack",
+  "status_note": "Voluntary outcome framework; category identifiers cited from CSF 2.0 from prior knowledge (functions verified on NIST pages). Outcomes do not prescribe controls.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Have we adopted CSF for governance or customer reporting?",
+    "Do we have current and target profiles?"
+  ],
+  "requirements": [
+    {
+      "id": "CSF-GV",
+      "name": "Govern: strategy, roles, policy, supply chain risk",
+      "provision": "GV (GV.OC, GV.RM, GV.RR, GV.PO, GV.OV, GV.SC)",
+      "status": "guidance-only",
+      "effective_date": "2024-02-26",
+      "applies_when": [
+        "CSF is adopted"
+      ],
+      "not_applicable_when": [
+        "CSF not adopted"
+      ],
+      "obligation": "Establish and monitor cybersecurity risk strategy, expectations, roles and policy, and manage supply chain cybersecurity risk as part of enterprise risk.",
+      "engineering_controls": [
+        {
+          "control": "Current and target CSF profiles with named owners and a prioritised gap plan",
+          "rules": [],
+          "verification": "Review profile against evidence",
+          "evidence": "Profiles, gap plan"
+        },
+        {
+          "control": "Supplier security requirements and assessment in procurement",
+          "rules": [],
+          "verification": "Sample supplier onboarding",
+          "evidence": "Supplier assessments"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "vendor-management",
+        "board-governance"
+      ],
+      "sources": [
+        "nist-csf-2"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "CSF-ID",
+      "name": "Identify: assets, risk assessment, improvement",
+      "provision": "ID (ID.AM, ID.RA, ID.IM)",
+      "status": "guidance-only",
+      "effective_date": "2024-02-26",
+      "applies_when": [
+        "CSF is adopted"
+      ],
+      "not_applicable_when": [
+        "CSF not adopted"
+      ],
+      "obligation": "Understand assets, data, suppliers and cybersecurity risks, and identify improvements.",
+      "engineering_controls": [
+        {
+          "control": "Automated asset and data inventory; risk assessment on change",
+          "rules": [
+            "ENG-SEC-039"
+          ],
+          "verification": "Reconcile inventory with cloud accounts",
+          "evidence": "Inventory export, risk register"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "threat-modeling"
+      ],
+      "sources": [
+        "nist-csf-2"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "CSF-PR",
+      "name": "Protect: identity, awareness, data, platform, resilience",
+      "provision": "PR (PR.AA, PR.AT, PR.DS, PR.PS, PR.IR)",
+      "status": "guidance-only",
+      "effective_date": "2024-02-26",
+      "applies_when": [
+        "CSF is adopted"
+      ],
+      "not_applicable_when": [
+        "CSF not adopted"
+      ],
+      "obligation": "Apply safeguards for identity and access, training, data security, platform security (including secure software practice) and technology infrastructure resilience.",
+      "engineering_controls": [
+        {
+          "control": "MFA, least privilege, encryption, hardened baselines and secure SDLC",
+          "rules": [
+            "ENG-SEC-008",
+            "ENG-SEC-003",
+            "ENG-SEC-026",
+            "ENG-SEC-037"
+          ],
+          "verification": "Configuration and access reviews",
+          "evidence": "Policies, scan results"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "identity-access-management",
+        "cryptography-engineering"
+      ],
+      "sources": [
+        "nist-csf-2"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "CSF-DE",
+      "name": "Detect: continuous monitoring and adverse event analysis",
+      "provision": "DE (DE.CM, DE.AE)",
+      "status": "guidance-only",
+      "effective_date": "2024-02-26",
+      "applies_when": [
+        "CSF is adopted"
+      ],
+      "not_applicable_when": [
+        "CSF not adopted"
+      ],
+      "obligation": "Monitor assets to find anomalies and indicators of compromise, and analyse events.",
+      "engineering_controls": [
+        {
+          "control": "Centralised telemetry with detection rules and tested alerts",
+          "rules": [
+            "ENG-SEC-027",
+            "ENG-RL-016",
+            "ENG-RL-011"
+          ],
+          "verification": "Detection tests/purple-team exercises",
+          "evidence": "Detection coverage map"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "observability-engineering",
+        "security-incident-response"
+      ],
+      "sources": [
+        "nist-csf-2"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    },
+    {
+      "id": "CSF-RS-RC",
+      "name": "Respond and Recover",
+      "provision": "RS (RS.MA, RS.AN, RS.CO, RS.MI); RC (RC.RP, RC.CO)",
+      "status": "guidance-only",
+      "effective_date": "2024-02-26",
+      "applies_when": [
+        "CSF is adopted"
+      ],
+      "not_applicable_when": [
+        "CSF not adopted"
+      ],
+      "obligation": "Manage, analyse, communicate and contain incidents, then restore assets and operations and communicate recovery.",
+      "engineering_controls": [
+        {
+          "control": "Incident and recovery runbooks exercised with defined RTO/RPO",
+          "rules": [
+            "ENG-DM-005",
+            "ENG-RL-010"
+          ],
+          "verification": "Tabletop and restore exercises",
+          "evidence": "Exercise reports, restore evidence"
+        }
+      ],
+      "skills": [
+        "governance-risk-compliance",
+        "security-engineering",
+        "incident-management",
+        "disaster-recovery-engineering"
+      ],
+      "sources": [
+        "nist-csf-2",
+        "nist-sp-800-61r3"
+      ],
+      "interpretation_risk": "low",
+      "legal_review_required": false
+    }
+  ]
+}

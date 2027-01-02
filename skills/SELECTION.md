@@ -23,6 +23,9 @@ Start every substantive task with `professional-foundations`; for engineering-he
 | Accessibility-sensitive interface | `accessibility-engineering`, `requirements-engineering`, `testing-engineering` |
 | Release or deployment | `devops-delivery`, `release-engineering`, `reliability-engineering` |
 | Cleanup or refactoring | `dead-code-and-lifecycle`, `refactoring`, `testing-engineering`, `code-review` |
+| Personal data, regulated sector or "does GDPR/DPDP/HIPAA apply?" | `privacy-engineering`, `governance-risk-compliance`, then the matching pack in `compliance/` |
+| Python web service or framework choice (Flask, Django, FastAPI and others) | `python-engineering` (web-framework and Flask references), `api-engineering`, `security-engineering` |
+| Unfamiliar or less common programming language | `engineering-foundations` plus the language profile in `languages/registry.json`; a specialist skill only if the registry lists one |
 
 | Multidisciplinary product or complex lifecycle | `systems-engineering`, `quality-engineering`, `requirements-engineering` |
 | Physical electronics or device | `hardware-engineering`, `embedded-systems`, `electrical-engineering` |
@@ -339,6 +342,15 @@ Load the parent domain skill as well; `skills/routing.json` records each special
 | Comparing ML or AI systems against a baseline with controlled, reproducible experiments | `research-methodology`, `llm-evaluation`, `classical-machine-learning` |
 | Floating-point error, ill-conditioned linear systems, root finding, quadrature, ODE stiffness or optimiser convergence | `numerical-methods`, `scientific-computing` |
 | Verifying numerical code with manufactured solutions or convergence-order tests | `numerical-methods`, `scientific-computing` |
+
+## Central engineering and compliance registries
+
+Skills apply shared registries instead of redefining them:
+
+- **Engineering rules.** [`principles/engineering-rules.json`](../principles/engineering-rules.json) holds the authoritative clean-code, design, correctness, performance, reliability, testing, documentation, security and minimum-sufficient-implementation rules. Apply a rule only when its `applies_when` holds, respect `not_applicable_when`, and record waivers in `principles/rule-exceptions.json`.
+- **Minimum sufficient implementation policy.** [`principles/policies/minimum-sufficient-implementation.md`](../principles/policies/minimum-sufficient-implementation.md) applies to every implementation recommendation. Choose the simplest option that passes every mandatory requirement, and never trade correctness, security or safeguards for fewer lines.
+- **Compliance.** Find candidate frameworks in [`compliance/frameworks.json`](../compliance/frameworks.json) and jurisdiction `compliance_frameworks`. Decide applicability from facts using each pack's scope questions. This is engineering guidance, not legal advice.
+- **Languages.** [`languages/registry.json`](../languages/registry.json) identifies the language and its maturity. Parser support alone never implies specialist guidance.
 
 ## Selection rules
 

@@ -69,6 +69,20 @@ Spark tracks Kafka offsets in its checkpoint, not in consumer-group commits; ext
 - Writing to several sinks inside one `foreachBatch` is not atomic across them; persist the batch DataFrame (`batch_df.persist()`) to avoid recomputing the source for each write, and unpersist at the end.
 - **`foreach`** (per-row writer) is at-least-once; use only for sinks with idempotent upserts.
 
+Idempotent streaming upsert with `foreachBatch` (Delta example; `parse` stands for the project's deserialiser):
+```python
+def upsert(batch_df, batch_id):
+    (target.alias("t").merge(batch_df.dropDuplicates(["order_id"]).alias("s"), "t.order_id = s.order_id")
+        .whenMatchedUpdateAll().whenNotMatchedInsertAll().execute())
+
+(spark.readStream.format("kafka").option("subscribe", "orders.v1")
+    .option("maxOffsetsPerTrigger", 200000).load()
+    .select(parse("value").alias("o")).select("o.*")
+    .writeStream.foreachBatch(upsert)
+    .option("checkpointLocation", "s3://lake/checkpoints/orders_upsert")
+    .trigger(processingTime="1 minute").start())
+```
+
 ## 6. Triggers and operations
 - `processingTime` triggers run micro-batches at fixed intervals; if a batch overruns, the next starts immediately. Sustained overrun means the query is falling behind.
 - `Trigger.AvailableNow` processes all available data in possibly multiple batches, respecting rate limits, then stops; it replaces deprecated `Trigger.Once` for scheduled incremental jobs.
@@ -77,6 +91,12 @@ Spark tracks Kafka offsets in its checkpoint, not in consumer-group commits; ext
 - Graceful shutdown: call `query.stop()` and wait; killing the driver mid-batch is safe for correctness with idempotent sinks but wastes the batch.
 
 ## 7. Table-format maintenance
+| Concern | Delta Lake | Iceberg | Hudi |
+|---|---|---|---|
+| Compaction | `OPTIMIZE` | `rewrite_data_files` procedure | Clustering and compaction services |
+| Old file removal | `VACUUM` (7-day default retention) | `expire_snapshots`, `remove_orphan_files` | Cleaner service |
+| Time travel | `VERSION AS OF`, `TIMESTAMP AS OF` | `VERSION AS OF` (snapshot, branch or tag), `TIMESTAMP AS OF` | Point-in-time queries by commit instant |
+
 ### Delta Lake
 ```sql
 OPTIMIZE sales.orders WHERE order_date >= '2026-12-01';   -- compact recent partitions

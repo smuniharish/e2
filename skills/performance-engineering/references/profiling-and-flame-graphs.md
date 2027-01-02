@@ -122,3 +122,28 @@ Also:
 | Algorithmic | Better complexity or data structure | Benchmark across input sizes |
 
 After each fix, re-profile: the next bottleneck is often somewhere else, and the expected improvement may be capped by Amdahl's law (if the fixed part was 30% of time, the best possible speed-up is about 1.43x).
+
+## 7. Iterative optimisation experiment loop
+
+For a series of small optimisation attempts, whether run by a person or an agent:
+
+1. **Set up once:** the metric command (a script that builds, runs the benchmark and prints one number), the direction (lower or higher is better), the correctness command (tests that must pass), the editable scope, the trial budget (number of trials or hours) and the noise threshold from an A/A run of the unchanged code (section 5).
+2. **Baseline:** run the metric command repeatedly on the starting commit and record the median and spread.
+3. **One change per trial,** committed on a working branch.
+4. **Measure** with repeated runs (interleaved with the baseline where possible) and apply the gate in section 5: keep the change only if correctness passes and the improvement clears the noise threshold; otherwise revert the commit.
+5. **Journal every trial,** including failures and reverts: trial number, commit, hypothesis, change summary, metric samples and median, verdict, notes. The journal prevents repeating failed ideas and is the evidence for the final result.
+6. **Stop rules:** stop when the budget is spent, when a set number of consecutive trials (for example five) fail to improve beyond the threshold (plateau), or when the target is met. On a plateau, re-profile before continuing rather than trying more variants of the same idea.
+7. **Confirm at the end:** re-run the final state against the original baseline with a fresh set of samples, because small accepted gains can be noise that accumulates.
+
+| Trial | Commit | Hypothesis | Samples (median, spread) | Verdict | Notes |
+|---|---|---|---|---|---|
+
+## 8. Web page performance investigation
+
+1. **Confirm what was measured.** For every run record the served build identity (commit or build ID from a header or asset hash), the configuration and feature flags, device and network profile, and browser version. A run against a cached or different build is invalid.
+2. **Control builds from the merge base.** Compare the candidate against a build of the merge-base commit measured in the same session and conditions, not against yesterday's production numbers.
+3. **Keep every run.** Retain failed and outlier runs with their traces; explain outliers rather than deleting them, and report medians and the spread across runs.
+4. **Check user-centred metrics,** not only a custom "ready" mark: the Largest Contentful Paint candidate element and time (good is 2.5 s or less at the 75th percentile of page loads; it includes server response time), Cumulative Layout Shift (each shift scores impact fraction times distance fraction), and long tasks over 50 ms on the main thread. A custom readiness improvement that moves the LCP element later, adds layout shift or creates long tasks is not a win.
+5. **Critical-path arithmetic:** for a blocking chain (HTML, render-blocking CSS, fonts, hero image), add the durations along the chain; an improvement off the critical path changes nothing until it becomes the longest path. State the slack each resource has before it would become critical.
+6. **Event-loop ordering:** work scheduled with microtasks (promise callbacks) runs before the browser can render; long chains of them delay paint just like a long task. Timers and `requestAnimationFrame` callbacks run at different points of the frame; do not assume a callback has run before paint.
+7. **Field data decides:** confirm lab findings against real-user measurements at the 75th percentile before claiming a user-visible improvement.

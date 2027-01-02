@@ -52,6 +52,32 @@ Every page follows the same structure, sections A to N:
 - [Strategy requires tradeoffs](strategy-requires-tradeoffs.md)
 - [Stakeholder impact is system impact](stakeholder-impact-is-system-impact.md)
 
+## Engineering rules, policy and exceptions
+
+Principles explain *why*. The [engineering rules registry](engineering-rules.json) is the single authoritative, machine-readable list of *what* to apply. Its 160 rules cover clean code, design, correctness, performance, reliability, testing, documentation, security and minimum sufficient implementation. Skills link to these rules instead of defining their own versions.
+
+Each rule records:
+- its level (mandatory, recommended, conditional or advisory) and severity;
+- when it applies, when it does not, and how it is commonly misapplied (for example, DRY applied across unrelated business concepts);
+- its verification method and the evidence required;
+- its exception policy, version and review status;
+- links to principles, skills and registered sources.
+
+Mandatory security rules and the minimum-sufficient-implementation rules cannot be waived.
+
+- [Minimum sufficient implementation policy](policies/minimum-sufficient-implementation.md) defines the 13-step decision order and the conditions under which a simpler implementation must be rejected. Line count never overrides correctness, security or other mandatory safeguards.
+- [Rule exceptions](rule-exceptions.json) records scoped, time-limited waivers of waivable rules. Each waiver needs a reason, the risks accepted, compensating controls and, for critical or high rules, an approver. Compliance requirements cannot be waived here; record a reviewed not-applicable determination instead.
+- Regulatory and standards obligations live separately in [`../compliance/`](../compliance/README.md). They are connected to rules through each requirement's engineering controls.
+
+`e2 validate rules` checks:
+- identifiers and that levels and categories are consistent;
+- that every reference resolves;
+- waiver policy;
+- that every category is exercised by an evaluation scenario;
+- that every specialist skill maps to at least one rule.
+
+It cannot judge whether a rule is right. The rules are authored and unreviewed until an independent expert reviews them.
+
 ## How to apply
 
 1. Identify which principles are relevant to the task and its risk.
