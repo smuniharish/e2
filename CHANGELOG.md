@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+### Added (gap closure, January 2027)
+- Ten specialist language skills: `ruby-engineering`, `php-engineering`, `scala-engineering`, `swift-engineering`, `dart-engineering`, `elixir-erlang-engineering`, `haskell-engineering` (with OCaml), `julia-engineering`, `hardware-description-engineering` and `shell-scripting-engineering`, plus a Zig, Nim, Crystal and D C-ABI reference in `c-cpp-engineering` (GAP-054). Language registry maturity was resynced: 9 tool-aware, 22 specialist, 9 evaluated.
+- A controlled baseline-versus-treatment evaluation ([evaluations/controlled-2027-01.md](evaluations/controlled-2027-01.md)): 6 held-out scenarios, 3 runs per condition, blind AI judges. Treatment averaged 3.61 against 3.21 for baseline (permutation p < 0.001). The judges were AI and treatment answers were longer, so the result is evidence, not proof (GAP-030).
+- Exports bundle every shared E2 file that a skill links to (rules, compliance, language registry, policies) under `_e2/` and rewrite links to resolve locally (GAP-055).
+- Integration of the 288 deferred external capabilities: 304 audit records are now integrated, none deferred, and one was excluded as investment advice (GAP-031). References were added for mobile primary sources, internationalisation, GraphQL/gRPC and non-vLLM inference engines (GAP-046).
+- Compliance control mapping: 302 of 346 controls link to engineering rules; the 44 organisational controls record why no rule applies. The rules registry now has 170 rules.
+
+### Changed (gap closure, January 2027)
+- The link checker and exporter skip fenced code blocks (CommonMark fence rules), so Scala type-parameter syntax inside code blocks is no longer read as a link.
+- Grammar licences: 21 re-checked against upstream licence files; 10 resolved, 11 still need human review (GAP-053). No GPL, LGPL or MPL grammar was found.
+- Source freshness: the 53 records reported as changed were all response-header churn; three GitHub sources now track commit SHAs; 39 freshness records were added (GAP-044).
+- All 210 skills have current internal AI reviews (53 accepted, 157 accepted with limitations). Maintainer edits made after review are recorded as `post_review_edits`.
+
+### Fixed (gap closure, January 2027)
+- CLM-237 lists the seven Kyoto gases, including NF3. CLM-297 is scoped to Julia 1.12+. Claim classes and strengths corrected for CLM-277, 289, 296, 310 and 312.
+- Review fixes: an opposite-direction transfer deadlock in the Elixir Phoenix example, out-of-bounds writes in a Julia `@inbounds` example, a missing `OverloadedStrings` pragma in Haskell, the Rails enqueue-after-commit default, the KQL `has` short-term behaviour and the Zig 0.17 allocator rename.
+- `clean-code`: `set -o pipefail` is in POSIX.1-2024.
+
 ### Added (engineering rules, compliance and language intelligence)
 - `principles/engineering-rules.json`: 160 machine-readable engineering rules across clean code, design, correctness, performance, reliability, testing, documentation, security and the minimum-sufficient-implementation policy. Each rule records applicability and inapplicability conditions, level (mandatory, recommended, conditional, advisory, not-applicable), severity, exception policy, misapplication warnings, verification, evidence and sources. Mandatory security rules cannot be waived. `principles/rule-exceptions.json` records time-limited, approved waivers; compliance requirements cannot be waived.
 - `principles/policies/minimum-sufficient-implementation.md`: a 13-step decision order and explicit rejection conditions. The simplest implementation that passes every mandatory requirement wins; line count never overrides validation, security, error handling or resource safety.

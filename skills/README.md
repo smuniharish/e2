@@ -47,6 +47,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `customer-onboarding` | Guide new customers from contract handoff to successful first value and stable ongoing operation. |
 | `customer-success` | Improve customer adoption, realized value, retention and expansion through measurable lifecycle management. |
 | `customer-support` | Operate customer support with reliable triage, resolution, escalation, knowledge, service levels and feedback loops. |
+| `dart-engineering` | Dart and Flutter: Dart 3 null safety and patterns, isolates, pub, analysis, Flutter rebuilds, jank and build modes |
 | `data-analytics` | Turn governed data into reliable analysis, metrics and decision support with explicit uncertainty and reproducibility. |
 | `database-engineering` | Select, model, query and operate data stores with explicit consistency, integrity, performance, availability and lifecycle guarantees. Use when this discipline materially affects the task. |
 | `data-engineering` | Build trustworthy, governed and observable data movement and transformation systems from source to consumption. Use when this discipline materially affects the task. |
@@ -65,6 +66,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `domain-driven-design` | Applies strategic and tactical domain-driven design: ubiquitous language, bounded contexts and context maps, aggregates with invariants, value objects, domain events and repositories, and judges when it is overkill. |
 | `dotnet-engineering` | C# and .NET: CLR runtime and GC, async/await, Span and memory, NuGet, testing, diagnostics, Native AOT, security and deployment. |
 | `electrical-engineering` | Design and verify electrical and power systems with explicit load, protection, insulation, grounding, thermal, EMC, fault and regulatory requirements. Use when this discipline materially affects the task. |
+| `elixir-erlang-engineering` | Elixir and Erlang/OTP on the BEAM: processes, supervision, Mix and rebar3, typing and analysis, Phoenix and Ecto, clustering and BEAM security |
 | `embedded-systems` | Engineer software constrained by hardware, timing, memory, power, safety, physical interfaces and long product lifecycles. Use when this discipline materially affects the task. |
 | `employee-onboarding-offboarding` | Coordinate employee entry, role changes and exit with secure access, equipment, knowledge transfer and compliance controls. |
 | `employee-relations` | Handle employee concerns, workplace investigations and conflict resolution fairly, confidentially and in accordance with applicable policy and law. |
@@ -82,7 +84,9 @@ This is the complete index of installable skills. Always start substantive work 
 | `go-engineering` | Go services and tools: goroutine scheduler, GOMAXPROCS and GOMEMLIMIT in containers, interfaces and generics, context cancellation and goroutine leaks, error wrapping, modules and govulncheck, table/fuzz/benchmark tests, pprof and trace, reproducible static builds and toolchain upgrades. |
 | `go-to-market-strategy` | Plan the coordinated launch and commercialization of an offering into a defined customer segment and market. |
 | `governance-risk-compliance` | Establish proportionate governance, risk ownership, compliance obligations, controls, evidence and escalation across an organization. |
+| `hardware-description-engineering` | SystemVerilog, Verilog and VHDL RTL and verification: synthesisable coding, resets, CDC, simulation, UVM and cocotb, assertions and formal, lint, synthesis, timing and IP management. |
 | `hardware-engineering` | Design and verify physical electronic or electromechanical hardware with explicit electrical, thermal, mechanical, manufacturing, reliability and lifecycle constraints. Use when this discipline materially affects the task. |
+| `haskell-engineering` | Haskell and OCaml engineering: GHC editions, laziness and space leaks, exceptions, cabal/Stack, testing, concurrency, profiling and security. |
 | `human-factors-engineering` | Design systems around human capabilities, limitations, tasks, context and error recovery so that operation is safe, understandable and effective. Use when this discipline materially affects the task. |
 | `humanized-writing` | Write and revise documentation and user-facing text so it is plain, specific and accurate, without patterns typical of machine-generated prose. |
 | `identity-access-management` | Designs authentication, password storage, MFA and passkeys, sessions, OAuth 2.0/OIDC flows, token lifecycle, authorization models and service identities. |
@@ -94,6 +98,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `inventory-management` | Set and control stock records, replenishment, counts, valuation, obsolescence and inventory accuracy. |
 | `investor-relations` | Coordinate accurate, consistent and authorized communication with investors, analysts and capital-market stakeholders. |
 | `java-engineering` | Java and Kotlin on the JVM: runtime, GC and memory sizing, concurrency and virtual threads, builds, profiling, security and deployment. |
+| `julia-engineering` | Julia engineering: type stability, multiple dispatch, allocations and benchmarking, JET, Pkg environments, precompilation, threads, GPU and reproducible numerics. |
 | `kafka-engineering` | Apache Kafka topics, clients and clusters: partitions and keys, replication and acks, idempotent and transactional producers, consumer group protocols and offset commits, retention and compaction, schema compatibility, Connect and Debezium CDC, KRaft operations, security and MirrorMaker 2 DR. |
 | `knowledge-management` | Capture, curate, govern and retrieve organizational knowledge so people and agents can act on trustworthy, current information. |
 | `kubernetes-engineering` | Designs, configures and troubleshoots Kubernetes workloads, services, Gateway API routing, probes, resources, disruption budgets, autoscaling, scheduling, storage and service mesh choices. |
@@ -129,6 +134,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `people-operations` | Design fair, effective and compliant employee lifecycle processes, workforce practices and people governance. |
 | `performance-engineering` | Improve measured system performance and resource efficiency without sacrificing correctness, security, reliability or maintainability. Use when this discipline materially affects the task. |
 | `performance-management` | Design fair performance expectations, feedback, development and review processes with accountable human judgment. |
+| `php-engineering` | PHP 8.x code, Composer, PSR standards, PHPStan or Psalm, PHPUnit or Pest, Laravel and Symfony specifics, PHP security, OPcache/JIT and PHP-FPM tuning. |
 | `platform-engineering` | Builds internal developer platforms as products with golden paths, guarded self-service, platform APIs and adoption and developer-experience measurement. |
 | `portfolio-management` | Select, balance and govern a portfolio of projects and initiatives against strategy, capacity, risk and expected benefits. |
 | `postgresql-engineering` | Operate PostgreSQL safely: types, index selection, EXPLAIN reading, MVCC and vacuum, isolation and locking, online migrations, pooling, partitioning, replication, PITR and monitoring views. |
@@ -159,6 +165,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `revenue-operations` | Align marketing, sales, customer success and finance processes, data and systems across the full customer and revenue lifecycle. |
 | `robotics-control-engineering` | Design robotic and control systems that interact safely and predictably with physical environments under sensing, actuation, timing and uncertainty constraints. Use when this discipline materially affects the task. |
 | `root-cause-analysis` | Runs structured, blameless causal analysis from problem statement and timeline through fishbone, fault tree and causal factor techniques to verified causes and corrective and preventive actions with effectiveness checks. |
+| `ruby-engineering` | Ruby and Rails code, Bundler, RuboCop, Sorbet or Steep, RSpec or Minitest, ActiveRecord performance, Rails security, YJIT/ZJIT, GC and Puma tuning. |
 | `rust-engineering` | Idiomatic, safe Rust: ownership and borrow-checker fixes, traits, error handling, threads and tokio async, unsafe with SAFETY and Miri, testing, cargo tooling and packaging. |
 | `safety-critical-engineering` | Engineer systems where failure can cause harm, environmental damage or major mission loss using disciplined hazard, assurance and lifecycle controls. Use when this discipline materially affects the task. |
 | `sales-commission-operations` | Calculate, validate and govern sales commissions and incentive compensation with transparent plans and auditable exceptions. |
@@ -166,6 +173,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `sales-engineering` | Translate customer requirements into truthful technical fit assessments, demonstrations, proposals and implementation boundaries. |
 | `sales-negotiation` | Prepare and conduct ethical commercial negotiations that align value, risk, scope, pricing and mutual commitments. |
 | `sales-operations` | Design and govern sales processes, CRM data, pipeline management, forecasting, territories and commercial execution controls. |
+| `scala-engineering` | Scala 2.13 and 3 code, migration, sbt and Mill, scalafmt and scalafix, Cats Effect and ZIO, Akka and Pekko licensing, MiMa and TASTy compatibility. |
 | `scientific-computing` | Produce numerically trustworthy, reproducible and scientifically interpretable computational results. Use when this discipline materially affects the task. |
 | `search-engine-optimization` | Improve organic search discoverability through technical accessibility, useful content, information architecture and trustworthy measurement. |
 | `secrets-management` | Inventory, store, inject, rotate and revoke secrets with workload identity, envelope encryption, secret scanning and leak response. |
@@ -175,6 +183,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `security-testing` | Turns security requirements and threats into tests, selects and tunes SAST/DAST/IAST/SCA, builds authorization matrices and fuzzing, triages tool output and scopes pentests. |
 | `service-level-management` | Define, negotiate, monitor and improve service-level commitments and operational targets. |
 | `service-management` | Design and operate repeatable services with clear service ownership, catalogues, service levels, incidents, changes and continual improvement. |
+| `shell-scripting-engineering` | Safe, portable and tested POSIX sh, Bash, zsh, fish, PowerShell, AWK and sed scripts, plus Perl, Lua and Tcl scripting. |
 | `simplicity-engineering` | Choose the minimum sufficient design that meets the full requirement set and remains safe to operate and change. Use when this discipline materially affects the task. |
 | `software-design` | Organize code and components around cohesive responsibilities, explicit contracts and boundaries that support change. Use when this discipline materially affects the task. |
 | `software-supply-chain-security` | Protect build and release integrity with provenance attestations, signing and verification, SBOMs, pinned dependencies, hardened CI and policy gates. |
@@ -188,6 +197,7 @@ This is the complete index of installable skills. Always start substantive work 
 | `support-escalation-management` | Route high-impact, unresolved or specialist customer issues to the right authority with evidence and communication control. |
 | `sustainability-engineering` | Reduce lifecycle environmental impact and resource waste while preserving required functionality, reliability and accessibility. Use when this discipline materially affects the task. |
 | `sustainability-esg` | Assess and manage material environmental, social and governance impacts with traceable data and responsible claims. |
+| `swift-engineering` | Swift and Objective-C interop: Swift 6 data-race safety, ARC, SwiftPM, testing, Instruments and server-side Swift |
 | `systems-engineering` | Systematically define, architect, integrate, verify and validate complex systems across hardware, software, people, processes and operations. Use when this discipline materially affects the task. |
 | `talent-acquisition` | Plan and execute fair, structured, job-related recruitment from workforce need through selection and onboarding handoff. |
 | `tax-compliance` | Organize tax data, calendars, reconciliations and review evidence while escalating jurisdiction-specific tax interpretation to qualified professionals. |

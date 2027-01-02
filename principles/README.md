@@ -54,7 +54,7 @@ Every page follows the same structure, sections A to N:
 
 ## Engineering rules, policy and exceptions
 
-Principles explain *why*. The [engineering rules registry](engineering-rules.json) is the single authoritative, machine-readable list of *what* to apply. Its 160 rules cover clean code, design, correctness, performance, reliability, testing, documentation, security and minimum sufficient implementation. Skills link to these rules instead of defining their own versions.
+Principles explain *why*. The [engineering rules registry](engineering-rules.json) is the single authoritative, machine-readable list of *what* to apply. Its 170 rules cover clean code, design, correctness, performance, reliability, testing, documentation, security and minimum sufficient implementation. Skills link to these rules instead of defining their own versions.
 
 Each rule records:
 - its level (mandatory, recommended, conditional or advisory) and severity;
@@ -67,7 +67,7 @@ Mandatory security rules and the minimum-sufficient-implementation rules cannot 
 
 - [Minimum sufficient implementation policy](policies/minimum-sufficient-implementation.md) defines the 13-step decision order and the conditions under which a simpler implementation must be rejected. Line count never overrides correctness, security or other mandatory safeguards.
 - [Rule exceptions](rule-exceptions.json) records scoped, time-limited waivers of waivable rules. Each waiver needs a reason, the risks accepted, compensating controls and, for critical or high rules, an approver. Compliance requirements cannot be waived here; record a reviewed not-applicable determination instead.
-- Regulatory and standards obligations live separately in [`../compliance/`](../compliance/README.md). They are connected to rules through each requirement's engineering controls.
+- Regulatory and standards obligations live separately in [`../compliance/`](../compliance/README.md). They are connected to rules through each requirement's engineering controls. Each control links to rules or records a `no_rule_reason` when it is purely organisational or legal; ENG-TV-021, ENG-TV-022, ENG-DM-013, ENG-DP-018 and ENG-SEC-042 to ENG-SEC-047 were added for recurring privacy, accessibility and AI controls.
 
 `e2 validate rules` checks:
 - identifiers and that levels and categories are consistent;

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "framework": "eu-ai-act",
   "title": "EU Artificial Intelligence Act (Regulation (EU) 2024/1689) as amended by the AI Omnibus",
-  "status_note": "Entered into force 2024-08-01. Art. 113 as consolidated at 2026-07-27: general application 2026-08-02; Chapters I-II 2025-02-02 (new Art. 5 points from 2026-12-02); GPAI, governance and penalties 2025-08-02 (except Art. 101); high-risk Annex III 2027-12-02; Annex I 2028-08-02. The AI Omnibus is adopted and in force since 2026-07-27, not merely proposed. Verified from Commission sources 2027-01-02; EUR-Lex itself could not be fetched.",
+  "status_note": "Entered into force 2024-08-01. Art. 113 as consolidated at 2026-07-27: general application 2026-08-02; Chapters I-II 2025-02-02 (new Art. 5 points from 2026-12-02); GPAI, governance and penalties 2025-08-02 (except Art. 101); high-risk Annex III 2027-12-02; Annex I 2028-08-02. The AI Omnibus is adopted and in force since 2026-07-27, not merely proposed. Verified on 2027-01-02 against the OJ texts of Regulation (EU) 2024/1689 and Regulation (EU) 2026/1744, read through the Publications Office Cellar, and the Commission AI Act Service Desk; EUR-Lex HTML pages returned a bot challenge.",
   "not_legal_advice": true,
   "scope_questions": [
     "Is the output an 'AI system' or a 'general-purpose AI model' under the Regulation's definitions and Commission guidelines?",
@@ -30,13 +30,18 @@
       "engineering_controls": [
         {
           "control": "Screen every AI use case against the Art. 5 list at intake and record the outcome; stop any match",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "AI use-case register review by governance",
           "evidence": "Screening record per use case"
         },
         {
           "control": "For generative systems, implement and test safeguards against producing non-consensual intimate imagery and CSAM",
-          "rules": [],
+          "rules": [
+            "ENG-TV-022",
+            "ENG-SEC-035"
+          ],
           "verification": "Red-team evaluation with refusal-rate metrics",
           "evidence": "Evaluation report"
         }
@@ -71,6 +76,7 @@
         {
           "control": "Role-based training on capabilities, limits and risks of the AI systems staff operate; record completion",
           "rules": [],
+          "no_rule_reason": "AI literacy training of staff is an organisational people measure; no engineering rule implements or verifies it.",
           "verification": "Training records review",
           "evidence": "Training completion records"
         }
@@ -103,12 +109,15 @@
         {
           "control": "Classification worksheet per AI system covering intended purpose, Annex I/III mapping, Art. 6(3) derogation reasoning and profiling check; re-run on change of intended purpose",
           "rules": [],
+          "no_rule_reason": "High-risk classification against Annex I/III and the Art. 6(3) derogation is a legal assessment; the resulting inventory record is covered by ENG-DM-013.",
           "verification": "Governance review and sign-off",
           "evidence": "Signed classification record"
         },
         {
           "control": "Maintain an AI system inventory with role (provider, deployer, importer, distributor) per system",
-          "rules": [],
+          "rules": [
+            "ENG-DM-013"
+          ],
           "verification": "Quarterly inventory reconciliation with model registry and procurement",
           "evidence": "Inventory"
         }
@@ -144,7 +153,9 @@
       "engineering_controls": [
         {
           "control": "Lifecycle risk register per high-risk system linked to test cases and mitigations; update on retraining and post-market findings",
-          "rules": [],
+          "rules": [
+            "ENG-TV-022"
+          ],
           "verification": "Review at each release gate",
           "evidence": "Risk register and linked test results"
         }
@@ -180,7 +191,9 @@
       "engineering_controls": [
         {
           "control": "Datasheets per dataset recording provenance, collection, labelling, preprocessing, known gaps and representativeness analysis",
-          "rules": [],
+          "rules": [
+            "ENG-DM-013"
+          ],
           "verification": "Data quality checks and bias metrics in the training pipeline",
           "evidence": "Datasheets and pipeline reports"
         },
@@ -299,7 +312,9 @@
       "engineering_controls": [
         {
           "control": "Oversight UI showing output, confidence and key factors, with override and stop controls; record every override",
-          "rules": [],
+          "rules": [
+            "ENG-DP-018"
+          ],
           "verification": "Usability test with oversight staff; verify stop control halts processing",
           "evidence": "Usability findings and override logs"
         }
@@ -333,7 +348,9 @@
       "engineering_controls": [
         {
           "control": "Declared accuracy metrics with test-set provenance; regression gates on retraining",
-          "rules": [],
+          "rules": [
+            "ENG-TV-022"
+          ],
           "verification": "Evaluation pipeline blocks release below thresholds",
           "evidence": "Evaluation reports"
         },
@@ -416,13 +433,18 @@
       "engineering_controls": [
         {
           "control": "Conversational UI discloses AI at session start; disclosure is accessible to screen readers",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021",
+            "ENG-DM-013"
+          ],
           "verification": "UI test and accessibility check",
           "evidence": "Test results"
         },
         {
           "control": "Embed machine-readable provenance/watermark metadata in generated media and text where feasible; verify detection survives common transformations",
-          "rules": [],
+          "rules": [
+            "ENG-DM-013"
+          ],
           "verification": "Robustness test of marking after compression/cropping",
           "evidence": "Marking test report"
         }
@@ -456,7 +478,9 @@
       "engineering_controls": [
         {
           "control": "Model card and downstream integration documentation versioned per model release; published training-content summary",
-          "rules": [],
+          "rules": [
+            "ENG-DM-013"
+          ],
           "verification": "Documentation completeness review per release",
           "evidence": "Model documentation and published summary"
         },
@@ -498,7 +522,10 @@
       "engineering_controls": [
         {
           "control": "Systemic-risk evaluation suite and red-teaming before release; incident tracking channel to the AI Office",
-          "rules": [],
+          "rules": [
+            "ENG-TV-022",
+            "ENG-SEC-047"
+          ],
           "verification": "Evaluation and incident drill review",
           "evidence": "Evaluation reports and incident log"
         }

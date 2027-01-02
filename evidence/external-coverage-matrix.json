@@ -3,11 +3,10 @@
   "note": "Generated from evidence/external-audit; do not edit by hand. Rows marked deferred-roadmap are known missing capabilities. Skills listed under overlap_review receive many external capabilities and should be checked for duplication.",
   "decision_counts": {
     "covered-by-existing": 504,
-    "deferred-roadmap": 14,
     "duplicate-or-superseded": 16,
-    "excluded-out-of-scope": 206,
+    "excluded-out-of-scope": 207,
     "excluded-vendor-specific": 2076,
-    "integrated": 291
+    "integrated": 304
   },
   "overlap_review": {
     "accessibility-engineering": 15,
@@ -21,7 +20,7 @@
     "azure-engineering": 21,
     "backend-engineering": 6,
     "billing-invoicing": 8,
-    "brand-management": 5,
+    "brand-management": 6,
     "business-analysis": 13,
     "business-operations": 8,
     "clean-code": 14,
@@ -29,34 +28,34 @@
     "code-review": 27,
     "codebase-knowledge-acquisition": 28,
     "container-engineering": 9,
-    "content-marketing": 21,
+    "content-marketing": 22,
     "corporate-communications": 9,
     "corporate-development": 18,
     "customer-experience": 11,
     "customer-onboarding": 14,
     "customer-success": 11,
-    "customer-support": 14,
-    "data-analytics": 29,
-    "data-engineering": 7,
+    "customer-support": 17,
+    "data-analytics": 31,
+    "data-engineering": 8,
     "data-modeling": 6,
-    "data-quality-engineering": 8,
+    "data-quality-engineering": 9,
     "database-engineering": 16,
     "debugging": 13,
     "demand-generation": 7,
     "dependency-engineering": 13,
     "devops-delivery": 16,
-    "digital-marketing": 23,
+    "digital-marketing": 25,
     "dotnet-engineering": 28,
     "employee-onboarding-offboarding": 7,
     "engineering-decisions": 11,
     "engineering-foundations": 12,
     "financial-planning-analysis": 17,
-    "frontend-engineering": 32,
+    "frontend-engineering": 33,
     "general-ledger-period-close": 12,
     "go-to-market-strategy": 5,
     "governance-risk-compliance": 9,
     "human-factors-engineering": 6,
-    "humanized-writing": 23,
+    "humanized-writing": 24,
     "identity-access-management": 5,
     "incident-management": 9,
     "infrastructure-as-code": 21,
@@ -68,10 +67,10 @@
     "llm-engineering": 8,
     "llm-evaluation": 8,
     "market-research": 9,
-    "marketing-operations": 6,
-    "marketing-strategy": 6,
+    "marketing-operations": 7,
+    "marketing-strategy": 7,
     "multi-agent-coordination": 14,
-    "observability-engineering": 13,
+    "observability-engineering": 14,
     "organizational-change-management": 8,
     "payroll-benefits-operations": 6,
     "performance-engineering": 8,
@@ -82,7 +81,7 @@
     "procurement": 9,
     "product-discovery": 7,
     "product-management": 13,
-    "product-marketing": 9,
+    "product-marketing": 10,
     "production-readiness": 8,
     "professional-foundations": 6,
     "project-billing": 5,
@@ -100,15 +99,15 @@
     "search-engine-optimization": 12,
     "secrets-management": 5,
     "secure-code-review": 19,
-    "security-engineering": 14,
-    "security-testing": 5,
+    "security-engineering": 15,
+    "security-testing": 6,
     "service-level-management": 6,
     "software-design": 12,
     "software-supply-chain-security": 8,
     "specification-driven-development": 35,
     "talent-acquisition": 5,
     "technical-debt-management": 7,
-    "testing-engineering": 43,
+    "testing-engineering": 44,
     "threat-modeling": 5,
     "ticket-lifecycle": 7,
     "typescript-engineering": 6,
@@ -509,11 +508,25 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "affiliate-program/SKILL.md",
       "capability": "Designs a performance-paid referral partner scheme: payout economics vs margin and acquisition cost, attribution windows, abuse-resistant terms, tracking tests, recruitment, tiers and fraud policing.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "digital-marketing",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#2. Commission ceiling from unit economics",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#4. Terms that prevent common abuse",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#6. Launch test orders",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#8. Enforcement ladder and evidence log",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md#7. Affiliate and referral programme terms",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md#8. Affiliate tracking operations",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md#5. Affiliate programmes as a channel"
+      ],
       "scenarios": [
         "digital-marketing-baseline",
         "digital-marketing-edge-case",
@@ -527,11 +540,25 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "affiliate-program/SKILL.md",
       "capability": "Designs a performance-paid referral partner scheme: payout economics vs margin and acquisition cost, attribution windows, abuse-resistant terms, tracking tests, recruitment, tiers and fraud policing.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "partnerships-alliances",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#2. Commission ceiling from unit economics",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#4. Terms that prevent common abuse",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#6. Launch test orders",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#8. Enforcement ladder and evidence log",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md#7. Affiliate and referral programme terms",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md#8. Affiliate tracking operations",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md#5. Affiliate programmes as a channel"
+      ],
       "scenarios": [
         "partnerships-alliances-baseline",
         "partnerships-alliances-edge-case",
@@ -545,11 +572,25 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "affiliate-program/SKILL.md",
       "capability": "Designs a performance-paid referral partner scheme: payout economics vs margin and acquisition cost, attribution windows, abuse-resistant terms, tracking tests, recruitment, tiers and fraud policing.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "legal-contract-management",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#2. Commission ceiling from unit economics",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#4. Terms that prevent common abuse",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#6. Launch test orders",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#8. Enforcement ladder and evidence log",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md#7. Affiliate and referral programme terms",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md#8. Affiliate tracking operations",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md#5. Affiliate programmes as a channel"
+      ],
       "scenarios": [
         "legal-contract-management-baseline",
         "legal-contract-management-edge-case",
@@ -563,11 +604,25 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "affiliate-program/SKILL.md",
       "capability": "Designs a performance-paid referral partner scheme: payout economics vs margin and acquisition cost, attribution windows, abuse-resistant terms, tracking tests, recruitment, tiers and fraud policing.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "marketing-operations",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#2. Commission ceiling from unit economics",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#4. Terms that prevent common abuse",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#6. Launch test orders",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#8. Enforcement ladder and evidence log",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md#7. Affiliate and referral programme terms",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md#8. Affiliate tracking operations",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md#5. Affiliate programmes as a channel"
+      ],
       "scenarios": [
         "marketing-operations-baseline",
         "marketing-operations-edge-case",
@@ -2999,11 +3054,24 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "social-media-strategy/SKILL.md",
       "capability": "Builds an organic social plan: one business outcome metric, weighted platform scoring against audience and effort, explicit not-now list, themes, sustainable rhythm, per-network voice, growth loops, measurement.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "digital-marketing",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/digital-marketing/references/organic-social-strategy.md",
+        "skills/digital-marketing/SKILL.md",
+        "skills/content-marketing/references/editorial-operations.md",
+        "skills/brand-management/references/brand-architecture-and-equity.md",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md"
+      ],
+      "e2_sections": [
+        "skills/digital-marketing/references/organic-social-strategy.md#3. Platform scorecard",
+        "skills/digital-marketing/references/organic-social-strategy.md#4. Content half-life and cadence",
+        "skills/digital-marketing/references/organic-social-strategy.md#6. Growth loops that do not need paid media",
+        "skills/content-marketing/references/editorial-operations.md#8. Repurposing for social networks",
+        "skills/brand-management/references/brand-architecture-and-equity.md#8. Voice register by social network",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md#8. Role of organic social in the plan"
+      ],
       "scenarios": [
         "digital-marketing-baseline",
         "digital-marketing-edge-case",
@@ -3017,11 +3085,24 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "social-media-strategy/SKILL.md",
       "capability": "Builds an organic social plan: one business outcome metric, weighted platform scoring against audience and effort, explicit not-now list, themes, sustainable rhythm, per-network voice, growth loops, measurement.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "content-marketing",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/digital-marketing/references/organic-social-strategy.md",
+        "skills/digital-marketing/SKILL.md",
+        "skills/content-marketing/references/editorial-operations.md",
+        "skills/brand-management/references/brand-architecture-and-equity.md",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md"
+      ],
+      "e2_sections": [
+        "skills/digital-marketing/references/organic-social-strategy.md#3. Platform scorecard",
+        "skills/digital-marketing/references/organic-social-strategy.md#4. Content half-life and cadence",
+        "skills/digital-marketing/references/organic-social-strategy.md#6. Growth loops that do not need paid media",
+        "skills/content-marketing/references/editorial-operations.md#8. Repurposing for social networks",
+        "skills/brand-management/references/brand-architecture-and-equity.md#8. Voice register by social network",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md#8. Role of organic social in the plan"
+      ],
       "scenarios": [
         "content-marketing-baseline",
         "content-marketing-edge-case",
@@ -3035,11 +3116,24 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "social-media-strategy/SKILL.md",
       "capability": "Builds an organic social plan: one business outcome metric, weighted platform scoring against audience and effort, explicit not-now list, themes, sustainable rhythm, per-network voice, growth loops, measurement.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "brand-management",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/digital-marketing/references/organic-social-strategy.md",
+        "skills/digital-marketing/SKILL.md",
+        "skills/content-marketing/references/editorial-operations.md",
+        "skills/brand-management/references/brand-architecture-and-equity.md",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md"
+      ],
+      "e2_sections": [
+        "skills/digital-marketing/references/organic-social-strategy.md#3. Platform scorecard",
+        "skills/digital-marketing/references/organic-social-strategy.md#4. Content half-life and cadence",
+        "skills/digital-marketing/references/organic-social-strategy.md#6. Growth loops that do not need paid media",
+        "skills/content-marketing/references/editorial-operations.md#8. Repurposing for social networks",
+        "skills/brand-management/references/brand-architecture-and-equity.md#8. Voice register by social network",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md#8. Role of organic social in the plan"
+      ],
       "scenarios": [
         "brand-management-baseline",
         "brand-management-edge-case",
@@ -3053,11 +3147,24 @@
       "source_commit": "208245b7066f1101b09fbfd728a53717a47837d4",
       "external_path": "social-media-strategy/SKILL.md",
       "capability": "Builds an organic social plan: one business outcome metric, weighted platform scoring against audience and effort, explicit not-now list, themes, sustainable rhythm, per-network voice, growth loops, measurement.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "marketing-strategy",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/digital-marketing/references/organic-social-strategy.md",
+        "skills/digital-marketing/SKILL.md",
+        "skills/content-marketing/references/editorial-operations.md",
+        "skills/brand-management/references/brand-architecture-and-equity.md",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md"
+      ],
+      "e2_sections": [
+        "skills/digital-marketing/references/organic-social-strategy.md#3. Platform scorecard",
+        "skills/digital-marketing/references/organic-social-strategy.md#4. Content half-life and cadence",
+        "skills/digital-marketing/references/organic-social-strategy.md#6. Growth loops that do not need paid media",
+        "skills/content-marketing/references/editorial-operations.md#8. Repurposing for social networks",
+        "skills/brand-management/references/brand-architecture-and-equity.md#8. Voice register by social network",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md#8. Role of organic social in the plan"
+      ],
       "scenarios": [
         "marketing-strategy-baseline",
         "marketing-strategy-edge-case",
@@ -3471,11 +3578,19 @@
       "source_commit": "be2a406907dbc61b73e6827ded415c96139d13a2",
       "external_path": "internal-comms/SKILL.md",
       "capability": "Writes internal communications such as status reports and incident updates.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "humanized-writing",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/humanized-writing/references/internal-update-formats.md",
+        "skills/humanized-writing/SKILL.md",
+        "skills/corporate-communications/references/formats-media-and-community.md"
+      ],
+      "e2_sections": [
+        "skills/humanized-writing/references/internal-update-formats.md#2. Format guide",
+        "skills/humanized-writing/references/internal-update-formats.md#3. Writing each format",
+        "skills/corporate-communications/references/formats-media-and-community.md#1. Choosing an internal format"
+      ],
       "scenarios": [
         "humanized-writing-baseline",
         "humanized-writing-edge-case",
@@ -3773,11 +3888,22 @@
       "source_commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
       "external_path": "departments/customer-support/01-org-under-100/field-service/SKILL.md",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "decision": "deferred-roadmap",
-      "inspection_depth": "metadata",
+      "decision": "integrated",
+      "inspection_depth": "content",
       "e2_skill": "customer-support",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
+      ],
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ],
       "scenarios": [
         "customer-support-baseline",
         "customer-support-edge-case",
@@ -3792,11 +3918,22 @@
       "source_commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
       "external_path": "departments/customer-support/01-org-under-100/field-service/SKILL.md",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "decision": "deferred-roadmap",
-      "inspection_depth": "metadata",
+      "decision": "integrated",
+      "inspection_depth": "content",
       "e2_skill": "facilities-asset-management",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
+      ],
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ],
       "scenarios": [
         "facilities-asset-management-baseline",
         "facilities-asset-management-edge-case",
@@ -4184,11 +4321,22 @@
       "source_commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
       "external_path": "departments/customer-support/02-org-100-to-1k/field-service/SKILL.md",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "decision": "deferred-roadmap",
-      "inspection_depth": "metadata",
+      "decision": "integrated",
+      "inspection_depth": "content",
       "e2_skill": "customer-support",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
+      ],
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ],
       "scenarios": [
         "customer-support-baseline",
         "customer-support-edge-case",
@@ -4203,11 +4351,22 @@
       "source_commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
       "external_path": "departments/customer-support/02-org-100-to-1k/field-service/SKILL.md",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "decision": "deferred-roadmap",
-      "inspection_depth": "metadata",
+      "decision": "integrated",
+      "inspection_depth": "content",
       "e2_skill": "facilities-asset-management",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
+      ],
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ],
       "scenarios": [
         "facilities-asset-management-baseline",
         "facilities-asset-management-edge-case",
@@ -4595,11 +4754,22 @@
       "source_commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
       "external_path": "departments/customer-support/03-org-1k-plus/field-service/SKILL.md",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "customer-support",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
+      ],
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ],
       "scenarios": [
         "customer-support-baseline",
         "customer-support-edge-case",
@@ -4614,11 +4784,22 @@
       "source_commit": "eaa34a70a3bcd8a82aad118d10fbb084cdc1363a",
       "external_path": "departments/customer-support/03-org-1k-plus/field-service/SKILL.md",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "facilities-asset-management",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
+      ],
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ],
       "scenarios": [
         "facilities-asset-management-baseline",
         "facilities-asset-management-edge-case",
@@ -24219,11 +24400,21 @@
       "source_commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
       "external_path": "skills/3d-printing/SKILL.md",
       "capability": "Designing parts for additive manufacturing: process-specific clearances and minimum features, fastener holes and inserts, mesh checks and safe slicing.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "manufacturing-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md",
+        "skills/manufacturing-engineering/SKILL.md",
+        "skills/mechanical-engineering/references/stress-fatigue-tolerance-examples.md"
+      ],
+      "e2_sections": [
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#2. Test coupons before fits",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#3. Holes, fasteners and inserts",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#5. Mesh checks before slicing",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#6. Safe handover to the printer",
+        "skills/mechanical-engineering/references/stress-fatigue-tolerance-examples.md#10. Additively manufactured parts"
+      ],
       "scenarios": [
         "manufacturing-engineering-baseline",
         "manufacturing-engineering-edge-case",
@@ -24237,11 +24428,21 @@
       "source_commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
       "external_path": "skills/3d-printing/SKILL.md",
       "capability": "Designing parts for additive manufacturing: process-specific clearances and minimum features, fastener holes and inserts, mesh checks and safe slicing.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "mechanical-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md",
+        "skills/manufacturing-engineering/SKILL.md",
+        "skills/mechanical-engineering/references/stress-fatigue-tolerance-examples.md"
+      ],
+      "e2_sections": [
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#2. Test coupons before fits",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#3. Holes, fasteners and inserts",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#5. Mesh checks before slicing",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#6. Safe handover to the printer",
+        "skills/mechanical-engineering/references/stress-fatigue-tolerance-examples.md#10. Additively manufactured parts"
+      ],
       "scenarios": [
         "mechanical-engineering-baseline",
         "mechanical-engineering-edge-case",
@@ -28665,11 +28866,24 @@
       "source_commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
       "external_path": "skills/gtm-developer-ecosystem/SKILL.md",
       "capability": "Growing external developer adoption: marketplace openness, developer journey stages, docs tiers, community versus support, integration partner tiers.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "partnerships-alliances",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/product-marketing/references/positioning-and-claims.md",
+        "skills/platform-engineering/references/golden-paths-and-devex.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#1. Decide the marketplace model",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#2. Developer journey stages and metrics",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#3. Documentation tiers",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#4. Community and support routing",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#5. Integration partner tiers",
+        "skills/product-marketing/references/positioning-and-claims.md#8. Developer audience positioning and launch",
+        "skills/platform-engineering/references/golden-paths-and-devex.md#10. External developer surface"
+      ],
       "scenarios": [
         "partnerships-alliances-baseline",
         "partnerships-alliances-edge-case",
@@ -28683,11 +28897,24 @@
       "source_commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
       "external_path": "skills/gtm-developer-ecosystem/SKILL.md",
       "capability": "Growing external developer adoption: marketplace openness, developer journey stages, docs tiers, community versus support, integration partner tiers.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "product-marketing",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/product-marketing/references/positioning-and-claims.md",
+        "skills/platform-engineering/references/golden-paths-and-devex.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#1. Decide the marketplace model",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#2. Developer journey stages and metrics",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#3. Documentation tiers",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#4. Community and support routing",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#5. Integration partner tiers",
+        "skills/product-marketing/references/positioning-and-claims.md#8. Developer audience positioning and launch",
+        "skills/platform-engineering/references/golden-paths-and-devex.md#10. External developer surface"
+      ],
       "scenarios": [
         "product-marketing-baseline",
         "product-marketing-edge-case",
@@ -28701,11 +28928,24 @@
       "source_commit": "72b50b3a8e3730d0d4f715cb8202740894414f74",
       "external_path": "skills/gtm-developer-ecosystem/SKILL.md",
       "capability": "Growing external developer adoption: marketplace openness, developer journey stages, docs tiers, community versus support, integration partner tiers.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "platform-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/product-marketing/references/positioning-and-claims.md",
+        "skills/platform-engineering/references/golden-paths-and-devex.md"
+      ],
+      "e2_sections": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#1. Decide the marketplace model",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#2. Developer journey stages and metrics",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#3. Documentation tiers",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#4. Community and support routing",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#5. Integration partner tiers",
+        "skills/product-marketing/references/positioning-and-claims.md#8. Developer audience positioning and launch",
+        "skills/platform-engineering/references/golden-paths-and-devex.md#10. External developer surface"
+      ],
       "scenarios": [
         "platform-engineering-baseline",
         "platform-engineering-edge-case",
@@ -33922,11 +34162,21 @@
       "source_commit": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
       "external_path": "plugins/planning/skills/data-engineering/SKILL.md",
       "capability": "Defines data catalog, DataOps, testing, observability, and controlled synthetic-data workflows.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "data-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md",
+        "skills/data-engineering/SKILL.md",
+        "skills/data-quality-engineering/references/data-contracts-and-schema-evolution.md"
+      ],
+      "e2_sections": [
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#1. Catalogue entry per dataset",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#2. Validate the catalogue as code",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#4. Access preflight record",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#5. Synthetic data generation",
+        "skills/data-quality-engineering/references/data-contracts-and-schema-evolution.md#7. Catalogue contract validation and synthetic data checks"
+      ],
       "scenarios": [
         "data-engineering-baseline",
         "data-engineering-edge-case",
@@ -33941,11 +34191,21 @@
       "source_commit": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
       "external_path": "plugins/planning/skills/data-engineering/SKILL.md",
       "capability": "Defines data catalog, DataOps, testing, observability, and controlled synthetic-data workflows.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "data-quality-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md",
+        "skills/data-engineering/SKILL.md",
+        "skills/data-quality-engineering/references/data-contracts-and-schema-evolution.md"
+      ],
+      "e2_sections": [
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#1. Catalogue entry per dataset",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#2. Validate the catalogue as code",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#4. Access preflight record",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#5. Synthetic data generation",
+        "skills/data-quality-engineering/references/data-contracts-and-schema-evolution.md#7. Catalogue contract validation and synthetic data checks"
+      ],
       "scenarios": [
         "data-quality-engineering-baseline",
         "data-quality-engineering-edge-case",
@@ -33959,11 +34219,23 @@
       "source_commit": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
       "external_path": "plugins/planning/skills/data-science/SKILL.md",
       "capability": "Guides feasibility, analysis, ML experimentation, problem framing, and minimum viable experiments.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "data-analytics",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md",
+        "skills/ml-engineering/SKILL.md",
+        "skills/data-analytics/references/metric-definitions-and-validation.md",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md"
+      ],
+      "e2_sections": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#3. Problem framing before experiment selection",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#5. Verdicts and conformance are separate",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#7. Reproducibility record",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#8. Handoff to product requirements",
+        "skills/data-analytics/references/metric-definitions-and-validation.md#7. Analysis feasibility check",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md#11. Minimum viable experiment entry checks"
+      ],
       "scenarios": [
         "data-analytics-baseline",
         "data-analytics-edge-case",
@@ -33977,11 +34249,23 @@
       "source_commit": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
       "external_path": "plugins/planning/skills/data-science/SKILL.md",
       "capability": "Guides feasibility, analysis, ML experimentation, problem framing, and minimum viable experiments.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "classical-machine-learning",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md",
+        "skills/ml-engineering/SKILL.md",
+        "skills/data-analytics/references/metric-definitions-and-validation.md",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md"
+      ],
+      "e2_sections": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#3. Problem framing before experiment selection",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#5. Verdicts and conformance are separate",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#7. Reproducibility record",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#8. Handoff to product requirements",
+        "skills/data-analytics/references/metric-definitions-and-validation.md#7. Analysis feasibility check",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md#11. Minimum viable experiment entry checks"
+      ],
       "scenarios": [
         "classical-machine-learning-baseline",
         "classical-machine-learning-edge-case",
@@ -33995,11 +34279,23 @@
       "source_commit": "9568b52ea42d65d97e4e37cf90b2054b110c4f6c",
       "external_path": "plugins/planning/skills/data-science/SKILL.md",
       "capability": "Guides feasibility, analysis, ML experimentation, problem framing, and minimum viable experiments.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "ml-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md",
+        "skills/ml-engineering/SKILL.md",
+        "skills/data-analytics/references/metric-definitions-and-validation.md",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md"
+      ],
+      "e2_sections": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#3. Problem framing before experiment selection",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#5. Verdicts and conformance are separate",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#7. Reproducibility record",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#8. Handoff to product requirements",
+        "skills/data-analytics/references/metric-definitions-and-validation.md#7. Analysis feasibility check",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md#11. Minimum viable experiment entry checks"
+      ],
       "scenarios": [
         "ml-engineering-baseline",
         "ml-engineering-edge-case",
@@ -35041,11 +35337,22 @@
       "source_commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
       "external_path": ".github/skills/kql/SKILL.md",
       "capability": "Writes and troubleshoots Kusto queries, emphasizing type handling, joins, time logic, and result limits.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "data-analytics",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/observability-engineering/references/kql-query-patterns.md",
+        "skills/observability-engineering/SKILL.md",
+        "skills/data-analytics/references/sql-analytical-patterns.md"
+      ],
+      "e2_sections": [
+        "skills/observability-engineering/references/kql-query-patterns.md#2. Types and dynamic values",
+        "skills/observability-engineering/references/kql-query-patterns.md#3. Time",
+        "skills/observability-engineering/references/kql-query-patterns.md#5. Joins",
+        "skills/observability-engineering/references/kql-query-patterns.md#7. Result limits",
+        "skills/observability-engineering/references/kql-query-patterns.md#8. Error recovery",
+        "skills/data-analytics/references/sql-analytical-patterns.md#8. KQL differences for analysts"
+      ],
       "scenarios": [
         "data-analytics-baseline",
         "data-analytics-edge-case",
@@ -35059,11 +35366,22 @@
       "source_commit": "a50fc3f32c922763fef923d8ce4623fd5badbf73",
       "external_path": ".github/skills/kql/SKILL.md",
       "capability": "Writes and troubleshoots Kusto queries, emphasizing type handling, joins, time logic, and result limits.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "observability-engineering",
-      "e2_references": [],
-      "e2_sections": [],
+      "e2_references": [
+        "skills/observability-engineering/references/kql-query-patterns.md",
+        "skills/observability-engineering/SKILL.md",
+        "skills/data-analytics/references/sql-analytical-patterns.md"
+      ],
+      "e2_sections": [
+        "skills/observability-engineering/references/kql-query-patterns.md#2. Types and dynamic values",
+        "skills/observability-engineering/references/kql-query-patterns.md#3. Time",
+        "skills/observability-engineering/references/kql-query-patterns.md#5. Joins",
+        "skills/observability-engineering/references/kql-query-patterns.md#7. Result limits",
+        "skills/observability-engineering/references/kql-query-patterns.md#8. Error recovery",
+        "skills/data-analytics/references/sql-analytical-patterns.md#8. KQL differences for analysts"
+      ],
       "scenarios": [
         "observability-engineering-baseline",
         "observability-engineering-edge-case",
@@ -36422,13 +36740,21 @@
       "source_commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
       "external_path": "plugins/codex-security/skills/validation/SKILL.md",
       "capability": "Assesses each candidate against attacker path, controls, evidence, and counterevidence.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "security-engineering",
       "e2_references": [
+        "skills/security-testing/references/finding-validation-and-evidence.md",
+        "skills/security-testing/SKILL.md",
         "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "e2_sections": [],
+      "e2_sections": [
+        "skills/security-testing/references/finding-validation-and-evidence.md#2. Validation record per candidate",
+        "skills/security-testing/references/finding-validation-and-evidence.md#3. Choosing the disposition and confidence",
+        "skills/security-testing/references/finding-validation-and-evidence.md#4. Closure table",
+        "skills/security-engineering/references/security-findings-workflow.md#3. Finding record",
+        "skills/security-engineering/references/security-findings-workflow.md#7. Fix verification"
+      ],
       "scenarios": [
         "security-engineering-baseline",
         "security-engineering-edge-case",
@@ -36444,13 +36770,21 @@
       "source_commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
       "external_path": "plugins/codex-security/skills/validation/SKILL.md",
       "capability": "Assesses each candidate against attacker path, controls, evidence, and counterevidence.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "security-testing",
       "e2_references": [
+        "skills/security-testing/references/finding-validation-and-evidence.md",
+        "skills/security-testing/SKILL.md",
         "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "e2_sections": [],
+      "e2_sections": [
+        "skills/security-testing/references/finding-validation-and-evidence.md#2. Validation record per candidate",
+        "skills/security-testing/references/finding-validation-and-evidence.md#3. Choosing the disposition and confidence",
+        "skills/security-testing/references/finding-validation-and-evidence.md#4. Closure table",
+        "skills/security-engineering/references/security-findings-workflow.md#3. Finding record",
+        "skills/security-engineering/references/security-findings-workflow.md#7. Fix verification"
+      ],
       "scenarios": [
         "security-testing-baseline",
         "security-testing-edge-case",
@@ -38698,46 +39032,6 @@
     {
       "source_id": "openai-plugins",
       "source_commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
-      "external_path": "plugins/public-equity-investing/skills/portfolio-risk-management/SKILL.md",
-      "capability": "Size listed-equity positions and design hedges from a thesis, separating intended alpha from unwanted exposures, with loss budgets, liquidity exit and basis-risk checks.",
-      "decision": "deferred-roadmap",
-      "inspection_depth": "content",
-      "e2_skill": "treasury-cash-management",
-      "e2_references": [],
-      "e2_sections": [],
-      "scenarios": [
-        "treasury-cash-management-baseline",
-        "treasury-cash-management-edge-case",
-        "treasury-cash-management-tradeoff",
-        "treasury-cash-management-recovery"
-      ],
-      "licence_state": "needs-human-review",
-      "reviewer_status": "not-independently-reviewed"
-    },
-    {
-      "source_id": "openai-plugins",
-      "source_commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
-      "external_path": "plugins/public-equity-investing/skills/portfolio-risk-management/SKILL.md",
-      "capability": "Size listed-equity positions and design hedges from a thesis, separating intended alpha from unwanted exposures, with loss budgets, liquidity exit and basis-risk checks.",
-      "decision": "deferred-roadmap",
-      "inspection_depth": "content",
-      "e2_skill": "governance-risk-compliance",
-      "e2_references": [],
-      "e2_sections": [],
-      "scenarios": [
-        "governance-risk-compliance-baseline",
-        "governance-risk-compliance-edge-case",
-        "governance-risk-compliance-tradeoff",
-        "governance-risk-compliance-eu-ai-act-hiring",
-        "governance-risk-compliance-iso-27001-readiness",
-        "governance-risk-compliance-nist-csf-profile"
-      ],
-      "licence_state": "needs-human-review",
-      "reviewer_status": "not-independently-reviewed"
-    },
-    {
-      "source_id": "openai-plugins",
-      "source_commit": "e9ae26d8afef9899c8e7cf6b3d50b1755d337cf3",
       "external_path": "plugins/public-equity-investing/skills/scenario-sensitivity-generator/SKILL.md",
       "capability": "Turn an equity base case into scenario skew, sensitivity grids, breakpoints and action thresholds for a portfolio decision.",
       "decision": "covered-by-existing",
@@ -39527,10 +39821,15 @@
       "source_commit": "49f948faa9258a0c61caceaf225e179651397431",
       "external_path": "skills/.curated/screenshot/SKILL.md",
       "capability": "Captures desktop, application, or region screenshots using OS-appropriate helpers and destinations.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "testing-engineering",
-      "e2_references": [],
+      "e2_references": [
+        "skills/testing-engineering/references/screenshot-and-visual-regression.md",
+        "skills/testing-engineering/SKILL.md",
+        "skills/frontend-engineering/SKILL.md",
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md"
+      ],
       "e2_sections": [],
       "scenarios": [
         "testing-engineering-baseline",
@@ -39546,10 +39845,15 @@
       "source_commit": "49f948faa9258a0c61caceaf225e179651397431",
       "external_path": "skills/.curated/screenshot/SKILL.md",
       "capability": "Captures desktop, application, or region screenshots using OS-appropriate helpers and destinations.",
-      "decision": "deferred-roadmap",
+      "decision": "integrated",
       "inspection_depth": "content",
       "e2_skill": "frontend-engineering",
-      "e2_references": [],
+      "e2_references": [
+        "skills/testing-engineering/references/screenshot-and-visual-regression.md",
+        "skills/testing-engineering/SKILL.md",
+        "skills/frontend-engineering/SKILL.md",
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md"
+      ],
       "e2_sections": [],
       "scenarios": [
         "frontend-engineering-baseline",

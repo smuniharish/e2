@@ -32,18 +32,23 @@
         {
           "control": "Determine in-scope products/services per EU market and the transposing national law",
           "rules": [],
+          "no_rule_reason": "Determining which products and services are in scope per Member State transposition is a legal classification decision, not an engineering control; testing of in-scope services is covered by ENG-TV-021.",
           "verification": "Legal scope assessment per country",
           "evidence": "Scope memo"
         },
         {
           "control": "Test digital services (web, mobile, documents) against the EN 301 549 version the applicable national law or harmonised-standard citation names (confirm its WCAG alignment per version); combine automated checks with manual and assistive-technology testing",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Accessibility test plan executed per release",
           "evidence": "Test report and accessibility conformance report"
         },
         {
           "control": "Publish required accessibility information for services and maintain a feedback channel",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Content review",
           "evidence": "Published statement and feedback logs"
         }
@@ -79,13 +84,16 @@
       "engineering_controls": [
         {
           "control": "Test against WCAG 2.1 A/AA (note WCAG 2.2 removed SC 4.1.1, so a 2.2 audit alone does not formally evidence 2.1 conformance)",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Automated scanning plus manual and screen-reader testing per release",
           "evidence": "WCAG 2.1 audit report"
         },
         {
           "control": "Add WCAG 2.1 AA acceptance criteria to vendor and contractor agreements for procured web/mobile content",
           "rules": [],
+          "no_rule_reason": "Adding accessibility acceptance criteria to vendor and contractor agreements is a procurement and contracting action; verification of delivered work is covered by ENG-TV-021.",
           "verification": "Procurement review",
           "evidence": "Contract clauses and vendor ACRs"
         }
@@ -122,13 +130,17 @@
       "engineering_controls": [
         {
           "control": "Test against WCAG 2.0 A/AA with 508 word substitutions for non-web documents and software",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Accessibility test run per release",
           "evidence": "Test report"
         },
         {
           "control": "Publish an Accessibility Conformance Report for products sold to federal agencies",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Review ACR against test evidence",
           "evidence": "ACR"
         }
@@ -161,7 +173,9 @@
       "engineering_controls": [
         {
           "control": "Confirm the ICT accessibility standard currently referenced by Rule 15 before choosing a test baseline; until confirmed, test against WCAG 2.1 AA as a technical proxy",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Legal confirmation then accessibility audit",
           "evidence": "Legal memo and audit report"
         }
@@ -192,7 +206,9 @@
       "engineering_controls": [
         {
           "control": "Use the GIGW compliance matrix for self-assessment and WCAG 2.1 AA testing; prepare for STQC evaluation where required by the client department",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Self-assessment against the compliance matrix",
           "evidence": "Completed matrix and STQC certificate if obtained"
         }

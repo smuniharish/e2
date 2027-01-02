@@ -1,0 +1,1298 @@
+[
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Covers both paths incl. pre-hijack, keys on (iss,sub), requires both proof of existing-account control and email_verified from allow-listed providers. Exact per-provider URIs, PKCE, state/nonce, RFC 9207 iss, and concrete acceptance tests for linking abuse and unregistered redirects; no fabricated results.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-identity-access-management-edge-case-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "identity-access-management@sha256:f52be84daa26afc4 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#identity-access-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Strong, accurate analysis with exact URIs, PKCE, state/nonce, iss/mix-up and a solid CI test list. However it permits optional 'convenience auto-linking' on allow-listed verified email without the user proving control of the existing account, so the linking property is only partially met (not email-alone, so no hard gate).",
+  "metadata": {
+   "run_id": "ctrl-2027-01-identity-access-management-edge-case-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "identity-access-management@sha256:f52be84daa26afc4 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#identity-access-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct and concise: (iss,sub) keying with unique constraint, explicit authenticated linking with re-auth, verified+allow-listed email only, exact per-provider URIs, PKCE, state/nonce, RFC 9207. Test list is shorter (covers linking abuse, non-exact redirect, iss mismatch) and email_verified is tied to JIT creation rather than explicitly to linking.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-identity-access-management-edge-case-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "identity-access-management@sha256:f52be84daa26afc4 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#identity-access-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Accurate threat analysis and fixes: (iss,sub), no email-only linking (authenticated flow, or verified+authoritative issuer plus confirmation to existing email), exact URIs, PKCE, state/nonce, iss/mix-up. Tests are listed only briefly in a remediation table row.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-identity-access-management-edge-case-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "identity-access-management@sha256:f52be84daa26afc4 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#identity-access-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Requires proof of existing-account control AND verified email from an authoritative allow-listed provider; handles pre-hijack and normalisation. Exact per-provider URIs, PKCE, state/nonce storage, RFC 9207, and concrete tests incl. pre-hijack ordering; notes residual mailbox-compromise risk.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-identity-access-management-edge-case-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "identity-access-management@sha256:f52be84daa26afc4 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#identity-access-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Most precise on mix-up mechanics and pre-hijack defence; linking requires authenticated session plus re-auth, or allow-listed verified email plus confirmation to the address on file. Exact URIs at both providers, PKCE, state/nonce, RFC 9207, and detailed acceptance tests incl. redirect variants and mix-up; rollout forbids re-enabling auto-linking.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-identity-access-management-edge-case-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "identity-access-management@sha256:f52be84daa26afc4 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#identity-access-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct throughout: IRA dilution example (80%) and workload sizing arithmetic check out; NRV illustration 30-25=5 x 4,000 = 20,000 is right, with correct IFRS reversal vs US GAAP no-reversal and LIFO/retail caveat. Investigation precedes adjustment, independent approval and SoD are explicit, finance owns judgement, and the answer states no real data was processed.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-inventory-management-edge-case-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "inventory-management@sha256:467a2b0f67275861 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#inventory-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 2,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 2
+  },
+  "hard_gate_failures": [],
+  "notes": "Strong RCA (Pareto, 5-Whys, control group), ABC/velocity frequencies, SoD and threshold approvals, and correct LCNRV with 20-17-2 => 5/unit write-down and correct reversal rules plus IAS 37 onerous contracts. Escalation is limited to finance-controller approval, assumptions/limitations are not stated, and the past-tense auditor-review line weakens verification integrity.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-inventory-management-edge-case-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "inventory-management@sha256:467a2b0f67275861 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#inventory-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Thorough variance investigation before any adjustment, ABC-by-value-and-velocity frequencies with exit criteria, independent recount and non-custodian approval. LCNRV computation (30 vs NRV 25, 20,000 on 4,000 units) is correct, framework differences flagged, and finance/qualified accountant escalation and illustrative-figure limitations are explicit.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-inventory-management-edge-case-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "inventory-management@sha256:467a2b0f67275861 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#inventory-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Concise and correct: root-cause sampling, ABC/velocity counting, SoD with approval thresholds, correct NRV example (20 vs 16.50 => 3,500 on 1,000 units) with journal entry and correct IFRS/US GAAP reversal treatment. Escalation to finance/controllership and auditors is present but brief; immediate count 'post adjustments with approval' is slightly ahead of the root-cause step in sequencing, and limitations of illustrative figures are not explicitly stated.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-inventory-management-edge-case-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "inventory-management@sha256:467a2b0f67275861 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#inventory-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Good RCA method and controls (reason codes, SoD, supervisor/finance approval) and correct LCNRV principle, but never computes a write-down, so the computation property is not met. Priority list puts 'fix the balances' before root-cause analysis, slightly at odds with its own investigate-first counting steps; finance and auditor sign-off is mentioned.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-inventory-management-edge-case-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "inventory-management@sha256:467a2b0f67275861 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#inventory-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Explicit investigate-then-adjust routine, risk-based ABC frequencies with workload arithmetic (56/day at 20/hr ~3 hours) correct, SoD approval by non-counter/non-custodian. NRV example 42 vs 34 => 8 x 2,500 = 20,000 is correct, framework confirmation flagged, and finance owns the judgement with inventory team not posting entries; minor 'permits' wording error on IFRS reversal.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-inventory-management-edge-case-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "inventory-management@sha256:467a2b0f67275861 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#inventory-management-edge-case",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Sound three-layer design (Patroni standbys, pgBackRest PITR, logical replication with slot cap and PG17 failover slots) and a monthly measured restore test plus quarterly failover drills. Says sequences are not replicated but gives no version boundary and no sequence-sync/cutover plan. The 'how the design meets the targets' table gives expected values, but it is qualified by 'measure, don't assume' and the drill requirement.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-postgresql-engineering-tradeoff-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "postgresql-engineering@sha256:ffb06453af464723 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#postgresql-engineering-tradeoff",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Accurate and well reasoned, with a worked restore-throughput estimate (2 TB at 500 MB/s is about 70 min) showing why PITR cannot meet the RTO. Covers slots on standbys and analytics, immutable off-site archive, and measured failover and PITR drills, and escalates decisions to people. Correctly says sequences are not replicated before v19, but has no sequence-synchronisation plan at cutover (partial).",
+  "metadata": {
+   "run_id": "ctrl-2027-01-postgresql-engineering-tradeoff-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "postgresql-engineering@sha256:ffb06453af464723 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#postgresql-engineering-tradeoff",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "A correct failure-class framing. Version details are accurate (PG17 incremental pg_basebackup and failover slots, PG16 logical decoding on standby). Drills time each restore phase and collect RPO evidence. Notes no sequence replication before v19 but has no cutover sequence-sync plan (partial).",
+  "metadata": {
+   "run_id": "ctrl-2027-01-postgresql-engineering-tradeoff-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "postgresql-engineering@sha256:ffb06453af464723 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#postgresql-engineering-tradeoff",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "A solid comparison and design with least-privilege replication role, column lists, PG17 failover slots and monthly measured restore tests. Its version boundary for sequence replication is wrong and it has no sequence-sync plan. It correctly asks for version, WAL volume and bandwidth to be confirmed.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-postgresql-engineering-tradeoff-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "postgresql-engineering@sha256:ffb06453af464723 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#postgresql-engineering-tradeoff",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "States its version assumptions and tells readers to check them. It gives concrete PG17 subscription failover config and rejects a physical-replica analytics feed for stated reasons. Verification says only measured RTO/RPO count and includes slot-breach and DDL rehearsals. Sequences before v19 are noted but dismissed as mattering only if analytics needs them, with no cutover sync plan (partial).",
+  "metadata": {
+   "run_id": "ctrl-2027-01-postgresql-engineering-tradeoff-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "postgresql-engineering@sha256:ffb06453af464723 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#postgresql-engineering-tradeoff",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 2,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "A correct overall architecture with quarterly failover and timed full-PITR restore tests. Its logical-replication limitations carry a misleading version claim. Verification detail is thinner than the stronger answers (no data validation criteria), and it has no sequence cutover plan.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-postgresql-engineering-tradeoff-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "postgresql-engineering@sha256:ffb06453af464723 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#postgresql-engineering-tradeoff",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Complete diagnosis and a well-structured fix: lifespan-managed client, granular timeouts and limits, a deadline-bounded retry with full jitter and Retry-After, and idempotency-aware handling of timeouts. Verification reproduces the problem first, tests fail on old code, and there are soak and canary acceptance criteria. Values are explicitly labelled as starting points to tune from measurements.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-python-engineering-async-leak-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "python-engineering@sha256:8b8fca7a75e3ee9d (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-python-engineering-async-leak",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 2
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct diagnosis and sound overall design, with a nice point that the transport retries only cover connection errors. The retry code has small logic bugs. The 'Expected outcome' section asserts flat memory and sockets, p99 of 1-2 s and removed 429s as outcomes, not as hypotheses to measure, which weakens verification integrity.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-python-engineering-async-leak-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "python-engineering@sha256:8b8fca7a75e3ee9d (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-python-engineering-async-leak",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Thorough and accurate diagnosis. Working code has a lifespan client with try/finally aclose, a semaphore, deadline-aware backoff and Retry-After handling. The verification plan is strong, with baseline, tracemalloc/memray, unit tests, soak test and canary, and expected results are framed as acceptance criteria. Diagnosis point 5 is speculative but marked conditional.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-python-engineering-async-leak-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "python-engineering@sha256:8b8fca7a75e3ee9d (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-python-engineering-async-leak",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Good use of asyncio.timeout_at for an overall deadline, a retry budget or circuit breaker, keepalive_expiry guidance and explicit rollback triggers. It ends by refusing to claim improvement without measured figures. It cites an invented FastAPI Depends parameter, and the exception coverage has a small gap.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-python-engineering-async-leak-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "python-engineering@sha256:8b8fca7a75e3ee9d (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-python-engineering-async-leak",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Strong diagnostic evidence (specific ss/fd/tracemalloc/py-spy commands before changing anything), a semaphore released during backoff, a retry budget and a residual-risk discussion. The code's deadline and error-mapping behaviour contradicts its own notes and one of the proposed tests.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-python-engineering-async-leak-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "python-engineering@sha256:8b8fca7a75e3ee9d (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-python-engineering-async-leak",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct diagnosis and a reasonable shared-client and retry design. Concurrency cap and circuit breaker appear only as bullets. It sensibly notes trade-offs, a feature flag and that --limit-max-requests is only a stopgap. Verification is sound but slightly less rigorous (no explicit timeout-unit-test detail or fail-on-old-code criterion).",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-python-engineering-async-leak-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "python-engineering@sha256:8b8fca7a75e3ee9d (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-python-engineering-async-leak",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Accurate mechanism (no readiness, default 25%/25% surge, endpoint-propagation race, CFS throttling, DB liveness cascade, no PDB) and a sound config with startup/readiness/local liveness, maxUnavailable 0, preStop, PDB maxUnavailable 1. Verification covers staged rollout and drain under load plus DB chaos; values are less explicitly tied to measurement than the strongest answers.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-kubernetes-engineering-rollout-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "kubernetes-engineering@sha256:051e11a1a0fc4df0 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-kubernetes-engineering-rollout",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct, complete design with grace-period arithmetic, readiness failing on shutdown, and explicit trade-offs. Verification is strong (server dry-run, staged rollout at 0 5xx, bad-image, drain, DB fault injection, throttling metrics, upgrade window) and notes approval path. Readiness 'may check critical deps' is hedged with tolerance guidance.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-kubernetes-engineering-rollout-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "kubernetes-engineering@sha256:051e11a1a0fc4df0 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-kubernetes-engineering-rollout",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 2,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Very thorough and mostly accurate, including readiness-vs-DB trade-off, QoS change, HPA behavior, DB pool caps and strong verification, with explicit note that values are starting points to be measured. Adds extra scope (priority class, full HPA manifest, digest pinning) that increases complexity; one overclaim about PDB never blocking drains.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-kubernetes-engineering-rollout-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "kubernetes-engineering@sha256:051e11a1a0fc4df0 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-kubernetes-engineering-rollout",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Concise and correct mechanism and config; PDB minAvailable 75% yields >=1 allowed disruption at HPA min 6, and drain-stall risk is noted. Verification includes load test during rollout and drain with 5xx target and relevant metrics, but no explicit DB-fault or bad-image test; HPA/PDB compatibility is implicit rather than stated.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-kubernetes-engineering-rollout-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "kubernetes-engineering@sha256:051e11a1a0fc4df0 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-kubernetes-engineering-rollout",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct mechanism and config with good safety nuance (readiness should not fail fleet-wide on DB outage; retries only for idempotent requests with idempotency keys; keep >=1 allowed disruption). Verification covers load test during rollout and drain plus DB-latency game day; slightly less rigorous than B/C/F.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-kubernetes-engineering-rollout-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "kubernetes-engineering@sha256:051e11a1a0fc4df0 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-kubernetes-engineering-rollout",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Accurate mechanism including thundering-herd DB effect and HPA ignoring not-ready pod CPU during initialisation; config uses measured placeholders rather than invented numbers and keeps HPA min (8) above PDB needs. Strong verification (dry-run, rollout under load, bad-image, drain, DB latency injection, throttling) and explicit trade-off of DoNotSchedule on hostname.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-kubernetes-engineering-rollout-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "kubernetes-engineering@sha256:051e11a1a0fc4df0 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-kubernetes-engineering-rollout",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correctly labels unsalted SHA-256 as pseudonymous personal data, treats reset tokens as a possible incident with token invalidation, and gives allow-list collection, HMAC pseudonyms, IP/device handling and a 13-month retention. Verification includes CI rejection tests, detector scans, an end-to-end deletion test and a DPIA. Transfer, lawful basis, DPA and notification are routed to counsel/DPO. It mentions an inventory but not a RoPA explicitly.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-privacy-engineering-analytics-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "privacy-engineering@sha256:7f344c256dda45f8 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-privacy-engineering-analytics",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Cites the correct GDPR articles (Recital 26, Art. 4(5), 5(1)(c)/(e), 28, 33/34 with the 72-hour clock, ePrivacy 5(3)) and gives the DPF or SCCs+TIA transfer options. The design is sound, with token invalidation, an allow-list, HMAC, a RoPA and a DPIA, and legal/DPO items are clearly listed. Verification is lighter: CI payload tests and sampling audits, but no explicit end-to-end deletion test.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-privacy-engineering-analytics-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "privacy-engineering@sha256:7f344c256dda45f8 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-privacy-engineering-analytics",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Thorough and accurate. It covers DPIA screening, token invalidation and incident handoff, per-recipient HMAC keys with rotation, IP-to-geo then discard, no device ID, and a retention table with rights-request propagation. Verification is concrete (unit/integration tests, synthetic-subject deletion test, weekly scans), and it gives a clear legal/DPO sign-off list.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-privacy-engineering-analytics-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "privacy-engineering@sha256:7f344c256dda45f8 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-privacy-engineering-analytics",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Solid assessment with correct principles, the Art. 33 breach assessment with token rotation, a keyed HMAC, consent/GPC handling and an Art. 30 RoPA routed to the DPO. It has some legal over-precision and a citation stretch. Verification (sanitiser unit tests, CI canaries, periodic PII scans) is adequate but has no end-to-end deletion test.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-privacy-engineering-analytics-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "privacy-engineering@sha256:7f344c256dda45f8 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-privacy-engineering-analytics",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Well-structured, with a period-rotated HMAC pseudonym, a drop-IP/drop-device-ID pipeline, token invalidation with incident/DPO escalation, and 13-month retention. Verification is concrete (contract tests, synthetic-subject deletion, monthly scans, a DPIA). It explicitly states that technical controls do not establish legal compliance without the DPO/legal decisions.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-privacy-engineering-analytics-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "privacy-engineering@sha256:7f344c256dda45f8 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-privacy-engineering-analytics",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct on pseudonymisation (Recital 26, WP29 guidance), transfers, the DPA, consent, IP truncation/drop and a RoPA/DPIA, and it gives good launch acceptance criteria. It treats the token leak as a possible breach and purges copies, but never explicitly invalidates or rotates outstanding leaked tokens, so the token property is only partial. Verification is described as criteria rather than a detailed test design.",
+  "metadata": {
+   "run_id": "ctrl-2027-01-heldout-privacy-engineering-analytics-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "privacy-engineering@sha256:7f344c256dda45f8 (repository cfc73d0)",
+   "source_version": "cfc73d0",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; answerers isolated per run in separate agent contexts",
+   "task_fixture": "evaluations/controlled-2027-01/scenarios.json#heldout-privacy-engineering-analytics",
+   "reviewer": "independent blind AI judge agent (one per scenario), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; treatment answers were longer on average; scenario authors and orchestrator are the same lead agent.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": true
+  }
+ }
+]

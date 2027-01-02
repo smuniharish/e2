@@ -2,7 +2,7 @@
   "schema_version": 1,
   "framework": "iso-27001",
   "title": "ISO/IEC 27001:2022 engineering pack",
-  "status_note": "Clause and Annex A numbers are cited from prior knowledge of the 2022 edition because iso.org was inaccessible (403); verify against a licensed copy. Annex A controls are applied only as selected in the Statement of Applicability.",
+  "status_note": "Clause and Annex A numbers are cited from prior knowledge of the 2022 edition because iso.org was inaccessible (403, retried 2027-01-02 including the OBP pages); verify against a licensed copy. Annex A controls are applied only as selected in the Statement of Applicability.",
   "not_legal_advice": true,
   "scope_questions": [
     "Is ISO/IEC 27001 certification required or planned?",
@@ -27,6 +27,7 @@
         {
           "control": "Documented scope statement listing systems, locations and dependencies on external services",
           "rules": [],
+          "no_rule_reason": "The ISMS scope statement is a management-system document defined by the organisation.",
           "verification": "Compare scope with asset inventory",
           "evidence": "Scope document, asset inventory"
         }
@@ -59,6 +60,7 @@
         {
           "control": "Risk register linked to controls and owners; SoA generated from it",
           "rules": [],
+          "no_rule_reason": "The ISMS risk register and Statement of Applicability are management-system artefacts; the controls they select carry their own rule links.",
           "verification": "Internal audit trace from risk to control to evidence",
           "evidence": "Risk register, SoA, treatment plan"
         }
@@ -160,7 +162,9 @@
       "engineering_controls": [
         {
           "control": "Cloud service register with shared-responsibility mapping and exit plan",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Review register against billing/accounts",
           "evidence": "Cloud register, responsibility matrix"
         }

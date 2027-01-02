@@ -26,12 +26,15 @@
         {
           "control": "Current and target CSF profiles with named owners and a prioritised gap plan",
           "rules": [],
+          "no_rule_reason": "Current and target CSF profiles and a prioritised gap plan are governance planning artefacts.",
           "verification": "Review profile against evidence",
           "evidence": "Profiles, gap plan"
         },
         {
           "control": "Supplier security requirements and assessment in procurement",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Sample supplier onboarding",
           "evidence": "Supplier assessments"
         }

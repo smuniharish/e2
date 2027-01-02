@@ -104,3 +104,14 @@ Severity guide:
 - Sev 1: incorrect data reached customers, invoices, regulators or automated decisions.
 - Sev 2: critical internal dataset wrong or missing beyond SLA.
 - Sev 3: non-critical dataset degraded, workaround exists.
+
+## 7. Catalogue contract validation and synthetic data checks
+
+Catalogue entries (grain, keys, relationships with confidence, privacy classification) are defined in `data-engineering` ([catalog-contracts-and-access-preflight.md](../../data-engineering/references/catalog-contracts-and-access-preflight.md)). Quality checks that use them:
+
+- **Relationship tests:** for every relationship marked confirmed, test referential integrity and the stated cardinality on each load; for inferred ones, measure the match rate and alert below an agreed threshold; relationships marked assumed are not used for production joins until confirmed.
+- **Grain tests:** uniqueness of the declared key at the declared grain.
+- **Catalogue drift:** fail CI when a schema change removes or retypes a column the catalogue or a contract depends on.
+- **Synthetic data fidelity:** compare the synthetic set with the source on the agreed marginal distributions, correlations and business rules; record the metrics and thresholds.
+- **Synthetic data disclosure:** check that no synthetic record duplicates or nearly duplicates a real one (for example nearest-neighbour distance against a holdout baseline), and that rare attribute combinations cannot single out real people; privacy review signs off when the source includes personal data.
+- Keep validation (contract pass or fail) and drift (distribution change) as separate checks with separate alerts.

@@ -113,4 +113,13 @@ Checks:
 | Creative choice | Which creative converts better? | Platform split test | Channel lead | Ongoing | None needed |
 | Brand health | Is consideration rising in target segment? | Tracking survey | Brand | Monthly | Compare with search demand trends |
 
+## 8. Role of organic social in the plan
+
+State what organic social is for in the plan, with one outcome metric, before allocating effort (details in `digital-marketing`, [organic-social-strategy.md](../../digital-marketing/references/organic-social-strategy.md)):
+
+- Choose the role: demand generation, audience ownership, recruitment, or care and retention. Give it one outcome metric in the KPI tree (section 2), with reach and engagement only as diagnostic inputs.
+- Budget organic social in hours, not only money: production and daily engagement time compete with other channels for the same team.
+- Measurement: tagged links and self-reported attribution capture part of the effect; organic social also lifts branded search and direct traffic, which only holdout or geo tests (section 3) or a marketing-mix model can estimate. Do not claim totals that the data cannot support.
+- Review quarterly whether the number of networks still matches available effort.
+
 Freshness: advertising platforms change targeting, measurement and privacy features frequently; confirm current capabilities before designing experiments; last reviewed 2026-12.

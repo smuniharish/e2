@@ -136,6 +136,10 @@ This skill cannot certify that a service is secure, compliant or production read
 - `production-readiness` - launch gates, SLOs and runbooks.
 - `concurrency-engineering` - races, locking and async correctness within a process.
 - Language-specific implementation: `rust-engineering`, `python-engineering`, `typescript-engineering`, `go-engineering` (context propagation, timeouts), `java-engineering` (JVM container ergonomics, AOT cache/CDS, Spring/Ktor), `dotnet-engineering` (ASP.NET Core hosting, Native AOT, `TimeZoneInfo`) and `c-cpp-engineering` (undefined behaviour, sanitizers, build hardening).
+- `ruby-engineering` - Ruby and Rails implementation: Bundler, ActiveRecord, strong parameters, Puma and GVL sizing, YJIT/ZJIT and Rails security checks.
+- `php-engineering` - PHP implementation: strict types, Composer, Laravel and Symfony specifics, PHP security pitfalls, OPcache and PHP-FPM sizing.
+- `swift-engineering` - server-side Swift on SwiftNIO and Vapor, including event-loop and concurrency specifics.
+- `elixir-erlang-engineering` - Elixir and Erlang/OTP services, including supervision, Phoenix, Ecto and BEAM runtime specifics.
 
 ## Reference files
 - [Request lifecycle and background jobs](references/request-lifecycle-and-jobs.md) - idempotency mechanism choice, key schema and algorithm, outbox, consumer template, DLQ and retry policy, keyset pagination, bulk operations, file handling.

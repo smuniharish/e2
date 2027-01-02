@@ -110,6 +110,7 @@ Stop when the model meets the acceptance thresholds with uncertainty considered,
 
 ## Reference files
 - [ML lifecycle and evaluation design](references/ml-lifecycle-evaluation-design.md): stage-by-stage lifecycle with artefacts and gates, evaluation design template, split and metric selection, acceptance criteria, and evaluation harness integrity (null and positive controls, baseline reproduction, held-out access logging).
+- [Feasibility study and handoff](references/feasibility-study-and-handoff.md): study structure, candidate framings before experiment choice, minimum viable experiment, hypothesis verdicts separate from execution conformance, four-element reproducibility and handoff to product requirements.
 
 ## Expected output
 ML experiment record, data contract, model card, evaluation report, deployment plan and monitoring/rollback criteria. For multi-stage work, also an evaluation design document written before modelling and a routing note naming the specialist skills applied.

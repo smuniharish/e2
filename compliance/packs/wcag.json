@@ -26,7 +26,9 @@
       "engineering_controls": [
         {
           "control": "Record target version/level and its legal or contractual basis; include accessibility acceptance criteria in definitions of done",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Audit against target with automated plus manual and assistive-technology testing",
           "evidence": "Accessibility conformance report / audit"
         }
@@ -60,7 +62,9 @@
       "engineering_controls": [
         {
           "control": "Lint for missing alt; content review of alt quality",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Automated check plus manual review",
           "evidence": "Lint output, review log"
         }
@@ -92,7 +96,9 @@
       "engineering_controls": [
         {
           "control": "Semantic HTML components with labelled form controls",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Accessibility tree inspection",
           "evidence": "Component test results"
         }
@@ -124,7 +130,9 @@
       "engineering_controls": [
         {
           "control": "Design tokens validated for contrast",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Automated contrast checks in CI",
           "evidence": "Token contrast report"
         }
@@ -156,7 +164,9 @@
       "engineering_controls": [
         {
           "control": "Responsive layouts tested at 320 CSS px width and 200% zoom",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Visual regression at breakpoints",
           "evidence": "Screenshots"
         }
@@ -188,7 +198,9 @@
       "engineering_controls": [
         {
           "control": "Keyboard-only end-to-end tests on critical journeys",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Scripted keyboard E2E",
           "evidence": "E2E results"
         }
@@ -220,7 +232,9 @@
       "engineering_controls": [
         {
           "control": "Global focus styles; scroll-padding for sticky elements",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Keyboard walkthrough with sticky UI",
           "evidence": "Test notes"
         }
@@ -252,7 +266,9 @@
       "engineering_controls": [
         {
           "control": "Component library enforces minimum target sizing and non-drag alternatives",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Automated target-size checks plus review",
           "evidence": "Component test results"
         }
@@ -285,7 +301,9 @@
       "engineering_controls": [
         {
           "control": "Allow paste and password managers; offer passkeys or email links; auto-populate prior answers",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Test login with password manager and paste",
           "evidence": "Test record"
         }
@@ -318,7 +336,9 @@
       "engineering_controls": [
         {
           "control": "Shared layout component for help links",
-          "rules": [],
+          "rules": [
+            "ENG-TV-021"
+          ],
           "verification": "Visual review across templates",
           "evidence": "Review record"
         }

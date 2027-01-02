@@ -106,6 +106,30 @@ Run the teacher under `torch.inference_mode()` (or precompute its logits), use u
 7. Reject or iterate (different method, exclude sensitive layers from quantisation, QAT) if any gate fails.
 
 ## Latency verification after optimisation
+Harness for model-only latency (warm up, synchronise the device, report percentiles):
+```python
+import time, numpy as np, torch
+
+@torch.inference_mode()
+def bench(model, make_batch, n_warmup=20, n_iter=200, device="cuda"):
+    model.eval()
+    for _ in range(n_warmup):
+        model(make_batch())
+    if device == "cuda":
+        torch.cuda.synchronize()
+    times = []
+    for _ in range(n_iter):
+        x = make_batch()
+        t0 = time.perf_counter()
+        model(x)
+        if device == "cuda":
+            torch.cuda.synchronize()   # otherwise you time the kernel launch, not the work
+        times.append((time.perf_counter() - t0) * 1000)
+    p50, p95, p99 = np.percentile(times, [50, 95, 99])
+    return {"p50_ms": p50, "p95_ms": p95, "p99_ms": p99}
+```
+This measures model time only; also load-test the full service with an open-loop generator so queueing and coordinated omission are captured.
+
 - Benchmark on the target hardware with production batch sizes and sequence lengths, after warm-up, with device synchronisation, reporting p50/p95/p99 and throughput.
 - Compare against the unoptimised baseline in the same environment; attribute gains to each change separately.
 - Check memory (peak and steady state) and, for edge, power and thermal throttling during sustained runs.

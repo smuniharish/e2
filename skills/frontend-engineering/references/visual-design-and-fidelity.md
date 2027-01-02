@@ -122,7 +122,7 @@ Compare the implementation with the approved target in matching conditions.
 5. Fix, then recapture the same states and viewports and confirm each finding is resolved; do not close a finding from the code change alone.
 6. Report: states and viewports checked, findings by severity with location and recommendation, blocked items, and the result. The review passes only when no P0 or P1 finding remains open (a P1 may stay open only with the owner's recorded acceptance) and no required state is blocked; otherwise it fails or is blocked.
 
-Automate regression once the design is accepted: visual comparison tests (for example `toHaveScreenshot` in Playwright) generate baselines on first run and compare on later runs; keep the baseline environment fixed, because rendering differs by browser, operating system and hardware, and update baselines only for intended changes.
+Automate regression once the design is accepted: visual comparison tests (for example `toHaveScreenshot` in Playwright) generate baselines on first run and compare on later runs; keep the baseline environment fixed, because rendering differs by browser, operating system and hardware, and update baselines only for intended changes. Determinism controls, thresholds and baseline review are detailed in `testing-engineering` [screenshot capture and visual regression](../../testing-engineering/references/screenshot-and-visual-regression.md).
 
 ## 8. Review rubric for interface changes
 

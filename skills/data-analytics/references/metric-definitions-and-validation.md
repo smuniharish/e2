@@ -138,3 +138,15 @@ See `statistical-analysis` for test selection, power and sequential designs.
 | Uncertainty | Error bars or intervals with their meaning stated | Point estimates alone |
 
 Label units, time zone, data date and definition version on every chart. Use colour palettes that remain distinguishable for colour-vision deficiencies and do not encode meaning in colour alone (see `accessibility-engineering`). Order categories meaningfully. Annotate known events and data issues directly on the chart.
+
+## 7. Analysis feasibility check
+
+Before committing to an analysis that may need modelling or a new data source, check feasibility and record it (for ML-scale questions use the feasibility study in `ml-engineering`, [feasibility-study-and-handoff.md](../../ml-engineering/references/feasibility-study-and-handoff.md)):
+
+1. **Decision:** which decision the analysis informs and what result would change it. If no result would change the decision, stop.
+2. **Data:** required fields exist at the needed grain and time range, access is approved, and known quality issues are listed.
+3. **Framings:** list the candidate ways to answer the question (descriptive comparison, cohort analysis, experiment, model) before choosing one.
+4. **Baseline:** the current figure or simple rule the analysis must improve on.
+5. **Pre-registered threshold:** what difference would count as meaningful, set before looking at results.
+6. **Verdict:** record the outcome as supported, not supported, mixed, inconclusive or not evaluable, separately from whether the analysis ran as planned.
+7. **Reproducibility:** data snapshot, parameters, code commit and environment.

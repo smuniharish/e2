@@ -120,3 +120,18 @@ The agent prepares this list; counsel decides positions and the business owner d
 - One comment per issue, referencing the issue-list number.
 - Never accept tracked changes in bulk.
 - Keep internal comments out of external versions; check document metadata before sending.
+
+## 7. Affiliate and referral programme terms
+
+Affiliate terms are usually click-through standard terms accepted by many publishers, so review them as a template rather than a single deal. Business rules come from `partnerships-alliances` ([affiliate-programme-design.md](../../partnerships-alliances/references/affiliate-programme-design.md)); check that the terms state them without ambiguity:
+
+- **Commission and attribution:** rate or tier table by reference, attribution window and model, what happens with multiple affiliates or a leaked code, and the right to change rates with notice.
+- **Approval, lock and clawback:** commission becomes payable only after a lock period at least as long as the refund or cancellation window; reversal of commission on refunds, chargebacks and fraud, including set-off against future payouts.
+- **Prohibited methods:** bidding on brand terms and misspellings, cookie stuffing or forced clicks, self-referral, incentivised clicks, spam, and promotion on prohibited sites; each with the consequence.
+- **Disclosure and claims:** the affiliate must disclose the relationship as required by applicable advertising rules and make only approved claims; indemnity for the affiliate's own content.
+- **Licence to marks:** limited, revocable, with brand guidelines; ends on termination.
+- **Data protection:** roles of each party for tracking data, lawful basis and consent responsibilities, and no transfer of customer data to the affiliate beyond what is needed.
+- **Suspension and termination:** right to withhold commission during investigation, notice periods, and treatment of unpaid commission on termination for breach.
+- **Tax and payment:** tax forms, currency, threshold, and the affiliate's responsibility for its own taxes.
+
+Rate missing enforcement rights (withholding, reversal, brand-bidding prohibition) as high risk: without them the programme cannot act on evidence of abuse.

@@ -136,3 +136,15 @@ Propagation rules:
 - Inventory API keys, connected apps and integration users; rotate or revoke unused ones; store secrets in a managed vault.
 - Confirm vendor data-processing terms and sub-processor lists for tools handling personal data.
 - Record evidence of the review in the obligation register.
+
+## 8. Affiliate tracking operations
+
+Affiliate programmes (see `partnerships-alliances`, [affiliate-programme-design.md](../../partnerships-alliances/references/affiliate-programme-design.md)) need tracking that finance can pay from:
+
+- **Identifiers:** use the affiliate network's click id or a first-party affiliate id parameter, stored on the order with the click time; tag affiliate traffic with a controlled `utm_medium` value (for example `affiliate`) and the affiliate id as `utm_source` or a dedicated parameter, not free text.
+- **Window and model in configuration:** configure the attribution window and deduplication rule (for example, no affiliate credit when a paid-search click came last) exactly as the terms state; record the configuration version with each change.
+- **Codes:** keep a register of affiliate-specific discount codes with owner, start and end date, and whether code-only use earns commission.
+- **Server-side confirmation:** send conversions with order id, value and currency from the order system, and send refunds and cancellations so commission is reversed before approval.
+- **Reconciliation:** monthly, reconcile network-reported conversions and commission with the order system and refunds, within an agreed tolerance; investigate differences before approving payouts.
+- **Consent:** affiliate tracking cookies and identifiers follow the same consent rules as other marketing tracking; document how declined consent affects attribution.
+- **Test orders** after every tracking or checkout change, using the set in the affiliate programme reference.

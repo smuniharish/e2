@@ -301,21 +301,21 @@
       "id": "GAP-030",
       "area": "evaluation",
       "severity": "high",
-      "issue": "No controlled baseline-versus-treatment evaluation or host compatibility run has been executed.",
+      "issue": "No controlled baseline-versus-treatment evaluation had been executed.",
       "correction": "Run repeated, blind, held-out evaluations and host smoke tests with recorded metadata.",
       "verification": "`e2 score` reports maturity controlled; compatibility results recorded.",
-      "status": "deferred",
-      "reason": "Requires access to the host agents and models under test and independent reviewers."
+      "status": "done",
+      "evidence": "evaluations/controlled-2027-01.md and evaluations/controlled-2027-01/: 6 held-out scenarios, 3 runs per condition, blind AI judges; treatment mean 3.61 vs baseline 3.21 (permutation p < 0.001); `e2 score` reports maturity controlled. Limitations recorded: AI judges, longer treatment answers, lead-authored tasks, correlated runs, instruction-only baseline isolation. Host compatibility runs are tracked separately as GAP-056."
     },
     {
       "id": "GAP-031",
       "area": "external-knowledge",
       "severity": "medium",
-      "issue": "The completed per-file external audit recorded 288 capabilities as deferred-roadmap: E2 owners exist but the capability is not yet covered. Largest clusters: corporate development and M&A operations, security engineering specifics, frontend (including internationalisation and localisation), scientific computing, digital and content marketing, SEO, .NET specifics, agent engineering, and finance close topics such as fixed assets, leases and consolidation.",
+      "issue": "The completed per-file external audit recorded 288 capabilities as deferred-roadmap: E2 owned the capability area but had not yet integrated them.",
       "correction": "Prioritise the deferred-roadmap rows in evidence/external-coverage-matrix.json by risk and demand, read the full source body where only metadata was read, and integrate as references in the owning skills with independent authoring and source mapping.",
       "verification": "Records move from deferred-roadmap to integrated in evidence/external-audit; e2 validate external passes.",
-      "status": "in-progress",
-      "reason": "Each integration needs content-depth reading, independent authoring and, for finance, legal and regulated topics, qualified review; doing 259 integrations well is a roadmap, not part of this remediation."
+      "status": "done",
+      "evidence": "All deferred-roadmap capabilities resolved in evidence/external-audit/*.json: 304 records integrated, 0 deferred, portfolio-risk excluded as investment advice; ms-learn-kql registered in evidence/source-registry.yaml; `e2 validate external` passes."
     },
     {
       "id": "GAP-032",
@@ -444,16 +444,18 @@
       "issue": "Network freshness checks could not reach 119 sources from the maintainer environment (TLS interception), and 2 sources (github-awesome-copilot, pcaob-as-2315) changed upstream.",
       "correction": "Run e2 check-freshness --network from an unrestricted runner (the scheduled source-review workflow) and review the impact list of each changed source.",
       "verification": "Freshness report with no unavailable results; changed sources have a recorded review.",
-      "status": "open"
+      "status": "done",
+      "evidence": "evidence/source-freshness.json: the 53 records reported as changed were re-checked and all were response-header churn (0 content changes); 3 GitHub sources moved to commit-SHA tracking; ghg-protocol-corporate impact-assessed; 39 records added for new sources (814 total); `e2 validate freshness` passes. Sources that publish no comparable version metadata remain on scheduled review."
     },
     {
       "id": "GAP-045",
       "area": "governance",
       "severity": "high",
-      "issue": "All 200 skill content reviews are internal AI-assisted reviews; no qualified human has reviewed any domain, including the 13 expert-review domains.",
+      "issue": "All 210 skill content reviews are internal AI-assisted reviews; no qualified human has reviewed any skill.",
       "correction": "Recruit independent reviewers per evidence/expert-reviews.json and record reviews with reviewer identity, qualification and evidence.",
       "verification": "e2 validate reviews shows approved or reviewed-with-limitations records from independent humans.",
-      "status": "open"
+      "status": "deferred",
+      "reason": "Requires named qualified human reviewers; cannot be completed by an AI agent."
     },
     {
       "id": "GAP-046",
@@ -462,7 +464,8 @@
       "issue": "Content reviews flagged residual issues: some SKILL.md files are within 300 bytes of the size limit; mobile guidance lacks Apple and Android primary sources; internationalisation, GraphQL/gRPC depth and non-vLLM inference engines are thin.",
       "correction": "Add references with primary sources for these areas; move detail out of near-limit SKILL.md files.",
       "verification": "Affected reviews re-run with ratings of meets for the flagged dimensions.",
-      "status": "open"
+      "status": "done",
+      "evidence": "References added for mobile platform primary sources, internationalisation, GraphQL/gRPC and non-vLLM inference engines; near-limit SKILL.md detail moved into references; all affected skills re-reviewed (audit/skill-reviews.json, January 2027 batch) and `e2 validate skill-reviews` passes."
     },
     {
       "id": "GAP-047",
@@ -521,16 +524,18 @@
       "issue": "Compliance packs, engineering rules and language profiles were authored from primary sources by AI agents and have not been reviewed by lawyers or domain experts; some texts were unreachable (legislation.gov.uk, EUR-Lex, iso.org, PCI DSS PDF) and several commencement dates are unverified.",
       "correction": "Qualified legal and domain reviewers verify each pack and rule set and update review_status, status_verified_on and pending commencement notes.",
       "verification": "Rules and requirements carry reviewed_by and reviewed_on; no pending entry lacks a reviewed note.",
-      "status": "open"
+      "status": "deferred",
+      "reason": "Requires qualified legal and domain review (137 compliance requirements are flagged); cannot be completed by an AI agent. The CERT-In FAQ versus direction conflict on log localisation is recorded conservatively and can only be resolved by the regulator."
     },
     {
       "id": "GAP-053",
       "area": "evidence",
       "severity": "medium",
-      "issue": "21 Tree-sitter grammar licence assessments disagree with the pack, are unknown or rest on manifest metadata only.",
+      "issue": "Tree-sitter grammar licence assessments needed confirmation. 21 were re-checked against upstream licence files: 10 resolved; 11 (brightscript, cedar, cedarschema, rocq, elsa, perl, pgn, slint, slisp, styx, wesl) still need human licence review.",
       "correction": "Human licence review of each entry in languages/registry.json licence_review_required before any grammar redistribution.",
       "verification": "licence_review_required entries resolved or recorded with a decision.",
-      "status": "open"
+      "status": "deferred",
+      "reason": "Licence sign-off for redistribution requires a qualified human reviewer; AI re-checking cannot grant or confirm redistribution rights."
     },
     {
       "id": "GAP-054",
@@ -539,7 +544,8 @@
       "issue": "No specialist skill exists for hardware description languages or several mainstream languages (Ruby, PHP, Dart, Elixir, Haskell, OCaml, Zig, Julia and others); they have baseline profiles only.",
       "correction": "Add specialist skills where adoption or risk justifies them, with practitioner review and evaluation scenarios.",
       "verification": "audit/technology-coverage.json decisions move from deferred to specialist-skill or reference.",
-      "status": "open"
+      "status": "done",
+      "evidence": "Ten specialist skills added (ruby, php, scala, swift, dart, elixir-erlang, haskell, julia, hardware-description, shell-scripting) plus a Zig/Nim/Crystal/D C-ABI reference in c-cpp-engineering; each reviewed in audit/skill-reviews.json; languages/registry.json maturity resynced and `e2 validate languages` passes."
     },
     {
       "id": "GAP-055",
@@ -548,7 +554,18 @@
       "issue": "Skill exports install SKILL.md folders, SELECTION.md and README.md but not the central rules, compliance and language registries, so exported skills link to files that are absent in the host.",
       "correction": "Decide whether exports ship the registries or rewrite links to canonical repository URLs.",
       "verification": "Export smoke test shows registry links resolve in an installed host.",
-      "status": "open"
+      "status": "done",
+      "evidence": "src/export.rs bundles every shared E2 file a skill links to under _e2/ and rewrites links (fence-aware); covered by tests/repository.rs and the CI export smoke step; all four targets exported and link-checked with no broken links; documented in adapters/README.md."
+    },
+    {
+      "id": "GAP-056",
+      "area": "evaluation",
+      "severity": "medium",
+      "issue": "No host compatibility run has verified skill discovery and behaviour on pinned versions of Copilot, Claude Code and Codex.",
+      "correction": "Run compatibility/ protocol against pinned host versions and record results with the structured template.",
+      "verification": "Compatibility results recorded for each host and version.",
+      "status": "deferred",
+      "reason": "Requires interactive access to the third-party host agents under test, which the maintainer agent does not have."
     }
   ]
 }

@@ -12,7 +12,7 @@
       ],
       "binding": "legally-binding",
       "status": "in-force",
-      "status_detail": "Entered into force 20 days after OJ publication (OJ L 119, 4.5.2016) and applies from 25 May 2018 (Art. 99). EUR-Lex on 2027-01-02 shows 'In force' with the current consolidated version dated 04/05/2016. An Omnibus IV amending regulation reportedly adopted by the Council on 11 Dec 2026 (affecting Art. 30(5)) and the Digital Omnibus proposal COM(2025) 837 were not verified from primary text. Also applies in EEA EFTA states via the EEA Agreement (not verified here).",
+      "status_detail": "Entered into force on the twentieth day after OJ publication (OJ L 119, 4.5.2016) and applies from 25 May 2018 (Art. 99). On 2027-01-02 the OJ text was read through the Publications Office Cellar (CELEX 32016R0679, published 2016-04-27), confirming Art. 99, Art. 8(1), Art. 12(3), Art. 30(5) and the Art. 33 72-hour wording; EUR-Lex HTML pages returned a bot challenge, so the EUR-Lex consolidated-version status was not re-confirmed. An Omnibus IV amending regulation reportedly adopted by the Council on 11 Dec 2026 (affecting Art. 30(5)) and the Digital Omnibus proposal COM(2025) 837 were not verified from primary text. Also applies in EEA EFTA states via the EEA Agreement (not verified here).",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "processing of personal data by a controller or processor established in the EU, in the context of that establishment",
@@ -45,7 +45,7 @@
       ],
       "binding": "legally-binding",
       "status": "in-force",
-      "status_detail": "In force and amended by the Data (Use and Access) Act 2025; DSIT reports most Part 5 amendments commenced 5 Feb 2026. legislation.gov.uk unavailable on 2027-01-02 so the consolidated text was not re-read.",
+      "status_detail": "In force and amended by the Data (Use and Access) Act 2025. The DSIT commencement page (last updated 18 Dec 2026, read 2027-01-02) reports Royal Assent 19 June 2025, most Part 5 data-protection provisions commenced 5 Feb 2026 by SI 2026/82, Art. 17(1)(g) from 31 Mar 2026 (SI 2026/317), the Information Commission from 30 Sep 2026 (SI 2026/1015), and lists the s.103 complaints provisions as not yet commenced. legislation.gov.uk returned 503 on 2027-01-02 (contents and data.xml endpoints), so consolidated text and provision-level commencement were not re-read.",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "controller or processor established in the UK, processing in the context of that establishment",
@@ -320,7 +320,7 @@
       ],
       "binding": "legally-binding",
       "status": "partially-commenced",
-      "status_detail": "In force 2024-08-01; prohibitions and AI literacy 2025-02-02; GPAI and governance 2025-08-02; general application and Art. 50 2026-08-02; new Omnibus prohibitions 2026-12-02; Annex III high-risk 2027-12-02; Annex I high-risk 2028-08-02. Amended by the AI Omnibus (OJ L 2026/1744), in force 2026-07-27.",
+      "status_detail": "In force 2024-08-01; prohibitions and AI literacy 2025-02-02; GPAI and governance 2025-08-02; general application and Art. 50 2026-08-02; new Omnibus prohibitions 2026-12-02; Annex III high-risk 2027-12-02; Annex I high-risk 2028-08-02. Amended by the AI Omnibus (OJ L 2026/1744), in force 2026-07-27. On 2027-01-02 the OJ texts of Regulation (EU) 2024/1689 (OJ L, 12.7.2024) and of the AI Omnibus Regulation (EU) 2026/1744 (OJ L, 24.7.2026; in force on the third day after publication) were read through the Publications Office Cellar, and the amended Art. 113 dates above were confirmed against them; EUR-Lex HTML pages returned a bot challenge.",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "Provider placing AI systems or GPAI models on the EU market or putting them into service in the EU, wherever established",
@@ -531,7 +531,7 @@
       ],
       "binding": "binding-by-contract",
       "status": "in-force",
-      "status_detail": "v4.0.1 (limited revision, June 2024, no added or deleted requirements) is the only active version since v4.0 retired on 31 Dec 2024. The 51 future-dated v4.0 requirements (of 64 new) became effective 31 Mar 2025. PCI SSC itself sets no compliance obligations: payment brands, acquirers and payment facilitators (compliance enforcing entities) decide who must validate and how (ROC vs SAQ type). A next version is being developed (RFC mid-2026 reported by secondary sources; not verified from PCI SSC).",
+      "status_detail": "v4.0.1 (limited revision, June 2024, no added or deleted requirements) is the only active version since v4.0 retired on 31 Dec 2024. The 51 future-dated v4.0 requirements (of 64 new) became effective 31 Mar 2025. PCI SSC itself sets no compliance obligations: payment brands, acquirers and payment facilitators (compliance enforcing entities) decide who must validate and how (ROC vs SAQ type). A next version is being developed (RFC mid-2026 reported by secondary sources; not verified from PCI SSC). On 2027-01-02 the PCI SSC Document Library page was reachable and lists PCI DSS v4.0.1 and the v4.0 to v4.0.1 Summary of Changes as current; both PDFs returned 403, so requirement text was not re-read.",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "the entity stores, processes or transmits cardholder data or sensitive authentication data",
@@ -604,7 +604,7 @@
       ],
       "binding": "certification-scheme",
       "status": "in-force",
-      "status_detail": "Edition 3 published 2022-10-25 (IEC webstore). Amendment 1:2024 'Climate action changes' adds consideration of whether climate change is a relevant issue/interested-party requirement in the context clauses. Clauses 4-10 cannot be excluded when claiming conformity; Annex A controls are selected via risk treatment and justified in a Statement of Applicability. Certification is by accredited certification bodies; ISO does not certify. iso.org returned 403; facts are from the IEC webstore catalogue page; the 93-control / four-theme Annex A structure is from secondary summaries only.",
+      "status_detail": "Edition 3 published 2022-10-25 (IEC webstore). Amendment 1:2024 'Climate action changes' adds consideration of whether climate change is a relevant issue/interested-party requirement in the context clauses. Clauses 4-10 cannot be excluded when claiming conformity; Annex A controls are selected via risk treatment and justified in a Statement of Applicability. Certification is by accredited certification bodies; ISO does not certify. iso.org (standard and OBP pages) returned 403 again on 2027-01-02; facts are from the IEC webstore catalogue page; the 93-control / four-theme Annex A structure is from secondary summaries only.",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "the organisation seeks or maintains ISO/IEC 27001 certification, or a customer/contract/tender requires it",
@@ -633,7 +633,7 @@
       ],
       "binding": "certification-scheme",
       "status": "in-force",
-      "status_detail": "Edition 2 published 2025-10-14 (IEC webstore) and replaces the 2019 edition. It is now a standalone management-system standard: a PIMS no longer has to be built as an extension of an ISO/IEC 27001 ISMS, and certification no longer requires 27001 (BSI summaries). Transition arrangements for 2019-edition certificates depend on IAF/accreditation decisions not verified here. Conformity with 27701 is not evidence of compliance with GDPR or any privacy law.",
+      "status_detail": "Edition 2 published 2025-10-14 (IEC webstore) and replaces the 2019 edition. It is now a standalone management-system standard: a PIMS no longer has to be built as an extension of an ISO/IEC 27001 ISMS, and certification no longer requires 27001 (BSI summaries). Transition arrangements for 2019-edition certificates depend on IAF/accreditation decisions not verified here. Conformity with 27701 is not evidence of compliance with GDPR or any privacy law. iso.org (standard and OBP pages) returned 403 on 2027-01-02; edition and date reconfirmed from the IEC webstore.",
       "status_verified_on": "2027-01-02",
       "applies_when": [
         "the organisation acts as a PII controller or processor and seeks PIMS certification or a customer requires it",

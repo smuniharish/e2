@@ -454,7 +454,7 @@ sources:
     domains: [privacy, data-protection]
     url: https://eur-lex.europa.eu/eli/reg/2016/679/oj
     redistribution: link_only
-    caveat: Applicability and interpretation require jurisdiction-specific legal review.
+    caveat: "Applicability and interpretation require jurisdiction-specific legal review. EUR-Lex HTML returned a bot challenge on 2027-01-02; the OJ text was read via Publications Office Cellar content negotiation (http://publications.europa.eu/resource/celex/32016R0679)."
   - id: green-software-foundation
     title: Green Software Foundation
     publisher: Green Software Foundation
@@ -4891,7 +4891,7 @@ sources:
     domains: [engineering]
     url: https://unicode-org.github.io/icu/userguide/format_parse/messages/
     redistribution: link_only
-    caveat: "MessageFormat 2 is evolving; guidance targets MessageFormat 1 syntax."
+    caveat: "MessageFormat 2 is stable in CLDR since release 47, but ICU documents its MF2 formatter as a technical preview; check the library version in use."
   - id: unicode-cldr-plural-rules
     title: "CLDR Plural Rules"
     publisher: "Unicode Consortium"
@@ -5791,7 +5791,7 @@ sources:
     domains: [privacy, data-protection]
     url: https://www.gov.uk/guidance/data-use-and-access-act-2025-plans-for-commencement
     redistribution: link_only
-    caveat: "Government summary of commencement regulations, not the regulations themselves; not a complete provision list."
+    caveat: "Government summary of commencement regulations, not the regulations themselves; not a complete provision list. Version last updated 18 Dec 2026 (read 2027-01-02) lists s.103 complaints as not yet commenced; legislation.gov.uk returned 503 so provision-level commencement was not cross-checked."
   - id: dsit-duaa-factsheet-uk-gdpr
     title: "Data (Use and Access) Act factsheet: UK GDPR and DPA"
     publisher: "Department for Science, Innovation and Technology"
@@ -5971,7 +5971,7 @@ sources:
     domains: [ai-governance, product-safety, fundamental-rights]
     url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng
     redistribution: link_only
-    caveat: "Amended by the 2026 AI Omnibus; use the consolidated version and Commission guidelines."
+    caveat: "Amended by the 2026 AI Omnibus; use the consolidated version and Commission guidelines. OJ text read via Publications Office Cellar (celex/32024R1689) on 2027-01-02 because EUR-Lex HTML returned a bot challenge."
   - id: eu-ai-omnibus-regulation
     title: "Digital Omnibus on AI - regulation amending Regulation (EU) 2024/1689 (OJ L 2026/1744)"
     publisher: "European Union (EUR-Lex)"
@@ -5980,7 +5980,7 @@ sources:
     domains: [ai-governance]
     url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202601744
     redistribution: link_only
-    caveat: "Identified via Commission pages; EUR-Lex text itself was not fetched in this review."
+    caveat: "OJ text (Regulation (EU) 2026/1744 of 8 July 2026, OJ L 24.7.2026, in force on the third day after publication) read via Publications Office Cellar (celex/32026R1744) on 2027-01-02; amended Art. 113 dates confirmed. EUR-Lex HTML returned a bot challenge."
   - id: eu-ai-act-service-desk
     title: "AI Act Service Desk / Single Information Platform (consolidated text, timeline, FAQs)"
     publisher: "European Commission"
@@ -6079,7 +6079,7 @@ sources:
     domains: [security, payments]
     url: https://www.pcisecuritystandards.org/document_library/
     redistribution: link_only
-    caveat: "The standard PDF is licence-gated (403 to automated fetch); obligations arise via card brand and acquirer agreements, not PCI SSC."
+    caveat: "The standard PDF is licence-gated (403 to automated fetch, retried 2027-01-02; library page lists v4.0.1 and the v4.0-to-v4.0.1 Summary of Changes as current); obligations arise via card brand and acquirer agreements, not PCI SSC."
   - id: pci-ssc-v4-0-1-announcement
     title: "Just Published: PCI DSS v4.0.1"
     publisher: "PCI Security Standards Council"
@@ -6160,7 +6160,7 @@ sources:
     domains: [security, governance]
     url: https://webstore.iec.ch/en/publication/79694
     redistribution: link_only
-    caveat: "Catalogue page only; iso.org returned 403; obtain the licensed standard for requirements; Amd 1:2024 applies."
+    caveat: "Catalogue page only; iso.org (standard and OBP pages) returned 403, retried 2027-01-02; obtain the licensed standard for requirements; Amd 1:2024 applies."
   - id: iso-iec-27701-2025
     title: "ISO/IEC 27701:2025 Privacy information management systems - Requirements and guidance (IEC Webstore catalogue entry)"
     publisher: "ISO/IEC JTC 1/SC 27 (via IEC Webstore)"
@@ -6836,3 +6836,498 @@ sources:
     url: https://pypi.org/pypi/<name>/json
     redistribution: link_only
     caveat: "Verify the current version and applicability before relying on it."
+  - id: apple-app-tracking-transparency
+    title: "App Tracking Transparency framework"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, privacy]
+    url: https://developer.apple.com/documentation/apptrackingtransparency
+    redistribution: link_only
+    caveat: "Defines the permission API; what counts as tracking is set by App Review Guidelines and Apple privacy pages."
+  - id: apple-upcoming-requirements
+    title: "Upcoming requirements (App Store Connect uploads)"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.apple.com/support/upcoming-requirements/
+    redistribution: link_only
+    caveat: "Dates and SDK versions change yearly; entries drop off the page after they take effect."
+  - id: apple-third-party-sdk-requirements
+    title: "Third-party SDK requirements (privacy manifests and signatures)"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, privacy]
+    url: https://developer.apple.com/support/third-party-SDK-requirements/
+    redistribution: link_only
+    caveat: "The list of commonly used SDKs changes; check it before each SDK upgrade."
+  - id: apple-uikit-app-lifecycle
+    title: "Managing your app's life cycle (UIKit)"
+    publisher: "Apple"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.apple.com/documentation/uikit/managing-your-app-s-life-cycle
+    redistribution: link_only
+    caveat: "UIKit scene model; SwiftUI scene phases map onto it but have their own documentation."
+  - id: swift-concurrency-data-race-safety
+    title: "Swift 6 concurrency migration guide: data race safety"
+    publisher: "Swift project"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.swift.org/migration/documentation/swift-6-concurrency-migration-guide/dataracesafety/
+    redistribution: link_only
+    caveat: "Language-mode and upcoming-feature behaviour varies by Swift compiler version."
+  - id: android-process-lifecycle
+    title: "Processes and app lifecycle"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.android.com/guide/components/activities/process-lifecycle
+    redistribution: link_only
+    caveat: "Kill order is a policy of the platform and device makers; thresholds are indicative."
+  - id: android-background-work
+    title: "Background tasks overview"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.android.com/develop/background-work/background-tasks
+    redistribution: link_only
+    caveat: "Restrictions tighten with target SDK level; re-read on each target bump."
+  - id: android-fgs-service-types
+    title: "Foreground service types"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.android.com/develop/background-work/services/fgs/service-types
+    redistribution: link_only
+    caveat: "Type list and permission rules depend on target SDK level; Google Play reviews some types."
+  - id: android-baseline-profiles
+    title: "Baseline Profiles overview"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, performance]
+    url: https://developer.android.com/topic/performance/baselineprofiles/overview
+    redistribution: link_only
+    caveat: "Reported speed-ups are vendor measurements; verify with Macrobenchmark on your app."
+  - id: google-play-data-safety
+    title: "Provide information for Google Play's Data safety section"
+    publisher: "Google"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering, privacy]
+    url: https://support.google.com/googleplay/android-developer/answer/10787469
+    redistribution: link_only
+    caveat: "Play Console policy help; requirements and enforcement change without versioning."
+  - id: unicode-uax15
+    title: "Unicode Standard Annex #15: Unicode Normalization Forms"
+    publisher: "Unicode Consortium"
+    type: technical_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://www.unicode.org/reports/tr15/
+    redistribution: link_only
+    caveat: "Versioned with the Unicode Standard; new characters normalise only in implementations that know them."
+  - id: unicode-uts39
+    title: "Unicode Technical Standard #39: Unicode Security Mechanisms"
+    publisher: "Unicode Consortium"
+    type: technical_specification
+    evidence: E1
+    domains: [engineering, security]
+    url: https://www.unicode.org/reports/tr39/
+    redistribution: link_only
+    caveat: "Confusable data changes with each Unicode version; use a maintained implementation."
+  - id: unicode-cldr-messageformat
+    title: "Unicode Technical Standard #35 Part 9: MessageFormat (MessageFormat 2)"
+    publisher: "Unicode Consortium"
+    type: technical_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://www.unicode.org/reports/tr35/tr35-messageFormat.html
+    redistribution: link_only
+    caveat: "Stable since CLDR 47 under a stability policy; functions marked Draft may still change, and library support varies."
+  - id: unicode-cldr-47-release
+    title: "CLDR 47 release note"
+    publisher: "Unicode Consortium"
+    type: technical_specification
+    evidence: E1
+    domains: [engineering]
+    url: https://cldr.unicode.org/downloads/cldr-47
+    redistribution: link_only
+    caveat: "Historical release note; later CLDR releases supersede its data."
+  - id: grpc-retry-guide
+    title: "gRPC guide: Retry"
+    publisher: "gRPC Authors / CNCF"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://grpc.io/docs/guides/retry/
+    redistribution: link_only
+    caveat: "Retry support and defaults differ by language implementation."
+  - id: grpc-hedging-guide
+    title: "gRPC guide: Request hedging"
+    publisher: "gRPC Authors / CNCF"
+    type: official_tool_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://grpc.io/docs/guides/request-hedging/
+    redistribution: link_only
+    caveat: "Hedging is not implemented in every language; confirm support before relying on it."
+  - id: rails-guides
+    title: "Ruby on Rails Guides"
+    publisher: "Rails Core Team"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, programming-languages, web]
+    url: https://guides.rubyonrails.org/
+    redistribution: link_only
+    caveat: "Official Rails framework guides; defaults change with config.load_defaults, so check the guide for the Rails version in use."
+  - id: rubygems-guides
+    title: "RubyGems and Bundler guides"
+    publisher: "RubyGems project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, supply-chain]
+    url: https://guides.rubygems.org/
+    redistribution: link_only
+    caveat: "Official RubyGems guides and Bundler command reference; settings and defaults vary by Bundler version."
+  - id: composer-docs
+    title: "Composer documentation"
+    publisher: "Composer project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, supply-chain]
+    url: https://getcomposer.org/doc/
+    redistribution: link_only
+    caveat: "Official Composer documentation; configuration options and defaults vary by Composer version."
+  - id: php-fig-psr
+    title: "PHP Standards Recommendations"
+    publisher: "PHP Framework Interop Group"
+    type: open_specification
+    evidence: E2
+    domains: [engineering, programming-languages]
+    url: https://www.php-fig.org/psr/
+    redistribution: link_only
+    caveat: "Community interoperability recommendations, not formal standards; check each PSR's status (accepted, deprecated, abandoned)."
+  - id: sbt-docs
+    title: "sbt documentation"
+    publisher: "sbt project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, programming-languages, developer-experience]
+    url: https://www.scala-sbt.org/2.x/docs/en/
+    redistribution: link_only
+    caveat: "Official sbt 2.x documentation; sbt 1.x builds differ (key syntax, IntegrationTest)."
+  - id: cats-effect-docs
+    title: "Cats Effect documentation"
+    publisher: "Typelevel"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, programming-languages]
+    url: https://typelevel.org/cats-effect/docs/getting-started
+    redistribution: link_only
+    caveat: "Official Cats Effect documentation; thread-model guidance applies to Cats Effect 3."
+  - id: scala-mima
+    title: "MiMa (Migration Manager for Scala)"
+    publisher: "Lightbend Labs"
+    type: public_repository
+    evidence: E2
+    domains: [engineering, programming-languages]
+    url: https://github.com/lightbend-labs/mima
+    redistribution: link_only
+    caveat: "Tool README; checks bytecode compatibility only, not TASTy or behavioural compatibility."
+  - id: apache-pekko
+    title: "Apache Pekko"
+    publisher: "Apache Software Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, programming-languages]
+    url: https://pekko.apache.org/
+    redistribution: link_only
+    caveat: "Official project site; migration details from Akka are in the module documentation."
+  - id: akka-bsl-faq
+    title: "Akka BSL license FAQ"
+    publisher: "Akka (Lightbend)"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering, legal]
+    url: https://akka.io/bsl-license-faq
+    redistribution: link_only
+    caveat: "Vendor licensing FAQ; licence decisions need legal or procurement review."
+  - id: swift-release-announcements
+    title: "Swift.org blog: Swift release announcements"
+    publisher: "Swift project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://www.swift.org/blog/
+    redistribution: link_only
+    caveat: "Release posts summarise changes per Swift version; confirm details in Swift Evolution proposals and the toolchain in use."
+  - id: apple-swift-objc-interop
+    title: "Importing Objective-C into Swift"
+    publisher: "Apple"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://developer.apple.com/documentation/swift/importing-objective-c-into-swift
+    redistribution: link_only
+    caveat: "Apple platform documentation; Xcode build-setting names and generated-header behaviour can change between Xcode releases."
+  - id: dart-changelog
+    title: "Dart SDK changelog"
+    publisher: "Dart project (Google)"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://dart.dev/changelog
+    redistribution: link_only
+    caveat: "Lists language, library and tool changes per Dart SDK release; the language version of a package comes from its SDK constraint."
+  - id: flutter-docs
+    title: "Flutter documentation"
+    publisher: "Flutter project (Google)"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://docs.flutter.dev/
+    redistribution: link_only
+    caveat: "Flutter changes frequently; confirm flags, defaults and renderer behaviour for the Flutter SDK in use."
+  - id: dart-pub-security-advisories
+    title: "Dart pub security advisories"
+    publisher: "Dart project (Google)"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://dart.dev/tools/pub/security-advisories
+    redistribution: link_only
+    caveat: "Advisories come from the GitHub Advisory Database and cover only known vulnerabilities; they do not assess package quality."
+  - id: elixir-release-announcements
+    title: "Elixir blog: release announcements"
+    publisher: "Elixir team"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://elixir-lang.org/blog/
+    redistribution: link_only
+    caveat: "Release posts summarise changes per Elixir version; confirm details in the changelog and the compatibility and deprecations page."
+  - id: erlef-secure-coding
+    title: "EEF Security WG: Secure Coding and Deployment Hardening Guidelines"
+    publisher: "Erlang Ecosystem Foundation Security Working Group"
+    type: security_guidance
+    evidence: E3
+    domains: [engineering]
+    url: https://security.erlef.org/secure_coding_and_deployment_hardening/
+    redistribution: link_only
+    caveat: "Community working-group guidance; check against the OTP and library versions in use."
+  - id: ghc-users-guide
+    title: GHC User's Guide
+    publisher: The GHC Team
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, compilers, performance]
+    url: https://downloads.haskell.org/ghc/latest/docs/users_guide/
+    redistribution: link_only
+    caveat: The latest URL tracks the newest GHC release; language editions, warning categories and profiling flags are version-specific, so use the guide for the compiler in use.
+  - id: cabal-user-guide
+    title: Cabal User Guide
+    publisher: The Cabal Team (Haskell)
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, build-systems, dependencies]
+    url: https://cabal.readthedocs.io/en/stable/
+    redistribution: link_only
+    caveat: Describes the stable cabal-install release; project file fields and freeze behaviour change between versions.
+  - id: haskell-security-advisories
+    title: Haskell Security Advisory Database
+    publisher: Haskell Security Response Team
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, security, dependencies]
+    url: https://github.com/haskell/security-advisories
+    redistribution: link_only
+    caveat: Advisory coverage is community-maintained and incomplete; absence of an advisory is not evidence that a package is safe.
+  - id: julia-pkg-docs
+    title: Pkg.jl documentation
+    publisher: The Julia Language (Pkg.jl maintainers)
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, dependencies, reproducibility]
+    url: https://pkgdocs.julialang.org/v1/
+    redistribution: link_only
+    caveat: Features such as [sources] and workspaces depend on the Julia version; check the compat notes on each page.
+  - id: benchmarktools-docs
+    title: BenchmarkTools.jl documentation
+    publisher: JuliaCI
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, performance, benchmarking]
+    url: https://juliaci.github.io/BenchmarkTools.jl/stable/
+    redistribution: link_only
+    caveat: Benchmark results depend on hardware, thread settings and Julia version; compare only like-for-like runs.
+  - id: jet-docs
+    title: JET.jl documentation
+    publisher: JET.jl maintainers (aviatesk)
+    type: product_documentation
+    evidence: E2
+    domains: [programming-languages, static-analysis, performance]
+    url: https://aviatesk.github.io/JET.jl/stable/
+    redistribution: link_only
+    caveat: JET depends on compiler internals; each JET release supports specific Julia versions and may report false positives.
+  - id: verilator-docs
+    title: Verilator User Guide
+    publisher: Veripool (Verilator project)
+    type: product_documentation
+    evidence: E2
+    domains: [hardware, simulation, static-analysis]
+    url: https://verilator.org/guide/latest/
+    redistribution: link_only
+    caveat: Verilator is a 2-state, cycle-based simulator supporting a growing subset of SystemVerilog; flags and language support change between releases.
+  - id: symbiyosys-docs
+    title: SymbiYosys (sby) documentation
+    publisher: YosysHQ
+    type: product_documentation
+    evidence: E2
+    domains: [hardware, formal-verification]
+    url: https://yosyshq.readthedocs.io/projects/sby/en/latest/
+    redistribution: link_only
+    caveat: Full SystemVerilog assertions, broader SystemVerilog and VHDL through the Verific front end require the commercial Tabby CAD Suite; open-source Yosys parses a subset.
+  - id: cocotb-docs
+    title: cocotb documentation
+    publisher: cocotb project (FOSSi Foundation)
+    type: product_documentation
+    evidence: E2
+    domains: [hardware, simulation, testing]
+    url: https://docs.cocotb.org/en/stable/
+    redistribution: link_only
+    caveat: APIs changed between cocotb 1.x and 2.x; pin the version and follow the migration guide.
+  - id: ms-learn-kql
+    title: "Kusto Query Language (KQL) reference: join flavours, string operators, datetime, window functions and query limits"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [data, observability]
+    url: https://learn.microsoft.com/en-us/kusto/query/
+    redistribution: link_only
+    caveat: "Behaviour and limits can differ between Azure Data Explorer, Azure Monitor, Microsoft Sentinel and Fabric; pages checked 2027-01: join-operator, datatypes-string-operators, scalar-data-types/datetime, window-functions, extract-all-function, concepts/query-limits."
+  - id: posix-shell-command-language
+    title: "POSIX.1-2024 Shell and Utilities, Chapter 2 Shell Command Language"
+    publisher: "The Open Group / IEEE"
+    type: technical_standards
+    evidence: E1
+    domains: [shell, engineering]
+    url: https://pubs.opengroup.org/onlinepubs/9799919799/utilities/V3_chap02.html
+    redistribution: link_only
+    caveat: "Normative for portable sh; individual shells (dash, BusyBox ash, Bash in POSIX mode) conform to different degrees and older releases predate Issue 8 additions such as pipefail."
+  - id: powershell-execution-policies
+    title: "about_Execution_Policies"
+    publisher: "Microsoft"
+    type: product_documentation
+    evidence: E2
+    domains: [shell, security, engineering]
+    url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies
+    redistribution: link_only
+    caveat: "Vendor documentation; behaviour differs between Windows PowerShell 5.1 and PowerShell 7 and between Windows and other platforms."
+  - id: perlsec
+    title: "perlsec - Perl security"
+    publisher: "Perl 5 Porters"
+    type: product_documentation
+    evidence: E2
+    domains: [shell, security, engineering]
+    url: https://perldoc.perl.org/perlsec
+    redistribution: link_only
+    caveat: "Describes taint mode for the current Perl release; some distribution builds omit taint support."
+  - id: tcl-safe-base
+    title: "Tcl safe(n) - Safe Base for executing untrusted Tcl scripts"
+    publisher: "Tcl Core Team"
+    type: product_documentation
+    evidence: E2
+    domains: [shell, security, engineering]
+    url: https://www.tcl-lang.org/man/tcl9.0/TclCmd/safe.html
+    redistribution: link_only
+    caveat: "Tcl 9.0 manual page; check the page for the Tcl version in use."
+  - id: luajit-extensions
+    title: "LuaJIT Extensions"
+    publisher: "LuaJIT project"
+    type: product_documentation
+    evidence: E2
+    domains: [shell, engineering]
+    url: https://luajit.org/extensions.html
+    redistribution: link_only
+    caveat: "Rolling-release project; behaviour tracks the v2.1 branch rather than tagged releases."
+  - id: zig-0-17-release-notes
+    title: "Zig 0.17.0 Release Notes"
+    publisher: "Zig Software Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://ziglang.org/download/0.17.0/release-notes.html
+    redistribution: link_only
+    caveat: "Pre-1.0 language; breaking changes occur in every minor release."
+  - id: zig-build-system
+    title: "Zig Build System"
+    publisher: "Zig Software Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://ziglang.org/learn/build-system/
+    redistribution: link_only
+    caveat: "Tracks the current Zig release; examples may lag renamed APIs."
+  - id: nim-memory-management
+    title: "Nim's Memory Management"
+    publisher: "Nim project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nim-lang.org/docs/mm.html
+    redistribution: link_only
+    caveat: "Describes the current Nim release; defaults changed in Nim 2.0."
+  - id: nim-backend-integration
+    title: "Nim Backend Integration"
+    publisher: "Nim project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://nim-lang.org/docs/backends.html
+    redistribution: link_only
+    caveat: "Covers exporting Nim to C hosts and NimMain initialisation."
+  - id: crystal-c-bindings-callbacks
+    title: "Crystal reference: C bindings, callbacks"
+    publisher: "Crystal project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://crystal-lang.org/reference/latest/syntax_and_semantics/c_bindings/callbacks.html
+    redistribution: link_only
+    caveat: "Latest reference; check against the Crystal version in use."
+  - id: crystal-parallelism-guide
+    title: "Crystal reference: Parallelism guide"
+    publisher: "Crystal project"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://crystal-lang.org/reference/latest/guides/parallelism.html
+    redistribution: link_only
+    caveat: "Execution contexts are recent; behaviour may change between releases."
+  - id: dlang-betterc
+    title: "D Language Specification: Better C"
+    publisher: "D Language Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://dlang.org/spec/betterc.html
+    redistribution: link_only
+    caveat: "Specification page for the current DMD front end; GDC and LDC may lag."
+  - id: dlang-interface-to-c
+    title: "D Language Specification: Interfacing to C"
+    publisher: "D Language Foundation"
+    type: product_documentation
+    evidence: E2
+    domains: [engineering]
+    url: https://dlang.org/spec/interfaceToC.html
+    redistribution: link_only
+    caveat: "Specification page for the current DMD front end."

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "framework": "uk-gdpr",
   "title": "UK GDPR and Data Protection Act 2018 engineering pack (as amended by the Data (Use and Access) Act 2025)",
-  "status_note": "UK GDPR is the retained version of Regulation (EU) 2016/679 read with the DPA 2018 and amended by the Data (Use and Access) Act 2025. DSIT reports Royal Assent 19 June 2025, most Part 5 data-protection changes commenced 5 Feb 2026, Art. 17(1)(g) from 31 Mar 2026, and transfer of the Information Commissioner's functions to the Information Commission from 30 Sep 2026. legislation.gov.uk was unavailable on 2027-01-02, so UK consolidated text and provision-level commencement were not re-read; mirrored requirements assume the retained text matches the EU text where DUAA changes were not reported. Regulator references mean the Information Commission (formerly ICO).",
+  "status_note": "UK GDPR is the retained version of Regulation (EU) 2016/679 read with the DPA 2018 and amended by the Data (Use and Access) Act 2025. DSIT reports Royal Assent 19 June 2025, most Part 5 data-protection changes commenced 5 Feb 2026, Art. 17(1)(g) from 31 Mar 2026, and transfer of the Information Commissioner's functions to the Information Commission from 30 Sep 2026. legislation.gov.uk returned 503 on 2027-01-02 (contents and data.xml endpoints), so UK consolidated text and provision-level commencement were not re-read; mirrored requirements assume the retained text matches the EU text where DUAA changes were not reported. Regulator references mean the Information Commission (formerly ICO).",
   "not_legal_advice": true,
   "scope_questions": [
     "Does the system process information relating to identified or identifiable living individuals?",
@@ -37,6 +37,7 @@
         {
           "control": "Separate UK applicability decision alongside the EU one, using the same fact base (entities, markets, tracking)",
           "rules": [],
+          "no_rule_reason": "Deciding territorial applicability (establishments, targeting, monitoring) is a legal determination recorded by governance, not an engineering control.",
           "verification": "Review at each market or entity change",
           "evidence": "Signed UK applicability decision"
         }
@@ -72,6 +73,7 @@
         {
           "control": "Scope triage in design review: automated or filing-system processing, household-only use, law-enforcement purpose",
           "rules": [],
+          "no_rule_reason": "Material-scope triage (automated or filing-system processing, household and other exemptions) is a legal classification made in design review; the engineering controls that follow are mapped elsewhere.",
           "verification": "Reviewer confirms each exclusion claimed is supported by a stated fact",
           "evidence": "Design-review record listing exclusions claimed and why"
         },
@@ -113,7 +115,9 @@
       "engineering_controls": [
         {
           "control": "Field-level classification in schemas and event catalogues (direct identifier, quasi-identifier, pseudonymous id, special category, non-personal) generated from code annotations",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "CI check fails on new fields without a classification; periodic reconciliation of inventory against live schemas",
           "evidence": "Classification report and CI log"
         },
@@ -166,6 +170,7 @@
         {
           "control": "Role register per processing activity and per customer contract: controller, joint controller, processor, sub-processor, with rationale",
           "rules": [],
+          "no_rule_reason": "Controller, joint-controller and processor roles are allocated by legal analysis and contract; no engineering rule determines them.",
           "verification": "Legal review of role allocation for each new product or integration; check consistency with contracts",
           "evidence": "Role register entry with reviewer sign-off"
         },
@@ -208,13 +213,17 @@
       "engineering_controls": [
         {
           "control": "Purpose registry supports 'recognised legitimate interest' as a distinct basis with the Annex 1 condition cited and necessity rationale recorded",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "Counsel confirms the Annex 1 condition is met; balancing assessments retained for ordinary legitimate interests",
           "evidence": "Purpose registry entries with condition references"
         },
         {
           "control": "Keep EU and UK basis decisions separate where both regimes apply (the recognised basis has no EU equivalent)",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "Registry check flags UK-only bases used for EU-scoped processing",
           "evidence": "Registry validation output"
         }
@@ -288,7 +297,9 @@
       "engineering_controls": [
         {
           "control": "Design review for dark patterns and unexpected processing (pre-ticked boxes, asymmetric choices, hidden sharing)",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "UX review checklist completed for flows that collect data or obtain choices",
           "evidence": "Review record with screenshots"
         }
@@ -497,6 +508,7 @@
         {
           "control": "Evidence store linking each principle and requirement to controls, owners, test results and review dates (this pack can seed it)",
           "rules": [],
+          "no_rule_reason": "Maintaining an accountability evidence store that links principles to controls and owners is a governance documentation duty; individual controls carry their own rule links.",
           "verification": "Quarterly check that evidence is current; stale evidence flagged",
           "evidence": "Control-evidence matrix with dates"
         },
@@ -547,7 +559,9 @@
         },
         {
           "control": "Just-in-time notices at collection points; indirect-source workflow that triggers notification within the Art. 14(3) time limits",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "UI tests confirm notice links at each collection form; scheduler test for indirect-collection notices",
           "evidence": "UI test results and notification job logs"
         }
@@ -582,13 +596,18 @@
       "engineering_controls": [
         {
           "control": "Request workflow with a 'clock paused' state that records why clarification was requested and when it arrived; deadline recalculated automatically",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-041"
+          ],
           "verification": "Workflow tests for pause/resume; audit that pauses are justified",
           "evidence": "Request log with pause events"
         },
         {
           "control": "Search-scope record documenting which systems were searched and why others were reasonably excluded, backed by the per-subject inventory",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-041",
+            "ENG-SEC-043"
+          ],
           "verification": "Sample responses have a scope record",
           "evidence": "Search-scope records"
         }
@@ -884,13 +903,16 @@
       "engineering_controls": [
         {
           "control": "Decision inventory with the UK safeguard set implemented per decision: notice of the decision, representation channel, human review and contest path",
-          "rules": [],
+          "rules": [
+            "ENG-DP-018"
+          ],
           "verification": "End-to-end test of each safeguard; legal review of special-category involvement",
           "evidence": "Safeguard test results"
         },
         {
           "control": "Do not reuse a UK design for EU users without checking EU Art. 22 conditions (necessity for contract, law or explicit consent)",
           "rules": [],
+          "no_rule_reason": "Checking whether an EU Art. 22(2) condition applies before reusing a UK design is a legal comparison; the resulting safeguards are covered by ENG-DP-018.",
           "verification": "Jurisdiction flag on each automated decision",
           "evidence": "Decision inventory"
         }
@@ -908,7 +930,7 @@
       ],
       "interpretation_risk": "high",
       "legal_review_required": true,
-      "status_note": "Inserted or substantially amended by the Data (Use and Access) Act 2025, which commences in stages by regulations. The commencement date could not be verified (legislation.gov.uk unavailable at authoring time); confirm before treating as in force."
+      "status_note": "Inserted or substantially amended by s.80 of the Data (Use and Access) Act 2025. DSIT reports most Part 5 data-protection provisions commenced on 5 Feb 2026 (SI 2026/82), but provision-level commencement of s.80 could not be confirmed because legislation.gov.uk returned 503 on 2027-01-02; confirm before treating as in force."
     },
     {
       "id": "UKGDPR-07",
@@ -992,7 +1014,10 @@
         },
         {
           "control": "Art. 9(2) condition and any DPA 2018 Schedule 1 condition and appropriate policy document recorded per purpose before launch; DPIA screening triggered automatically",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043",
+            "ENG-SEC-044"
+          ],
           "verification": "Legal sign-off present for each sensitive purpose",
           "evidence": "Legal sign-off and DPIA link"
         }
@@ -1027,7 +1052,9 @@
       "engineering_controls": [
         {
           "control": "Per-jurisdiction age threshold configuration including a UK value confirmed by counsel",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Configuration test for UK threshold",
           "evidence": "Configuration record"
         }
@@ -1081,7 +1108,9 @@
         },
         {
           "control": "'Likely to be accessed by children' assessment and, where positive, age-appropriate design review covering the higher protection matters",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Design review record per release for child-accessible services",
           "evidence": "Children's design review"
         }
@@ -1127,6 +1156,7 @@
         {
           "control": "Exemption analysis documented if relying on Art. 30(5) (headcount, occasional nature, risk, special categories)",
           "rules": [],
+          "no_rule_reason": "Analysing whether the Art. 30(5) record-keeping exemption applies (headcount, occasional processing, risk) is a legal assessment, not an engineering control.",
           "verification": "Annual re-check of headcount and processing nature",
           "evidence": "Exemption memo"
         }
@@ -1160,13 +1190,17 @@
       "engineering_controls": [
         {
           "control": "DPIA screening questionnaire in the change process that scores EDPB-style high-risk criteria and the national list",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Screening completed for each change touching personal data; high scores block release until DPIA is signed",
           "evidence": "Screening records and release gate logs"
         },
         {
           "control": "DPIA template linking risks to controls in this pack and residual-risk acceptance by an accountable owner",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "DPIA reviewed by DPO/counsel; re-review on material change",
           "evidence": "Signed DPIA"
         }
@@ -1200,7 +1234,9 @@
       "engineering_controls": [
         {
           "control": "DPIA outcome gate: high residual risk triggers consultation workflow and blocks launch",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Release pipeline checks DPIA residual-risk field",
           "evidence": "Consultation record and authority response"
         }
@@ -1300,19 +1336,25 @@
         },
         {
           "control": "Severity triage rubric (data categories, volume, identifiability, likely consequences) deciding notify/no-notify and high-risk",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Sample triage decisions reviewed by DPO/counsel",
           "evidence": "Triage records"
         },
         {
           "control": "72-hour clock started at awareness with escalation timers; notification template with Art. 33(3) content",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Clock visible in incident tooling; drill shows template completion within 72h",
           "evidence": "Incident timeline"
         },
         {
           "control": "Breach register and evidence log for all breaches, including non-notified ones",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Register reviewed quarterly",
           "evidence": "Breach register"
         }
@@ -1392,13 +1434,16 @@
       "engineering_controls": [
         {
           "control": "Transfer register with separate UK mechanism field (adequacy regulation, IDTA, Addendum, UK BCR, exception)",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "Reconcile with processor locations and cloud regions",
           "evidence": "Transfer register"
         },
         {
           "control": "UK transfer risk assessment recorded against the 'not materially lower' test",
           "rules": [],
+          "no_rule_reason": "A UK transfer risk assessment against the data protection test is a legal judgement; the transfer register it relies on is covered by ENG-SEC-043.",
           "verification": "Counsel review per transfer",
           "evidence": "TRA documents and signed IDTA/Addendum"
         },
@@ -1425,7 +1470,7 @@
       ],
       "interpretation_risk": "high",
       "legal_review_required": true,
-      "status_note": "Inserted or substantially amended by the Data (Use and Access) Act 2025, which commences in stages by regulations. The commencement date could not be verified (legislation.gov.uk unavailable at authoring time); confirm before treating as in force."
+      "status_note": "Inserted or substantially amended by s.85 and Schedule 7 of the Data (Use and Access) Act 2025. DSIT reports most Part 5 data-protection provisions commenced on 5 Feb 2026 (SI 2026/82), but provision-level commencement of s.85 and Schedule 7 could not be confirmed because legislation.gov.uk returned 503 on 2027-01-02; confirm before treating as in force."
     },
     {
       "id": "UKGDPR-28-3",
@@ -1444,7 +1489,9 @@
       "engineering_controls": [
         {
           "control": "Vendor onboarding gate: no production data flow to a vendor until the DPA is signed and the vendor is in the processor register",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Egress/integration inventory reconciled with processor register",
           "evidence": "Processor register and signed DPAs"
         },
@@ -1489,12 +1536,16 @@
         {
           "control": "Applicability assessment documented (core activities, large scale, monitoring, sensitive data, national law)",
           "rules": [],
+          "no_rule_reason": "Whether a DPO must be designated (core activities, large scale, regular and systematic monitoring) is a legal and organisational assessment.",
           "verification": "Re-assess on new products",
           "evidence": "DPO applicability memo"
         },
         {
           "control": "DPO involvement hooks: DPIA and breach workflows require DPO consultation step",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044",
+            "ENG-SEC-047"
+          ],
           "verification": "Workflow audit shows DPO consulted",
           "evidence": "Workflow logs"
         }
@@ -1529,6 +1580,7 @@
         {
           "control": "Separate UK representative appointment recorded and published in the notice",
           "rules": [],
+          "no_rule_reason": "Appointing an Art. 27 representative and publishing their details is a legal appointment; no engineering rule applies beyond publishing notice content.",
           "verification": "Notice check",
           "evidence": "Appointment letter"
         }
@@ -1605,7 +1657,9 @@
       "engineering_controls": [
         {
           "control": "Complaint intake across channels (form, email, staff) routed to a tracked queue with 30-day acknowledgement timer and outcome record",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-041"
+          ],
           "verification": "SLA dashboard; sample complaints for acknowledgement and outcome",
           "evidence": "Complaint log"
         }
@@ -1623,7 +1677,7 @@
       ],
       "interpretation_risk": "low",
       "legal_review_required": true,
-      "status_note": "Inserted or substantially amended by the Data (Use and Access) Act 2025, which commences in stages by regulations. The commencement date could not be verified (legislation.gov.uk unavailable at authoring time); confirm before treating as in force."
+      "status_note": "Inserted by s.103 of the Data (Use and Access) Act 2025. The DSIT commencement page (updated 18 Dec 2026, read 2027-01-02) excludes s.103 from the commenced stages and lists no commencement regulation for it; treat as not yet in force. legislation.gov.uk returned 503, so this could not be cross-checked; confirm before relying on it."
     }
   ]
 }

@@ -162,6 +162,7 @@ Computational methods report, assumptions, numerical verification evidence (conv
 - `research-methodology` - study design, validity and reporting.
 - `performance-engineering` - profiling and optimisation.
 - `release-engineering` - deterministic builds and artefact management.
+- `julia-engineering` - Julia implementation specifics: type stability, performance measurement, Pkg environments and reproducible Julia results.
 
 ## Reference files
 - [Verification, validation and reproducible computational research](references/verification-validation-reproducibility.md) - V&V plan template, validation metrics, uncertainty quantification steps, reproducibility package and review checklist.

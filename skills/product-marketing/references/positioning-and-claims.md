@@ -96,3 +96,13 @@ Analysis: code reasons into a consistent taxonomy (product fit, price and value,
 - Believability: "What would you need to see to believe this?" reveals needed proof.
 - Compare variants monadically (each respondent sees one) to avoid order effects; use `market-research` for sample design and `statistical-analysis` for differences.
 - Live tests (landing pages, ads) measure behaviour but are confounded by audience and placement; keep the audience constant across variants.
+
+## 8. Developer audience positioning and launch
+
+When the buyer or user is a developer (APIs, SDKs, plug-ins), positioning must survive technical scrutiny. Ecosystem programme design is in `partnerships-alliances` ([developer-ecosystem-programme.md](../../partnerships-alliances/references/developer-ecosystem-programme.md)).
+
+- **Lead with the job and the proof:** what a developer can build, how fast, and a runnable example; avoid adjectives such as "easy" or "powerful" unless backed by a measured time to first successful call.
+- **Claims developers check:** performance, limits, pricing, supported languages and compatibility claims must match the documentation and be tested; treat them as claims in the substantiation matrix (section 3).
+- **Launch package:** quick start tested on a clean machine, reference documentation, sample applications, changelog and migration notes, pricing and rate limits, support routes, and known limitations stated plainly.
+- **Channels:** documentation and search, technical blog posts with working code, community forums, conference talks and partner integrations; paid social rarely convinces developers on its own.
+- **Measure** stage conversion (sign-up to first successful call to production) rather than sign-ups, page views or stars, which are vanity metrics on their own.

@@ -6,10 +6,10 @@ Two local-quality topics that the core skill only touches: writing shell scripts
 
 ### When shell is the wrong tool
 - **Should:** Keep shell for short glue: launching programs, moving files, thin wrappers. Move to a general-purpose language when a script grows past roughly a hundred lines, needs data structures beyond arrays, parses structured data (JSON, CSV with quoting), or has control flow a reviewer cannot follow at a glance.
-- **Should:** Decide the dialect up front. Declare it in the shebang (`#!/bin/sh` for POSIX, `#!/usr/bin/env bash` for bash) and do not use bash features (`[[ ]]`, arrays, `pipefail`; `local` is also outside POSIX) under a POSIX shebang.
+- **Should:** Decide the dialect up front. Declare it in the shebang (`#!/bin/sh` for POSIX, `#!/usr/bin/env bash` for bash) and do not use bash features (`[[ ]]`, arrays; `local` is also outside POSIX) under a POSIX shebang. `set -o pipefail` is in POSIX.1-2024, but older `/bin/sh` implementations may lack it, so check your target shells before relying on it.
 
 ### Strict mode and its limits
-`set -euo pipefail` (bash) helps but is not a safety net:
+`set -euo pipefail` (bash, and POSIX.1-2024 shells) helps but is not a safety net:
 - `-e` (errexit) is suppressed for a command tested by `if`, `while`, `until`, `!`, or on the left of `&&`/`||`, and for any command in a function called from one of those contexts. A failing call inside `if myfunc; then` does not stop the function.
 - Without `pipefail` (off by default) a pipeline's status is its last command's status, so `curl ... | tee out` hides a failed download.
 - `-u` treats unset variables as errors; use `${VAR:-default}` deliberately where absence is legal.

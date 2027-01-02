@@ -143,6 +143,7 @@ Manufacturing readiness assessment; process selection rationale; DFM/DFA finding
 
 ## Reference files
 - [Capability, PFMEA and FAI](references/capability-pfmea-fai.md) - worked Cp/Cpk/Ppk numbers with confidence bounds and ppm, takt/OEE/RTY examples, PFMEA and control-plan templates, first-article inspection procedure and process selection table.
+- [Design for additive manufacturing](references/design-for-additive-manufacturing.md) - process comparison, test coupons, holes, fasteners and inserts, orientation rules, mesh checks and safe handover to the printer.
 
 ## Agent conduct and safety
 - Never present an AI-generated design or calculation as approved professional engineering work.

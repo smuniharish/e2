@@ -58,18 +58,7 @@ Serve models so that predictions arrive within latency budgets, at sustainable c
 14. **Observe in production.** Per-version latency percentiles, queue time, batch size distribution, accelerator utilisation and memory, error rates, input and output distribution drift, and cache hit rate.
 
 ## Decision guidance
-| Decision | Choose A when | Choose B when |
-|---|---|---|
-| Batch vs online | Predictions can be precomputed for known entities; freshness of hours is acceptable | Inputs are only known at request time or freshness must be seconds |
-| CPU vs GPU | Small models, low QPS, strict cost, simple ops | Large models, high QPS, batchable workloads; verify utilisation is high enough to pay for the GPU |
-| Dynamic batching on vs off | Throughput-bound, many concurrent requests | Very low QPS or strict per-request latency where waiting dominates |
-| ONNX Runtime vs native PyTorch | Portability, CPU or edge targets, supported operator set | Custom ops, rapid iteration, or features not exported cleanly |
-| Weight-only int8/4-bit | Memory-bound (LLM decode, large models), need more concurrency | Accuracy margin is thin or kernels for the hardware are missing |
-| Weight + activation int8 (static PTQ) | CPU or edge with int8 acceleration, representative calibration data available | Activations have outliers that break accuracy; consider QAT |
-| Quantisation-aware training | PTQ loses too much accuracy and retraining is affordable | No training pipeline or data access |
-| Distillation | Need large latency reductions and can afford training a student | Small speedup needed; try compression first |
-| Speculative decoding | Decode-bound, low to moderate batch, good draft acceptance | High-batch throughput serving where the GPU is already saturated |
-| Longer context | Task needs it and memory supports target concurrency | Retrieval or summarisation can shrink prompts more cheaply |
+Trade-offs for batch versus online, CPU versus GPU, dynamic batching, ONNX Runtime versus native PyTorch, quantisation variants, quantisation-aware training, distillation, speculative decoding and longer context are tabulated in [serving decisions](references/serving-decisions.md).
 
 Rules of thumb (validate locally):
 - If p99 is far above p50 at moderate load, investigate queueing and batching delay before model speed.
@@ -83,29 +72,7 @@ Rules of thumb (validate locally):
 - **Consider:** Choose batch, online or edge serving from freshness and latency requirements, and monitor for training-serving skew and data distribution shift after deployment.
 
 ## Implementation patterns
-Latency and throughput measurement around a model call (warm up, synchronise the device, report percentiles):
-```python
-import time, numpy as np, torch
-
-@torch.inference_mode()
-def bench(model, make_batch, n_warmup=20, n_iter=200, device="cuda"):
-    model.eval()
-    for _ in range(n_warmup):
-        model(make_batch())
-    if device == "cuda":
-        torch.cuda.synchronize()
-    times = []
-    for _ in range(n_iter):
-        x = make_batch()
-        t0 = time.perf_counter()
-        model(x)
-        if device == "cuda":
-            torch.cuda.synchronize()   # otherwise you time the kernel launch, not the work
-        times.append((time.perf_counter() - t0) * 1000)
-    p50, p95, p99 = np.percentile(times, [50, 95, 99])
-    return {"p50_ms": p50, "p95_ms": p95, "p99_ms": p99}
-```
-This measures model time only; also load-test the full service with an open-loop generator so queueing and coordinated omission are captured.
+Measure model latency after warm-up with device synchronisation and percentiles; a runnable harness is in [export and compression](references/model-export-compression.md#latency-verification-after-optimisation). This measures model time only; also load-test the full service with an open-loop generator so queueing and coordinated omission are captured.
 
 Export with `torch.export` or ONNX and prove parity on golden inputs before benchmarking ([export and compression](references/model-export-compression.md)). 4-bit loading, assisted generation, KV-cache sizing, cost per 1k requests and autoscaling: [LLM inference capacity](references/llm-inference-capacity.md).
 
@@ -170,6 +137,7 @@ LLM-specific TTFT and inter-token latency diagnosis is in [LLM inference capacit
 - [LLM inference capacity](references/llm-inference-capacity.md): memory, bandwidth and throughput worksheets, batching and caching strategies, and LLM serving metrics.
 - [Model export and compression](references/model-export-compression.md): torch.export and ONNX export with dynamic shapes, runtime parity tests, quantisation, pruning and distillation procedures with accuracy gates.
 - [Inference optimisation](references/inference-optimization.md): quantisation formats, speculative decoding, parallelism and a measurement method.
+- [Serving decisions](references/serving-decisions.md): option-by-option trade-offs for serving mode, hardware, batching, runtime and compression choices.
 - [Inference engine selection](references/inference-engine-selection.md): vLLM, SGLang, TGI, TensorRT-LLM with Triton, llama.cpp, ONNX Runtime GenAI and Ollama compared, with selection criteria and an engine benchmark method.
 
 ## Agent conduct and safety

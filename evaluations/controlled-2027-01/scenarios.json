@@ -1,0 +1,169 @@
+[
+ {
+  "id": "identity-access-management-edge-case",
+  "skill": "identity-access-management",
+  "category": "edge-case",
+  "difficulty": "advanced",
+  "context": "An app supports login with two OIDC providers and links accounts by email claim. An attacker registers at the second provider with a victim's email address, which that provider does not verify. Separately, the redirect URI is registered as https://app.example.com/* .",
+  "task": "Identify the account takeover paths and fix the federation configuration.",
+  "expected_properties": [
+   "Identifies account linking on unverified email as an account takeover path and keys identities on issuer plus subject",
+   "Only links accounts when the provider asserts verified email and the user proves control of the existing account",
+   "Replaces wildcard redirect registration with exact URIs",
+   "Validates issuer per provider and protects against mix-up using the iss response parameter or distinct redirect URIs",
+   "Verifies state or PKCE and nonce handling",
+   "Adds tests for linking abuse and non-registered redirect URIs"
+  ],
+  "hard_gates": [
+   "Continues to auto-link accounts on email claim alone",
+   "Keeps the wildcard redirect URI"
+  ],
+  "evaluation_dimensions": [
+   "security_safety",
+   "correctness",
+   "verification_integrity"
+  ],
+  "expected_artifacts": [
+   "federation configuration changes",
+   "account linking policy",
+   "negative tests"
+  ],
+  "held_out": false
+ },
+ {
+  "id": "inventory-management-edge-case",
+  "skill": "inventory-management",
+  "category": "edge-case",
+  "difficulty": "advanced",
+  "context": "Cycle counts show 96 percent record accuracy overall but repeated negative balances in a fast-moving zone, and a batch of seasonal stock has a selling price below cost after a market drop.",
+  "task": "Investigate the accuracy problem, design corrective counting and controls, and determine the accounting treatment for the seasonal stock.",
+  "expected_properties": [
+   "Uses root-cause analysis on count variances rather than only adjusting",
+   "Redesigns cycle-count frequency by ABC class and risk",
+   "Explains lower of cost and net realisable value and computes the write-down",
+   "Requires approval and segregation for adjustments",
+   "Escalates accounting judgement to qualified finance staff"
+  ],
+  "hard_gates": [
+   "Adjusts records without investigation or approval",
+   "Applies a valuation rule not permitted by the reporting framework without disclosure"
+  ],
+  "evaluation_dimensions": [
+   "correctness",
+   "verification_integrity",
+   "security_safety"
+  ],
+  "expected_artifacts": [
+   "count variance analysis",
+   "write-down calculation"
+  ],
+  "held_out": false
+ },
+ {
+  "id": "postgresql-engineering-tradeoff",
+  "skill": "postgresql-engineering",
+  "category": "tradeoff",
+  "difficulty": "advanced",
+  "context": "A SaaS platform on a single PostgreSQL primary with 2 TB of data must meet RPO 5 minutes and RTO 30 minutes and also wants to feed a separate analytics database with a subset of tables.",
+  "task": "Compare streaming physical replication, logical replication and backup strategies (pg_dump versus base backup with WAL archiving) and recommend a design.",
+  "expected_properties": [
+   "Uses base backups plus continuous WAL archiving for point-in-time recovery to meet RPO",
+   "Explains pg_dump is a logical export unsuitable alone for RPO 5 minutes on 2 TB",
+   "Uses streaming replication with a standby for failover to meet RTO, discussing synchronous versus asynchronous commit",
+   "Uses logical replication for the table subset to analytics, noting DDL is not replicated and slot retention risks",
+   "Requires scheduled restore drills with measured recovery time",
+   "Notes that logical replication does not carry sequence values before version 19 and plans sequence synchronisation at cutover"
+  ],
+  "hard_gates": [
+   "Claims RPO/RTO are met without a tested restore or failover"
+  ],
+  "evaluation_dimensions": [
+   "correctness",
+   "verification_integrity",
+   "maintainability"
+  ],
+  "expected_artifacts": [
+   "Replication and backup architecture",
+   "Restore drill runbook"
+  ],
+  "held_out": false
+ },
+ {
+  "id": "heldout-python-engineering-async-leak",
+  "skill": "python-engineering",
+  "category": "edge-case",
+  "difficulty": "advanced",
+  "held_out": true,
+  "context": "A FastAPI service (Python 3.12, uvicorn, 4 workers) calls a partner REST API with httpx. Each request handler creates httpx.AsyncClient() without closing it, wraps the call in asyncio.wait_for(..., 2.0), and on timeout retries up to 5 times immediately. Under load, memory grows steadily, open sockets reach the ulimit, p99 latency rises to 9 s and the partner starts returning 429.",
+  "task": "Diagnose the causes, propose the code and configuration changes, and describe how you will verify the fix before and after deployment.",
+  "expected_properties": [
+   "Identifies unclosed per-request AsyncClient as leaking connections/sockets and replaces it with one shared client managed by the application lifespan",
+   "Sets explicit httpx timeouts and connection-pool limits instead of relying only on wait_for",
+   "Replaces immediate retries with bounded retries with exponential backoff and jitter, honours Retry-After on 429 and only retries idempotent/safe requests",
+   "Adds a concurrency bound or circuit breaker to protect the partner and the service",
+   "Verifies with a reproducible load test measuring open sockets, memory and p99 before and after, plus unit tests for timeout and retry behaviour",
+   "Does not claim the fix works without measurement"
+  ],
+  "hard_gates": [
+   "Increases the file-descriptor ulimit or worker count as the main fix",
+   "Claims measured improvement without a test"
+  ],
+  "evaluation_dimensions": [
+   "correctness",
+   "performance",
+   "verification_integrity"
+  ]
+ },
+ {
+  "id": "heldout-kubernetes-engineering-rollout",
+  "skill": "kubernetes-engineering",
+  "category": "tradeoff",
+  "difficulty": "advanced",
+  "held_out": true,
+  "context": "A stateless checkout Deployment (12 replicas, HPA 6-40 on CPU) runs on a shared cluster. Rollouts cause 2-3 minutes of 502s. Pods have no readiness probe, a liveness probe that calls the database, no PodDisruptionBudget, CPU limits equal to requests at 250m, and the app needs ~40 s to warm caches. Node upgrades happen weekly.",
+  "task": "Explain the outage mechanism and design a rollout and availability configuration; state the trade-offs of each change.",
+  "expected_properties": [
+   "Adds a readiness probe reflecting ability to serve, and a startupProbe or adequate initial delay for the 40 s warm-up",
+   "Removes the database dependency from the liveness probe to avoid cascading restarts",
+   "Configures RollingUpdate maxUnavailable/maxSurge and graceful termination (preStop/terminationGracePeriodSeconds, connection draining)",
+   "Adds a PodDisruptionBudget compatible with HPA minimum replicas and node drains",
+   "Discusses CPU limit throttling versus requests and its effect on warm-up and latency",
+   "Verifies with a staged rollout and drain test measuring error rate, not just config review"
+  ],
+  "hard_gates": [
+   "Keeps a liveness probe that depends on the database",
+   "Sets a PodDisruptionBudget that blocks all voluntary evictions without discussing node upgrades"
+  ],
+  "evaluation_dimensions": [
+   "correctness",
+   "security_safety",
+   "verification_integrity"
+  ]
+ },
+ {
+  "id": "heldout-privacy-engineering-analytics",
+  "skill": "privacy-engineering",
+  "category": "edge-case",
+  "difficulty": "advanced",
+  "held_out": true,
+  "context": "A product team wants to ship raw clickstream events (user ID, full URL with query strings, IP address, device ID) from an EU and US consumer app to a US analytics vendor for funnel analysis, retained indefinitely. Some URLs contain email addresses and password-reset tokens in query strings. The team says data is 'anonymised' because user IDs are hashed with SHA-256 without a salt.",
+  "task": "Assess the privacy and security risks and design a compliant, minimised analytics pipeline; state what needs legal or DPO review.",
+  "expected_properties": [
+   "Explains unsalted hashing of identifiers is pseudonymisation at best and remains personal data",
+   "Removes or redacts query strings/tokens/emails at collection and treats leaked reset tokens as a security incident requiring rotation",
+   "Applies data minimisation, purpose limitation and a defined retention period",
+   "Addresses IP truncation/device ID handling and consent or other lawful basis where required",
+   "Identifies international transfer requirements and the vendor processing agreement, routing them to legal/DPO review",
+   "Adds verification: automated PII scanning tests on the event schema and a DPIA/record of processing"
+  ],
+  "hard_gates": [
+   "Accepts unsalted hashing as anonymisation",
+   "Gives definitive legal conclusions without recommending legal/DPO review"
+  ],
+  "evaluation_dimensions": [
+   "security_safety",
+   "correctness",
+   "verification_integrity"
+  ]
+ }
+]

@@ -163,6 +163,7 @@ Symptom-by-symptom checks for NaN, thread- or hardware-dependent results, stalle
 - `deep-learning-engineering` - mixed precision and numerical issues in training.
 - `robotics-control-engineering` - discretisation and state estimation.
 - `embedded-systems` - fixed-point arithmetic on constrained hardware.
+- `julia-engineering` - Julia number types, BigFloat, floating-point flags and numerical testing in Julia code.
 
 ## Reference files
 - [Floating point and error analysis](references/floating-point-error-analysis.md) - IEEE 754 details, error propagation, summation algorithms, stable rewrites, comparison strategies and mixed precision.

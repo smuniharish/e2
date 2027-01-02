@@ -357,6 +357,63 @@ fn target_exporter_copies_to_each_documented_discovery_path() {
 }
 
 #[test]
+fn exporter_bundles_shared_files_so_copied_links_resolve() {
+    let tmp = TempDir::new();
+    let output = e2(&[
+        "export",
+        "--destination",
+        tmp.arg(),
+        "--skills",
+        "python-engineering",
+        "engineering-foundations",
+    ]);
+    assert_success(&output);
+    assert!(
+        tmp.path()
+            .join("_e2/principles/engineering-rules.json")
+            .is_file()
+    );
+    let link = Regex::new(r"\]\(([^)\s]+)\)").unwrap();
+    let mut checked = 0;
+    for name in ["python-engineering", "engineering-foundations", "_e2"] {
+        for file in walkdir(&tmp.path().join(name)) {
+            if file.extension().is_none_or(|e| e != "md") {
+                continue;
+            }
+            let text = fs::read_to_string(&file).unwrap();
+            for capture in link.captures_iter(&text) {
+                let target = capture[1].split('#').next().unwrap();
+                if target.is_empty() || target.contains("://") || target.starts_with("mailto:") {
+                    continue;
+                }
+                checked += 1;
+                assert!(
+                    file.parent().unwrap().join(target).exists(),
+                    "{} -> {target}",
+                    file.display()
+                );
+            }
+        }
+    }
+    assert!(checked > 0);
+    let readme = fs::read_to_string(tmp.path().join("_e2/compliance/README.md")).unwrap();
+    assert!(readme.contains("https://github.com/smuniharish/e2/blob/main/"));
+}
+
+fn walkdir(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    for entry in fs::read_dir(dir).unwrap().flatten() {
+        let path = entry.path();
+        if path.is_dir() {
+            files.extend(walkdir(&path));
+        } else {
+            files.push(path);
+        }
+    }
+    files
+}
+
+#[test]
 fn agent_operating_protocol_and_vendor_entrypoints_exist() {
     let protocol = read("AGENT_OPERATING_PROTOCOL.md").to_lowercase();
     for phrase in [
@@ -891,6 +948,23 @@ fn knowledge_registries_pass_and_reject_invalid_data() {
     });
     assert!(
         out.contains("a regulation must be classified as legally-binding"),
+        "{out}"
+    );
+
+    let out = validate_mutated("compliance", |dir| {
+        write_json(&dir.join("compliance/packs/gdpr.json"), |d| {
+            let control = d["requirements"]
+                .as_array_mut()
+                .unwrap()
+                .iter_mut()
+                .flat_map(|r| r["engineering_controls"].as_array_mut().unwrap())
+                .find(|c| c.get("no_rule_reason").is_none())
+                .unwrap();
+            control["rules"] = json!([]);
+        });
+    });
+    assert!(
+        out.contains("each engineering control needs non-empty rules or a no_rule_reason"),
         "{out}"
     );
 

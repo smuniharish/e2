@@ -27,12 +27,14 @@
         {
           "control": "Produce a system description with boundaries, subservice organisations and complementary user entity controls",
           "rules": [],
+          "no_rule_reason": "The SOC 2 system description and subservice-organisation boundaries are audit-scoping documents prepared by management.",
           "verification": "Walk-through with service auditor",
           "evidence": "System description draft, CUEC list"
         },
         {
           "control": "Map each control to criteria and owners in a control matrix",
           "rules": [],
+          "no_rule_reason": "The control-to-criteria matrix is an audit documentation artefact; each control carries its own rule links.",
           "verification": "Gap assessment",
           "evidence": "Control matrix"
         }
@@ -65,6 +67,7 @@
         {
           "control": "Maintain a risk register reviewed at least annually and on significant change",
           "rules": [],
+          "no_rule_reason": "An entity-level risk register reviewed annually is a governance risk-management activity.",
           "verification": "Inspect review dates and risk treatment decisions",
           "evidence": "Risk register, review minutes"
         }
@@ -197,6 +200,7 @@
         {
           "control": "Emergency change path with retrospective approval",
           "rules": [],
+          "no_rule_reason": "An emergency change path with retrospective approval is a change-management procedure; the standard path is covered by ENG-SEC-025.",
           "verification": "Sample emergency changes",
           "evidence": "Change records"
         }
@@ -229,7 +233,9 @@
       "engineering_controls": [
         {
           "control": "Vendor inventory with risk tiering and periodic review of vendor assurance reports",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Inspect reviews for critical vendors",
           "evidence": "Vendor register, reviewed SOC reports"
         }

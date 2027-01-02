@@ -81,48 +81,64 @@
     {
       "area": "programming-languages",
       "technology": "Swift",
-      "decision": "deferred",
+      "decision": "specialist-skill",
       "priority": "P2",
       "e2_skills": [
+        "swift-engineering",
         "mobile-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Reviewed 2027-01: Swift use in E2's audience is predominantly Apple-platform apps routed through mobile-engineering; server-side Swift demand is not evidenced. A dedicated skill would need ARC, Swift concurrency and strict data-race checking depth that requires separate authoring and review; revisit if a Swift-specific capability gap is reported."
+      "e2_references": [
+        "skills/swift-engineering/references/concurrency-migration.md",
+        "skills/swift-engineering/references/objc-interop-migration.md",
+        "skills/swift-engineering/references/packages-testing-server.md"
+      ],
+      "rationale": "Resolved 2027-01: swift-engineering covers Swift language, concurrency and strict data-race checking, server-side Swift and Objective-C interoperability; mobile-engineering remains the owner of Apple-platform concerns."
     },
     {
       "area": "programming-languages",
       "technology": "Ruby",
-      "decision": "deferred",
+      "decision": "specialist-skill",
       "priority": "P3",
       "e2_skills": [
+        "ruby-engineering",
         "backend-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Reviewed 2027-01: no distinct gap beyond backend-engineering, secure-code-review and database skills for current users; a Rails reference (ActiveRecord query shape, migrations, background jobs) is the likely first step if demand is demonstrated, not a standalone language skill."
+      "e2_references": [
+        "skills/ruby-engineering/references/rails-security-data-delivery.md",
+        "skills/ruby-engineering/references/runtime-concurrency-performance.md"
+      ],
+      "rationale": "Resolved 2027-01: ruby-engineering covers the Ruby runtime, concurrency, performance and Rails security, data and delivery."
     },
     {
       "area": "programming-languages",
       "technology": "PHP",
-      "decision": "deferred",
+      "decision": "specialist-skill",
       "priority": "P3",
       "e2_skills": [
-        "backend-engineering",
+        "php-engineering",
         "web-application-security"
       ],
-      "e2_references": [],
-      "rationale": "Reviewed 2027-01: generic backend and web-application-security guidance covers the main risks (injection, session handling, deserialization); runtime- and framework-specific guidance (PHP-FPM, Laravel, Symfony) deferred until demand is evidenced."
+      "e2_references": [
+        "skills/php-engineering/references/composer-tooling-frameworks.md",
+        "skills/php-engineering/references/language-runtime-security.md"
+      ],
+      "rationale": "Resolved 2027-01: php-engineering covers the language, runtime (including PHP-FPM), security, Composer tooling and frameworks."
     },
     {
       "area": "programming-languages",
       "technology": "Scala",
-      "decision": "deferred",
+      "decision": "specialist-skill",
       "priority": "P3",
       "e2_skills": [
+        "scala-engineering",
         "java-engineering",
         "spark-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Reviewed 2027-01: JVM runtime, GC and build guidance is in java-engineering and the dominant Scala workload (Spark) is in spark-engineering; a standalone Scala skill or reference would mostly duplicate them. Revisit for effect-system (Cats Effect, ZIO) or Akka/Pekko demand."
+      "e2_references": [
+        "skills/scala-engineering/references/build-effects-testing.md",
+        "skills/scala-engineering/references/scala3-migration-compat.md"
+      ],
+      "rationale": "Resolved 2027-01: scala-engineering covers Scala 3 migration and compatibility, builds, effect systems and testing; JVM runtime stays in java-engineering and Spark jobs in spark-engineering."
     },
     {
       "area": "cloud-platforms",
@@ -570,26 +586,47 @@
     {
       "area": "programming-languages",
       "technology": "Hardware description languages (Verilog, SystemVerilog, VHDL, Chisel, Bluespec)",
-      "decision": "deferred",
+      "decision": "specialist-skill",
       "priority": "P2",
       "e2_skills": [
+        "hardware-description-engineering",
         "hardware-engineering"
       ],
-      "e2_references": [],
-      "rationale": "Profiled in the language registry only. RTL design, simulation, synthesis, timing closure and formal equivalence form a distinct practice that hardware-engineering touches but does not cover at language level; a specialist skill needs HDL-practitioner review and evaluation scenarios before it is credible."
+      "e2_references": [
+        "skills/hardware-description-engineering/references/flows-equivalence-ip-management.md",
+        "skills/hardware-description-engineering/references/rtl-design-cdc-synthesis.md",
+        "skills/hardware-description-engineering/references/verification-simulation-formal.md"
+      ],
+      "rationale": "Resolved 2027-01: hardware-description-engineering covers RTL design, simulation, CDC, formal verification, synthesis and timing. Chisel and Bluespec are covered only as notes. The skill has AI review only; HDL-practitioner review is still recommended (GAP-045)."
     },
     {
       "area": "programming-languages",
       "technology": "Long-tail general-purpose languages (Objective-C, Perl, Lua, Dart, Elixir, Erlang, Haskell, OCaml, Zig, Nim, Crystal, D, Julia) and shells (zsh, fish, AWK, Tcl)",
-      "decision": "deferred",
+      "decision": "specialist-skill",
       "priority": "P3",
       "e2_skills": [
-        "engineering-foundations"
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "haskell-engineering",
+        "julia-engineering",
+        "swift-engineering",
+        "shell-scripting-engineering",
+        "c-cpp-engineering"
       ],
       "e2_references": [
+        "skills/haskell-engineering/references/laziness-concurrency-profiling.md",
+        "skills/haskell-engineering/references/ocaml-for-functional-practitioners.md",
+        "skills/haskell-engineering/references/packaging-testing-security.md",
+        "skills/shell-scripting-engineering/references/bash-posix-portability.md",
+        "skills/shell-scripting-engineering/references/other-scripting-languages.md",
+        "skills/shell-scripting-engineering/references/powershell-engineering.md",
+        "skills/swift-engineering/references/concurrency-migration.md",
+        "skills/swift-engineering/references/objc-interop-migration.md",
+        "skills/swift-engineering/references/packages-testing-server.md",
+        "skills/c-cpp-engineering/references/c-abi-systems-languages.md",
         "languages/README.md"
       ],
-      "rationale": "Each has a baseline profile and toolchain record but no specialist skill. Specialist depth will be added where adoption, risk or user demand justify it and evaluation scenarios can be written; until then guidance is explicitly baseline."
+      "rationale": "Resolved 2027-01: specialist skills now cover Dart, Elixir/Erlang, Haskell, Julia and shells (Bash, POSIX sh, PowerShell). References cover OCaml (haskell-engineering), Objective-C (swift-engineering), Perl, Lua and Tcl (shell-scripting-engineering), and Zig, Nim, Crystal and D at C-interop depth (c-cpp-engineering). zsh, fish and AWK remain baseline profiles only."
     }
   ]
 }

@@ -110,3 +110,13 @@ Explain why ("so we can look at your account securely"), give the exact next ste
 **Channel rollout.** Launch a new channel only when it has trained staff for its hours, a per-channel response and resolution target, routing into the same case system, knowledge content suitable for it, and reporting in place. Pilot with a subset of customers or hours first.
 
 **Monitor** per channel and across channels: channel-switch rate (cases that moved channel, and why), repeat-contact rate for the same issue within a set period, first-contact resolution and satisfaction. A rising switch or repeat-contact rate shows a channel failing at its job. Map channel changes into the journey maps owned by `customer-experience`.
+
+## 9. Field visits as a support channel
+
+When a case needs a technician on site, the visit becomes part of the case rather than a separate process. Field scheduling, dispatch, van stock and first-time-fix practice are in `facilities-asset-management` ([field-service-operations.md](../../facilities-asset-management/references/field-service-operations.md)). From the support side:
+
+- **Before booking:** exhaust remote diagnosis with a checklist, confirm entitlement (warranty, contract or chargeable), capture symptom, asset id, site access details and safety information, and predict likely parts.
+- **Booking:** offer only windows the schedule can keep; confirm by the customer's chosen channel; keep the case reference on every message.
+- **Ownership:** the case stays open, with one owner, until the customer confirms resolution; a visit that ends without a fix creates a linked follow-up, not a new case.
+- **No-access:** follow the documented no-access procedure, tell the customer what happened and offer rebooking; apply charges only as the contract allows.
+- **Metrics:** report first-time fix, repeat visits for the same issue within a set period, on-time arrival and satisfaction after visits alongside remote resolution metrics.

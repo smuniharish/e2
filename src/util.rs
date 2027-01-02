@@ -20,6 +20,35 @@ pub fn read_json(path: &Path) -> Result<Value, String> {
         .map_err(|e| format!("invalid JSON in {}: {e}", path.display()))
 }
 
+/// Splits Markdown into `(is_code, chunk)` runs of whole lines; fenced code blocks
+/// (```` ``` ```` or `~~~`) are code, because Markdown renders no links inside them.
+pub fn fence_chunks(text: &str) -> Vec<(bool, &str)> {
+    let mut chunks = Vec::new();
+    let (mut start, mut pos, mut fence): (usize, usize, Option<(char, usize)>) = (0, 0, None);
+    for line in text.split_inclusive('\n') {
+        let trimmed = line.trim_start();
+        let marker = trimmed.chars().next().filter(|c| *c == '`' || *c == '~');
+        let run = marker.map_or(0, |m| trimmed.chars().take_while(|c| *c == m).count());
+        match (fence, marker) {
+            (None, Some(m)) if run >= 3 => {
+                chunks.push((false, &text[start..pos]));
+                start = pos;
+                fence = Some((m, run));
+            }
+            (Some((f, n)), Some(m)) if m == f && run >= n && trimmed[run..].trim().is_empty() => {
+                chunks.push((true, &text[start..pos + line.len()]));
+                start = pos + line.len();
+                fence = None;
+            }
+            _ => {}
+        }
+        pos += line.len();
+    }
+    chunks.push((fence.is_some(), &text[start..]));
+    chunks.retain(|(_, c)| !c.is_empty());
+    chunks
+}
+
 fn is_root(dir: &Path) -> bool {
     dir.join("skills/SELECTION.md").is_file() && dir.join("evidence/source-registry.yaml").is_file()
 }
@@ -246,4 +275,25 @@ pub fn report(errors: &[String], fail_label: &str) -> bool {
         println!("{fail_label}: {} error(s)", errors.len());
     }
     errors.is_empty()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::fence_chunks;
+
+    #[test]
+    fn fence_chunks_separates_code_from_prose() {
+        let text = "a [x](y.md)\n````md\ndef f[A](a: A)\n```\n````\nb\n~~~\nopen";
+        let chunks = fence_chunks(text);
+        assert_eq!(
+            chunks,
+            vec![
+                (false, "a [x](y.md)\n"),
+                (true, "````md\ndef f[A](a: A)\n```\n````\n"),
+                (false, "b\n"),
+                (true, "~~~\nopen"),
+            ]
+        );
+        assert_eq!(chunks.iter().map(|(_, c)| *c).collect::<String>(), text);
+    }
 }

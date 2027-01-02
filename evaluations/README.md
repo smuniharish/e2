@@ -86,6 +86,7 @@ Every skill has baseline, edge-case and tradeoff scenarios. Specialist technolog
 
 The included scorer is intentionally descriptive. It does not calculate statistical significance, correct for multiple comparisons, establish evaluator reliability or infer causality.
 
-## Pilot results
+## Evaluation results
 
 - [Blind pilot, December 2026](pilot-2026-12.md): six scenarios, one run per condition, one AI judge. Treatment scored higher in five and tied in one; the sample is too small for statistical claims.
+- [Controlled evaluation, January 2027](controlled-2027-01.md): six scenarios (three held out), three runs per condition, blind independent AI judges, with scorer maturity `controlled`. Treatment scored higher in all six scenarios: an overall mean of 3.61 against 3.21, with permutation p < 0.001. The judges were AI agents, not human experts, and treatment answers were longer.

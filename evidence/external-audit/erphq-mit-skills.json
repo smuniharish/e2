@@ -21,7 +21,7 @@
     "skill_like_files": 251,
     "skill_like_files_recorded": 251,
     "records": 251,
-    "content_depth_records": 201
+    "content_depth_records": 203
   },
   "status": "complete",
   "method_note": "Per-file records were produced by delegated AI audit agents and integrated by the E2 lead; depth states whether the full body or only metadata was read. Not an independent expert review. Remaining skill-like files were triaged on 2026-12-27 in two tiers: (1) rule-based classification of uniform generated templates (Composio '<App> Automation via Rube MCP' files, per-language Azure SDK client guides, and single-vendor OpenAI plugins whose metadata names the vendor), each record citing the blob and headings checked; (2) AI-agent triage of every other file from its frontmatter and headings, with the full body read and E2 grepped before any gap was recorded (depth=content). Metadata-depth decisions are triage judgements, not line-by-line comparisons.",
@@ -93,33 +93,29 @@
       "path": "departments/customer-support/01-org-under-100/field-service/SKILL.md",
       "name": "field-service",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "customer-support",
         "facilities-asset-management"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling.",
-      "decision": "deferred-roadmap",
-      "rationale": "Field service (dispatch models, appointment windows, van stock, first-time-fix) is a distinct operations domain; no standards-body or regulator source was found, and customer-support SKILL.md is near its size limit. Better owned by a field-service or facilities/operations skill. Requested from the lead.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md, whose body was read. Blob 639e0578b5d2 at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found.",
-      "priority": "P2",
-      "why_it_matters": "Organisations with on-site technicians need dispatch, appointment and parts discipline to hit first-time-fix and cost targets; E2 covers internal maintenance work orders only.",
-      "acceptance_criteria": [
-        "Work-order types and dispatch model decision guide (manual, zone, optimised)",
-        "Appointment window and customer notification standards",
-        "Van stock and parts replenishment policy linked to inventory",
-        "First-time-fix, repeat-visit and no-access measures with handling rules",
-        "Offline mobile work and job completion evidence"
+      "decision": "integrated",
+      "rationale": "Added field-service-operations.md to facilities-asset-management: work-order types with entitlement check, dispatch model selection (manual, zone, self-dispatch, optimised, hybrid) with skill and subcontractor credential checks, appointment windows narrowing to live ETA with notification points and priority-bump rules, van stock policies and replenishment linked to the spares policy, first-time-fix and repeat-visit definitions with failure classification, no-access procedure with evidence, offline mobile completion evidence and lone-worker safety, weekly review and failure modes. Vendor-style targets shown as examples to calibrate, not standards. customer-support gets section 9 on field visits as a support channel (SKILL.md unchanged because it is near the size limit). MIT source; text written independently.",
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
       ],
-      "dependencies": [
-        "skills/facilities-asset-management/references/criticality-and-maintenance-strategy.md#6. Work management flow",
-        "skills/facilities-asset-management/references/criticality-and-maintenance-strategy.md#5. Spares policy",
-        "skills/customer-support/references/staffing-and-queueing.md#8. Forecasting inputs",
-        "departments/customer-support/03-org-1k-plus/field-service/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Field service operations lead"
+      "evidence": "Read full body of the 01-org-under-100 scale variant at the recorded commit (fetched via jsDelivr 2027-01-02): work order types, dispatch model, scheduling windows, truck stock, mobile technology, common mistakes, exceptions; same capability as the 03-org-1k-plus variant at smaller scale; Integration review 2027-01-02 (GAP-031 closure): integrated with the 03 variant into one reference.",
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ]
     },
     {
       "path": "departments/customer-support/01-org-under-100/knowledge-base/SKILL.md",
@@ -304,33 +300,29 @@
       "path": "departments/customer-support/02-org-100-to-1k/field-service/SKILL.md",
       "name": "field-service",
       "capability": "Running on-site technician operations: work-order types, dispatch models, appointment windows, van stock, offline mobile work and first-time-fix measurement.",
-      "depth": "metadata",
+      "depth": "content",
       "e2_skills": [
         "customer-support",
         "facilities-asset-management"
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling.",
-      "decision": "deferred-roadmap",
-      "rationale": "Field service (dispatch models, appointment windows, van stock, first-time-fix) is a distinct operations domain; no standards-body or regulator source was found, and customer-support SKILL.md is near its size limit. Better owned by a field-service or facilities/operations skill. Requested from the lead.",
-      "e2_references": [],
-      "evidence": "Metadata only; body not read (batch cap). Scale variant of departments/customer-support/03-org-1k-plus/field-service/SKILL.md, whose body was read. Blob 33bb3bf9b91c at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found.",
-      "priority": "P2",
-      "why_it_matters": "Organisations with on-site technicians need dispatch, appointment and parts discipline to hit first-time-fix and cost targets; E2 covers internal maintenance work orders only.",
-      "acceptance_criteria": [
-        "Work-order types and dispatch model decision guide (manual, zone, optimised)",
-        "Appointment window and customer notification standards",
-        "Van stock and parts replenishment policy linked to inventory",
-        "First-time-fix, repeat-visit and no-access measures with handling rules",
-        "Offline mobile work and job completion evidence"
+      "decision": "integrated",
+      "rationale": "Added field-service-operations.md to facilities-asset-management: work-order types with entitlement check, dispatch model selection (manual, zone, self-dispatch, optimised, hybrid) with skill and subcontractor credential checks, appointment windows narrowing to live ETA with notification points and priority-bump rules, van stock policies and replenishment linked to the spares policy, first-time-fix and repeat-visit definitions with failure classification, no-access procedure with evidence, offline mobile completion evidence and lone-worker safety, weekly review and failure modes. Vendor-style targets shown as examples to calibrate, not standards. customer-support gets section 9 on field visits as a support channel (SKILL.md unchanged because it is near the size limit). MIT source; text written independently.",
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
       ],
-      "dependencies": [
-        "skills/facilities-asset-management/references/criticality-and-maintenance-strategy.md#6. Work management flow",
-        "skills/facilities-asset-management/references/criticality-and-maintenance-strategy.md#5. Spares policy",
-        "skills/customer-support/references/staffing-and-queueing.md#8. Forecasting inputs",
-        "departments/customer-support/03-org-1k-plus/field-service/SKILL.md (roadmap item)"
-      ],
-      "owner_role": "Field service operations lead"
+      "evidence": "Read full body of the 02-org-100-to-1k scale variant at the recorded commit (fetched via jsDelivr 2027-01-02): work order types, dispatch model, scheduling windows, truck stock, mobile technology, common mistakes, exceptions; same capability as the 03-org-1k-plus variant at smaller scale; Integration review 2027-01-02 (GAP-031 closure): integrated with the 03 variant into one reference.",
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ]
     },
     {
       "path": "departments/customer-support/02-org-100-to-1k/knowledge-base/SKILL.md",
@@ -522,25 +514,22 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "No E2 guidance on technician dispatch and routing, appointment windows, van stock replenishment, first-time-fix rate, or no-access and repeat-visit handling.",
-      "decision": "deferred-roadmap",
-      "rationale": "Field service (dispatch models, appointment windows, van stock, first-time-fix) is a distinct operations domain; no standards-body or regulator source was found, and customer-support SKILL.md is near its size limit. Better owned by a field-service or facilities/operations skill. Requested from the lead.",
-      "e2_references": [],
-      "evidence": "Read full body: What This Process Does; With Agents; Key Decisions (work order types, dispatching model, scheduling windows, truck stock, mobile technology); Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks; Adding Complexity. E2 check: grep 'field service' (3 passing mentions), 'work order' (facilities-asset-management only), 'dispatch'; customer-support/SKILL.md. Blob c922de3fa91b at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found.",
-      "priority": "P2",
-      "why_it_matters": "Organisations with on-site technicians need dispatch, appointment and parts discipline to hit first-time-fix and cost targets; E2 covers internal maintenance work orders only.",
-      "acceptance_criteria": [
-        "Work-order types and dispatch model decision guide (manual, zone, optimised)",
-        "Appointment window and customer notification standards",
-        "Van stock and parts replenishment policy linked to inventory",
-        "First-time-fix, repeat-visit and no-access measures with handling rules",
-        "Offline mobile work and job completion evidence"
+      "decision": "integrated",
+      "rationale": "Added field-service-operations.md to facilities-asset-management: work-order types with entitlement check, dispatch model selection (manual, zone, self-dispatch, optimised, hybrid) with skill and subcontractor credential checks, appointment windows narrowing to live ETA with notification points and priority-bump rules, van stock policies and replenishment linked to the spares policy, first-time-fix and repeat-visit definitions with failure classification, no-access procedure with evidence, offline mobile completion evidence and lone-worker safety, weekly review and failure modes. Vendor-style targets shown as examples to calibrate, not standards. customer-support gets section 9 on field visits as a support channel (SKILL.md unchanged because it is near the size limit). MIT source; text written independently.",
+      "e2_references": [
+        "skills/facilities-asset-management/references/field-service-operations.md",
+        "skills/facilities-asset-management/SKILL.md",
+        "skills/customer-support/references/support-model-design.md"
       ],
-      "dependencies": [
-        "skills/facilities-asset-management/references/criticality-and-maintenance-strategy.md#6. Work management flow",
-        "skills/facilities-asset-management/references/criticality-and-maintenance-strategy.md#5. Spares policy",
-        "skills/customer-support/references/staffing-and-queueing.md#8. Forecasting inputs"
-      ],
-      "owner_role": "Field service operations lead"
+      "evidence": "Read full body: What This Process Does; With Agents; Key Decisions (work order types, dispatching model, scheduling windows, truck stock, mobile technology); Common Mistakes; Dashboards & Alerts; Exception Handling; Routine Tasks; Adding Complexity. E2 check: grep 'field service' (3 passing mentions), 'work order' (facilities-asset-management only), 'dispatch'; customer-support/SKILL.md. Blob c922de3fa91b at the recorded commit.; Integration review 2027-01-02: Searched; no primary source found; Integration review 2027-01-02 (GAP-031 closure): re-read at recorded commit; vendor-neutral practice guidance, no primary standard claimed.",
+      "e2_sections": [
+        "skills/facilities-asset-management/references/field-service-operations.md#2. Choosing a dispatch model",
+        "skills/facilities-asset-management/references/field-service-operations.md#3. Appointment windows and customer notification",
+        "skills/facilities-asset-management/references/field-service-operations.md#4. Van stock and parts",
+        "skills/facilities-asset-management/references/field-service-operations.md#5. First-time fix and repeat visits",
+        "skills/facilities-asset-management/references/field-service-operations.md#6. No-access and aborted visits",
+        "skills/customer-support/references/support-model-design.md#9. Field visits as a support channel"
+      ]
     },
     {
       "path": "departments/customer-support/03-org-1k-plus/knowledge-base/SKILL.md",

@@ -54,3 +54,12 @@ Contract and disclosure terms are agreed with `legal-contract-management`: clear
 6. **Deduplicate:** when the same conversion is sent from browser and server, give both the same event id and event name so the platform can deduplicate; do not send duplicate server events.
 7. **Consent and privacy:** send only for users whose consent and jurisdiction permit it; honour withdrawal; document the lawful basis and data-processing terms with each platform; minimise fields.
 8. **Monitor coverage:** reconcile platform-reported conversions and the share of orders carrying a click identifier against your own order records, daily; alert on drops. Test with controlled orders before launch, including one outside the attribution window and one refunded.
+
+## 5. Affiliate programmes as a channel
+
+Affiliates are paid per attributed conversion, so they sit between creator partnerships and paid media. Programme design, commission limits and abuse controls are owned by `partnerships-alliances` ([affiliate-programme-design.md](../../partnerships-alliances/references/affiliate-programme-design.md)). From the channel side:
+
+- Report affiliate revenue net of refunds and reversals, and show the new-customer share, not only attributed revenue.
+- Check overlap with paid search and other channels: when affiliates win the last click on customers already in checkout, paid and affiliate reports both claim the sale. Use the deduplication rule in the terms and a holdout test for coupon and cashback partners.
+- Apply the same disclosure and claim rules as for creators (section 3): affiliates must disclose the commercial relationship and use approved claims only.
+- Include affiliate test orders in the conversion tracking tests in section 4.

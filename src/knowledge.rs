@@ -542,10 +542,11 @@ pub fn requirement_ids(root: &Path) -> BTreeSet<String> {
         .collect()
 }
 
-pub fn compliance_errors(root: &Path) -> (Vec<String>, usize, usize) {
+pub fn compliance_errors(root: &Path) -> (Vec<String>, usize, usize, usize, usize) {
     let mut errors = Vec::new();
+    let (mut linked, mut organisational) = (0, 0);
     let Some(doc) = load(root, FRAMEWORKS, &mut errors) else {
-        return (errors, 0, 0);
+        return (errors, 0, 0, 0, 0);
     };
     let skills = skill_names(root);
     let sources = crate::sources::registry_ids(root);
@@ -701,7 +702,17 @@ pub fn compliance_errors(root: &Path) -> (Vec<String>, usize, usize) {
                         errors.push(format!("{at}: each engineering control needs {key}"));
                     }
                 }
-                check_refs(&at, "rule", str_list(c.get("rules")), &rules, &mut errors);
+                let linked_rules = str_list(c.get("rules"));
+                if !linked_rules.is_empty() {
+                    linked += 1;
+                } else if !s(c, "no_rule_reason").trim().is_empty() {
+                    organisational += 1;
+                } else {
+                    errors.push(format!(
+                        "{at}: each engineering control needs non-empty rules or a no_rule_reason"
+                    ));
+                }
+                check_refs(&at, "rule", linked_rules, &rules, &mut errors);
             }
             check_refs(
                 &at,
@@ -755,12 +766,21 @@ pub fn compliance_errors(root: &Path) -> (Vec<String>, usize, usize) {
             }
         }
     }
-    (errors, frameworks.len(), requirement_count)
+    (
+        errors,
+        frameworks.len(),
+        requirement_count,
+        linked,
+        organisational,
+    )
 }
 
 pub fn compliance(root: &Path) -> bool {
-    let (errors, f, r) = compliance_errors(root);
+    let (errors, f, r, linked, organisational) = compliance_errors(root);
     println!("Compliance frameworks: {f} | requirements: {r}");
+    println!(
+        "Engineering controls: {linked} linked to rules | {organisational} organisational (no_rule_reason)"
+    );
     if !report(&errors, "FAIL") {
         return false;
     }

@@ -283,6 +283,7 @@ Load the parent domain skill as well; `skills/routing.json` records each special
 | Embedded or safety-related C/C++ (firmware, MISRA subsets, certification) | `c-cpp-engineering`, `embedded-systems`, `safety-critical-engineering` |
 | Profiling or optimising C/C++ hot paths with perf, valgrind or benchmarks | `c-cpp-engineering`, `performance-engineering` |
 | Data races, atomics or lock ordering in C/C++ | `c-cpp-engineering`, `concurrency-engineering` |
+| Zig, Nim, Crystal or D code, or their C-ABI interop and build tooling | `c-cpp-engineering` (systems-languages reference), `software-design` |
 | Java/Kotlin service design, review or debugging on the JVM | `java-engineering`, `software-design` |
 | JVM GC pauses, heap sizing, OutOfMemoryError or container OOM kills | `java-engineering`, `memory-resource-management` |
 | Virtual threads, java.util.concurrent, Kotlin coroutines or thread dumps | `java-engineering`, `concurrency-engineering` |
@@ -331,6 +332,55 @@ Load the parent domain skill as well; `skills/routing.json` records each special
 | Redis persistence, replication, Sentinel failover or Cluster resharding and CROSSSLOT errors | `redis-engineering`, `disaster-recovery-engineering`, `distributed-systems` |
 | Distributed locks, rate limiters or work queues built on Redis (including streams) | `redis-engineering`, `distributed-systems`, `concurrency-engineering` |
 | Redis ACLs, TLS or exposure review, or Redis versus Valkey licence questions | `redis-engineering`, `security-engineering` |
+| Writing or reviewing Ruby or Rails code | `ruby-engineering`, `backend-engineering` |
+| Rails mass assignment, CSRF or injection review | `ruby-engineering`, `web-application-security` |
+| ActiveRecord N+1 queries or slow Rails endpoints | `ruby-engineering`, `database-engineering` |
+| Puma memory growth, GVL contention or YJIT/ZJIT choice | `ruby-engineering`, `performance-engineering` |
+| Ruby or Rails version upgrade | `ruby-engineering`, `dependency-engineering` |
+| Writing or reviewing PHP, Laravel or Symfony code | `php-engineering`, `backend-engineering` |
+| PHP type juggling, unserialize, include or SQL injection review | `php-engineering`, `web-application-security` |
+| Eloquent or Doctrine N+1 queries | `php-engineering`, `database-engineering` |
+| PHP-FPM, OPcache or JIT tuning | `php-engineering`, `performance-engineering` |
+| PHP, Composer or framework upgrade | `php-engineering`, `dependency-engineering` |
+| Writing or reviewing Scala code | `scala-engineering`, `java-engineering` |
+| Scala 2 to Scala 3 migration or cross-building | `scala-engineering`, `dependency-engineering` |
+| Cats Effect or ZIO starvation, blocking or Future misuse | `scala-engineering`, `backend-engineering` |
+| Akka licence change or Pekko migration | `scala-engineering`, `software-supply-chain-security` |
+| Spark jobs written in Scala | `spark-engineering`, `scala-engineering` |
+| Swift code, Swift 6 migration, Sendable or actor isolation errors | `swift-engineering`, `concurrency-engineering` |
+| iOS or macOS app code in Swift or Objective-C | `swift-engineering`, `mobile-engineering` |
+| Objective-C to Swift migration or bridging headers | `swift-engineering`, `refactoring` |
+| Retain cycles or memory growth in Swift apps | `swift-engineering`, `memory-resource-management` |
+| Server-side Swift with Vapor or SwiftNIO | `swift-engineering`, `backend-engineering` |
+| Dart or Flutter code, Dart 3 features, null safety | `dart-engineering`, `mobile-engineering` |
+| Flutter jank, rebuild storms or DevTools profiling | `dart-engineering`, `performance-engineering` |
+| Flutter web builds and bundle size | `dart-engineering`, `frontend-engineering` |
+| pub dependencies, pubspec.lock or Dart SDK upgrades | `dart-engineering`, `dependency-engineering` |
+| Elixir or Erlang code, OTP supervision trees, GenServer design | `elixir-erlang-engineering`, `backend-engineering` |
+| BEAM clustering, Erlang distribution or netsplits | `elixir-erlang-engineering`, `distributed-systems` |
+| Phoenix or Ecto applications | `elixir-erlang-engineering`, `postgresql-engineering` |
+| BEAM memory, mailbox or scheduler problems | `elixir-erlang-engineering`, `performance-engineering` |
+| Atom exhaustion, binary_to_term or Sobelow findings | `elixir-erlang-engineering`, `web-application-security` |
+| Haskell code, GHC, cabal or Stack project | `haskell-engineering`, `software-design` |
+| Haskell space leak, thunk build-up or heap profiling | `haskell-engineering`, `performance-engineering` |
+| Haskell STM, async or asynchronous exceptions | `haskell-engineering`, `concurrency-engineering` |
+| OCaml code, opam, dune or OCaml 5 domains and effects | `haskell-engineering`, `software-design` |
+| QuickCheck, hedgehog or QCheck property tests | `haskell-engineering`, `testing-engineering` |
+| Julia code, Project.toml or Pkg environment | `julia-engineering`, `scientific-computing` |
+| Slow or allocating Julia code, @code_warntype or BenchmarkTools | `julia-engineering`, `performance-engineering` |
+| Julia numerical accuracy, BigFloat or tolerances | `julia-engineering`, `numerical-methods` |
+| Julia threads, Distributed or CUDA.jl | `julia-engineering`, `concurrency-engineering` |
+| Julia time-to-first-X, precompilation or PackageCompiler | `julia-engineering`, `release-engineering` |
+| SystemVerilog, Verilog or VHDL RTL design or review | `hardware-description-engineering`, `hardware-engineering` |
+| Clock domain crossing, metastability or reset synchroniser | `hardware-description-engineering`, `hardware-engineering` |
+| HDL testbench, UVM or cocotb | `hardware-description-engineering`, `testing-engineering` |
+| SystemVerilog assertions or SymbiYosys formal | `hardware-description-engineering`, `formal-methods` |
+| FPGA bitstream, register map for firmware or soft-core SoC | `hardware-description-engineering`, `embedded-systems` |
+| Writing or reviewing a Bash or POSIX sh script, CI step or container entrypoint | `shell-scripting-engineering`, `devops-delivery` |
+| Writing or reviewing PowerShell scripts or modules, PSScriptAnalyzer or Pester | `shell-scripting-engineering`, `platform-engineering` |
+| Porting a script across GNU, BSD/macOS and BusyBox, or between Windows PowerShell 5.1 and PowerShell 7 | `shell-scripting-engineering`, `container-engineering` |
+| Reviewing scripts for command injection, secrets in argv or curl-pipe-bash installers | `shell-scripting-engineering`, `secure-code-review`, `software-supply-chain-security` |
+| Perl, Lua or Tcl scripts, or sandboxing embedded Lua or Tcl | `shell-scripting-engineering`, `security-engineering` |
 
 ### Statistics, research methods and numerical computing
 

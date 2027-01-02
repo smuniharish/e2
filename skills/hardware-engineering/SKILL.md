@@ -141,6 +141,7 @@ Hardware requirements and budgets; schematic and layout review findings; power-i
 - `reliability-engineering` - failure rates, life testing and field data.
 - `safety-critical-engineering` - safety integrity and hazard analysis.
 - `supply-chain-management` - sourcing, lead times and supplier risk.
+- `hardware-description-engineering` - RTL design and verification in SystemVerilog, Verilog and VHDL, including CDC, formal, synthesis and timing.
 
 ## Reference files
 - [PCB review and bring-up](references/pcb-review-and-bringup.md) - power-integrity, signal-integrity and thermal calculations, review checklist, lifecycle risk method and staged bring-up procedure.

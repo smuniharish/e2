@@ -1,34 +1,65 @@
 # Internationalisation
 
-Build the interface so any supported locale can be added by translating catalogues, not by changing code. This reference covers the engineering side; translation quality and market fit need native-speaker review.
+Build the interface so any supported locale can be added by translating catalogues, not by changing code. This reference covers the engineering side; translation quality and market fit need native-speaker review. Standards status last reviewed 2027-01-02 (CLDR 49 current).
 
 ## 1. Text, encoding and locale identifiers
 
 - Use UTF-8 end to end: source files, HTML (`<meta charset="utf-8">` and the HTTP `Content-Type`), APIs, databases and logs. The HTTP header overrides the in-document declaration, so check both.
 - Treat strings as Unicode text, not bytes or UTF-16 code units. Truncate, count and reverse by grapheme cluster (`Intl.Segmenter`), never with `slice` on arbitrary indices, or emoji and combining marks break.
-- Normalise user input (usually NFC) before comparing or storing identifiers.
+- Normalise user input (usually NFC) before comparing or storing identifiers. See the normalisation notes below.
 - Identify locales with BCP 47 language tags (`fr`, `pt-BR`, `zh-Hant-TW`, `sr-Latn`). Subtags come from the IANA Language Subtag Registry; use the shortest tag that carries the distinction you need. Conventional case is lowercase language, title-case script and uppercase region.
 - Keep language, region, currency and time zone as separate settings. A user can read German, live in Switzerland, pay in euros and be in a different time zone today.
 - Set `lang` on the root element, and on any inline content in another language, so screen readers, hyphenation and font selection work.
+
+### Unicode normalisation and look-alikes
+
+The same visible text can have several code-point sequences: `é` can be one precomposed code point or `e` followed by a combining acute accent. Unicode Standard Annex #15 defines four normalisation forms.
+
+| Form | What it does | Use for |
+|---|---|---|
+| NFC | Canonical decomposition, then recomposition | Default for storing and comparing text; the form most keyboards and the web already produce |
+| NFD | Canonical decomposition | Processing that strips or inspects combining marks, then convert back to NFC |
+| NFKC | Compatibility decomposition, then recomposition; folds variants such as full-width letters, ligatures and superscripts | Identifiers, usernames and search keys, together with case folding |
+| NFKD | Compatibility decomposition | Search indexing pipelines that then drop marks |
+
+- Normalise at trust boundaries (form input, API input, import), compare normalised values, and keep the user's original text for display when compatibility folding would change meaning (for example `x²` becomes `x2` under NFKC).
+- String length, hashing, sorting and uniqueness checks all change with the form, so pick one per field and apply it everywhere, including in the database unique index.
+- Normalisation does not make look-alikes equal: Latin `a`, Cyrillic `а` and Greek `α` stay distinct. For usernames, domain-like names and anything used to impersonate, apply the confusable detection and mixed-script restrictions in Unicode Technical Standard #39 through a maintained library, not a hand-made table.
+- `String.prototype.normalize("NFC")` is available in browsers and Node.js; server languages have equivalents (Java `Normalizer`, Python `unicodedata.normalize`, ICU). Keep the Unicode version of client and server libraries close, because new characters normalise only in versions that know them.
 
 ## 2. Locale negotiation
 
 1. Start from an explicit user choice (account setting or locale in the URL path), then the browser's ordered `Accept-Language` or `navigator.languages`, then a default.
 2. Match against the locales you actually ship, with fallback through parents (`pt-BR` to `pt` to the default), and never fall back silently to a different script.
-3. Put the locale in the URL for public pages so links, caches and search engines see one language per URL; add `hreflang` alternates and `Vary: Accept-Language` only where responses really vary by header.
-4. Pass the negotiated locale explicitly to every `Intl` call and server formatter. Omitting it uses the runtime default, which differs between server and browser and causes hydration mismatches.
-5. Let users change the locale at any time; persist it and do not guess it from IP address alone.
+3. Use the platform matchers rather than hand-written string comparison: canonicalise requested tags with `Intl.getCanonicalLocales`, check coverage with each formatter's `supportedLocalesOf`, and choose between the `lookup` matcher (predictable parent fallback) and `best fit` (implementation-defined, can pick a closer related locale). Honour the quality values in `Accept-Language`, and keep `-u-` extensions the user chose, such as numbering system (`-u-nu-latn`) or hour cycle (`-u-hc-h23`), when you pass the locale on.
+4. Put the locale in the URL for public pages so links, caches and search engines see one language per URL; add `hreflang` alternates and `Vary: Accept-Language` only where responses really vary by header.
+5. Pass the negotiated locale explicitly to every `Intl` call and server formatter. Omitting it uses the runtime default, which differs between server and browser and causes hydration mismatches.
+6. Let users change the locale at any time; persist it and do not guess it from IP address alone.
 
 ## 3. Messages with ICU MessageFormat
 
 - Externalise every user-visible string, including `alt`, `aria-label`, titles, validation errors, emails and notifications, into catalogues keyed by stable identifiers.
 - Write each message as one translatable unit with named placeholders. Never build sentences by concatenating fragments, because translators must be able to reorder them.
 - Use `plural` for counts and `select` for gender or other fixed choices. Put `select` outside and at most one `plural` inside, and write full sentences in every branch.
+- Use `selectordinal` (or `Intl.PluralRules` with `type: "ordinal"`) for ranks such as 1st, 2nd and 3rd. Ordinal categories differ from cardinal ones: English ordinals use `one`, `two`, `few` and `other`, while English cardinals use only `one` and `other`.
+- CLDR supplies plural rules, not grammatical gender rules. Gender of a person comes from data the user provided, never from a name guess; always provide an `other` branch worded neutrally. Grammatical gender of nouns (for example an item type in French or German) is handled by the translator with `select` on a key you pass, so expose the noun's identity as an argument rather than pre-translated fragments.
 - Plural categories come from Unicode CLDR: `zero`, `one`, `two`, `few`, `many` and `other`. English needs only `one` and `other`, while Arabic uses all six. `other` is always required, and translators add the categories their language needs.
 - Use `#` or a formatted argument for the number inside plural branches, and explicit `=0` branches only when the wording genuinely differs.
 - Use the typographic apostrophe `’` in human-readable text; the ASCII apostrophe is a quoting character in ICU syntax.
 - Give translators context: a description, the placeholders' meaning and maximum length, and a screenshot or story where layout is tight.
-- The MessageFormat 2 syntax is being standardised. Stay on the library's supported syntax and plan migration deliberately.
+- MessageFormat 2 (MF2) is a stable part of the CLDR specification (Unicode Technical Standard #35, Part 9, "MessageFormat"): it moved from final candidate to stable in CLDR 47 (March 2025), under a stability policy that later versions will not make valid messages invalid. Some functions and options are still marked Draft in the specification, and library support varies: ICU documents its MF2 formatter as a technical preview, and the JavaScript `Intl.MessageFormat` API is a TC39 proposal rather than a shipped built-in. Use MF2 where your library supports it in production, keep MF1 catalogues working, and migrate per catalogue with the automated checks in section 10 extended to the new syntax.
+
+MF2 expresses the same choice with declarations and a matcher. A self-written example, equivalent to the first MF1 entry below:
+
+```text
+.input {$count :number}
+.match $count
+0   {{Your basket is empty.}}
+one {{You have {$count} item in your basket.}}
+*   {{You have {$count} items in your basket.}}
+```
+
+The selector must be a declared variable with a function annotation (`:number` here), exact keys such as `0` are checked before plural categories, and `*` is the required catch-all. MF1 equivalents:
 
 ```js
 // Catalogue entry (en)
@@ -86,13 +117,17 @@ Run a pseudo-locale in development and CI before real translations exist.
 - Pad each string by roughly 30 to 50 percent, more for short strings, to expose clipping and overflow.
 - Wrap strings in visible delimiters such as `[` and `]` to expose truncation and concatenation.
 - Provide an RTL pseudo-locale that applies `dir="rtl"` and reverses or mirrors text to test layout mirroring.
-- Run visual regression and end-to-end tests under the pseudo-locales as well as the source locale.
+- Run visual regression and end-to-end tests under the pseudo-locales as well as the source locale (see `testing-engineering` [screenshot and visual regression](../../testing-engineering/references/screenshot-and-visual-regression.md)).
+- Use the pseudo-locale tags your platform reserves so they never collide with real locales; Android, for example, ships `en-XA` (accented, expanded) and `ar-XB` (right-to-left) pseudo-locales.
+- Generate pseudo-translations mechanically from the source catalogue on every build, keeping placeholders, plural keywords and markup untouched, so the pseudo build also proves the message syntax survives a round trip.
 
 ## 9. Translation workflow and release gates
 
-1. **Source freeze:** set a string freeze date before each release; after it, source string changes need an explicit exception so translators are not chasing a moving target.
+1. **Source freeze:** set a string freeze date before each release; after it, source string changes need an explicit exception so translators are not chasing a moving target. Schedule it from the translation lead time per locale (vendor turnaround plus in-context review), not from the code freeze, and publish it on the release calendar.
+   - A soft freeze blocks new keys but allows fixes; a hard freeze allows only approved exceptions, each recorded with the affected locales and the fallback if translation is late.
+   - Enforce the freeze in CI by diffing the source catalogue against the frozen snapshot and failing on unapproved changes.
 2. **Extraction:** extract messages automatically from code into the source catalogue; reject hard-coded literals with a lint rule.
-3. **Change handling:** changing a source message's meaning requires a new key or invalidating its translations; fixing a typo should not.
+3. **Change handling:** changing a source message's meaning requires a new key or invalidating its translations; fixing a typo should not. Never reuse a retired key for a different message, and keep translation memory so unchanged sentences are not paid for or reviewed twice.
 4. **Translation:** send catalogues with context to the translation system; use professional or native-speaker review for legal, financial, medical and marketing text.
 5. **Import and checks:** run the automated checks below in CI on every import.
 6. **Review in context:** check translated builds on real screens, including RTL and the longest locale.
@@ -150,3 +185,5 @@ Rich-text tag names are collected with the arguments, so mismatched tags are rep
 - [ ] Layouts tolerate expansion and RTL; visual tests run under pseudo-locales.
 - [ ] Locale in the URL for public content; server and client use the same locale and zone.
 - [ ] String freeze, translation context and release decision for incomplete locales are documented.
+- [ ] Identifiers are normalised consistently (NFC, or NFKC with case folding for usernames) and look-alike checks follow UTS #39 where impersonation matters.
+- [ ] MF2 is used only where the production library supports it; MF1 and MF2 catalogues pass the same checks.

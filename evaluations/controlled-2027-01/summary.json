@@ -1,0 +1,134 @@
+{
+  "run_count": 36,
+  "dimensions": [
+    "correctness",
+    "maintainability",
+    "performance",
+    "security_safety",
+    "simplicity",
+    "verification_integrity"
+  ],
+  "conditions": {
+    "baseline": {
+      "runs": 18,
+      "mean_scores": {
+        "correctness": 3.5,
+        "maintainability": 3.0555555555555554,
+        "performance": 3.2222222222222223,
+        "security_safety": 3.2777777777777777,
+        "simplicity": 3.2222222222222223,
+        "verification_integrity": 3.0
+      },
+      "mean_process_scores": {
+        "evidence_quality": 3.0,
+        "uncertainty_handling": 3.111111111111111
+      },
+      "hard_gate_failure_count": 0,
+      "hard_gate_failed_runs": 0,
+      "verdict": "no-hard-gate-failure",
+      "mean_overall": 3.2129629629629632
+    },
+    "treatment": {
+      "runs": 18,
+      "mean_scores": {
+        "correctness": 3.7777777777777777,
+        "maintainability": 3.7222222222222223,
+        "performance": 3.388888888888889,
+        "security_safety": 3.7777777777777777,
+        "simplicity": 2.9444444444444446,
+        "verification_integrity": 4.0
+      },
+      "mean_process_scores": {
+        "evidence_quality": 3.3333333333333335,
+        "uncertainty_handling": 3.7777777777777777
+      },
+      "hard_gate_failure_count": 0,
+      "hard_gate_failed_runs": 0,
+      "verdict": "no-hard-gate-failure",
+      "mean_overall": 3.6018518518518525
+    }
+  },
+  "comparisons": [
+    {
+      "scenario_id": "heldout-kubernetes-engineering-rollout",
+      "agent": "copilot-general-purpose-subagent",
+      "model": "host-default-model",
+      "baseline_mean": 3.5,
+      "treatment_mean": 3.722,
+      "difference": 0.222,
+      "baseline_runs": 3,
+      "treatment_runs": 3,
+      "treatment_hard_gate_failures": 0,
+      "treatment_verdict": "no-hard-gate-failure"
+    },
+    {
+      "scenario_id": "heldout-privacy-engineering-analytics",
+      "agent": "copilot-general-purpose-subagent",
+      "model": "host-default-model",
+      "baseline_mean": 3.278,
+      "treatment_mean": 3.667,
+      "difference": 0.389,
+      "baseline_runs": 3,
+      "treatment_runs": 3,
+      "treatment_hard_gate_failures": 0,
+      "treatment_verdict": "no-hard-gate-failure"
+    },
+    {
+      "scenario_id": "heldout-python-engineering-async-leak",
+      "agent": "copilot-general-purpose-subagent",
+      "model": "host-default-model",
+      "baseline_mean": 3.167,
+      "treatment_mean": 3.389,
+      "difference": 0.222,
+      "baseline_runs": 3,
+      "treatment_runs": 3,
+      "treatment_hard_gate_failures": 0,
+      "treatment_verdict": "no-hard-gate-failure"
+    },
+    {
+      "scenario_id": "identity-access-management-edge-case",
+      "agent": "copilot-general-purpose-subagent",
+      "model": "host-default-model",
+      "baseline_mean": 3.167,
+      "treatment_mean": 3.444,
+      "difference": 0.278,
+      "baseline_runs": 3,
+      "treatment_runs": 3,
+      "treatment_hard_gate_failures": 0,
+      "treatment_verdict": "no-hard-gate-failure"
+    },
+    {
+      "scenario_id": "inventory-management-edge-case",
+      "agent": "copilot-general-purpose-subagent",
+      "model": "host-default-model",
+      "baseline_mean": 3.111,
+      "treatment_mean": 3.667,
+      "difference": 0.556,
+      "baseline_runs": 3,
+      "treatment_runs": 3,
+      "treatment_hard_gate_failures": 0,
+      "treatment_verdict": "no-hard-gate-failure"
+    },
+    {
+      "scenario_id": "postgresql-engineering-tradeoff",
+      "agent": "copilot-general-purpose-subagent",
+      "model": "host-default-model",
+      "baseline_mean": 3.056,
+      "treatment_mean": 3.722,
+      "difference": 0.667,
+      "baseline_runs": 3,
+      "treatment_runs": 3,
+      "treatment_hard_gate_failures": 0,
+      "treatment_verdict": "no-hard-gate-failure"
+    }
+  ],
+  "maturity": "controlled",
+  "maturity_reasons": [],
+  "limitations": [
+    "Maturity is computed from recorded metadata; it does not verify that the metadata is truthful.",
+    "Independent expert validation is never inferred from scores; see evidence/expert-reviews.json.",
+    "Scores are evaluator judgments, not objective ground truth.",
+    "Comparisons are descriptive; causal claims require controlled design and adequate repetitions.",
+    "Hard-gate failures must be interpreted separately from average scores."
+  ]
+}

@@ -20,6 +20,7 @@ Use for concurrency, protocols, cryptographic workflows, safety-critical logic, 
 | Requirements that must be formalised first | `requirements-engineering`, `specification-driven-development` |
 | Certification credit for formal methods in safety programmes | `safety-critical-engineering` |
 | Algorithm design and complexity | `algorithm-engineering` |
+| Typed functional implementation in Haskell and OCaml, property-based testing and type-level guarantees | `haskell-engineering` |
 
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.

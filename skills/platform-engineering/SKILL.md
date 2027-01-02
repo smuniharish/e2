@@ -165,6 +165,7 @@ Fix: request review at <internal link> or use exposure=internal.
 - `product-management` - discovery, prioritisation and roadmap practice.
 - `organizational-change-management` - adoption campaigns and team changes.
 - `cloud-cost-optimization` - cost visibility and quotas.
+- `shell-scripting-engineering` - portable, tested and secure shell and PowerShell tooling for golden paths, bootstrap scripts and developer automation.
 
 ## Reference files
 - [Golden paths and developer experience measurement](references/golden-paths-and-devex.md) - journey mapping, template lifecycle, guardrail catalogue, metrics definitions and survey design, and a maturity progression.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "framework": "iso-27701",
   "title": "ISO/IEC 27701:2025 engineering pack",
-  "status_note": "2025 edition is standalone. Detailed Annex A control numbering for the 2025 edition was not verified (standard not accessed), so entries reference control sets at clause level. Conformity does not establish legal compliance.",
+  "status_note": "2025 edition is standalone. Detailed Annex A control numbering for the 2025 edition was not verified (standard not accessed; iso.org returned 403 on 2027-01-02), so entries reference control sets at clause level. Conformity does not establish legal compliance.",
   "not_legal_advice": true,
   "scope_questions": [
     "Do we process PII, and as controller, processor or both for each activity?",
@@ -27,6 +27,7 @@
         {
           "control": "PIMS scope listing processing activities and role (controller/processor) for each",
           "rules": [],
+          "no_rule_reason": "The PIMS scope and controller/processor role statement are management-system and legal determinations.",
           "verification": "Compare with processing inventory",
           "evidence": "PIMS scope, role register"
         }
@@ -58,7 +59,9 @@
       "engineering_controls": [
         {
           "control": "Privacy impact assessment triggered by new or changed processing in the delivery workflow",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Sample releases for PIA completion",
           "evidence": "PIA records, control applicability statement"
         }

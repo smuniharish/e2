@@ -8183,20 +8183,21 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 names additive manufacturing only at process-selection level. Missing: design-for-additive rules (clearance by process, hole compensation, inserts and nut pockets, orientation, mesh validity) and machine-code safety (no hand-written G-code, no auto-start).",
-      "decision": "deferred-roadmap",
-      "rationale": "Kept deferred. Process-specific clearances, hole compensation and insert sizing depend on machine, material and process; the relevant design standard (ISO/ASTM 52910) could not be read (403) and no other primary source with generalisable values was read. Publishing numeric guidance would be ungrounded.",
-      "e2_references": [],
-      "evidence": "Read full body (first ~70 lines; later sections known from headings only): 3D Printing; When to Use This Skill; Workflow; Safety rules; Fits and Clearances; Holes and Fasteners in Printed Parts; start of Printing a Bolt and a Threaded Hole. E2 check: grep '3D print' (0), 'FDM' (0), 'additive manufactur' (manufacturing-engineering/SKILL.md only); manufacturing-engineering/references/capability-pfmea-fai.md (additive row), mechanical-engineering/SKILL.md (fits, tolerance stack-ups). Blob 7963f430cb36 at the recorded commit.; Integration review 2027-01-02: ISO/ASTM 52910 catalogue page returned 403 on 2027-01-02.",
-      "priority": "P3",
-      "why_it_matters": "Parts designed without additive-manufacturing rules fail to fit or print.",
-      "acceptance_criteria": [
-        "A reference covers process-specific clearances, hole compensation and inserts",
-        "Orientation and support decisions are included"
+      "decision": "integrated",
+      "rationale": "Added design-for-additive-manufacturing.md to manufacturing-engineering: FDM/SLA/SLS process comparison with starting clearances explicitly framed as values to confirm with test coupons, coupon procedure, hole undersize compensation or drill-to-size, ISO 273 clearance series and common metric tap drills, heat-set inserts sized from the maker's data sheet, nut pockets, printed-thread limits, teardrop holes, orientation for layer anisotropy, overhang, bridges, elephant's-foot chamfer, mesh checks (manifold, normals, shells, units) and safe printer handover (no hand-written G-code or unreviewed post-processing scripts, generated-code checks, human starts and watches the print). mechanical-engineering gets section 10 on AM anisotropy, tolerance from coupons and the cantilever snap-fit strain check with a worked example. This resolves the earlier grounding concern by making every process value a calibrated starting point rather than a standard. MIT source; text written independently.",
+      "e2_references": [
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md",
+        "skills/manufacturing-engineering/SKILL.md",
+        "skills/mechanical-engineering/references/stress-fatigue-tolerance-examples.md"
       ],
-      "dependencies": [
-        "mechanical-engineering"
-      ],
-      "owner_role": "Hardware engineering lead"
+      "evidence": "Read full body (first ~70 lines; later sections known from headings only): 3D Printing; When to Use This Skill; Workflow; Safety rules; Fits and Clearances; Holes and Fasteners in Printed Parts; start of Printing a Bolt and a Threaded Hole. E2 check: grep '3D print' (0), 'FDM' (0), 'additive manufactur' (manufacturing-engineering/SKILL.md only); manufacturing-engineering/references/capability-pfmea-fai.md (additive row), mechanical-engineering/SKILL.md (fits, tolerance stack-ups). Blob 7963f430cb36 at the recorded commit.; Integration review 2027-01-02: ISO/ASTM 52910 catalogue page returned 403 on 2027-01-02; Integration review 2027-01-02 (GAP-031 closure): re-read source at recorded commit; ISO/ASTM 52910 still not readable, so numeric values are stated as starting points requiring coupon confirmation; ISO 273 and tap drill values are standard metric practice.",
+      "e2_sections": [
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#2. Test coupons before fits",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#3. Holes, fasteners and inserts",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#5. Mesh checks before slicing",
+        "skills/manufacturing-engineering/references/design-for-additive-manufacturing.md#6. Safe handover to the printer",
+        "skills/mechanical-engineering/references/stress-fatigue-tolerance-examples.md#10. Additively manufactured parts"
+      ]
     },
     {
       "path": "skills/acquire-codebase-knowledge/SKILL.md",
@@ -12303,22 +12304,24 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Developer relations and ecosystem programmes: open versus curated marketplace decision, developer journey metrics, documentation tiering for adopters, community-versus-support routing, integration partner tiers.",
-      "decision": "deferred-roadmap",
-      "rationale": "Developer ecosystem programme design (open versus curated marketplace, developer journey metrics, documentation tiering, community-versus-support routing, partner tiers) rests on vendor and practitioner opinion; no standards body, regulator or peer-reviewed source was found that grounds these decisions, and partnerships-alliances already covers partner programme tiers generically. Revisit if a primary source emerges.",
-      "e2_references": [],
-      "evidence": "Read full body (git show; scanned headings and bold framework lines): Developer Ecosystem; When to Use; Core Frameworks 1-6 (Open vs Curated Ecosystem; Three-Year Student Program Arc; Developer Journey; Documentation Hierarchy; Community vs Support; Partner Tiering). E2 check: grep 'developer relations|devrel|developer ecosystem|developer program' (0 hits); partnerships-alliances and platform-engineering/references/golden-paths-and-devex.md catalogue entries. Blob ffd661364ce9 at the recorded commit.",
-      "priority": "P3",
-      "why_it_matters": "Developer-platform products depend on ecosystem programmes that partner and marketing skills do not address.",
-      "acceptance_criteria": [
-        "Developer journey metrics and documentation tiering",
-        "Open vs curated marketplace decision guidance",
-        "Community vs support routing and integration partner tiers"
+      "decision": "integrated",
+      "rationale": "Added developer-ecosystem-programme.md to partnerships-alliances: curated, open and hybrid marketplace decision with moderation and takedown ownership, developer journey stages defined by observable events with stage metrics (time to first successful call, share reaching production, monthly active developers), documentation tiers following Diataxis, community versus support routing rules, two integration partner tiers, programme health review and failure modes. product-marketing gets section 8 (developer-audience positioning, claims and launch package, non-vanity metrics) and platform-engineering gets section 10 (external developer surface: sandbox, credentials, rate limits, versioning and deprecation, developer-facing observability). Practice guidance, not claimed as a standard; MIT source; text written independently.",
+      "e2_references": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/product-marketing/references/positioning-and-claims.md",
+        "skills/platform-engineering/references/golden-paths-and-devex.md"
       ],
-      "dependencies": [
-        "partnerships-alliances",
-        "platform-engineering"
-      ],
-      "owner_role": "Developer relations lead"
+      "evidence": "Read full body (git show; scanned headings and bold framework lines): Developer Ecosystem; When to Use; Core Frameworks 1-6 (Open vs Curated Ecosystem; Three-Year Student Program Arc; Developer Journey; Documentation Hierarchy; Community vs Support; Partner Tiering). E2 check: grep 'developer relations|devrel|developer ecosystem|developer program' (0 hits); partnerships-alliances and platform-engineering/references/golden-paths-and-devex.md catalogue entries. Blob ffd661364ce9 at the recorded commit; Integration review 2027-01-02 (GAP-031 closure): re-read source at recorded commit; documentation tiers cite the registered diataxis source.",
+      "e2_sections": [
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#1. Decide the marketplace model",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#2. Developer journey stages and metrics",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#3. Documentation tiers",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#4. Community and support routing",
+        "skills/partnerships-alliances/references/developer-ecosystem-programme.md#5. Integration partner tiers",
+        "skills/product-marketing/references/positioning-and-claims.md#8. Developer audience positioning and launch",
+        "skills/platform-engineering/references/golden-paths-and-devex.md#10. External developer surface"
+      ]
     },
     {
       "path": "skills/gtm-enterprise-account-planning/SKILL.md",

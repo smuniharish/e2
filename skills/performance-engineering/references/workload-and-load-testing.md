@@ -61,6 +61,19 @@ export const options = {
   },
 };
 ```
+A fixed-rate peak hold with a request function (verify option names against the installed version):
+```javascript
+import http from 'k6/http';
+export const options = {
+  scenarios: {
+    peak: { executor: 'constant-arrival-rate', rate: 1200, timeUnit: '1s',
+            duration: '30m', preAllocatedVUs: 400, maxVUs: 2000 },
+  },
+  thresholds: { http_req_duration: ['p(99)<300'], http_req_failed: ['rate<0.001'] },
+};
+export default function () { http.get(`${__ENV.BASE_URL}/checkout/quote`); }
+```
+
 Do not add a fixed sleep at the end of each iteration in an arrival-rate scenario; the executor already controls pacing, and a sleep only occupies workers.
 
 Freshness: executor names and threshold syntax follow the tool's current documentation; last reviewed 2026-12.
@@ -110,6 +123,17 @@ Checks for any latency data set:
 - Are percentiles computed from merged histograms, not averaged across generators or intervals?
 
 ## 4. Test plans by type
+
+Choosing the test by question:
+
+| Question | Test | Shape | Pass criteria example |
+|---|---|---|---|
+| Do we meet the objective at expected peak? | Load | Ramp to peak arrival rate, hold 15-60 min | p99 and error rate within objective over the hold |
+| Where is the knee and how does it fail? | Stress / breakpoint | Increase rate in steps until objectives break | Knee identified; failure is graceful (shedding, 429/503), not collapse |
+| Can it absorb a sudden burst? | Spike | Jump from baseline to several times peak for minutes | Recovers within N minutes without manual action |
+| Does it degrade over time? | Soak / endurance | Realistic load for 4-24 h | Flat memory, latency and error trends; no resource exhaustion |
+| Is this commit slower? | Benchmark gate | Repeated micro or macro runs | CI for change excludes the tolerance ([regression gates](profiling-and-flame-graphs.md#5-statistical-regression-gates)) |
+| How does throughput scale with nodes or threads? | Scalability | Measure X(N) at N = 1, 2, 4, 8... | USL fit; N* above planned size with margin |
 
 ### Load test
 - Purpose: confirm objectives at expected peak.

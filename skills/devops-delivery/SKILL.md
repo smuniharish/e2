@@ -25,6 +25,7 @@ Use for CI/CD, infrastructure automation, build systems, developer platforms, de
 | SLIs, burn-rate alerts and deployment health signals | `observability-engineering` |
 | Incident handling after a bad deploy | `incident-management` |
 | Recovery objectives, backups, failover rehearsals | `disaster-recovery-engineering` |
+| Writing, linting, testing and hardening the Bash, POSIX sh and PowerShell scripts that pipelines and deployments run | `shell-scripting-engineering` |
 
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.

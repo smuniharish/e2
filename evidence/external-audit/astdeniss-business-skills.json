@@ -88,24 +88,25 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 mentions affiliate programmes and disclosure but lacks: payout ceiling derived from margin and paid CAC, refund-aligned commission lock and clawback, clauses banning brand-keyword bidding, code leakage, self-referral and cookie stuffing, coupon-site incrementality proxy, server-side conversion tracking verified with test orders (normal, expired window, refund), and an escalating enforcement ladder with evidence logging.",
-      "decision": "deferred-roadmap",
-      "rationale": "Acceptance criteria require partnerships-alliances to derive payout ceilings and commission clawback rules; D2 does not own partnerships-alliances and digital-marketing is not the target named by the criteria. Server-side tracking verification with test orders is now in digital-marketing (ads-landing-pages-creators-and-tracking.md §4). Requested from the lead.",
-      "e2_references": [],
-      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12); Frameworks & templates (Commission benchmark table, Program terms clause pack, Platform selection guide, Recruitment pitch, Activation sequence, Health dashboard spec, Fraud enforcement ladder, Worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'affiliate','brand bidding','FTC','cookie stuffing' -> digital-marketing/SKILL.md (scope line only), content-marketing/SKILL.md (disclosure), legal-contract-management; no hits for brand bidding or cookie stuffing.; Integration review 2027-01-02: Ownership check against ownership.json D2.",
-      "priority": "P3",
-      "why_it_matters": "Affiliate payouts not tied to margin and refunds create losses and fraud exposure.",
-      "acceptance_criteria": [
-        "partnerships-alliances derives payout ceilings from margin and paid CAC",
-        "Commission lock and clawback rules align with the refund window",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added an independently written affiliate programme reference to partnerships-alliances: fit test, commission ceiling derived from contribution margin, refund loss and paid CAC (worked, illustrative), attribution window and model, commission lock aligned to the refund window with clawback, terms against brand-keyword bidding, code leakage, cookie stuffing and self-referral, disclosure, coupon-site incrementality proxies and holdout, launch test orders (in-window, expired window, competing clicks, leaked code, refund, declined consent), recruitment, quality tiers, health metrics and an enforcement ladder with evidence log. Skill-specific sections added for the affiliate terms clause review (legal-contract-management), affiliate tracking operations (marketing-operations) and affiliates as a channel (digital-marketing). Concepts only; source has no licence, no text reused.",
+      "e2_references": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md",
+        "skills/partnerships-alliances/SKILL.md",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md"
       ],
-      "dependencies": [
-        "digital-marketing",
-        "partnerships-alliances",
-        "legal-contract-management",
-        "marketing-operations"
-      ],
-      "owner_role": "Partnerships lead"
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-12); Frameworks & templates (Commission benchmark table, Program terms clause pack, Platform selection guide, Recruitment pitch, Activation sequence, Health dashboard spec, Fraud enforcement ladder, Worked example); Output format; Quality checklist; Common mistakes. E2 check: grep 'affiliate','brand bidding','FTC','cookie stuffing' -> digital-marketing/SKILL.md (scope line only), content-marketing/SKILL.md (disclosure), legal-contract-management; no hits for brand bidding or cookie stuffing.; Integration review 2027-01-02: Ownership check against ownership.json D2; Integration review 2027-01-02 (GAP-031 closure): re-read source at recorded commit for concepts; wrote new E2 guidance independently; disclosure rule cites registered ftc-16-cfr-255; economics labelled illustrative, not benchmarks.",
+      "e2_sections": [
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#2. Commission ceiling from unit economics",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#4. Terms that prevent common abuse",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#6. Launch test orders",
+        "skills/partnerships-alliances/references/affiliate-programme-design.md#8. Enforcement ladder and evidence log",
+        "skills/legal-contract-management/references/contract-clause-review-playbook.md#7. Affiliate and referral programme terms",
+        "skills/marketing-operations/references/utm-taxonomy-and-consent.md#8. Affiliate tracking operations",
+        "skills/digital-marketing/references/ads-landing-pages-creators-and-tracking.md#5. Affiliate programmes as a channel"
+      ]
     },
     {
       "path": "analytics-reporting/SKILL.md",
@@ -1412,24 +1413,24 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "E2 digital-marketing has channel-to-situation selection and paid/owned/earned; brand-management has social listening and reputation. Missing organic social strategy: effort-budget-driven platform count; weighted platform scorecard (audience density, format fit, discovery mechanism, competitive gap, effort) with revisit triggers for rejected platforms; search-driven vs feed-driven content half-life; production-time math proving cadence fits capacity; per-platform voice register notes; growth loops (collaborations with similar-size accounts, substantive commenting, trend fast-follow); minimum post count before format verdicts; engagement time budget; rejecting engagement pods; follower-quality checks.",
-      "decision": "deferred-roadmap",
-      "rationale": "Organic social strategy (platform scorecards, content half-life, growth loops, engagement pods) could not be grounded in a primary standards, regulatory or peer-reviewed source; available material is vendor or practitioner blogs. Keep deferred until evidence is sourced; social listening already lives in brand-management.",
-      "e2_references": [],
-      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: north-star, audience-platform map, scorecard selection, pillars, cadence/format, voice per platform, growth loops, measurement, 90-day rollout, assemble); Frameworks & templates (Platform Selection Scorecard with worked example, minimum-effective-dose cadence table and engagement benchmarks, pillar template and example, engagement pods trade-off, voice note template, collaboration pitch template, measurement plan template); Output format; Quality checklist; Common mistakes. E2 check: grep 'social|organic|community|vanity|channel' in digital-marketing SKILL (lines 3,12,15,21,47-49) and brand-management SKILL (26,51); earlier greps showed no 'engagement rate', 'content calendar', social-media skill directory absent.; Integration review 2027-01-02: Searched for primary sources; none suitable found.",
-      "priority": "P3",
-      "why_it_matters": "Organic social needs strategy beyond channel selection.",
-      "acceptance_criteria": [
-        "digital-marketing adds an organic social strategy method",
-        "Social listening links to brand-management",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added an organic social strategy reference to digital-marketing: one outcome metric, effort budget that sets platform count, weighted platform scorecard with revisit triggers, search-driven versus feed-driven content half-life, cadence from capacity maths, minimum post count before format verdicts, growth loops with guardrails, engagement time budget, rejection of engagement pods and purchased engagement, follower-quality checks and social listening routing. Heuristics are labelled as practitioner judgement to calibrate, not standards (addresses the earlier no-primary-source concern). Skill-specific sections added for repurposing and capacity (content-marketing), voice register by network and listening (brand-management) and organic social's role and outcome metric in the plan (marketing-strategy). Concepts only; no text reused.",
+      "e2_references": [
+        "skills/digital-marketing/references/organic-social-strategy.md",
+        "skills/digital-marketing/SKILL.md",
+        "skills/content-marketing/references/editorial-operations.md",
+        "skills/brand-management/references/brand-architecture-and-equity.md",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md"
       ],
-      "dependencies": [
-        "digital-marketing",
-        "content-marketing",
-        "brand-management",
-        "marketing-strategy"
-      ],
-      "owner_role": "Social media lead"
+      "evidence": "Read full body: When to use this skill; Inputs to gather; Process (steps 1-10: north-star, audience-platform map, scorecard selection, pillars, cadence/format, voice per platform, growth loops, measurement, 90-day rollout, assemble); Frameworks & templates (Platform Selection Scorecard with worked example, minimum-effective-dose cadence table and engagement benchmarks, pillar template and example, engagement pods trade-off, voice note template, collaboration pitch template, measurement plan template); Output format; Quality checklist; Common mistakes. E2 check: grep 'social|organic|community|vanity|channel' in digital-marketing SKILL (lines 3,12,15,21,47-49) and brand-management SKILL (26,51); earlier greps showed no 'engagement rate', 'content calendar', social-media skill directory absent.; Integration review 2027-01-02: Searched for primary sources; none suitable found; Integration review 2027-01-02 (GAP-031 closure): re-read source at recorded commit for concepts; wrote new E2 guidance independently; thresholds marked as heuristics to calibrate.",
+      "e2_sections": [
+        "skills/digital-marketing/references/organic-social-strategy.md#3. Platform scorecard",
+        "skills/digital-marketing/references/organic-social-strategy.md#4. Content half-life and cadence",
+        "skills/digital-marketing/references/organic-social-strategy.md#6. Growth loops that do not need paid media",
+        "skills/content-marketing/references/editorial-operations.md#8. Repurposing for social networks",
+        "skills/brand-management/references/brand-architecture-and-equity.md#8. Voice register by social network",
+        "skills/marketing-strategy/references/measurement-and-budgeting.md#8. Role of organic social in the plan"
+      ]
     },
     {
       "path": "sop-writing/SKILL.md",

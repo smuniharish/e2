@@ -84,3 +84,14 @@ Advance only when the previous level is adopted and reliable; skipping levels us
 - How does a security fix in a shared component reach every service, and how long does it take?
 - What happens to all teams if the platform's pipeline, cluster or portal is down?
 - Which capabilities could be replaced by a managed service?
+
+## 10. External developer surface
+
+When the platform is exposed to external developers or partners, the golden path extends outside the organisation. Programme design is in `partnerships-alliances` ([developer-ecosystem-programme.md](../../partnerships-alliances/references/developer-ecosystem-programme.md)); API design in `api-engineering`.
+
+- **Sandbox:** self-service, isolated from production data, with realistic test data and the same API behaviour; reset on request.
+- **Credentials:** self-service key or OAuth client creation with least-privilege scopes, rotation and revocation; separate sandbox and production credentials.
+- **Rate limits and quotas:** published per plan, returned in responses, with clear errors and retry guidance.
+- **Versioning and deprecation:** a published policy with notice periods, deprecation signals in responses and documentation, and usage data to identify affected partners before removal.
+- **Observability for developers:** request ids in every response, logs or a dashboard developers can use to debug their own calls.
+- **Measure** time to first successful call and the share of developers reaching production, alongside internal developer experience metrics in section 6.

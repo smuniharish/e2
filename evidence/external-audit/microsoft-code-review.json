@@ -857,22 +857,21 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Machine-validated catalog and synthetic-operation contracts, tier boundaries, and a preflight that blocks source access until approved.",
-      "decision": "deferred-roadmap",
-      "rationale": "Machine-validated catalog and synthetic-operation contracts and a source-access preflight are tool-specific formats of the external plugin. Ownership, classification and access approval already appear in data-engineering references/ingestion-and-processing.md (governance table), and data contracts belong to data-quality-engineering (not owned by D2). Requested from the lead.",
-      "e2_references": [],
-      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Mode Dispatch, catalog/dataops/testing/observability/synth-data sections, Bundled Scripts & Schemas, Attribution. E2 check: skills/data-engineering/SKILL.md and skills/data-quality-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Read existing data-engineering reference; ownership.json.",
-      "priority": "P3",
-      "why_it_matters": "Machine-validated contracts prevent unapproved source access.",
-      "acceptance_criteria": [
-        "data-engineering adds catalog contracts and an approval preflight before source access",
-        "Tier boundaries are documented",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added catalog-contracts-and-access-preflight.md to data-engineering: catalogue entry fields (grain, keys, relationships with cardinality, confirmed/inferred/assumed confidence and basis, privacy classification, profile references instead of pasted profiles), catalogue validation in CI, Bronze/Silver/Gold boundaries with replay, idempotency, configuration and row-accounting invariants, an approval-gated access preflight record that blocks source reads and output writes (including for agents), synthetic data generation with fidelity and disclosure checks, and validation kept separate from drift. data-quality-engineering gets section 7 (relationship and grain tests from the catalogue, catalogue drift in CI, synthetic fidelity and distinguishability checks). Tool-neutral; does not reproduce the plugin's formats or scripts. MIT source.",
+      "e2_references": [
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md",
+        "skills/data-engineering/SKILL.md",
+        "skills/data-quality-engineering/references/data-contracts-and-schema-evolution.md"
       ],
-      "dependencies": [
-        "data-engineering",
-        "data-quality-engineering"
-      ],
-      "owner_role": "Data engineering lead"
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Mode Dispatch, catalog/dataops/testing/observability/synth-data sections, Bundled Scripts & Schemas, Attribution. E2 check: skills/data-engineering/SKILL.md and skills/data-quality-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Read existing data-engineering reference; ownership.json; Integration review 2027-01-02 (GAP-031 closure): re-read source at recorded commit; practice generalised away from the plugin's file formats.",
+      "e2_sections": [
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#1. Catalogue entry per dataset",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#2. Validate the catalogue as code",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#4. Access preflight record",
+        "skills/data-engineering/references/catalog-contracts-and-access-preflight.md#5. Synthetic data generation",
+        "skills/data-quality-engineering/references/data-contracts-and-schema-evolution.md#7. Catalogue contract validation and synthetic data checks"
+      ]
     },
     {
       "path": "plugins/planning/skills/data-science/SKILL.md",
@@ -886,23 +885,23 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Validated feasibility-study interchange and PRD handoff, strict distinction between candidate framing and experiment selection, and reproducibility details.",
-      "decision": "deferred-roadmap",
-      "rationale": "Acceptance criteria name ml-engineering, which is outside this agent's owned skills; no change made in data-analytics because the criteria require the addition in ml-engineering.",
-      "e2_references": [],
-      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Mode Dispatch, coach/feasibility/analysis/ML/problem-framing/experiment sections, Bundled Scripts & Schemas, Attribution. E2 check: skills/data-analytics/SKILL.md, skills/classical-machine-learning/SKILL.md, skills/ml-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Ownership constraint from lead task; see requests_for_lead.",
-      "priority": "P3",
-      "why_it_matters": "Feasibility studies need reproducible handoff into product requirements.",
-      "acceptance_criteria": [
-        "ml-engineering adds a feasibility-study handoff format",
-        "Candidate framing is distinguished from experiment selection",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added feasibility-study-and-handoff.md to ml-engineering: when a study is needed, study structure with stable study-local identifiers and retained superseded items, candidate framings listed without ranking before experiment selection, minimum viable experiment (baseline, deployment-faithful split, simple model, pre-registered metric, cost check), hypothesis verdicts (validated, invalidated, mixed, inconclusive, not evaluable) kept separate from execution conformance, recommendation exits, four-element reproducibility record and handoff to product requirements. data-analytics gets section 7 (analysis feasibility check) and classical-machine-learning gets section 11 (minimum viable experiment entry checks; SKILL.md unchanged because it is at the size limit). MIT source; text written independently.",
+      "e2_references": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md",
+        "skills/ml-engineering/SKILL.md",
+        "skills/data-analytics/references/metric-definitions-and-validation.md",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md"
       ],
-      "dependencies": [
-        "data-analytics",
-        "classical-machine-learning",
-        "ml-engineering"
-      ],
-      "owner_role": "Data science lead"
+      "evidence": "Read full body: Reference Loading Policy, Core Safety & Governance Contract, Mode Dispatch, coach/feasibility/analysis/ML/problem-framing/experiment sections, Bundled Scripts & Schemas, Attribution. E2 check: skills/data-analytics/SKILL.md, skills/classical-machine-learning/SKILL.md, skills/ml-engineering/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Ownership constraint from lead task; see requests_for_lead; Integration review 2027-01-02 (GAP-031 closure): re-read source at recorded commit; reproducibility consistent with registered pineau-reproducibility-2021 already mapped to ml-engineering.",
+      "e2_sections": [
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#3. Problem framing before experiment selection",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#5. Verdicts and conformance are separate",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#7. Reproducibility record",
+        "skills/ml-engineering/references/feasibility-study-and-handoff.md#8. Handoff to product requirements",
+        "skills/data-analytics/references/metric-definitions-and-validation.md#7. Analysis feasibility check",
+        "skills/classical-machine-learning/references/model-evaluation-metrics.md#11. Minimum viable experiment entry checks"
+      ]
     },
     {
       "path": "plugins/planning/skills/design-thinking/SKILL.md",

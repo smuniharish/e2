@@ -61,6 +61,15 @@ Do not treat a notified-not-commenced or pending provision as in force. Staged r
 3. Use the linked ENG rules and skills for implementation depth.
 4. Escalate requirements marked `legal_review_required` or with high `interpretation_risk`.
 
+## Control-to-rule mapping
+
+Every engineering control must either link to one or more engineering rules in `rules` or give a `no_rule_reason`:
+
+- **Linked controls.** `rules` lists the ENG rule ids that implement or verify the control. A link is added only when the rule genuinely covers the control; weak links are not forced. Where a recurring engineering concern had no rule, a rule was added to the registry instead. Examples are accessibility conformance testing (ENG-TV-021), AI evaluation (ENG-TV-022), AI documentation and disclosure (ENG-DM-013), human review of automated decisions (ENG-DP-018), notices and consent records (ENG-SEC-042), the personal-data inventory (ENG-SEC-043), impact-assessment gates (ENG-SEC-044), third-party agreement gates (ENG-SEC-045), age and guardian verification (ENG-SEC-046) and incident notification clocks (ENG-SEC-047).
+- **Organisational controls.** `rules` is empty and `no_rule_reason` explains why no engineering rule applies. Typical cases are legal classification or applicability decisions, appointments, contracting, governance registers and audit scoping documents. The reason names the related rule where part of the work is engineering.
+
+`e2 validate compliance` rejects a control that has neither, and reports how many controls are linked to rules and how many are organisational.
+
 Compliance requirements cannot be waived through [`../principles/rule-exceptions.json`](../principles/rule-exceptions.json). Inapplicability is a reviewed determination, not an exception.
 
 ## Validation and limits
@@ -69,6 +78,7 @@ Compliance requirements cannot be waived through [`../principles/rule-exceptions
 - instrument and binding pairs;
 - dated statuses, and commencement dates where a provision is commenced;
 - that references resolve to registered sources, skills, rules and jurisdictions;
+- that every engineering control has non-empty `rules` or a `no_rule_reason`;
 - that every legally binding instrument is flagged for legal review;
 - that every jurisdiction file lists its frameworks;
 - that every pack is exercised by a tagged evaluation scenario.

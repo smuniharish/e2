@@ -146,3 +146,16 @@ Validation design:
 - **Should:** Hold out an out-of-time sample (the most recent periods, never used for binning, selection or tuning) and, where the model will be used across branches, products or partner organisations, an out-of-organisation sample; report discrimination (AUC or Gini) and calibration on each.
 - **Should:** Remove features whose permutation importance on the holdout is indistinguishable from a shuffled-noise control feature.
 - **Should:** Document the model for independent validation (purpose, data, assumptions, limitations, ongoing monitoring) and run the fairness assessment in section 9 before use; adverse-action reasons must map to the scorecard's actual characteristics.
+
+## 11. Minimum viable experiment entry checks
+
+Before the first model run of a new problem (the full feasibility study and handoff are in `ml-engineering`, [feasibility-study-and-handoff.md](../../ml-engineering/references/feasibility-study-and-handoff.md)):
+
+- The label exists, is defined in writing, and its source and delay are known.
+- A baseline from section 5 (majority class, simple rule or current process) is computed on the same split.
+- The split mirrors deployment (time-based for forecasting the future), and the leakage checklist has been run.
+- The primary metric and the threshold for success are written down before training.
+- Slices that matter for the decision are named in advance (section 7).
+- Data snapshot, parameters, code commit and environment are recorded for the run.
+
+Report a result that misses the threshold, or beats it only through a changed split or metric, as inconclusive rather than validated.

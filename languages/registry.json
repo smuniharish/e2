@@ -24,7 +24,7 @@
     "pack_licence": "MIT",
     "pack_licence_evidence": [
       "https://api.github.com/repos/kreuzberg-dev/tree-sitter-language-pack (license.spdx_id MIT)",
-      "https://cdn.jsdelivr.net/gh/xberg-io/tree-sitter-language-pack@6d371e749f65d9cc48493cdb8f7bbd70622de055/LICENSE"
+      "https://github.com/xberg-io/tree-sitter-language-pack/blob/6d371e749f65d9cc48493cdb8f7bbd70622de055/LICENSE"
     ],
     "retrieved": "2027-01-02",
     "inventory_file": "sources/language_definitions.json",
@@ -1383,10 +1383,10 @@
         ]
       },
       "specialist_skills": [
-        "engineering-foundations"
+        "shell-scripting-engineering"
       ],
       "limitations": [
-        "covered by engineering-foundations shell-scripting reference, not a dedicated skill"
+        "shell-scripting-engineering covers Bash and POSIX sh"
       ],
       "maturity": "profiled"
     },
@@ -2161,7 +2161,7 @@
         "repository": "https://github.com/SwornSystems/tree-sitter-cedar",
         "revision": "2e9f10824728b13d4c019774b32ca0a883e97f96",
         "licence": "Apache-2.0 AND MIT",
-        "licence_evidence": "https://github.com/SwornSystems/tree-sitter-cedar/blob/2e9f10824728b13d4c019774b32ca0a883e97f96/LICENSE-APACHE"
+        "licence_evidence": "https://github.com/SwornSystems/tree-sitter-cedar/blob/2e9f10824728b13d4c019774b32ca0a883e97f96/LICENSE-MIT"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -2181,7 +2181,7 @@
         "repository": "https://github.com/SwornSystems/tree-sitter-cedar",
         "revision": "2e9f10824728b13d4c019774b32ca0a883e97f96",
         "licence": "Apache-2.0 AND MIT",
-        "licence_evidence": "https://github.com/SwornSystems/tree-sitter-cedar/blob/2e9f10824728b13d4c019774b32ca0a883e97f96/LICENSE-APACHE"
+        "licence_evidence": "https://github.com/SwornSystems/tree-sitter-cedar/blob/2e9f10824728b13d4c019774b32ca0a883e97f96/LICENSE-MIT"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -3200,11 +3200,13 @@
           "Windows support maturity"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 Crystal skill"
+      "specialist_skills": [
+        "c-cpp-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "covered by the c-cpp-engineering C ABI reference (interop only)"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "csharp",
@@ -3633,7 +3635,7 @@
         "repository": "https://github.com/grammar-grove/tree-sitter-cython",
         "revision": "f3a8dec39f7bc642d0015b17cf6735c1ac61620b",
         "licence": "Apache-2.0 AND MIT",
-        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cython/blob/f3a8dec39f7bc642d0015b17cf6735c1ac61620b/LICENSE"
+        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-cython/blob/f3a8dec39f7bc642d0015b17cf6735c1ac61620b/LICENSE-Apache-2.0"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -3716,11 +3718,13 @@
           "compiler differences between DMD/LDC/GDC"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 D skill"
+      "specialist_skills": [
+        "c-cpp-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "covered by the c-cpp-engineering C ABI reference (interop and -betterC only)"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "d2",
@@ -3779,7 +3783,7 @@
         "repository": "https://github.com/grammar-grove/tree-sitter-dart",
         "revision": "a9c2ed00c11686945e4f0a38b7dd270ccb975e22",
         "licence": "BSD-3-Clause AND MIT",
-        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dart/blob/a9c2ed00c11686945e4f0a38b7dd270ccb975e22/LICENSE"
+        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-dart/blob/a9c2ed00c11686945e4f0a38b7dd270ccb975e22/LICENSE-BSD-3-Clause"
       },
       "toolchain": {
         "compiler_or_interpreter": [
@@ -3840,11 +3844,13 @@
           "late variables accessed before init"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no Dart skill; mobile-engineering mentions Flutter only for stack selection"
+      "specialist_skills": [
+        "dart-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "dart-engineering covers Dart and Flutter application engineering"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "dataflex",
@@ -4653,11 +4659,13 @@
           "large binaries retained by references"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 BEAM/Elixir skill"
+      "specialist_skills": [
+        "elixir-erlang-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "elixir-erlang-engineering covers Elixir, OTP, Phoenix and Ecto"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "elm",
@@ -4963,11 +4971,13 @@
           "hot-code-loading state mismatches"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 Erlang/OTP skill"
+      "specialist_skills": [
+        "elixir-erlang-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "elixir-erlang-engineering covers Erlang/OTP; Elixir-only tools (Sobelow, mix_audit) have no Erlang equivalent"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "esdl",
@@ -5811,8 +5821,8 @@
         "pack_name": "gemini",
         "repository": "https://git.sr.ht/~nbsp/tree-sitter-gemini",
         "revision": "b60a42df3f76bd4e8f988465309d705a007dc506",
-        "licence": "unknown",
-        "licence_evidence": "unknown"
+        "licence": "MIT",
+        "licence_evidence": "https://git.sr.ht/~nbsp/tree-sitter-gemini/archive/b60a42df3f76bd4e8f988465309d705a007dc506.tar.gz"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -6444,7 +6454,7 @@
         "repository": "https://github.com/grammar-grove/tree-sitter-gpr",
         "revision": "234dc59f1d43abfff3a3171a1d4a309a89c38b41",
         "licence": "Apache-2.0 WITH LLVM-exception AND MIT",
-        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gpr/blob/234dc59f1d43abfff3a3171a1d4a309a89c38b41/LICENSE"
+        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-gpr/blob/234dc59f1d43abfff3a3171a1d4a309a89c38b41/LICENSE-Apache-2.0"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -6878,11 +6888,13 @@
           "extension-heavy code hard to maintain"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 Haskell skill"
+      "specialist_skills": [
+        "haskell-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "haskell-engineering covers Haskell language, packaging, testing and profiling"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "haskell-literate",
@@ -8691,11 +8703,13 @@
           "1-based indexing errors"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no Julia skill; scientific-computing and numerical-methods apply language-neutrally"
+      "specialist_skills": [
+        "julia-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "julia-engineering covers Julia performance, packaging and numerical testing"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "just",
@@ -9507,11 +9521,13 @@
           "LuaJIT and Lua 5.4 incompatibilities"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 Lua skill; redis-engineering covers only Redis script atomicity and argument passing"
+      "specialist_skills": [
+        "shell-scripting-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "covered by a shell-scripting-engineering reference (embedding and scripting); redis-engineering covers Redis scripts"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "lua-format-string",
@@ -10217,8 +10233,8 @@
         "pack_name": "metamath",
         "repository": "https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath",
         "revision": "f42e2e0242b0a98ffd57acdfa8f96c0fe9a9c03e",
-        "licence": "unknown",
-        "licence_evidence": "unknown"
+        "licence": "CC0-1.0",
+        "licence_evidence": "https://git.sr.ht/~m4dh0rs3/tree-sitter-metamath/archive/f42e2e0242b0a98ffd57acdfa8f96c0fe9a9c03e.tar.gz"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -10655,11 +10671,13 @@
           "small ecosystem and package maturity"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 Nim skill"
+      "specialist_skills": [
+        "c-cpp-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "covered by the c-cpp-engineering C ABI reference (interop only)"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "nim-format-string",
@@ -10968,12 +10986,14 @@
           "mixing ARC and non-ARC code"
         ]
       },
-      "specialist_skills": [],
+      "specialist_skills": [
+        "swift-engineering"
+      ],
       "limitations": [
-        "no E2 skill covers Objective-C; mobile-engineering only addresses iOS platform concerns",
+        "covered as interoperability and migration in a swift-engineering reference, not as a primary language",
         "archive documentation is no longer updated by Apple"
       ],
-      "maturity": "tool-aware"
+      "maturity": "specialist"
     },
     {
       "id": "objectscript-routine",
@@ -11088,11 +11108,13 @@
           "non-exhaustive matches ignored as warnings"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 OCaml skill"
+      "specialist_skills": [
+        "haskell-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "covered by a haskell-engineering reference for typed functional practitioners, not a dedicated skill"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "ocaml-interface",
@@ -11618,8 +11640,8 @@
         "pack_name": "perl",
         "repository": "https://github.com/grammar-grove/tree-sitter-perl",
         "revision": "317ac29cf71bb7d636fe65662a99cefd3a36c5e3",
-        "licence": "Artistic-1.0 AND BSD-3-Clause AND MIT",
-        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-perl/blob/317ac29cf71bb7d636fe65662a99cefd3a36c5e3/LICENSE"
+        "licence": "Artistic-1.0-Perl AND BSD-3-Clause AND MIT",
+        "licence_evidence": "https://github.com/grammar-grove/tree-sitter-perl/blob/317ac29cf71bb7d636fe65662a99cefd3a36c5e3/LICENSE-Artistic-1.0-Perl"
       },
       "toolchain": {
         "compiler_or_interpreter": [
@@ -11681,12 +11703,14 @@
           "circular references leak memory"
         ]
       },
-      "specialist_skills": [],
+      "specialist_skills": [
+        "shell-scripting-engineering"
+      ],
       "limitations": [
-        "no E2 skill covers Perl",
+        "covered by a shell-scripting-engineering reference for existing scripts, not deep application guidance",
         "no maintained Perl-specific security scanner verified"
       ],
-      "maturity": "tool-aware"
+      "maturity": "specialist"
     },
     {
       "id": "perm",
@@ -11838,11 +11862,13 @@
           "relying on superglobals without validation"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no dedicated PHP skill; only generic web-application-security and secure-code-review guidance applies"
+      "specialist_skills": [
+        "php-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "php-engineering covers PHP, Composer and framework security; framework versions move quickly, so check them"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "php-only",
@@ -12308,12 +12334,12 @@
         ]
       },
       "specialist_skills": [
-        "engineering-foundations"
+        "shell-scripting-engineering"
       ],
       "limitations": [
-        "covered by engineering-foundations shell-scripting reference, not a dedicated skill"
+        "shell-scripting-engineering covers PowerShell scripting; Windows administration policy is out of scope"
       ],
-      "maturity": "tool-aware"
+      "maturity": "specialist"
     },
     {
       "id": "printf",
@@ -13956,11 +13982,13 @@
           "nil errors from method chains"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no dedicated Ruby or Rails skill; only generic web-application-security guidance applies"
+      "specialist_skills": [
+        "ruby-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "ruby-engineering covers Ruby and Rails; gems outside its scope need their own documentation"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "rust",
@@ -14232,12 +14260,13 @@
       },
       "specialist_skills": [
         "java-engineering",
+        "scala-engineering",
         "spark-engineering"
       ],
       "limitations": [
-        "no Scala language skill; java-engineering covers JVM runtime and spark-engineering covers Spark jobs"
+        "scala-engineering covers the Scala language; java-engineering covers JVM runtime tuning and spark-engineering covers Spark jobs"
       ],
-      "maturity": "tool-aware"
+      "maturity": "evaluated"
     },
     {
       "id": "scfg",
@@ -14603,7 +14632,7 @@
         "repository": "https://github.com/slint-ui/tree-sitter-slint",
         "revision": "0571ad2fddb0079bb5d0dc849a49ca872e21c954",
         "licence": "MIT",
-        "licence_evidence": "https://github.com/slint-ui/tree-sitter-slint/blob/0571ad2fddb0079bb5d0dc849a49ca872e21c954/tree-sitter.json"
+        "licence_evidence": "https://github.com/slint-ui/tree-sitter-slint/blob/0571ad2fddb0079bb5d0dc849a49ca872e21c954/README.md"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -14622,8 +14651,8 @@
         "pack_name": "slisp",
         "repository": "https://git.sr.ht/~xguerin/tree-sitter-slisp",
         "revision": "2105d4c2e030d3db3d98c47634bb704862e114a9",
-        "licence": "unknown",
-        "licence_evidence": "unknown"
+        "licence": "BSD-2-Clause",
+        "licence_evidence": "https://git.sr.ht/~xguerin/tree-sitter-slisp/archive/2105d4c2e030d3db3d98c47634bb704862e114a9.tar.gz"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -15516,8 +15545,8 @@
         "pack_name": "styx",
         "repository": "https://github.com/bearcove/styx",
         "revision": "5a8e4669562e560937c27308e2ece70de63e0ba8",
-        "licence": "Apache-2.0 AND MIT",
-        "licence_evidence": "https://github.com/bearcove/styx/blob/5a8e4669562e560937c27308e2ece70de63e0ba8/LICENSE-APACHE"
+        "licence": "Apache-2.0 OR MIT",
+        "licence_evidence": "https://github.com/bearcove/styx/blob/5a8e4669562e560937c27308e2ece70de63e0ba8/crates/tree-sitter-styx/LICENSE-MIT"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -15748,11 +15777,12 @@
         ]
       },
       "specialist_skills": [
-        "mobile-engineering"
+        "mobile-engineering",
+        "swift-engineering"
       ],
       "limitations": [
-        "mobile-engineering covers iOS platform concerns, not Swift language depth",
-        "server-side Swift and SwiftUI internals not covered"
+        "swift-engineering covers the Swift language, concurrency and server-side Swift; mobile-engineering covers iOS platform concerns",
+        "mobile-engineering covers iOS platform concerns, not Swift language depth"
       ],
       "maturity": "specialist"
     },
@@ -15921,9 +15951,11 @@
           "Blocking vs non-blocking assignment rules from Verilog still apply."
         ]
       },
-      "specialist_skills": [],
+      "specialist_skills": [
+        "hardware-description-engineering"
+      ],
       "limitations": [
-        "No E2 skill gives deep HDL guidance: hardware-engineering covers board-level schematic/PCB work and embedded-systems covers firmware, not RTL design or verification.",
+        "hardware-description-engineering covers RTL design and verification; vendor tool flows need vendor documentation",
         "Commercial simulator feature support was not verified."
       ],
       "maturity": "profiled"
@@ -15964,8 +15996,8 @@
         "pack_name": "t32",
         "repository": "https://github.com/xasc/tree-sitter-t32",
         "revision": "d36444f35ca71cc2dbd4c7db6ef872281fafedd1",
-        "licence": "MIT AND BSD-2-Clause",
-        "licence_evidence": "https://github.com/xasc/tree-sitter-t32/blob/d36444f35ca71cc2dbd4c7db6ef872281fafedd1/tree-sitter.json"
+        "licence": "MIT",
+        "licence_evidence": "https://github.com/xasc/tree-sitter-t32/blob/d36444f35ca71cc2dbd4c7db6ef872281fafedd1/REUSE.toml"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -16118,9 +16150,11 @@
           "expr without braces is slow and unsafe"
         ]
       },
-      "specialist_skills": [],
+      "specialist_skills": [
+        "shell-scripting-engineering"
+      ],
       "limitations": [
-        "no E2 Tcl skill",
+        "covered by a shell-scripting-engineering reference (EDA and tooling scripts); package management tooling unverified",
         "package management tooling unverified"
       ],
       "maturity": "profiled"
@@ -17327,12 +17361,14 @@
           "Clock-domain crossings without synchronisers pass simulation but fail in silicon."
         ]
       },
-      "specialist_skills": [],
+      "specialist_skills": [
+        "hardware-description-engineering"
+      ],
       "limitations": [
-        "No E2 skill gives deep HDL guidance: hardware-engineering covers board-level schematic/PCB work and embedded-systems covers firmware, not RTL design or verification.",
+        "hardware-description-engineering covers RTL design and verification; vendor tool flows need vendor documentation",
         "IEEE standards are paywalled; only the standard's landing page was verified."
       ],
-      "maturity": "tool-aware"
+      "maturity": "specialist"
     },
     {
       "id": "verse",
@@ -17445,9 +17481,11 @@
           "VHDL-2008/2019 feature support differs between tools."
         ]
       },
-      "specialist_skills": [],
+      "specialist_skills": [
+        "hardware-description-engineering"
+      ],
       "limitations": [
-        "No E2 skill gives deep HDL guidance: hardware-engineering covers board-level schematic/PCB work and embedded-systems covers firmware, not RTL design or verification.",
+        "hardware-description-engineering covers RTL design and verification; vendor tool flows need vendor documentation",
         "IEEE 1076 text is paywalled; only the landing page was verified."
       ],
       "maturity": "profiled"
@@ -17677,8 +17715,8 @@
         "pack_name": "wdl",
         "repository": "https://github.com/stjude-rust-labs/tree-sitter-wdl",
         "revision": "5f731840131408ca81569474b075bdf68b8ead3f",
-        "licence": "Apache-2.0 AND MIT",
-        "licence_evidence": "https://github.com/stjude-rust-labs/tree-sitter-wdl/blob/5f731840131408ca81569474b075bdf68b8ead3f/LICENSE-APACHE"
+        "licence": "Apache-2.0 OR MIT",
+        "licence_evidence": "https://github.com/stjude-rust-labs/tree-sitter-wdl/blob/5f731840131408ca81569474b075bdf68b8ead3f/LICENSE-MIT"
       },
       "specialist_skills": [],
       "maturity": "parsed"
@@ -17717,7 +17755,7 @@
         "pack_name": "wesl",
         "repository": "https://github.com/webgpu-tools/tree-sitter-wesl",
         "revision": "b600a65818e4dd7f4d32407d1427643c27f3c389",
-        "licence": "Apache-2.0 AND MIT AND W3C",
+        "licence": "(Apache-2.0 OR MIT) AND W3C-20150513",
         "licence_evidence": "https://github.com/webgpu-tools/tree-sitter-wesl/blob/b600a65818e4dd7f4d32407d1427643c27f3c389/COPYRIGHT"
       },
       "specialist_skills": [],
@@ -18380,22 +18418,23 @@
         "concurrency": "threads and atomics in std",
         "security_considerations": [
           "manual memory management; use-after-free possible",
-          "ReleaseFast removes safety checks",
+          "fast (formerly ReleaseFast) and small optimisation modes remove safety checks",
           "pre-1.0 std API churn"
         ],
         "performance_characteristics": "C-comparable; no hidden allocations",
         "common_pitfalls": [
           "language and std breaking changes before 1.0",
           "forgetting to free/deinit",
-          "using ReleaseFast where checks are needed"
+          "using the fast mode (formerly ReleaseFast) where checks are needed"
         ]
       },
-      "specialist_skills": [],
-      "limitations": [
-        "no E2 Zig skill",
-        "pre-1.0 language; versions unverified"
+      "specialist_skills": [
+        "c-cpp-engineering"
       ],
-      "maturity": "tool-aware"
+      "limitations": [
+        "covered by the c-cpp-engineering C ABI reference (interop and build); pre-1.0 language, APIs change between releases; mode names and @cImport changed in 0.17 (see CLM-310)"
+      ],
+      "maturity": "specialist"
     },
     {
       "id": "ziggy",
@@ -18505,170 +18544,90 @@
     {
       "pack_name": "brightscript",
       "licence": "NOASSERTION",
-      "pack_declared_licence": "MIT",
+      "pack_declared_licence": "MIT (pack supplies standard MIT text via grammar_notice_overrides.json)",
       "cross_check": "not-comparable",
       "basis": "manifest-declaration",
-      "note": "manifests disagree: package.json declares ISC, Cargo.toml and pyproject.toml declare MIT; no licence file at the pinned revision"
+      "note": "Re-checked 2027-01-02 at the pinned revision: No LICENSE/COPYING file at pinned revision (root listing via GitHub API); manifests disagree (ISC vs MIT). Registry NOASSERTION is accurate; the pack's MIT is an assumption."
     },
     {
       "pack_name": "cedar",
       "licence": "Apache-2.0 AND MIT",
-      "pack_declared_licence": "Apache-2.0",
+      "pack_declared_licence": "Apache-2.0 (sources/license_cache.json)",
       "cross_check": "differs",
       "basis": "licence-file-text",
-      "note": "separate LICENSE-APACHE and LICENSE-MIT files (a common dual-licence convention, often MIT OR Apache-2.0) - combined conservatively with AND; actual terms not verified from README/manifest; no licence file in grammar subdirectory 'cedar'; repository-root licence used"
+      "note": "Re-checked 2027-01-02 at the pinned revision: Licence texts are Apache-2.0 and MIT. Manifests say 'MIT OR Apache-2.0', but the README says 'licensed under the terms of both'. The pack declares Apache-2.0 only. Registry AND is the conservative reading; confirm OR vs AND with the author. No licence file in the grammar subdirectory; root files apply."
     },
     {
       "pack_name": "cedarschema",
       "licence": "Apache-2.0 AND MIT",
-      "pack_declared_licence": "Apache-2.0",
+      "pack_declared_licence": "Apache-2.0 (sources/license_cache.json)",
       "cross_check": "differs",
       "basis": "licence-file-text",
-      "note": "separate LICENSE-APACHE and LICENSE-MIT files (a common dual-licence convention, often MIT OR Apache-2.0) - combined conservatively with AND; actual terms not verified from README/manifest; no licence file in grammar subdirectory 'cedarschema'; repository-root licence used"
-    },
-    {
-      "pack_name": "dart",
-      "licence": "BSD-3-Clause AND MIT",
-      "pack_declared_licence": "MIT",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": "several licence texts present (LICENSE, LICENSE-BSD-3-Clause); combined conservatively with AND; relationship (AND/OR, per-file scope) not verified"
-    },
-    {
-      "pack_name": "elsa",
-      "licence": "MIT",
-      "pack_declared_licence": "MIT",
-      "cross_check": "match",
-      "basis": "manifest-declaration",
-      "note": "declared in package.json and Cargo.toml; no licence text file at the pinned revision"
-    },
-    {
-      "pack_name": "gemini",
-      "licence": "unknown",
-      "pack_declared_licence": "MIT",
-      "cross_check": "not-comparable",
-      "basis": "unverified",
-      "note": "git.sr.ht returned HTTP 418 to every automated request (listing and blob); licence text not read"
-    },
-    {
-      "pack_name": "gpr",
-      "licence": "Apache-2.0 WITH LLVM-exception AND MIT",
-      "pack_declared_licence": "Apache-2.0 AND MIT",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": "several licence texts present (LICENSE, LICENSE-Apache-2.0); combined conservatively with AND; relationship (AND/OR, per-file scope) not verified"
-    },
-    {
-      "pack_name": "metamath",
-      "licence": "unknown",
-      "pack_declared_licence": "CC0-1.0",
-      "cross_check": "not-comparable",
-      "basis": "unverified",
-      "note": "git.sr.ht returned HTTP 418 to every automated request (listing and blob); licence text not read"
-    },
-    {
-      "pack_name": "perl",
-      "licence": "Artistic-1.0 AND BSD-3-Clause AND MIT",
-      "pack_declared_licence": "MIT AND BSD-3-Clause AND Artistic-1.0-Perl",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": "several licence texts present (LICENSE, LICENSE-Artistic-1.0-Perl, LICENSE-BSD-3-Clause); combined conservatively with AND; relationship (AND/OR, per-file scope) not verified"
-    },
-    {
-      "pack_name": "pgn",
-      "licence": "BSD-2-Clause",
-      "pack_declared_licence": "BSD-2-Clause",
-      "cross_check": "match",
-      "basis": "manifest-declaration",
-      "note": "declared in tree-sitter.json, package.json and Cargo.toml; no licence text file at the pinned revision"
-    },
-    {
-      "pack_name": "proverif",
-      "licence": "MIT",
-      "pack_declared_licence": "0BSD AND MIT",
-      "cross_check": "pack-superset",
-      "basis": "licence-file-text",
-      "note": null
+      "note": "Re-checked 2027-01-02 at the pinned revision: Licence texts are Apache-2.0 and MIT. Manifests say 'MIT OR Apache-2.0', but the README says 'licensed under the terms of both'. The pack declares Apache-2.0 only. Registry AND is the conservative reading; confirm OR vs AND with the author. No licence file in the grammar subdirectory; root files apply."
     },
     {
       "pack_name": "rocq",
       "licence": "MIT",
-      "pack_declared_licence": "MIT",
+      "pack_declared_licence": "MIT (pack supplies standard MIT text via grammar_notice_overrides.json)",
       "cross_check": "match",
       "basis": "manifest-declaration",
-      "note": "declared in tree-sitter.json, package.json and Cargo.toml; no licence text file at the pinned revision"
+      "note": "Re-checked 2027-01-02 at the pinned revision: No licence file at pinned revision (Cargo.toml lists '/LICENSE' in include, but the file is absent). All manifests consistently declare MIT."
     },
     {
-      "pack_name": "slisp",
-      "licence": "unknown",
-      "pack_declared_licence": "BSD-2-Clause",
-      "cross_check": "not-comparable",
-      "basis": "unverified",
-      "note": "git.sr.ht returned HTTP 418 to every automated request (listing and blob); licence text not read"
-    },
-    {
-      "pack_name": "styx",
-      "licence": "Apache-2.0 AND MIT",
-      "pack_declared_licence": "Apache-2.0",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": "separate LICENSE-APACHE and LICENSE-MIT files (a common dual-licence convention, often MIT OR Apache-2.0) - combined conservatively with AND; actual terms not verified from README/manifest"
-    },
-    {
-      "pack_name": "twig",
+      "pack_name": "elsa",
       "licence": "MIT",
-      "pack_declared_licence": "WTFPL",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": null
+      "pack_declared_licence": "MIT (pack supplies standard MIT text via grammar_notice_overrides.json)",
+      "cross_check": "match",
+      "basis": "manifest-declaration",
+      "note": "Re-checked 2027-01-02 at the pinned revision: No licence file at pinned revision; manifests consistently declare MIT."
     },
     {
-      "pack_name": "wesl",
-      "licence": "Apache-2.0 AND MIT AND W3C",
-      "pack_declared_licence": "Apache-2.0",
+      "pack_name": "perl",
+      "licence": "Artistic-1.0-Perl AND BSD-3-Clause AND MIT",
+      "pack_declared_licence": "MIT AND BSD-3-Clause AND Artistic-1.0-Perl",
       "cross_check": "differs",
       "basis": "licence-file-text",
-      "note": "separate LICENSE-APACHE and LICENSE-MIT files (a common dual-licence convention, often MIT OR Apache-2.0) - combined conservatively with AND; actual terms not verified from README/manifest"
+      "note": "Re-checked 2027-01-02 at the pinned revision: The text is Perl's 'The \"Artistic License\"' with clause 8 (Aggregation), i.e. Artistic-1.0-Perl. The registry's 'Artistic-1.0' is the wrong SPDX variant. Metadata and the pack agree with the texts. Human review is needed because Artistic-1.0 conditions apply to code compiled into generated parsers."
     },
     {
-      "pack_name": "wit",
-      "licence": "Apache-2.0 WITH LLVM-exception",
-      "pack_declared_licence": "Apache-2.0",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": null
-    },
-    {
-      "pack_name": "cython",
-      "licence": "Apache-2.0 AND MIT",
-      "pack_declared_licence": "MIT",
-      "cross_check": "differs",
-      "basis": "licence-file-text",
-      "note": "several licence texts present (LICENSE, LICENSE-Apache-2.0); combined conservatively with AND; relationship (AND/OR, per-file scope) not verified"
+      "pack_name": "pgn",
+      "licence": "BSD-2-Clause",
+      "pack_declared_licence": "BSD-2-Clause (pack supplies standard text via grammar_notice_overrides.json)",
+      "cross_check": "match",
+      "basis": "manifest-declaration",
+      "note": "Re-checked 2027-01-02 at the pinned revision: No licence file at pinned revision; manifests consistently declare BSD-2-Clause."
     },
     {
       "pack_name": "slint",
       "licence": "MIT",
       "pack_declared_licence": "MIT",
       "cross_check": "match",
-      "basis": "manifest-declaration",
-      "note": "REUSE layout: LICENSES/MIT.txt present and manifests declare MIT; README states some files carry other notices (Slint's GPL-3.0-only OR commercial licences appear in README header comment) - per-file review needed"
+      "basis": "licence-file-text",
+      "note": "Re-checked 2027-01-02 at the pinned revision: The MIT text and manifests agree. The repository has a GPL-3.0-only/commercial marker on the README and a vague statement about generated files. The copyright holder (SixtyFPS GmbH) is not in the licence file. Confirm nothing GPL-covered is compiled into the parser."
     },
     {
-      "pack_name": "t32",
-      "licence": "MIT AND BSD-2-Clause",
-      "pack_declared_licence": "MIT",
-      "cross_check": "differs",
-      "basis": "manifest-declaration",
-      "note": "REUSE layout: LICENSES/MIT.txt and LICENSES/BSD-2-Clause.txt; pyproject.toml declares 'MIT AND BSD-2-Clause'; README mentions Lauterbach-copyright example content"
+      "pack_name": "slisp",
+      "licence": "BSD-2-Clause",
+      "pack_declared_licence": "BSD-2-Clause",
+      "cross_check": "not-comparable",
+      "basis": "licence-file-text",
+      "note": "Re-checked 2027-01-02 at the pinned revision: The LICENSE text is BSD-2-Clause, but all four manifests declare ISC. The pack follows the text. Registry 'unknown' is stale. The author should reconcile the manifests and the licence file."
     },
     {
-      "pack_name": "wdl",
-      "licence": "Apache-2.0 AND MIT",
-      "pack_declared_licence": "Apache-2.0",
+      "pack_name": "styx",
+      "licence": "Apache-2.0 OR MIT",
+      "pack_declared_licence": "Apache-2.0 (sources/license_cache.json)",
       "cross_check": "differs",
       "basis": "licence-file-text",
-      "note": "separate LICENSE-APACHE and LICENSE-MIT files (a common dual-licence convention, often MIT OR Apache-2.0) - combined conservatively with AND; actual terms not verified from README/manifest"
+      "note": "Re-checked 2027-01-02 at the pinned revision: Both texts are in the grammar crate. The workspace declares 'MIT OR Apache-2.0', but the grammar crate manifests declare MIT only, and the pack says Apache-2.0. Registry 'Apache-2.0 AND MIT' overstates it. The declarations conflict, so OR vs MIT-only needs confirmation."
+    },
+    {
+      "pack_name": "wesl",
+      "licence": "(Apache-2.0 OR MIT) AND W3C-20150513",
+      "pack_declared_licence": "Apache-2.0 (sources/license_cache.json)",
+      "cross_check": "differs",
+      "basis": "licence-file-text",
+      "note": "Re-checked 2027-01-02 at the pinned revision: COPYRIGHT/README: Apache-2.0 OR MIT except noted portions under W3C licence; manifests say MIT only; pack says Apache-2.0. The W3C text is the 2023 'software-license-2023' version (closest SPDX W3C-20150513; exact id unconfirmed). Registry AND overstates. Conflicting declarations."
     }
   ]
 }

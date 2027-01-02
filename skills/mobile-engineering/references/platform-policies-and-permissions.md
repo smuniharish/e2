@@ -2,6 +2,8 @@
 
 Store and platform rules change every year. Treat the specific dates and API levels below as the position checked on 2027-01-02 and confirm them against the current Apple and Google documentation before a release.
 
+Deadlines, toolchain requirements, ATT, lifecycle, background work, Data safety and Baseline Profiles are covered with their primary sources in [Apple and Android platform guidance](apple-android-platform-guidance.md).
+
 ## 1. Apple App Review checks before submission
 
 | Area | Check |

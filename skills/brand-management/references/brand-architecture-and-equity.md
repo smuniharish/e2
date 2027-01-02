@@ -122,3 +122,16 @@ Rules:
 **Should:** test each audience message with members of that audience for comprehension and credibility before scaling spend, and record what was changed as a result.
 
 **Should:** keep the matrix with the voice guidelines so copywriters, sales and support draw from the same approved rows.
+
+## 8. Voice register by social network
+
+The brand voice stays constant; the register (formality, length, humour, use of first person) adapts to each network's norms. Keep a short register table with the voice guidelines:
+
+| Attribute | Professional network | Short-video network | Community forum | Customer-care replies |
+| --- | --- | --- | --- | --- |
+| Formality | Medium to high | Low to medium | Matches the community | Medium; calm and clear |
+| Speaker | Company and named experts | Named people on camera | Named staff, identified as staff | Named agent or team |
+| Humour | Sparing | Where it fits the brand | Only when the community uses it | Avoid in complaints |
+| Must never | Overclaim, undisclosed sponsorship | Use unlicensed audio or others' content without rights | Post as a customer | Argue publicly or share personal data |
+
+Review the table when a new network is added and after any public incident. Social listening (mentions, sentiment and recurring themes) feeds the brand tracker in section 3; record the listening query with each result so changes in the query are not mistaken for changes in perception. Platform choice and cadence belong to `digital-marketing` ([organic-social-strategy.md](../../digital-marketing/references/organic-social-strategy.md)).

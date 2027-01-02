@@ -14,6 +14,17 @@ Profile before optimising, and make the profile answer a specific question: wher
 | Hardware efficiency? | Hardware counters | Instructions per cycle, cache misses, branch misses | Needs host access; noisy in VMs |
 | Where does a single request spend time across services? | Distributed tracing | Span timings per service and call | Intra-process detail |
 
+Starting point by symptom:
+
+| Symptom | Start with |
+|---|---|
+| High CPU, throughput limited | Sampling CPU profiler, on-CPU flame graph |
+| Low CPU but slow | Off-CPU or wall-clock profiler, lock contention profile, trace spans |
+| GC pauses, memory churn | Allocation profiler (bytes and objects by stack), GC logs |
+| Slow only under concurrency | Lock/mutex profile, scheduler latency, connection pool wait time |
+| Slow startup | Wall-clock profile of startup path, class/module load and I/O trace |
+| Database dominated | Query plans and wait events before touching application code |
+
 Start with traces or the USE method to find the component, then profile that component.
 
 ## 2. Tools by runtime
@@ -41,6 +52,15 @@ Freshness: profiler names and modes change with runtime releases; last reviewed 
 - Profile under the representative workload from the load test, not under an idle system.
 - Capture long enough to get thousands of samples in the region of interest (30-60 s at 99 Hz per core is a reasonable start).
 - Production profiling: use low-overhead sampling, get authorisation, and treat output as sensitive (it can contain argument values, paths and identifiers).
+
+### Linux CPU flame graph pipeline
+Verify flags against the installed tools:
+```bash
+perf record -F 99 -g -p "$PID" -- sleep 30
+perf script > out.stacks
+stackcollapse-perf.pl out.stacks | flamegraph.pl > cpu.svg
+```
+Sampling at 99 Hz avoids lockstep with periodic timers. Runtime-specific profilers (py-spy, async-profiler, pprof, dotnet-trace) give better symbolisation for managed code.
 
 ## 3. Reading a flame graph
 

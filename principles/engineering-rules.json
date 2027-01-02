@@ -1696,6 +1696,63 @@
       "review_status": "authored-unreviewed"
     },
     {
+      "id": "ENG-DP-018",
+      "name": "Provide human review and contest for automated significant decisions",
+      "category": "design",
+      "principles": [
+        "human-oversight-for-high-impact",
+        "stakeholder-impact-is-system-impact"
+      ],
+      "description": "Where a system makes or substantially determines decisions with legal or similarly significant effects on people, the design records those decisions, gives the person meaningful information about them, and provides a path to human review with authority to change the outcome.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "a model, rules engine or automated process makes or substantially replaces a human decision with legal or similarly significant effects on a person"
+      ],
+      "not_applicable_when": [
+        "a human with authority and the relevant information makes the decision and the automation only supports it, and that is recorded",
+        "the decision has no legal or similarly significant effect on a person"
+      ],
+      "misapplication": "Adding a nominal human approval step that rubber-stamps outputs, or giving explanations that do not reflect the factors actually used.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Inventory automated decisions and flag those with significant effects, recording the legal condition or exception relied on per jurisdiction.",
+        "Show reviewers the output, confidence and key factors, with the authority to override and a recorded reason.",
+        "Give affected people a clear way to contest and obtain human review, with a tracked queue and deadlines.",
+        "Monitor override rates and outcomes to detect automation bias or drift."
+      ],
+      "verification": {
+        "method": "review",
+        "how": "Review the decision inventory and test the contest and human-review path end to end for a flagged decision.",
+        "evidence": "Decision inventory, reviewer UI evidence, contest queue records and override statistics."
+      },
+      "exception_policy": "waivable-with-justification",
+      "skills": [
+        "product-management",
+        "human-factors-engineering",
+        "ml-engineering",
+        "privacy-engineering",
+        "backend-engineering"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "ccpa-regulations",
+        "eu-ai-act-regulation",
+        "nist-ai-rmf"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
       "id": "ENG-CR-001",
       "name": "Validate input at trust boundaries",
       "category": "correctness",
@@ -1839,7 +1896,9 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "testing-engineering",
-        "quality-engineering"
+        "quality-engineering",
+        "hardware-description-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "istqb-ctfl-syllabus",
@@ -1895,7 +1954,11 @@
         "clean-code",
         "typescript-engineering",
         "java-engineering",
-        "python-engineering"
+        "python-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "haskell-engineering"
       ],
       "sources": [
         "sei-cert-coding-standards",
@@ -1953,7 +2016,8 @@
         "numerical-methods",
         "finance-accounting",
         "secure-code-review",
-        "c-cpp-engineering"
+        "c-cpp-engineering",
+        "julia-engineering"
       ],
       "sources": [
         "mitre-cwe",
@@ -2009,7 +2073,8 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "memory-resource-management",
-        "reliability-engineering"
+        "reliability-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "sei-cert-coding-standards",
@@ -2060,7 +2125,8 @@
       "skills": [
         "rust-engineering",
         "c-cpp-engineering",
-        "memory-resource-management"
+        "memory-resource-management",
+        "swift-engineering"
       ],
       "sources": [
         "rust-project-docs",
@@ -2168,7 +2234,9 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "reliability-engineering",
-        "clean-code"
+        "clean-code",
+        "haskell-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "sei-cert-coding-standards",
@@ -2266,7 +2334,9 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "testing-engineering",
-        "release-engineering"
+        "release-engineering",
+        "julia-engineering",
+        "hardware-description-engineering"
       ],
       "sources": [
         "reproducible-builds",
@@ -2363,7 +2433,8 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "software-design",
-        "formal-methods"
+        "formal-methods",
+        "hardware-description-engineering"
       ],
       "sources": [
         "lamport-specifying-systems",
@@ -2417,7 +2488,11 @@
       "exception_policy": "not-waivable",
       "skills": [
         "concurrency-engineering",
-        "distributed-systems"
+        "distributed-systems",
+        "ruby-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "mitre-cwe",
@@ -2568,7 +2643,8 @@
         "performance-engineering",
         "code-review",
         "memory-resource-management",
-        "algorithm-engineering"
+        "algorithm-engineering",
+        "haskell-engineering"
       ],
       "sources": [
         "erickson-algorithms",
@@ -2742,7 +2818,8 @@
       "skills": [
         "performance-engineering",
         "code-review",
-        "memory-resource-management"
+        "memory-resource-management",
+        "julia-engineering"
       ],
       "sources": [
         "oracle-java-se-docs",
@@ -2902,7 +2979,9 @@
       "skills": [
         "performance-engineering",
         "code-review",
-        "database-engineering"
+        "database-engineering",
+        "ruby-engineering",
+        "php-engineering"
       ],
       "sources": [
         "postgresql-docs",
@@ -3358,7 +3437,13 @@
       "exception_policy": "not-waivable",
       "skills": [
         "performance-engineering",
-        "code-review"
+        "code-review",
+        "ruby-engineering",
+        "php-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "haskell-engineering",
+        "julia-engineering"
       ],
       "sources": [
         "brendan-gregg-use",
@@ -3409,7 +3494,9 @@
         "code-review",
         "rust-engineering",
         "java-engineering",
-        "c-cpp-engineering"
+        "c-cpp-engineering",
+        "scala-engineering",
+        "julia-engineering"
       ],
       "sources": [
         "clang-docs",
@@ -4066,7 +4153,8 @@
       "skills": [
         "reliability-engineering",
         "distributed-systems",
-        "platform-engineering"
+        "platform-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "aws-well-architected",
@@ -4392,7 +4480,8 @@
       "skills": [
         "backend-engineering",
         "kubernetes-engineering",
-        "release-engineering"
+        "release-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "kubernetes-docs",
@@ -4704,7 +4793,9 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "testing-engineering",
-        "algorithm-engineering"
+        "algorithm-engineering",
+        "scala-engineering",
+        "haskell-engineering"
       ],
       "sources": [
         "hypothesis-docs",
@@ -4860,7 +4951,8 @@
       "skills": [
         "testing-engineering",
         "debugging",
-        "root-cause-analysis"
+        "root-cause-analysis",
+        "hardware-description-engineering"
       ],
       "sources": [
         "feathers-legacy-code",
@@ -4907,7 +4999,8 @@
       },
       "exception_policy": "waivable-with-justification",
       "skills": [
-        "testing-engineering"
+        "testing-engineering",
+        "julia-engineering"
       ],
       "sources": [
         "istqb-ctfl-syllabus"
@@ -4957,7 +5050,8 @@
       "skills": [
         "testing-engineering",
         "api-engineering",
-        "reliability-engineering"
+        "reliability-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "istqb-ctfl-syllabus",
@@ -5117,7 +5211,8 @@
       "skills": [
         "concurrency-engineering",
         "testing-engineering",
-        "formal-methods"
+        "formal-methods",
+        "swift-engineering"
       ],
       "sources": [
         "jepsen",
@@ -5167,7 +5262,8 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "testing-engineering",
-        "quality-engineering"
+        "quality-engineering",
+        "dart-engineering"
       ],
       "sources": [
         "google-engineering-practices",
@@ -5264,7 +5360,8 @@
       "skills": [
         "testing-engineering",
         "code-review",
-        "quality-engineering"
+        "quality-engineering",
+        "hardware-description-engineering"
       ],
       "sources": [
         "kent-beck-tdd",
@@ -5366,7 +5463,8 @@
       "exception_policy": "waivable-with-justification",
       "skills": [
         "testing-engineering",
-        "quality-engineering"
+        "quality-engineering",
+        "hardware-description-engineering"
       ],
       "sources": [
         "pitest-docs",
@@ -5473,6 +5571,122 @@
       "sources": [
         "google-engineering-practices",
         "feathers-legacy-code"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-TV-021",
+      "name": "Verify accessibility conformance against a declared target",
+      "category": "testing",
+      "principles": [
+        "stakeholder-impact-is-system-impact",
+        "evidence-before-claims"
+      ],
+      "description": "User interfaces and documents are tested against a declared accessibility target (for example WCAG 2.1 or 2.2 level AA, EN 301 549 or Section 508) using automated checks, manual review and assistive-technology testing, and any published conformance statement or report is derived from those results.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "the product has a user interface, electronic document or content that people use directly",
+        "a law, contract, procurement rule or policy sets an accessibility target"
+      ],
+      "not_applicable_when": [
+        "the system has no human-facing interface or content, such as a machine-to-machine API",
+        "the interface is an internal prototype that will not be released, and that decision is recorded"
+      ],
+      "misapplication": "Treating a clean automated scan as conformance (automated tools find only part of the failures), or publishing a conformance claim, statement or ACR that is broader than what was actually tested.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Record the target standard, version and level with its legal or contractual basis and the scope of pages, screens and documents.",
+        "Put accessibility checks into shared components and design tokens (semantics, contrast, focus, target size) and lint for them in CI.",
+        "Test critical journeys with keyboard only, screen readers and zoom or reflow, using a documented sampling method such as WCAG-EM.",
+        "Generate the accessibility statement or conformance report from recorded results, list known gaps with remediation dates, and provide a feedback channel."
+      ],
+      "verification": {
+        "method": "test",
+        "how": "Run automated accessibility checks in CI and review manual and assistive-technology test results for the sampled journeys against the declared target.",
+        "evidence": "Declared target record, CI accessibility results, manual and assistive-technology test reports, conformance statement or ACR traced to results."
+      },
+      "exception_policy": "waivable-with-justification",
+      "skills": [
+        "accessibility-engineering",
+        "frontend-engineering",
+        "mobile-engineering",
+        "testing-engineering",
+        "quality-engineering"
+      ],
+      "sources": [
+        "wcag21",
+        "wcag22",
+        "w3c-wcag-em-2",
+        "etsi-en-301-549",
+        "section-508-revised-standards",
+        "eu-accessibility-act-directive"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-TV-022",
+      "name": "Evaluate AI models against declared metrics before release",
+      "category": "testing",
+      "principles": [
+        "evidence-before-claims",
+        "test-risk-not-lines"
+      ],
+      "description": "Machine-learning and generative AI components are evaluated before each release against declared accuracy, robustness, safety and fairness metrics on versioned test sets of known provenance, with regression gates and adversarial or red-team testing proportionate to risk.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "a model or AI system is trained, fine-tuned, selected, prompted or released in a way that can change its outputs",
+        "a law, contract or risk assessment requires evidence of AI accuracy, robustness or safety"
+      ],
+      "not_applicable_when": [
+        "the component uses no learned model and its behaviour is fully covered by ordinary functional tests"
+      ],
+      "misapplication": "Reporting one aggregate score on a test set that overlaps training data, or treating a benchmark result as evidence for a different intended purpose, population or deployment context.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Declare the metrics, thresholds and intended-purpose test populations before evaluation, with test-set provenance.",
+        "Run the evaluation suite in the release pipeline and block releases that regress beyond the agreed thresholds.",
+        "Include adversarial, misuse and red-team cases for the risks identified (for example prompt injection, prohibited outputs, subgroup performance gaps).",
+        "Record results per model version and feed serious failures into the risk and incident process."
+      ],
+      "verification": {
+        "method": "test",
+        "how": "Run the evaluation suite against the candidate model version and confirm release gating on the declared thresholds and red-team findings.",
+        "evidence": "Evaluation configuration, versioned results per model release, red-team reports and gate decisions."
+      },
+      "exception_policy": "waivable-with-justification",
+      "skills": [
+        "ml-engineering",
+        "mlops",
+        "llm-evaluation",
+        "llm-engineering",
+        "llm-agent-security",
+        "testing-engineering"
+      ],
+      "sources": [
+        "nist-ai-rmf",
+        "nist-genai-profile",
+        "owasp-llm-top10",
+        "eu-ai-act-regulation"
       ],
       "version": "1.0.0",
       "review_status": "authored-unreviewed"
@@ -5829,7 +6043,8 @@
       "skills": [
         "release-engineering",
         "api-engineering",
-        "dependency-engineering"
+        "dependency-engineering",
+        "scala-engineering"
       ],
       "sources": [
         "semver"
@@ -5930,7 +6145,8 @@
       "skills": [
         "release-engineering",
         "latest-compatible-dependencies",
-        "database-engineering"
+        "database-engineering",
+        "scala-engineering"
       ],
       "sources": [
         "semver",
@@ -6096,6 +6312,61 @@
       "review_status": "authored-unreviewed"
     },
     {
+      "id": "ENG-DM-013",
+      "name": "Document AI systems and disclose AI interaction",
+      "category": "documentation",
+      "principles": [
+        "explicit-contracts",
+        "no-unearned-claims"
+      ],
+      "description": "Each AI system and model is recorded in an inventory with its role, intended purpose and risk classification, and has versioned documentation (model card, dataset datasheets, integration guidance); people are told when they interact with an AI system and generated content is marked in a machine-readable way where required.",
+      "level": "conditional",
+      "severity": "medium",
+      "applies_when": [
+        "the organisation develops, fine-tunes, integrates, deploys or provides an AI system or general-purpose model",
+        "AI output or interaction reaches users, customers or downstream providers"
+      ],
+      "not_applicable_when": [
+        "the software contains no learned or generative model component"
+      ],
+      "misapplication": "Writing model cards that restate marketing claims instead of tested limits, or adding disclosure banners that are not accessible or that users cannot reasonably notice.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Keep an AI inventory entry per system and model with role (provider, deployer, importer, distributor), intended purpose, classification and owner.",
+        "Version model cards and dataset datasheets with the model and data (provenance, collection, labelling, known gaps and limits).",
+        "Disclose AI interaction at the start of a session in an accessible way and mark generated media with machine-readable provenance metadata where required.",
+        "Update documentation in the same change that alters the model, data or intended purpose."
+      ],
+      "verification": {
+        "method": "inspection",
+        "how": "Inspect the inventory, model cards, datasheets and user-facing disclosures for the current model versions.",
+        "evidence": "AI inventory export, versioned model cards and datasheets, screenshots or tests of disclosure and provenance marking."
+      },
+      "exception_policy": "waivable-with-justification",
+      "skills": [
+        "ml-engineering",
+        "mlops",
+        "llm-engineering",
+        "governance-risk-compliance",
+        "accessibility-engineering"
+      ],
+      "sources": [
+        "eu-ai-act-regulation",
+        "nist-ai-rmf",
+        "nist-genai-profile"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
       "id": "ENG-SEC-001",
       "name": "Secure by design",
       "category": "security",
@@ -6184,7 +6455,13 @@
         "embedded-systems",
         "hardware-engineering",
         "robotics-control-engineering",
-        "code-review"
+        "code-review",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "cisa-secure-by-design",
@@ -6288,7 +6565,13 @@
         "devops-delivery",
         "release-engineering",
         "dependency-engineering",
-        "latest-compatible-dependencies"
+        "latest-compatible-dependencies",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "cisa-secure-by-design",
@@ -6389,7 +6672,14 @@
         "devops-delivery",
         "release-engineering",
         "dependency-engineering",
-        "latest-compatible-dependencies"
+        "latest-compatible-dependencies",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "nist-sp-800-53",
@@ -6897,7 +7187,9 @@
         "llm-agent-security",
         "model-serving-inference",
         "mlops",
-        "ml-engineering"
+        "ml-engineering",
+        "ruby-engineering",
+        "php-engineering"
       ],
       "sources": [
         "owasp-cs-authorization",
@@ -7055,7 +7347,14 @@
         "devops-delivery",
         "release-engineering",
         "dependency-engineering",
-        "latest-compatible-dependencies"
+        "latest-compatible-dependencies",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "owasp-cs-secrets-management",
@@ -7302,7 +7601,15 @@
         "robotics-control-engineering",
         "architecture-engineering",
         "software-design",
-        "code-review"
+        "code-review",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "haskell-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "owasp-cs-input-validation",
@@ -7369,7 +7676,9 @@
         "llm-agent-security",
         "model-serving-inference",
         "mlops",
-        "ml-engineering"
+        "ml-engineering",
+        "ruby-engineering",
+        "php-engineering"
       ],
       "sources": [
         "owasp-cs-xss",
@@ -7444,7 +7753,10 @@
         "go-engineering",
         "typescript-engineering",
         "c-cpp-engineering",
-        "dotnet-engineering"
+        "dotnet-engineering",
+        "ruby-engineering",
+        "php-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "owasp-cs-sql-injection",
@@ -7517,7 +7829,10 @@
         "agent-engineering",
         "embedded-systems",
         "secure-code-review",
-        "software-supply-chain-security"
+        "software-supply-chain-security",
+        "ruby-engineering",
+        "php-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "owasp-cs-os-command-injection",
@@ -7631,7 +7946,9 @@
         "dotnet-engineering",
         "infrastructure-as-code",
         "llm-engineering",
-        "secure-code-review"
+        "secure-code-review",
+        "ruby-engineering",
+        "php-engineering"
       ],
       "sources": [
         "mitre-cwe",
@@ -7705,7 +8022,11 @@
         "model-serving-inference",
         "web-application-security",
         "secure-code-review",
-        "mobile-engineering"
+        "mobile-engineering",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "owasp-cs-deserialization",
@@ -7774,7 +8095,9 @@
         "go-engineering",
         "typescript-engineering",
         "c-cpp-engineering",
-        "dotnet-engineering"
+        "dotnet-engineering",
+        "ruby-engineering",
+        "php-engineering"
       ],
       "sources": [
         "owasp-cs-ssrf",
@@ -7838,7 +8161,10 @@
         "go-engineering",
         "typescript-engineering",
         "c-cpp-engineering",
-        "dotnet-engineering"
+        "dotnet-engineering",
+        "ruby-engineering",
+        "php-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "owasp-cs-csrf",
@@ -8000,7 +8326,16 @@
         "robotics-control-engineering",
         "architecture-engineering",
         "software-design",
-        "code-review"
+        "code-review",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "haskell-engineering",
+        "julia-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "osv-database",
@@ -8075,7 +8410,14 @@
         "ml-engineering",
         "embedded-systems",
         "hardware-engineering",
-        "robotics-control-engineering"
+        "robotics-control-engineering",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "slsa",
@@ -8251,7 +8593,13 @@
         "robotics-control-engineering",
         "architecture-engineering",
         "software-design",
-        "code-review"
+        "code-review",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "owasp-cs-logging",
@@ -8349,7 +8697,15 @@
         "robotics-control-engineering",
         "architecture-engineering",
         "software-design",
-        "code-review"
+        "code-review",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "haskell-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "owasp-cs-error-handling",
@@ -8519,7 +8875,8 @@
         "robotics-control-engineering",
         "architecture-engineering",
         "software-design",
-        "code-review"
+        "code-review",
+        "elixir-erlang-engineering"
       ],
       "sources": [
         "owasp-cs-denial-of-service",
@@ -8588,7 +8945,9 @@
         "azure-engineering",
         "gcp-engineering",
         "cloud-platform-engineering",
-        "cloud-security"
+        "cloud-security",
+        "ruby-engineering",
+        "php-engineering"
       ],
       "sources": [
         "owasp-api-security",
@@ -9006,7 +9365,14 @@
         "hardware-engineering",
         "robotics-control-engineering",
         "architecture-engineering",
-        "software-design"
+        "software-design",
+        "ruby-engineering",
+        "php-engineering",
+        "scala-engineering",
+        "swift-engineering",
+        "dart-engineering",
+        "elixir-erlang-engineering",
+        "shell-scripting-engineering"
       ],
       "sources": [
         "nist-ssdf",
@@ -9287,6 +9653,343 @@
         "gdpr-regulation",
         "nist-privacy-framework",
         "india-dpdp-act-2023"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-042",
+      "name": "Show versioned notices and keep consent records",
+      "category": "security",
+      "principles": [
+        "explicit-contracts",
+        "privacy-by-minimization"
+      ],
+      "description": "Every point that collects personal data shows the applicable privacy notice or links to it before collection, and where consent is the basis the system records who consented to what, when, through which notice version and how it can be withdrawn, without dark patterns.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "the system collects personal data from people directly or from other sources",
+        "consent or notice-at-collection is required under an applicable privacy law"
+      ],
+      "not_applicable_when": [
+        "scope analysis has determined that no notice or consent obligation applies, and the determination is recorded"
+      ],
+      "misapplication": "Treating cookie-banner clicks or pre-ticked boxes as valid consent, or overwriting consent records when the notice changes so the version consented to is lost.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Version notices and store the notice version or hash shown with each collection and consent event.",
+        "Make consent specific, unbundled, as easy to withdraw as to give, and free of pre-ticked or misleading choices.",
+        "Show notice at or before each collection surface, including indirect-collection workflows, with controller and contact details.",
+        "Propagate withdrawal to downstream processing and keep an immutable consent ledger."
+      ],
+      "verification": {
+        "method": "test",
+        "how": "Test each collection surface for notice display and consent capture, and check that consent records include the notice version and withdrawal works.",
+        "evidence": "Notice version history, consent ledger samples, test results for collection surfaces and withdrawal."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "mobile-engineering",
+        "backend-engineering"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "ccpa-statute",
+        "ccpa-regulations",
+        "india-dpdp-act-2023",
+        "india-dpdp-rules-2025"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-043",
+      "name": "Keep a code-linked inventory of personal data, purposes and flows",
+      "category": "security",
+      "principles": [
+        "privacy-by-minimization",
+        "explicit-contracts"
+      ],
+      "description": "Personal data fields, processing purposes, lawful basis per applicable regime, storage locations, recipients and cross-border flows are recorded in an inventory linked to schemas, code and infrastructure, so new purposes, categories or transfers cannot ship without an update.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "the system processes personal data subject to a privacy law that requires purpose, basis, record-keeping or transfer controls"
+      ],
+      "not_applicable_when": [
+        "no personal data is processed, and that is recorded"
+      ],
+      "misapplication": "Maintaining a spreadsheet that drifts from the code, or recording one lawful basis for all regimes where EU, UK, India and US rules differ.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Classify fields in schemas and event catalogues (direct identifiers, special category, children, location) and generate the inventory from them.",
+        "Give each purpose an id with its lawful basis per regime, rationale and retention, and tag processing code with purpose ids.",
+        "Derive storage regions, processors and transfer mechanisms from infrastructure and vendor configuration.",
+        "Fail CI when new personal fields, purposes, recipients or regions appear without an inventory entry."
+      ],
+      "verification": {
+        "method": "static-analysis",
+        "how": "Run the inventory check in CI and compare generated inventory against schemas, purposes and infrastructure regions.",
+        "evidence": "Generated inventory, CI check results, purpose registry and transfer register."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "privacy-engineering",
+        "data-engineering",
+        "backend-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "ccpa-statute",
+        "india-dpdp-act-2023",
+        "nist-privacy-framework"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-044",
+      "name": "Gate launches on privacy and AI impact assessment",
+      "category": "security",
+      "principles": [
+        "stakeholder-impact-is-system-impact",
+        "accountability-at-handoffs"
+      ],
+      "description": "The change process screens new or changed processing of personal data and AI use cases for high-risk indicators, requires an impact assessment where triggered, and blocks launch until the assessment, required consultations and residual-risk decision are recorded.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "a change introduces or materially alters processing of personal data or an AI use case",
+        "an applicable law requires a DPIA, risk assessment, audit or prohibited-practice screening"
+      ],
+      "not_applicable_when": [
+        "the change does not touch personal data or AI behaviour, and screening recorded that"
+      ],
+      "misapplication": "Completing the assessment after launch as paperwork, or screening once at project start and never re-screening on material change.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Embed a screening questionnaire in design review that scores recognised high-risk criteria and prohibited-practice lists.",
+        "Link assessment risks to concrete controls and record residual risk with an accountable owner.",
+        "Block release in the pipeline when a triggered assessment, DPO consultation or regulator consultation is incomplete.",
+        "Re-trigger on material changes (new purpose, data, recipients, model or population) and on a fixed review cycle where required."
+      ],
+      "verification": {
+        "method": "audit",
+        "how": "Sample launched changes and confirm screening, assessment and gate decisions were recorded before release.",
+        "evidence": "Screening records, assessments, consultation records and release gate logs."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "privacy-engineering",
+        "governance-risk-compliance",
+        "ml-engineering",
+        "product-management"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "ccpa-regulations",
+        "india-dpdp-rules-2025",
+        "eu-ai-act-regulation",
+        "edpb-guidelines"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-045",
+      "name": "Gate third-party data flows on agreements",
+      "category": "security",
+      "principles": [
+        "security-at-trust-boundaries",
+        "accountability-at-handoffs"
+      ],
+      "description": "No personal, health, payment or other regulated data flows to a vendor, processor or service provider until the required agreement (for example a data processing agreement, business associate agreement or responsibility matrix) and risk assessment are recorded in a vendor register that is linked to the integration.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "the system sends personal or regulated data to, or lets it be processed by, a third party such as a SaaS, cloud, logging or AI provider"
+      ],
+      "not_applicable_when": [
+        "the integration carries no personal or regulated data, and that is verified"
+      ],
+      "misapplication": "Relying on a procurement checkbox while engineers wire new SDKs, logging exporters or AI APIs that send data to unregistered vendors.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Keep a vendor register with agreement type, data categories, regions, risk tier, assurance reports and shared-responsibility mapping.",
+        "Check integrations, SDKs and egress destinations against the register in CI or provisioning and block unregistered ones.",
+        "Review vendor assurance (for example SOC reports, AOCs) periodically and on change, with an exit plan for critical services.",
+        "Propagate requirements such as breach notice times and deletion to vendors through the agreement."
+      ],
+      "verification": {
+        "method": "audit",
+        "how": "Compare data egress destinations and integrations with the vendor register and confirm an agreement exists for each carrying regulated data.",
+        "evidence": "Vendor register, agreements, egress inventory and CI or provisioning gate results."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "vendor-management",
+        "privacy-engineering",
+        "legal-contract-management",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "hipaa-45-cfr-164",
+        "aicpa-tsc-2017-rev-2022",
+        "iso-iec-27001-2022",
+        "nist-sp-800-161"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-046",
+      "name": "Verify age and guardian consent with protective defaults",
+      "category": "security",
+      "principles": [
+        "stakeholder-impact-is-system-impact",
+        "privacy-by-minimization"
+      ],
+      "description": "Where children may use a service, the system applies a risk-proportionate age assurance method, configurable per-jurisdiction age thresholds, verifiable parental or guardian authorisation where required, and protective defaults that disable tracking, profiling and targeted advertising for children.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "a service is offered to or likely to be accessed by children",
+        "a law requires parental or guardian consent or child-specific protections"
+      ],
+      "not_applicable_when": [
+        "an assessment recorded that the service is not likely to be accessed by children"
+      ],
+      "misapplication": "Collecting excessive identity documents to prove age, or using a single global age threshold where jurisdictions differ.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Record the likely-to-be-accessed-by-children assessment and the thresholds per jurisdiction as configuration.",
+        "Choose age assurance proportionate to risk and avoid retaining verification data beyond need.",
+        "Implement guardian verification and record evidence of authorisation or appointment.",
+        "Enforce child-protective defaults through feature flags tested for child accounts."
+      ],
+      "verification": {
+        "method": "test",
+        "how": "Test child and guardian flows per configured jurisdiction and confirm protective defaults for child accounts.",
+        "evidence": "Age-threshold configuration, flow tests, guardian verification records and feature-flag test results."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "mobile-engineering",
+        "identity-access-management",
+        "product-management"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "india-dpdp-act-2023",
+        "india-dpdp-rules-2025"
+      ],
+      "version": "1.0.0",
+      "review_status": "authored-unreviewed"
+    },
+    {
+      "id": "ENG-SEC-047",
+      "name": "Drive incident notification clocks from recorded awareness",
+      "category": "security",
+      "principles": [
+        "failures-are-normal",
+        "accountability-at-handoffs"
+      ],
+      "description": "Security and personal-data incidents record the time the organisation became aware, triage severity with a documented rubric, run deadline timers for each applicable notification duty, and keep a register of all incidents including those not notified, with reasons.",
+      "level": "conditional",
+      "severity": "high",
+      "applies_when": [
+        "the organisation is subject to a law, regulation or contract with incident or breach notification deadlines"
+      ],
+      "not_applicable_when": [
+        "no notification duty applies, and the scope decision is recorded"
+      ],
+      "misapplication": "Starting the clock only when investigation finishes, or deleting records of incidents judged not notifiable, which removes the evidence for that judgement.",
+      "technologies": [
+        "*"
+      ],
+      "domains": [
+        "*"
+      ],
+      "jurisdictions": [
+        "*"
+      ],
+      "guidance": [
+        "Capture awareness or discovery time as a required field and compute deadlines per regime (for example 6 hours, 72 hours, 60 days).",
+        "Use a severity rubric covering data categories, volume, identifiability and likely harm, and record the decision and its owner.",
+        "Escalate with timers and pre-approved templates, and allow phased notification where the law permits.",
+        "Keep an incident and breach register with evidence, including non-notified incidents and periodic logs required by regulators."
+      ],
+      "verification": {
+        "method": "test",
+        "how": "Run a tabletop or simulated incident and confirm awareness time, triage, timers and register entries are produced.",
+        "evidence": "Incident records with timestamps, triage decisions, notification records and register extracts."
+      },
+      "exception_policy": "not-waivable",
+      "skills": [
+        "security-incident-response",
+        "incident-management",
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "gdpr-regulation",
+        "uk-gdpr",
+        "hipaa-45-cfr-164",
+        "edpb-guidelines-9-2022-breach",
+        "nist-sp-800-61r3",
+        "cert-in-directions-2022"
       ],
       "version": "1.0.0",
       "review_status": "authored-unreviewed"

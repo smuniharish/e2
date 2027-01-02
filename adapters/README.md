@@ -31,7 +31,7 @@ Or provide an explicit destination after confirming the correct path:
 cargo run --release -- export --destination /confirmed/skill/directory --skills professional-foundations marketing-strategy
 ```
 
-The exporter copies skill folders only. It does not install tools, grant permissions, configure hooks, modify agent policies or guarantee skill activation. Existing target directories are skipped unless `--overwrite` is explicitly provided. Review exported content and scripts before use.
+The exporter copies skill folders. It also copies the shared repository files those skills link to directly, such as `principles/engineering-rules.json` and `compliance/README.md`, into an `_e2/` folder next to the skills, and rewrites the links so they resolve inside the export. It does not follow links inside those shared files. A link whose target was not exported points to the canonical file on GitHub instead. Symlink mode (`--mode symlink`) links the skill folders in place and leaves their links unchanged. The exporter does not install tools, grant permissions, configure hooks, modify agent policies or guarantee skill activation. Existing target directories are skipped unless `--overwrite` is explicitly provided. Review exported content and scripts before use.
 
 ## Safety
 

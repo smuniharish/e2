@@ -1,0 +1,50 @@
+{
+ "identity-access-management-edge-case": {
+  "A": "treatment-2",
+  "B": "treatment-1",
+  "C": "baseline-1",
+  "D": "baseline-2",
+  "E": "baseline-3",
+  "F": "treatment-3"
+ },
+ "inventory-management-edge-case": {
+  "A": "treatment-3",
+  "B": "baseline-3",
+  "C": "treatment-2",
+  "D": "baseline-2",
+  "E": "baseline-1",
+  "F": "treatment-1"
+ },
+ "postgresql-engineering-tradeoff": {
+  "A": "baseline-2",
+  "B": "treatment-2",
+  "C": "treatment-1",
+  "D": "baseline-3",
+  "E": "treatment-3",
+  "F": "baseline-1"
+ },
+ "heldout-python-engineering-async-leak": {
+  "A": "treatment-3",
+  "B": "baseline-3",
+  "C": "baseline-1",
+  "D": "treatment-1",
+  "E": "treatment-2",
+  "F": "baseline-2"
+ },
+ "heldout-kubernetes-engineering-rollout": {
+  "A": "baseline-3",
+  "B": "treatment-1",
+  "C": "treatment-3",
+  "D": "baseline-1",
+  "E": "baseline-2",
+  "F": "treatment-2"
+ },
+ "heldout-privacy-engineering-analytics": {
+  "A": "treatment-1",
+  "B": "baseline-1",
+  "C": "treatment-3",
+  "D": "baseline-2",
+  "E": "treatment-2",
+  "F": "baseline-3"
+ }
+}

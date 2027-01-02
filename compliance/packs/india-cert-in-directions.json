@@ -28,7 +28,10 @@
       "engineering_controls": [
         {
           "control": "Configure NTP to samay1.nic.in / samay2.nic.in / time.nplindia.org or a traceable cloud time service; record time zone in logs",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-026",
+            "ENG-SEC-027"
+          ],
           "verification": "Fleet configuration scan and clock-drift monitoring",
           "evidence": "NTP config; drift dashboard"
         }
@@ -70,6 +73,7 @@
         {
           "control": "Contract clauses requiring providers to notify you fast enough to meet your own six-hour clock",
           "rules": [],
+          "no_rule_reason": "Contract clauses requiring providers to notify quickly enough are a contracting action; incident timing within the organisation is covered by ENG-SEC-047 on related controls.",
           "verification": "Contract review",
           "evidence": "Clauses"
         }
@@ -103,7 +107,9 @@
       "engineering_controls": [
         {
           "control": "Register and maintain the PoC; route CERT-In requests to a tracked queue with owner",
-          "rules": [],
+          "rules": [
+            "ENG-DM-005"
+          ],
           "verification": "Annual PoC verification; request log review",
           "evidence": "PoC submission; request log"
         }
@@ -131,7 +137,7 @@
       "not_applicable_when": [
         "Individual acting in a personal capacity (FAQ Q7)"
       ],
-      "obligation": "Enable logs of all ICT systems and keep them securely for a rolling 180 days within Indian jurisdiction, producing them to CERT-In on request. FAQ Q35 suggests logs held abroad are acceptable if produced in time, which conflicts with the direction text; treat localisation as the safer reading pending advice.",
+      "obligation": "Enable logs of all ICT systems and keep them securely for a rolling 180 days within Indian jurisdiction, producing them to CERT-In on request. FAQ Q35 says logs may be stored outside India if the obligation to produce them within the stipulated time is met, which is in tension with the direction text.",
       "engineering_controls": [
         {
           "control": "Central log pipeline covering all ICT systems (success and failure events) with immutable 180-day retention in an India region",
@@ -163,7 +169,8 @@
         "cert-in-directions-faq-2022"
       ],
       "interpretation_risk": "high",
-      "legal_review_required": true
+      "legal_review_required": true,
+      "status_note": "Unresolved conflict; this is a conservative engineering default, not a legal resolution. The April 2022 Direction is the binding instrument; the FAQ is non-binding clarification issued by the same authority and states it is not a legal document. Recommended default: keep a copy of the rolling 180-day ICT logs in an India region, or at minimum be able to produce them promptly to CERT-In on request, and obtain legal advice before relying on FAQ Q35 alone to hold logs only outside India. Legal review remains required."
     },
     {
       "id": "CERTIN-v",
@@ -253,6 +260,7 @@
         {
           "control": "Record MSME status and confirm all Directions controls are live",
           "rules": [],
+          "no_rule_reason": "Recording MSME status is a legal classification; the Directions controls themselves are mapped in the other CERT-In requirements.",
           "verification": "Compliance review",
           "evidence": "Status record"
         }
@@ -283,6 +291,7 @@
         {
           "control": "Record the penalty exposure in the risk register",
           "rules": [],
+          "no_rule_reason": "Recording penalty exposure in the risk register is a governance risk-management activity.",
           "verification": "Review",
           "evidence": "Risk register"
         }

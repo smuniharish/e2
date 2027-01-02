@@ -12,6 +12,15 @@ Uses:
 - **Sanity-check telemetry.** If a dashboard shows 300 requests in flight, 1,200 req/s and 50 ms mean latency, one of the numbers is wrong (1,200 x 0.05 = 60, not 300).
 - **Queue time from queue length.** A queue holding on average 5,000 messages drained at 500 messages/s means about 10 s of waiting.
 
+Quick check of the same numbers (executed):
+```python
+rate, latency = 1200.0, 0.250            # req/s, mean seconds in system
+print(rate * latency)                    # Little's law: 300 requests in flight
+print(1200 * 1.5 * 0.040)                # 1.5 DB calls/request at 40 ms -> 72 busy connections
+print(1200 * 0.0025 / 8)                 # utilisation law: 2.5 ms CPU/request on 8 cores -> 0.375
+```
+A 50-connection pool cannot serve 72 average concurrent queries: the pool is the predicted bottleneck before any test runs.
+
 ## 2. Utilisation law and response time near saturation
 
 U = X x S: utilisation equals throughput times service demand per request at that resource. With 2.5 ms of CPU per request on 8 cores at 1,200 req/s, U = 1,200 x 0.0025 / 8 = 0.375.

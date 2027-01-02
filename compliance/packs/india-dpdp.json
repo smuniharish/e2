@@ -37,12 +37,15 @@
         {
           "control": "Record India applicability per processing activity in the record of processing (data categories, India users, offering nexus, exclusion relied on)",
           "rules": [],
+          "no_rule_reason": "Recording India applicability per processing activity is a legal scope determination.",
           "verification": "Privacy review samples activities and checks each has an applicability decision with reasoning",
           "evidence": "Record of processing with India applicability field and reviewer sign-off"
         },
         {
           "control": "Tag data stores and pipelines holding Indian Data Principals' data (country of residence or market) so later controls can be targeted",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "Inventory query returns tagged stores; spot-check against product markets",
           "evidence": "Data inventory export showing India tags"
         }
@@ -120,7 +123,9 @@
         },
         {
           "control": "Bind each consent record to the notice version hash shown",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "Query consent records for null notice version",
           "evidence": "Consent record schema and query output"
         }
@@ -637,7 +642,9 @@
       "engineering_controls": [
         {
           "control": "Contact details on website and app and injected into all rights-response templates",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "Content check and template test",
           "evidence": "Page snapshot; template"
         }
@@ -672,7 +679,9 @@
       "engineering_controls": [
         {
           "control": "Ticketed grievance channel with SLA clock and escalation before 90 days; published response period",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-041"
+          ],
           "verification": "SLA report; sample closure review",
           "evidence": "Grievance system metrics"
         }
@@ -755,7 +764,9 @@
       "engineering_controls": [
         {
           "control": "Nominee capture and verification flow with evidence-based activation",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-041"
+          ],
           "verification": "Workflow test",
           "evidence": "Test report"
         }
@@ -825,13 +836,17 @@
       "engineering_controls": [
         {
           "control": "Age gate plus parental verification flow using held records, provided details or a token from an authorised entity; record the verification method",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Test flows for each verification path; abuse test for self-declared parents",
           "evidence": "Flow test report; verification records"
         },
         {
           "control": "Feature flags disable behavioural tracking, profiling and targeted ads for accounts flagged as children",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Automated test that ad and analytics SDK calls are suppressed for child accounts",
           "evidence": "Test report; SDK configuration"
         }
@@ -866,7 +881,9 @@
       "engineering_controls": [
         {
           "control": "Guardian verification workflow capturing appointment evidence",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Workflow review",
           "evidence": "Verification records"
         }
@@ -936,12 +953,16 @@
         {
           "control": "Annual DPIA and independent audit cycle with findings tracked to closure and Board reporting",
           "rules": [],
+          "no_rule_reason": "Running an annual DPIA and independent audit cycle for a Significant Data Fiduciary is a governance programme; change-triggered assessment is covered by ENG-SEC-044 on the algorithmic due-diligence control.",
           "verification": "Audit calendar and closure metrics",
           "evidence": "DPIA reports; audit reports; submission records"
         },
         {
           "control": "Algorithmic due-diligence review for models and automated systems processing personal data (bias, rights impact, data provenance)",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044",
+            "ENG-TV-022"
+          ],
           "verification": "Model review checklist completed before release",
           "evidence": "Model cards; review records"
         },
@@ -996,6 +1017,7 @@
         {
           "control": "Track sectoral localisation rules (e.g. RBI, SEBI, IRDAI) separately",
           "rules": [],
+          "no_rule_reason": "Tracking sectoral localisation rules from regulators such as RBI, SEBI and IRDAI is a regulatory-watch activity.",
           "verification": "Compliance review",
           "evidence": "Sectoral obligations register"
         }
@@ -1030,6 +1052,7 @@
         {
           "control": "Record the exemption relied on and the duties that still apply; apply Second Schedule standards for research datasets",
           "rules": [],
+          "no_rule_reason": "Recording which statutory exemption is relied on is a legal determination.",
           "verification": "Legal review; research data governance review",
           "evidence": "Exemption register; research DMP"
         }
@@ -1065,6 +1088,7 @@
         {
           "control": "Reflect Schedule maxima in the risk register to prioritise safeguards and breach readiness",
           "rules": [],
+          "no_rule_reason": "Reflecting penalty maxima in the risk register is a governance risk-management activity.",
           "verification": "Risk register review",
           "evidence": "Risk register"
         }
@@ -1096,6 +1120,7 @@
         {
           "control": "Keep evidence packs (consent ledger, breach records, DPIAs) retrievable for Board inquiries",
           "rules": [],
+          "no_rule_reason": "Keeping evidence packs ready for Data Protection Board proceedings is a legal-readiness activity; the underlying records come from controls mapped elsewhere.",
           "verification": "Retrieval drill",
           "evidence": "Drill record"
         }
@@ -1132,6 +1157,7 @@
         {
           "control": "Maintain current SPDI-aligned controls (reasonable security practices, privacy policy, consent for sensitive data) until the DPDP cut-over, then re-map",
           "rules": [],
+          "no_rule_reason": "Maintaining SPDI-aligned reasonable security practices during the transition is a legal compliance programme; specific security controls are mapped in other packs.",
           "verification": "Gap assessment covering both regimes",
           "evidence": "Dual-regime control map"
         }

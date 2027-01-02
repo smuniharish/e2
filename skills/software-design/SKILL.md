@@ -142,6 +142,7 @@ Module map with responsibilities and hidden decisions, interface contracts, depe
 - `c-cpp-engineering` - applies these design principles to C and C++ interfaces, ownership and ABI boundaries.
 - Use `java-engineering` for Java and Kotlin language, JVM and build-tool specifics.
 - Use `dotnet-engineering` for C# language and .NET runtime, build and packaging specifics.
+- `haskell-engineering` - Haskell and OCaml specifics: laziness, type classes and modules, exceptions, packaging, testing and profiling.
 
 When recommendations conflict, use `engineering-decisions` and document the trade-off.
 

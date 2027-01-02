@@ -57,6 +57,7 @@ Revised text plus a short change note listing what was clarified, what was remov
 
 ## Reference files
 - [Documentation craft](references/documentation-craft.md) - co-authoring and reader testing, no request narration, safe example values, documentation types and Markdown conventions.
+- [Internal update formats](references/internal-update-formats.md) - progress-plans-problems reports, leadership status, newsletter items, FAQ answers and incident updates, with editing checks.
 
 ## Interaction with other skills
 Pair with `content-marketing` or `corporate-communications` when the text has a persuasive goal, with `knowledge-management` for documentation lifecycle, and with `accessibility-engineering` for readability obligations. When style and accuracy conflict, accuracy and the owning domain skill win.

@@ -12898,22 +12898,22 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Routine internal update formats (3P progress/plans/problems, company newsletters, FAQ answers, incident and leadership updates) with format selection by audience and example-first drafting.",
-      "decision": "deferred-roadmap",
-      "rationale": "Acceptance criteria require corporate-communications to provide progress-update, newsletter and FAQ formats with audience-based selection. corporate-communications is owned by another workstream (D2), so D3 cannot edit it; humanized-writing already covers clarity and audience fit. Lead asked to route it to the corporate-communications owner.",
-      "e2_references": [],
-      "evidence": "Content inspection: read internal-comms/SKILL.md at be2a406907db; compared with E2 skills corporate-communications, humanized-writing; Integration review 2027-01-02: No D3-owned file can satisfy the criterion as written; see requests_for_lead.",
-      "priority": "P3",
-      "why_it_matters": "Routine internal updates are frequent and benefit from fixed, audience-matched formats.",
-      "acceptance_criteria": [
-        "corporate-communications provides formats for progress updates, newsletters and FAQ answers",
-        "Format selection by audience is documented with examples",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added internal-update-formats.md to humanized-writing: preparation steps, format guide (3P progress/plans/problems, leadership status, newsletter item, FAQ answer, incident update) with reader, length and structure, writing rules and invented examples per format, editing checks and failure modes. Format choice by audience stays in corporate-communications (formats-media-and-community.md section 1), which the new file links to rather than duplicates. Source has no licence and only lists example files; all text written independently.",
+      "e2_references": [
+        "skills/humanized-writing/references/internal-update-formats.md",
+        "skills/humanized-writing/SKILL.md",
+        "skills/corporate-communications/references/formats-media-and-community.md"
       ],
-      "dependencies": [
-        "corporate-communications",
-        "humanized-writing"
+      "evidence": "Content inspection: read internal-comms/SKILL.md at be2a406907db; compared with E2 skills corporate-communications, humanized-writing; Integration review 2027-01-02: No D3-owned file can satisfy the criterion as written; see requests_for_lead; Integration review 2027-01-02 (GAP-031 closure): source index re-read; corporate-communications section 1 confirmed to cover audience-based format choice; writing guidance added to humanized-writing.",
+      "related_e2_skills": [
+        "corporate-communications"
       ],
-      "owner_role": "Internal communications lead"
+      "e2_sections": [
+        "skills/humanized-writing/references/internal-update-formats.md#2. Format guide",
+        "skills/humanized-writing/references/internal-update-formats.md#3. Writing each format",
+        "skills/corporate-communications/references/formats-media-and-community.md#1. Choosing an internal format"
+      ]
     },
     {
       "path": "invoice-organizer/SKILL.md",

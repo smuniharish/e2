@@ -139,6 +139,7 @@ Escalate GC or JIT crashes (`hs_err_pid*.log`), suspected JDK bugs, JNI or FFM m
 - `dependency-engineering` and `software-supply-chain-security` - dependency policy, SBOMs and provenance.
 - `container-engineering` and `kubernetes-engineering` - image hardening, requests and limits.
 - `performance-engineering` - load testing and latency budgets around JVM services.
+- `scala-engineering` - Scala language, sbt and Mill builds, effect systems, Scala 3 migration and binary compatibility; JVM tuning stays here.
 
 ## Reference files
 - [JVM runtime, GC and profiling](references/jvm-runtime-gc-profiling.md) - reading G1 and ZGC logs with worked examples, heap and native memory sizing in containers, JIT and class-loading diagnostics, JFR, async-profiler, thread and heap dump procedures, CDS and AOT cache steps.

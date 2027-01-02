@@ -953,22 +953,15 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Cross-platform desktop capture selection, permission preflight, app/window/region targeting, and explicit output-path reporting.",
-      "decision": "deferred-roadmap",
-      "rationale": "Desktop screen capture selection and OS permission preflight are platform tooling (macOS screen-recording permission, Windows/Linux capture APIs), not a technology-agnostic testing practice; output-path reporting is already required by browser-qa-evidence.md Reporting.",
-      "e2_references": [],
-      "evidence": "Content inspection: read skills/.curated/screenshot/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering; Integration review 2027-01-02: Reviewed scope against browser-qa-evidence.md.",
-      "priority": "P3",
-      "why_it_matters": "Screenshot capture needs permission checks and explicit output paths.",
-      "acceptance_criteria": [
-        "testing-engineering adds a desktop capture procedure with permission preflight",
-        "Output paths are reported explicitly",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Independently written capture-route selection (browser tool, design export or OS utility), OS permission preflight, window/region/display targeting, deliberate save locations with path reporting, and visual-regression determinism (fonts, animations, viewport and DPR, masking, thresholds, baseline review) added to testing-engineering and linked from frontend-engineering.",
+      "e2_references": [
+        "skills/testing-engineering/references/screenshot-and-visual-regression.md",
+        "skills/testing-engineering/SKILL.md",
+        "skills/frontend-engineering/SKILL.md",
+        "skills/frontend-engineering/references/visual-design-and-fidelity.md"
       ],
-      "dependencies": [
-        "testing-engineering",
-        "frontend-engineering"
-      ],
-      "owner_role": "Developer experience lead"
+      "evidence": "Content inspection: read skills/.curated/screenshot/SKILL.md at 49f948faa925; compared with E2 skills testing-engineering, frontend-engineering; Integration review 2027-01-02: Reread the upstream skill; read Playwright visual comparisons (toHaveScreenshot options, defaults and baseline naming). screenshot-and-visual-regression.md sections 1-4. Validators pass."
     },
     {
       "path": "skills/.curated/security-best-practices/SKILL.md",

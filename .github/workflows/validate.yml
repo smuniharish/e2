@@ -45,6 +45,22 @@ jobs:
             test "$skills" -eq "$expected" || { echo "$target exported $skills of $expected skills"; exit 1; }
             grep -q 'Host enforcement:' "$out/$target/AGENTS.md"
             test -n "$(find "$out/$target" -name SELECTION.md)" || { echo "$target: SELECTION.md not installed"; exit 1; }
+            test -n "$(find "$out/$target" -path '*/_e2/principles/engineering-rules.json')" || { echo "$target: shared registries not bundled"; exit 1; }
+            "$(command -v python || command -v python3)" - "$out/$target" <<'PY'
+          import os, re, sys
+          broken = []
+          for folder, _, files in os.walk(sys.argv[1]):
+              for name in files:
+                  if not name.endswith(".md"):
+                      continue
+                  path = os.path.join(folder, name)
+                  for link in re.findall(r"\]\(([^)\s]+)\)", open(path, encoding="utf-8").read()):
+                      target = link.split("#")[0]
+                      if target and "://" not in target and not target.startswith("mailto:") and not os.path.exists(os.path.join(folder, target)):
+                          broken.append(f"{path} -> {link}")
+          print("\n".join(broken[:20]))
+          sys.exit(1 if broken else 0)
+          PY
           done
           mkdir -p "$out/explicit"
           cargo run --locked -q -- export --destination "$out/explicit/skills" --skills professional-foundations engineering-foundations

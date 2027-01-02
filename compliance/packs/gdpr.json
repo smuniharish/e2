@@ -2,7 +2,7 @@
   "schema_version": 1,
   "framework": "gdpr",
   "title": "EU General Data Protection Regulation (Regulation (EU) 2016/679) engineering pack",
-  "status_note": "Based on the OJ text read on EUR-Lex on 2027-01-02 (applies from 25 May 2018; EUR-Lex shows no consolidated amendment after 04/05/2016). A Council-adopted amendment affecting Art. 30(5) (reported December 2026) and the Digital Omnibus proposal COM(2025) 837 were not verified from primary text and are not applied. Member State law (e.g. Art. 8 age, Art. 9(4), Art. 23, Art. 37(4), Art. 85-91) can add or vary obligations. Applicability must be decided from the scope questions; this pack does not assume GDPR applies.",
+  "status_note": "Based on the OJ text (OJ L 119, 4.5.2016) read through the Publications Office Cellar on 2027-01-02 (CELEX 32016R0679; applies from 25 May 2018). EUR-Lex HTML returned a bot challenge, so the absence of later consolidated amendments was not re-confirmed there. A Council-adopted amendment affecting Art. 30(5) (reported December 2026) and the Digital Omnibus proposal COM(2025) 837 were not verified from primary text and are not applied. Member State law (e.g. Art. 8 age, Art. 9(4), Art. 23, Art. 37(4), Art. 85-91) can add or vary obligations. Applicability must be decided from the scope questions; this pack does not assume GDPR applies.",
   "not_legal_advice": true,
   "scope_questions": [
     "Does the system process information relating to identified or identifiable living individuals, including online identifiers, device ids, location or inferences?",
@@ -42,12 +42,15 @@
         {
           "control": "Applicability record per system: entities, establishments, target markets (languages, currencies, delivery countries, EU-specific marketing), tracking/profiling of EU users",
           "rules": [],
+          "no_rule_reason": "Deciding territorial applicability (establishments, targeting, monitoring) is a legal determination recorded by governance, not an engineering control.",
           "verification": "Review the record against product launch plans and analytics configuration at each market or entity change",
           "evidence": "Signed applicability decision with the facts relied on and reviewer"
         },
         {
           "control": "Geo and market flags in the product catalogue and analytics so targeting and monitoring signals are queryable rather than tribal knowledge",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "Query shows which products offer to or monitor EU users; spot-check against marketing campaigns",
           "evidence": "Saved query output attached to the applicability decision"
         }
@@ -84,6 +87,7 @@
         {
           "control": "Scope triage in design review: automated or filing-system processing, household-only use, law-enforcement purpose, EU-institution processing",
           "rules": [],
+          "no_rule_reason": "Material-scope triage (automated or filing-system processing, household and other exemptions) is a legal classification made in design review; the engineering controls that follow are mapped elsewhere.",
           "verification": "Reviewer confirms each exclusion claimed is supported by a stated fact",
           "evidence": "Design-review record listing exclusions claimed and why"
         },
@@ -124,7 +128,9 @@
       "engineering_controls": [
         {
           "control": "Field-level classification in schemas and event catalogues (direct identifier, quasi-identifier, pseudonymous id, special category, non-personal) generated from code annotations",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "CI check fails on new fields without a classification; periodic reconciliation of inventory against live schemas",
           "evidence": "Classification report and CI log"
         },
@@ -177,6 +183,7 @@
         {
           "control": "Role register per processing activity and per customer contract: controller, joint controller, processor, sub-processor, with rationale",
           "rules": [],
+          "no_rule_reason": "Controller, joint-controller and processor roles are allocated by legal analysis and contract; no engineering rule determines them.",
           "verification": "Legal review of role allocation for each new product or integration; check consistency with contracts",
           "evidence": "Role register entry with reviewer sign-off"
         },
@@ -219,7 +226,9 @@
       "engineering_controls": [
         {
           "control": "Purpose registry: every purpose has an id, lawful basis, basis rationale and (for legitimate interests) a linked balancing assessment; code, pipelines and events tag the purpose id",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "CI or data-catalogue check rejects new data flows without a registered purpose; counsel reviews basis choices",
           "evidence": "Purpose registry export with legal sign-off"
         },
@@ -261,7 +270,9 @@
       "engineering_controls": [
         {
           "control": "Design review for dark patterns and unexpected processing (pre-ticked boxes, asymmetric choices, hidden sharing)",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "UX review checklist completed for flows that collect data or obtain choices",
           "evidence": "Review record with screenshots"
         }
@@ -510,6 +521,7 @@
         {
           "control": "Evidence store linking each principle and requirement to controls, owners, test results and review dates (this pack can seed it)",
           "rules": [],
+          "no_rule_reason": "Maintaining an accountability evidence store that links principles to controls and owners is a governance documentation duty; individual controls carry their own rule links.",
           "verification": "Quarterly check that evidence is current; stale evidence flagged",
           "evidence": "Control-evidence matrix with dates"
         },
@@ -560,7 +572,9 @@
         },
         {
           "control": "Just-in-time notices at collection points; indirect-source workflow that triggers notification within the Art. 14(3) time limits",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "UI tests confirm notice links at each collection form; scheduler test for indirect-collection notices",
           "evidence": "UI test results and notification job logs"
         }
@@ -575,7 +589,8 @@
         "edpb-guidelines"
       ],
       "interpretation_risk": "medium",
-      "legal_review_required": true
+      "legal_review_required": true,
+      "status_note": "Provision wording checked against the OJ text read through the Publications Office Cellar on 2027-01-02."
     },
     {
       "id": "GDPR-15",
@@ -889,13 +904,17 @@
       "engineering_controls": [
         {
           "control": "Decision inventory flagging solely automated significant decisions with basis, logic explanation and safeguard design",
-          "rules": [],
+          "rules": [
+            "ENG-DP-018"
+          ],
           "verification": "Legal review per flagged decision; DPIA linked",
           "evidence": "Decision inventory and DPIA reference"
         },
         {
           "control": "Human review path: contest button, reviewer queue with authority to change outcomes, reason codes and explanation of main factors",
-          "rules": [],
+          "rules": [
+            "ENG-DP-018"
+          ],
           "verification": "Measure override rates and reviewer time to detect rubber-stamping",
           "evidence": "Review-queue metrics and audit log"
         }
@@ -994,7 +1013,10 @@
         },
         {
           "control": "Art. 9(2) condition and any Member State law requirement recorded per purpose before launch; DPIA screening triggered automatically",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043",
+            "ENG-SEC-044"
+          ],
           "verification": "Legal sign-off present for each sensitive purpose",
           "evidence": "Legal sign-off and DPIA link"
         }
@@ -1029,13 +1051,17 @@
       "engineering_controls": [
         {
           "control": "Age assurance proportionate to risk and a per-Member-State age-threshold configuration",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Tests for each configured country threshold; review of age-assurance method",
           "evidence": "Configuration and test results"
         },
         {
           "control": "Parental authorisation flow with verification and record",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-046"
+          ],
           "verification": "Sample parental authorisations traceable",
           "evidence": "Authorisation records"
         }
@@ -1050,7 +1076,8 @@
         "edpb-guidelines"
       ],
       "interpretation_risk": "high",
-      "legal_review_required": true
+      "legal_review_required": true,
+      "status_note": "Provision wording checked against the OJ text read through the Publications Office Cellar on 2027-01-02."
     },
     {
       "id": "GDPR-25",
@@ -1127,6 +1154,7 @@
         {
           "control": "Exemption analysis documented if relying on Art. 30(5) (headcount, occasional nature, risk, special categories)",
           "rules": [],
+          "no_rule_reason": "Analysing whether the Art. 30(5) record-keeping exemption applies (headcount, occasional processing, risk) is a legal assessment, not an engineering control.",
           "verification": "Annual re-check of headcount and processing nature",
           "evidence": "Exemption memo"
         }
@@ -1139,7 +1167,8 @@
         "gdpr-regulation"
       ],
       "interpretation_risk": "medium",
-      "legal_review_required": true
+      "legal_review_required": true,
+      "status_note": "Provision wording checked against the OJ text read through the Publications Office Cellar on 2027-01-02."
     },
     {
       "id": "GDPR-35",
@@ -1159,13 +1188,17 @@
       "engineering_controls": [
         {
           "control": "DPIA screening questionnaire in the change process that scores EDPB-style high-risk criteria and the national list",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Screening completed for each change touching personal data; high scores block release until DPIA is signed",
           "evidence": "Screening records and release gate logs"
         },
         {
           "control": "DPIA template linking risks to controls in this pack and residual-risk acceptance by an accountable owner",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "DPIA reviewed by DPO/counsel; re-review on material change",
           "evidence": "Signed DPIA"
         }
@@ -1199,7 +1232,9 @@
       "engineering_controls": [
         {
           "control": "DPIA outcome gate: high residual risk triggers consultation workflow and blocks launch",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Release pipeline checks DPIA residual-risk field",
           "evidence": "Consultation record and authority response"
         }
@@ -1297,19 +1332,25 @@
         },
         {
           "control": "Severity triage rubric (data categories, volume, identifiability, likely consequences) deciding notify/no-notify and high-risk",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Sample triage decisions reviewed by DPO/counsel",
           "evidence": "Triage records"
         },
         {
           "control": "72-hour clock started at awareness with escalation timers; notification template with Art. 33(3) content",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Clock visible in incident tooling; drill shows template completion within 72h",
           "evidence": "Incident timeline"
         },
         {
           "control": "Breach register and evidence log for all breaches, including non-notified ones",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Register reviewed quarterly",
           "evidence": "Breach register"
         }
@@ -1324,7 +1365,8 @@
         "edpb-guidelines"
       ],
       "interpretation_risk": "medium",
-      "legal_review_required": true
+      "legal_review_required": true,
+      "status_note": "Provision wording checked against the OJ text read through the Publications Office Cellar on 2027-01-02."
     },
     {
       "id": "GDPR-34",
@@ -1389,7 +1431,9 @@
       "engineering_controls": [
         {
           "control": "Transfer register generated from infrastructure regions, processor and sub-processor locations and support-access locations",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043"
+          ],
           "verification": "Reconcile register with cloud region configuration and vendor sub-processor lists",
           "evidence": "Transfer register"
         },
@@ -1441,7 +1485,9 @@
       "engineering_controls": [
         {
           "control": "Vendor onboarding gate: no production data flow to a vendor until the DPA is signed and the vendor is in the processor register",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Egress/integration inventory reconciled with processor register",
           "evidence": "Processor register and signed DPAs"
         },
@@ -1486,12 +1532,16 @@
         {
           "control": "Applicability assessment documented (core activities, large scale, monitoring, sensitive data, national law)",
           "rules": [],
+          "no_rule_reason": "Whether a DPO must be designated (core activities, large scale, regular and systematic monitoring) is a legal and organisational assessment.",
           "verification": "Re-assess on new products",
           "evidence": "DPO applicability memo"
         },
         {
           "control": "DPO involvement hooks: DPIA and breach workflows require DPO consultation step",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044",
+            "ENG-SEC-047"
+          ],
           "verification": "Workflow audit shows DPO consulted",
           "evidence": "Workflow logs"
         }
@@ -1525,6 +1575,7 @@
         {
           "control": "Representative appointment record and contact details published in the privacy notice; representative has access to RoPA",
           "rules": [],
+          "no_rule_reason": "Appointing an Art. 27 representative and publishing their details is a legal appointment; no engineering rule applies beyond publishing notice content.",
           "verification": "Check notice and RoPA include representative details",
           "evidence": "Appointment letter and notice version"
         }

@@ -42,13 +42,18 @@
         },
         {
           "control": "Display or link the notice at every collection surface before submission, including mobile apps and offline/phone scripts",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-042"
+          ],
           "verification": "UI test asserts the notice link is visible before the first input is submitted on each collection surface",
           "evidence": "Automated UI test results and screenshots per surface"
         },
         {
           "control": "Block deployment of new purposes or categories until the inventory and notice are updated (purpose registry check in CI)",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043",
+            "ENG-SEC-042"
+          ],
           "verification": "Change review checklist item plus CI check that new event properties map to a registered purpose",
           "evidence": "CI log and approved change record"
         }
@@ -380,7 +385,10 @@
       "engineering_controls": [
         {
           "control": "Maintain a processor/recipient register linking each data integration to its contract, permitted purposes and data categories; block new integrations without a linked contract",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-043",
+            "ENG-SEC-045"
+          ],
           "verification": "Procurement and architecture review gate; periodic reconciliation of outbound data flows against the register",
           "evidence": "Register, contract references and reconciliation report"
         },
@@ -485,12 +493,14 @@
         {
           "control": "Maintain evidence-ready control documentation (asset inventory, access control, MFA, encryption, logging, vulnerability management, incident response, vendor oversight) mapped to the audit components in the regulation",
           "rules": [],
+          "no_rule_reason": "Preparing evidence-ready documentation for an independent cybersecurity audit is an audit-readiness and governance activity; the underlying technical controls are mapped in other requirements.",
           "verification": "Pre-audit readiness review against the regulation's component list",
           "evidence": "Control-to-evidence matrix and readiness report"
         },
         {
           "control": "Compute applicability each January from revenue and processing volumes and record the decision",
           "rules": [],
+          "no_rule_reason": "Computing annual applicability from revenue and processing volumes is a legal and financial threshold determination, not an engineering control.",
           "verification": "Annual applicability worksheet reviewed by counsel",
           "evidence": "Signed applicability record"
         }
@@ -522,13 +532,17 @@
       "engineering_controls": [
         {
           "control": "Embed a risk assessment template in the design review process, triggered automatically when a change touches sale/share, sensitive PI or ADMT",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Design review gate requires a linked assessment id before release",
           "evidence": "Assessment records with version history"
         },
         {
           "control": "Record material-change triggers (new purpose, new data, new recipients) in change management and re-open the assessment",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-044"
+          ],
           "verification": "Change records sampled during internal audit",
           "evidence": "Audit sample results"
         }
@@ -560,7 +574,9 @@
       "engineering_controls": [
         {
           "control": "Inventory models and rules engines that make or substantially replace human decisions about consumers; classify against the significant-decision definition",
-          "rules": [],
+          "rules": [
+            "ENG-DP-018"
+          ],
           "verification": "Model registry review each release",
           "evidence": "Model inventory with classification"
         },

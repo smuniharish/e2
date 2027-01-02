@@ -161,4 +161,18 @@ Observed (5, 2, 1): user 4 added to cart before viewing (out of order) and user 
 - Reconciliation to a trusted total (finance figure, source-system count) within a stated tolerance.
 - Test and internal accounts, bots and refunds excluded or included deliberately.
 
+## 8. KQL differences for analysts
+
+When the data lives in Azure Data Explorer, Azure Monitor Logs, Microsoft Sentinel or Fabric Real-Time Intelligence, the same patterns apply in Kusto Query Language with differences that change results. Details and an error table are in `observability-engineering` ([kql-query-patterns.md](../../observability-engineering/references/kql-query-patterns.md)).
+
+| SQL habit | KQL behaviour | Do this |
+| --- | --- | --- |
+| `JOIN` means inner join | Default `join` flavour is `innerunique`, which deduplicates the left side on the key | Always write `kind=inner`, `kind=leftouter` and so on |
+| Join on any condition | Equality only | Join on keys, then filter ranges |
+| `LIKE '%x%'` | `contains` scans; `has` matches whole indexed terms | Use `has` for whole words, `contains` only for substrings |
+| Window functions with `OVER (ORDER BY ...)` | `prev()`, `next()`, `row_cumsum()` need a serialized (sorted) row set | `order by` before the calculation |
+| Group by a JSON field | JSON fields are `dynamic` | Cast with `tostring()` or `tolong()` first |
+| `GROUP BY` date truncation shows all periods | `bin()` omits empty buckets | Use `make-series` when zeros must appear |
+| Local time columns | `datetime` is always UTC | Convert only for display and state the time zone |
+
 Freshness: SQL dialect notes reflect current PostgreSQL and SQLite releases; last reviewed 2026-12.

@@ -95,6 +95,34 @@ For first-party clients, register the exact operations at build time and let cli
 - Configure retries in the service config `retryPolicy` (maximum attempts, initial and maximum backoff, multiplier, retryable status codes) rather than in ad hoc loops; gRPC applies jitter and stops retrying once response headers have been received. Add retry throttling so retries stop when the failure ratio is high.
 - Retry only idempotent methods or those protected by idempotency keys; `UNAVAILABLE` does not guarantee the server did nothing. Use hedging only for idempotent, latency-critical reads and account for the extra load.
 
+Retry and hedging details (from the gRPC retry and request-hedging guides; confirm support in your language implementation):
+
+- **Transparent retries happen even without a policy.** If an RPC never left the client it may be retried without limit; if it reached the server transport but not the application handler it is retried once. Your policy governs only retries after the application saw the call.
+- **Commit point.** Once response headers (or any response message) arrive, the call is committed and will not be retried or hedged; streaming calls commit early, so retries mostly help unary calls and the start of streams.
+- **`retryPolicy`** fields are `maxAttempts` (including the original call), `initialBackoff`, `maxBackoff`, `backoffMultiplier` and `retryableStatusCodes`; each delay is randomised by about plus or minus 20 percent. List only codes that mean "nothing happened or safe to repeat", usually `UNAVAILABLE`, and never `INVALID_ARGUMENT` or `PERMISSION_DENIED`.
+- **`hedgingPolicy`** sends up to `maxAttempts` copies (implementations cap it, commonly at 5) spaced by `hedgingDelay`; with no delay every copy goes at once. A status in `nonFatalStatusCodes` triggers the next hedge immediately; any other status, or the first success, cancels the rest. A method has either a retry or a hedging policy, not both, and the caller's deadline covers the whole chain.
+- **`retryThrottling`** keeps a token bucket per server: each failure removes one token, each success adds `tokenRatio`, and retries or hedges stop while tokens are at or below half of `maxTokens`. This turns a retry storm during an outage into a bounded extra load.
+- **Server pushback.** A server can send `grpc-retry-pushback-ms` in trailers to delay the next attempt; a negative or malformed value tells the client not to retry. Use it when a dependency is overloaded.
+- Watch per-attempt and per-call metrics separately (OpenTelemetry instrumentation exposes `grpc.client.attempt.*` and `grpc.client.call.duration`), so retries that hide a failing backend remain visible.
+
+Example service config fragment (values are illustrative, not recommendations):
+
+```json
+{
+  "methodConfig": [{
+    "name": [{ "service": "inventory.v1.StockService", "method": "GetStock" }],
+    "timeout": "0.8s",
+    "retryPolicy": {
+      "maxAttempts": 3, "initialBackoff": "0.05s", "maxBackoff": "0.4s",
+      "backoffMultiplier": 2, "retryableStatusCodes": ["UNAVAILABLE"]
+    }
+  }],
+  "retryThrottling": { "maxTokens": 10, "tokenRatio": 0.1 }
+}
+```
+
+Streaming: set a deadline on long-lived streams too (or an application-level idle timeout and keepalive settings agreed with proxies), send flow-controlled messages rather than unbounded buffers, and design resumption (a resume token or last-seen sequence number) because a committed stream is not retried automatically.
+
 ## 12. Health, reflection and load balancing
 
 - Implement the standard health service (`grpc.health.v1`, `Check` and `Watch`) with per-service status, an empty service name meaning the whole server, and a switch to `NOT_SERVING` at the start of graceful shutdown. Enable client-side health checking in the service config where the load-balancing policy supports it.
@@ -104,7 +132,31 @@ For first-party clients, register the exact operations at build time and let cli
 ## 13. Testing and compatibility checks
 
 - Run a schema breaking-change check in CI against the last released schema: a GraphQL schema diff for GraphQL, and a Protobuf breaking-change detector such as `buf breaking` against the main branch or the published module. Choose the strictness to match what consumers depend on: generated-code compatibility (file or package level) is stricter than wire or JSON compatibility.
+  - `buf breaking` rule categories, strictest first: `FILE` (the default; protects generated code per file, which C++ and Python need), `PACKAGE` (generated code per package, suitable for Go), `WIRE_JSON` (wire and JSON encoding; the minimum to use when clients call through Connect, gRPC-Gateway or any JSON mapping) and `WIRE` (binary wire only). Pick the strictest category your slowest-moving consumer relies on and record exceptions with a reason.
+  - Lint the schema as well (`buf lint`) so naming, package versioning (`inventory.v1`) and enum zero values are consistent before they become hard to change.
 - Keep a registry of operations used by known clients (trusted documents make this exact) and validate every schema change against them.
 - Contract tests: each gRPC method with valid input, each invalid-input class, deadline expiry, cancellation and every status code the method documents; each GraphQL operation with authorised and unauthorised principals, partial errors and pagination boundaries.
 - Load tests with realistic query shapes, including deep and wide documents just under the limits and documents just over them to prove rejection.
 - Round-trip tests between old and new generated code for every Protobuf change, in both directions.
+
+## 14. GraphQL federation and schema composition
+
+Splitting one graph across teams (subgraphs combined by a router or gateway) helps when many teams own parts of the graph; it adds a distributed system at the edge.
+
+| Approach | Use when | Costs |
+| --- | --- | --- |
+| Single schema, modular code | One team or a few closely coordinated teams | Shared deploys; ownership boundaries enforced only by code review |
+| Schema stitching or a thin gateway | A few existing GraphQL services need one endpoint | Hand-written type merging; conflicts found late |
+| Federated subgraphs with a composition step | Many teams own entities that reference each other | Router to operate and secure, composition checks in CI, cross-subgraph query plans that add latency and failure modes |
+
+- Run composition and breaking-change checks for every subgraph change against the currently deployed supergraph, and block deploys that fail them.
+- Entity resolution across subgraphs is an N+1 risk at the router level: batch entity lookups and trace query plans per operation.
+- Enforce authorisation in each subgraph, not only in the router; subgraphs must not be reachable directly by clients, or they bypass router limits.
+- Apply depth, cost and trusted-document controls at the router, and per-subgraph timeouts so one slow subgraph degrades only its fields (nullable fields absorb the failure).
+- Federation directives and composition rules are vendor-specific today; the GraphQL Foundation's composite-schemas working group is drafting a vendor-neutral specification that was not final when this reference was reviewed (2027-01). Record which implementation's rules you depend on.
+
+## 15. GraphQL subscriptions and incremental delivery
+
+- Subscriptions are long-lived: authenticate at connection start and re-check authorisation for each event, because permissions can change during a connection.
+- Bound the number of subscriptions per connection and per client, and the event fan-out per topic; filter events server-side before serialising.
+- `@defer` and `@stream` incremental delivery are still being specified; if your server supports them, test clients against partial payload sequences and keep cost limits applying to deferred fragments.

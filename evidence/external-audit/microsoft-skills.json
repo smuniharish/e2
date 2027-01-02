@@ -3753,22 +3753,22 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "KQL-specific dynamic typing, join cardinality checks, datetime pitfalls, and query result-size discipline.",
-      "decision": "deferred-roadmap",
-      "rationale": "Acceptance criteria name observability-engineering, which is outside this agent's owned skills; no change made in data-analytics because the criteria require the addition in observability-engineering.",
-      "e2_references": [],
-      "evidence": "Content inspection: read .github/skills/kql/SKILL.md at a50fc3f32c92; compared with E2 skills data-analytics, observability-engineering; Integration review 2027-01-02: Ownership constraint from lead task; see requests_for_lead.",
-      "priority": "P3",
-      "why_it_matters": "KQL pitfalls produce wrong operational answers.",
-      "acceptance_criteria": [
-        "observability-engineering adds KQL dynamic typing, join cardinality and datetime guidance",
-        "Queries bound result size",
-        "Skill validation, routing and link checks pass after the addition."
+      "decision": "integrated",
+      "rationale": "Added kql-query-patterns.md to observability-engineering: filter-first query shape, casting dynamic values before grouping, joining or sorting, UTC datetime and ISO 8601 literals, bin versus make-series, has versus contains and case-sensitive operators, extract_all capture-group rule, equality-only joins with explicit flavour because the default innerunique deduplicates the left side, cardinality checks, serialization for prev/next/row_cumsum, default result limits (500,000 records or 64 MB) and notruncation caution, E_RUNAWAY_QUERY, error-recovery table and review checklist. data-analytics gets section 8 (KQL differences from SQL). Every product fact checked against Microsoft Learn (registered as ms-learn-kql) and version-scoped. MIT source; text written independently.",
+      "e2_references": [
+        "skills/observability-engineering/references/kql-query-patterns.md",
+        "skills/observability-engineering/SKILL.md",
+        "skills/data-analytics/references/sql-analytical-patterns.md"
       ],
-      "dependencies": [
-        "data-analytics",
-        "observability-engineering"
-      ],
-      "owner_role": "Observability lead"
+      "evidence": "Content inspection: read .github/skills/kql/SKILL.md at a50fc3f32c92; compared with E2 skills data-analytics, observability-engineering; Integration review 2027-01-02: Ownership constraint from lead task; see requests_for_lead; Integration review 2027-01-02 (GAP-031 closure): verified on Microsoft Learn 2027-01-02: join-operator (default innerunique), datatypes-string-operators (has term index, 3-character terms), scalar-data-types/datetime (always UTC), window-functions (serialized row sets), extract-all-function (1 to 16 capture groups), concepts/query-limits (500,000 records, 64 MB, notruncation).",
+      "e2_sections": [
+        "skills/observability-engineering/references/kql-query-patterns.md#2. Types and dynamic values",
+        "skills/observability-engineering/references/kql-query-patterns.md#3. Time",
+        "skills/observability-engineering/references/kql-query-patterns.md#5. Joins",
+        "skills/observability-engineering/references/kql-query-patterns.md#7. Result limits",
+        "skills/observability-engineering/references/kql-query-patterns.md#8. Error recovery",
+        "skills/data-analytics/references/sql-analytical-patterns.md#8. KQL differences for analysts"
+      ]
     },
     {
       "path": ".github/skills/mcp-builder/SKILL.md",

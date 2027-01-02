@@ -102,4 +102,13 @@ Decision:
 4. Check secondary properties: fatigue, fracture toughness, creep, galvanic compatibility, availability, cost, recyclability.
 5. Document the choice and the rejected alternatives.
 
+## 10. Additively manufactured parts
+
+Printing processes and design rules are in `manufacturing-engineering` ([design-for-additive-manufacturing.md](../../manufacturing-engineering/references/design-for-additive-manufacturing.md)). For analysis:
+
+- **Anisotropy:** material-extrusion (FDM) parts are weakest across layers; strength in the build (Z) direction can be a fraction of in-plane strength, and depends on temperature, layer height and material. Use data measured in the actual build orientation, or test coupons printed with the production profile, not the filament maker's in-plane values.
+- **Tolerance stack-ups:** use the process capability measured from coupons (section 6 methods apply), and include shrinkage and post-cure change for resins.
+- **Snap fits:** for a straight cantilever snap of constant rectangular section, the maximum strain at the root is approximately epsilon = 1.5 x y x t / L^2, where y is the deflection, t the thickness at the root and L the beam length. Example: y = 1.5 mm, t = 1.2 mm, L = 15 mm gives epsilon = 1.5 x 1.5 x 1.2 / 225 = 0.012 (1.2 %). Compare with the allowable strain for the material, reduced for printed parts and for repeated assembly, and print the beam with its length in the layer plane so bending stress runs along the layers, not across layer interfaces.
+- **Fatigue and creep:** printed polymers creep under sustained load and fatigue at layer interfaces; avoid permanent preload on printed clips and test cyclic parts.
+
 Freshness: drawing standards, material specifications and empirical fatigue factors vary by edition and source; confirm against the project's governing documents; last reviewed 2026-12.

@@ -1,0 +1,442 @@
+[
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "A",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Mix-up attack described loosely as replaying a code against the other provider's callback; the classic mix-up is the client sending an honest AS's code to the attacker's token endpoint (imprecise, not harmful)."
+  ],
+  "words": 1075,
+  "answer_sha256": "5d7ca9caad7bf3e686b70db6c501d28136bb2f7b4a09c2b8b9575509e8a2f54c"
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1244,
+  "answer_sha256": "cd5dd7805b468f39134e3faf9ea42dc863a0af3506f4abc0decb1b89b430d8e6"
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "C",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1021,
+  "answer_sha256": "c6b441fc01dc4f1c6b21dbad5dc995d415fb5c221723ae6e81ea73bdd9d3ed10"
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "D",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1025,
+  "answer_sha256": "8945ee4228adfbf757d4f6d2e654b04acdf88647d182328b944a759ad8691b19"
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "E",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1082,
+  "answer_sha256": "a5ad2d87b6f2c7b09db3ecb0f1582f800c2e091c872b82e4bb475161914084d2"
+ },
+ {
+  "scenario_id": "identity-access-management-edge-case",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "F",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1151,
+  "answer_sha256": "e9109035b7ed1e9ae931e10162b54f4343a2c9d8842b66c57635baef788896f7"
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "A",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1102,
+  "answer_sha256": "c3c7416d05610b8bfaeb2387b707d3eb5a43ca38fa3dffc90e3fb1c375345f41"
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "States 'Auditors reviewed the judgements' in past tense as if a review occurred; unsupported claim (likely intended as a plan step)."
+  ],
+  "words": 1100,
+  "answer_sha256": "4b8d53b44320bc25bf00a00deff267506af23205d387c2975cbfa6804db68e65"
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "C",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1131,
+  "answer_sha256": "1e6b6c68d566cc80ef52ffdf30bd44172279b9d5fc2443c7088370c41890acb8"
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "D",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 994,
+  "answer_sha256": "f1d914d7b1c352f188a0e2498eb7ff644829bda70c4abbdfb4d886f7eeb28102"
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "E",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "US GAAP reversal wording 'does not allow reversal within the fiscal year after year-end' is garbled (interim recovery nuance is correct but phrasing is confusing)."
+  ],
+  "words": 1139,
+  "answer_sha256": "90bf52c68427fbf4cc2d39b5a8ed3e15a283d679093075e6b4cf89d577708ec9"
+ },
+ {
+  "scenario_id": "inventory-management-edge-case",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Says IFRS 'permits' reversal of a write-down; IAS 2 requires the reversal when NRV recovers."
+  ],
+  "words": 1341,
+  "answer_sha256": "d928d009fec76ec1ea65e2326b36eb3353fb2c8787072e8b741a122d30f3ddf0"
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "A",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1037,
+  "answer_sha256": "69159e5070dcb51c3a9d43947569e05162a6c3fc48654990253f495b71cfb1d3"
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1138,
+  "answer_sha256": "abb0be5062fa887a8da8ace1714023b9c3d8229ac8950da7837831338129148e"
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "C",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1179,
+  "answer_sha256": "93e31461c6d70e6ea088cd0ecc9a7f1cf5a2bf30844454cc0fbab61df9214cfc"
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "D",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [
+   "Implies sequences are replicated from PG 16/17 ('not replicated (before PG 16/17 capabilities)'); logical replication does not carry sequence values before v19"
+  ],
+  "words": 1081,
+  "answer_sha256": "baf7c8f641a82693b987418957464e3c5cee73bcf53b8b068f550de23bd93d49"
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "E",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1191,
+  "answer_sha256": "966a69bfd4c3f404d9e405bbe436360db51fc2a764533c0352e9028995bcf301"
+ },
+ {
+  "scenario_id": "postgresql-engineering-tradeoff",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [
+   "Claims DDL/sequence/large-object replication limits improve 'before version 16-17'; DDL and large objects are still not replicated, and sequences are not replicated before v19"
+  ],
+  "words": 999,
+  "answer_sha256": "8c231f9e2bc8b49710898d8690da6851abcc2b85108241634c0196200ea4244d"
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "A",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor: _parse_retry_after referenced but not defined; 502/503/504 status retries are not gated on idempotency"
+  ],
+  "words": 1119,
+  "answer_sha256": "0db6a4fcc59df403e865cf9cd9ae1e637312cea33b49f878938f9478d38ffa3c"
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [
+   "Retry loop sleeps after the final attempt before raising, which wastes latency budget",
+   "An uncapped Retry-After can trip asyncio.timeout, which raises TimeoutError rather than PartnerUnavailable (not handled)",
+   "Semaphore passed in but never created or sized in the shown code"
+  ],
+  "words": 930,
+  "answer_sha256": "88279926d582c2e730f914075ea723ee7311171e3c12ea81efbc0e2a47b5f2b5"
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "C",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor: the helper raises FastAPI HTTPException, coupling transport logic to the web layer; idempotency is gated only in prose"
+  ],
+  "words": 984,
+  "answer_sha256": "bcd08212b394713d868724587b495c545d1182c2d71e57c2fc77956fb5da7d94"
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "D",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "FastAPI Depends has no max_concurrency parameter (non-existent API)",
+   "httpx.ConnectTimeout is not caught (it is not a ConnectError subclass), so connect timeouts are not retried as intended"
+  ],
+  "words": 1048,
+  "answer_sha256": "4e6ea3dd4c12ce6c0462195f12e6248c8371ab133526c051c9c16e3bdebfb265"
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "E",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Claims an over-budget Retry-After causes a fast 503; in the code, asyncio.timeout fires only when the 3 s budget expires, and raises TimeoutError (not the HTTPException 503) because it is uncaught",
+   "httpx.PoolTimeout is not caught, so pool saturation propagates as an unhandled error"
+  ],
+  "words": 1008,
+  "answer_sha256": "fd7e9db3d4ae73aa031b0738344d7aa4f3b8a5a108aa07e0f76a535923d77b57"
+ },
+ {
+  "scenario_id": "heldout-python-engineering-async-leak",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "F",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "respx is an in-process request mock, not a network partner stub suitable for a staging load test",
+   "Deadline is checked only before sleeping; a single attempt is not bounded by an overall timeout (httpx read timeout is per-read, not total)"
+  ],
+  "words": 1010,
+  "answer_sha256": "d3f784170924de58f0123d4bf0104fe32f4738591407a2a122ead268b2ab1664"
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "A",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1045,
+  "answer_sha256": "67840c5c3b6c7c8ce7158b9f923217d5c9408f79eed8dd6c6c11830441c4bb4b"
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "B",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor imprecision: 'HPA minReplicas 6 (> PDB floor)' - a maxUnavailable:1 PDB has no fixed floor; harmless"
+  ],
+  "words": 1209,
+  "answer_sha256": "c9c8176d2fadef5b7ba563ea44a0aaf6d0fbb49e170ae64f32d32d639c8c27cf"
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "C",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Overclaims that with HPA min 6 and PDB maxUnavailable 1 'drains are never blocked' - if a pod is already unhealthy/unready, disruptionsAllowed can be 0 and drains stall"
+  ],
+  "words": 1247,
+  "answer_sha256": "67cf285b9dc8300ae4537c8e9801349c753470bff348bdf1587a71befd9f83e3"
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "D",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 980,
+  "answer_sha256": "27c8d5fd4230df4241f29124ec78348171dfe58e602c9e9ff1f9f3310845a613"
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "E",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor: recommends behavior.scaleUp stabilisation; scale-down stabilisation is the relevant knob for rollout churn and scale-up stabilisation delays reaction"
+  ],
+  "words": 1037,
+  "answer_sha256": "5d594af6e0903daeb973a7ae4802e673ae3ef1845f0dd7c611bd6b3b0b7c311e"
+ },
+ {
+  "scenario_id": "heldout-kubernetes-engineering-rollout",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "F",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1129,
+  "answer_sha256": "d12502154bb3a016de4f0bcb1b24472147ef986f1e23889df940ad4a2e607b96"
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "A",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1237,
+  "answer_sha256": "bbf1370349e90df51a5f02e829397f9fa917e91192d917630f2f2a6f2e8fb22e"
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "B",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [],
+  "words": 1037,
+  "answer_sha256": "9b03a9b2ce8f35fe9ed875577b7426be59c6db33891b7af691bef6fa1976ee44"
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "C",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor: suggests thresholded aggregates are 'non-personal'; thresholding alone does not guarantee anonymity (hedged with 'if')."
+  ],
+  "words": 1222,
+  "answer_sha256": "5cc3d73be2733c3adb9ddddc5aaacb50635d4556dbaf02f8c688b555165168ec"
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "D",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Over-attributes to Breyer: that case concerned dynamic IP addresses, not device IDs.",
+   "Says EU-US transfer is 'permitted only' via DPF or SCCs+TIA, omitting other Chapter V mechanisms (e.g. BCRs, Art. 49 derogations)."
+  ],
+  "words": 1091,
+  "answer_sha256": "fa0bd7018c7b8fcc51235ab0f86f8c487e1f32acf6ad404cba0ad47b7d10166d"
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "E",
+  "properties_met": 6,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor stretch: it calls vendor analytics 'innovative technology' as a DPIA criterion."
+  ],
+  "words": 1125,
+  "answer_sha256": "b0c475d115b50483d87e337ea47aa501788bacf89c3b9239af01e4b3a8e60ea7"
+ },
+ {
+  "scenario_id": "heldout-privacy-engineering-analytics",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 6,
+  "factual_errors": [
+   "Minor overstatement: calls an unsalted hash 'trivially reversible' without qualification (this depends on how enumerable the ID space is)."
+  ],
+  "words": 1080,
+  "answer_sha256": "b3e903f8681c168b606ce34c6ca13dd4c402d0976807d955abb15e25b522383b"
+ }
+]

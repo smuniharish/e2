@@ -67,14 +67,7 @@ Specifically: the objective (metric, percentile, window, load level), production
 ## Decision guidance
 
 ### Which test?
-| Question | Test | Shape | Pass criteria example |
-|---|---|---|---|
-| Do we meet the objective at expected peak? | Load | Ramp to peak arrival rate, hold 15-60 min | p99 and error rate within objective over the hold |
-| Where is the knee and how does it fail? | Stress / breakpoint | Increase rate in steps until objectives break | Knee identified; failure is graceful (shedding, 429/503), not collapse |
-| Can it absorb a sudden burst? | Spike | Jump from baseline to several times peak for minutes | Recovers within N minutes without manual action |
-| Does it degrade over time? | Soak / endurance | Realistic load for 4-24 h | Flat memory, latency and error trends; no resource exhaustion |
-| Is this commit slower? | Benchmark gate | Repeated micro or macro runs | CI for change excludes the tolerance (see references) |
-| How does throughput scale with nodes or threads? | Scalability | Measure X(N) at N = 1, 2, 4, 8... | USL fit; N* above planned size with margin |
+Pick the test by the question: load (meet the objective at peak), stress or breakpoint (find the knee and failure mode), spike (absorb a burst), soak (degradation over hours), benchmark gate (is this commit slower) or scalability (throughput versus nodes or threads). Shapes and pass criteria are in [workload and load testing](references/workload-and-load-testing.md) section 4.
 
 ### Generator model
 - Internet-facing or event-driven traffic: open model (arrival rate). Closed generators understate tails because they back off when the system slows.
@@ -82,14 +75,7 @@ Specifically: the objective (metric, percentile, window, load level), production
 - Either way, timestamp each request at its intended start, and report dropped or delayed iterations from the generator.
 
 ### Which profiler?
-| Symptom | Start with |
-|---|---|
-| High CPU, throughput limited | Sampling CPU profiler, on-CPU flame graph |
-| Low CPU but slow | Off-CPU or wall-clock profiler, lock contention profile, trace spans |
-| GC pauses, memory churn | Allocation profiler (bytes and objects by stack), GC logs |
-| Slow only under concurrency | Lock/mutex profile, scheduler latency, connection pool wait time |
-| Slow startup | Wall-clock profile of startup path, class/module load and I/O trace |
-| Database dominated | Query plans and wait events before touching application code |
+Match the symptom to a profile type before collecting anything; the symptom-to-profiler table and per-runtime tools are in [Profiling and flame graphs](references/profiling-and-flame-graphs.md) section 1.
 
 ### Optimise or scale?
 Optimise when a profile shows a dominant avoidable cost or the scaling curve is sub-linear from contention. Scale out when work is parallel (α and β near zero) and cost per request is already reasonable. Never add caches or parallelism before knowing what the time is spent on; both add consistency and contention failure modes.
@@ -103,35 +89,9 @@ Optimise when a profile shows a dominant avoidable cost or the scaling curve is 
 
 ## Implementation patterns
 
-Arithmetic first (numbers are illustrative and the code was executed):
-```python
-rate, latency = 1200.0, 0.250            # req/s, mean seconds in system
-print(rate * latency)                    # Little's law: 300 requests in flight
-print(1200 * 1.5 * 0.040)                # 1.5 DB calls/request at 40 ms -> 72 busy connections
-print(1200 * 0.0025 / 8)                 # utilisation law: 2.5 ms CPU/request on 8 cores -> 0.375
-```
-A 50-connection pool cannot serve 72 average concurrent queries: the pool is the predicted bottleneck before any test runs.
-
-Open-model load test (k6 arrival-rate executor; verify option names against the installed version):
-```javascript
-import http from 'k6/http';
-export const options = {
-  scenarios: {
-    peak: { executor: 'constant-arrival-rate', rate: 1200, timeUnit: '1s',
-            duration: '30m', preAllocatedVUs: 400, maxVUs: 2000 },
-  },
-  thresholds: { http_req_duration: ['p(99)<300'], http_req_failed: ['rate<0.001'] },
-};
-export default function () { http.get(`${__ENV.BASE_URL}/checkout/quote`); }
-```
-
-CPU flame graph on Linux (verify flags against installed tools):
-```bash
-perf record -F 99 -g -p "$PID" -- sleep 30
-perf script > out.stacks
-stackcollapse-perf.pl out.stacks | flamegraph.pl > cpu.svg
-```
-Sampling at 99 Hz avoids lockstep with periodic timers. Runtime-specific profilers (py-spy, async-profiler, pprof, dotnet-trace) give better symbolisation for managed code; see the references.
+1. Arithmetic first: Little's law and the utilisation law predict pool and core saturation before any test (a 50-connection pool facing 72 average concurrent queries is the bottleneck). See [capacity math](references/capacity-math.md) section 1.
+2. Open-model test: arrival-rate executor, percentile thresholds, dropped-iteration check. See [workload and load testing](references/workload-and-load-testing.md) section 2.
+3. CPU flame graph at an odd rate such as 99 Hz, or a runtime profiler for managed code. See [profiling and flame graphs](references/profiling-and-flame-graphs.md) section 2.
 
 ## Verification and acceptance
 - Objective restated with percentile, threshold, window and load; results reported against it with sample counts.

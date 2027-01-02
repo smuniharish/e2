@@ -25,6 +25,7 @@ Use for services, queues, replication, distributed storage, consensus, event-dri
 | SLOs, error budgets and resilience testing practice | `reliability-engineering` |
 | Live outage coordination | `incident-management` |
 | Cluster-level orchestration behaviour | `kubernetes-engineering` |
+| Erlang distribution, BEAM clustering, global registries and netsplits | `elixir-erlang-engineering` |
 
 ## Required inputs and context
 Before applying this skill, inspect the existing repository, system boundary, applicable instructions, relevant source files, tests, deployment/runtime context and available tools. Establish what is known, assumed and unknown. Do not invent unavailable measurements, standards editions, environment details or capabilities. If a missing fact changes safety, legality, security, architecture or irreversible action, seek the appropriate human/domain decision rather than guessing.

@@ -1,8 +1,16 @@
 //! Export selected skills (and optional instruction entry points) into a target project.
-use crate::util::{KEBAB, canon, expand_home, resolve_lenient};
+use crate::util::{KEBAB, canon, expand_home, fence_chunks, resolve_lenient};
 use clap::ValueEnum;
+use regex::Regex;
+use std::collections::{BTreeSet, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
+
+/// Directory, beside the exported skills, that holds shared E2 files the skills link to.
+const BUNDLE: &str = "_e2";
+const CANONICAL: &str = "https://github.com/smuniharish/e2/blob/main/";
+static LINK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\]\(([^)\s]+)\)").unwrap());
 
 #[derive(Clone, Copy, ValueEnum)]
 pub enum Target {
@@ -90,6 +98,155 @@ fn is_symlink(path: &Path) -> bool {
     fs::symlink_metadata(path).is_ok_and(|m| m.file_type().is_symlink())
 }
 
+/// Lexically normalises a `/`-separated, root-relative path; `None` if it escapes the root.
+fn norm(path: &str) -> Option<String> {
+    let mut parts: Vec<&str> = Vec::new();
+    for part in path.split('/') {
+        match part {
+            "" | "." => {}
+            ".." => {
+                parts.pop()?;
+            }
+            other => parts.push(other),
+        }
+    }
+    Some(parts.join("/"))
+}
+
+fn parent(path: &str) -> &str {
+    path.rsplit_once('/').map_or("", |(dir, _)| dir)
+}
+
+/// Relative `/`-path from directory `from` to file `to` (both root-relative).
+fn relative(from: &str, to: &str) -> String {
+    let from: Vec<&str> = from.split('/').filter(|p| !p.is_empty()).collect();
+    let to: Vec<&str> = to.split('/').collect();
+    let common = from.iter().zip(&to).take_while(|(a, b)| a == b).count();
+    let mut out = vec![".."; from.len() - common];
+    out.extend(&to[common..]);
+    out.join("/")
+}
+
+/// Root-relative target and fragment of a local Markdown link in a file at `origin`.
+fn resolve(link: &str, origin: &str) -> Option<(String, String)> {
+    if link.contains("://") || link.starts_with(['#', '/']) || link.starts_with("mailto:") {
+        return None;
+    }
+    let (path, fragment) = link
+        .split_once('#')
+        .map_or((link, String::new()), |(p, f)| (p, format!("#{f}")));
+    Some((norm(&format!("{}/{path}", parent(origin)))?, fragment))
+}
+
+/// Files outside `skills/` that the exported skills link to directly. Links inside bundled files
+/// to anything not bundled are rewritten to the canonical repository, which keeps exports small.
+fn shared_files(root: &Path, names: &[String]) -> BTreeSet<String> {
+    let mut found = BTreeSet::new();
+    for name in names {
+        for file in walk(&root.join("skills").join(name)) {
+            if file.extension().is_none_or(|e| e != "md") {
+                continue;
+            }
+            let rel = file.strip_prefix(root).unwrap_or(&file);
+            let origin = rel.to_string_lossy().replace('\\', "/");
+            let text = fs::read_to_string(&file).unwrap_or_default();
+            for link in fence_chunks(&text)
+                .into_iter()
+                .filter(|(code, _)| !code)
+                .flat_map(|(_, chunk)| LINK.captures_iter(chunk))
+            {
+                let Some((target, _)) = resolve(&link[1], &origin) else {
+                    continue;
+                };
+                let path = root.join(&target);
+                if !target.starts_with("skills/") && path.is_file() && !is_symlink(&path) {
+                    found.insert(target);
+                }
+            }
+        }
+    }
+    found
+}
+
+fn walk(dir: &Path) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
+        let path = entry.path();
+        if entry.file_type().is_ok_and(|t| t.is_dir()) {
+            files.extend(walk(&path));
+        } else {
+            files.push(path);
+        }
+    }
+    files
+}
+
+/// Where a root-relative E2 file lives in the export, relative to the skills directory.
+struct Layout<'a> {
+    skills: &'a HashSet<&'a str>,
+    shared: &'a BTreeSet<String>,
+    catalogue: bool,
+}
+
+impl Layout<'_> {
+    fn place(&self, target: &str) -> Option<String> {
+        if let Some(rest) = target.strip_prefix("skills/") {
+            let (skill, _) = rest.split_once('/').unwrap_or((rest, ""));
+            let catalogue = matches!(rest, "SELECTION.md" | "README.md");
+            return (self.skills.contains(skill) || (catalogue && self.catalogue))
+                .then(|| rest.to_string());
+        }
+        self.shared
+            .contains(target)
+            .then(|| format!("{BUNDLE}/{target}"))
+    }
+
+    /// Rewrites links that leave the file's own skill so they resolve inside the export.
+    /// Fenced code is left untouched.
+    fn rewrite(&self, text: &str, origin: &str, placed: &str) -> String {
+        fence_chunks(text)
+            .into_iter()
+            .map(|(code, chunk)| {
+                if code {
+                    chunk.to_string()
+                } else {
+                    self.rewrite_prose(chunk, origin, placed)
+                }
+            })
+            .collect()
+    }
+
+    fn rewrite_prose(&self, text: &str, origin: &str, placed: &str) -> String {
+        let own = origin
+            .strip_prefix("skills/")
+            .and_then(|r| r.split_once('/'))
+            .map(|(skill, _)| format!("skills/{skill}/"));
+        LINK.replace_all(text, |c: &regex::Captures| {
+            let Some((target, fragment)) = resolve(&c[1], origin) else {
+                return c[0].to_string();
+            };
+            if own.as_deref().is_some_and(|own| target.starts_with(own)) {
+                return c[0].to_string();
+            }
+            let new = match self.place(&target) {
+                Some(place) => format!("{}{fragment}", relative(parent(placed), &place)),
+                None => format!("{CANONICAL}{target}{fragment}"),
+            };
+            format!("]({new})")
+        })
+        .into_owned()
+    }
+
+    fn rewrite_file(&self, file: &Path, origin: &str, placed: &str) -> std::io::Result<()> {
+        let text = fs::read_to_string(file)?;
+        let new = self.rewrite(&text, origin, placed);
+        if new != text {
+            fs::write(file, new)?;
+        }
+        Ok(())
+    }
+}
+
 /// Returns an error message for usage problems; I/O failures are reported the same way.
 pub fn run(root: &Path, opts: Options) -> Result<(), String> {
     let skills_root = root.join("skills");
@@ -172,6 +329,7 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
     fs::create_dir_all(&dest).map_err(|e| format!("cannot create {}: {e}", dest.display()))?;
     let dest = canon(&dest).map_err(|e| e.to_string())?;
 
+    let mut exported = Vec::new();
     for name in &names {
         let target = dest.join(name);
         let source = skills_root.join(name);
@@ -204,7 +362,60 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
             Mode::Copy => copy_dir(&source, &target),
         };
         result.map_err(|e| format!("cannot export {name}: {e}"))?;
+        exported.push(name.clone());
         println!("EXPORTED {name} -> {}", target.display());
+    }
+
+    let all: HashSet<&str> = names.iter().map(String::as_str).collect();
+    let shared = if opts.mode == Mode::Copy {
+        shared_files(root, &names)
+    } else {
+        BTreeSet::new()
+    };
+    let layout = Layout {
+        skills: &all,
+        shared: &shared,
+        catalogue: opts.install_guidance,
+    };
+    if opts.mode == Mode::Copy {
+        let bundle = dest.join(BUNDLE);
+        if is_symlink(&bundle) {
+            return Err(format!(
+                "refusing to replace symlink target: {}",
+                bundle.display()
+            ));
+        }
+        for file in &shared {
+            let placed = format!("{BUNDLE}/{file}");
+            let out = dest.join(&placed);
+            if let Some(dir) = out.parent() {
+                fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+            }
+            fs::copy(root.join(file), &out).map_err(|e| format!("cannot bundle {file}: {e}"))?;
+            if file.ends_with(".md") {
+                layout
+                    .rewrite_file(&out, file, &placed)
+                    .map_err(|e| e.to_string())?;
+            }
+        }
+        if !shared.is_empty() {
+            println!(
+                "BUNDLED {} shared E2 file(s) -> {}",
+                shared.len(),
+                bundle.display()
+            );
+        }
+        for name in &exported {
+            for file in walk(&dest.join(name)) {
+                if file.extension().is_some_and(|e| e == "md") {
+                    let rel = file.strip_prefix(&dest).unwrap_or(&file);
+                    let placed = rel.to_string_lossy().replace('\\', "/");
+                    layout
+                        .rewrite_file(&file, &format!("skills/{placed}"), &placed)
+                        .map_err(|e| e.to_string())?;
+                }
+            }
+        }
     }
 
     if let (true, Some(target), Some(repo)) = (opts.install_guidance, opts.target, repo.as_ref()) {
@@ -244,13 +455,18 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
             } else {
                 fs::copy(skills_root.join(file), &catalogue)
                     .map_err(|e| format!("cannot install skills/{file}: {e}"))?;
+                if opts.mode == Mode::Copy {
+                    layout
+                        .rewrite_file(&catalogue, &format!("skills/{file}"), file)
+                        .map_err(|e| e.to_string())?;
+                }
                 println!("INSTALLED catalogue -> {}", catalogue.display());
             }
         }
     }
 
     println!(
-        "\nExport copies skill content only. Optional guidance installs a concise entry point; it does not install tools, grant permissions, configure hooks or guarantee skill activation. Review the result and verify discovery in the target agent/version."
+        "\nExport copies skill content plus the shared E2 files the skills link to (under {BUNDLE}/; links are rewritten to resolve locally, or to the canonical E2 repository when the target is not exported). Optional guidance installs a concise entry point; it does not install tools, grant permissions, configure hooks or guarantee skill activation. Review the result and verify discovery in the target agent/version."
     );
     Ok(())
 }

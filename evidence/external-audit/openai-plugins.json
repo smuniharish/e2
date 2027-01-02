@@ -1921,23 +1921,21 @@
       ],
       "existing_coverage": "partial",
       "missing_coverage": "Candidate-level dispositions, confidence, retained closure evidence, and clear separation of static conclusions from executed tests.",
-      "decision": "deferred-roadmap",
-      "rationale": "Criterion names security-testing (not owned). Per-finding validation mode and static-versus-executed separation drafted in sections 2, 3 and 7.",
+      "decision": "integrated",
+      "rationale": "security-engineering already carries per-finding validation mode, counterevidence, proof gaps and static-versus-executed separation (security-findings-workflow.md sections 2, 3, 4 and 7). Added finding-validation-and-evidence.md to security-testing: authorisation, mode and target-binding preconditions, per-candidate validation record (method, commands actually run, retained evidence paths, counterevidence, proof gaps, disposition, confidence with rationale, limitations), disposition and confidence rules including missing deployment evidence as a limitation not proof of safety, separate labelling of static conclusions and executed results, a closure table covering every candidate, offline-environment limits and failure modes. Source licence unclear; concepts only, no text reused.",
       "e2_references": [
+        "skills/security-testing/references/finding-validation-and-evidence.md",
+        "skills/security-testing/SKILL.md",
         "skills/security-engineering/references/security-findings-workflow.md"
       ],
-      "evidence": "Read full body: Assess the candidates, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed",
-      "priority": "P2",
-      "why_it_matters": "Static reasoning reported as if it were an executed test overstates confidence in a finding's validity.",
-      "acceptance_criteria": [
-        "security-testing documents candidate-level dispositions with confidence and retained evidence",
-        "Reports separate static conclusions from results of executed tests"
-      ],
-      "dependencies": [
-        "security-testing",
-        "security-engineering"
-      ],
-      "owner_role": "Application security lead"
+      "evidence": "Read full body: Assess the candidates, Scan integration, Compact Workbench Diff, Other phase-based scans, Output. E2 check: skills/security-engineering/SKILL.md and skills/security-testing/SKILL.md (keyword search); skills/README.md.; Integration review 2027-01-02: Lead request filed; Integration review 2027-01-02 (GAP-031 closure): re-read source for concepts; guidance written independently.",
+      "e2_sections": [
+        "skills/security-testing/references/finding-validation-and-evidence.md#2. Validation record per candidate",
+        "skills/security-testing/references/finding-validation-and-evidence.md#3. Choosing the disposition and confidence",
+        "skills/security-testing/references/finding-validation-and-evidence.md#4. Closure table",
+        "skills/security-engineering/references/security-findings-workflow.md#3. Finding record",
+        "skills/security-engineering/references/security-findings-workflow.md#7. Fix verification"
+      ]
     },
     {
       "path": "plugins/codex-security/skills/verify-fix/SKILL.md",
@@ -5787,22 +5785,10 @@
       ],
       "existing_coverage": "none",
       "missing_coverage": "Investment position sizing and hedge design: loss-budget interpretation, factor/beta exposure mapping, liquidity days-to-exit, borrow and squeeze, basis-risk ledger, resize triggers.",
-      "decision": "deferred-roadmap",
-      "rationale": "Kept deferred. Loss-budget sizing, factor and beta exposure, days-to-exit liquidity and hedge resizing are portfolio investment-management activities; treasury-cash-management covers corporate liquidity and hedging of business exposures, and position-sizing guidance would amount to investment advice outside E2's scope without licensed review. No primary source was read to ground it.",
+      "decision": "excluded-out-of-scope",
+      "rationale": "Excluded as out of scope. The capability sizes and hedges listed-equity investment positions for alpha (loss budgets, factor and beta exposure, days-to-exit, borrow and squeeze, resize triggers); that is investment management and, for an agent, investment advice requiring licensed review. E2 treasury-cash-management covers hedging of the organisation's own business exposures only and explicitly rejects speculative positions (SKILL.md Decision guidance, hedging proposal row); governance-risk-compliance covers enterprise risk, not trading books. No E2 skill owns investment portfolio management; adding one would be a scope decision for the maintainers, not a gap fix.",
       "e2_references": [],
-      "evidence": "Read full body: Purpose, Mode Selection, PM/Risk Lens, Boundary With Credit Markets, Context Modes, Workflow, Output Contract. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 0e79ee66209c at the recorded commit.; Integration review 2027-01-02: Out of scope for a corporate treasury skill; would need a dedicated, regulated investment skill.",
-      "priority": "P2",
-      "why_it_matters": "Position sizing without loss budgets, liquidity and factor exposure analysis concentrates risk unknowingly.",
-      "acceptance_criteria": [
-        "An investment-research or risk reference covers loss-budget sizing, factor and beta exposure, and days-to-exit liquidity",
-        "Hedge proposals record basis risk and resize triggers",
-        "No implementation language is produced without live inputs"
-      ],
-      "dependencies": [
-        "treasury-cash-management",
-        "governance-risk-compliance"
-      ],
-      "owner_role": "Investment research lead"
+      "evidence": "Read full body: Purpose, Mode Selection, PM/Risk Lens, Boundary With Credit Markets, Context Modes, Workflow, Output Contract. E2 check: grep skills for 'position siz', 'equity research', 'investment memo', 'long/short|long-short', 'catalyst' (no investing hits); 'hedg' hits only treasury FX/rate exposure; read corporate-development/SKILL.md (transaction DCF/comps) and investor-relations (issuer-side). Blob 0e79ee66209c at the recorded commit.; Integration review 2027-01-02: Out of scope for a corporate treasury skill; would need a dedicated, regulated investment skill; Integration review 2027-01-02 (GAP-031 closure): confirmed treasury-cash-management SKILL.md hedging guidance is exposure-linked and excludes speculative positions; no investment-management skill exists (portfolio-management covers project portfolios)."
     },
     {
       "path": "plugins/public-equity-investing/skills/public-equity-investing/SKILL.md",

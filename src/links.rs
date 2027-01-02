@@ -1,5 +1,5 @@
 //! Offline check of relative Markdown links, image references and heading anchors.
-use crate::util::{normalize, read, rel};
+use crate::util::{fence_chunks, normalize, read, rel};
 use regex::Regex;
 use std::collections::{HashMap, HashSet};
 use std::fs;
@@ -69,7 +69,11 @@ pub fn run(root: &Path) -> bool {
     let mut checked = 0;
     let mut anchor_cache: HashMap<PathBuf, HashSet<String>> = HashMap::new();
     for source in &files {
-        let content = read(source).unwrap_or_default();
+        let content: String = fence_chunks(&read(source).unwrap_or_default())
+            .into_iter()
+            .filter(|(code, _)| !code)
+            .map(|(_, chunk)| chunk)
+            .collect();
         let from = rel(root, source);
         for c in link.captures_iter(&content) {
             let target = c[1].trim().trim_matches(['<', '>']);

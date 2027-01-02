@@ -147,7 +147,7 @@
         "embedded-systems"
       ],
       "signals": [
-        "C or C++ code, undefined behavior, sanitizers, RAII, CMake, ABI"
+        "C or C++ code, undefined behavior, sanitizers, RAII, CMake, ABI; Zig, Nim, Crystal or D C-ABI interop"
       ]
     },
     "capacity-planning": {
@@ -210,6 +210,16 @@
     "customer-support": {
       "layer": "domain"
     },
+    "dart-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "mobile-engineering",
+        "frontend-engineering"
+      ],
+      "signals": [
+        "Dart, Flutter, pubspec.yaml, pubspec.lock, dart analyze, dart format, package:test, flutter_test, isolate, sealed class, records, patterns, widget rebuild, setState, Riverpod, BLoC, platform channel, DevTools, jank, obfuscate"
+      ]
+    },
     "data-analytics": {
       "layer": "domain"
     },
@@ -269,6 +279,16 @@
     },
     "electrical-engineering": {
       "layer": "domain"
+    },
+    "elixir-erlang-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "distributed-systems",
+        "backend-engineering"
+      ],
+      "signals": [
+        "Elixir, Erlang, OTP, BEAM, GenServer, supervisor, mix.exs, mix.lock, rebar3, Hex, ExUnit, Common Test, Dialyzer, Credo, Sobelow, Phoenix, LiveView, Ecto, libcluster, EPMD, telemetry, recon"
+      ]
     },
     "embedded-systems": {
       "layer": "domain"
@@ -333,8 +353,28 @@
     "governance-risk-compliance": {
       "layer": "domain"
     },
+    "hardware-description-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "hardware-engineering",
+        "embedded-systems"
+      ],
+      "signals": [
+        "SystemVerilog, Verilog, VHDL, RTL, FPGA, ASIC, Verilator, Icarus Verilog, GHDL, UVM, cocotb, SVA, SymbiYosys, Yosys, Verible, Chisel, Bluespec, CDC, STA"
+      ]
+    },
     "hardware-engineering": {
       "layer": "domain"
+    },
+    "haskell-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "software-design",
+        "formal-methods"
+      ],
+      "signals": [
+        "Haskell, GHC, cabal, Stack, GHCup, Hackage, HLint, Ormolu, Fourmolu, hspec, tasty, QuickCheck, hedgehog, STM, OCaml, opam, dune, ocamlformat, Alcotest, QCheck"
+      ]
     },
     "human-factors-engineering": {
       "layer": "domain"
@@ -373,6 +413,16 @@
       ],
       "signals": [
         "Java or Kotlin on the JVM, Maven or Gradle, GC tuning, JVM concurrency"
+      ]
+    },
+    "julia-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "scientific-computing",
+        "numerical-methods"
+      ],
+      "signals": [
+        "Julia, Project.toml, Manifest.toml, Pkg, @code_warntype, BenchmarkTools, @btime, JET.jl, Aqua.jl, PrecompileTools, PackageCompiler, CUDA.jl, Distributed, JuliaFormatter"
       ]
     },
     "kafka-engineering": {
@@ -510,6 +560,15 @@
     "performance-management": {
       "layer": "domain"
     },
+    "php-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "php, composer, composer.json, composer.lock, laravel, symfony, eloquent, doctrine, phpstan, psalm, php-cs-fixer, phpunit, pest, php-fpm, opcache, psr"
+      ]
+    },
     "platform-engineering": {
       "layer": "domain"
     },
@@ -618,6 +677,15 @@
     "root-cause-analysis": {
       "layer": "domain"
     },
+    "ruby-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "backend-engineering"
+      ],
+      "signals": [
+        "ruby, rails, ruby on rails, gemfile, gemfile.lock, bundler, rubocop, sorbet, rbs, steep, rspec, minitest, activerecord, puma, sidekiq, yjit, zjit, brakeman, bundler-audit, zeitwerk"
+      ]
+    },
     "rust-engineering": {
       "layer": "specialist",
       "parents": [
@@ -645,6 +713,15 @@
     "sales-operations": {
       "layer": "domain"
     },
+    "scala-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "java-engineering"
+      ],
+      "signals": [
+        "scala, scala 3, sbt, build.sbt, mill, scalafmt, scalafix, scalatest, munit, scalacheck, cats effect, zio, akka, pekko, mima, tasty, http4s"
+      ]
+    },
     "scientific-computing": {
       "layer": "domain"
     },
@@ -671,6 +748,16 @@
     },
     "service-management": {
       "layer": "domain"
+    },
+    "shell-scripting-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "devops-delivery",
+        "platform-engineering"
+      ],
+      "signals": [
+        "bash, sh, posix shell, dash, busybox, zsh, fish, powershell, pwsh, ps1, awk, sed, shellcheck, shfmt, psscriptanalyzer, bats, pester, perl, cpan, lua, luajit, luarocks, tcl"
+      ]
     },
     "simplicity-engineering": {
       "layer": "domain"
@@ -716,6 +803,16 @@
     },
     "sustainability-esg": {
       "layer": "domain"
+    },
+    "swift-engineering": {
+      "layer": "specialist",
+      "parents": [
+        "mobile-engineering",
+        "backend-engineering"
+      ],
+      "signals": [
+        "Swift, Objective-C, Swift 6, Sendable, actor, @MainActor, ARC, retain cycle, SwiftPM, Package.swift, Package.resolved, SwiftLint, swift-format, XCTest, Swift Testing, Instruments, Vapor, SwiftNIO, bridging header"
+      ]
     },
     "systems-engineering": {
       "layer": "domain"

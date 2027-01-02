@@ -2,7 +2,7 @@
   "schema_version": 1,
   "framework": "pci-dss",
   "title": "PCI DSS v4.0.1 engineering pack",
-  "status_note": "Summarised in E2's own words; requirement numbers refer to PCI DSS v4.0.1. The standard PDF returned 403, so numbering is from the PCI SSC blog posts fetched plus prior knowledge; future-dated items were effective 31 Mar 2025. 'in-force' means the current version is active, not that it binds you: obligation arises from card brand/acquirer agreements.",
+  "status_note": "Summarised in E2's own words; requirement numbers refer to PCI DSS v4.0.1. The standard PDF returned 403 (retried 2027-01-02; the PCI SSC Document Library page lists v4.0.1 as current), so numbering is from the PCI SSC blog posts fetched plus prior knowledge; future-dated items were effective 31 Mar 2025. 'in-force' means the current version is active, not that it binds you: obligation arises from card brand/acquirer agreements.",
   "not_legal_advice": true,
   "scope_questions": [
     "Do any of our systems store, process or transmit PAN or sensitive authentication data?",
@@ -301,7 +301,9 @@
       "engineering_controls": [
         {
           "control": "Deploy a WAF in blocking mode with alerting and keep rules current",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-004"
+          ],
           "verification": "Attack simulation against staging",
           "evidence": "WAF config, alert samples"
         }
@@ -520,6 +522,7 @@
         {
           "control": "Document the targeted risk analysis if not running weekly",
           "rules": [],
+          "no_rule_reason": "Documenting a targeted risk analysis to justify a testing frequency is a compliance documentation duty.",
           "verification": "Review TRA",
           "evidence": "TRA document"
         }
@@ -553,7 +556,9 @@
       "engineering_controls": [
         {
           "control": "Maintain a TPSP responsibility matrix and collect current AOCs annually",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Check AOC dates and coverage",
           "evidence": "Responsibility matrix, AOCs"
         },

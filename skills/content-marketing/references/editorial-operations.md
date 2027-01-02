@@ -95,3 +95,14 @@ Good practice:
 Required on every asset: owner, content type, audience segment, journey stage, primary task, publication date, last substantive update, next review date, sources file link, permissions file link, disclosure type (none, sponsored, affiliate, employee, partner), accessibility checked (yes/no, date), lifecycle status (draft, in review, published, scheduled for refresh, archived, retired).
 
 Automate: review-date reminders to owners; reports of assets past review date; broken-link checks; alerts when a referenced product, price or policy changes.
+
+## 8. Repurposing for social networks
+
+Organic social platform choice and cadence are set in `digital-marketing` ([organic-social-strategy.md](../../digital-marketing/references/organic-social-strategy.md)). Editorial operations make that cadence sustainable:
+
+- **Capacity first:** plan social output from production hours available divided by hours per piece; record the result in the calendar instead of an aspirational frequency.
+- **One source, several native pieces:** from each substantial asset (article, report, webinar), plan derived pieces per chosen network (short video, carousel, thread, quote card), each adapted to the network's format and voice rather than cross-posted unchanged.
+- **Brief each derived piece** with its own hook, claim sources (from the claim-source matrix) and disclosure type.
+- **Search-driven versus feed-driven:** schedule evergreen, question-answering pieces for search-driven networks and timely pieces for feed-driven ones; give evergreen pieces a review date like other assets.
+- **Buffer:** keep a small stock of approved posts so absences do not break cadence.
+- **Record results by format** so format decisions rest on enough posts, not one or two.

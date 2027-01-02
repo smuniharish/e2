@@ -312,12 +312,16 @@
         {
           "control": "Media sanitisation procedure aligned to recognised guidance before disposal or re-use, with certificates of destruction",
           "rules": [],
+          "no_rule_reason": "Physical media sanitisation before disposal or reuse is an operational asset-handling procedure; no engineering rule in this library covers physical media.",
           "verification": "Sample disposal records",
           "evidence": "Sanitisation certificates"
         },
         {
           "control": "Full-disk encryption and MDM on endpoints that can access ePHI",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-026",
+            "ENG-SEC-013"
+          ],
           "verification": "MDM compliance report",
           "evidence": "Endpoint compliance export"
         }
@@ -350,7 +354,9 @@
       "engineering_controls": [
         {
           "control": "Block provisioning of PHI to any vendor (SaaS, cloud, logging, AI/LLM API) without a signed BAA recorded in the vendor register",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-045"
+          ],
           "verification": "Architecture review gate and egress review for PHI-bearing data flows",
           "evidence": "Vendor register with BAA references"
         },
@@ -431,7 +437,9 @@
       "engineering_controls": [
         {
           "control": "Record discovery timestamp (first day known or reasonably knowable) and drive a 60-day countdown with escalation",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Incident tooling test of deadline calculation",
           "evidence": "Incident timeline"
         },
@@ -445,7 +453,9 @@
         },
         {
           "control": "Maintain the sub-500 breach log for annual HHS submission",
-          "rules": [],
+          "rules": [
+            "ENG-SEC-047"
+          ],
           "verification": "Year-end review",
           "evidence": "Breach log"
         }
@@ -512,6 +522,7 @@
         {
           "control": "Have counsel map the final rule's changed provisions and compliance date to access-request, disclosure and notice workflows before changing systems",
           "rules": [],
+          "no_rule_reason": "Mapping changed provisions and compliance dates of a final rule is legal counsel work; engineering changes follow from that analysis.",
           "verification": "Legal gap analysis reviewed by the privacy officer",
           "evidence": "Gap analysis and change plan"
         }
@@ -543,6 +554,7 @@
         {
           "control": "Monitor the rulemaking; treat proposed controls as optional hardening rather than legal requirements",
           "rules": [],
+          "no_rule_reason": "Monitoring a proposed rulemaking is a regulatory-watch activity; proposed controls are not yet obligations.",
           "verification": "Regulatory watch review",
           "evidence": "Watch log"
         }
