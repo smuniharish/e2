@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "framework": "uk-pecr",
+  "title": "UK PECR engineering pack (storage and access on devices, electronic mail marketing)",
+  "status_note": "Covers PECR regulation 6 and Schedule A1 as substituted and inserted by DUAA 2025 s.112 and Sch 12, and regulation 22 including the charitable purposes soft opt-in in reg 22(3A) added by s.114. These commenced on 5 Feb 2026 (SI 2026/82, per DSIT and secondary summaries). From that date PECR fines follow UK GDPR levels, up to ?17.5 million or 4% of worldwide annual turnover (DUAA Sch 13, read from secondary summaries). legislation.gov.uk returned 503 and ico.org.uk blocked direct requests on 2027-01-02, so the text was read through search extracts. Not covered: security of public services (reg 5), traffic and location data (regs 7, 8 and 14), calls and fax (regs 19-21) and directories. Every requirement needs legal review.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Does the website, app, SDK, email or connected device store or read information on the devices of users in the UK, including pixels, local storage, device identifiers or fingerprinting signals?",
+    "For each storage or access technology, is it strictly necessary for the service the user asked for, or does it rely on a Schedule A1 exception or on consent?",
+    "Is any analytics or functionality data shared with a third party for its own purposes?",
+    "Does the organisation send email or SMS marketing to individual subscribers, and on what basis was each contact collected (consent, the products and services soft opt-in or the charitable purposes soft opt-in)?",
+    "Is the sender a charity promoting its charitable purposes, and were contact details collected directly on or after 5 Feb 2026?"
+  ],
+  "requirements": [
+    {
+      "id": "UKPECR-06",
+      "name": "Storing or accessing information on users' devices",
+      "provision": "PECR reg 6 and Sch A1 (substituted and inserted by DUAA 2025 s.112 and Sch 12)",
+      "status": "commenced",
+      "effective_date": "2026-02-05",
+      "applies_when": [
+        "a website, app, SDK, email or connected device stores information on, or reads it from, the device of a user or subscriber in the UK (cookies, local storage, pixels, device identifiers, fingerprinting)"
+      ],
+      "not_applicable_when": [
+        "nothing is stored on or read from the user's device, including information the device emits automatically",
+        "the service is not provided to users or subscribers in the UK (confirm territorial reach with counsel)"
+      ],
+      "obligation": "A person must not store information, or gain access to stored information, on a user's device unless the user consents to the UK GDPR standard or a Schedule A1 exception applies. Gaining access includes instigating the storage or access and collecting information the device emits automatically, so fingerprinting and third-party tags are in scope. The exceptions are narrow: strictly necessary for the service the user requested; the sole purpose of transmitting a communication; first-party statistics used only to improve the service or website; adapting the site's appearance or functionality to the user's preferences; and locating a user who requests emergency assistance. For the statistics and appearance exceptions, the user must get clear and comprehensive information and a simple, free way to object. Statistics may be shared only with someone helping to make the improvements. Advertising, cross-site tracking and profiling still need consent.",
+      "engineering_controls": [
+        {
+          "control": "Keep an inventory of every storage and access technology, first- and third-party, with its purpose and the Schedule A1 exception or consent it relies on",
+          "rules": [
+            "ENG-SEC-045"
+          ],
+          "verification": "Crawl the site or capture app traffic before release and compare the result with the inventory",
+          "evidence": "Technology inventory with the lawful route for each item"
+        },
+        {
+          "control": "Do not set or read non-exempt technologies until consent is given. Record consent and its withdrawal, and make refusing as easy as accepting",
+          "rules": [
+            "ENG-SEC-042"
+          ],
+          "verification": "Browser test with an empty profile: no non-exempt storage or beacons before consent, or after refusal or withdrawal",
+          "evidence": "Consent records and pre-consent test results"
+        },
+        {
+          "control": "For analytics or functionality that relies on an exception, show clear information and a free, simple objection control, honour objections, and restrict vendors to helping with the improvement",
+          "rules": [
+            "ENG-SEC-042",
+            "ENG-SEC-045"
+          ],
+          "verification": "Objection path test and review of the analytics vendor's contract terms",
+          "evidence": "Notice text, objection test result and processor terms"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "frontend-engineering",
+        "mobile-engineering",
+        "digital-marketing"
+      ],
+      "sources": [
+        "uk-pecr-2003",
+        "uk-duaa-2025",
+        "ico-storage-access-technologies-guidance",
+        "dsit-duaa-commencement"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    },
+    {
+      "id": "UKPECR-22",
+      "name": "Email and SMS marketing to individual subscribers",
+      "provision": "PECR reg 22, including the soft opt-in (reg 22(3)) and the charitable purposes soft opt-in (reg 22(3A), added by DUAA 2025 s.114 from 5 Feb 2026)",
+      "status": "in-force",
+      "effective_date": "2003-12-11",
+      "applies_when": [
+        "an organisation sends unsolicited direct marketing by email or SMS to individual subscribers, including sole traders and ordinary partnerships, in the UK"
+      ],
+      "not_applicable_when": [
+        "messages are purely service or transactional and contain no marketing",
+        "recipients are corporate subscribers only (other PECR and UK GDPR rules may still apply)"
+      ],
+      "obligation": "Unsolicited electronic mail marketing to individual subscribers needs prior consent unless a soft opt-in applies. The products and services soft opt-in covers contact details collected directly during a sale or negotiation for a sale, used to market the sender's own similar products or services. The charitable purposes soft opt-in covers a charity that collected contact details directly, on or after 5 Feb 2026, from someone who showed interest in or supported its purposes, and that markets only those purposes. Both require a simple opt-out when the details are collected and in every message. Where both soft opt-ins are used, each needs its own opt-out. Neither covers bought-in lists. The sender's identity must not be concealed, and a valid address for opting out must be given.",
+      "engineering_controls": [
+        {
+          "control": "Store the basis for each contact (consent record, products and services soft opt-in, or charitable soft opt-in with collection date and source) and block sends to contacts without one",
+          "rules": [
+            "ENG-SEC-042"
+          ],
+          "verification": "Send pipeline test: contacts without a recorded basis, or with a basis for a different type of marketing, are excluded",
+          "evidence": "Basis and suppression audit report"
+        },
+        {
+          "control": "Provide a separate opt-out for each soft opt-in at collection and a working unsubscribe in every message, and sync suppressions across every sending system",
+          "rules": [
+            "ENG-SEC-042",
+            "ENG-SEC-045"
+          ],
+          "verification": "End-to-end unsubscribe test for each channel and sending vendor",
+          "evidence": "Test results and suppression sync logs"
+        },
+        {
+          "control": "Approve campaign content, the sender's identity and the use of each soft opt-in before launch",
+          "rules": [],
+          "no_rule_reason": "Whether content is marketing, and whether a soft opt-in fits, are marketing and legal decisions that no engineering rule can make.",
+          "verification": "Campaign sign-off record",
+          "evidence": "Approved campaign brief"
+        }
+      ],
+      "skills": [
+        "privacy-engineering",
+        "digital-marketing",
+        "marketing-operations"
+      ],
+      "sources": [
+        "uk-pecr-2003",
+        "uk-duaa-2025",
+        "ico-electronic-mail-marketing-guidance"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    }
+  ]
+}

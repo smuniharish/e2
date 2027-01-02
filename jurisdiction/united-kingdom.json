@@ -65,6 +65,8 @@
   "compliance_frameworks": [
     "uk-gdpr",
     "uk-dpa-2018",
-    "uk-duaa-2025"
+    "uk-duaa-2025",
+    "uk-pecr",
+    "uk-dvs-trust-framework"
   ]
 }

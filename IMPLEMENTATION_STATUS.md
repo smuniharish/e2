@@ -12,8 +12,8 @@ Generated from repository contents by `e2 counts --write` and checked by `e2 val
 | Skills | 210 |
 | Specialist technology skills | 28 |
 | Skill reference files | 446 |
-| Evaluation scenarios | 738 |
-| Registered sources | 814 |
+| Evaluation scenarios | 740 |
+| Registered sources | 819 |
 | Third-party licence records | 29 |
 | External sources audited per file | 14 |
 | External per-file audit records | 3107 |
@@ -78,7 +78,7 @@ Status vocabulary: **implemented** (in the repository), **structurally validated
 | Generated inventory counts | Implemented, structurally validated, tested |
 | Gap register (`audit/gap-register.json`) and technology roadmap (`audit/technology-coverage.json`) | Implemented, structurally validated |
 | Engineering rules registry (`principles/engineering-rules.json`, 170 rules) with applicability levels, exceptions and the minimum-sufficient-implementation policy | Implemented, structurally validated, tested. Rules are internally authored from cited sources; not independently reviewed (GAP-058). Duplicate names are rejected; 94 rules are exercised by tagged scenarios and 13 mandatory rules are not yet (GAP-057) |
-| Compliance layer (`compliance/`, 24 frameworks, 15 packs, 210 requirements) | Implemented, structurally validated, tested. 137 requirements are flagged for legal review and **no legal review has been performed**; 302 of 346 engineering controls are linked to engineering rules; the other 44 are organisational controls with a recorded reason why no engineering rule applies. The 4 frameworks that no pack implements record a validated `pack_decision` naming the covering requirements (GAP-060 tracks the parts left uncovered). Some primary sources were unreachable during authoring (PCI DSS PDF, EUR-Lex, legislation.gov.uk, iso.org) and DPDP commencement dates are derived from the notified Rules. Not legal advice or certification |
+| Compliance layer (`compliance/`, 26 frameworks, 18 packs, 227 requirements) | Implemented, structurally validated, tested. 147 requirements are flagged for legal review and **no legal review has been performed**; 332 of 384 engineering controls are linked to engineering rules; the other 52 are organisational controls with a recorded reason why no engineering rule applies. The 3 frameworks that no pack implements record a validated `pack_decision` naming the covering requirements, and scope left out is recorded in a validated `omitted_scope` list (GAP-060 is partial: DUAA Parts 1, 3-4 and 6-7 and parts of PECR remain uncovered). Some primary sources were unreachable during authoring (PCI DSS PDF, EUR-Lex, legislation.gov.uk, iso.org) and DPDP commencement dates are derived from the notified Rules. Not legal advice or certification |
 | Language registry (`languages/registry.json`, 594 languages) | Implemented, structurally validated, tested. Computed maturity: 499 parsed, 55 profiled, 9 tool-aware, 25 specialist, 6 evaluated (Rust, Java, Go, TypeScript, C, C#). `evaluated` requires a successful recorded treatment run; it does not mean the skill beat the baseline. `e2 detect-language` reports shared-extension ambiguity instead of guessing. `e2 evaluate-detection` measured it on 1,919 labelled Linguist samples: 99.0% precision when a single language is named. Extensions are synchronised from Linguist, so this result is partly circular. 21 grammar licences were re-checked: 10 resolved, 11 still need human review. Hardware description languages now have a specialist skill; zsh, fish and AWK remain baseline profiles |
 | Python web-framework ecosystem (16 frameworks, Flask implementation reference) | Implemented, structurally validated; reviewed internally only |
 | Exports of the rules, compliance and language registries | Implemented, tested: exports bundle every shared E2 file a skill links to under `_e2/` and rewrite links to resolve locally (GAP-055) |

@@ -123,7 +123,7 @@
       ],
       "pack_decision": {
         "decision": "covered-by-pack",
-        "reason": "An amending Act. Its data-protection changes take effect through the amended UK GDPR and DPA 2018, so the UK GDPR and DPA packs carry them through the requirements that cite it. Its other Parts are recorded as omitted scope, with reasons.",
+        "reason": "An amending Act. Its data-protection changes take effect through the amended UK GDPR and DPA 2018, its PECR changes through the PECR pack, and Part 2 through the digital verification services pack, so those packs carry it through the requirements that cite it. Its other Parts are recorded as omitted scope, with reasons.",
         "requirements": [
           "UKGDPR-06",
           "UKGDPR-05-1-b",
@@ -132,23 +132,16 @@
           "UKGDPR-44-49",
           "UKGDPR-COMPLAINTS",
           "UKDPA-P3-50A-50D",
-          "UKDPA-P3-62"
+          "UKDPA-P3-62",
+          "UKPECR-06",
+          "UKPECR-22",
+          "UKDVS-P2-REGISTER"
         ],
         "omitted_scope": [
           {
             "scope": "Part 1 (customer data and business data: smart data schemes)",
             "reason": "Part 1 is regulation-making powers. Obligations arise only under sector smart data regulations, and none were identified during this review.",
             "revisit_when": "Smart data regulations are made for a sector a user builds for."
-          },
-          {
-            "scope": "Part 5 amendments to the Privacy and Electronic Communications Regulations (PECR), such as storage and access exemptions, direct marketing and higher PECR fines",
-            "reason": "E2 has no PECR framework or pack, so these amendments have no requirements. Cookie and marketing consent engineering is partly covered by ENG-SEC-042, but not as PECR obligations.",
-            "revisit_when": "A PECR pack is added, or a user's UK project sets cookies, uses similar storage or access technologies, or sends electronic direct marketing."
-          },
-          {
-            "scope": "Part 2 (digital verification services)",
-            "reason": "Obligations apply to providers that register against the UK digital identity and attributes trust framework. Most of Part 2 commenced on 1 Dec 2025, and the s. 45 information gateway commenced later (DSIT). The trust framework itself is the technical baseline and was not reviewed.",
-            "revisit_when": "A user builds or registers a digital verification service."
           },
           {
             "scope": "Parts 3-4 and 6-7 (National Underground Asset Register, registers of births and deaths, and other provisions such as Information Commission governance, health and care information standards, smart meter licences, public service information sharing, online safety data retention, biometrics, trust services, intimate images, copyright and AI reports)",
@@ -562,26 +555,16 @@
       ],
       "pack_decision": {
         "decision": "covered-by-pack",
-        "reason": "A voluntary technical standard with legal effect only through the law that references it. It is carried as the conformity baseline in the European Accessibility Act requirement, with web and document testing in the WCAG pack and the generic, voice, video, non-web software and documentation clauses as their own requirements. Functional performance statements (clause 4) are covered through those clause requirements.",
+        "reason": "A voluntary technical standard with legal effect only through the law that references it. It is carried as the conformity baseline in the European Accessibility Act requirement, with web and document testing in the WCAG pack and its generic, voice, video, hardware, non-web software, documentation and relay or emergency access clauses as their own requirements. Functional performance statements (clause 4) are covered through those clause requirements.",
         "requirements": [
           "EAA-2019-882",
           "EN301549-5",
           "EN301549-6",
           "EN301549-7",
+          "EN301549-8",
           "EN301549-11",
-          "EN301549-12"
-        ],
-        "omitted_scope": [
-          {
-            "scope": "Clause 8 (hardware)",
-            "reason": "Physical products (reach ranges, tactile indication, mechanical operation, hearing aid coupling) need industrial design and product safety expertise outside this software-focused library.",
-            "revisit_when": "E2 adds a hardware or device engineering skill, or a user builds physical ICT."
-          },
-          {
-            "scope": "Clause 13 (ICT providing relay or emergency service access)",
-            "reason": "Relay and emergency service access obligations fall on telecoms and relay service providers under national regulation and need regulator-specific analysis.",
-            "revisit_when": "A user builds relay, emergency calling or telecoms services."
-          }
+          "EN301549-12",
+          "EN301549-13"
         ]
       },
       "sources": [
@@ -809,6 +792,67 @@
         "w3c-wcag2-overview",
         "w3c-wcag22-iso-40500"
       ],
+      "legal_review_required": true
+    },
+    {
+      "id": "uk-pecr",
+      "name": "Privacy and Electronic Communications (EC Directive) Regulations 2003 (PECR), as amended",
+      "instrument_type": "regulation",
+      "issuer": "UK Government (statutory instrument SI 2003/2426)",
+      "binding": "legally-binding",
+      "status": "in-force",
+      "status_detail": "In force since 11 Dec 2003. Amended by DUAA 2025: storage and access (reg 6 and Sch A1), the charitable purposes soft opt-in (reg 22(3A)) and enforcement (Sch 13) commenced 5 Feb 2026 under SI 2026/82, per DSIT and secondary summaries. legislation.gov.uk returned 503 on 2027-01-02, so the consolidated text was read through search extracts.",
+      "applies_when": [
+        "storing or accessing information on the devices of users or subscribers in the UK",
+        "sending unsolicited direct marketing by email, SMS, phone or fax to UK subscribers",
+        "providing public electronic communications services in the UK"
+      ],
+      "not_applicable_when": [
+        "no device storage or access, electronic marketing or public communications service involving the UK"
+      ],
+      "pack": "compliance/packs/uk-pecr.json",
+      "sources": [
+        "uk-pecr-2003",
+        "uk-duaa-2025",
+        "ico-storage-access-technologies-guidance",
+        "ico-electronic-mail-marketing-guidance"
+      ],
+      "jurisdictions": [
+        "united-kingdom"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "status_verified_on": "2027-01-02",
+      "legal_review_required": true
+    },
+    {
+      "id": "uk-dvs-trust-framework",
+      "name": "UK digital verification services regime: DUAA 2025 Part 2 and the DVS trust framework",
+      "instrument_type": "certification-framework",
+      "issuer": "Department for Science, Innovation and Technology (under the Data (Use and Access) Act 2025 Part 2)",
+      "binding": "certification-scheme",
+      "status": "in-force",
+      "status_detail": "Most of DUAA Part 2 in force 1 Dec 2025, when the gamma (0.4) trust framework became the statutory DVS trust framework under s.28 and the statutory DVS register went live. Beta (0.3) certificates expired 31 Mar 2026 (DSIT). The framework's detailed rules and supplementary codes were not reviewed.",
+      "applies_when": [
+        "providing or offering digital identity or attribute verification services in the UK and seeking registration, the trust mark or use in right to work, right to rent or DBS checks"
+      ],
+      "not_applicable_when": [
+        "no digital verification service offered and no registration or trust mark claim"
+      ],
+      "pack": "compliance/packs/uk-dvs.json",
+      "sources": [
+        "uk-duaa-2025",
+        "uk-dvs-trust-framework",
+        "dsit-dvs-commencement"
+      ],
+      "jurisdictions": [
+        "united-kingdom"
+      ],
+      "sectors": [
+        "*"
+      ],
+      "status_verified_on": "2027-01-02",
       "legal_review_required": true
     }
   ]

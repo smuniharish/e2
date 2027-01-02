@@ -364,6 +364,49 @@
       "legal_review_required": false
     },
     {
+      "id": "EN301549-8",
+      "name": "Hardware",
+      "provision": "EN 301 549 clause 8",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "physical ICT in scope of accessibility law or procurement that uses EN 301 549 as its conformity baseline, such as kiosks, ticket machines, payment terminals, phones and self-service devices"
+      ],
+      "not_applicable_when": [
+        "the supplier provides no hardware (software only)",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "Hardware must meet clause 8:\n- **8.1 Generic:** standard connections for assistive devices, and colour not as the only means of conveying information.\n- **8.2 Speech output:** speech volume gain, and magnetic coupling for hearing aids.\n- **8.3 Stationary ICT:** forward and side reach ranges, clear floor space, visibility and installation instructions.\n- **8.4 Mechanically operable parts:** numeric key layout and marking, operation without tight grasping or twisting, and orientation of keys, tickets and fare cards.\n- **8.5 Tactile indication of speech mode.**\n\nClause headings were read from V3.2.1 (2021). Numeric limits are not reproduced here: read them from the version the applicable law or contract names.",
+      "engineering_controls": [
+        {
+          "control": "Put clause 8 criteria in hardware specifications and supplier contracts, and test reach, operation and tactile features with disabled users on a production-representative unit",
+          "rules": [],
+          "no_rule_reason": "Reach, force and tactile criteria are industrial design checks, and E2 has no engineering rule for hardware ergonomics.",
+          "verification": "Clause 8 conformity test on a production unit",
+          "evidence": "Clause 8 test report"
+        },
+        {
+          "control": "Verify the device's software and closed functionality against the declared conformity target together with its hardware",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "Combined clause 5, 8 and 11 test",
+          "evidence": "Conformity report covering hardware and software"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "hardware-engineering",
+        "embedded-systems"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
       "id": "EN301549-11",
       "name": "Non-web software",
       "provision": "EN 301 549 clause 11",
@@ -442,6 +485,48 @@
       "skills": [
         "accessibility-engineering",
         "customer-support"
+      ],
+      "sources": [
+        "etsi-en-301-549",
+        "eu-accessibility-act-directive"
+      ],
+      "interpretation_risk": "medium",
+      "legal_review_required": false
+    },
+    {
+      "id": "EN301549-13",
+      "name": "ICT providing relay or emergency service access",
+      "provision": "EN 301 549 clause 13",
+      "status": "guidance-only",
+      "effective_date": "unknown",
+      "applies_when": [
+        "ICT that provides relay services, or two-way voice communication specified for use with relay or emergency services, in scope of a law or procurement that uses EN 301 549"
+      ],
+      "not_applicable_when": [
+        "the product has no voice, relay or emergency calling function",
+        "EN 301 549 is not the baseline named by the applicable law, regulation or contract"
+      ],
+      "obligation": "Clause 13.1 covers relay services themselves: text relay, sign relay, lip-reading relay, captioned telephony and speech-to-speech relay, each supporting its users' mode of communication. Clause 13.2 requires that voice communication ICT specified for use with relay services does not prevent access to them. Clause 13.3 requires that such ICT does not prevent access to emergency services. National telecoms and emergency-communications rules decide the provider's actual obligations. Clause headings were read from V3.2.1 (2021).",
+      "engineering_controls": [
+        {
+          "control": "Test that relay and emergency calling paths work in every supported mode (voice, real-time text, video for sign language), and are not blocked by number filters, app permissions or network restrictions",
+          "rules": [
+            "ENG-TV-021"
+          ],
+          "verification": "End-to-end call tests to relay and emergency test numbers, as the national authority permits",
+          "evidence": "Call test records for each mode"
+        },
+        {
+          "control": "Confirm national relay and emergency access obligations with the telecoms regulator before release",
+          "rules": [],
+          "no_rule_reason": "National telecoms regulation, not an engineering rule, decides relay and emergency access obligations.",
+          "verification": "Regulatory review record",
+          "evidence": "Regulator guidance reference and sign-off"
+        }
+      ],
+      "skills": [
+        "accessibility-engineering",
+        "mobile-engineering"
       ],
       "sources": [
         "etsi-en-301-549",

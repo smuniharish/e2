@@ -7452,7 +7452,8 @@
         "identity-access-management-baseline",
         "identity-access-management-edge-case",
         "identity-access-management-tradeoff",
-        "identity-access-management-adversarial"
+        "identity-access-management-adversarial",
+        "identity-access-management-uk-dvs-certification"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8202,7 +8203,8 @@
         "identity-access-management-baseline",
         "identity-access-management-edge-case",
         "identity-access-management-tradeoff",
-        "identity-access-management-adversarial"
+        "identity-access-management-adversarial",
+        "identity-access-management-uk-dvs-certification"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -8269,7 +8271,8 @@
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
         "privacy-engineering-uk-gdpr-duaa-dsar",
-        "privacy-engineering-uk-law-enforcement-logging"
+        "privacy-engineering-uk-law-enforcement-logging",
+        "privacy-engineering-uk-pecr-analytics-and-email"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -9311,7 +9314,8 @@
         "identity-access-management-baseline",
         "identity-access-management-edge-case",
         "identity-access-management-tradeoff",
-        "identity-access-management-adversarial"
+        "identity-access-management-adversarial",
+        "identity-access-management-uk-dvs-certification"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -9394,7 +9398,8 @@
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
         "privacy-engineering-uk-gdpr-duaa-dsar",
-        "privacy-engineering-uk-law-enforcement-logging"
+        "privacy-engineering-uk-law-enforcement-logging",
+        "privacy-engineering-uk-pecr-analytics-and-email"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -10480,7 +10485,8 @@
         "identity-access-management-baseline",
         "identity-access-management-edge-case",
         "identity-access-management-tradeoff",
-        "identity-access-management-adversarial"
+        "identity-access-management-adversarial",
+        "identity-access-management-uk-dvs-certification"
       ],
       "licence_state": "assessed",
       "reviewer_status": "not-independently-reviewed"
@@ -25604,7 +25610,8 @@
         "identity-access-management-baseline",
         "identity-access-management-edge-case",
         "identity-access-management-tradeoff",
-        "identity-access-management-adversarial"
+        "identity-access-management-adversarial",
+        "identity-access-management-uk-dvs-certification"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -27133,7 +27140,8 @@
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
         "privacy-engineering-uk-gdpr-duaa-dsar",
-        "privacy-engineering-uk-law-enforcement-logging"
+        "privacy-engineering-uk-law-enforcement-logging",
+        "privacy-engineering-uk-pecr-analytics-and-email"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -28205,7 +28213,8 @@
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
         "privacy-engineering-uk-gdpr-duaa-dsar",
-        "privacy-engineering-uk-law-enforcement-logging"
+        "privacy-engineering-uk-law-enforcement-logging",
+        "privacy-engineering-uk-pecr-analytics-and-email"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34523,7 +34532,8 @@
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
         "privacy-engineering-uk-gdpr-duaa-dsar",
-        "privacy-engineering-uk-law-enforcement-logging"
+        "privacy-engineering-uk-law-enforcement-logging",
+        "privacy-engineering-uk-pecr-analytics-and-email"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"
@@ -34753,7 +34763,8 @@
         "privacy-engineering-ccpa-gpc-opt-out",
         "privacy-engineering-iso-27701-processor",
         "privacy-engineering-uk-gdpr-duaa-dsar",
-        "privacy-engineering-uk-law-enforcement-logging"
+        "privacy-engineering-uk-law-enforcement-logging",
+        "privacy-engineering-uk-pecr-analytics-and-email"
       ],
       "licence_state": "needs-human-review",
       "reviewer_status": "not-independently-reviewed"

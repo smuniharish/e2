@@ -15661,6 +15661,106 @@
         "rationale": "Rule-based from evidence class official-technical-documentation (registry type product_documentation): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
       },
       "version_note": "Registered 2027-01-02 after reading the page for a new language or external-integration skill; no content validator recorded. Review the version manually at each interval."
+    },
+    {
+      "source_id": "uk-pecr-2003",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://www.legislation.gov.uk/uksi/2003/2426/contents",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 180,
+      "classification": {
+        "risk": "high",
+        "volatility": "medium",
+        "version_sensitive": true,
+        "legal_significance": true,
+        "evidence_class": "legal-regulatory",
+        "rationale": "Rule-based from evidence class legal-regulatory (registry type legislation): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "notes": "No version recorded: the site blocked direct requests on 2027-01-02, so content was read through search extracts. A change triggers impact analysis (e2 impact) and human review; knowledge is never rewritten automatically.",
+      "version_note": "legislation.gov.uk returned 503 on 2027-01-02, so no ETag or revision date could be recorded; confirm the consolidated version at the next freshness review."
+    },
+    {
+      "source_id": "ico-storage-access-technologies-guidance",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 180,
+      "classification": {
+        "risk": "medium",
+        "volatility": "medium",
+        "version_sensitive": false,
+        "legal_significance": true,
+        "evidence_class": "professional-guidance",
+        "rationale": "Rule-based from evidence class professional-guidance (registry type government_regulatory_guidance): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "notes": "No version recorded: the site blocked direct requests on 2027-01-02, so content was read through search extracts. A change triggers impact analysis (e2 impact) and human review; knowledge is never rewritten automatically.",
+      "version_note": "ico.org.uk returned 403 to direct requests on 2027-01-02; the page shows no version number, so record its last-updated date at the next freshness review."
+    },
+    {
+      "source_id": "ico-electronic-mail-marketing-guidance",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 180,
+      "classification": {
+        "risk": "medium",
+        "volatility": "medium",
+        "version_sensitive": false,
+        "legal_significance": true,
+        "evidence_class": "professional-guidance",
+        "rationale": "Rule-based from evidence class professional-guidance (registry type government_regulatory_guidance): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "notes": "No version recorded: the site blocked direct requests on 2027-01-02, so content was read through search extracts. A change triggers impact analysis (e2 impact) and human review; knowledge is never rewritten automatically.",
+      "version_note": "ico.org.uk returned 403 to direct requests on 2027-01-02; the page shows no version number, so record its last-updated date at the next freshness review."
+    },
+    {
+      "source_id": "uk-dvs-trust-framework",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://www.gov.uk/government/publications/uk-digital-identity-and-attributes-trust-framework-04",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 180,
+      "classification": {
+        "risk": "high",
+        "volatility": "medium",
+        "version_sensitive": true,
+        "legal_significance": true,
+        "evidence_class": "legal-regulatory",
+        "rationale": "Rule-based from evidence class legal-regulatory (registry type government_guidance): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "notes": "No version identifier recorded on 2027-01-02. A change triggers impact analysis (e2 impact) and human review; knowledge is never rewritten automatically.",
+      "version_note": "Versioned by framework release (gamma 0.4) rather than HTTP metadata; no ETag was recorded on 2027-01-02. A new release supersedes this record."
+    },
+    {
+      "source_id": "dsit-dvs-commencement",
+      "lifecycle_state": "discovered",
+      "version_kind": "none",
+      "recorded_version": "",
+      "check_url": "https://enablingdigitalidentity.blog.gov.uk/2025/12/01/dvs-measures-in-the-data-act-have-come-into-force/",
+      "recorded_on": "2027-01-02",
+      "last_checked": "2027-01-02",
+      "check_interval_days": 730,
+      "classification": {
+        "risk": "medium",
+        "volatility": "low",
+        "version_sensitive": false,
+        "legal_significance": false,
+        "evidence_class": "professional-guidance",
+        "rationale": "Rule-based from evidence class professional-guidance (registry type government_guidance): risk reflects how much E2 guidance depends on its authority; volatility reflects how often this class of source typically changes. Adjust by human review where a specific source differs."
+      },
+      "notes": "No version identifier recorded on 2027-01-02. A change triggers impact analysis (e2 impact) and human review; knowledge is never rewritten automatically.",
+      "version_note": "A dated blog post (1 December 2025) with no version metadata; it is not expected to change."
     }
   ],
   "classification_policy": {

@@ -5819,6 +5819,51 @@ sources:
     url: https://ico.org.uk/for-organisations/how-to-deal-with-data-protection-complaints/
     redistribution: link_only
     caveat: "Regulator guidance on the DUAA complaints duty; confirm commencement in legislation."
+  - id: uk-pecr-2003
+    title: "The Privacy and Electronic Communications (EC Directive) Regulations 2003 (SI 2003/2426)"
+    publisher: "The National Archives (legislation.gov.uk)"
+    type: legislation
+    evidence: E1
+    domains: [privacy, data-protection, marketing]
+    url: https://www.legislation.gov.uk/uksi/2003/2426/contents
+    redistribution: link_only
+    caveat: "Amended by DUAA 2025 (reg 6 and Sch A1 by s.112 and Sch 12; reg 22(3A) by s.114; enforcement by Sch 13). Site returned 503 on 2027-01-02; amended text was read through legislation.gov.uk search extracts."
+  - id: ico-storage-access-technologies-guidance
+    title: "ICO guidance on the use of storage and access technologies"
+    publisher: "Information Commissioner's Office"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [privacy, data-protection, frontend]
+    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-the-use-of-storage-and-access-technologies/
+    redistribution: link_only
+    caveat: "Finalised April 2026 after the DUAA changes; read through search extracts because the site blocked direct requests on 2027-01-02."
+  - id: ico-electronic-mail-marketing-guidance
+    title: "ICO guidance on direct marketing using electronic mail"
+    publisher: "Information Commissioner's Office"
+    type: government_regulatory_guidance
+    evidence: E2
+    domains: [privacy, marketing]
+    url: https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/
+    redistribution: link_only
+    caveat: "Covers the reg 22 soft opt-in and the charitable purposes soft opt-in (reg 22(3A)) from 5 Feb 2026; read through search extracts."
+  - id: uk-dvs-trust-framework
+    title: "UK digital identity and attributes trust framework, gamma (0.4): the DVS trust framework"
+    publisher: "Department for Science, Innovation and Technology (GOV.UK)"
+    type: government_guidance
+    evidence: E1
+    domains: [identity, security, privacy]
+    url: https://www.gov.uk/government/publications/uk-digital-identity-and-attributes-trust-framework-04
+    redistribution: link_only
+    caveat: "Statutory DVS trust framework under DUAA 2025 s.28 from 1 Dec 2025. Only its status and certification model were read; its detailed rules were not reviewed in E2."
+  - id: dsit-dvs-commencement
+    title: "DVS measures in the Data Act have come into force"
+    publisher: "Department for Science, Innovation and Technology (Enabling digital identity blog)"
+    type: government_guidance
+    evidence: E2
+    domains: [identity, governance]
+    url: https://enablingdigitalidentity.blog.gov.uk/2025/12/01/dvs-measures-in-the-data-act-have-come-into-force/
+    redistribution: link_only
+    caveat: "Government announcement: most of DUAA Part 2 in force 1 Dec 2025, statutory register live, beta (0.3) certificates expire 31 Mar 2026."
   - id: india-dpdp-act-2023
     title: "The Digital Personal Data Protection Act, 2023 (No. 22 of 2023)"
     publisher: "Government of India, Ministry of Law and Justice (Gazette of India)"

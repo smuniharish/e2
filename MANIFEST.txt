@@ -49,7 +49,9 @@ compliance/packs/nist-ssdf.json
 compliance/packs/pci-dss.json
 compliance/packs/soc2.json
 compliance/packs/uk-dpa-2018.json
+compliance/packs/uk-dvs.json
 compliance/packs/uk-gdpr.json
+compliance/packs/uk-pecr.json
 compliance/packs/wcag.json
 compliance/README.md
 CONTRIBUTING.md

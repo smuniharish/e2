@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "framework": "uk-dvs-trust-framework",
+  "title": "UK digital verification services engineering pack (DUAA 2025 Part 2 and the DVS trust framework)",
+  "status_note": "Most of DUAA 2025 Part 2 came into force on 1 Dec 2025. On that date the gamma (0.4) trust framework became the statutory DVS trust framework under s.28, and the statutory DVS register replaced the pilot register. Beta (0.3) certificates expired on 31 Mar 2026 (DSIT). The Part 2 provisions on the register and trust mark were read through legislation.gov.uk extracts. The trust framework's detailed rules and the supplementary codes (right to work, right to rent and DBS) were not reviewed in E2 and must be read from the current publication. Every requirement needs legal review.",
+  "not_legal_advice": true,
+  "scope_questions": [
+    "Does the organisation provide, or offer to provide, a service that lets people prove their identity or attributes digitally to others?",
+    "Does it want to be on the DVS register, use the designated trust mark, serve right to work, right to rent or DBS checks, or use the Part 2 information gateway?",
+    "Which trust framework roles does each service perform (for example identity service provider, attribute service provider, orchestration or holder service)?",
+    "Is the organisation only a relying party choosing which registered services to accept?"
+  ],
+  "requirements": [
+    {
+      "id": "UKDVS-P2-REGISTER",
+      "name": "Certification, registration and trust mark for digital verification services",
+      "provision": "DUAA 2025 Part 2 (DVS trust framework under s.28, DVS register and designated trust mark)",
+      "status": "commenced",
+      "effective_date": "2025-12-01",
+      "applies_when": [
+        "an organisation provides or offers digital verification services in the UK and wants to be on the DVS register, use the trust mark or provide checks that rely on certified services, such as right to work or right to rent"
+      ],
+      "not_applicable_when": [
+        "the organisation verifies identity only for its own purposes, does not offer it as a service and makes no registration or trust mark claim (confirm with counsel)",
+        "the organisation is only a relying party (it should still check the register before relying on a provider)"
+      ],
+      "obligation": "To be registered, a provider must hold a certificate from a conformity assessment body accredited by UKAS, showing that its services are provided in accordance with the DVS trust framework. Registration can be refused or removed where a provider fails to comply with the framework or loses its certificate. Only registered providers may use the designated trust mark, and only for the services registered. The framework's rules on identity confidence, fraud, security, privacy, inclusion and data management were not reviewed in E2.",
+      "engineering_controls": [
+        {
+          "control": "Map each service to the trust framework roles and rules it must meet, and agree the certification scope with an accredited assessor before claiming registration",
+          "rules": [],
+          "no_rule_reason": "Certification scope and role mapping are settled against the trust framework by the provider and its assessor, not by an engineering rule.",
+          "verification": "Certification scope agreed with the assessor",
+          "evidence": "Certificate and DVS register entry"
+        },
+        {
+          "control": "Authenticate with vetted mechanisms, protect identity and attribute data, and keep security logs free of sensitive data",
+          "rules": [
+            "ENG-SEC-008",
+            "ENG-SEC-001",
+            "ENG-SEC-027"
+          ],
+          "verification": "Security and privacy assessment within the certification audit",
+          "evidence": "Audit report and remediation log"
+        },
+        {
+          "control": "Show the trust mark only for services on the register, and remove it when certification lapses or a service changes scope",
+          "rules": [],
+          "no_rule_reason": "Trust mark use is a legal and commercial control tied to register status.",
+          "verification": "Release check against the public DVS register",
+          "evidence": "Register extract for each release"
+        }
+      ],
+      "skills": [
+        "identity-access-management",
+        "security-engineering",
+        "privacy-engineering",
+        "governance-risk-compliance"
+      ],
+      "sources": [
+        "uk-duaa-2025",
+        "uk-dvs-trust-framework",
+        "dsit-dvs-commencement"
+      ],
+      "interpretation_risk": "high",
+      "legal_review_required": true
+    }
+  ]
+}

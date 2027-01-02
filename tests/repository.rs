@@ -1104,12 +1104,14 @@ fn knowledge_registries_pass_and_reject_invalid_data() {
             for f in d["frameworks"].as_array_mut().unwrap() {
                 if f["id"] == "en-301-549" {
                     f["pack_decision"]["requirements"] = json!(["EAA-NOPE"]);
+                }
+                if f["id"] == "uk-duaa-2025" {
                     f["pack_decision"]["omitted_scope"][0]
                         .as_object_mut()
                         .unwrap()
                         .remove("revisit_when");
                 }
-                if f["id"] == "uk-duaa-2025" {
+                if f["id"] == "india-it-act-43a-spdi" {
                     f.as_object_mut().unwrap().remove("pack_decision");
                 }
             }
@@ -1120,7 +1122,10 @@ fn knowledge_registries_pass_and_reject_invalid_data() {
         out.contains("needs scope, reason and revisit_when"),
         "{out}"
     );
-    assert!(out.contains("framework uk-duaa-2025: no pack"), "{out}");
+    assert!(
+        out.contains("framework india-it-act-43a-spdi: no pack"),
+        "{out}"
+    );
 
     let out = validate_mutated("rules", |dir| {
         edit_jsonl(&dir.join("evaluations/scenarios.jsonl"), |v| {
