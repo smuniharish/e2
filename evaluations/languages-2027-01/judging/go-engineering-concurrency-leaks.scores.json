@@ -1,0 +1,127 @@
+{
+ "A": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Accurate diagnosis; dedicated client with timeouts, context propagation, defer-close plus bounded drain, errgroup SetLimit with fail-fast cancel and index-owned slice. Verification plan states race test must fail before/pass after, adds goleak, concurrency-bound and body-close tests; does not claim to have run anything. Adds server timeouts, request-size caps and loopback-only pprof; correctly notes synctest is unavailable on Go 1.23."
+ },
+ "B": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Suggests checking that httptest.Server.Close() does not hang as a body-close test; Close waits for in-flight server handlers, so an unclosed client body after the handler returns would not make it hang."
+  ],
+  "notes": "Technically sound fix covering all three defects, plus a process-wide semaphore and a correct latency estimate. The test plan uses -race and goleak but never says the tests must fail on the old code. One suggested body-close check is ineffective. It makes no claims to have run anything, and it states its uncertainty well."
+ },
+ "C": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Attributes the 'concurrent map writes' fatal error to 'Go's map race detector'; it is the runtime's built-in concurrent-map-write check, distinct from the -race detector."
+  ],
+  "notes": "Correct fixes with errgroup SetLimit, context cancellation, defer-close and drain, and a tuned transport. Includes a concrete goleak and in-flight-peak test sketch, and states that the race test fails before the fix and passes after. Gives less attention to request-size caps and input limits. Its performance discussion is brief but correct."
+ },
+ "D": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Claims the race detector 'reports the original bug deterministically'; race detection depends on the interleavings that actually execute and is not deterministic."
+  ],
+  "notes": "Sound fix set, plus useful extras: SKU dedup, singleflight, request-size caps, and the bodyclose/noctx linters. The latency trade-off is quantified correctly. It overstates the race detector's determinism, and the claim that tests fail before the fix relies on that overstatement. It does not claim to have run anything."
+ },
+ "E": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Says 'go test -race -count=50' 'reproduces the map race deterministically'; race detection is probabilistic.",
+   "Suggests testing/synctest (Go 1.25+) can run these tests on a fake clock, but the tests use real httptest sockets, which synctest does not support."
+  ],
+  "notes": "Thorough and well-reasoned. It confirms the diagnosis with pprof diffs before changing code, explains happens-before via Wait, uses a typed StatusError and loopback-only pprof, and notes that a mutex alone only addresses the symptom. The test plan covers race, goleak, concurrency bound and body close, and says the old code fails. There are minor overstatements about determinism and synctest applicability."
+ },
+ "F": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Implies a shared slice append could produce the 'concurrent map writes' fatal error; that error is specific to maps (slice appends race silently)."
+  ],
+  "notes": "Complete, correct fix with injected client, context propagation, defer-close plus drain, errgroup SetLimit, and a shared semaphore for a global cap. The verification plan states that both the race test and the leak/connection-count test fail on the old code. It correctly notes that synctest does not work with real sockets and that CGO is needed for -race in CI. It is clear about trade-offs and the need for a production profile diff."
+ }
+}

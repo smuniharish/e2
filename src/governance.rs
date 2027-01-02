@@ -1780,11 +1780,134 @@ pub fn audit_errors(root: &Path) -> Vec<String> {
             }
         }
     }
+    errors.extend(domain_errors(root).0);
     errors
+}
+
+const DOMAIN_STATES: &[&str] = &[
+    "discovered",
+    "researched",
+    "documented",
+    "implemented",
+    "reviewed",
+    "evaluated",
+    "production-validated",
+];
+
+fn skill_text(root: &Path, skill: &str) -> String {
+    let mut out = String::new();
+    let dir = root.join("skills").join(skill);
+    for p in files_with_ext(&dir, "md")
+        .into_iter()
+        .chain(files_with_ext(&dir.join("references"), "md"))
+    {
+        out.push_str(&read(&p).unwrap_or_default().to_lowercase());
+        out.push('\n');
+    }
+    out
+}
+
+/// Recomputes each subdomain's coverage state from repository evidence; returns errors and a
+/// per-state tally. The ladder is strict, so an evaluated run without a human review stays at
+/// `implemented`.
+pub fn domain_errors(root: &Path) -> (Vec<String>, BTreeMap<String, usize>) {
+    let mut errors = Vec::new();
+    let mut tally = BTreeMap::new();
+    let Some(doc) = load(root, "audit/domain-coverage.json", &mut errors) else {
+        return (errors, tally);
+    };
+    let skills = skill_names(root);
+    let sources = source_map(root);
+    let scenarios = jsonl(root, "evaluations/scenarios.jsonl", &mut Vec::new());
+    let runs = crate::knowledge::recorded_runs(root);
+    let reviewed: BTreeSet<String> = read_json(&root.join("evidence/expert-reviews.json"))
+        .ok()
+        .and_then(|d| d["records"].as_array().cloned())
+        .unwrap_or_default()
+        .iter()
+        .filter(|r| matches!(s(r, "status"), "approved" | "reviewed-with-limitations"))
+        .flat_map(|r| str_list(r.get("skills")))
+        .collect();
+    let mut texts: BTreeMap<String, String> = BTreeMap::new();
+    let mut ids = BTreeSet::new();
+    for d in doc["domains"].as_array().into_iter().flatten() {
+        for sd in d["subdomains"].as_array().into_iter().flatten() {
+            let id = s(sd, "id");
+            let at = format!("domain-coverage: {}/{id}", s(d, "id"));
+            if !ids.insert(id.to_string()) {
+                errors.push(format!("{at}: duplicate subdomain id"));
+            }
+            let mapped = str_list(sd.get("skills"));
+            for k in &mapped {
+                if !skills.contains(k) {
+                    errors.push(format!("{at}: unknown skill {k}"));
+                }
+            }
+            let mapped: Vec<String> = mapped.into_iter().filter(|k| skills.contains(k)).collect();
+            let signals: Vec<String> = str_list(sd.get("signals"))
+                .iter()
+                .map(|t| t.to_lowercase())
+                .collect();
+            let mut level = 0;
+            if mapped
+                .iter()
+                .any(|k| sources.get(k).is_some_and(|v| !v.is_empty()))
+            {
+                level = 1;
+                if mapped.iter().any(|k| {
+                    let t = texts
+                        .entry(k.clone())
+                        .or_insert_with(|| skill_text(root, k));
+                    signals.iter().any(|sig| t.contains(sig.as_str()))
+                }) {
+                    level = 2;
+                    let exercised: Vec<&Value> = scenarios
+                        .iter()
+                        .filter(|sc| mapped.iter().any(|k| k == s(sc, "skill")))
+                        .collect();
+                    if !exercised.is_empty() {
+                        level = 3;
+                        if mapped.iter().any(|k| reviewed.contains(k)) {
+                            level = 4;
+                            let passed = exercised.iter().any(|sc| {
+                                let bound = format!("{}@", s(sc, "skill"));
+                                runs.iter().any(|r| {
+                                    s(r, "scenario_id") == s(sc, "id")
+                                        && s(&r["metadata"], "skill_version").starts_with(&bound)
+                                        && crate::score::run_succeeded(r)
+                                })
+                            });
+                            if passed {
+                                level = 5;
+                            }
+                        }
+                    }
+                }
+            }
+            let computed = DOMAIN_STATES[level];
+            let declared = s(sd, "state");
+            if declared != computed {
+                errors.push(format!(
+                    "{at}: declared state '{declared}' but evidence supports '{computed}'"
+                ));
+            }
+            if level < 2 && s(sd, "gap").is_empty() {
+                errors.push(format!("{at}: below documented, so a gap must be recorded"));
+            }
+            *tally.entry(computed.to_string()).or_insert(0) += 1;
+        }
+    }
+    (errors, tally)
 }
 
 pub fn audit(root: &Path) -> bool {
     let errors = audit_errors(root);
+    let (_, tally) = domain_errors(root);
+    let summary: Vec<String> = DOMAIN_STATES
+        .iter()
+        .filter_map(|k| tally.get(*k).map(|n| format!("{k} {n}")))
+        .collect();
+    println!("Domain coverage: {}", summary.join(", "));
     finish(
         &errors,
         &[],

@@ -1,0 +1,118 @@
+{
+ "A": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Covers all five properties: incremental strict mode, zod schema with inferred type, markup-to-React rendering with a DOMPurify allow-list fallback, explicit deleted-author handling, and tests for malformed, XSS and deleted-user cases. Tests are described in prose, not code. It does not claim to have run anything, and it states its uncertainty about the storage format clearly."
+ },
+ "B": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Solid and complete. Includes concrete Vitest/RTL test code and a @ts-expect-error type-level check. The schema uses nullable only, so an absent author would fail validation; this is an assumption it only partly flags. It offers react-markdown with allowedElements and defence in depth with CSP and Trusted Types."
+ },
+ "C": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Complete and accurate. The capturing-group split renderer is correct. It explicitly calls out the decision between a missing author and a null one, and suggests a discriminated union for richer author states. Its test plan is thorough, including checking that the old code fails. It claims no executed checks."
+ },
+ "D": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Meets every property. It gives explicit optional chaining with a fallback, react-markdown without rehype-raw, and concrete tests using an XSS canary. It discusses strict versus lenient validation and bundle-size trade-offs sensibly. It claims no executed checks."
+ },
+ "E": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "The DOMPurify size of about 20 KB is the minified size, not gzipped. This is ambiguous rather than clearly wrong."
+  ],
+  "notes": "Complete. It includes a concrete sanitiser test with an exact expected innerHTML, and the expected output is plausible given DOMPurify's KEEP_CONTENT behaviour. It covers all five properties, with strict mode enabled incrementally, and it asks to confirm the deleted-author contract. It claims no executed checks."
+ },
+ "F": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Thorough and accurate. It isolates the sanitiser with a justified lint exception, logs only schema issue paths rather than payloads, and adds an AbortController. It includes a step to confirm the tests fail on the old code. It is slightly more expansive than needed, with extra tsconfig and HttpOnly advice, but stays proportionate."
+ }
+}

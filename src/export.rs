@@ -179,30 +179,73 @@ fn resolve(link: &str, origin: &str) -> Option<(String, String)> {
     Some((norm(&format!("{}/{path}", parent(origin)))?, fragment))
 }
 
-/// Files outside `skills/` that the exported skills link to directly. Links inside bundled files
-/// to anything not bundled are rewritten to the canonical repository, which keeps exports small.
-fn shared_files(root: &Path, names: &[String]) -> BTreeSet<String> {
+/// Guidance directories followed transitively from bundled Markdown. Evidence, evaluation records
+/// and registries stay linked to the canonical repository.
+const TRANSITIVE: &[&str] = &[
+    "playbooks/",
+    "workflows/",
+    "principles/",
+    "sectors/",
+    "jurisdiction/",
+    "schemas/",
+];
+
+const PROTOCOL_ENTRY_POINTS: &[&str] = &[
+    "playbooks/SELECTION.md",
+    "playbooks/README.md",
+    "workflows/README.md",
+    "workflows/process-interfaces.json",
+    "sectors/README.md",
+    "jurisdiction/README.md",
+];
+
+/// Files outside `skills/` that the exported skills (and, with `catalogue`, the skill catalogue)
+/// link to, followed transitively through bundled Markdown in guidance directories so a bundled
+/// playbook's workflow definitions resolve offline. Links to anything not bundled are rewritten to
+/// the canonical repository.
+fn shared_files(root: &Path, names: &[String], catalogue: bool) -> BTreeSet<String> {
+    let mut seeds: Vec<PathBuf> = names
+        .iter()
+        .flat_map(|name| walk(&root.join("skills").join(name)))
+        .collect();
+    if catalogue {
+        seeds.extend(["SELECTION.md", "README.md"].map(|f| root.join("skills").join(f)));
+    }
     let mut found = BTreeSet::new();
-    for name in names {
-        for file in walk(&root.join("skills").join(name)) {
-            if file.extension().is_none_or(|e| e != "md") {
-                continue;
+    let mut queue: Vec<(PathBuf, bool)> = seeds.into_iter().map(|p| (p, true)).collect();
+    if catalogue {
+        // Entry points AGENT_OPERATING_PROTOCOL.md names by path; the protocol is installed with
+        // the catalogue, so they must resolve offline too.
+        for entry in PROTOCOL_ENTRY_POINTS {
+            let path = root.join(entry);
+            if path.is_file() && !is_symlink(&path) && found.insert(entry.to_string()) {
+                queue.push((path, false));
             }
-            let rel = file.strip_prefix(root).unwrap_or(&file);
-            let origin = rel.to_string_lossy().replace('\\', "/");
-            let text = fs::read_to_string(&file).unwrap_or_default();
-            for link in fence_chunks(&text)
-                .into_iter()
-                .filter(|(code, _)| !code)
-                .flat_map(|(_, chunk)| LINK.captures_iter(chunk))
+        }
+    }
+    while let Some((file, seed)) = queue.pop() {
+        if file.extension().is_none_or(|e| e != "md") {
+            continue;
+        }
+        let rel = file.strip_prefix(root).unwrap_or(&file);
+        let origin = rel.to_string_lossy().replace('\\', "/");
+        let text = fs::read_to_string(&file).unwrap_or_default();
+        for link in fence_chunks(&text)
+            .into_iter()
+            .filter(|(code, _)| !code)
+            .flat_map(|(_, chunk)| LINK.captures_iter(chunk))
+        {
+            let Some((target, _)) = resolve(&link[1], &origin) else {
+                continue;
+            };
+            let path = root.join(&target);
+            if !target.starts_with("skills/")
+                && (seed || TRANSITIVE.iter().any(|d| target.starts_with(d)))
+                && path.is_file()
+                && !is_symlink(&path)
+                && found.insert(target)
             {
-                let Some((target, _)) = resolve(&link[1], &origin) else {
-                    continue;
-                };
-                let path = root.join(&target);
-                if !target.starts_with("skills/") && path.is_file() && !is_symlink(&path) {
-                    found.insert(target);
-                }
+                queue.push((path, false));
             }
         }
     }
@@ -424,7 +467,7 @@ pub fn run(root: &Path, opts: Options) -> Result<(), String> {
 
     let all: HashSet<&str> = names.iter().map(String::as_str).collect();
     let shared = if opts.mode == Mode::Copy {
-        shared_files(root, &names)
+        shared_files(root, &names, opts.install_guidance)
     } else {
         BTreeSet::new()
     };

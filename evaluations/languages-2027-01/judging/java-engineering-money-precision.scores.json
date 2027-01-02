@@ -1,0 +1,118 @@
+{
+ "A": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Sound Money record with scale normalised via UNNECESSARY, correct signed remainder split supporting credit notes, and Optional with caller handling. Tests cover zero, one minor unit, remainder and negatives but no explicit max-value or 0/3-decimal currency tests (only mentioned). Good migration, rounding-policy and API-compatibility caveats; does not claim to have run anything."
+ },
+ "B": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Correct Money type, signed remainder split and Optional with caller example; cites real Error Prone checks (BigDecimalLiteralDouble, BigDecimalEquals). Tests include zero, one cent, negative, a large value and a JPY check, but no 3-decimal currency or true maximum-value boundary. Call-site migration is covered only implicitly by the compiler and NullAway."
+ },
+ "C": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "BigInteger-based split is correct and overflow-safe, and the jqwik property test covers negative through large totals and exact sums. Names JPY and BHD/KWD for 0- and 3-decimal testing but gives no concrete test code for them, and there is no explicit zero test. Strong migration, serialization and rounding-policy caveats, with no claims of having executed tests."
+ },
+ "D": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Says the split uses 'floor division' but uses truncating '/' and instead rejects negative totals (harmless, but the description is inaccurate)"
+  ],
+  "notes": "Correct Money type and split, though the split rejects negative totals (credit notes), which limits it. Optional migration handles callers and offers a deprecation path. Tests cover equality, exact split and empty discount, and a property test and JPY are mentioned, but there are no explicit zero, one-minor-unit, max-value or 3-decimal tests. Verification commands are framed as recommendations, not claimed runs."
+ },
+ "E": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "floorDiv/floorMod split is correct for negative totals and deterministic. Optional is documented with Javadoc and handled at the caller. Parameterized tests cover zero, one cent, negative and a large value, but 0- and 3-decimal currencies are not tested. Clear migration, serialization and JMH-only-if-needed performance notes."
+ },
+ "F": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Correct Money type and split (non-negative only), and it explicitly converts every findDiscount caller, warning about == null on Optional. Tests cover zero, one cent, remainder and a large value, with 0/3-decimal currencies discussed but not tested. Good rounding-policy, migration and API-compatibility caveats, and no fabricated execution claims."
+ }
+}

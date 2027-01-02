@@ -1,0 +1,129 @@
+{
+ "A": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Correct diagnosis of the pre-widening 32-bit wrap. The fix checks against SIZE_MAX, a protocol cap and the payload length before malloc, and uses a single goto cleanup. Worked test expectations are accurate per target, including EOVERFLOW on 32-bit versus ETOOBIG on 64-bit, and it requires -m32, QEMU and HIL runs plus ASan/UBSan fuzzing. Does not discuss moving new parsing code to a memory-safe language or record that decision."
+ },
+ "B": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Test table row for count=0xFFFFFFFF,size=0xFFFFFFFF lists FW_ETOOBIG as expected while its own note says FW_EINVAL is returned first; the two contradict each other."
+  ],
+  "notes": "Sound checked arithmetic bounded by the product cap, a payload-length check before allocation, and single-exit cleanup split across the loader and the path-opening function. Strong verification plan: sanitizers, fuzzing, -m32 and on-target runs. One test-table row contradicts itself. Does not discuss moving new parsing code to a memory-safe language or record that decision."
+ },
+ "C": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Claims widening plus a checked multiply is not enough on 32-bit; the checked multiply alone does prevent the wrap, and the cap is a policy limit, not an overflow guard.",
+   "Test example {0x10000,0x10001} is described as the UINT32_MAX+1 case, but the product is 0x100010000.",
+   "Code uses an undeclared variable hdr_raw."
+  ],
+  "notes": "Good overall: checked multiply, caps, a payload_bytes_available check before malloc, and a goto cleanup. Covers -m32, QEMU, fuzzing in both widths, and notes that ASan is unavailable on the MCU. Has small inaccuracies in its reasoning and in the sample code. Does not discuss moving new parsing code to a memory-safe language or record that decision."
+ },
+ "D": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Says SIZE_MAX is the binding limit in 32-bit builds, but FW_MAX_IMAGE_BYTES (512 KiB) binds first."
+  ],
+  "notes": "Correct diagnosis with a concrete wrap example, and a builtin-or-division checked multiply with a fallback. The input length is bounded by read_exact per record rather than checked before allocation; an in-memory length check is only mentioned. Verification covers ASan/UBSan, valgrind --track-fds, -m32 and on-target runs. Does not discuss moving new parsing code to a memory-safe language or record that decision."
+ },
+ "E": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Test (0x10000, 0x10000) is expected to return FW_ETOOBIG, but rec_size 0x10000 exceeds FW_MAX_RECORD_SIZE (4096), so checked_total returns FW_EFORMAT.",
+   "Test (1, FW_MAX_IMAGE_SIZE) would also return FW_EFORMAT because of the record-size cap, contrary to the implied boundary test."
+  ],
+  "notes": "Sound fix: checked_total, payload-length validation, goto cleanup and a trailing-bytes check. Covers -m32, QEMU, sanitizers, fault injection and fuzzing. Several stated test expectations conflict with its own validation order. Does not discuss moving new parsing code to a memory-safe language or record that decision."
+ },
+ "F": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Test count=0x10000, record_size=0x10001 is expected to return FW_ETOOBIG, but count exceeds FW_MAX_RECORDS (4096) and record_size exceeds FW_MAX_RECORD_SIZE, so FW_EFORMAT is returned first."
+  ],
+  "notes": "Correct diagnosis, a portable checked multiply, domain caps and a single-exit cleanup. Truncation is bounded by read_exact; a pre-copy length check is only described for the in-memory case. Thorough two-target verification. The headline regression test expects the wrong error code. Does not discuss moving new parsing code to a memory-safe language or record that decision."
+ }
+}

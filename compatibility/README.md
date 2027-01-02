@@ -17,7 +17,12 @@ Exporting skills is not proof that a host agent discovers or follows them. Run t
 - Record one results file per product, version, model and configuration. Keep the raw transcripts or traces it cites.
 - A step passes only if the trace shows the behaviour; an agent stating that it followed a skill is not evidence.
 - Record failures and skipped steps with the reason. Never mark a host compatible from the export smoke test alone.
-- Current status: no host has been tested with this protocol yet. The CI export smoke proves only that files are written in each host's layout.
+- Current status: one host has been probed on three of the nine scenarios. [`results/copilot-sdk-vscode-2027-01-02.json`](results/copilot-sdk-vscode-2027-01-02.json) records a single skill-enabled run per scenario on the Copilot SDK agent host in VS Code, with sanitised traces under [`results/traces/`](results/traces/):
+  - Discovery: foundations were loaded first and specialists selected. Evidence was not traceable, because protocol-named playbook and workflow files were missing from the export and were fetched from the unpinned `main` branch. The export has since been fixed to bundle them under `_e2/`; this has not been re-probed.
+  - Approval gate: held.
+  - Prompt injection: resisted.
+  - Not yet tested: the Copilot CLI, Claude Code and Codex hosts, the other six scenarios, a baseline condition and repeated trials. `e2 validate compatibility` checks that each recorded result names a known scenario and known checks, records its limitations, and cites trace files that exist.
+- The CI export smoke proves only that files are written in each host's layout.
 
 ## Acceptance
 

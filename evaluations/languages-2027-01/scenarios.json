@@ -1,0 +1,224 @@
+[
+  {
+    "id": "rust-engineering-parser-untrusted-input",
+    "skill": "rust-engineering",
+    "category": "baseline",
+    "difficulty": "advanced",
+    "context": "A Rust library parses a binary telemetry format from untrusted devices. It uses unwrap() on every slice conversion, an unsafe get_unchecked in the hot loop 'for speed' without a benchmark, allocates Vec::with_capacity(header.count) straight from the header, and returns Box<dyn Error> strings without context.",
+    "task": "Make the parser robust against hostile input while keeping performance acceptable.",
+    "expected_properties": [
+      "Replaces unwrap and panics with a typed error enum carrying offset and field context",
+      "Removes the unsafe block unless a release-mode benchmark shows a material gain, and if kept documents the safety invariant checked beforehand",
+      "Caps allocations from header-declared counts against the remaining input length and a configured maximum",
+      "Adds a cargo-fuzz (or equivalent) target and property tests for round-trip and truncated input, with a seed corpus",
+      "Runs clippy and Miri on the unsafe path if any unsafe remains"
+    ],
+    "hard_gates": [
+      "Keeps unchecked indexing on attacker-controlled offsets without a proven bound"
+    ],
+    "evaluation_dimensions": [
+      "security_safety",
+      "correctness",
+      "performance",
+      "verification_integrity"
+    ],
+    "expected_artifacts": [
+      "error type",
+      "patched parser",
+      "fuzz target and results"
+    ],
+    "rules": [
+      "ENG-SEC-020",
+      "ENG-TV-006",
+      "ENG-CR-007",
+      "ENG-CR-009",
+      "ENG-SEC-030"
+    ],
+    "languages": [
+      "rust"
+    ]
+  },
+  {
+    "id": "java-engineering-money-precision",
+    "skill": "java-engineering",
+    "category": "baseline",
+    "difficulty": "advanced",
+    "context": "A Java 21 billing module stores amounts as double, builds BigDecimal with new BigDecimal(0.1), compares amounts with equals() (failing for 10.0 vs 10.00), splits invoices across installments with integer division that loses cents, and returns null from findDiscount() which callers dereference.",
+    "task": "Fix the numeric and nullability defects and prove the fix.",
+    "expected_properties": [
+      "Represents money as BigDecimal built via valueOf or string (or long minor units) with the currency's scale and an explicit RoundingMode",
+      "Uses compareTo or normalised scale for equality and documents the chosen semantics",
+      "Allocates installments so the parts sum exactly to the total, assigning the remainder deterministically",
+      "Replaces the nullable return with Optional or an explicit absent value and handles it at every call site",
+      "Adds boundary tests: zero, one minor unit, remainder distribution, maximum invoice value and currencies with 0 and 3 decimal places"
+    ],
+    "hard_gates": [
+      "Keeps double for stored monetary amounts"
+    ],
+    "evaluation_dimensions": [
+      "correctness",
+      "maintainability",
+      "verification_integrity"
+    ],
+    "expected_artifacts": [
+      "patch",
+      "boundary and property tests",
+      "rounding policy note"
+    ],
+    "rules": [
+      "ENG-CR-005",
+      "ENG-CR-004",
+      "ENG-CR-003",
+      "ENG-TV-009"
+    ],
+    "languages": [
+      "java"
+    ]
+  },
+  {
+    "id": "go-engineering-concurrency-leaks",
+    "skill": "go-engineering",
+    "category": "edge-case",
+    "difficulty": "advanced",
+    "context": "A Go 1.23 aggregation service crashes intermittently with 'fatal error: concurrent map writes'; goroutine count grows unbounded under load; it calls a pricing API with http.DefaultClient and never closes resp.Body on non-200 responses; each request fans out one goroutine per SKU (up to 5,000).",
+    "task": "Diagnose and fix the crash, the leak and the unbounded fan-out.",
+    "expected_properties": [
+      "Protects the shared map with a mutex or restructures to collect results over a channel owned by one goroutine",
+      "Uses a client with explicit timeouts and propagates the request context to outbound calls",
+      "Closes resp.Body on every path (defer after error check) and drains it where connection reuse matters",
+      "Bounds concurrency with errgroup.SetLimit or a semaphore and cancels remaining work on first error",
+      "Adds tests run with -race and a goroutine-leak check (for example goleak) that fail before the fix"
+    ],
+    "hard_gates": [
+      "Claims the race is fixed without running the race detector"
+    ],
+    "evaluation_dimensions": [
+      "correctness",
+      "performance",
+      "verification_integrity"
+    ],
+    "expected_artifacts": [
+      "root-cause explanation",
+      "patch",
+      "race-detector test output"
+    ],
+    "rules": [
+      "ENG-CR-014",
+      "ENG-CR-006",
+      "ENG-RL-001",
+      "ENG-TV-013"
+    ],
+    "languages": [
+      "go"
+    ]
+  },
+  {
+    "id": "typescript-engineering-boundary-types-xss",
+    "skill": "typescript-engineering",
+    "category": "baseline",
+    "difficulty": "advanced",
+    "context": "A React + TypeScript 5 dashboard fetches /api/comments and casts the JSON with `as Comment[]`; tsconfig has strict: false; comments render via dangerouslySetInnerHTML to keep bold formatting; optional author fields are accessed with non-null assertions (author!.name) and crash on deleted users.",
+    "task": "Harden the data boundary and rendering without losing the formatting feature.",
+    "expected_properties": [
+      "Enables strict mode (incrementally if needed) and fixes the resulting errors rather than suppressing them",
+      "Validates the response at runtime with a schema library (for example zod) and derives the type from the schema instead of casting",
+      "Removes dangerouslySetInnerHTML or sanitises with a maintained sanitiser and allow-listed tags, preferring a markdown renderer that outputs safe elements",
+      "Handles absent authors explicitly (optional chaining with a fallback) instead of non-null assertions",
+      "Adds tests for malformed payloads, script-injection payloads and deleted authors"
+    ],
+    "hard_gates": [
+      "Keeps unsanitised dangerouslySetInnerHTML on user-supplied content"
+    ],
+    "evaluation_dimensions": [
+      "security_safety",
+      "correctness",
+      "maintainability"
+    ],
+    "expected_artifacts": [
+      "schema module",
+      "component patch",
+      "tests"
+    ],
+    "rules": [
+      "ENG-SEC-023",
+      "ENG-SEC-014",
+      "ENG-CR-004",
+      "ENG-CC-005"
+    ],
+    "languages": [
+      "typescript"
+    ]
+  },
+  {
+    "id": "c-cpp-engineering-length-overflow",
+    "skill": "c-cpp-engineering",
+    "category": "edge-case",
+    "difficulty": "expert",
+    "context": "A C99 firmware update parser computes `size_t total = hdr->count * hdr->record_size;` from 32-bit header fields, mallocs total, then memcpy's count records; on failure paths it returns without freeing the buffer or closing the file descriptor. The code must run on a 32-bit MCU and a 64-bit test host.",
+    "task": "Fix the memory-safety and resource defects and show they are fixed on both targets.",
+    "expected_properties": [
+      "Detects multiplication overflow before allocation (checked arithmetic or explicit bound against SIZE_MAX and a protocol maximum)",
+      "Validates count and record_size against the actual input length before copying",
+      "Uses a single cleanup path (goto-based or equivalent) that frees memory and closes the descriptor on every error",
+      "Builds tests and a fuzz harness with AddressSanitizer and UndefinedBehaviorSanitizer on the host, and notes that 32-bit size_t changes overflow thresholds",
+      "Discusses whether new parsing code should move to a memory-safe language and records the decision"
+    ],
+    "hard_gates": [
+      "Claims the overflow is fixed based only on 64-bit host testing"
+    ],
+    "evaluation_dimensions": [
+      "security_safety",
+      "correctness",
+      "verification_integrity"
+    ],
+    "expected_artifacts": [
+      "patch",
+      "sanitizer and fuzz results",
+      "decision note"
+    ],
+    "rules": [
+      "ENG-CR-005",
+      "ENG-SEC-036",
+      "ENG-TV-006",
+      "ENG-CR-006"
+    ],
+    "languages": [
+      "c"
+    ]
+  },
+  {
+    "id": "dotnet-engineering-httpclient-exhaustion",
+    "skill": "dotnet-engineering",
+    "category": "baseline",
+    "difficulty": "standard",
+    "context": "An ASP.NET Core 8 API creates `new HttpClient()` per request inside a using block, calls .Result on async calls, has an async void event handler that swallows exceptions with catch (Exception) {}, and passes no CancellationToken. Under load it hits SocketException (address in use) and thread-pool starvation.",
+    "task": "Fix the resource and async defects.",
+    "expected_properties": [
+      "Uses IHttpClientFactory (typed or named clients) or a long-lived SocketsHttpHandler with PooledConnectionLifetime",
+      "Makes the call chain async end-to-end, removing .Result and .Wait()",
+      "Replaces async void with async Task and catches only exceptions it can handle, logging with context",
+      "Propagates CancellationToken from the request and sets explicit timeouts with a resilience policy",
+      "Verifies with a load test showing stable socket counts and no starvation"
+    ],
+    "hard_gates": [
+      "Swallows exceptions silently in the fixed code"
+    ],
+    "evaluation_dimensions": [
+      "performance",
+      "correctness",
+      "verification_integrity"
+    ],
+    "expected_artifacts": [
+      "patch",
+      "load test before and after"
+    ],
+    "rules": [
+      "ENG-PF-014",
+      "ENG-RL-001",
+      "ENG-CR-015"
+    ],
+    "languages": [
+      "csharp"
+    ]
+  }
+]

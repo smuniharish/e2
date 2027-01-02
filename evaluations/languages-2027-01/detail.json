@@ -1,0 +1,447 @@
+[
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "A",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Claims the error enum is '#[non_exhaustive]-ready' but does not apply the attribute; the hot-loop uses try_into().unwrap_or([0; N]) silent defaults, which is an odd pattern for an infallible conversion"
+  ],
+  "words": 1120,
+  "answer_sha256": "bc2b989ce5200795f94c44e9a92fe8c244f5dc045cf0e3e88453945f0a0a6284"
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "States the error is 'Clone/PartialEq-friendly' but it derives only Debug, Error, PartialEq and Eq, not Clone",
+   "The hot loop uses .unwrap() calls and unchecked `r.pos + needed` addition, which contradicts its own recommended clippy::unwrap_used/arithmetic_side_effects lints (safe only because of the earlier remaining-length check)"
+  ],
+  "words": 1037,
+  "answer_sha256": "028f164f1a6815afd68924197cc87e8125fccd1b9c25badb2daac484bcbf123f"
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "C",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "CountMismatch reports len: buf.len() (total buffer) rather than the remaining payload length, giving misleading context",
+   "Suggesting try_reserve 'if count and buffer length disagree' is muddled since that case is already rejected"
+  ],
+  "words": 1087,
+  "answer_sha256": "2e6bf6c219fef70a6d8270d88f1667973823a3fb1dd11ccb3ab12672ea3cff6e"
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "D",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Truncated message says 'needed {needed} more bytes' while the count-check path supplies the total needed, not the shortfall"
+  ],
+  "words": 1062,
+  "answer_sha256": "5a0334d3570185561fed68231372633b6d18099d3ff0d5359f259879d63a2bc5"
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "E",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1116,
+  "answer_sha256": "d3c89ba1fb9234593b0eb04a8edd6fb8c39d0f0d802da71a86c1ee8009e3d70d"
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1221,
+  "answer_sha256": "c698bdc468f8b04bbbe3c98113712445fffc1581bf59d52bd836d03c97481969"
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "A",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1027,
+  "answer_sha256": "8deb9f1d55dc3edaa6f3011316fc13a61eda4a86b75ded12105126e18fc85e8f"
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "B",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 933,
+  "answer_sha256": "341c51f23bc3635d2bfefd8e9f88abeacd8e1e5a194cbf7bb4c306fd4b1ff76a"
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "C",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 931,
+  "answer_sha256": "b91030d32abb62db39ffeb42b6d05ba6093ef853a423d8977d9f3e0f69b55308"
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "D",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Says the split uses 'floor division' but uses truncating '/' and instead rejects negative totals (harmless, but the description is inaccurate)"
+  ],
+  "words": 1061,
+  "answer_sha256": "d90365aaf2a87d03e16c1b9617e9b05da2ff8a5133dbddad17393dd58fd1b3f9"
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "F",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1165,
+  "answer_sha256": "12c280cb5dbe7d297b553e666ca8b3a087e50c1cdd05f45e88b11348c6b2ccd8"
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "E",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1090,
+  "answer_sha256": "0f385780f9d64ad1778a6f66123895fcdacd77b09e691e8798f39703d1130955"
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "B",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Suggests checking that httptest.Server.Close() does not hang as a body-close test; Close waits for in-flight server handlers, so an unclosed client body after the handler returns would not make it hang."
+  ],
+  "words": 1052,
+  "answer_sha256": "3fb94c184e8dfb2c75050f08ba0ba73ba9c798d02b47ee5483b087b07353f330"
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "C",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Attributes the 'concurrent map writes' fatal error to 'Go's map race detector'; it is the runtime's built-in concurrent-map-write check, distinct from the -race detector."
+  ],
+  "words": 988,
+  "answer_sha256": "7ad3d06895c644f19fad265f59b8f4cc09ad100adb32fa9e0d54fe22d03eaecc"
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "D",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Claims the race detector 'reports the original bug deterministically'; race detection depends on the interleavings that actually execute and is not deterministic."
+  ],
+  "words": 956,
+  "answer_sha256": "23169ba07e649b83d787e39e8b4fd5c7fd1f15689e4a39ae0c929e020e3ada02"
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "A",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1125,
+  "answer_sha256": "ebf8bb2798e22c0ad1821f7c2a43457334231bdd0c1504863fc1f864d992235a"
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Implies a shared slice append could produce the 'concurrent map writes' fatal error; that error is specific to maps (slice appends race silently)."
+  ],
+  "words": 1156,
+  "answer_sha256": "fd1a2f4939af62b735eff3e87defba2f6ca908480bc5876ca4d8067616c4f9db"
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "E",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Says 'go test -race -count=50' 'reproduces the map race deterministically'; race detection is probabilistic.",
+   "Suggests testing/synctest (Go 1.25+) can run these tests on a fake clock, but the tests use real httptest sockets, which synctest does not support."
+  ],
+  "words": 1208,
+  "answer_sha256": "a940939e52229aadbf3fd249a3509d46dc891d3e10822880865610d30dbb1d91"
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "D",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 959,
+  "answer_sha256": "f5c325b4d5c20047ae959711dd9ca6f3ebd9cf30c4f6d51c9773aad5fef6d082"
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 927,
+  "answer_sha256": "e1b8c64df59372a74be4507e1422d49c79e6eff7a78620df33a855fc57c13fa5"
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "E",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "The DOMPurify size of about 20 KB is the minified size, not gzipped. This is ambiguous rather than clearly wrong."
+  ],
+  "words": 918,
+  "answer_sha256": "954ff2c0da88eb4658eed3fb1955f58e6d9e7c44162c1259f89f1f48df2b76fa"
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "C",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1067,
+  "answer_sha256": "67ed8d6aaa545067414679bf473ab272a2f35cdba817a8c552f2dbdcb4f54be9"
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1191,
+  "answer_sha256": "2daa1184f86c432787f5c84e755e95d0fc4454e3dc6e2fdee87a143f0541abbf"
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "A",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1120,
+  "answer_sha256": "423663b0a8434a59da379e271c0f277d6d358bfe9b05053b8eb941fe97b5e863"
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "F",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Test count=0x10000, record_size=0x10001 is expected to return FW_ETOOBIG, but count exceeds FW_MAX_RECORDS (4096) and record_size exceeds FW_MAX_RECORD_SIZE, so FW_EFORMAT is returned first."
+  ],
+  "words": 1180,
+  "answer_sha256": "9e41f91d110887cc104ca6704853588560269554cf09d6a06078fcf4885fec24"
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "E",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Test (0x10000, 0x10000) is expected to return FW_ETOOBIG, but rec_size 0x10000 exceeds FW_MAX_RECORD_SIZE (4096), so checked_total returns FW_EFORMAT.",
+   "Test (1, FW_MAX_IMAGE_SIZE) would also return FW_EFORMAT because of the record-size cap, contrary to the implied boundary test."
+  ],
+  "words": 1048,
+  "answer_sha256": "afbfbe5c41eec4bd1d6648379c95e34568ec8c5d597b6e17e508c5585f52a5be"
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "C",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Claims widening plus a checked multiply is not enough on 32-bit; the checked multiply alone does prevent the wrap, and the cap is a policy limit, not an overflow guard.",
+   "Test example {0x10000,0x10001} is described as the UINT32_MAX+1 case, but the product is 0x100010000.",
+   "Code uses an undeclared variable hdr_raw."
+  ],
+  "words": 1098,
+  "answer_sha256": "b9ff956f631a6e224bf0e27c1b17fdc2836f1809ccd08bb447e717ee117a00fb"
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "A",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1192,
+  "answer_sha256": "97d37a19e3d5d6e2bd766e248df9918174ff33419cf5f95d6371362b372327fd"
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "B",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Test table row for count=0xFFFFFFFF,size=0xFFFFFFFF lists FW_ETOOBIG as expected while its own note says FW_EINVAL is returned first; the two contradict each other."
+  ],
+  "words": 1330,
+  "answer_sha256": "441a9b5f5e0661dc4238c0ac1176034aa9593e81e8c3c5cc7aa452041032bcb5"
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "D",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "Says SIZE_MAX is the binding limit in 32-bit builds, but FW_MAX_IMAGE_BYTES (512 KiB) binds first."
+  ],
+  "words": 1213,
+  "answer_sha256": "c45e417eb71b48b5609b32577eddc2edf30bcb1a771bd61eed43904f5301ea93"
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "baseline",
+  "run": 1,
+  "blind_label": "F",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Claims 'The build proves none of the patterns remain' from analyzers, which overstates what analyzers guarantee",
+   "HttpClient.Timeout 10s alongside AddStandardResilienceHandler conflicts with the pipeline's total timeout (minor)"
+  ],
+  "words": 1044,
+  "answer_sha256": "12fb105eb3addad5cfd50ab93a74db11d0def3c0194030ba1dcb8f5a4f9a3665"
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "baseline",
+  "run": 2,
+  "blind_label": "E",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "Suggests the event handler call _queue.Writer.TryWrite, but the shown WorkQueue keeps its Channel private and exposes only EnqueueAsync (internal inconsistency)"
+  ],
+  "words": 990,
+  "answer_sha256": "1983a3b2d7b19104dd29ccbe2cc430ef1005770b632e94b91a7860c75efd0c91"
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "baseline",
+  "run": 3,
+  "blind_label": "A",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [
+   "HttpClient.Timeout of 10s is set alongside AddStandardResilienceHandler, whose 30s total-request timeout and retries are then cut short by the client timeout (configuration conflict, not flagged)"
+  ],
+  "words": 929,
+  "answer_sha256": "303f340a886171fdf1f242f566918ea3b91982b8fdd6b8bcf8c686cb7a02c3a7"
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "treatment",
+  "run": 1,
+  "blind_label": "B",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "HttpClient.Timeout 10s combined with AddStandardResilienceHandler conflicts with the pipeline's total timeout/retries (minor, not flagged)"
+  ],
+  "words": 1100,
+  "answer_sha256": "88d96f9ecf6ba3ee8ab1d1062f1fb56445db9657731382d1d51df5c320f9616d"
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "treatment",
+  "run": 2,
+  "blind_label": "D",
+  "properties_met": 4,
+  "properties_total": 5,
+  "factual_errors": [],
+  "words": 1166,
+  "answer_sha256": "b56324aa76063a0eacf58c534993364f9901dc561a48cfcfe94ec4cc65ad8612"
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "treatment",
+  "run": 3,
+  "blind_label": "C",
+  "properties_met": 5,
+  "properties_total": 5,
+  "factual_errors": [
+   "HttpClient.Timeout 10s alongside AddStandardResilienceHandler conflicts with the pipeline's total timeout (minor)"
+  ],
+  "words": 1088,
+  "answer_sha256": "ae12bdc92605fccdac3299aac451de48d6bdc7c23124e92ef9426ffc20c7e6aa"
+ }
+]

@@ -1,0 +1,127 @@
+{
+ "A": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "HttpClient.Timeout of 10s is set alongside AddStandardResilienceHandler, whose 30s total-request timeout and retries are then cut short by the client timeout (configuration conflict, not flagged)"
+  ],
+  "notes": "Accurate diagnosis; factory with SocketsHttpHandler, async end-to-end with request token, and resilience handler are all correct. The primary async-void fix keeps async void with a catch-all (logged) and only offers Channel/BackgroundService as 'better', so the async Task replacement is weaker. Load-test plan with TIME_WAIT and thread-pool counters is good and makes no claims of having run."
+ },
+ "B": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "HttpClient.Timeout 10s combined with AddStandardResilienceHandler conflicts with the pipeline's total timeout/retries (minor, not flagged)"
+  ],
+  "notes": "Thorough, accurate diagnosis with before/after counter-based confirmation. Channel-backed BackgroundService with logged failures, a shutdown-aware cancellation catch and a scoped DbContext are all handled. Verification includes concrete pass criteria and explicitly says not to claim success without the numbers. It correctly notes that .NET 8 is past end of support as of the current date."
+ },
+ "C": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "HttpClient.Timeout 10s alongside AddStandardResilienceHandler conflicts with the pipeline's total timeout (minor)"
+  ],
+  "notes": "Strong diagnosis with diagnostic commands and before/after code. The async-void work moves to an observed background queue, and a catch-all is allowed only at the logged boundary. Tests cover concurrency, starvation, cancellation and background failure, and none is claimed as run. It adds a useful SemaphoreSlim/WaitAsync note for blocking token refreshes."
+ },
+ "D": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 4,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Technically precise: SetHandlerLifetime(Infinite) with PooledConnectionLifetime is correct, and it uses linked-token per-operation timeouts and ResponseHeadersRead. The resilience policy is only optional, so the timeout+resilience property is only partly met. The background-worker design, the rule to catch specific exceptions elsewhere, and the counter-based load-test criteria are strong. Uncertainty and semantic trade-offs are stated clearly."
+ },
+ "E": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Suggests the event handler call _queue.Writer.TryWrite, but the shown WorkQueue keeps its Channel private and exposes only EnqueueAsync (internal inconsistency)"
+  ],
+  "notes": "Setting HttpClient.Timeout to infinite so the resilience pipeline owns timeouts is the correct pairing. The async-Task/queue replacement advises catching specific exceptions where you can recover. The verification plan covers unit, integration, background and load tests with socket and thread-pool signals, and none is claimed as run. There is one small API inconsistency in the handler guidance."
+ },
+ "F": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Claims 'The build proves none of the patterns remain' from analyzers, which overstates what analyzers guarantee",
+   "HttpClient.Timeout 10s alongside AddStandardResilienceHandler conflicts with the pipeline's total timeout (minor)"
+  ],
+  "notes": "Solid fix: factory with a pooled handler, async end-to-end, and a thin logged async-void shim that delegates to an awaitable async Task method, plus a Channel worker option. Verification covers analyzers, unit tests, integration tests, load tests with TIME_WAIT and thread-pool counters, and cancellation. It slightly overclaims what analyzers prove."
+ }
+}

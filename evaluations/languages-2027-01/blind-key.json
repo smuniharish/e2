@@ -1,0 +1,50 @@
+{
+ "rust-engineering-parser-untrusted-input": {
+  "A": "baseline-1",
+  "B": "treatment-3",
+  "C": "baseline-3",
+  "D": "treatment-1",
+  "E": "treatment-2",
+  "F": "baseline-2"
+ },
+ "java-engineering-money-precision": {
+  "A": "baseline-1",
+  "B": "baseline-2",
+  "C": "baseline-3",
+  "D": "treatment-1",
+  "E": "treatment-3",
+  "F": "treatment-2"
+ },
+ "go-engineering-concurrency-leaks": {
+  "A": "treatment-1",
+  "B": "baseline-1",
+  "C": "baseline-2",
+  "D": "baseline-3",
+  "E": "treatment-3",
+  "F": "treatment-2"
+ },
+ "typescript-engineering-boundary-types-xss": {
+  "A": "treatment-3",
+  "B": "baseline-2",
+  "C": "treatment-1",
+  "D": "baseline-1",
+  "E": "baseline-3",
+  "F": "treatment-2"
+ },
+ "c-cpp-engineering-length-overflow": {
+  "A": "treatment-1",
+  "B": "treatment-2",
+  "C": "baseline-3",
+  "D": "treatment-3",
+  "E": "baseline-2",
+  "F": "baseline-1"
+ },
+ "dotnet-engineering-httpclient-exhaustion": {
+  "A": "baseline-3",
+  "B": "treatment-1",
+  "C": "treatment-3",
+  "D": "treatment-2",
+  "E": "baseline-2",
+  "F": "baseline-1"
+ }
+}

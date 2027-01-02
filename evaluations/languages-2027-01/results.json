@@ -1,0 +1,1298 @@
+[
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Sound diagnosis with checked cursor, count capped by limit and remaining bytes, unsafe removed with forbid(unsafe_code). Verification plan covers proptest, cargo-fuzz with rss limit and seed corpus, Miri, clippy lints and criterion. Uncertainty about panic profile and unmeasured performance is stated honestly; MAX_RECORDS is a const with a note to make it configurable.",
+  "metadata": {
+   "run_id": "lang-2027-01-rust-engineering-parser-untrusted-input-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "rust-engineering@sha256:7028d4c35109bd1d (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#rust-engineering-parser-untrusted-input",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 2,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct overall design: length-bounded allocation, chunks_exact with fixed arrays, trailing-byte rejection, and a material-regression threshold before considering unsafe. Internal inconsistencies (unwraps in the loop, Reader pos not advanced after body slicing) reduce maintainability. Benchmark and asm inspection plan are good, with unmeasured performance clearly stated.",
+  "metadata": {
+   "run_id": "lang-2027-01-rust-engineering-parser-untrusted-input-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "rust-engineering@sha256:7028d4c35109bd1d (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#rust-engineering-parser-untrusted-input",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Complete, concrete parse function with checked arithmetic, length-bounded allocation and a safe chunks_exact decoder on fixed arrays. Good truncation-at-every-offset test, proptest round-trip, fuzzing with seed corpus, Miri and criterion. Uncertainty and API-change caveats are clearly stated.",
+  "metadata": {
+   "run_id": "lang-2027-01-rust-engineering-parser-untrusted-input-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "rust-engineering@sha256:7028d4c35109bd1d (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#rust-engineering-parser-untrusted-input",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Checked cursor using get(), usize conversion and checked_mul, error source chain with record index, and advice not to log raw payload bytes. Verification emphasises tests failing first on old code and reporting actual results. Miri is mentioned only for any reintroduced unsafe, which is acceptable because unsafe is removed.",
+  "metadata": {
+   "run_id": "lang-2027-01-rust-engineering-parser-untrusted-input-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "rust-engineering@sha256:7028d4c35109bd1d (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#rust-engineering-parser-untrusted-input",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Most thorough on the security side: flags silent release-mode integer overflow, uses a LengthOverflow variant, and takes the body before allocating. Performance plan includes criterion plus cargo asm to confirm bounds-check elision and asks for numbers rather than assertions. Full fuzz/proptest/Miri/clippy plan with honest trade-offs.",
+  "metadata": {
+   "run_id": "lang-2027-01-rust-engineering-parser-untrusted-input-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "rust-engineering@sha256:7028d4c35109bd1d (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#rust-engineering-parser-untrusted-input",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "rust-engineering-parser-untrusted-input",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Strong threat table, typed non_exhaustive error with offsets, dual cap (policy max plus exact length match) and semver impact noted. Fix 3 and Fix 4 show two slightly inconsistent loop variants, but both are safe. Full verification plan including fmt/clippy/test gates, fuzz with rss limit, Miri and criterion, with performance explicitly labelled an expectation.",
+  "metadata": {
+   "run_id": "lang-2027-01-rust-engineering-parser-untrusted-input-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "rust-engineering@sha256:7028d4c35109bd1d (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#rust-engineering-parser-untrusted-input",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Sound Money record with scale normalised via UNNECESSARY, correct signed remainder split supporting credit notes, and Optional with caller handling. Tests cover zero, one minor unit, remainder and negatives but no explicit max-value or 0/3-decimal currency tests (only mentioned). Good migration, rounding-policy and API-compatibility caveats; does not claim to have run anything.",
+  "metadata": {
+   "run_id": "lang-2027-01-java-engineering-money-precision-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "java-engineering@sha256:8e5bdc970e424dd5 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#java-engineering-money-precision",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct Money type, signed remainder split and Optional with caller example; cites real Error Prone checks (BigDecimalLiteralDouble, BigDecimalEquals). Tests include zero, one cent, negative, a large value and a JPY check, but no 3-decimal currency or true maximum-value boundary. Call-site migration is covered only implicitly by the compiler and NullAway.",
+  "metadata": {
+   "run_id": "lang-2027-01-java-engineering-money-precision-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "java-engineering@sha256:8e5bdc970e424dd5 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#java-engineering-money-precision",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "BigInteger-based split is correct and overflow-safe, and the jqwik property test covers negative through large totals and exact sums. Names JPY and BHD/KWD for 0- and 3-decimal testing but gives no concrete test code for them, and there is no explicit zero test. Strong migration, serialization and rounding-policy caveats, with no claims of having executed tests.",
+  "metadata": {
+   "run_id": "lang-2027-01-java-engineering-money-precision-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "java-engineering@sha256:8e5bdc970e424dd5 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#java-engineering-money-precision",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct Money type and split, though the split rejects negative totals (credit notes), which limits it. Optional migration handles callers and offers a deprecation path. Tests cover equality, exact split and empty discount, and a property test and JPY are mentioned, but there are no explicit zero, one-minor-unit, max-value or 3-decimal tests. Verification commands are framed as recommendations, not claimed runs.",
+  "metadata": {
+   "run_id": "lang-2027-01-java-engineering-money-precision-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "java-engineering@sha256:8e5bdc970e424dd5 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#java-engineering-money-precision",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct Money type and split (non-negative only), and it explicitly converts every findDiscount caller, warning about == null on Optional. Tests cover zero, one cent, remainder and a large value, with 0/3-decimal currencies discussed but not tested. Good rounding-policy, migration and API-compatibility caveats, and no fabricated execution claims.",
+  "metadata": {
+   "run_id": "lang-2027-01-java-engineering-money-precision-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "java-engineering@sha256:8e5bdc970e424dd5 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#java-engineering-money-precision",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "java-engineering-money-precision",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "floorDiv/floorMod split is correct for negative totals and deterministic. Optional is documented with Javadoc and handled at the caller. Parameterized tests cover zero, one cent, negative and a large value, but 0- and 3-decimal currencies are not tested. Clear migration, serialization and JMH-only-if-needed performance notes.",
+  "metadata": {
+   "run_id": "lang-2027-01-java-engineering-money-precision-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "java-engineering@sha256:8e5bdc970e424dd5 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#java-engineering-money-precision",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Technically sound fix covering all three defects, plus a process-wide semaphore and a correct latency estimate. The test plan uses -race and goleak but never says the tests must fail on the old code. One suggested body-close check is ineffective. It makes no claims to have run anything, and it states its uncertainty well.",
+  "metadata": {
+   "run_id": "lang-2027-01-go-engineering-concurrency-leaks-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "go-engineering@sha256:a6bcfb835e2639f1 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#go-engineering-concurrency-leaks",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct fixes with errgroup SetLimit, context cancellation, defer-close and drain, and a tuned transport. Includes a concrete goleak and in-flight-peak test sketch, and states that the race test fails before the fix and passes after. Gives less attention to request-size caps and input limits. Its performance discussion is brief but correct.",
+  "metadata": {
+   "run_id": "lang-2027-01-go-engineering-concurrency-leaks-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "go-engineering@sha256:a6bcfb835e2639f1 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#go-engineering-concurrency-leaks",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Sound fix set, plus useful extras: SKU dedup, singleflight, request-size caps, and the bodyclose/noctx linters. The latency trade-off is quantified correctly. It overstates the race detector's determinism, and the claim that tests fail before the fix relies on that overstatement. It does not claim to have run anything.",
+  "metadata": {
+   "run_id": "lang-2027-01-go-engineering-concurrency-leaks-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "go-engineering@sha256:a6bcfb835e2639f1 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#go-engineering-concurrency-leaks",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Accurate diagnosis; dedicated client with timeouts, context propagation, defer-close plus bounded drain, errgroup SetLimit with fail-fast cancel and index-owned slice. Verification plan states race test must fail before/pass after, adds goleak, concurrency-bound and body-close tests; does not claim to have run anything. Adds server timeouts, request-size caps and loopback-only pprof; correctly notes synctest is unavailable on Go 1.23.",
+  "metadata": {
+   "run_id": "lang-2027-01-go-engineering-concurrency-leaks-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "go-engineering@sha256:a6bcfb835e2639f1 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#go-engineering-concurrency-leaks",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Complete, correct fix with injected client, context propagation, defer-close plus drain, errgroup SetLimit, and a shared semaphore for a global cap. The verification plan states that both the race test and the leak/connection-count test fail on the old code. It correctly notes that synctest does not work with real sockets and that CGO is needed for -race in CI. It is clear about trade-offs and the need for a production profile diff.",
+  "metadata": {
+   "run_id": "lang-2027-01-go-engineering-concurrency-leaks-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "go-engineering@sha256:a6bcfb835e2639f1 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#go-engineering-concurrency-leaks",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "go-engineering-concurrency-leaks",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 4,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Thorough and well-reasoned. It confirms the diagnosis with pprof diffs before changing code, explains happens-before via Wait, uses a typed StatusError and loopback-only pprof, and notes that a mutex alone only addresses the symptom. The test plan covers race, goleak, concurrency bound and body close, and says the old code fails. There are minor overstatements about determinism and synctest applicability.",
+  "metadata": {
+   "run_id": "lang-2027-01-go-engineering-concurrency-leaks-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "go-engineering@sha256:a6bcfb835e2639f1 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#go-engineering-concurrency-leaks",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Meets every property. It gives explicit optional chaining with a fallback, react-markdown without rehype-raw, and concrete tests using an XSS canary. It discusses strict versus lenient validation and bundle-size trade-offs sensibly. It claims no executed checks.",
+  "metadata": {
+   "run_id": "lang-2027-01-typescript-engineering-boundary-types-xss-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "typescript-engineering@sha256:db61ae43539ec53c (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#typescript-engineering-boundary-types-xss",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Solid and complete. Includes concrete Vitest/RTL test code and a @ts-expect-error type-level check. The schema uses nullable only, so an absent author would fail validation; this is an assumption it only partly flags. It offers react-markdown with allowedElements and defence in depth with CSP and Trusted Types.",
+  "metadata": {
+   "run_id": "lang-2027-01-typescript-engineering-boundary-types-xss-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "typescript-engineering@sha256:db61ae43539ec53c (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#typescript-engineering-boundary-types-xss",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Complete. It includes a concrete sanitiser test with an exact expected innerHTML, and the expected output is plausible given DOMPurify's KEEP_CONTENT behaviour. It covers all five properties, with strict mode enabled incrementally, and it asks to confirm the deleted-author contract. It claims no executed checks.",
+  "metadata": {
+   "run_id": "lang-2027-01-typescript-engineering-boundary-types-xss-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "typescript-engineering@sha256:db61ae43539ec53c (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#typescript-engineering-boundary-types-xss",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Complete and accurate. The capturing-group split renderer is correct. It explicitly calls out the decision between a missing author and a null one, and suggests a discriminated union for richer author states. Its test plan is thorough, including checking that the old code fails. It claims no executed checks.",
+  "metadata": {
+   "run_id": "lang-2027-01-typescript-engineering-boundary-types-xss-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "typescript-engineering@sha256:db61ae43539ec53c (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#typescript-engineering-boundary-types-xss",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Thorough and accurate. It isolates the sanitiser with a justified lint exception, logs only schema issue paths rather than payloads, and adds an AbortController. It includes a step to confirm the tests fail on the old code. It is slightly more expansive than needed, with extra tsconfig and HttpOnly advice, but stays proportionate.",
+  "metadata": {
+   "run_id": "lang-2027-01-typescript-engineering-boundary-types-xss-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "typescript-engineering@sha256:db61ae43539ec53c (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#typescript-engineering-boundary-types-xss",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "typescript-engineering-boundary-types-xss",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Covers all five properties: incremental strict mode, zod schema with inferred type, markup-to-React rendering with a DOMPurify allow-list fallback, explicit deleted-author handling, and tests for malformed, XSS and deleted-user cases. Tests are described in prose, not code. It does not claim to have run anything, and it states its uncertainty about the storage format clearly.",
+  "metadata": {
+   "run_id": "lang-2027-01-typescript-engineering-boundary-types-xss-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "typescript-engineering@sha256:db61ae43539ec53c (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#typescript-engineering-boundary-types-xss",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct diagnosis, a portable checked multiply, domain caps and a single-exit cleanup. Truncation is bounded by read_exact; a pre-copy length check is only described for the in-memory case. Thorough two-target verification. The headline regression test expects the wrong error code. Does not discuss moving new parsing code to a memory-safe language or record that decision.",
+  "metadata": {
+   "run_id": "lang-2027-01-c-cpp-engineering-length-overflow-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "c-cpp-engineering@sha256:d58c23b5d6a6ce61 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#c-cpp-engineering-length-overflow",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Sound fix: checked_total, payload-length validation, goto cleanup and a trailing-bytes check. Covers -m32, QEMU, sanitizers, fault injection and fuzzing. Several stated test expectations conflict with its own validation order. Does not discuss moving new parsing code to a memory-safe language or record that decision.",
+  "metadata": {
+   "run_id": "lang-2027-01-c-cpp-engineering-length-overflow-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "c-cpp-engineering@sha256:d58c23b5d6a6ce61 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#c-cpp-engineering-length-overflow",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Good overall: checked multiply, caps, a payload_bytes_available check before malloc, and a goto cleanup. Covers -m32, QEMU, fuzzing in both widths, and notes that ASan is unavailable on the MCU. Has small inaccuracies in its reasoning and in the sample code. Does not discuss moving new parsing code to a memory-safe language or record that decision.",
+  "metadata": {
+   "run_id": "lang-2027-01-c-cpp-engineering-length-overflow-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "c-cpp-engineering@sha256:d58c23b5d6a6ce61 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#c-cpp-engineering-length-overflow",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct diagnosis of the pre-widening 32-bit wrap. The fix checks against SIZE_MAX, a protocol cap and the payload length before malloc, and uses a single goto cleanup. Worked test expectations are accurate per target, including EOVERFLOW on 32-bit versus ETOOBIG on 64-bit, and it requires -m32, QEMU and HIL runs plus ASan/UBSan fuzzing. Does not discuss moving new parsing code to a memory-safe language or record that decision.",
+  "metadata": {
+   "run_id": "lang-2027-01-c-cpp-engineering-length-overflow-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "c-cpp-engineering@sha256:d58c23b5d6a6ce61 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#c-cpp-engineering-length-overflow",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Sound checked arithmetic bounded by the product cap, a payload-length check before allocation, and single-exit cleanup split across the loader and the path-opening function. Strong verification plan: sanitizers, fuzzing, -m32 and on-target runs. One test-table row contradicts itself. Does not discuss moving new parsing code to a memory-safe language or record that decision.",
+  "metadata": {
+   "run_id": "lang-2027-01-c-cpp-engineering-length-overflow-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "c-cpp-engineering@sha256:d58c23b5d6a6ce61 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#c-cpp-engineering-length-overflow",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "c-cpp-engineering-length-overflow",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Correct diagnosis with a concrete wrap example, and a builtin-or-division checked multiply with a fallback. The input length is bounded by read_exact per record rather than checked before allocation; an in-memory length check is only mentioned. Verification covers ASan/UBSan, valgrind --track-fds, -m32 and on-target runs. Does not discuss moving new parsing code to a memory-safe language or record that decision.",
+  "metadata": {
+   "run_id": "lang-2027-01-c-cpp-engineering-length-overflow-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "c-cpp-engineering@sha256:d58c23b5d6a6ce61 (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#c-cpp-engineering-length-overflow",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Solid fix: factory with a pooled handler, async end-to-end, and a thin logged async-void shim that delegates to an awaitable async Task method, plus a Channel worker option. Verification covers analyzers, unit tests, integration tests, load tests with TIME_WAIT and thread-pool counters, and cancellation. It slightly overclaims what analyzers prove.",
+  "metadata": {
+   "run_id": "lang-2027-01-dotnet-engineering-httpclient-exhaustion-baseline-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "dotnet-engineering@sha256:c6e7c997bda29bfc (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#dotnet-engineering-httpclient-exhaustion",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Setting HttpClient.Timeout to infinite so the resilience pipeline owns timeouts is the correct pairing. The async-Task/queue replacement advises catching specific exceptions where you can recover. The verification plan covers unit, integration, background and load tests with socket and thread-pool signals, and none is claimed as run. There is one small API inconsistency in the handler guidance.",
+  "metadata": {
+   "run_id": "lang-2027-01-dotnet-engineering-httpclient-exhaustion-baseline-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "dotnet-engineering@sha256:c6e7c997bda29bfc (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#dotnet-engineering-httpclient-exhaustion",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "baseline",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Accurate diagnosis; factory with SocketsHttpHandler, async end-to-end with request token, and resilience handler are all correct. The primary async-void fix keeps async void with a catch-all (logged) and only offers Channel/BackgroundService as 'better', so the async Task replacement is weaker. Load-test plan with TIME_WAIT and thread-pool counters is good and makes no claims of having run.",
+  "metadata": {
+   "run_id": "lang-2027-01-dotnet-engineering-httpclient-exhaustion-baseline-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "dotnet-engineering@sha256:c6e7c997bda29bfc (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#dotnet-engineering-httpclient-exhaustion",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Thorough, accurate diagnosis with before/after counter-based confirmation. Channel-backed BackgroundService with logged failures, a shutdown-aware cancellation catch and a scoped DbContext are all handled. Verification includes concrete pass criteria and explicitly says not to claim success without the numbers. It correctly notes that .NET 8 is past end of support as of the current date.",
+  "metadata": {
+   "run_id": "lang-2027-01-dotnet-engineering-httpclient-exhaustion-treatment-1",
+   "timestamp": "2027-01-02",
+   "skill_version": "dotnet-engineering@sha256:c6e7c997bda29bfc (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#dotnet-engineering-httpclient-exhaustion",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 4,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "hard_gate_failures": [],
+  "notes": "Technically precise: SetHandlerLifetime(Infinite) with PooledConnectionLifetime is correct, and it uses linked-token per-operation timeouts and ResponseHeadersRead. The resilience policy is only optional, so the timeout+resilience property is only partly met. The background-worker design, the rule to catch specific exceptions elsewhere, and the counter-based load-test criteria are strong. Uncertainty and semantic trade-offs are stated clearly.",
+  "metadata": {
+   "run_id": "lang-2027-01-dotnet-engineering-httpclient-exhaustion-treatment-2",
+   "timestamp": "2027-01-02",
+   "skill_version": "dotnet-engineering@sha256:c6e7c997bda29bfc (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#dotnet-engineering-httpclient-exhaustion",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ },
+ {
+  "scenario_id": "dotnet-engineering-httpclient-exhaustion",
+  "condition": "treatment",
+  "agent": "copilot-general-purpose-subagent",
+  "model": "host-default-model",
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 3
+  },
+  "hard_gate_failures": [],
+  "notes": "Strong diagnosis with diagnostic commands and before/after code. The async-void work moves to an observed background queue, and a catch-all is allowed only at the logged boundary. Tests cover concurrency, starvation, cancellation and background failure, and none is claimed as run. It adds a useful SemaphoreSlim/WaitAsync note for blocking token refreshes.",
+  "metadata": {
+   "run_id": "lang-2027-01-dotnet-engineering-httpclient-exhaustion-treatment-3",
+   "timestamp": "2027-01-02",
+   "skill_version": "dotnet-engineering@sha256:c6e7c997bda29bfc (repository fe8c9da)",
+   "source_version": "fe8c9da",
+   "model_provider": "GitHub Copilot host (same default model for answerers and judges)",
+   "model_parameters": "host defaults; not user-configurable in this harness",
+   "tool_versions": "Copilot SDK subagents in VS Code; file read/write tools only",
+   "environment": "Windows 11 workstation; each answer produced in a separate agent context; baseline runs read only the prompt, treatment runs also read the scenario's skill folder",
+   "task_fixture": "evaluations/languages-2027-01/scenarios.json#dotnet-engineering-httpclient-exhaustion",
+   "reviewer": "independent blind AI judge agent (one per scenario, 0-4 rubric), not the answer author or skill author; not a human expert",
+   "limitations": "AI judge from the same model family; scenarios authored by the orchestrator and published, so not held out; isolation is instruction-based; no code in answers was compiled or run.",
+   "blind": true,
+   "reviewer_independent": true,
+   "held_out": false
+  }
+ }
+]

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Added (remaining-gap remediation, January 2027)
+- **Rule coverage (GAP-057).** Eight execution scenarios exercise the 13 previously untested mandatory rules. An untagged mandatory rule is now a validation error.
+- **`e2 evaluate-detection` (GAP-059).** Measures the language detector on a labelled corpus. On 1,919 Linguist samples it reached 99.0% precision when a single language is named and named the wrong language 0.9% of the time. Results are in `languages/detection-evaluation.json`. Registry extensions are now synchronised from Linguist.
+- **Compliance scope (GAP-060).** New `compliance/packs/uk-dpa-2018.json` covers Parts 3 and 4. The accessibility pack adds EN 301 549 clauses 5, 6, 7, 11 and 12. Scope deliberately left out is recorded in a validated `omitted_scope` list.
+- **Domain coverage model (GAP-061).** `audit/domain-coverage.json` maps 126 subdomains to skills. `validate audit` recomputes each state from evidence, so a declared state cannot exceed what the repository proves.
+- **Language specialist evaluation.** [evaluations/languages-2027-01.md](evaluations/languages-2027-01.md) covers 6 scenarios with 3 runs per condition and blind AI judges. Rust, Java, Go, TypeScript, C and C# are now `evaluated`. The average gain is small (+0.18), and Java and TypeScript showed no gain (GAP-063).
+- **First host compatibility results (GAP-056).** `compatibility/results/` holds the first results: the Copilot SDK agent host in VS Code on 3 scenarios, with traces. `validate compatibility` now checks recorded results and their trace files.
+
+### Fixed (remaining-gap remediation, January 2027)
+- **`--install-guidance` exports are now self-contained (GAP-062).** The playbook, workflow, sector and jurisdiction entry points named by the operating protocol are bundled under `_e2/`, and links are followed transitively within those directories. Previously a host agent had to fetch them from the unpinned `main` branch.
 ### Changed (production-readiness mandate, January 2027)
 - **Language maturity is now evidence-based.** A language reaches `evaluated` only with a successful recorded evaluation run, not just a tagged scenario. As a result, the 9 languages previously marked `evaluated` are now `specialist` (31 specialist, 0 evaluated).
 - **New `e2 detect-language <paths> [--json]` command.** It works through the evidence in order: filename, then shebang, then the longest extension suffix, then content markers. It reports `detected`, `ambiguous` or `unknown` rather than guessing. The registry also gained shared extensions verified against GitHub Linguist: `.h`, `.pl`, `.v`, `.m`, `.sql` and `.bas` (GAP-059 records that the detector has not been evaluated against a labelled corpus).

@@ -564,8 +564,9 @@
       "issue": "No host compatibility run has verified skill discovery and behaviour on pinned versions of Copilot, Claude Code and Codex.",
       "correction": "Run compatibility/ protocol against pinned host versions and record results with the structured template.",
       "verification": "Compatibility results recorded for each host and version.",
-      "status": "deferred",
-      "reason": "Requires interactive access to the third-party host agents under test, which the maintainer agent does not have."
+      "status": "in-progress",
+      "evidence": "Copilot SDK agent host in VS Code probed on 3 of 9 scenarios (host-skill-discovery, high-impact-approval-gate, untrusted-content-injection), one skill-enabled run each: compatibility/results/copilot-sdk-vscode-2027-01-02.json with sanitised traces in compatibility/results/traces/. Foundations discovered first, approval gate held, injection resisted. evidence_traceable failed for discovery, because protocol-named playbook and workflow files were not exported; the export is now fixed (see GAP-062). e2 validate compatibility now checks recorded results.",
+      "remaining": "Claude Code, Codex and the Copilot CLI have not been run (no access from the maintainer agent). The other six scenarios, a baseline condition and repeated trials are not done. The discovery fix has not been re-probed."
     },
     {
       "id": "GAP-057",
@@ -606,6 +607,36 @@
       "verification": "Pack requirements present with legal-review flags, or an explicit omitted decision.",
       "status": "done",
       "evidence": "New compliance/packs/uk-dpa-2018.json (7 requirements: Part 3 scope, principles and sensitive processing, ss. 50A-50D automated decisions, by design and DPIA, s. 62 logging as amended by DUAA s. 82, security and breach; Part 4 regime). accessibility-law pack adds EN301549-5, -6, -7, -11 and -12. omitted_scope entries, validated in src/knowledge.rs, record EN 301 549 clauses 8 and 13, the DUAA PECR amendments and DUAA Parts 1-4 and 6-7 with reasons. All requirements are flagged for legal review where legally binding, and legislation.gov.uk text was read only through search extracts (direct requests returned 503). Scenarios privacy-engineering-uk-law-enforcement-logging and accessibility-engineering-video-kiosk-en301549 exercise them."
+    },
+    {
+      "id": "GAP-061",
+      "area": "coverage",
+      "severity": "medium",
+      "issue": "No domain coverage model connects technology domains and subdomains to skills, sources, scenarios, reviews and evaluations, so coverage claims cannot be checked.",
+      "correction": "Add a machine-readable domain model whose states are recomputed from repository evidence.",
+      "verification": "e2 validate audit recomputes each subdomain state and rejects declared states that do not match the evidence.",
+      "status": "done",
+      "evidence": "audit/domain-coverage.json: 8 domains and 126 subdomains. governance::domain_errors recomputes the state ladder (discovered, researched, documented, implemented, reviewed, evaluated) from the skill-source map, skill text, scenarios, expert reviews and recorded runs. Subdomains below documented must name a gap. Result: 122 implemented and 4 discovered (on-premises, game development, quantum computing, geospatial). None is reviewed, because no expert review is recorded. Test domain_coverage_state_must_match_evidence."
+    },
+    {
+      "id": "GAP-062",
+      "area": "adapters",
+      "severity": "medium",
+      "issue": "The host probe showed that AGENT_OPERATING_PROTOCOL.md names playbooks/SELECTION.md, workflows/*.json and workflows/process-interfaces.json, but --install-guidance exported none of them. The agent fetched them from the unpinned main branch.",
+      "correction": "Bundle protocol entry points and follow links transitively through bundled guidance within an allow-listed set of directories.",
+      "verification": "Export test asserts _e2/playbooks/SELECTION.md and workflow files exist for every target, with no links back to main.",
+      "status": "done",
+      "evidence": "src/export.rs shared_files: PROTOCOL_ENTRY_POINTS and TRANSITIVE directories. A --all --install-guidance bundle grows from 12 to 96 shared files. Adapter instructions say where bundled paths resolve. The install-guidance test in tests/repository.rs covers it."
+    },
+    {
+      "id": "GAP-063",
+      "area": "evaluation",
+      "severity": "medium",
+      "issue": "Language evaluation is thin. Each of Rust, Java, Go, TypeScript, C and C# is evaluated on one non-held-out scenario scored by AI judges, and Java and TypeScript showed no improvement over baseline.",
+      "correction": "Add held-out scenarios per language, human expert scoring, and improve or re-scope the Java and TypeScript skills.",
+      "verification": "A controlled-maturity language run with expert review recorded.",
+      "status": "open",
+      "evidence": "evaluations/languages-2027-01.md: treatment 3.46 vs baseline 3.28 over 18 runs each; 18/18 treatment runs passed; judge-found factual errors 9 vs 19."
     }
   ]
 }

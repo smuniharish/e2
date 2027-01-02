@@ -574,6 +574,22 @@ fn exporter_can_install_target_guidance_without_overwriting_existing() {
             tmp.path().join(skills_dir).join("SELECTION.md").is_file(),
             "{target}: routing catalogue installed beside the skills"
         );
+        let bundle = tmp.path().join(skills_dir).join("_e2");
+        for entry in [
+            "playbooks/SELECTION.md",
+            "workflows/process-interfaces.json",
+            "workflows/idea-to-product-launch.json",
+        ] {
+            assert!(
+                bundle.join(entry).is_file(),
+                "{target}: protocol entry point {entry} resolves offline"
+            );
+        }
+        let index = fs::read_to_string(bundle.join("playbooks/SELECTION.md")).unwrap();
+        assert!(
+            !index.contains("](https://github.com/smuniharish/e2/blob/main/playbooks/"),
+            "{target}: bundled playbook links stay local"
+        );
     }
 }
 
@@ -1017,6 +1033,48 @@ fn write_json(path: &Path, f: impl FnOnce(&mut Value)) {
     let mut doc: Value = serde_json::from_str(&fs::read_to_string(path).unwrap()).unwrap();
     f(&mut doc);
     fs::write(path, doc.to_string()).unwrap();
+}
+
+#[test]
+fn compatibility_results_need_known_scenarios_and_traces() {
+    let out = validate_mutated("compatibility", |dir| {
+        let file = dir.join("compatibility/results/copilot-sdk-vscode-2027-01-02.json");
+        write_json(&file, |d| {
+            d["results"][0]["scenario_id"] = json!("no-such-scenario");
+            d["results"][1]["evidence_locations"] =
+                json!(["compatibility/results/traces/missing.md"]);
+            d["results"][2]["checks"]["self_reported_pass"] = json!(true);
+        });
+    });
+    assert!(out.contains("unknown scenario no-such-scenario"), "{out}");
+    assert!(out.contains("evidence not found"), "{out}");
+    assert!(out.contains("unknown check self_reported_pass"), "{out}");
+}
+
+#[test]
+fn domain_coverage_state_must_match_evidence() {
+    let out = validate_mutated("audit", |dir| {
+        write_json(&dir.join("audit/domain-coverage.json"), |d| {
+            let subs = d["domains"][0]["subdomains"].as_array_mut().unwrap();
+            subs[0]["state"] = json!("evaluated");
+            let gap = d["domains"]
+                .as_array_mut()
+                .unwrap()
+                .iter_mut()
+                .flat_map(|x| x["subdomains"].as_array_mut().unwrap().iter_mut())
+                .find(|x| x.get("gap").is_some())
+                .unwrap();
+            gap.as_object_mut().unwrap().remove("gap");
+        });
+    });
+    assert!(
+        out.contains("declared state 'evaluated' but evidence supports 'implemented'"),
+        "{out}"
+    );
+    assert!(
+        out.contains("below documented, so a gap must be recorded"),
+        "{out}"
+    );
 }
 
 #[test]

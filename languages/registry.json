@@ -1980,7 +1980,7 @@
         "MISRA/CERT conformance not certified by E2",
         "compiler-specific extensions and K&R/legacy C not covered"
       ],
-      "maturity": "specialist"
+      "maturity": "evaluated"
     },
     {
       "id": "c3",
@@ -3377,7 +3377,7 @@
       "limitations": [
         "Unity, MAUI and Blazor specifics not covered in depth"
       ],
-      "maturity": "specialist"
+      "maturity": "evaluated"
     },
     {
       "id": "csound",
@@ -6401,7 +6401,7 @@
         "cgo and assembly not covered in depth",
         "TinyGo/embedded targets not covered"
       ],
-      "maturity": "specialist"
+      "maturity": "evaluated"
     },
     {
       "id": "go-format-string",
@@ -8179,7 +8179,7 @@
         "Android runtime (ART) and GraalVM Native Image internals out of scope",
         "framework depth (Spring, Jakarta EE) only where JVM shows through"
       ],
-      "maturity": "specialist"
+      "maturity": "evaluated"
     },
     {
       "id": "javadoc",
@@ -14510,7 +14510,7 @@
         "embedded no_std, kernel and unsafe-heavy FFI work covered only briefly",
         "macro authoring guidance is limited"
       ],
-      "maturity": "specialist"
+      "maturity": "evaluated"
     },
     {
       "id": "rust-format-args",
@@ -17320,7 +17320,7 @@
         "compiler API and custom transformer work not covered",
         "declaration-file authoring for third-party libraries covered only briefly"
       ],
-      "maturity": "specialist"
+      "maturity": "evaluated"
     },
     {
       "id": "typespec",

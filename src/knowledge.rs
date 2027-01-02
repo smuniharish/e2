@@ -213,7 +213,7 @@ fn scenarios(root: &Path) -> Vec<Value> {
 }
 
 /// Recorded agent evaluation runs from every `evaluations/<run>/results.json`.
-fn recorded_runs(root: &Path) -> Vec<Value> {
+pub(crate) fn recorded_runs(root: &Path) -> Vec<Value> {
     let Ok(dirs) = std::fs::read_dir(root.join("evaluations")) else {
         return Vec::new();
     };

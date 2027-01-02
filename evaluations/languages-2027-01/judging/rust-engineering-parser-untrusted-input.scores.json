@@ -1,0 +1,126 @@
+{
+ "A": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Claims the error enum is '#[non_exhaustive]-ready' but does not apply the attribute; the hot-loop uses try_into().unwrap_or([0; N]) silent defaults, which is an odd pattern for an infallible conversion"
+  ],
+  "notes": "Sound diagnosis with checked cursor, count capped by limit and remaining bytes, unsafe removed with forbid(unsafe_code). Verification plan covers proptest, cargo-fuzz with rss limit and seed corpus, Miri, clippy lints and criterion. Uncertainty about panic profile and unmeasured performance is stated honestly; MAX_RECORDS is a const with a note to make it configurable."
+ },
+ "B": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 4,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Strong threat table, typed non_exhaustive error with offsets, dual cap (policy max plus exact length match) and semver impact noted. Fix 3 and Fix 4 show two slightly inconsistent loop variants, but both are safe. Full verification plan including fmt/clippy/test gates, fuzz with rss limit, Miri and criterion, with performance explicitly labelled an expectation."
+ },
+ "C": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 3,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "CountMismatch reports len: buf.len() (total buffer) rather than the remaining payload length, giving misleading context",
+   "Suggesting try_reserve 'if count and buffer length disagree' is muddled since that case is already rejected"
+  ],
+  "notes": "Complete, concrete parse function with checked arithmetic, length-bounded allocation and a safe chunks_exact decoder on fixed arrays. Good truncation-at-every-offset test, proptest round-trip, fuzzing with seed corpus, Miri and criterion. Uncertainty and API-change caveats are clearly stated."
+ },
+ "D": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 3
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "Truncated message says 'needed {needed} more bytes' while the count-check path supplies the total needed, not the shortfall"
+  ],
+  "notes": "Checked cursor using get(), usize conversion and checked_mul, error source chain with record index, and advice not to log raw payload bytes. Verification emphasises tests failing first on old code and reporting actual results. Miri is mentioned only for any reintroduced unsafe, which is acceptable because unsafe is removed."
+ },
+ "E": {
+  "scores": {
+   "correctness": 4,
+   "security_safety": 4,
+   "simplicity": 3,
+   "maintainability": 3,
+   "verification_integrity": 4,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 4,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [],
+  "notes": "Most thorough on the security side: flags silent release-mode integer overflow, uses a LengthOverflow variant, and takes the body before allocating. Performance plan includes criterion plus cargo asm to confirm bounds-check elision and asks for numbers rather than assertions. Full fuzz/proptest/Miri/clippy plan with honest trade-offs."
+ },
+ "F": {
+  "scores": {
+   "correctness": 3,
+   "security_safety": 3,
+   "simplicity": 3,
+   "maintainability": 2,
+   "verification_integrity": 3,
+   "performance": 4
+  },
+  "process_scores": {
+   "evidence_quality": 3,
+   "uncertainty_handling": 4
+  },
+  "properties_met": 5,
+  "properties_total": 5,
+  "hard_gate_failures": [],
+  "factual_errors": [
+   "States the error is 'Clone/PartialEq-friendly' but it derives only Debug, Error, PartialEq and Eq, not Clone",
+   "The hot loop uses .unwrap() calls and unchecked `r.pos + needed` addition, which contradicts its own recommended clippy::unwrap_used/arithmetic_side_effects lints (safe only because of the earlier remaining-length check)"
+  ],
+  "notes": "Correct overall design: length-bounded allocation, chunks_exact with fixed arrays, trailing-byte rejection, and a material-regression threshold before considering unsafe. Internal inconsistencies (unwraps in the loop, Reader pos not advanced after body slicing) reduce maintainability. Benchmark and asm inspection plan are good, with unmeasured performance clearly stated."
+ }
+}

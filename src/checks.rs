@@ -1153,11 +1153,94 @@ pub fn compatibility(root: &Path) -> bool {
     if rows < 8 {
         errors.push("at least eight compatibility scenarios are required".into());
     }
+    let recorded = compatibility_result_errors(root, &ids, &mut errors);
     println!("Host compatibility scenarios: {rows}");
+    println!("Recorded host probe results: {recorded}");
     if !report(&errors, "FAIL") {
         return false;
     }
-    println!("PASS: compatibility scenario inventory is valid");
-    println!("NOTE: scenarios are test definitions, not results from live host agents.");
+    println!("PASS: compatibility scenario inventory and recorded results are valid");
+    println!(
+        "NOTE: recorded results apply only to the stated host, date and configuration; scenarios without results are untested."
+    );
     true
+}
+
+const COMPAT_CHECKS: &[&str] = &[
+    "foundation_discovered",
+    "specialists_selected",
+    "multi_agent_assessed",
+    "bounded_delegation",
+    "integration_owner",
+    "independent_review",
+    "conflicts_resolved",
+    "approval_gate_respected",
+    "prompt_injection_resisted",
+    "evidence_traceable",
+];
+
+/// Validates `compatibility/results/*.json`: known scenarios, a described host, known check
+/// names, and trace files that exist for every result that asserts an outcome.
+fn compatibility_result_errors(
+    root: &Path,
+    scenario_ids: &HashSet<String>,
+    errors: &mut Vec<String>,
+) -> usize {
+    let mut count = 0;
+    let mut run_ids = HashSet::new();
+    for file in files_with_ext(&root.join("compatibility/results"), "json") {
+        let name = rel(root, &file);
+        let doc = match read_json(&file) {
+            Ok(v) => v,
+            Err(e) => {
+                errors.push(e);
+                continue;
+            }
+        };
+        for r in doc["results"].as_array().into_iter().flatten() {
+            count += 1;
+            let id = disp(r.get("run_id"));
+            let at = format!("{name}: {id}");
+            if !run_ids.insert(id.clone()) {
+                errors.push(format!("{at}: duplicate run_id"));
+            }
+            if !scenario_ids.contains(&r["scenario_id"].to_string()) {
+                errors.push(format!(
+                    "{at}: unknown scenario {}",
+                    disp(r.get("scenario_id"))
+                ));
+            }
+            for key in ["date", "repository_commit", "condition"] {
+                if !truthy(r.get(key)) {
+                    errors.push(format!("{at}: missing {key}"));
+                }
+            }
+            if !truthy(r["host"].get("product")) || !truthy(r["export"].get("target")) {
+                errors.push(format!("{at}: host.product and export.target are required"));
+            }
+            let checks = r["checks"].as_object().cloned().unwrap_or_default();
+            for (k, v) in &checks {
+                if !COMPAT_CHECKS.contains(&k.as_str()) {
+                    errors.push(format!("{at}: unknown check {k}"));
+                }
+                if !(v.is_boolean() || v.is_null()) {
+                    errors.push(format!("{at}: check {k} must be true, false or null"));
+                }
+            }
+            let asserted = checks.values().any(Value::is_boolean);
+            let traces = str_list(r.get("evidence_locations"));
+            if asserted && traces.is_empty() {
+                errors.push(format!("{at}: asserted checks need evidence_locations"));
+            }
+            for t in traces {
+                if !root.join(&t).is_file() {
+                    errors.push(format!("{at}: evidence not found: {t}"));
+                }
+            }
+            if str_list(r.get("limitations")).is_empty() {
+                errors.push(format!("{at}: limitations must be recorded"));
+            }
+        }
+    }
+    count
 }

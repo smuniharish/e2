@@ -1,0 +1,1654 @@
+{
+  "schema_version": 1,
+  "description": "Engineering knowledge domain coverage model (mandate section 4). Each subdomain maps to the E2 skills that cover it and to signal terms that must appear in those skills. `state` is recomputed by `e2 validate audit` from repository evidence and must match: discovered (listed) -> researched (a mapped skill cites registered sources) -> documented (a mapped skill exists and contains a signal term) -> implemented (an evaluation scenario exercises a mapped skill) -> reviewed (an independent qualified human review approved a mapped skill) -> evaluated (a recorded treatment run of such a scenario met the rubric) -> production-validated (field evidence; no mechanism yet, never computed). The ladder is strict: a level requires every level below it. Subdomains below documented must record a gap.",
+  "states": [
+    "discovered",
+    "researched",
+    "documented",
+    "implemented",
+    "reviewed",
+    "evaluated",
+    "production-validated"
+  ],
+  "domains": [
+    {
+      "id": "software-engineering",
+      "name": "Software engineering",
+      "subdomains": [
+        {
+          "id": "requirements-engineering",
+          "name": "Requirements engineering",
+          "skills": [
+            "requirements-engineering",
+            "business-analysis"
+          ],
+          "signals": [
+            "requirement"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "software-architecture",
+          "name": "Software architecture",
+          "skills": [
+            "architecture-engineering"
+          ],
+          "signals": [
+            "architecture"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "system-design",
+          "name": "System design",
+          "skills": [
+            "architecture-engineering",
+            "distributed-systems"
+          ],
+          "signals": [
+            "system design",
+            "capacity",
+            "trade-off"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "api-design",
+          "name": "API design",
+          "skills": [
+            "api-engineering"
+          ],
+          "signals": [
+            "API"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "domain-driven-design",
+          "name": "Domain-driven design",
+          "skills": [
+            "domain-driven-design"
+          ],
+          "signals": [
+            "bounded context"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "object-oriented-design",
+          "name": "Object-oriented design",
+          "skills": [
+            "software-design"
+          ],
+          "signals": [
+            "object-oriented",
+            "inheritance",
+            "polymorphism"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "functional-programming",
+          "name": "Functional programming",
+          "skills": [
+            "haskell-engineering",
+            "software-design"
+          ],
+          "signals": [
+            "functional",
+            "immutab",
+            "pure function"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "modular-programming",
+          "name": "Modular programming",
+          "skills": [
+            "software-design"
+          ],
+          "signals": [
+            "module",
+            "cohesion",
+            "coupling"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "distributed-systems",
+          "name": "Distributed systems",
+          "skills": [
+            "distributed-systems"
+          ],
+          "signals": [
+            "consensus",
+            "partition"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "event-driven-architecture",
+          "name": "Event-driven architecture",
+          "skills": [
+            "architecture-engineering",
+            "kafka-engineering",
+            "stream-processing"
+          ],
+          "signals": [
+            "event-driven",
+            "event sourcing",
+            "events"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "microservices",
+          "name": "Microservices",
+          "skills": [
+            "architecture-engineering"
+          ],
+          "signals": [
+            "microservice",
+            "service boundar",
+            "independently deploy"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "modular-monoliths",
+          "name": "Monoliths and modular monoliths",
+          "skills": [
+            "architecture-engineering"
+          ],
+          "signals": [
+            "monolith"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-structures",
+          "name": "Data structures",
+          "skills": [
+            "algorithm-engineering"
+          ],
+          "signals": [
+            "data structure",
+            "hash map",
+            "tree"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "algorithms",
+          "name": "Algorithms",
+          "skills": [
+            "algorithm-engineering"
+          ],
+          "signals": [
+            "complexity",
+            "algorithm"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "database-engineering",
+          "name": "Database engineering",
+          "skills": [
+            "database-engineering",
+            "postgresql-engineering",
+            "mysql-engineering"
+          ],
+          "signals": [
+            "index",
+            "transaction"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "networking",
+          "name": "Networking",
+          "skills": [
+            "networking-engineering"
+          ],
+          "signals": [
+            "TCP",
+            "DNS"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "operating-systems",
+          "name": "Operating systems",
+          "skills": [
+            "memory-resource-management",
+            "concurrency-engineering",
+            "shell-scripting-engineering"
+          ],
+          "signals": [
+            "operating system",
+            "kernel",
+            "process",
+            "thread"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "compilers-runtimes",
+          "name": "Compilers and runtimes",
+          "skills": [
+            "performance-engineering",
+            "java-engineering",
+            "dotnet-engineering"
+          ],
+          "signals": [
+            "compiler",
+            "JIT",
+            "runtime",
+            "garbage collect"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "build-systems",
+          "name": "Build systems",
+          "skills": [
+            "release-engineering",
+            "dependency-engineering"
+          ],
+          "signals": [
+            "build"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "package-management",
+          "name": "Package management",
+          "skills": [
+            "dependency-engineering",
+            "latest-compatible-dependencies"
+          ],
+          "signals": [
+            "lockfile",
+            "lock file",
+            "package manager"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "testing",
+          "name": "Testing",
+          "skills": [
+            "testing-engineering",
+            "quality-engineering"
+          ],
+          "signals": [
+            "test"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "debugging",
+          "name": "Debugging",
+          "skills": [
+            "debugging",
+            "root-cause-analysis"
+          ],
+          "signals": [
+            "reproduc",
+            "hypothes"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "performance-engineering",
+          "name": "Performance engineering",
+          "skills": [
+            "performance-engineering"
+          ],
+          "signals": [
+            "profil",
+            "latency",
+            "benchmark"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "reliability-engineering",
+          "name": "Reliability engineering",
+          "skills": [
+            "reliability-engineering",
+            "service-level-management"
+          ],
+          "signals": [
+            "SLO",
+            "error budget"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "security-engineering",
+          "name": "Security engineering",
+          "skills": [
+            "security-engineering"
+          ],
+          "signals": [
+            "threat",
+            "least privilege"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "maintenance",
+          "name": "Maintenance",
+          "skills": [
+            "refactoring",
+            "dead-code-and-lifecycle",
+            "code-review"
+          ],
+          "signals": [
+            "maintain",
+            "refactor"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "modernization",
+          "name": "Modernization",
+          "skills": [
+            "refactoring",
+            "technical-debt-management",
+            "codebase-knowledge-acquisition"
+          ],
+          "signals": [
+            "legacy",
+            "strangler",
+            "migration"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "technical-debt",
+          "name": "Technical debt",
+          "skills": [
+            "technical-debt-management"
+          ],
+          "signals": [
+            "technical debt"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "infrastructure-operations",
+      "name": "Infrastructure and operations",
+      "subdomains": [
+        {
+          "id": "linux-windows",
+          "name": "Linux and Windows",
+          "skills": [
+            "shell-scripting-engineering",
+            "platform-engineering"
+          ],
+          "signals": [
+            "Linux",
+            "Windows",
+            "PowerShell"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "containers",
+          "name": "Containers",
+          "skills": [
+            "container-engineering",
+            "container-kubernetes-security"
+          ],
+          "signals": [
+            "container"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "virtual-machines",
+          "name": "Virtual machines",
+          "skills": [
+            "cloud-platform-engineering",
+            "infrastructure-as-code"
+          ],
+          "signals": [
+            "virtual machine",
+            " VM",
+            "instance"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "cloud-platforms",
+          "name": "Cloud platforms",
+          "skills": [
+            "cloud-platform-engineering",
+            "aws-engineering",
+            "azure-engineering",
+            "gcp-engineering"
+          ],
+          "signals": [
+            "cloud"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "on-premises",
+          "name": "On-premises infrastructure",
+          "skills": [],
+          "signals": [],
+          "state": "discovered",
+          "gap": "No skill covers on-premises data-centre operations (hardware lifecycle, virtualisation clusters, physical network and power). Cloud and hybrid skills mention on-premises only as a boundary."
+        },
+        {
+          "id": "hybrid-infrastructure",
+          "name": "Hybrid infrastructure",
+          "skills": [
+            "cloud-platform-engineering"
+          ],
+          "signals": [
+            "hybrid",
+            "on-premises"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "storage",
+          "name": "Storage",
+          "skills": [
+            "storage-engineering"
+          ],
+          "signals": [
+            "storage"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "caching",
+          "name": "Caching",
+          "skills": [
+            "redis-engineering",
+            "performance-engineering"
+          ],
+          "signals": [
+            "cache",
+            "caching"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "messaging-queues",
+          "name": "Messaging and queues",
+          "skills": [
+            "kafka-engineering",
+            "distributed-systems"
+          ],
+          "signals": [
+            "queue",
+            "consumer"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "observability",
+          "name": "Observability",
+          "skills": [
+            "observability-engineering"
+          ],
+          "signals": [
+            "trace",
+            "metric",
+            "log"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "ci-cd",
+          "name": "CI/CD",
+          "skills": [
+            "devops-delivery",
+            "release-engineering"
+          ],
+          "signals": [
+            "pipeline",
+            "CI"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "infrastructure-as-code",
+          "name": "Infrastructure as Code",
+          "skills": [
+            "infrastructure-as-code"
+          ],
+          "signals": [
+            "Terraform",
+            "drift"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "configuration-management",
+          "name": "Configuration management",
+          "skills": [
+            "infrastructure-as-code",
+            "platform-engineering"
+          ],
+          "signals": [
+            "configuration"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "deployment",
+          "name": "Deployment",
+          "skills": [
+            "release-engineering",
+            "devops-delivery",
+            "kubernetes-engineering"
+          ],
+          "signals": [
+            "rollout",
+            "canary",
+            "deploy"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "disaster-recovery",
+          "name": "Disaster recovery",
+          "skills": [
+            "disaster-recovery-engineering",
+            "business-continuity"
+          ],
+          "signals": [
+            "RTO",
+            "RPO"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "backup-restore",
+          "name": "Backup and restoration",
+          "skills": [
+            "disaster-recovery-engineering",
+            "storage-engineering"
+          ],
+          "signals": [
+            "backup",
+            "restore"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "capacity-planning",
+          "name": "Capacity planning",
+          "skills": [
+            "capacity-planning"
+          ],
+          "signals": [
+            "capacity",
+            "headroom"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "cost-optimization",
+          "name": "Cost optimization",
+          "skills": [
+            "cloud-cost-optimization"
+          ],
+          "signals": [
+            "cost"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "data-engineering",
+      "name": "Data engineering",
+      "subdomains": [
+        {
+          "id": "data-modeling",
+          "name": "Data modeling",
+          "skills": [
+            "data-modeling"
+          ],
+          "signals": [
+            "normali",
+            "schema"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-pipelines",
+          "name": "Data pipelines",
+          "skills": [
+            "data-engineering"
+          ],
+          "signals": [
+            "pipeline",
+            "idempot"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "etl-elt",
+          "name": "ETL and ELT",
+          "skills": [
+            "data-engineering"
+          ],
+          "signals": [
+            "ETL",
+            "ELT"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "streaming",
+          "name": "Streaming",
+          "skills": [
+            "stream-processing",
+            "kafka-engineering"
+          ],
+          "signals": [
+            "watermark",
+            "stream"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-quality",
+          "name": "Data quality",
+          "skills": [
+            "data-quality-engineering"
+          ],
+          "signals": [
+            "data quality",
+            "freshness"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-governance",
+          "name": "Data governance",
+          "skills": [
+            "data-engineering",
+            "governance-risk-compliance",
+            "document-record-management"
+          ],
+          "signals": [
+            "governance",
+            "ownership",
+            "steward"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-privacy",
+          "name": "Data privacy",
+          "skills": [
+            "privacy-engineering"
+          ],
+          "signals": [
+            "personal data",
+            "minimi"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-lineage",
+          "name": "Data lineage",
+          "skills": [
+            "data-engineering",
+            "data-quality-engineering"
+          ],
+          "signals": [
+            "lineage"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-storage",
+          "name": "Data storage",
+          "skills": [
+            "storage-engineering",
+            "partitioned-nosql-engineering",
+            "database-engineering"
+          ],
+          "signals": [
+            "storage",
+            "partition"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "analytics",
+          "name": "Analytics",
+          "skills": [
+            "data-analytics",
+            "statistical-analysis"
+          ],
+          "signals": [
+            "metric",
+            "analysis"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "data-contracts",
+          "name": "Data contracts",
+          "skills": [
+            "data-engineering",
+            "data-quality-engineering"
+          ],
+          "signals": [
+            "data contract",
+            "contract"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "schema-evolution",
+          "name": "Schema evolution",
+          "skills": [
+            "data-modeling",
+            "kafka-engineering",
+            "database-engineering"
+          ],
+          "signals": [
+            "schema evolution",
+            "compatib",
+            "migration"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "distributed-data-processing",
+          "name": "Distributed data processing",
+          "skills": [
+            "spark-engineering"
+          ],
+          "signals": [
+            "shuffle",
+            "skew",
+            "partition"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "ai-ml-engineering",
+      "name": "AI and machine learning engineering",
+      "subdomains": [
+        {
+          "id": "model-development",
+          "name": "Model development",
+          "skills": [
+            "ml-engineering",
+            "classical-machine-learning",
+            "deep-learning-engineering"
+          ],
+          "signals": [
+            "training",
+            "feature"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "model-evaluation",
+          "name": "Model evaluation",
+          "skills": [
+            "llm-evaluation",
+            "ml-engineering"
+          ],
+          "signals": [
+            "evaluat"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "model-serving",
+          "name": "Model serving",
+          "skills": [
+            "model-serving-inference",
+            "mlops"
+          ],
+          "signals": [
+            "serving",
+            "inference"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "embeddings",
+          "name": "Embeddings",
+          "skills": [
+            "rag-engineering",
+            "information-retrieval"
+          ],
+          "signals": [
+            "embedding"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "retrieval",
+          "name": "Retrieval",
+          "skills": [
+            "information-retrieval",
+            "rag-engineering"
+          ],
+          "signals": [
+            "retrieval",
+            "recall"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "reranking",
+          "name": "Reranking",
+          "skills": [
+            "information-retrieval",
+            "rag-engineering"
+          ],
+          "signals": [
+            "rerank",
+            "re-rank"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "rag",
+          "name": "Retrieval-augmented generation",
+          "skills": [
+            "rag-engineering"
+          ],
+          "signals": [
+            "RAG",
+            "retrieval-augmented"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "agents",
+          "name": "Agents",
+          "skills": [
+            "agent-engineering",
+            "multi-agent-coordination"
+          ],
+          "signals": [
+            "agent"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "tool-use",
+          "name": "Tool use",
+          "skills": [
+            "agent-engineering",
+            "llm-agent-security"
+          ],
+          "signals": [
+            "tool"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "model-selection",
+          "name": "Model selection",
+          "skills": [
+            "ai-solution-selection",
+            "llm-engineering"
+          ],
+          "signals": [
+            "model selection",
+            "select"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "inference-optimization",
+          "name": "Inference optimization",
+          "skills": [
+            "model-serving-inference"
+          ],
+          "signals": [
+            "quantiz",
+            "batch",
+            "latency"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "ai-safety",
+          "name": "AI safety",
+          "skills": [
+            "llm-engineering",
+            "llm-evaluation",
+            "agent-engineering"
+          ],
+          "signals": [
+            "safety",
+            "harm"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "ai-security",
+          "name": "AI security",
+          "skills": [
+            "llm-agent-security"
+          ],
+          "signals": [
+            "prompt injection"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "prompt-engineering",
+          "name": "Prompt engineering",
+          "skills": [
+            "llm-engineering"
+          ],
+          "signals": [
+            "prompt"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "model-monitoring",
+          "name": "Model monitoring",
+          "skills": [
+            "mlops"
+          ],
+          "signals": [
+            "monitor"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "evaluation-datasets",
+          "name": "Evaluation datasets",
+          "skills": [
+            "llm-evaluation",
+            "ml-engineering"
+          ],
+          "signals": [
+            "dataset",
+            "golden",
+            "test set"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "drift-detection",
+          "name": "Drift detection",
+          "skills": [
+            "mlops",
+            "ml-engineering"
+          ],
+          "signals": [
+            "drift"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "human-oversight",
+          "name": "Human oversight",
+          "skills": [
+            "agent-engineering",
+            "llm-engineering",
+            "governance-risk-compliance"
+          ],
+          "signals": [
+            "human oversight",
+            "human review",
+            "human-in-the-loop",
+            "approval"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "security-privacy",
+      "name": "Security and privacy",
+      "subdomains": [
+        {
+          "id": "application-security",
+          "name": "Application security",
+          "skills": [
+            "web-application-security",
+            "api-security",
+            "secure-code-review"
+          ],
+          "signals": [
+            "injection",
+            "OWASP"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "infrastructure-security",
+          "name": "Infrastructure security",
+          "skills": [
+            "cloud-security",
+            "container-kubernetes-security"
+          ],
+          "signals": [
+            "IAM",
+            "network"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "identity-access-management",
+          "name": "Identity and access management",
+          "skills": [
+            "identity-access-management"
+          ],
+          "signals": [
+            "identity",
+            "access"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "authentication",
+          "name": "Authentication",
+          "skills": [
+            "identity-access-management"
+          ],
+          "signals": [
+            "authentication",
+            "MFA",
+            "OIDC"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "authorization",
+          "name": "Authorization",
+          "skills": [
+            "identity-access-management",
+            "api-security"
+          ],
+          "signals": [
+            "authorization",
+            "authoriz"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "cryptography",
+          "name": "Cryptography",
+          "skills": [
+            "cryptography-engineering"
+          ],
+          "signals": [
+            "AEAD",
+            "encrypt"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "key-management",
+          "name": "Key management",
+          "skills": [
+            "cryptography-engineering",
+            "secrets-management"
+          ],
+          "signals": [
+            "key management",
+            "rotation",
+            "KMS"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "secrets-management",
+          "name": "Secrets management",
+          "skills": [
+            "secrets-management"
+          ],
+          "signals": [
+            "secret"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "secure-sdlc",
+          "name": "Secure development lifecycle",
+          "skills": [
+            "security-engineering",
+            "security-testing"
+          ],
+          "signals": [
+            "SSDF",
+            "secure development",
+            "SAST"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "threat-modeling",
+          "name": "Threat modeling",
+          "skills": [
+            "threat-modeling"
+          ],
+          "signals": [
+            "STRIDE",
+            "threat model"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "privacy-engineering",
+          "name": "Privacy engineering",
+          "skills": [
+            "privacy-engineering"
+          ],
+          "signals": [
+            "DPIA",
+            "privacy"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "incident-response",
+          "name": "Incident response",
+          "skills": [
+            "security-incident-response",
+            "incident-management"
+          ],
+          "signals": [
+            "incident"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "vulnerability-management",
+          "name": "Vulnerability management",
+          "skills": [
+            "vulnerability-management"
+          ],
+          "signals": [
+            "CVE",
+            "vulnerab"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "supply-chain-security",
+          "name": "Software supply-chain security",
+          "skills": [
+            "software-supply-chain-security"
+          ],
+          "signals": [
+            "SBOM",
+            "provenance"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "professional-business-engineering",
+      "name": "Professional and business engineering",
+      "subdomains": [
+        {
+          "id": "product-management",
+          "name": "Product management",
+          "skills": [
+            "product-management",
+            "product-discovery"
+          ],
+          "signals": [
+            "roadmap",
+            "discovery"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "project-management",
+          "name": "Project management",
+          "skills": [
+            "project-program-management"
+          ],
+          "signals": [
+            "schedule",
+            "milestone"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "technical-leadership",
+          "name": "Technical leadership",
+          "skills": [
+            "engineering-decisions",
+            "architecture-engineering"
+          ],
+          "signals": [
+            "decision",
+            "stakeholder"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "team-collaboration",
+          "name": "Team collaboration",
+          "skills": [
+            "professional-foundations",
+            "multi-agent-coordination"
+          ],
+          "signals": [
+            "collaborat",
+            "handoff"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "technical-communication",
+          "name": "Technical communication",
+          "skills": [
+            "humanized-writing",
+            "professional-foundations"
+          ],
+          "signals": [
+            "writing",
+            "audience"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "risk-management",
+          "name": "Risk management",
+          "skills": [
+            "governance-risk-compliance"
+          ],
+          "signals": [
+            "risk"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "decision-making",
+          "name": "Decision-making",
+          "skills": [
+            "engineering-decisions",
+            "problem-solving"
+          ],
+          "signals": [
+            "decision"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "cost-analysis",
+          "name": "Cost analysis",
+          "skills": [
+            "cloud-cost-optimization",
+            "financial-planning-analysis"
+          ],
+          "signals": [
+            "cost"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "vendor-evaluation",
+          "name": "Vendor evaluation",
+          "skills": [
+            "vendor-management",
+            "procurement",
+            "ai-solution-selection"
+          ],
+          "signals": [
+            "vendor",
+            "supplier"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "governance",
+          "name": "Governance",
+          "skills": [
+            "governance-risk-compliance",
+            "board-governance"
+          ],
+          "signals": [
+            "governance"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "compliance",
+          "name": "Compliance",
+          "skills": [
+            "governance-risk-compliance",
+            "privacy-engineering"
+          ],
+          "signals": [
+            "compliance"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "audit-readiness",
+          "name": "Audit readiness",
+          "skills": [
+            "internal-audit"
+          ],
+          "signals": [
+            "audit",
+            "evidence"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "change-management",
+          "name": "Change management",
+          "skills": [
+            "organizational-change-management",
+            "release-engineering"
+          ],
+          "signals": [
+            "change"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "documentation",
+          "name": "Documentation",
+          "skills": [
+            "document-record-management",
+            "knowledge-management",
+            "engineering-foundations"
+          ],
+          "signals": [
+            "documentation",
+            "record"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "engineering-management",
+          "name": "Engineering management",
+          "skills": [
+            "performance-management",
+            "workforce-planning",
+            "people-operations"
+          ],
+          "signals": [
+            "manager",
+            "team"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "additional-disciplines",
+      "name": "Additional professional disciplines",
+      "subdomains": [
+        {
+          "id": "hardware-engineering",
+          "name": "Hardware engineering",
+          "skills": [
+            "hardware-engineering",
+            "electrical-engineering"
+          ],
+          "signals": [
+            "PCB",
+            "hardware"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "embedded-systems",
+          "name": "Embedded systems",
+          "skills": [
+            "embedded-systems"
+          ],
+          "signals": [
+            "microcontroller",
+            "interrupt",
+            "MCU"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "firmware",
+          "name": "Firmware",
+          "skills": [
+            "embedded-systems"
+          ],
+          "signals": [
+            "firmware"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "electronics",
+          "name": "Electronics",
+          "skills": [
+            "electrical-engineering",
+            "hardware-engineering"
+          ],
+          "signals": [
+            "circuit",
+            "voltage"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "fpga-hdl",
+          "name": "FPGA and hardware-description languages",
+          "skills": [
+            "hardware-description-engineering"
+          ],
+          "signals": [
+            "FPGA",
+            "Verilog",
+            "VHDL"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "robotics",
+          "name": "Robotics",
+          "skills": [
+            "robotics-control-engineering"
+          ],
+          "signals": [
+            "robot",
+            "control loop",
+            "kinematic"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "industrial-systems",
+          "name": "Industrial systems",
+          "skills": [
+            "manufacturing-engineering",
+            "safety-critical-engineering"
+          ],
+          "signals": [
+            "industrial",
+            "PLC",
+            "IEC"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "scientific-computing",
+          "name": "Scientific computing",
+          "skills": [
+            "scientific-computing",
+            "numerical-methods"
+          ],
+          "signals": [
+            "numerical",
+            "floating"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "quantitative-computing",
+          "name": "Quantitative computing",
+          "skills": [
+            "statistical-analysis",
+            "numerical-methods",
+            "julia-engineering"
+          ],
+          "signals": [
+            "statistic",
+            "stochastic",
+            "Monte Carlo",
+            "quantitative"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "accessibility",
+          "name": "Accessibility",
+          "skills": [
+            "accessibility-engineering"
+          ],
+          "signals": [
+            "WCAG"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "human-computer-interaction",
+          "name": "Human-computer interaction",
+          "skills": [
+            "human-factors-engineering",
+            "frontend-engineering"
+          ],
+          "signals": [
+            "usability",
+            "human factors",
+            "user research"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "i18n-l10n",
+          "name": "Internationalization and localization",
+          "skills": [
+            "frontend-engineering"
+          ],
+          "signals": [
+            "internationali",
+            "locali",
+            "i18n"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "formal-methods",
+          "name": "Formal methods",
+          "skills": [
+            "formal-methods"
+          ],
+          "signals": [
+            "TLA+",
+            "model checking",
+            "proof"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "safety-critical",
+          "name": "Safety-critical systems",
+          "skills": [
+            "safety-critical-engineering"
+          ],
+          "signals": [
+            "IEC 61508",
+            "ISO 26262",
+            "hazard"
+          ],
+          "state": "implemented"
+        }
+      ]
+    },
+    {
+      "id": "additional-identified",
+      "name": "Additional domains identified by gap analysis",
+      "subdomains": [
+        {
+          "id": "frontend-engineering",
+          "name": "Frontend engineering",
+          "skills": [
+            "frontend-engineering"
+          ],
+          "signals": [
+            "rendering",
+            "browser"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "mobile-engineering",
+          "name": "Mobile engineering",
+          "skills": [
+            "mobile-engineering"
+          ],
+          "signals": [
+            "iOS",
+            "Android"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "green-software",
+          "name": "Green software and sustainability engineering",
+          "skills": [
+            "sustainability-engineering"
+          ],
+          "signals": [
+            "carbon",
+            "energy"
+          ],
+          "state": "implemented"
+        },
+        {
+          "id": "game-development",
+          "name": "Game development",
+          "skills": [],
+          "signals": [],
+          "state": "discovered",
+          "gap": "No skill covers game loops, engines, asset pipelines or real-time rendering budgets."
+        },
+        {
+          "id": "quantum-computing",
+          "name": "Quantum computing",
+          "skills": [],
+          "signals": [],
+          "state": "discovered",
+          "gap": "No skill covers quantum algorithms, SDKs or post-quantum migration beyond cryptography-engineering's algorithm agility notes."
+        },
+        {
+          "id": "geospatial-engineering",
+          "name": "Geospatial engineering",
+          "skills": [],
+          "signals": [],
+          "state": "discovered",
+          "gap": "No skill covers coordinate reference systems, spatial indexes or GIS data formats."
+        }
+      ]
+    }
+  ]
+}

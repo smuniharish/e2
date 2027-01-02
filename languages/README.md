@@ -18,7 +18,7 @@ flowchart LR
 - A language with a grammar but no profile is only *parsed*.
 - *Specialist* requires an E2 skill that declares the language in its description or discusses it at least three times; a passing mention does not count.
 - *Evaluated* requires more than a scenario definition. A recorded run (`evaluations/<run>/results.json`) of a scenario tagged with the language must be bound to the specialist skill (`metadata.skill_version` starts with `<skill>@`) and meet the rubric success criterion: treatment condition, complete run metadata, no hard-gate failure and every outcome dimension at least 3. Baseline, failed or low-scoring runs do not count.
-- No language is currently *evaluated*: the only recorded runs ([controlled-2027-01](../evaluations/controlled-2027-01.md)) did not use language-tagged scenarios. Run-level currency is not checked automatically, because `skill_version` records a run label rather than a reproducible content hash; re-run evaluations after material skill changes.
+- Six languages are currently *evaluated* (Rust, Java, Go, TypeScript, C and C#) from [languages-2027-01](../evaluations/languages-2027-01.md). `evaluated` means a specialist skill produced a passing treatment run; it does not mean the skill beat the baseline, which is reported separately in that write-up. Run-level currency is not checked automatically, because `skill_version` records a run label rather than a reproducible content hash; re-run evaluations after material skill changes.
 
 ## Sources and provenance
 
@@ -68,6 +68,6 @@ Profiles are baseline guidance. Specialist skills, such as [python-engineering](
 
 ## Known gaps
 
-- **Specialist skills are not evaluated.** 31 languages have specialist guidance, but none has a successful recorded evaluation run.
+- **Evaluation is thin.** Six languages are `evaluated`: Rust, Java, Go, TypeScript, C and C#. Each rests on one scenario with three blind-judged treatment runs in [languages-2027-01](../evaluations/languages-2027-01.md). The scenarios were not held out, the judges are AI, and TypeScript and Java showed no improvement over baseline. The other 25 specialist languages have no recorded run.
 - **Shallow coverage remains** for Zig, Nim, Crystal and D (C-ABI interop reference only) and for zsh, fish and AWK (baseline profiles). See [`../audit/technology-coverage.json`](../audit/technology-coverage.json).
 - **Human review needed** for language profiles, toolchain facts and grammar licence assessments.
